@@ -4,7 +4,7 @@ export default function Footer() {
       <div>
         © {new Date().getFullYear()} Tiny Tools. All rights reserved.
       </div>
-      <div>
+      <div className="mb-5">
         Built with ❤️ for the web.
       </div>
     </footer>

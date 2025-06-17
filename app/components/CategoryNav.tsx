@@ -17,12 +17,12 @@ export default function CategoryNav() {
   return (
     <nav className="container mt-8 mb-8">
       <h2 className="text-xl font-bold text-primary mb-2">Categories</h2>
-      <ul className="flex gap-2 w-full overflow-x-auto rounded-lg bg-white py-2 px-0 shadow border sm:flex-nowrap">
+      <ul className="flex gap-2 w-full overflow-x-auto rounded-lg bg-white py-4 px-4 shadow border sm:flex-nowrap">
         {categories.map((cat) => (
           <li key={cat.slug} className="flex-shrink-0">
             <a
               href={`#category-${cat.slug}`}
-              className={`px-5 py-2 rounded-lg font-semibold transition-colors ${active === cat.slug ? "bg-primary text-white" : "text-gray-800 hover:bg-gray-100"}`}
+              className={`px-2 py-3 rounded-lg font-semibold transition-colors ${active === cat.slug ? "bg-primary text-grey-900" : "text-gray-500 hover:text-gray-900"}`}
               onClick={() => setActive(cat.slug)}
             >
               {cat.name}
