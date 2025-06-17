@@ -22,7 +22,11 @@ export default function Header() {
             {[
               { name: 'Home', href: '/' },
               { name: 'Categories', href: '#tools' },
-              { name: 'Features', href: '#features' },
+              { name: 'Converters', href: '#tools?category=converters' },
+              { name: 'Generators', href: '#tools?category=generators' },
+              { name: 'AI Tools', href: '#tools?category=ai-tools' },
+              { name: 'Financial', href: '#tools?category=financial' },
+              { name: 'Development', href: '#tools?category=development' },
             ].map((item) => (
               <a
                 key={item.name}

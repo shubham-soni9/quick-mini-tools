@@ -1,12 +1,32 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { categories, tools } from "./constants";
 
 export default function ToolsSection() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [adminMode, setAdminMode] = useState(false);
+
+  // Listen for hash changes and set category from URL
+  useEffect(() => {
+    function updateCategoryFromHash() {
+      if (typeof window !== 'undefined') {
+        const hash = window.location.hash;
+        if (hash.startsWith('#tools')) {
+          const match = hash.match(/category=([\w-]+)/);
+          if (match && match[1]) {
+            setActiveCategory(match[1]);
+          } else {
+            setActiveCategory('all');
+          }
+        }
+      }
+    }
+    updateCategoryFromHash();
+    window.addEventListener('hashchange', updateCategoryFromHash);
+    return () => window.removeEventListener('hashchange', updateCategoryFromHash);
+  }, []);
 
   const filteredTools = tools
     .filter(tool => activeCategory === "all" || tool.category === activeCategory)
