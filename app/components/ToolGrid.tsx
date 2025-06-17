@@ -58,7 +58,7 @@ export default function ToolsSection() {
         </div>
 
         {/* Enhanced Grid - responsive columns with better card sizing */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+        <div className="grid grid-cols-2 gap-4">
           {filteredTools.map((tool) => (
             <div
               key={tool.link}
