@@ -19,23 +19,50 @@ export default function Header() {
 
           {/* Navigation */}
           <nav className="flex items-center gap-1">
-            {[
-              { name: 'Home', href: '/' },
-              { name: 'Categories', href: '#tools' },
-              { name: 'Converters', href: '#tools?category=converters' },
-              { name: 'Generators', href: '#tools?category=generators' },
-              { name: 'AI Tools', href: '#tools?category=ai-tools' },
-              { name: 'Financial', href: '#tools?category=financial' },
-              { name: 'Development', href: '#tools?category=development' },
-            ].map((item) => (
+            <a
+              href="/"
+              className="px-3 py-1.5 rounded-md text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors font-medium text-sm sm:text-base"
+            >
+              Home
+            </a>
+            <a
+              href="#tools"
+              className="px-3 py-1.5 rounded-md text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors font-medium text-sm sm:text-base"
+            >
+              Categories
+            </a>
+            <div className="hidden lg:flex items-center gap-0.5">
               <a
-                key={item.name}
-                href={item.href}
-                className="px-4 py-2 rounded-md text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors font-medium text-sm sm:text-base"
+                href="#tools?category=converters"
+                className="px-2 py-1 rounded text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors font-medium text-xs lg:text-sm"
               >
-                {item.name}
+                Converters
               </a>
-            ))}
+              <a
+                href="#tools?category=generators"
+                className="px-2 py-1 rounded text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors font-medium text-xs lg:text-sm"
+              >
+                Generators
+              </a>
+              <a
+                href="#tools?category=ai-tools"
+                className="px-2 py-1 rounded text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors font-medium text-xs lg:text-sm"
+              >
+                AI Tools
+              </a>
+              <a
+                href="#tools?category=financial"
+                className="px-2 py-1 rounded text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors font-medium text-xs lg:text-sm"
+              >
+                Financial
+              </a>
+              <a
+                href="#tools?category=development"
+                className="px-2 py-1 rounded text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors font-medium text-xs lg:text-sm"
+              >
+                Development
+              </a>
+            </div>
           </nav>
         </div>
       </header>
