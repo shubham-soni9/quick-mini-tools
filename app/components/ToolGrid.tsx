@@ -6,7 +6,6 @@ import { categories, tools } from "./constants";
 
 export default function ToolsSection() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
-  const [adminMode, setAdminMode] = useState(false);
 
   // Listen for hash changes and set category from URL
   useEffect(() => {
@@ -30,22 +29,11 @@ export default function ToolsSection() {
 
   const filteredTools = tools
     .filter(tool => activeCategory === "all" || tool.category === activeCategory)
-    .filter(tool => adminMode || !tool.hidden);
+    .filter(tool => !tool.hidden);
 
   return (
     <section id="tools" className="bg-gray-50 dark:bg-gray-900">
       <div className="container mx-auto px-4 sm:px-6">
-        {/* Admin toggle - more discreet */}
-        <div className="flex justify-end mb-2">
-          <button
-            onClick={() => setAdminMode(!adminMode)}
-            className={`px-2 py-1 text-[0.65rem] rounded-full ${adminMode ? 'bg-red-100 text-red-800' : 'bg-gray-100 text-gray-800'}`}
-            aria-label="Toggle admin mode"
-          >
-            {adminMode ? '👁️ Admin' : '👁️'}
-          </button>
-        </div>
-
         {/* Category Navigation - improved mobile scrolling */}
         <div className="mb-8 md:mb-12">
           <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4 sm:mb-6">Browse Tools</h2>
@@ -93,24 +81,6 @@ export default function ToolsSection() {
                     }`}>
                       {categories.find(c => c.slug === tool.category)?.name}
                     </span>
-                    
-                    <div className="flex space-x-1">
-                      {tool.hidden && adminMode && (
-                        <span className="bg-red-100 text-red-800 text-[0.65rem] px-1.5 py-0.5 rounded-full">
-                          Hidden
-                        </span>
-                      )}
-                      {tool.comingSoon && (
-                        <span className="bg-yellow-100 text-yellow-800 text-[0.65rem] px-1.5 py-0.5 rounded-full">
-                          Soon
-                        </span>
-                      )}
-                      {tool.featured && (
-                        <span className="bg-blue-100 text-blue-800 text-[0.65rem] px-1.5 py-0.5 rounded-full">
-                          Featured
-                        </span>
-                      )}
-                    </div>
                   </div>
 
                   {/* Tool content */}
@@ -153,19 +123,6 @@ export default function ToolsSection() {
                     }`}>
                       {categories.find(c => c.slug === tool.category)?.name}
                     </span>
-                    
-                    <div className="flex space-x-1">
-                      {tool.hidden && adminMode && (
-                        <span className="bg-red-100 text-red-800 text-[0.65rem] px-1.5 py-0.5 rounded-full">
-                          Hidden
-                        </span>
-                      )}
-                      {tool.featured && (
-                        <span className="bg-blue-100 text-blue-800 text-[0.65rem] px-1.5 py-0.5 rounded-full">
-                          Featured
-                        </span>
-                      )}
-                    </div>
                   </div>
 
                   {/* Tool content */}
@@ -202,18 +159,8 @@ export default function ToolsSection() {
               No tools found
             </h3>
             <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 max-w-md mx-auto">
-              {adminMode 
-                ? "No tools in this category yet" 
-                : "No available tools in this category (some may be hidden)"}
+              No available tools in this category.
             </p>
-            {!adminMode && (
-              <button 
-                onClick={() => setAdminMode(true)}
-                className="mt-4 text-xs sm:text-sm text-blue-600 dark:text-blue-400 hover:underline"
-              >
-                Are you an admin? Click to view hidden tools
-              </button>
-            )}
           </div>
         )}
       </div>
