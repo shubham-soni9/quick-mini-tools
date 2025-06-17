@@ -1,8 +1,8 @@
 export default function Header() {
   return (
     <div className="sticky top-0 z-50 w-full border-b border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm">
-      <header className="container mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-16">
+      <header>
+        <div className="flex items-center justify-between h-16 px-4 sm:px-6">
           {/* Logo/Brand */}
           <a href="/" className="flex items-center gap-2 group">
             <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-blue-600 group-hover:bg-blue-700 transition-colors">
