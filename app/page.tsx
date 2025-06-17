@@ -1,4 +1,3 @@
-import CategoryNav from "./components/CategoryNav";
 import HeroSection from "./components/HeroSection";
 import ToolGrid from "./components/ToolGrid";
 

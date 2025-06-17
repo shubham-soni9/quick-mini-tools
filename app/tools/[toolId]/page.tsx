@@ -1,0 +1,124 @@
+import { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { getToolById, getAllToolIds, categories } from '../../components/constants';
+import ToolSkeleton from '../../components/ToolSkeleton';
+import JsonToCsvTool from '../../components/tools/JsonToCsvTool';
+
+interface Props {
+  params: {
+    toolId: string;
+  };
+}
+
+// Generate static params for all tools (for SEO and performance)
+export async function generateStaticParams() {
+  const toolIds = getAllToolIds();
+  return toolIds.map((toolId) => ({
+    toolId: toolId,
+  }));
+}
+
+// Generate metadata for each tool page (for SEO)
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const tool = getToolById(params.toolId);
+  
+  if (!tool) {
+    return {
+      title: 'Tool Not Found - Tiny Tools',
+      description: 'The requested tool could not be found.',
+    };
+  }
+
+  const category = categories.find(c => c.slug === tool.category);
+  
+  return {
+    title: `${tool.name} - Free Online Tool | Tiny Tools`,
+    description: `${tool.description} Use our free ${tool.name.toLowerCase()} tool online. Fast, secure, and easy to use.`,
+    keywords: [
+      tool.name.toLowerCase(),
+      tool.category,
+      category?.name.toLowerCase() || '',
+      'online tool',
+      'free tool',
+      'converter',
+      'generator',
+      'calculator'
+    ],
+    openGraph: {
+      title: `${tool.name} - Free Online Tool | Tiny Tools`,
+      description: tool.description,
+      url: `https://yourdomain.com/tools/${tool.id}`,
+      siteName: 'Tiny Tools',
+      type: 'website',
+    },
+    alternates: {
+      canonical: `/tools/${tool.id}`,
+    },
+  };
+}
+
+export default function ToolPage({ params }: Props) {
+  const tool = getToolById(params.toolId);
+  
+  if (!tool) {
+    notFound();
+  }
+
+  if (tool.comingSoon) {
+    return (
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
+        <div className="text-center">
+          <div className="text-6xl mb-4">🚧</div>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Coming Soon</h1>
+          <p className="text-gray-600 dark:text-gray-400 mb-4">
+            {tool.name} is currently under development.
+          </p>
+          <a 
+            href="/"
+            className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
+          >
+            ← Back to Tools
+          </a>
+        </div>
+      </div>
+    );
+  }
+
+  const category = categories.find(c => c.slug === tool.category);
+
+  // Render the appropriate tool component
+  const renderToolComponent = () => {
+    switch (tool.id) {
+      case 'json-to-csv':
+        return <JsonToCsvTool />;
+      default:
+        // Default placeholder for tools that haven't been implemented yet
+        return (
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+            <div className="text-center space-y-4">
+              <div className="text-6xl">{tool.icon}</div>
+              <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
+                {tool.name} Tool
+              </h2>
+              <p className="text-gray-600 dark:text-gray-400">
+                {tool.description}
+              </p>
+              <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+                <p className="text-sm text-blue-800 dark:text-blue-200">
+                  🚀 This is a placeholder for the {tool.name} functionality.
+                  <br />
+                  The actual tool implementation will be added here.
+                </p>
+              </div>
+            </div>
+          </div>
+        );
+    }
+  };
+
+  return (
+    <ToolSkeleton tool={tool} category={category}>
+      {renderToolComponent()}
+    </ToolSkeleton>
+  );
+} 

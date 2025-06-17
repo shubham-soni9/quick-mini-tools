@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { categories, tools } from "./constants";
 
 export default function ToolsSection() {
@@ -61,68 +62,111 @@ export default function ToolsSection() {
                     : 'border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-400 bg-white dark:bg-gray-800 hover:shadow-md'
               }`}
             >
-              <a
-                href={tool.comingSoon ? '#' : tool.link}
-                className="flex flex-col h-full p-4 sm:p-5"
-                aria-disabled={tool.comingSoon}
-              >
-                {/* Status badges */}
-                <div className="flex justify-between items-start mb-2">
-                  <span className={`inline-flex items-center px-2 py-1 rounded text-[0.65rem] sm:text-xs font-medium ${
-                    tool.category === 'ai-tools' ? 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300' :
-                    tool.category === 'financial' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300' :
-                    'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300'
-                  }`}>
-                    {categories.find(c => c.slug === tool.category)?.name}
-                  </span>
-                  
-                  <div className="flex space-x-1">
-                    {tool.hidden && adminMode && (
-                      <span className="bg-red-100 text-red-800 text-[0.65rem] px-1.5 py-0.5 rounded-full">
-                        Hidden
-                      </span>
-                    )}
-                    {tool.comingSoon && (
-                      <span className="bg-yellow-100 text-yellow-800 text-[0.65rem] px-1.5 py-0.5 rounded-full">
-                        Soon
-                      </span>
-                    )}
-                    {tool.featured && (
-                      <span className="bg-blue-100 text-blue-800 text-[0.65rem] px-1.5 py-0.5 rounded-full">
-                        Featured
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                {/* Tool content */}
-                <div className="flex-grow">
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className={`flex-shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-lg ${
-                      tool.comingSoon ? 'bg-yellow-100 dark:bg-yellow-900/50 text-yellow-600' :
-                      tool.hidden ? 'bg-red-100 dark:bg-red-900/50 text-red-600' :
-                      'bg-blue-100 dark:bg-blue-900/50 text-blue-600'
+              {tool.comingSoon ? (
+                <div className="flex flex-col h-full p-4 sm:p-5 cursor-not-allowed">
+                  {/* Status badges */}
+                  <div className="flex justify-between items-start mb-2">
+                    <span className={`inline-flex items-center px-2 py-1 rounded text-[0.65rem] sm:text-xs font-medium ${
+                      tool.category === 'ai-tools' ? 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300' :
+                      tool.category === 'financial' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300' :
+                      'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300'
                     }`}>
-                      {tool.icon}
+                      {categories.find(c => c.slug === tool.category)?.name}
+                    </span>
+                    
+                    <div className="flex space-x-1">
+                      {tool.hidden && adminMode && (
+                        <span className="bg-red-100 text-red-800 text-[0.65rem] px-1.5 py-0.5 rounded-full">
+                          Hidden
+                        </span>
+                      )}
+                      {tool.comingSoon && (
+                        <span className="bg-yellow-100 text-yellow-800 text-[0.65rem] px-1.5 py-0.5 rounded-full">
+                          Soon
+                        </span>
+                      )}
+                      {tool.featured && (
+                        <span className="bg-blue-100 text-blue-800 text-[0.65rem] px-1.5 py-0.5 rounded-full">
+                          Featured
+                        </span>
+                      )}
                     </div>
-                    <h3 className="text-sm sm:text-base font-semibold text-gray-900 dark:text-white line-clamp-2">
-                      {tool.name}
-                    </h3>
                   </div>
-                  <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 line-clamp-3">
-                    {tool.description}
-                  </p>
-                </div>
 
-                {/* Coming soon footer */}
-                {tool.comingSoon && (
+                  {/* Tool content */}
+                  <div className="flex-grow">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className={`flex-shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-lg ${
+                        tool.comingSoon ? 'bg-yellow-100 dark:bg-yellow-900/50 text-yellow-600' :
+                        tool.hidden ? 'bg-red-100 dark:bg-red-900/50 text-red-600' :
+                        'bg-blue-100 dark:bg-blue-900/50 text-blue-600'
+                      }`}>
+                        {tool.icon}
+                      </div>
+                      <h3 className="text-sm sm:text-base font-semibold text-gray-900 dark:text-white line-clamp-2">
+                        {tool.name}
+                      </h3>
+                    </div>
+                    <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 line-clamp-3">
+                      {tool.description}
+                    </p>
+                  </div>
+
+                  {/* Coming soon footer */}
                   <div className="mt-3 pt-2 border-t border-yellow-200 dark:border-yellow-800">
                     <span className="text-xs text-yellow-600 dark:text-yellow-400">
                       Coming in next update
                     </span>
                   </div>
-                )}
-              </a>
+                </div>
+              ) : (
+                <Link
+                  href={`/tools/${tool.id}`}
+                  className="flex flex-col h-full p-4 sm:p-5"
+                >
+                  {/* Status badges */}
+                  <div className="flex justify-between items-start mb-2">
+                    <span className={`inline-flex items-center px-2 py-1 rounded text-[0.65rem] sm:text-xs font-medium ${
+                      tool.category === 'ai-tools' ? 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300' :
+                      tool.category === 'financial' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300' :
+                      'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300'
+                    }`}>
+                      {categories.find(c => c.slug === tool.category)?.name}
+                    </span>
+                    
+                    <div className="flex space-x-1">
+                      {tool.hidden && adminMode && (
+                        <span className="bg-red-100 text-red-800 text-[0.65rem] px-1.5 py-0.5 rounded-full">
+                          Hidden
+                        </span>
+                      )}
+                      {tool.featured && (
+                        <span className="bg-blue-100 text-blue-800 text-[0.65rem] px-1.5 py-0.5 rounded-full">
+                          Featured
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Tool content */}
+                  <div className="flex-grow">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className={`flex-shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-lg ${
+                        tool.hidden ? 'bg-red-100 dark:bg-red-900/50 text-red-600' :
+                        'bg-blue-100 dark:bg-blue-900/50 text-blue-600'
+                      }`}>
+                        {tool.icon}
+                      </div>
+                      <h3 className="text-sm sm:text-base font-semibold text-gray-900 dark:text-white line-clamp-2">
+                        {tool.name}
+                      </h3>
+                    </div>
+                    <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 line-clamp-3">
+                      {tool.description}
+                    </p>
+                  </div>
+                </Link>
+              )}
             </div>
           ))}
         </div>

@@ -5,6 +5,7 @@ export interface Category {
 }
 
 export interface Tool {
+  id: string;
   name: string;
   description: string;
   icon: string;
@@ -31,6 +32,7 @@ export const categories: Category[] = [
 export const tools: Tool[] = [
   // Converters
   {
+    id: "json-to-csv",
     name: "JSON to CSV",
     description: "Convert JSON data to CSV format instantly.",
     icon: "📄",
@@ -39,6 +41,7 @@ export const tools: Tool[] = [
     featured: true
   },
   {
+    id: "csv-to-json",
     name: "CSV to JSON",
     description: "Convert CSV files to JSON format.",
     icon: "📄",
@@ -46,6 +49,7 @@ export const tools: Tool[] = [
     link: "/tools/csv-to-json"
   },
   {
+    id: "xml-to-json",
     name: "XML to JSON",
     description: "Convert XML data to JSON format.",
     icon: "📄",
@@ -56,6 +60,7 @@ export const tools: Tool[] = [
 
   // Generators
   {
+    id: "random-json-generator",
     name: "Random JSON Generator",
     description: "Generate random JSON data for testing.",
     icon: "🎲",
@@ -64,6 +69,7 @@ export const tools: Tool[] = [
     featured: true
   },
   {
+    id: "random-csv-generator",
     name: "Random CSV Generator",
     description: "Create random CSV files for your needs.",
     icon: "🎲",
@@ -71,6 +77,7 @@ export const tools: Tool[] = [
     link: "/tools/random-csv-generator"
   },
   {
+    id: "mock-api-generator",
     name: "Mock API Generator",
     description: "Generate mock API endpoints instantly.",
     icon: "🎲",
@@ -81,6 +88,7 @@ export const tools: Tool[] = [
 
   // AI Tools
   {
+    id: "ai-text-to-image",
     name: "AI Text to Image",
     description: "Generate images from text using AI.",
     icon: "🤖",
@@ -89,6 +97,7 @@ export const tools: Tool[] = [
     featured: true
   },
   {
+    id: "ai-code-assistant",
     name: "AI Code Assistant",
     description: "Get AI-powered code suggestions.",
     icon: "🤖",
@@ -99,6 +108,7 @@ export const tools: Tool[] = [
 
   // Financial
   {
+    id: "loan-calculator",
     name: "Loan Calculator",
     description: "Calculate your loan payments easily.",
     icon: "💰",
@@ -106,6 +116,7 @@ export const tools: Tool[] = [
     link: "/tools/loan-calculator"
   },
   {
+    id: "currency-converter",
     name: "Currency Converter",
     description: "Convert between world currencies.",
     icon: "💰",
@@ -116,6 +127,7 @@ export const tools: Tool[] = [
 
   // Development
   {
+    id: "base64",
     name: "Base64 Encoder/Decoder",
     description: "Encode and decode Base64 strings.",
     icon: "💻",
@@ -124,6 +136,7 @@ export const tools: Tool[] = [
     featured: true
   },
   {
+    id: "jwt-debugger",
     name: "JWT Debugger",
     description: "Inspect and debug JWT tokens.",
     icon: "💻",
@@ -133,3 +146,13 @@ export const tools: Tool[] = [
 
   // More tools can be added following the same pattern
 ];
+
+// Helper function to get tool by ID
+export function getToolById(id: string): Tool | undefined {
+  return tools.find(tool => tool.id === id);
+}
+
+// Helper function to get all tool IDs for static generation
+export function getAllToolIds(): string[] {
+  return tools.filter(tool => !tool.comingSoon).map(tool => tool.id);
+}
