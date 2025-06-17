@@ -8,9 +8,9 @@ import dynamic from 'next/dynamic';
 import JwtDebuggerFAQ from '../../components/faqs/JwtDebuggerFAQ';
 
 interface Props {
-  params: {
+  params: Promise<{
     toolId: string;
-  };
+  }>;
 }
 
 // Generate static params for all tools (for SEO and performance)
@@ -23,7 +23,8 @@ export async function generateStaticParams() {
 
 // Generate metadata for each tool page (for SEO)
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const tool = getToolById(params.toolId);
+  const { toolId } = await params;
+  const tool = getToolById(toolId);
   
   if (!tool) {
     return {
@@ -60,8 +61,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function ToolPage({ params }: Props) {
-  const tool = getToolById(params.toolId);
+export default async function ToolPage({ params }: Props) {
+  const { toolId } = await params;
+  const tool = getToolById(toolId);
   
   if (!tool) {
     notFound();
@@ -135,4 +137,4 @@ export default function ToolPage({ params }: Props) {
       )}
     </ToolSkeleton>
   );
-} 
+}
