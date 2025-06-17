@@ -33,13 +33,6 @@ export default function Header() {
               </a>
             ))}
           </nav>
-
-          {/* Optional CTA or user section */}
-          <div className="flex items-center gap-2">
-            <button className="hidden sm:inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 transition-colors">
-              Get Started
-            </button>
-          </div>
         </div>
       </header>
     </div>
