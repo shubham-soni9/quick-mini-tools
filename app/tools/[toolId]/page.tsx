@@ -131,7 +131,7 @@ export default function ToolPage({ params }: Props) {
     <ToolSkeleton tool={tool} category={category}>
       {renderToolComponent()}
       {toolFaqComponents[tool.id] && (
-        <div className="mt-8">{toolFaqComponents[tool.id]}</div>
+        <div className="mt-3">{toolFaqComponents[tool.id]}</div>
       )}
     </ToolSkeleton>
   );
