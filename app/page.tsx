@@ -1,5 +1,5 @@
-import HeroSection from "./components/HeroSection";
 import CategoryNav from "./components/CategoryNav";
+import HeroSection from "./components/HeroSection";
 import ToolGrid from "./components/ToolGrid";
 
 export default function Home() {
