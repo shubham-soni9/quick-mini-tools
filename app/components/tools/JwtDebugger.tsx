@@ -85,7 +85,7 @@ export default function JwtDebuggerTool() {
   };
 
   return (
-    <div className="space-y-4 mx-auto pb-4">
+    <div className="space-y-4 mx-auto pb-4 max-w-6xl">
       {/* Input Section */}
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
@@ -125,9 +125,9 @@ export default function JwtDebuggerTool() {
       </div>
 
       {/* Output Sections */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="flex flex-row gap-4">
         {/* Header */}
-        <div className="min-w-full max-w-1/2 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
+        <div className="min-w-0 flex-1 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
           <div className="flex justify-between items-center mb-2">
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
               Header
@@ -141,13 +141,13 @@ export default function JwtDebuggerTool() {
               </button>
             )}
           </div>
-          <pre className="w-full h-40 p-3 border border-gray-300 dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white overflow-auto text-xs break-words">
+          <pre className="w-full h-64 p-3 border border-gray-300 dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white overflow-auto text-xs break-words">
             {header || 'Header will appear here...'}
           </pre>
         </div>
 
         {/* Payload */}
-        <div className="max-w-1/2 min-w-full bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
+        <div className="min-w-0 flex-1 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
           <div className="flex justify-between items-center mb-2">
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
               Payload
@@ -161,30 +161,30 @@ export default function JwtDebuggerTool() {
               </button>
             )}
           </div>
-          <pre className="w-full h-40 p-3 border border-gray-300 dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white overflow-auto text-xs break-words">
+          <pre className="w-full h-64 p-3 border border-gray-300 dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white overflow-auto text-xs break-words">
             {payload || 'Payload will appear here...'}
           </pre>
         </div>
+      </div>
 
-        {/* Signature - spans both columns on desktop */}
-        <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 md:col-span-2">
-          <div className="flex justify-between items-center mb-2">
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-              Signature
-            </label>
-            {signature && (
-              <button
-                onClick={() => copyToClipboard(signature)}
-                className="text-xs text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
-              >
-                Copy
-              </button>
-            )}
-          </div>
-          <pre className="w-full h-40 p-3 border border-gray-300 dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white overflow-auto text-xs break-all">
-            {signature || 'Signature will appear here...'}
-          </pre>
+      {/* Signature - full width below */}
+      <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 mt-4">
+        <div className="flex justify-between items-center mb-2">
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            Signature
+          </label>
+          {signature && (
+            <button
+              onClick={() => copyToClipboard(signature)}
+              className="text-xs text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
+            >
+              Copy
+            </button>
+          )}
         </div>
+        <pre className="w-full h-24 p-3 border border-gray-300 dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white overflow-auto text-xs break-all">
+          {signature || 'Signature will appear here...'}
+        </pre>
       </div>
 
       {/* Common JWT Claims Explanation */}
