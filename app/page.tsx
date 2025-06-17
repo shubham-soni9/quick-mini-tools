@@ -1,3 +1,5 @@
+"use client";
+
 import HeroSection from "./components/HeroSection";
 import ToolGrid from "./components/ToolGrid";
 

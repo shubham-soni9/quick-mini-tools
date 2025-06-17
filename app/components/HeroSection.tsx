@@ -1,3 +1,5 @@
++'use client';
+
 export default function HeroSection() {
   return (
     <section className="bg-gray-50 dark:bg-gray-900 py-8 md:py-10">
@@ -18,13 +20,22 @@ export default function HeroSection() {
           {/* Compact buttons with remaining metrics */}
           <div className="flex flex-col sm:flex-row items-center gap-3">
             <div className="flex gap-2">
-              <button className="px-4 py-1.5 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors">
+              <button
+                className="px-4 py-1.5 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors"
+                onClick={() => {
+                  const el = document.getElementById('tools');
+                  if (el) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }
+                }}
+              >
                 Browse Tools
               </button>
-              <button className="px-4 py-1.5 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 text-sm font-medium rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+              <button className="px-4 py-1.5 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 text-sm font-medium rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors hidden">
                 Learn More
               </button>
             </div>
+
           </div>
         </div>
       </div>
