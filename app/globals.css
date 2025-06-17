@@ -144,3 +144,39 @@ body {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+  height: 7px;
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db; /* Tailwind gray-300 */
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1aa; /* Tailwind gray-400 */
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+@media (prefers-color-scheme: dark) {
+  ::-webkit-scrollbar-thumb {
+    background: #27272a; /* Tailwind gray-800 */
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #52525b; /* Tailwind gray-600 */
+  }
+}
+
+/* For Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db transparent;
+}
+@media (prefers-color-scheme: dark) {
+  * {
+    scrollbar-color: #27272a transparent;
+  }
+}
