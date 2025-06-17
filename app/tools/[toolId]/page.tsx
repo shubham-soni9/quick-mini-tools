@@ -4,6 +4,8 @@ import { getToolById, getAllToolIds, categories } from '../../components/constan
 import ToolSkeleton from '../../components/ToolSkeleton';
 import JsonToCsvTool from '../../components/tools/JsonToCsvTool';
 import JwtDebuggerTool from '@/app/components/tools/JwtDebugger';
+import dynamic from 'next/dynamic';
+import JwtDebuggerFAQ from '../../components/faqs/JwtDebuggerFAQ';
 
 interface Props {
   params: {
@@ -119,9 +121,18 @@ export default function ToolPage({ params }: Props) {
     }
   };
 
+  // Map tool ids to FAQ components
+  const toolFaqComponents: Record<string, React.ReactNode> = {
+    'jwt-debugger': <JwtDebuggerFAQ />,
+    // Add more mappings as you add more FAQ components
+  };
+
   return (
     <ToolSkeleton tool={tool} category={category}>
       {renderToolComponent()}
+      {toolFaqComponents[tool.id] && (
+        <div className="mt-8">{toolFaqComponents[tool.id]}</div>
+      )}
     </ToolSkeleton>
   );
 } 
