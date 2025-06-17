@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getToolById, getAllToolIds, categories } from '../../components/constants';
 import ToolSkeleton from '../../components/ToolSkeleton';
 import JsonToCsvTool from '../../components/tools/JsonToCsvTool';
+import JwtDebuggerTool from '@/app/components/tools/JwtDebugger';
 
 interface Props {
   params: {
@@ -91,6 +92,8 @@ export default function ToolPage({ params }: Props) {
     switch (tool.id) {
       case 'json-to-csv':
         return <JsonToCsvTool />;
+      case 'jwt-debugger':
+        return <JwtDebuggerTool />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
