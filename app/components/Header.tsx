@@ -9,7 +9,6 @@ export default function Header() {
         <nav className="flex gap-4 text-sm">
           <a href="/" className="text-secondary hover:text-primary transition">Home</a>
           <a href="#tools" className="text-secondary hover:text-primary transition">Categories</a>
-          <a href="https://github.com/yourusername/tiny-tools" target="_blank" rel="noopener noreferrer" className="text-secondary hover:text-primary transition">GitHub</a>
         </nav>
       </div>
     </header>
