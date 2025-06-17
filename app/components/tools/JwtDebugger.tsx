@@ -11,6 +11,7 @@ export default function JwtDebuggerTool() {
   const [error, setError] = useState('');
   const [isValid, setIsValid] = useState<boolean | null>(null);
   const [expiryInfo, setExpiryInfo] = useState('');
+  const [copied, setCopied] = useState<null | 'header' | 'payload' | 'signature'>(null);
 
   // Try to decode JWT automatically when input changes
   useEffect(() => {
@@ -80,8 +81,10 @@ export default function JwtDebuggerTool() {
     setExpiryInfo('');
   };
 
-  const copyToClipboard = (text: string) => {
+  const copyToClipboard = (text: string, type: 'header' | 'payload' | 'signature') => {
     navigator.clipboard.writeText(text);
+    setCopied(type);
+    setTimeout(() => setCopied(null), 1000);
   };
 
   return (
@@ -133,12 +136,14 @@ export default function JwtDebuggerTool() {
               Header
             </label>
             {header && (
-              <button
-                onClick={() => copyToClipboard(header)}
-                className="text-xs text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
-              >
-                Copy
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => copyToClipboard(header, 'header')}
+                  className="text-xs text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
+                >
+                  {copied === 'header' ? 'Copied!' : 'Copy'}
+                </button>
+              </div>
             )}
           </div>
           <pre className="w-full h-30 p-3 border border-gray-300 dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white overflow-auto text-xs break-words">
@@ -153,12 +158,14 @@ export default function JwtDebuggerTool() {
               Payload
             </label>
             {payload && (
-              <button
-                onClick={() => copyToClipboard(payload)}
-                className="text-xs text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
-              >
-                Copy
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => copyToClipboard(payload, 'payload')}
+                  className="text-xs text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
+                >
+                  {copied === 'payload' ? 'Copied!' : 'Copy'}
+                </button>
+              </div>
             )}
           </div>
           <pre className="w-full h-30 p-3 border border-gray-300 dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white overflow-auto text-xs break-words">
@@ -174,12 +181,14 @@ export default function JwtDebuggerTool() {
             Signature
           </label>
           {signature && (
-            <button
-              onClick={() => copyToClipboard(signature)}
-              className="text-xs text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
-            >
-              Copy
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => copyToClipboard(signature, 'signature')}
+                className="text-xs text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
+              >
+                {copied === 'signature' ? 'Copied!' : 'Copy'}
+              </button>
+            </div>
           )}
         </div>
         <pre className="w-full h-24 p-3 border border-gray-300 dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white overflow-auto text-xs break-all">
