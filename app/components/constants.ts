@@ -83,7 +83,6 @@ export const tools: Tool[] = [
     icon: "🎲",
     category: "generators",
     link: "/tools/mock-api-generator",
-    comingSoon: true
   },
 
   // AI Tools
@@ -103,7 +102,6 @@ export const tools: Tool[] = [
     icon: "🤖",
     category: "ai-tools",
     link: "/tools/ai-code-assistant",
-    comingSoon: true
   },
 
   // Financial
