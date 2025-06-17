@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import { Base64 } from 'js-base64';
+import ToolFAQ from './ToolFAQ';
+import { getToolById } from '../constants';
 
 export default function JwtDebuggerTool() {
   const [jwtInput, setJwtInput] = useState('');
@@ -213,6 +215,9 @@ export default function JwtDebuggerTool() {
           </div>
         </div>
       )}
+
+      {/* FAQ Section */}
+      <ToolFAQ faqs={getToolById('jwt-debugger')?.faqs || []} />
     </div>
   );
 }
