@@ -85,20 +85,7 @@ export default function JwtDebuggerTool() {
   };
 
   return (
-    <div className="space-y-6 max-w-4xl mx-auto p-4">
-      {/* Tool Description */}
-      <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
-        <h3 className="font-medium text-blue-900 dark:text-blue-200 mb-2">
-          JWT Debugger Tool
-        </h3>
-        <ul className="text-sm text-blue-800 dark:text-blue-300 space-y-1">
-          <li>• Paste your JWT token to decode its contents</li>
-          <li>• View the header, payload, and signature separately</li>
-          <li>• Check token expiration status</li>
-          <li className="text-red-500 dark:text-red-400">Note: Signature verification requires server-side implementation</li>
-        </ul>
-      </div>
-
+    <div className="space-y-4 mx-auto pb-4">
       {/* Input Section */}
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
