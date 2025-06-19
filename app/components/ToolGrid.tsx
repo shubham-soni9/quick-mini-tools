@@ -111,7 +111,7 @@ export default function ToolsSection() {
                 </div>
               ) : (
                 <Link
-                  href={`/tools/${tool.id}`}
+                  href={`/${tool.id}`}
                   className="flex flex-col h-full p-4 sm:p-5"
                 >
                   {/* Status badges */}
