@@ -12,8 +12,8 @@ export default function Header() {
                 className="w-6 h-6" 
               />
             </div>
-            <span className="text-xl font-semibold text-gray-900 dark:text-white hidden sm:inline">
-              Tiny Tools
+            <span className="text-lg font-semibold text-gray-500 dark:text-white hidden sm:inline">
+              Quick Mini Tools
             </span>
           </a>
 
@@ -32,30 +32,6 @@ export default function Header() {
               Categories
             </a>
             <div className="hidden lg:flex items-center gap-0.5">
-              <a
-                href="#tools?category=converters"
-                className="px-2 py-1 rounded text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors font-medium text-xs lg:text-sm"
-              >
-                Converters
-              </a>
-              <a
-                href="#tools?category=generators"
-                className="px-2 py-1 rounded text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors font-medium text-xs lg:text-sm"
-              >
-                Generators
-              </a>
-              <a
-                href="#tools?category=ai-tools"
-                className="px-2 py-1 rounded text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors font-medium text-xs lg:text-sm"
-              >
-                AI Tools
-              </a>
-              <a
-                href="#tools?category=financial"
-                className="px-2 py-1 rounded text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors font-medium text-xs lg:text-sm"
-              >
-                Financial
-              </a>
               <a
                 href="#tools?category=development"
                 className="px-2 py-1 rounded text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors font-medium text-xs lg:text-sm"
