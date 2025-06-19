@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     siteName: "Tiny Tools",
     images: [
       {
-        url: "/favicon.ico",
+        url: "/home.svg",
         width: 64,
         height: 64,
         alt: "Tiny Tools Logo",
@@ -46,6 +46,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head>
+        <link rel="icon" href="/home.svg" type="image/svg+xml" />
+      </head>
       <body className="min-h-screen bg-background text-foreground antialiased">
         <div className="flex flex-col min-h-screen">
           <Header />

@@ -4,10 +4,10 @@ export default function Header() {
       <header>
         <div className="flex items-center justify-between h-16 px-4 sm:px-6">
           {/* Logo/Brand */}
-          <a href="/" className="flex items-center gap-2 group">
-            <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-blue-600 group-hover:bg-blue-700 transition-colors">
+          <a href="/" className="flex items-center gap-2 group">         
+             <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-gray-200 group-hover:bg-blue-700 transition-colors">
               <img 
-                src="/favicon.ico" 
+                src="/home.svg" 
                 alt="Tiny Tools Logo" 
                 className="w-6 h-6" 
               />
