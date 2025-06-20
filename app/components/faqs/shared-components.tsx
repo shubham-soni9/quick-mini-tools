@@ -1,6 +1,6 @@
 import React from "react";
 import type { 
-  FAQItem, 
+  FAQItem as FAQItemType, 
   CodeBlockProps, 
   InlineCodeProps, 
   FAQItemProps 
@@ -121,7 +121,7 @@ export const FAQContainer = ({
   faqData 
 }: { 
   title: string; 
-  faqData: FAQItem[] 
+  faqData: FAQItemType[] 
 }) => (
   <div className={FAQ_STYLES.container}>
     <div className={FAQ_STYLES.section}>
