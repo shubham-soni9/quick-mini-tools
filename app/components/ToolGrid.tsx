@@ -32,7 +32,7 @@ export default function ToolsSection() {
     .filter(tool => !tool.hidden);
 
   return (
-    <section id="tools" className="bg-gray-50 dark:bg-gray-900 scroll-mt-16">
+    <section id="tools" className="scroll-mt-16">
       <div className="container mx-auto px-4 sm:px-6">
         {/* Category Navigation - improved mobile scrolling */}
         <div className="mb-8 md:mb-12">

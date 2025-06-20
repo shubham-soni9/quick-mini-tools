@@ -2,7 +2,7 @@
 
 export default function HeroSection() {
   return (
-    <section className="bg-base-100 py-8 md:py-10">
+    <section className="py-8 md:py-10">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="flex flex-col items-center text-center">
           {/* Compact headline with inline metrics */}
