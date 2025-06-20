@@ -178,9 +178,9 @@ export default function JwtDebuggerTool() {
                   fontFamily: 'ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace'
                 }}
               />
-              <label className="label">
-                <span className="label-text-alt text-base-content/50">Paste your JWT token above to decode the header, payload, and signature</span>
-              </label>
+              <div className="mt-2 text-sm text-base-content/50 leading-relaxed">
+                <span className="block sm:inline">Paste your JWT token above to decode the header, payload, and signature</span>
+              </div>
             </div>
             
             {/* Error and Expiry Info */}
