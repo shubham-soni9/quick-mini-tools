@@ -126,7 +126,7 @@ export default async function ToolPage({ params }: Props) {
 
   // Map tool ids to FAQ components
   const toolFaqComponents: Record<string, React.ReactNode> = {
-    'jwt-debugger': <JwtDebuggerFAQ />,
+    'jwt-debugger-online': <JwtDebuggerFAQ />,
     // Add more mappings as you add more FAQ components
   };
 
