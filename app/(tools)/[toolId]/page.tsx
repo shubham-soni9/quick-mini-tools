@@ -6,6 +6,8 @@ import JsonToCsvTool from '../../components/tools/JsonToCsvTool';
 import JwtDebuggerTool from '@/app/components/tools/JwtDebugger';
 import dynamic from 'next/dynamic';
 import JwtDebuggerFAQ from '../../components/faqs/JwtDebuggerFAQ';
+import Base64Tool from '@/app/components/tools/Base64Tool';
+import Base64ToolFAQ from '@/app/components/faqs/Base64ToolFAQ';
 
 interface Props {
   params: Promise<{
@@ -51,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: `${tool.name} - Free Online Tool | Tiny Tools`,
       description: tool.description,
-      url: `https://yourdomain.com/tools/${tool.id}`,
+      url: `https://quickminitools.com/${tool.id}`,
       siteName: 'Tiny Tools',
       type: 'website',
     },
@@ -94,9 +96,9 @@ export default async function ToolPage({ params }: Props) {
   // Render the appropriate tool component
   const renderToolComponent = () => {
     switch (tool.id) {
-      case 'json-to-csv':
-        return <JsonToCsvTool />;
-      case 'jwt-debugger':
+      case 'base64-encoder-decoder-online':
+        return <Base64Tool />;
+      case 'jwt-debugger-online':
         return <JwtDebuggerTool />;
       default:
         // Default placeholder for tools that haven't been implemented yet
@@ -125,7 +127,8 @@ export default async function ToolPage({ params }: Props) {
 
   // Map tool ids to FAQ components
   const toolFaqComponents: Record<string, React.ReactNode> = {
-    'jwt-debugger': <JwtDebuggerFAQ />,
+    'jwt-debugger-online': <JwtDebuggerFAQ />,
+    'base64-encoder-decoder-online': <Base64ToolFAQ />,
     // Add more mappings as you add more FAQ components
   };
 

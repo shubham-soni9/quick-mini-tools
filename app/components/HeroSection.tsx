@@ -1,19 +1,19 @@
-+'use client';
+"use client";
 
 export default function HeroSection() {
   return (
-    <section className="bg-gray-50 dark:bg-gray-900 py-8 md:py-10">
+    <section className="py-8 md:py-10">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="flex flex-col items-center text-center">
           {/* Compact headline with inline metrics */}
           <div className="mb-4 flex flex-wrap justify-center items-baseline gap-x-6 gap-y-2">
-            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
-              <span className="text-blue-600">Essential Tools</span> for Modern Work
+            <h1 className="text-2xl sm:text-3xl font-bold text-primary">
+              <span className="text-primary">Essential Tools</span> for Modern Work
             </h1>
           </div>
           
           {/* Single-line description */}
-          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 max-w-2xl mx-auto leading-tight mb-4">
+          <p className="text-sm sm:text-base text-base-content/70 max-w-2xl mx-auto leading-tight mb-4">
             Free, fast online tools to simplify your workflow. AI utilities • Converters • No clutter
           </p>
           
@@ -21,7 +21,7 @@ export default function HeroSection() {
           <div className="flex flex-col sm:flex-row items-center gap-3">
             <div className="flex gap-2">
               <button
-                className="px-4 py-1.5 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors"
+                className="btn btn-success btn-sm"
                 onClick={() => {
                   const el = document.getElementById('tools');
                   if (el) {
@@ -31,11 +31,10 @@ export default function HeroSection() {
               >
                 Browse Tools
               </button>
-              <button className="px-4 py-1.5 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 text-sm font-medium rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors hidden">
+              <button className="btn btn-outline btn-sm hidden">
                 Learn More
               </button>
             </div>
-
           </div>
         </div>
       </div>
