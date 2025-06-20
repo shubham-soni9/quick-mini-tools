@@ -95,9 +95,9 @@ export default async function ToolPage({ params }: Props) {
   // Render the appropriate tool component
   const renderToolComponent = () => {
     switch (tool.id) {
-      case 'base64':
+      case 'base64-encoder-decoder-online':
         return <Base64Tool />;
-      case 'jwt-debugger':
+      case 'jwt-debugger-online':
         return <JwtDebuggerTool />;
       default:
         // Default placeholder for tools that haven't been implemented yet

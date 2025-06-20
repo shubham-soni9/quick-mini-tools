@@ -31,7 +31,7 @@ export const categories: Category[] = [
 
 export const tools: Tool[] = [
   {
-    id: "base64",
+    id: "base64-encoder-decoder-online",
     name: "Base64 Encoder/Decoder",
     description: "Encode and decode Base64 strings.",
     icon: "💻",
@@ -40,7 +40,7 @@ export const tools: Tool[] = [
     featured: true
   },
   {
-    id: "jwt-debugger",
+    id: "jwt-debugger-online",
     name: "JWT Debugger",
     description: "Inspect and debug JWT tokens.",
     icon: "💻",
