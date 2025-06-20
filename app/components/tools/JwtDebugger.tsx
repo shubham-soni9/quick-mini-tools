@@ -97,10 +97,16 @@ export default function JwtDebuggerTool() {
     setTimeout(() => setCopied(null), 1000);
   };
 
+  const loadSampleToken = () => {
+    // Sample JWT token that expires in 1 year from now
+    const sampleToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiZW1haWwiOiJqb2huLmRvZUBleGFtcGxlLmNvbSIsImlhdCI6MTczNTY4MDAwMCwiZXhwIjoxNzY3MjE2MDAwLCJpc3MiOiJodHRwczovL2V4YW1wbGUuY29tIiwiaWF0IjoxNzM1NjgwMDAwfQ.Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8";
+    setJwtInput(sampleToken);
+  };
+
   return (
-    <div className="space-y-6 mx-auto pb-4 max-w-7xl">
+    <div className="space-y-3 mx-auto max-w-7xl">
       {/* Main JWT Decoder Section */}
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
         {/* Input Section - Left Side */}
         <div className="card bg-base-100 shadow-xs h-fit">
           <div className="card-body space-y-4">
@@ -116,6 +122,15 @@ export default function JwtDebuggerTool() {
                 <p className="text-sm text-base-content/70 mt-1">Paste your JWT token to decode and analyze</p>
               </div>
               <div className="flex gap-2">
+                <button
+                  onClick={loadSampleToken}
+                  className="btn btn-ghost btn-sm gap-2 text-primary hover:text-primary-focus"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                  Sample
+                </button>
                 <button
                   onClick={() => copyToClipboard(jwtInput, 'header')}
                   disabled={!jwtInput.trim()}
@@ -147,7 +162,7 @@ export default function JwtDebuggerTool() {
                 value={jwtInput}
                 onChange={(e) => setJwtInput(e.target.value)}
                 placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
-                className="textarea textarea-bordered w-full h-36 font-mono text-sm bg-base-200/50 focus:bg-base-100 transition-colors duration-200 resize-none focus:outline-none focus:ring-2 focus:ring-primary/20"
+                className="textarea mt-1 textarea-bordered w-full h-30 font-mono text-sm bg-base-200/50 focus:bg-base-100 transition-colors duration-200 resize-none focus:outline-none focus:ring-2 focus:ring-primary/20"
                 style={{ 
                   fontFamily: 'ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace'
                 }}
@@ -159,28 +174,30 @@ export default function JwtDebuggerTool() {
             
             {/* Error and Expiry Info */}
             {error && (
-              <div className="alert alert-error shadow-lg border border-error/20">
-                <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+              <div className="flex items-center gap-2 p-3 bg-error/10 border border-error/20 rounded-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" className="stroke-error shrink-0 h-5 w-5" fill="none" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                <div>
-                  <h3 className="font-bold">Invalid JWT Token</h3>
-                  <div className="text-xs">{error}</div>
+                <div className="flex-1">
+                  <div className="text-sm font-medium text-error">Invalid JWT Token</div>
+                  <div className="text-xs text-error/80">{error}</div>
                 </div>
               </div>
             )}
             {expiryInfo && (
-              <div className={`alert shadow-lg border ${isValid ? 'alert-success border-success/20' : 'alert-error border-error/20'}`}>
-                <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+              <div className={`flex items-center gap-2 p-3 rounded-lg border ${isValid ? 'bg-success/10 border-success/20' : 'bg-error/10 border-error/20'}`}>
+                <svg xmlns="http://www.w3.org/2000/svg" className={`shrink-0 h-5 w-5 ${isValid ? 'stroke-success' : 'stroke-error'}`} fill="none" viewBox="0 0 24 24">
                   {isValid ? (
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                   ) : (
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
                   )}
                 </svg>
-                <div>
-                  <h3 className="font-bold">{isValid ? 'Token Valid' : 'Token Expired'}</h3>
-                  <div className="text-xs">{expiryInfo}</div>
+                <div className="flex-1">
+                  <div className={`text-sm font-medium ${isValid ? 'text-success' : 'text-error'}`}>
+                    {isValid ? 'Token Valid' : 'Token Expired'}
+                  </div>
+                  <div className={`text-xs ${isValid ? 'text-success/80' : 'text-error/80'}`}>{expiryInfo}</div>
                 </div>
               </div>
             )}
@@ -188,7 +205,7 @@ export default function JwtDebuggerTool() {
         </div>
 
         {/* Decoded Parts - Right Side */}
-        <div className="space-y-6">
+        <div className="space-y-3">
           {/* Header and Payload - Side by Side */}
           <div className="flex gap-2">
             {/* Header */}
@@ -302,13 +319,13 @@ export default function JwtDebuggerTool() {
         </div>
       </div>
 
-      {payload && (
-        <div className="card bg-base-100 shadow-md">
+    
+      <div className="card bg-base-100 shadow-xs">
           <div className="card-body">
             <h3 className="card-title text-base">
               Common JWT Claims
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
               <div className="flex items-center gap-2">
                 <kbd className="kbd kbd-sm">iss</kbd>
                 <span>Issuer (who created the token)</span>
@@ -340,7 +357,6 @@ export default function JwtDebuggerTool() {
             </div>
           </div>
         </div>
-      )}
 
       {/* FAQ Section */}
       <ToolFAQ faqs={getToolById('jwt-debugger')?.faqs || []} />
