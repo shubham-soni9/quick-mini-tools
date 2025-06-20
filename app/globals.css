@@ -243,6 +243,24 @@ body {
   }
 }
 
+/* Override DaisyUI button borders */
+.btn-outline {
+  border-width: 0.5px !important;
+  border-color: #e5e7eb !important;
+}
+
+.btn-outline:hover {
+  border-color: #d1d5db !important;
+}
+
+.dark .btn-outline {
+  border-color: #374151 !important;
+}
+
+.dark .btn-outline:hover {
+  border-color: #4b5563 !important;
+}
+
 .dark {
   --background: oklch(0.13 0.028 261.692);
   --foreground: oklch(0.985 0.002 247.839);
