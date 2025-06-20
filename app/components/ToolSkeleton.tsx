@@ -54,25 +54,27 @@ export default function ToolSkeleton({ tool, category, children }: ToolSkeletonP
         <div className="flex-1 min-w-0"> {/* min-w-0 prevents flex overflow */}
           <div className="mx-auto px-4 sm:px-6 py-6 w-full">
             {/* Tool Header - Consistent padding */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-5 mb-6">
-              <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-blue-100 dark:bg-blue-900/50 flex items-center justify-center text-2xl">
-                  {tool.icon}
-                </div>
-                <div>
-                  <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-1.5">
-                    {tool.name}
-                  </h1>
-                  <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 mb-2">
-                    {tool.description}
-                  </p>
-                  <div className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
-                    <span className="inline-flex items-center gap-1">
-                      {category?.icon && <span>{category.icon}</span>}
-                      {category?.name}
-                    </span>
+            <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-3 mb-4">
+              <div className="flex items-center justify-between gap-3 min-h-0">
+                <div className="flex items-center gap-3 min-h-0">
+                  <div className="flex-shrink-0 w-8 h-8 rounded-md bg-blue-100 dark:bg-blue-900/50 flex items-center justify-center text-lg">
+                    {tool.icon}
+                  </div>
+                  <div className="flex flex-col justify-center min-h-0">
+                    <h1 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white leading-tight mb-0.5">
+                      {tool.name}
+                    </h1>
+                    <p className="text-xs text-gray-600 dark:text-gray-400 leading-snug mb-0.5 truncate max-w-xs sm:max-w-sm">
+                      {tool.description}
+                    </p>
                   </div>
                 </div>
+                {category && (
+                  <div className="flex items-center text-xs text-gray-500 dark:text-gray-400 leading-tight ml-4 whitespace-nowrap">
+                    {category.icon && <span className="mr-1">{category.icon}</span>}
+                    <span>{category.name}</span>
+                  </div>
+                )}
               </div>
             </div>
 

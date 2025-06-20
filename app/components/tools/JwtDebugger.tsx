@@ -112,23 +112,6 @@ export default function JwtDebuggerTool() {
         )}
       </div>
 
-      {/* Controls */}
-      <div className="flex gap-2 justify-end">
-        <button
-          onClick={decodeJwt}
-          disabled={!jwtInput.trim()}
-          className="text-sm px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:bg-gray-200 disabled:text-gray-400 transition-colors"
-        >
-          Decode JWT
-        </button>
-        <button
-          onClick={clearAll}
-          className="text-sm px-4 py-2 bg-gray-100 text-gray-700 rounded hover:bg-gray-200 transition-colors"
-        >
-          Clear All
-        </button>
-      </div>
-
       {/* Output Sections */}
       <div className="flex flex-row gap-4">
         {/* Header */}
@@ -196,6 +179,23 @@ export default function JwtDebuggerTool() {
         <pre className="w-full h-24 p-3 border border-gray-300 dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white overflow-auto text-xs break-all">
           {signature || 'Signature will appear here...'}
         </pre>
+      </div>
+
+      {/* Controls - moved below signature */}
+      <div className="flex gap-2 justify-end mt-2">
+        <button
+          onClick={decodeJwt}
+          disabled={!jwtInput.trim()}
+          className="text-sm px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:bg-gray-200 disabled:text-gray-400 transition-colors"
+        >
+          Decode JWT
+        </button>
+        <button
+          onClick={clearAll}
+          className="text-sm px-4 py-2 bg-gray-100 text-gray-700 rounded hover:bg-gray-200 transition-colors"
+        >
+          Clear All
+        </button>
       </div>
 
       {/* Common JWT Claims Explanation */}
