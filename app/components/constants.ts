@@ -2,6 +2,7 @@ export interface Category {
   name: string;
   slug: string;
   icon?: string;
+  lightColor?: string; // Light background color for the category
 }
 
 export interface Tool {
@@ -18,8 +19,14 @@ export interface Tool {
 }
 
 export const categories: Category[] = [
-  { name: "All", slug: "all", icon: "🧰" },
-  { name: "Development", slug: "development", icon: "💻" },
+  { name: "All", slug: "all", icon: "🧰", lightColor: "bg-gray-50 dark:bg-gray-800" },
+  { name: "Development", slug: "development", icon: "💻", lightColor: "bg-blue-50 dark:bg-blue-900/20" },
+  // { name: "AI Tools", slug: "ai-tools", icon: "🤖", lightColor: "bg-purple-50 dark:bg-purple-900/20" },
+  // { name: "Financial", slug: "financial", icon: "💰", lightColor: "bg-green-50 dark:bg-green-900/20" },
+  // { name: "Text Tools", slug: "text-tools", icon: "📝", lightColor: "bg-orange-50 dark:bg-orange-900/20" },
+  // { name: "Image Tools", slug: "image-tools", icon: "🖼️", lightColor: "bg-pink-50 dark:bg-pink-900/20" },
+  // { name: "Data Tools", slug: "data-tools", icon: "📊", lightColor: "bg-indigo-50 dark:bg-indigo-900/20" },
+  // { name: "Network Tools", slug: "network-tools", icon: "🌐", lightColor: "bg-cyan-50 dark:bg-cyan-900/20" },
 ];
 
 export const tools: Tool[] = [
