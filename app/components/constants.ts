@@ -2,6 +2,7 @@ export interface Category {
   name: string;
   slug: string;
   icon?: string;
+  lightColor?: string; // Light background color for the category
 }
 
 export interface Tool {
@@ -18,129 +19,33 @@ export interface Tool {
 }
 
 export const categories: Category[] = [
-  { name: "All", slug: "all", icon: "🧰" },
-  { name: "Converters", slug: "converters", icon: "🔄" },
-  { name: "Generators", slug: "generators", icon: "🎲" },
-  { name: "AI Tools", slug: "ai-tools", icon: "🤖" },
-  { name: "Financial", slug: "financial", icon: "💰" },
-  { name: "Development", slug: "development", icon: "💻" },
-  { name: "Design", slug: "design", icon: "🎨" },
-  { name: "Data", slug: "data", icon: "📊" },
-  { name: "Productivity", slug: "productivity", icon: "⚡" },
-  { name: "Text", slug: "text", icon: "📝" },
+  { name: "All", slug: "all", icon: "🧰", lightColor: "bg-gray-50 dark:bg-gray-800" },
+  { name: "Development", slug: "development", icon: "💻", lightColor: "bg-blue-50 dark:bg-blue-900/20" },
+  // { name: "AI Tools", slug: "ai-tools", icon: "🤖", lightColor: "bg-purple-50 dark:bg-purple-900/20" },
+  // { name: "Financial", slug: "financial", icon: "💰", lightColor: "bg-green-50 dark:bg-green-900/20" },
+  // { name: "Text Tools", slug: "text-tools", icon: "📝", lightColor: "bg-orange-50 dark:bg-orange-900/20" },
+  // { name: "Image Tools", slug: "image-tools", icon: "🖼️", lightColor: "bg-pink-50 dark:bg-pink-900/20" },
+  // { name: "Data Tools", slug: "data-tools", icon: "📊", lightColor: "bg-indigo-50 dark:bg-indigo-900/20" },
+  // { name: "Network Tools", slug: "network-tools", icon: "🌐", lightColor: "bg-cyan-50 dark:bg-cyan-900/20" },
 ];
 
 export const tools: Tool[] = [
-  // Converters
   {
-    id: "json-to-csv",
-    name: "JSON to CSV",
-    description: "Convert JSON data to CSV format instantly.",
-    icon: "📄",
-    category: "converters",
-    link: "/tools/json-to-csv",
-    featured: true
-  },
-  {
-    id: "csv-to-json",
-    name: "CSV to JSON",
-    description: "Convert CSV files to JSON format.",
-    icon: "📄",
-    category: "converters",
-    link: "/tools/csv-to-json"
-  },
-  {
-    id: "xml-to-json",
-    name: "XML to JSON",
-    description: "Convert XML data to JSON format.",
-    icon: "📄",
-    category: "converters",
-    link: "/tools/xml-to-json",
-    hidden: true
-  },
-
-  // Generators
-  {
-    id: "random-json-generator",
-    name: "Random JSON Generator",
-    description: "Generate random JSON data for testing.",
-    icon: "🎲",
-    category: "generators",
-    link: "/tools/random-json-generator",
-    featured: true
-  },
-  {
-    id: "random-csv-generator",
-    name: "Random CSV Generator",
-    description: "Create random CSV files for your needs.",
-    icon: "🎲",
-    category: "generators",
-    link: "/tools/random-csv-generator"
-  },
-  {
-    id: "mock-api-generator",
-    name: "Mock API Generator",
-    description: "Generate mock API endpoints instantly.",
-    icon: "🎲",
-    category: "generators",
-    link: "/tools/mock-api-generator",
-  },
-
-  // AI Tools
-  {
-    id: "ai-text-to-image",
-    name: "AI Text to Image",
-    description: "Generate images from text using AI.",
-    icon: "🤖",
-    category: "ai-tools",
-    link: "/tools/ai-text-to-image",
-    featured: true
-  },
-  {
-    id: "ai-code-assistant",
-    name: "AI Code Assistant",
-    description: "Get AI-powered code suggestions.",
-    icon: "🤖",
-    category: "ai-tools",
-    link: "/tools/ai-code-assistant",
-  },
-
-  // Financial
-  {
-    id: "loan-calculator",
-    name: "Loan Calculator",
-    description: "Calculate your loan payments easily.",
-    icon: "💰",
-    category: "financial",
-    link: "/tools/loan-calculator"
-  },
-  {
-    id: "currency-converter",
-    name: "Currency Converter",
-    description: "Convert between world currencies.",
-    icon: "💰",
-    category: "financial",
-    link: "/tools/currency-converter",
-    hidden: true
-  },
-
-  // Development
-  {
-    id: "base64",
+    id: "base64-encoder-decoder-online",
     name: "Base64 Encoder/Decoder",
     description: "Encode and decode Base64 strings.",
     icon: "💻",
     category: "development",
-    link: "/tools/base64",
+    link: "/base64",
     featured: true
   },
   {
-    id: "jwt-debugger",
+    id: "jwt-debugger-online",
     name: "JWT Debugger",
     description: "Inspect and debug JWT tokens.",
     icon: "💻",
     category: "development",
-    link: "/tools/jwt-debugger"
+    link: "/jwt-debugger"
   },
 
   // More tools can be added following the same pattern

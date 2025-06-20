@@ -4,16 +4,16 @@ export default function Header() {
       <header>
         <div className="flex items-center justify-between h-16 px-4 sm:px-6">
           {/* Logo/Brand */}
-          <a href="/" className="flex items-center gap-2 group">
-            <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-blue-600 group-hover:bg-blue-700 transition-colors">
+          <a href="/" className="flex items-center gap-2 group">         
+             <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-gray-200 group-hover:bg-gray-300 transition-colors">
               <img 
-                src="/favicon.ico" 
+                src="/home.svg" 
                 alt="Tiny Tools Logo" 
                 className="w-6 h-6" 
               />
             </div>
-            <span className="text-xl font-semibold text-gray-900 dark:text-white hidden sm:inline">
-              Tiny Tools
+            <span className="text-lg font-semibold text-gray-500 dark:text-white hidden sm:inline">
+              Quick Mini Tools
             </span>
           </a>
 
@@ -26,38 +26,14 @@ export default function Header() {
               Home
             </a>
             <a
-              href="#tools"
+              href="/#tools"
               className="px-3 py-1.5 rounded-md text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors font-medium text-sm sm:text-base"
             >
               Categories
             </a>
             <div className="hidden lg:flex items-center gap-0.5">
               <a
-                href="#tools?category=converters"
-                className="px-2 py-1 rounded text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors font-medium text-xs lg:text-sm"
-              >
-                Converters
-              </a>
-              <a
-                href="#tools?category=generators"
-                className="px-2 py-1 rounded text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors font-medium text-xs lg:text-sm"
-              >
-                Generators
-              </a>
-              <a
-                href="#tools?category=ai-tools"
-                className="px-2 py-1 rounded text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors font-medium text-xs lg:text-sm"
-              >
-                AI Tools
-              </a>
-              <a
-                href="#tools?category=financial"
-                className="px-2 py-1 rounded text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors font-medium text-xs lg:text-sm"
-              >
-                Financial
-              </a>
-              <a
-                href="#tools?category=development"
+                href="/#tools?category=development"
                 className="px-2 py-1 rounded text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors font-medium text-xs lg:text-sm"
               >
                 Development

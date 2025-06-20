@@ -24,11 +24,11 @@ export const metadata: Metadata = {
     title: "Tiny Tools - Free Online Tools, Converters, Calculators & More",
     description:
       "A growing collection of free, fast, and easy-to-use online tools, converters, calculators, and generators. Organized by category for productivity, AI, finance, and more.",
-    url: "https://yourdomain.com/",
+    url: "https://quickminitools.com",
     siteName: "Tiny Tools",
     images: [
       {
-        url: "/favicon.ico",
+        url: "/home.svg",
         width: 64,
         height: 64,
         alt: "Tiny Tools Logo",
@@ -45,11 +45,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="corporate">
+      <head>
+        <link rel="icon" href="/home.svg" type="image/svg+xml" />
+      </head>
       <body className="min-h-screen bg-background text-foreground antialiased">
         <div className="flex flex-col min-h-screen">
           <Header />
-          {children}
+          <main className="flex-1 flex flex-col">
+            {children}
+          </main>
           <Footer />
         </div>
       </body>

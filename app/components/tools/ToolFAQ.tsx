@@ -3,9 +3,9 @@ import React from "react";
 export default function ToolFAQ({ faqs }: { faqs: { question: string; answer: string }[] }) {
   if (!faqs?.length) return null;
   return (
-    <section className="mt-8" aria-labelledby="tool-faq-heading">
+    <section className="mt-3" aria-labelledby="tool-faq-heading">
       <h2 id="tool-faq-heading" className="text-xl font-bold mb-4">Frequently Asked Questions</h2>
-      <dl className="space-y-6">
+      <dl className="space-y-3">
         {faqs.map((faq, idx) => (
           <div key={idx}>
             <dt className="font-semibold text-gray-900 dark:text-white text-base mb-1">

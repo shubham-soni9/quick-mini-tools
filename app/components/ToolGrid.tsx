@@ -32,10 +32,10 @@ export default function ToolsSection() {
     .filter(tool => !tool.hidden);
 
   return (
-    <section id="tools" className="bg-gray-50 dark:bg-gray-900 scroll-mt-16">
+    <section id="tools" className="scroll-mt-16">
       <div className="container mx-auto px-4 sm:px-6">
         {/* Category Navigation - improved mobile scrolling */}
-        <div className="mb-8 md:mb-12">
+        <div className="mb-2">
           <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4 sm:mb-6">Browse Tools</h2>
           <div className="relative">
             <div className="flex space-x-2 pb-3 overflow-x-auto scrollbar-hide">
@@ -43,10 +43,10 @@ export default function ToolsSection() {
                 <button
                   key={cat.slug}
                   onClick={() => setActiveCategory(cat.slug)}
-                  className={`flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-colors ${
+                  className={`btn btn-sm ${
                     activeCategory === cat.slug
-                      ? "bg-blue-600 text-white shadow-sm"
-                      : "bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
+                      ? "btn-primary btn-success"
+                      : "btn-soft btn-primary"
                   }`}
                 >
                   {cat.icon && <span className="text-sm">{cat.icon}</span>}
@@ -57,108 +57,53 @@ export default function ToolsSection() {
           </div>
         </div>
 
-        {/* Enhanced Grid - responsive columns with better card sizing */}
-        <div className="grid grid-cols-2 gap-4">
-          {filteredTools.map((tool) => (
-            <div
-              key={tool.link}
-              className={`relative flex flex-col h-full border rounded-xl transition-all ${
-                tool.hidden 
-                  ? 'border-red-200 dark:border-red-900/50 bg-red-50/30 dark:bg-red-900/10' 
-                  : tool.comingSoon 
-                    ? 'border-yellow-200 dark:border-yellow-900/50 bg-yellow-50/30 dark:bg-yellow-900/10'
-                    : 'border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-400 bg-white dark:bg-gray-800 hover:shadow-md'
-              }`}
-            >
-              {tool.comingSoon ? (
-                <div className="flex flex-col h-full p-4 sm:p-5 cursor-not-allowed">
-                  {/* Status badges */}
-                  <div className="flex justify-between items-start mb-2">
-                    <span className={`inline-flex items-center px-2 py-1 rounded text-[0.65rem] sm:text-xs font-medium ${
-                      tool.category === 'ai-tools' ? 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300' :
-                      tool.category === 'financial' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300' :
-                      'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300'
-                    }`}>
-                      {categories.find(c => c.slug === tool.category)?.name}
-                    </span>
-                  </div>
-
-                  {/* Tool content */}
-                  <div className="flex-grow">
-                    <div className="flex items-center gap-3 mb-3">
-                      <div className={`flex-shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-lg ${
-                        tool.comingSoon ? 'bg-yellow-100 dark:bg-yellow-900/50 text-yellow-600' :
-                        tool.hidden ? 'bg-red-100 dark:bg-red-900/50 text-red-600' :
-                        'bg-blue-100 dark:bg-blue-900/50 text-blue-600'
-                      }`}>
-                        {tool.icon}
+        {/* Enhanced Grid - responsive columns with DaisyUI cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+          {filteredTools.map((tool) => {
+            const category = categories.find(c => c.slug === tool.category);
+            const lightColor = category?.lightColor || "bg-gray-50 dark:bg-gray-800";
+            
+            return (
+              <div key={tool.link} className="h-full">
+                <Link href={`/${tool.id}`} className="block h-full">
+                  <div className={`card h-full duration-200 ${lightColor}`}>
+                    <div className="card-body p-3 sm:p-4">
+                      {/* Tool content */}
+                      <div className="flex-grow">
+                        <div className="flex items-center gap-3 mb-3">
+                          <div className="flex-shrink-0">
+                            <div className="w-6 h-6
+                             flex items-center justify-center">
+                              <span className="text-lg text-primary">{tool.icon}</span>
+                            </div>
+                          </div>
+                          <h3 className="card-title text-sm line-clamp-2">
+                            {tool.name}
+                          </h3>
+                        </div>
+                        <p className="text-xs text-base-content/70 line-clamp-2">
+                          {tool.description}
+                        </p>
                       </div>
-                      <h3 className="text-sm sm:text-base font-semibold text-gray-900 dark:text-white line-clamp-2">
-                        {tool.name}
-                      </h3>
                     </div>
-                    <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 line-clamp-3">
-                      {tool.description}
-                    </p>
-                  </div>
-
-                  {/* Coming soon footer */}
-                  <div className="mt-3 pt-2 border-t border-yellow-200 dark:border-yellow-800">
-                    <span className="text-xs text-yellow-600 dark:text-yellow-400">
-                      Coming in next update
-                    </span>
-                  </div>
-                </div>
-              ) : (
-                <Link
-                  href={`/tools/${tool.id}`}
-                  className="flex flex-col h-full p-4 sm:p-5"
-                >
-                  {/* Status badges */}
-                  <div className="flex justify-between items-start mb-2">
-                    <span className={`inline-flex items-center px-2 py-1 rounded text-[0.65rem] sm:text-xs font-medium ${
-                      tool.category === 'ai-tools' ? 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300' :
-                      tool.category === 'financial' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300' :
-                      'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300'
-                    }`}>
-                      {categories.find(c => c.slug === tool.category)?.name}
-                    </span>
-                  </div>
-
-                  {/* Tool content */}
-                  <div className="flex-grow">
-                    <div className="flex items-center gap-3 mb-3">
-                      <div className={`flex-shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-lg ${
-                        tool.hidden ? 'bg-red-100 dark:bg-red-900/50 text-red-600' :
-                        'bg-blue-100 dark:bg-blue-900/50 text-blue-600'
-                      }`}>
-                        {tool.icon}
-                      </div>
-                      <h3 className="text-sm sm:text-base font-semibold text-gray-900 dark:text-white line-clamp-2">
-                        {tool.name}
-                      </h3>
-                    </div>
-                    <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 line-clamp-3">
-                      {tool.description}
-                    </p>
                   </div>
                 </Link>
-              )}
-            </div>
-          ))}
+              </div>
+            );
+          })}
         </div>
 
         {filteredTools.length === 0 && (
           <div className="text-center py-10 sm:py-12">
-            <div className="mx-auto w-16 h-16 sm:w-20 sm:h-20 mb-4 text-gray-400 dark:text-gray-500">
+            <div className="mx-auto w-16 h-16 sm:w-20 sm:h-20 mb-4 text-base-content/40">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
-            <h3 className="text-lg sm:text-xl font-medium text-gray-900 dark:text-white mb-1">
+            <h3 className="text-lg sm:text-xl font-medium text-base-content mb-1">
               No tools found
             </h3>
-            <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 max-w-md mx-auto">
+            <p className="text-sm sm:text-base text-base-content/70 max-w-md mx-auto">
               No available tools in this category.
             </p>
           </div>
