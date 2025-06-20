@@ -45,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-theme="light">
+    <html lang="en" data-theme="corporate">
       <head>
         <link rel="icon" href="/home.svg" type="image/svg+xml" />
       </head>

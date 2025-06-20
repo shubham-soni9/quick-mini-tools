@@ -21,7 +21,7 @@ export default function HeroSection() {
           <div className="flex flex-col sm:flex-row items-center gap-3">
             <div className="flex gap-2">
               <button
-                className="btn btn-primary btn-sm"
+                className="btn btn-success btn-sm"
                 onClick={() => {
                   const el = document.getElementById('tools');
                   if (el) {

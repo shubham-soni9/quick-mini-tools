@@ -45,8 +45,8 @@ export default function ToolsSection() {
                   onClick={() => setActiveCategory(cat.slug)}
                   className={`btn btn-sm ${
                     activeCategory === cat.slug
-                      ? "btn-primary"
-                      : "btn-outline"
+                      ? "btn-soft btn-success"
+                      : "btn-outline btn-primary"
                   }`}
                 >
                   {cat.icon && <span className="text-sm">{cat.icon}</span>}
