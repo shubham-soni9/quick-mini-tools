@@ -19,6 +19,14 @@ export default function JwtDebuggerTool() {
   useEffect(() => {
     if (jwtInput.trim()) {
       decodeJwt();
+    } else {
+      // Clear all states when input is empty
+      setError('');
+      setIsValid(null);
+      setExpiryInfo('');
+      setHeader('');
+      setPayload('');
+      setSignature('');
     }
   }, [jwtInput]);
 
