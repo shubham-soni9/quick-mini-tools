@@ -5,7 +5,7 @@ export default function Header() {
         <div className="flex items-center justify-between h-16 px-4 sm:px-6">
           {/* Logo/Brand */}
           <a href="/" className="flex items-center gap-2 group">         
-             <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-gray-200 group-hover:bg-blue-700 transition-colors">
+             <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-gray-200 group-hover:bg-gray-300 transition-colors">
               <img 
                 src="/home.svg" 
                 alt="Tiny Tools Logo" 
