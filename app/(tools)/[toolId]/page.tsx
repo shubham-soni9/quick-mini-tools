@@ -7,6 +7,7 @@ import JwtDebuggerTool from '@/app/components/tools/JwtDebugger';
 import dynamic from 'next/dynamic';
 import JwtDebuggerFAQ from '../../components/faqs/JwtDebuggerFAQ';
 import Base64Tool from '@/app/components/tools/Base64Tool';
+import Base64ToolFAQ from '@/app/components/faqs/Base64ToolFAQ';
 
 interface Props {
   params: Promise<{
@@ -127,6 +128,7 @@ export default async function ToolPage({ params }: Props) {
   // Map tool ids to FAQ components
   const toolFaqComponents: Record<string, React.ReactNode> = {
     'jwt-debugger-online': <JwtDebuggerFAQ />,
+    'base64-encoder-decoder-online': <Base64ToolFAQ />,
     // Add more mappings as you add more FAQ components
   };
 
