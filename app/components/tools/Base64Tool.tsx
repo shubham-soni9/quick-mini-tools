@@ -110,9 +110,6 @@ export default function Base64Tool() {
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex-1 min-w-[200px]">
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-              Sample Presets
-            </label>
             <select
               value={preset}
               onChange={(e) => setPreset(e.target.value)}
