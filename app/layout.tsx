@@ -52,7 +52,9 @@ export default function RootLayout({
       <body className="min-h-screen bg-background text-foreground antialiased">
         <div className="flex flex-col min-h-screen">
           <Header />
-          {children}
+          <main className="flex-1 flex flex-col">
+            {children}
+          </main>
           <Footer />
         </div>
       </body>
