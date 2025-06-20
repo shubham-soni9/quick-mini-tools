@@ -43,10 +43,10 @@ export default function ToolsSection() {
                 <button
                   key={cat.slug}
                   onClick={() => setActiveCategory(cat.slug)}
-                  className={`flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-colors ${
+                  className={`btn btn-sm ${
                     activeCategory === cat.slug
-                      ? "bg-blue-600 text-white shadow-sm"
-                      : "bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
+                      ? "btn-primary"
+                      : "btn-outline"
                   }`}
                 >
                   {cat.icon && <span className="text-sm">{cat.icon}</span>}
@@ -57,90 +57,84 @@ export default function ToolsSection() {
           </div>
         </div>
 
-        {/* Enhanced Grid - responsive columns with better card sizing */}
-        <div className="grid grid-cols-2 gap-4">
+        {/* Enhanced Grid - responsive columns with DaisyUI cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {filteredTools.map((tool) => (
-            <div
-              key={tool.link}
-              className={`relative flex flex-col h-full border rounded-xl transition-all ${
-                tool.hidden 
-                  ? 'border-red-200 dark:border-red-900/50 bg-red-50/30 dark:bg-red-900/10' 
-                  : tool.comingSoon 
-                    ? 'border-yellow-200 dark:border-yellow-900/50 bg-yellow-50/30 dark:bg-yellow-900/10'
-                    : 'border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-400 bg-white dark:bg-gray-800 hover:shadow-md'
-              }`}
-            >
+            <div key={tool.link} className="h-full">
               {tool.comingSoon ? (
-                <div className="flex flex-col h-full p-4 sm:p-5 cursor-not-allowed">
-                  {/* Status badges */}
-                  <div className="flex justify-between items-start mb-2">
-                    <span className={`inline-flex items-center px-2 py-1 rounded text-[0.65rem] sm:text-xs font-medium ${
-                      tool.category === 'ai-tools' ? 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300' :
-                      tool.category === 'financial' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300' :
-                      'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300'
-                    }`}>
-                      {categories.find(c => c.slug === tool.category)?.name}
-                    </span>
-                  </div>
-
-                  {/* Tool content */}
-                  <div className="flex-grow">
-                    <div className="flex items-center gap-3 mb-3">
-                      <div className={`flex-shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-lg ${
-                        tool.comingSoon ? 'bg-yellow-100 dark:bg-yellow-900/50 text-yellow-600' :
-                        tool.hidden ? 'bg-red-100 dark:bg-red-900/50 text-red-600' :
-                        'bg-blue-100 dark:bg-blue-900/50 text-blue-600'
+                <div className="card h-full bg-base-100 shadow-sm border border-warning/20">
+                  <div className="card-body p-3 sm:p-4">
+                    {/* Status badges */}
+                    <div className="flex justify-between items-start mb-2">
+                      <div className={`badge badge-sm ${
+                        tool.category === 'ai-tools' ? 'badge-primary' :
+                        tool.category === 'financial' ? 'badge-success' :
+                        'badge-neutral'
                       }`}>
-                        {tool.icon}
+                        {categories.find(c => c.slug === tool.category)?.name}
                       </div>
-                      <h3 className="text-sm sm:text-base font-semibold text-gray-900 dark:text-white line-clamp-2">
-                        {tool.name}
-                      </h3>
                     </div>
-                    <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 line-clamp-3">
-                      {tool.description}
-                    </p>
-                  </div>
 
-                  {/* Coming soon footer */}
-                  <div className="mt-3 pt-2 border-t border-yellow-200 dark:border-yellow-800">
-                    <span className="text-xs text-yellow-600 dark:text-yellow-400">
-                      Coming in next update
-                    </span>
+                    {/* Tool content */}
+                    <div className="flex-grow">
+                      <div className="flex items-center gap-2 mb-2">
+                        <div className="avatar placeholder">
+                          <div className="bg-warning/20 text-warning rounded-lg w-7 h-7 sm:w-8 sm:h-8">
+                            <span className="text-sm">{tool.icon}</span>
+                          </div>
+                        </div>
+                        <h3 className="card-title text-sm line-clamp-2">
+                          {tool.name}
+                        </h3>
+                      </div>
+                      <p className="text-xs text-base-content/70 line-clamp-2">
+                        {tool.description}
+                      </p>
+                    </div>
+
+                    {/* Coming soon footer */}
+                    <div className="card-actions justify-end mt-2 pt-2 border-t border-warning/20">
+                      <div className="badge badge-warning badge-sm gap-1">
+                        <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
+                        </svg>
+                        Coming soon
+                      </div>
+                    </div>
                   </div>
                 </div>
               ) : (
-                <Link
-                  href={`/${tool.id}`}
-                  className="flex flex-col h-full p-4 sm:p-5"
-                >
-                  {/* Status badges */}
-                  <div className="flex justify-between items-start mb-2">
-                    <span className={`inline-flex items-center px-2 py-1 rounded text-[0.65rem] sm:text-xs font-medium ${
-                      tool.category === 'ai-tools' ? 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300' :
-                      tool.category === 'financial' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300' :
-                      'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300'
-                    }`}>
-                      {categories.find(c => c.slug === tool.category)?.name}
-                    </span>
-                  </div>
-
-                  {/* Tool content */}
-                  <div className="flex-grow">
-                    <div className="flex items-center gap-3 mb-3">
-                      <div className={`flex-shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-lg ${
-                        tool.hidden ? 'bg-red-100 dark:bg-red-900/50 text-red-600' :
-                        'bg-blue-100 dark:bg-blue-900/50 text-blue-600'
-                      }`}>
-                        {tool.icon}
+                <Link href={`/${tool.id}`} className="block h-full">
+                  <div className="card h-full bg-base-100 shadow-sm hover:shadow-md transition-shadow duration-200 hover:border-primary/30">
+                    <div className="card-body p-3 sm:p-4">
+                      {/* Status badges */}
+                      <div className="flex justify-between items-start mb-2">
+                        <div className={`badge badge-sm ${
+                          tool.category === 'ai-tools' ? 'badge-primary' :
+                          tool.category === 'financial' ? 'badge-success' :
+                          'badge-neutral'
+                        }`}>
+                          {categories.find(c => c.slug === tool.category)?.name}
+                        </div>
                       </div>
-                      <h3 className="text-sm sm:text-base font-semibold text-gray-900 dark:text-white line-clamp-2">
-                        {tool.name}
-                      </h3>
+
+                      {/* Tool content */}
+                      <div className="flex-grow">
+                        <div className="flex items-center gap-2 mb-2">
+                          <div className="avatar placeholder">
+                            <div className="bg-primary/20 text-primary rounded-lg w-7 h-7 sm:w-8 sm:h-8">
+                              <span className="text-sm">{tool.icon}</span>
+                            </div>
+                          </div>
+                          <h3 className="card-title text-sm line-clamp-2">
+                            {tool.name}
+                          </h3>
+                        </div>
+                        <p className="text-xs text-base-content/70 line-clamp-2">
+                          {tool.description}
+                        </p>
+                      </div>
                     </div>
-                    <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 line-clamp-3">
-                      {tool.description}
-                    </p>
                   </div>
                 </Link>
               )}
@@ -150,15 +144,15 @@ export default function ToolsSection() {
 
         {filteredTools.length === 0 && (
           <div className="text-center py-10 sm:py-12">
-            <div className="mx-auto w-16 h-16 sm:w-20 sm:h-20 mb-4 text-gray-400 dark:text-gray-500">
+            <div className="mx-auto w-16 h-16 sm:w-20 sm:h-20 mb-4 text-base-content/40">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
-            <h3 className="text-lg sm:text-xl font-medium text-gray-900 dark:text-white mb-1">
+            <h3 className="text-lg sm:text-xl font-medium text-base-content mb-1">
               No tools found
             </h3>
-            <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 max-w-md mx-auto">
+            <p className="text-sm sm:text-base text-base-content/70 max-w-md mx-auto">
               No available tools in this category.
             </p>
           </div>
