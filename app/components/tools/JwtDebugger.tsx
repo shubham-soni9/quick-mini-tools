@@ -147,79 +147,82 @@ export default function JwtDebuggerTool() {
 
         {/* Decoded Parts - Right Side */}
         <div className="space-y-6">
-          {/* Header */}
-          <div className="card bg-base-100 shadow-xs">
-            <div className="card-body">
-              <div className="flex justify-between items-center">
-                <h3 className="card-title text-base">Header</h3>
-                {header && (
-                  <button
-                    onClick={() => copyToClipboard(header, 'header')}
-                    className="btn btn-ghost btn-sm"
-                  >
-                    {copied === 'header' ? (
-                      <>
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                        </svg>
-                        Copied!
-                      </>
-                    ) : (
-                      <>
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                        </svg>
-                        Copy
-                      </>
-                    )}
-                  </button>
-                )}
-              </div>
-              <div className="bg-black text-white p-4 rounded-lg font-mono">
-                <pre className="text-xs">
-                  <code>{header || 'Header will appear here...'}</code>
-                </pre>
-              </div>
-            </div>
-          </div>
-
-          {/* Payload */}
-          <div className="card bg-base-100 shadow-xs">
-            <div className="card-body">
-              <div className="flex justify-between items-center">
-                <h3 className="card-title text-base">Payload</h3>
-                {payload && (
-                  <button
-                    onClick={() => copyToClipboard(payload, 'payload')}
-                    className="btn btn-ghost btn-sm"
-                  >
-                    {copied === 'payload' ? (
-                      <>
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                        </svg>
-                        Copied!
-                      </>
-                    ) : (
-                      <>
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                        </svg>
-                        Copy
-                      </>
-                    )}
-                  </button>
-                )}
-              </div>
-              <div className="bg-black text-white p-4 rounded-lg font-mono">
-                <pre className="text-xs">
-                  <code>{payload || 'Payload will appear here...'}</code>
-                </pre>
+          {/* Header and Payload - Side by Side */}
+          <div className="flex gap-2">
+            {/* Header */}
+            <div className="card bg-base-100 w-1/2 shadow-xs">
+              <div className="card-body">
+                <div className="flex justify-between items-center">
+                  <h3 className="card-title text-base">Header</h3>
+                  {header && (
+                    <button
+                      onClick={() => copyToClipboard(header, 'header')}
+                      className="btn btn-ghost btn-sm"
+                    >
+                      {copied === 'header' ? (
+                        <>
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                          </svg>
+                          Copied!
+                        </>
+                      ) : (
+                        <>
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                          </svg>
+                          Copy
+                        </>
+                      )}
+                    </button>
+                  )}
+                </div>
+                <div className="bg-black text-white p-4 rounded-lg font-mono">
+                  <pre className="text-xs">
+                    <code>{header || 'Header will appear here...'}</code>
+                  </pre>
+                </div>
               </div>
             </div>
+
+            <div className="card bg-base-100 w-1/2 shadow-xs">
+              <div className="card-body">
+                <div className="flex justify-between items-center">
+                  <h3 className="card-title text-base">Payload</h3>
+                  {payload && (
+                    <button
+                      onClick={() => copyToClipboard(payload, 'payload')}
+                      className="btn btn-ghost btn-sm"
+                    >
+                      {copied === 'payload' ? (
+                        <>
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                          </svg>
+                          Copied!
+                        </>
+                      ) : (
+                        <>
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                          </svg>
+                          Copy
+                        </>
+                      )}
+                    </button>
+                  )}
+                </div>
+                <div className="bg-black text-white p-4 rounded-lg font-mono">
+                  <pre className="text-xs">
+                    <code>{payload || 'Payload will appear here...'}</code>
+                  </pre>
+                </div>
+              </div>
+            </div>
+           
           </div>
 
-          {/* Signature */}
+          {/* Signature - Full Width Below */}
           <div className="card bg-base-100 shadow-xs">
             <div className="card-body">
               <div className="flex justify-between items-center">
