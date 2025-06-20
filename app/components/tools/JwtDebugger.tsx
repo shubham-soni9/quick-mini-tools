@@ -121,59 +121,46 @@ export default function JwtDebuggerTool() {
                 </h2>
                 <p className="text-sm text-base-content/70 mt-1">Paste your JWT token to decode and analyze</p>
               </div>
-              <div className="flex gap-2">
-              <button
-  onClick={loadSampleToken}
-  className="btn btn-ghost btn-sm gap-2 text-primary hover:text-primary-focus flex"
->
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    className="h-4 w-4"
-    fill="none"
-    viewBox="0 0 24 24"
-    stroke="currentColor"
-  >
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={2}
-      d="M13 10V3L4 14h7v7l9-11h-7z"
-    />
-  </svg>
-  <span className="hidden md:inline">Sample</span>
-</button>
-
+              <div className="flex flex-wrap gap-1 sm:gap-2 min-w-0">
+                <button
+                  onClick={loadSampleToken}
+                  className="btn btn-ghost btn-sm gap-1 sm:gap-2 text-primary hover:text-primary-focus hidden md:flex"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                  <span className="hidden lg:inline">Sample</span>
+                </button>
                 <button
                   onClick={() => copyToClipboard(jwtInput, 'header')}
                   disabled={!jwtInput.trim()}
-                  className="btn btn-primary btn-sm gap-2 shadow-sm hover:shadow-md transition-all duration-200"
+                  className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                   </svg>
-                  Copy
+                  <span className="hidden sm:inline">Copy</span>
                 </button>
-             <button
-  onClick={clearAll}
-  className="btn btn-outline btn-sm gap-2 shadow-sm hover:shadow-md transition-all duration-200"
->
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    className="h-4 w-4"
-    fill="none"
-    viewBox="0 0 24 24"
-    stroke="currentColor"
-  >
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={2}
-      d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-    />
-  </svg>
-  <span className="hidden sm:inline">Clear</span>
-</button>
-
+                <button
+                  onClick={clearAll}
+                  className="btn btn-outline btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="h-4 w-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                    />
+                  </svg>
+                  <span className="hidden sm:inline">Clear</span>
+                </button>
               </div>
             </div>
             
