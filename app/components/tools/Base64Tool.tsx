@@ -105,28 +105,7 @@ export default function Base64Tool() {
   }, [operation]);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
-      {/* Header */}
-      <div className="text-center">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Base64 Encoder/Decoder</h1>
-        <p className="mt-2 text-gray-600 dark:text-gray-400">
-          Convert text to Base64 or decode Base64 back to text
-        </p>
-      </div>
-
-      {/* Tool Description */}
-      <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg border border-blue-100 dark:border-blue-900/30">
-        <h3 className="font-medium text-blue-900 dark:text-blue-200 mb-2">
-          How to use this tool
-        </h3>
-        <ul className="text-sm text-blue-800 dark:text-blue-300 space-y-1">
-          <li>• <strong>Encode:</strong> Paste your text and it will be converted to Base64</li>
-          <li>• <strong>Decode:</strong> Paste Base64 text and it will be converted back to original</li>
-          <li>• Use presets to quickly test different content types</li>
-          <li>• Toggle auto-detect to automatically determine encode/decode mode</li>
-        </ul>
-      </div>
-
+    <div className="max-w-6xl mx-auto space-y-6">
       {/* Presets Section */}
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
         <div className="flex flex-wrap items-center gap-4">
