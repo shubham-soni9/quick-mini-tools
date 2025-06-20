@@ -104,7 +104,7 @@ export default function JwtDebuggerTool() {
   };
 
   return (
-    <div className="space-y-3 mx-auto max-w-7xl">
+    <div className="space-y-3 mx-auto">
       {/* Main JWT Decoder Section */}
       <div className="flex flex-col md:flex-row gap-2">
       {/* Input Section - Left Side */}
