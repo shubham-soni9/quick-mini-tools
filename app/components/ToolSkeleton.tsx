@@ -9,35 +9,36 @@ interface ToolSkeletonProps {
 
 export default function ToolSkeleton({ tool, category, children }: ToolSkeletonProps) {
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-    {/* Breadcrumb - Tight and contained */}
-    <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
-      <div className="mx-auto px-4 max-w-7xl">
-        <div className="breadcrumbs text-xs md:text-sm py-2 overflow-x-auto whitespace-nowrap">
-          <ul>
-            <li>
-              <a href="/" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200">Home</a>
-            </li>
-            <li>
-              <a href="/#tools" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200">Tools</a>
-            </li>
-            {category && (
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 relative">
+      {/* Breadcrumb - Sticky and contained */}
+      <div className="sticky top-16 z-40 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
+        <div className="mx-auto px-4 max-w-7xl">
+          <div className="breadcrumbs text-xs md:text-sm py-2 overflow-x-auto whitespace-nowrap">
+            <ul>
               <li>
-                <a 
-                  href={`/#tools?category=${tool.category}`}
-                  className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
-                >
-                  {category.name}
-                </a>
+                <a href="/" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200">Home</a>
               </li>
-            )}
-            <li>
-              <span className="text-gray-900 dark:text-white font-medium">{tool.name}</span>
-            </li>
-          </ul>
+              <li>
+                <a href="/#tools" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200">Tools</a>
+              </li>
+              {category && (
+                <li>
+                  <a 
+                    href={`/#tools?category=${tool.category}`}
+                    className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
+                  >
+                    {category.name}
+                  </a>
+                </li>
+              )}
+              <li>
+                <span className="text-gray-900 dark:text-white font-medium">{tool.name}</span>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
-    </div>
+
       {/* Main Layout */}
       <div className="flex max-w-[1920px] mx-auto">
         {/* Left Ad */}

@@ -90,109 +90,163 @@ export default function JwtDebuggerTool() {
   };
 
   return (
-    <div className="space-y-4 mx-auto pb-4 max-w-6xl">
+    <div className="space-y-6 mx-auto pb-4 max-w-6xl">
       {/* Input Section */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-          JWT Token
-        </label>
-        <textarea
-          value={jwtInput}
-          onChange={(e) => setJwtInput(e.target.value)}
-          placeholder="Paste your JWT token here (e.g., eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c)"
-          className="w-full h-24 p-3 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 font-mono text-sm"
-        />
-        {error && (
-          <p className="mt-2 text-sm text-red-600 dark:text-red-400">{error}</p>
-        )}
-        {expiryInfo && (
-          <p className={`mt-2 text-sm ${isValid ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
-            {expiryInfo}
-          </p>
-        )}
+      <div className="card bg-base-100 shadow-lg">
+        <div className="card-body">
+          <h2 className="card-title text-lg">JWT Token</h2>
+          <textarea
+            value={jwtInput}
+            onChange={(e) => setJwtInput(e.target.value)}
+            placeholder="Paste your JWT token here (e.g., eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c)"
+            className="textarea textarea-bordered w-full h-24 font-mono text-sm"
+          />
+          {error && (
+            <div className="alert alert-error">
+              <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>{error}</span>
+            </div>
+          )}
+          {expiryInfo && (
+            <div className={`alert ${isValid ? 'alert-success' : 'alert-error'}`}>
+              <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+                {isValid ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                ) : (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                )}
+              </svg>
+              <span>{expiryInfo}</span>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Output Sections */}
-      <div className="flex flex-row gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Header */}
-        <div className="min-w-0 flex-1 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
-          <div className="flex justify-between items-center mb-2">
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-              Header
-            </label>
-            {header && (
-              <div className="flex items-center gap-2">
+        <div className="card bg-base-100 shadow-lg">
+          <div className="card-body">
+            <div className="flex justify-between items-center">
+              <h3 className="card-title text-base">Header</h3>
+              {header && (
                 <button
                   onClick={() => copyToClipboard(header, 'header')}
-                  className="text-xs text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
+                  className="btn btn-ghost btn-sm"
                 >
-                  {copied === 'header' ? 'Copied!' : 'Copy'}
+                  {copied === 'header' ? (
+                    <>
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                      </svg>
+                      Copied!
+                    </>
+                  ) : (
+                    <>
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                      </svg>
+                      Copy
+                    </>
+                  )}
                 </button>
-              </div>
-            )}
+              )}
+            </div>
+            <div className="mockup-code bg-base-300">
+              <pre className="text-xs">
+                <code>{header || 'Header will appear here...'}</code>
+              </pre>
+            </div>
           </div>
-          <pre className="w-full h-30 p-3 border border-gray-300 dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white overflow-auto text-xs break-words">
-            {header || 'Header will appear here...'}
-          </pre>
         </div>
 
         {/* Payload */}
-        <div className="min-w-0 flex-1 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
-          <div className="flex justify-between items-center mb-2">
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-              Payload
-            </label>
-            {payload && (
-              <div className="flex items-center gap-2">
+        <div className="card bg-base-100 shadow-lg">
+          <div className="card-body">
+            <div className="flex justify-between items-center">
+              <h3 className="card-title text-base">Payload</h3>
+              {payload && (
                 <button
                   onClick={() => copyToClipboard(payload, 'payload')}
-                  className="text-xs text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
+                  className="btn btn-ghost btn-sm"
                 >
-                  {copied === 'payload' ? 'Copied!' : 'Copy'}
+                  {copied === 'payload' ? (
+                    <>
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                      </svg>
+                      Copied!
+                    </>
+                  ) : (
+                    <>
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                      </svg>
+                      Copy
+                    </>
+                  )}
                 </button>
-              </div>
-            )}
+              )}
+            </div>
+            <div className="mockup-code bg-base-300">
+              <pre className="text-xs">
+                <code>{payload || 'Payload will appear here...'}</code>
+              </pre>
+            </div>
           </div>
-          <pre className="w-full h-30 p-3 border border-gray-300 dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white overflow-auto text-xs break-words">
-            {payload || 'Payload will appear here...'}
-          </pre>
         </div>
       </div>
 
       {/* Signature - full width below */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 mt-4">
-        <div className="flex justify-between items-center mb-2">
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-            Signature
-          </label>
-          {signature && (
-            <div className="flex items-center gap-2">
+      <div className="card bg-base-100 shadow-lg">
+        <div className="card-body">
+          <div className="flex justify-between items-center">
+            <h3 className="card-title text-base">Signature</h3>
+            {signature && (
               <button
                 onClick={() => copyToClipboard(signature, 'signature')}
-                className="text-xs text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
+                className="btn btn-ghost btn-sm"
               >
-                {copied === 'signature' ? 'Copied!' : 'Copy'}
+                {copied === 'signature' ? (
+                  <>
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    Copied!
+                  </>
+                ) : (
+                  <>
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    Copy
+                  </>
+                )}
               </button>
-            </div>
-          )}
+            )}
+          </div>
+          <div className="mockup-code bg-base-300">
+            <pre className="text-xs">
+              <code className="break-all">{signature || 'Signature will appear here...'}</code>
+            </pre>
+          </div>
         </div>
-        <pre className="w-full h-24 p-3 border border-gray-300 dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white overflow-auto text-xs break-all">
-          {signature || 'Signature will appear here...'}
-        </pre>
       </div>
 
-      {/* Controls - moved below signature */}
-      <div className="flex gap-2 justify-end mt-2">
+      {/* Controls */}
+      <div className="flex gap-2 justify-end">
         <button
           onClick={decodeJwt}
           disabled={!jwtInput.trim()}
-          className="text-sm px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:bg-gray-200 disabled:text-gray-400 transition-colors"
+          className="btn btn-primary btn-sm"
         >
           Decode JWT
         </button>
         <button
           onClick={clearAll}
-          className="text-sm px-4 py-2 bg-gray-100 text-gray-700 rounded hover:bg-gray-200 transition-colors"
+          className="btn btn-ghost btn-sm"
         >
           Clear All
         </button>
@@ -200,18 +254,41 @@ export default function JwtDebuggerTool() {
 
       {/* Common JWT Claims Explanation */}
       {payload && (
-        <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
-          <h3 className="font-medium text-gray-900 dark:text-gray-200 mb-2">
-            Common JWT Claims
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-gray-700 dark:text-gray-300">
-            <div><span className="font-mono">iss</span> - Issuer (who created the token)</div>
-            <div><span className="font-mono">sub</span> - Subject (who the token represents)</div>
-            <div><span className="font-mono">aud</span> - Audience (who the token is intended for)</div>
-            <div><span className="font-mono">exp</span> - Expiration time (Unix timestamp)</div>
-            <div><span className="font-mono">nbf</span> - Not Before time (token is invalid before this)</div>
-            <div><span className="font-mono">iat</span> - Issued At time (when token was created)</div>
-            <div><span className="font-mono">jti</span> - JWT ID (unique identifier for the token)</div>
+        <div className="card bg-base-100 shadow-lg">
+          <div className="card-body">
+            <h3 className="card-title text-base">
+              Common JWT Claims
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+              <div className="flex items-center gap-2">
+                <kbd className="kbd kbd-sm">iss</kbd>
+                <span>Issuer (who created the token)</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <kbd className="kbd kbd-sm">sub</kbd>
+                <span>Subject (who the token represents)</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <kbd className="kbd kbd-sm">aud</kbd>
+                <span>Audience (who the token is intended for)</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <kbd className="kbd kbd-sm">exp</kbd>
+                <span>Expiration time (Unix timestamp)</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <kbd className="kbd kbd-sm">nbf</kbd>
+                <span>Not Before time (token is invalid before this)</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <kbd className="kbd kbd-sm">iat</kbd>
+                <span>Issued At time (when token was created)</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <kbd className="kbd kbd-sm">jti</kbd>
+                <span>JWT ID (unique identifier for the token)</span>
+              </div>
+            </div>
           </div>
         </div>
       )}
