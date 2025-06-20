@@ -95,14 +95,23 @@ export default function JwtDebuggerTool() {
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         {/* Input Section - Left Side */}
         <div className="card bg-base-100 shadow-xs h-fit">
-          <div className="card-body">
+          <div className="card-body space-y-4">
             <div className="flex justify-between items-center">
-              <h2 className="card-title text-lg">JWT Token Input</h2>
+              <div>
+                <h2 className="card-title text-xl font-bold text-base-content">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                  </svg>
+                  JWT Token Input
+                </h2>
+                <p className="text-sm text-base-content/70 mt-1">Paste your JWT token to decode and analyze</p>
+              </div>
               <div className="flex gap-2">
                 <button
                   onClick={() => copyToClipboard(jwtInput, 'header')}
                   disabled={!jwtInput.trim()}
-                  className="btn btn-primary btn-sm"
+                  className="btn btn-primary btn-sm gap-2 shadow-sm hover:shadow-md transition-all duration-200"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
@@ -111,30 +120,49 @@ export default function JwtDebuggerTool() {
                 </button>
                 <button
                   onClick={clearAll}
-                  className="btn btn-secondary btn-sm"
+                  className="btn btn-outline btn-sm gap-2 shadow-sm hover:shadow-md transition-all duration-200"
                 >
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
                   Clear
                 </button>
               </div>
             </div>
-            <textarea
-              value={jwtInput}
-              onChange={(e) => setJwtInput(e.target.value)}
-              placeholder="Paste your JWT token here (e.g., eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c)"
-              className="textarea textarea-bordered w-full h-32 font-mono text-sm"
-            />
+            
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium text-base-content">JWT Token</span>
+                <span className="label-text-alt text-base-content/60">Required</span>
+              </label>
+              <textarea
+                value={jwtInput}
+                onChange={(e) => setJwtInput(e.target.value)}
+                placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
+                className="textarea textarea-bordered w-full h-36 font-mono text-sm bg-base-200/50 focus:bg-base-100 transition-colors duration-200 resize-none focus:outline-none focus:ring-2 focus:ring-primary/20"
+                style={{ 
+                  fontFamily: 'ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace'
+                }}
+              />
+              <label className="label">
+                <span className="label-text-alt text-base-content/50">Paste your JWT token above to decode the header, payload, and signature</span>
+              </label>
+            </div>
             
             {/* Error and Expiry Info */}
             {error && (
-              <div className="alert alert-error">
+              <div className="alert alert-error shadow-lg border border-error/20">
                 <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                <span>{error}</span>
+                <div>
+                  <h3 className="font-bold">Invalid JWT Token</h3>
+                  <div className="text-xs">{error}</div>
+                </div>
               </div>
             )}
             {expiryInfo && (
-              <div className={`alert ${isValid ? 'alert-success' : 'alert-error'}`}>
+              <div className={`alert shadow-lg border ${isValid ? 'alert-success border-success/20' : 'alert-error border-error/20'}`}>
                 <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
                   {isValid ? (
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -142,7 +170,10 @@ export default function JwtDebuggerTool() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
                   )}
                 </svg>
-                <span>{expiryInfo}</span>
+                <div>
+                  <h3 className="font-bold">{isValid ? 'Token Valid' : 'Token Expired'}</h3>
+                  <div className="text-xs">{expiryInfo}</div>
+                </div>
               </div>
             )}
           </div>
