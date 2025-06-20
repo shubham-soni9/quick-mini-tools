@@ -35,7 +35,7 @@ export default function ToolsSection() {
     <section id="tools" className="scroll-mt-16">
       <div className="container mx-auto px-4 sm:px-6">
         {/* Category Navigation - improved mobile scrolling */}
-        <div className="mb-8 md:mb-12">
+        <div className="mb-2">
           <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4 sm:mb-6">Browse Tools</h2>
           <div className="relative">
             <div className="flex space-x-2 pb-3 overflow-x-auto scrollbar-hide">
@@ -58,7 +58,7 @@ export default function ToolsSection() {
         </div>
 
         {/* Enhanced Grid - responsive columns with DaisyUI cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
           {filteredTools.map((tool) => {
             const category = categories.find(c => c.slug === tool.category);
             const lightColor = category?.lightColor || "bg-gray-50 dark:bg-gray-800";
@@ -70,10 +70,11 @@ export default function ToolsSection() {
                     <div className="card-body p-3 sm:p-4">
                       {/* Tool content */}
                       <div className="flex-grow">
-                        <div className="flex items-center gap-2 mb-2">
-                          <div className="avatar placeholder">
-                            <div className="bg-primary/20 text-primary rounded-lg w-7 h-7 sm:w-8 sm:h-8">
-                              <span className="text-sm">{tool.icon}</span>
+                        <div className="flex items-center gap-3 mb-3">
+                          <div className="flex-shrink-0">
+                            <div className="w-6 h-6
+                             flex items-center justify-center">
+                              <span className="text-lg text-primary">{tool.icon}</span>
                             </div>
                           </div>
                           <h3 className="card-title text-sm line-clamp-2">
