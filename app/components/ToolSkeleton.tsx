@@ -52,12 +52,26 @@ export default function ToolSkeleton({ tool, category, children }: ToolSkeletonP
         <div className="flex-1 min-w-0 max-w-[1600px] mx-auto">
           <div className="px-4 sm:px-6 py-4 w-full">
             {/* Tool Header */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 mb-6">
-              {/* ... header content remains the same ... */}
+            <div className="card shadow-sm bg-white dark:bg-gray-800 p-4 mb-3">
+              <div className="flex flex-col sm:flex-row  justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="flex-shrink-0 w-10 h-10 rounded-md bg-blue-100 dark:bg-blue-900/50 flex items-center justify-center text-lg">
+                    {tool.icon}
+                  </div>
+                  <div>
+                    <h1 className="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white">
+                      {tool.name}
+                    </h1>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-2">
+                      {tool.description}
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
 
             {/* Tool Content */}
-            <div className="space-y-6">
+            <div className="space-y-3">
               {children}
             </div>
           </div>
