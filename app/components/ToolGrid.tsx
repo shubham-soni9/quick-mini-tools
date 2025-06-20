@@ -65,14 +65,14 @@ export default function ToolsSection() {
             
             return (
               <div key={tool.link} className="h-full">
-                {tool.comingSoon ? (
-                  <div className={`card h-full shadow-sm border border-warning/20 ${lightColor}`}>
+                <Link href={`/${tool.id}`} className="block h-full">
+                  <div className={`card h-full duration-200 ${lightColor}`}>
                     <div className="card-body p-3 sm:p-4">
                       {/* Tool content */}
                       <div className="flex-grow">
                         <div className="flex items-center gap-2 mb-2">
                           <div className="avatar placeholder">
-                            <div className="bg-warning/20 text-warning rounded-lg w-7 h-7 sm:w-8 sm:h-8">
+                            <div className="bg-primary/20 text-primary rounded-lg w-7 h-7 sm:w-8 sm:h-8">
                               <span className="text-sm">{tool.icon}</span>
                             </div>
                           </div>
@@ -84,42 +84,9 @@ export default function ToolsSection() {
                           {tool.description}
                         </p>
                       </div>
-
-                      {/* Coming soon footer */}
-                      <div className="card-actions justify-end mt-2 pt-2 border-t border-warning/20">
-                        <div className="badge badge-warning badge-sm gap-1">
-                          <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
-                            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
-                          </svg>
-                          Coming soon
-                        </div>
-                      </div>
                     </div>
                   </div>
-                ) : (
-                  <Link href={`/${tool.id}`} className="block h-full">
-                    <div className={`card h-full duration-200 ${lightColor}`}>
-                      <div className="card-body p-3 sm:p-4">
-                        {/* Tool content */}
-                        <div className="flex-grow">
-                          <div className="flex items-center gap-2 mb-2">
-                            <div className="avatar placeholder">
-                              <div className="bg-primary/20 text-primary rounded-lg w-7 h-7 sm:w-8 sm:h-8">
-                                <span className="text-sm">{tool.icon}</span>
-                              </div>
-                            </div>
-                            <h3 className="card-title text-sm line-clamp-2">
-                              {tool.name}
-                            </h3>
-                          </div>
-                          <p className="text-xs text-base-content/70 line-clamp-2">
-                            {tool.description}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
-                )}
+                </Link>
               </div>
             );
           })}
