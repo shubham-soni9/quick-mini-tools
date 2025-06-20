@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     title: "Tiny Tools - Free Online Tools, Converters, Calculators & More",
     description:
       "A growing collection of free, fast, and easy-to-use online tools, converters, calculators, and generators. Organized by category for productivity, AI, finance, and more.",
-    url: "https://yourdomain.com/",
+    url: "https://quickminitools.com",
     siteName: "Tiny Tools",
     images: [
       {

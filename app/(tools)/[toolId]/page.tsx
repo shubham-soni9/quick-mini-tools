@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: `${tool.name} - Free Online Tool | Tiny Tools`,
       description: tool.description,
-      url: `https://yourdomain.com/tools/${tool.id}`,
+      url: `https://quickminitools.com/${tool.id}`,
       siteName: 'Tiny Tools',
       type: 'website',
     },
