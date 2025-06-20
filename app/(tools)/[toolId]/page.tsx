@@ -6,6 +6,7 @@ import JsonToCsvTool from '../../components/tools/JsonToCsvTool';
 import JwtDebuggerTool from '@/app/components/tools/JwtDebugger';
 import dynamic from 'next/dynamic';
 import JwtDebuggerFAQ from '../../components/faqs/JwtDebuggerFAQ';
+import Base64Tool from '@/app/components/tools/Base64Tool';
 
 interface Props {
   params: Promise<{
@@ -94,8 +95,8 @@ export default async function ToolPage({ params }: Props) {
   // Render the appropriate tool component
   const renderToolComponent = () => {
     switch (tool.id) {
-      case 'json-to-csv':
-        return <JsonToCsvTool />;
+      case 'base64':
+        return <Base64Tool />;
       case 'jwt-debugger':
         return <JwtDebuggerTool />;
       default:
