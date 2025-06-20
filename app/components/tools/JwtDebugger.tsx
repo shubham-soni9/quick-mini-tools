@@ -90,171 +90,175 @@ export default function JwtDebuggerTool() {
   };
 
   return (
-    <div className="space-y-6 mx-auto pb-4 max-w-6xl">
-      {/* Input Section */}
-      <div className="card bg-base-100 shadow-lg">
-        <div className="card-body">
-          <h2 className="card-title text-lg">JWT Token</h2>
-          <textarea
-            value={jwtInput}
-            onChange={(e) => setJwtInput(e.target.value)}
-            placeholder="Paste your JWT token here (e.g., eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c)"
-            className="textarea textarea-bordered w-full h-24 font-mono text-sm"
-          />
-          {error && (
-            <div className="alert alert-error">
-              <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span>{error}</span>
-            </div>
-          )}
-          {expiryInfo && (
-            <div className={`alert ${isValid ? 'alert-success' : 'alert-error'}`}>
-              <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
-                {isValid ? (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                ) : (
+    <div className="space-y-6 mx-auto pb-4 max-w-7xl">
+      {/* Main JWT Decoder Section */}
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+        {/* Input Section - Left Side */}
+        <div className="card bg-base-100 shadow-xs h-fit">
+          <div className="card-body">
+            <h2 className="card-title text-lg">JWT Token Input</h2>
+            <textarea
+              value={jwtInput}
+              onChange={(e) => setJwtInput(e.target.value)}
+              placeholder="Paste your JWT token here (e.g., eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c)"
+              className="textarea textarea-bordered w-full h-32 font-mono text-sm"
+            />
+            
+            {/* Error and Expiry Info */}
+            {error && (
+              <div className="alert alert-error">
+                <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                )}
-              </svg>
-              <span>{expiryInfo}</span>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Output Sections */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Header */}
-        <div className="card bg-base-100 shadow-lg">
-          <div className="card-body">
-            <div className="flex justify-between items-center">
-              <h3 className="card-title text-base">Header</h3>
-              {header && (
-                <button
-                  onClick={() => copyToClipboard(header, 'header')}
-                  className="btn btn-ghost btn-sm"
-                >
-                  {copied === 'header' ? (
-                    <>
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                      Copied!
-                    </>
+                </svg>
+                <span>{error}</span>
+              </div>
+            )}
+            {expiryInfo && (
+              <div className={`alert ${isValid ? 'alert-success' : 'alert-error'}`}>
+                <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+                  {isValid ? (
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                   ) : (
-                    <>
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                      </svg>
-                      Copy
-                    </>
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
                   )}
-                </button>
-              )}
-            </div>
-            <div className="mockup-code bg-base-300">
-              <pre className="text-xs">
-                <code>{header || 'Header will appear here...'}</code>
-              </pre>
-            </div>
-          </div>
-        </div>
+                </svg>
+                <span>{expiryInfo}</span>
+              </div>
+            )}
 
-        {/* Payload */}
-        <div className="card bg-base-100 shadow-lg">
-          <div className="card-body">
-            <div className="flex justify-between items-center">
-              <h3 className="card-title text-base">Payload</h3>
-              {payload && (
-                <button
-                  onClick={() => copyToClipboard(payload, 'payload')}
-                  className="btn btn-ghost btn-sm"
-                >
-                  {copied === 'payload' ? (
-                    <>
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                      Copied!
-                    </>
-                  ) : (
-                    <>
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                      </svg>
-                      Copy
-                    </>
-                  )}
-                </button>
-              )}
-            </div>
-            <div className="mockup-code bg-base-300">
-              <pre className="text-xs">
-                <code>{payload || 'Payload will appear here...'}</code>
-              </pre>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Signature - full width below */}
-      <div className="card bg-base-100 shadow-lg">
-        <div className="card-body">
-          <div className="flex justify-between items-center">
-            <h3 className="card-title text-base">Signature</h3>
-            {signature && (
+            {/* Controls */}
+            <div className="flex gap-2 justify-end">
               <button
-                onClick={() => copyToClipboard(signature, 'signature')}
+                onClick={decodeJwt}
+                disabled={!jwtInput.trim()}
+                className="btn btn-primary btn-sm"
+              >
+                Decode JWT
+              </button>
+              <button
+                onClick={clearAll}
                 className="btn btn-ghost btn-sm"
               >
-                {copied === 'signature' ? (
-                  <>
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    Copied!
-                  </>
-                ) : (
-                  <>
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                    </svg>
-                    Copy
-                  </>
-                )}
+                Clear All
               </button>
-            )}
+            </div>
           </div>
-          <div className="mockup-code bg-base-300">
-            <pre className="text-xs">
-              <code className="break-all">{signature || 'Signature will appear here...'}</code>
-            </pre>
+        </div>
+
+        {/* Decoded Parts - Right Side */}
+        <div className="space-y-6">
+          {/* Header */}
+          <div className="card bg-base-100 shadow-xs">
+            <div className="card-body">
+              <div className="flex justify-between items-center">
+                <h3 className="card-title text-base">Header</h3>
+                {header && (
+                  <button
+                    onClick={() => copyToClipboard(header, 'header')}
+                    className="btn btn-ghost btn-sm"
+                  >
+                    {copied === 'header' ? (
+                      <>
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                        </svg>
+                        Copied!
+                      </>
+                    ) : (
+                      <>
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                        Copy
+                      </>
+                    )}
+                  </button>
+                )}
+              </div>
+              <div className="bg-black text-white p-4 rounded-lg font-mono">
+                <pre className="text-xs">
+                  <code>{header || 'Header will appear here...'}</code>
+                </pre>
+              </div>
+            </div>
+          </div>
+
+          {/* Payload */}
+          <div className="card bg-base-100 shadow-xs">
+            <div className="card-body">
+              <div className="flex justify-between items-center">
+                <h3 className="card-title text-base">Payload</h3>
+                {payload && (
+                  <button
+                    onClick={() => copyToClipboard(payload, 'payload')}
+                    className="btn btn-ghost btn-sm"
+                  >
+                    {copied === 'payload' ? (
+                      <>
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                        </svg>
+                        Copied!
+                      </>
+                    ) : (
+                      <>
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                        Copy
+                      </>
+                    )}
+                  </button>
+                )}
+              </div>
+              <div className="bg-black text-white p-4 rounded-lg font-mono">
+                <pre className="text-xs">
+                  <code>{payload || 'Payload will appear here...'}</code>
+                </pre>
+              </div>
+            </div>
+          </div>
+
+          {/* Signature */}
+          <div className="card bg-base-100 shadow-xs">
+            <div className="card-body">
+              <div className="flex justify-between items-center">
+                <h3 className="card-title text-base">Signature</h3>
+                {signature && (
+                  <button
+                    onClick={() => copyToClipboard(signature, 'signature')}
+                    className="btn btn-ghost btn-sm"
+                  >
+                    {copied === 'signature' ? (
+                      <>
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                        </svg>
+                        Copied!
+                      </>
+                    ) : (
+                      <>
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                        Copy
+                      </>
+                    )}
+                  </button>
+                )}
+              </div>
+              <div className="bg-black text-white p-4 rounded-lg font-mono">
+                <pre className="text-xs">
+                  <code className="break-all">{signature || 'Signature will appear here...'}</code>
+                </pre>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Controls */}
-      <div className="flex gap-2 justify-end">
-        <button
-          onClick={decodeJwt}
-          disabled={!jwtInput.trim()}
-          className="btn btn-primary btn-sm"
-        >
-          Decode JWT
-        </button>
-        <button
-          onClick={clearAll}
-          className="btn btn-ghost btn-sm"
-        >
-          Clear All
-        </button>
-      </div>
-
-      {/* Common JWT Claims Explanation */}
       {payload && (
-        <div className="card bg-base-100 shadow-lg">
+        <div className="card bg-base-100 shadow-md">
           <div className="card-body">
             <h3 className="card-title text-base">
               Common JWT Claims
