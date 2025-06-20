@@ -179,7 +179,7 @@ export default function Base64Tool() {
             placeholder={operation === 'encode' 
               ? 'Enter text to encode to Base64...' 
               : 'Enter Base64 text to decode...'}
-            className="w-full h-64 p-4 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 font-mono text-sm focus:outline-none resize-none"
+            className="w-full h-32 p-4 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 font-mono text-sm focus:outline-none resize-none"
           />
         </div>
 
@@ -214,7 +214,7 @@ export default function Base64Tool() {
             placeholder={operation === 'encode' 
               ? 'Base64 encoded text will appear here...' 
               : 'Decoded text will appear here...'}
-            className="w-full h-64 p-4 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 font-mono text-sm focus:outline-none resize-none"
+            className="w-full h-32 p-4 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 font-mono text-sm focus:outline-none resize-none"
           />
         </div>
       </div>
