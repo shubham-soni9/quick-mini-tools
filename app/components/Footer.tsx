@@ -11,14 +11,11 @@ export default function Footer() {
             <a href="/terms" className="text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
               Terms
             </a>
-            <a href="/contact" className="text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-              Contact
-            </a>
           </div>
 
           {/* Copyright */}
           <p className="text-sm text-gray-500 dark:text-gray-400">
-            © {new Date().getFullYear()} Tiny Tools
+            © {new Date().getFullYear()} Qucik Mini Tools
           </p>
           <p className="text-sm text-gray-500 dark:text-gray-400">
             Made with ❤️ for developers
