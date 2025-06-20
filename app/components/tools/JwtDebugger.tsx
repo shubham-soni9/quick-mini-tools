@@ -106,8 +106,8 @@ export default function JwtDebuggerTool() {
   return (
     <div className="space-y-3 mx-auto max-w-7xl">
       {/* Main JWT Decoder Section */}
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
-        {/* Input Section - Left Side */}
+      <div className="flex flex-col md:flex-row gap-2">
+      {/* Input Section - Left Side */}
         <div className="card bg-base-100 shadow-xs h-fit">
           <div className="card-body space-y-4">
             <div className="flex justify-between items-center">
