@@ -2,6 +2,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import GoogleAnalytics from "./components/GoogleAnalytics";
 
 export const metadata: Metadata = {
   title: "Tiny Tools - Free Online Tools, Converters, Calculators & More",
@@ -50,6 +51,7 @@ export default function RootLayout({
         <link rel="icon" href="/home.svg" type="image/svg+xml" />
       </head>
       <body className="min-h-screen bg-background text-foreground antialiased">
+        <GoogleAnalytics />
         <div className="flex flex-col min-h-screen">
           <Header />
           <main className="flex-1 flex flex-col">
