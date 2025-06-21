@@ -115,7 +115,29 @@ export const tools: Tool[] = [
     description: "Generate cryptographic hashes (MD5, SHA-1, SHA-256, SHA-512) for data integrity and security.",
     icon: "🔐",
     category: "development",
-    link: "/hash-generator"
+    link: "/hash-generator",
+    faqs: [
+      {
+        question: "What is a hash function?",
+        answer: "A hash function converts data of any size into a fixed-size string of characters. It's a one-way function used for data integrity verification, password storage, digital signatures, and more."
+      },
+      {
+        question: "Which hash algorithm should I use?",
+        answer: "SHA-256 is recommended for most applications. SHA-512 for high-security needs. Avoid MD5 and SHA-1 as they are cryptographically broken and not secure."
+      },
+      {
+        question: "What is a salt and why should I use it?",
+        answer: "A salt is random data added to input before hashing. It prevents rainbow table attacks, ensures identical passwords produce different hashes, and makes brute force attacks much more difficult."
+      },
+      {
+        question: "Can I reverse a hash to get the original data?",
+        answer: "No, hash functions are one-way functions. You cannot reverse a hash to get the original data. This is a fundamental property of cryptographic hash functions."
+      },
+      {
+        question: "What are the common uses of hash functions?",
+        answer: "File integrity verification (checksums), password storage (with salt), digital signatures, blockchain/cryptocurrency, data deduplication, and message authentication codes (HMAC)."
+      }
+    ]
   },
 
   // More tools can be added following the same pattern

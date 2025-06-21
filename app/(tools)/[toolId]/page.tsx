@@ -15,6 +15,7 @@ import UuidGeneratorFAQ from '@/app/components/faqs/UuidGeneratorFAQ';
 import ColorConverterTool from '@/app/components/tools/ColorConverterTool';
 import ColorConverterFAQ from '@/app/components/faqs/ColorConverterFAQ';
 import UrlEncoderTool from '@/app/components/tools/UrlEncoderTool';
+import HashGeneratorTool from '@/app/components/tools/HashGeneratorTool';
 
 interface Props {
   params: Promise<{
@@ -115,6 +116,8 @@ export default async function ToolPage({ params }: Props) {
         return <ColorConverterTool />;
       case 'url-encoder-decoder-online-tool':
         return <UrlEncoderTool />;
+      case 'hash-generator-md5-sha1-sha256-online':
+        return <HashGeneratorTool />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
