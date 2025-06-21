@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   
   if (!tool) {
     return {
-      title: 'Tool Not Found - Tiny Tools',
+      title: 'Tool Not Found - Quick Mini Tools',
       description: 'The requested tool could not be found.',
     };
   }
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const category = categories.find(c => c.slug === tool.category);
   
   return {
-    title: `${tool.name} - Free Online Tool | Tiny Tools`,
+    title: `${tool.name} - Free Online Tool | Quick Mini Tools`,
     description: `${tool.description} Use our free ${tool.name.toLowerCase()} tool online. Fast, secure, and easy to use.`,
     keywords: [
       tool.name.toLowerCase(),
@@ -51,14 +51,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       'calculator'
     ],
     openGraph: {
-      title: `${tool.name} - Free Online Tool | Tiny Tools`,
+      title: `${tool.name} - Free Online Tool | Quick Mini Tools`,
       description: tool.description,
       url: `https://quickminitools.com/${tool.id}`,
-      siteName: 'Tiny Tools',
+      siteName: 'Quick Mini Tools',
       type: 'website',
     },
     alternates: {
-      canonical: `/tools/${tool.id}`,
+      canonical: `/${tool.id}`,
     },
   };
 }
