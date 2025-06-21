@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import ToolFAQ from './ToolFAQ';
-import { getToolById } from '../constants';
+import { getToolById } from '../tools-categories';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -56,14 +56,14 @@ interface AmortizationRow {
 
 export default function PersonalLoanCalculator() {
   const [loanDetails, setLoanDetails] = useState<LoanDetails>({
-    principal: 100000,
-    interestRate: 12,
-    tenure: 5,
+    principal: 5000000, // 50 lakh
+    interestRate: 9,
+    tenure: 20,
     tenureType: 'years',
     emi: 0,
     totalInterest: 0,
     totalAmount: 0,
-    processingFee: 2,
+    processingFee: 0,
     processingFeeType: 'percentage',
     processingFeeAmount: 0,
     effectiveRate: 0
@@ -73,15 +73,7 @@ export default function PersonalLoanCalculator() {
   const [copied, setCopied] = useState<null | 'summary' | 'schedule'>(null);
   const [activeChart, setActiveChart] = useState<'pie' | 'line' | 'bar'>('pie');
   const [showAdvanced, setShowAdvanced] = useState(false);
-
-  // Sample loan scenarios
-  const sampleScenarios = {
-    'small': { principal: 50000, interestRate: 10, tenure: 3, tenureType: 'years' as const },
-    'medium': { principal: 200000, interestRate: 12, tenure: 5, tenureType: 'years' as const },
-    'large': { principal: 500000, interestRate: 15, tenure: 7, tenureType: 'years' as const },
-    'short': { principal: 100000, interestRate: 14, tenure: 12, tenureType: 'months' as const },
-    'long': { principal: 300000, interestRate: 11, tenure: 10, tenureType: 'years' as const }
-  };
+  const [showDownloadOptions, setShowDownloadOptions] = useState(false);
 
   // Calculate EMI using the formula: EMI = P × r × (1 + r)^n / ((1 + r)^n - 1)
   const calculateEMI = (principal: number, rate: number, tenure: number): number => {
@@ -160,15 +152,6 @@ export default function PersonalLoanCalculator() {
     calculateLoan();
   }, [loanDetails.principal, loanDetails.interestRate, loanDetails.tenure, loanDetails.tenureType, loanDetails.processingFee, loanDetails.processingFeeType]);
 
-  // Load sample scenario
-  const loadSampleScenario = (scenarioKey: keyof typeof sampleScenarios) => {
-    const scenario = sampleScenarios[scenarioKey];
-    setLoanDetails(prev => ({
-      ...prev,
-      ...scenario
-    }));
-  };
-
   // Copy to clipboard
   const copyToClipboard = (content: string, type: 'summary' | 'schedule') => {
     navigator.clipboard.writeText(content);
@@ -176,18 +159,81 @@ export default function PersonalLoanCalculator() {
     setTimeout(() => setCopied(null), 1000);
   };
 
-  // Download schedule as CSV
-  const downloadSchedule = () => {
-    const headers = 'Month,EMI,Principal,Interest,Remaining Balance\n';
+  // Download as CSV
+  const downloadCSV = () => {
+    const headers = 'Month,EMI (₹),Principal (₹),Interest (₹),Remaining Balance (₹)\n';
     const csvContent = headers + amortizationSchedule.map(row => 
       `${row.month},${row.emi},${row.principal},${row.interest},${row.remainingBalance}`
     ).join('\n');
     
-    const blob = new Blob([csvContent], { type: 'text/csv' });
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'personal-loan-schedule.csv';
+    a.download = `personal-loan-schedule-${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  // Download as Excel (XLSX)
+  const downloadExcel = () => {
+    // Create Excel-like content using HTML table that Excel can open
+    const excelContent = `
+      <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="UTF-8">
+          <title>Personal Loan Amortization Schedule</title>
+          <style>
+            table { border-collapse: collapse; width: 100%; }
+            th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+            th { background-color: #f2f2f2; font-weight: bold; }
+            .summary { margin-bottom: 20px; }
+          </style>
+        </head>
+        <body>
+          <div class="summary">
+            <h2>Personal Loan Summary</h2>
+            <table>
+              <tr><td>Loan Amount:</td><td>₹${loanDetails.principal.toLocaleString()}</td></tr>
+              <tr><td>Interest Rate:</td><td>${loanDetails.interestRate}%</td></tr>
+              <tr><td>Tenure:</td><td>${loanDetails.tenure} ${loanDetails.tenureType}</td></tr>
+              <tr><td>Monthly EMI:</td><td>₹${loanDetails.emi.toLocaleString()}</td></tr>
+              <tr><td>Total Interest:</td><td>₹${loanDetails.totalInterest.toLocaleString()}</td></tr>
+              <tr><td>Total Amount:</td><td>₹${loanDetails.totalAmount.toLocaleString()}</td></tr>
+            </table>
+          </div>
+          <h2>Amortization Schedule</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>EMI (₹)</th>
+                <th>Principal (₹)</th>
+                <th>Interest (₹)</th>
+                <th>Remaining Balance (₹)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${amortizationSchedule.map(row => `
+                <tr>
+                  <td>${row.month}</td>
+                  <td>${row.emi.toLocaleString()}</td>
+                  <td>${row.principal.toLocaleString()}</td>
+                  <td>${row.interest.toLocaleString()}</td>
+                  <td>${row.remainingBalance.toLocaleString()}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </body>
+      </html>
+    `;
+    
+    const blob = new Blob([excelContent], { type: 'application/vnd.ms-excel' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `personal-loan-schedule-${new Date().toISOString().split('T')[0]}.xls`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -343,24 +389,6 @@ export default function PersonalLoanCalculator() {
                   </svg>
                   <span className="hidden sm:inline">Clear</span>
                 </button>
-              </div>
-            </div>
-
-            {/* Sample Scenarios */}
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium text-base-content">Sample Scenarios</span>
-              </label>
-              <div className="flex flex-wrap gap-2">
-                {Object.entries(sampleScenarios).map(([name, scenario]) => (
-                  <button
-                    key={name}
-                    onClick={() => loadSampleScenario(name as keyof typeof sampleScenarios)}
-                    className="btn btn-ghost btn-xs text-primary hover:text-primary-focus"
-                  >
-                    {name.charAt(0).toUpperCase() + name.slice(1)}
-                  </button>
-                ))}
               </div>
             </div>
 
@@ -582,32 +610,61 @@ export default function PersonalLoanCalculator() {
           <div className="card bg-base-100 shadow-xs">
             <div className="card-body">
               <h3 className="card-title text-base">Quick Actions</h3>
-              <div className="flex flex-wrap gap-2">
-                <button
-                  onClick={downloadSchedule}
-                  disabled={amortizationSchedule.length === 0}
-                  className="btn btn-outline btn-sm"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                  </svg>
-                  Download Schedule
-                </button>
-                <button
-                  onClick={() => copyToClipboard(
-                    amortizationSchedule.map(row => 
-                      `Month ${row.month}: EMI ₹${row.emi}, Principal ₹${row.principal}, Interest ₹${row.interest}, Balance ₹${row.remainingBalance}`
-                    ).join('\n'),
-                    'schedule'
-                  )}
-                  disabled={amortizationSchedule.length === 0}
-                  className="btn btn-outline btn-sm"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                  </svg>
-                  Copy Schedule
-                </button>
+              <div className="space-y-2">
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    onClick={() => setShowDownloadOptions(!showDownloadOptions)}
+                    disabled={amortizationSchedule.length === 0}
+                    className="btn btn-outline btn-sm"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    Download Schedule
+                  </button>
+                  <button
+                    onClick={() => copyToClipboard(
+                      amortizationSchedule.map(row => 
+                        `Month ${row.month}: EMI ₹${row.emi}, Principal ₹${row.principal}, Interest ₹${row.interest}, Balance ₹${row.remainingBalance}`
+                      ).join('\n'),
+                      'schedule'
+                    )}
+                    disabled={amortizationSchedule.length === 0}
+                    className="btn btn-outline btn-sm"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    Copy Schedule
+                  </button>
+                </div>
+                
+                {/* Download Options */}
+                {showDownloadOptions && (
+                  <div className="p-3 bg-base-200/50 rounded-lg space-y-2">
+                    <p className="text-sm font-medium text-base-content/80">Choose format:</p>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        onClick={downloadCSV}
+                        className="btn btn-sm btn-ghost text-success hover:text-success-focus"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        CSV
+                      </button>
+                      <button
+                        onClick={downloadExcel}
+                        className="btn btn-sm btn-ghost text-info hover:text-info-focus"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        Excel
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>
