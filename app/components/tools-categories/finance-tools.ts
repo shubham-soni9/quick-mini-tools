@@ -38,7 +38,57 @@ export const financeTools: Tool[] = [
     description: "Calculate monthly car loan payments, total interest, and complete amortization schedule.",
     icon: "🚗",
     category: "finance",
-    link: "/auto-loan-calculator"
+    link: "/auto-loan-calculator",
+    faqs: [
+      {
+        question: "What is an Auto Loan Calculator?",
+        answer: "An Auto Loan Calculator helps you estimate monthly car loan payments, total interest, and complete repayment schedule. It considers factors like car price, down payment, trade-in value, interest rate, and loan tenure to provide accurate calculations for vehicle financing."
+      },
+      {
+        question: "How do auto loans differ from other types of loans?",
+        answer: "Auto loans are secured loans where the vehicle serves as collateral, typically resulting in lower interest rates than unsecured personal loans. They have shorter terms (3-7 years), require down payments, and may include trade-in value considerations. The vehicle can be repossessed if payments are missed."
+      },
+      {
+        question: "What is a down payment and how much should I put down?",
+        answer: "A down payment is the initial amount you pay upfront for the vehicle. It reduces your loan amount and monthly payments. Typically, lenders require 10-20% down payment, but putting more down (20-30%) can get you better rates and lower overall costs. A larger down payment also helps avoid being 'upside down' on your loan."
+      },
+      {
+        question: "How does trade-in value affect my auto loan?",
+        answer: "Trade-in value reduces your loan amount by the value of your current vehicle. For example, if you're buying a ₹15 lakh car and trading in a ₹3 lakh vehicle, you only need to finance ₹12 lakh. This lowers your monthly payments and total interest. However, you might get less for your trade-in than selling privately."
+      },
+      {
+        question: "What factors affect auto loan interest rates?",
+        answer: "Auto loan rates depend on your credit score, loan term, down payment amount, vehicle age/type, and lender. Higher credit scores get lower rates. Shorter terms typically have lower rates. New cars often have better rates than used cars. Banks, credit unions, and dealerships may offer different rates."
+      },
+      {
+        question: "What is the difference between dealer financing and bank loans?",
+        answer: "Dealer financing is arranged through the dealership, often with manufacturer incentives and promotional rates. Bank loans are arranged directly with financial institutions, potentially offering more competitive rates and better terms. Credit unions often provide the lowest rates. Compare all options before choosing."
+      },
+      {
+        question: "What are the typical auto loan terms?",
+        answer: "Auto loan terms typically range from 36 to 84 months (3-7 years). Shorter terms have higher monthly payments but lower total interest. Longer terms have lower monthly payments but higher total interest. Consider your budget and how long you plan to keep the vehicle when choosing terms."
+      },
+      {
+        question: "What fees are associated with auto loans?",
+        answer: "Common auto loan fees include processing fees (0.5-2% of loan amount), documentation fees, title fees, and registration fees. Some lenders charge prepayment penalties for paying off the loan early. Always read the fine print and ask about all fees before signing."
+      },
+      {
+        question: "Should I pay off my auto loan early?",
+        answer: "Paying off your auto loan early can save significant interest, especially if you have a high rate. However, check for prepayment penalties first. If there are no penalties, making extra payments or paying off early is usually beneficial. Consider your other financial priorities and debt interest rates."
+      },
+      {
+        question: "What happens if I can't make my auto loan payments?",
+        answer: "Missing payments can result in late fees, damage to your credit score, and eventually repossession of the vehicle. Contact your lender immediately if you're having trouble. Many lenders offer payment deferment or restructuring options. Repossession can make it difficult to get future auto loans."
+      },
+      {
+        question: "How does depreciation affect my auto loan?",
+        answer: "Vehicles depreciate quickly, especially in the first few years. This can lead to being 'upside down' on your loan (owing more than the car is worth). A larger down payment and shorter loan terms help avoid this. Gap insurance can protect you if your car is totaled while upside down."
+      },
+      {
+        question: "What is gap insurance and do I need it?",
+        answer: "Gap insurance covers the difference between what you owe on your loan and what your car is worth if it's totaled or stolen. It's useful if you have a small down payment, long loan term, or drive a vehicle that depreciates quickly. Check if it's included in your auto insurance or loan."
+      }
+    ]
   },
   {
     id: "student-loan-calculator-online",

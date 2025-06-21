@@ -18,6 +18,7 @@ import UrlEncoderTool from '@/app/components/tools/UrlEncoderTool';
 import HashGeneratorTool from '@/app/components/tools/HashGeneratorTool';
 import PersonalLoanCalculator from '@/app/components/tools/PersonalLoanCalculator';
 import StudentLoanCalculator from '@/app/components/tools/StudentLoanCalculator';
+import AutoLoanCalculator from '@/app/components/tools/AutoLoanCalculator';
 
 interface Props {
   params: Promise<{
@@ -124,6 +125,8 @@ export default async function ToolPage({ params }: Props) {
         return <PersonalLoanCalculator />;
       case 'student-loan-calculator-online':
         return <StudentLoanCalculator />;
+      case 'auto-loan-calculator-online':
+        return <AutoLoanCalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (

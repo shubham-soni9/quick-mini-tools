@@ -354,19 +354,17 @@ export default function PersonalLoanCalculator() {
         {/* Input Section - Left Side */}
         <div className="card bg-base-100 shadow-xs h-fit">
           <div className="card-body space-y-4">
-            <div className="flex justify-between items-center">
-              <div>
-                <h2 className="card-title text-sm md:text-xl font-bold text-base-content">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
-                  </svg>
+            {/* Header with title and buttons on same row */}
+            <div className="flex justify-between items-start gap-4">
+              <div className="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
+                </svg>
+                <h2 className="card-title text-md md:text-xl font-bold text-base-content">
                   Personal Loan Calculator
                 </h2>
-                <p className="text-sm text-base-content/70 mt-1">
-                  Calculate EMIs, interest, and repayment schedule for personal loans
-                </p>
               </div>
-              <div className="flex flex-wrap gap-1 sm:gap-2 min-w-0">
+              <div className="flex flex-wrap gap-1 sm:gap-2 min-w-0 flex-shrink-0">
                 <button
                   onClick={() => copyToClipboard(
                     `Loan Amount: ₹${loanDetails.principal.toLocaleString()}\nEMI: ₹${loanDetails.emi.toLocaleString()}\nTotal Interest: ₹${loanDetails.totalInterest.toLocaleString()}\nTotal Amount: ₹${loanDetails.totalAmount.toLocaleString()}`,
@@ -391,6 +389,11 @@ export default function PersonalLoanCalculator() {
                 </button>
               </div>
             </div>
+            
+            {/* Description below title and buttons */}
+            <p className="text-sm text-base-content/70">
+              Calculate EMIs, interest, and repayment schedule for personal loans
+            </p>
 
             {/* Loan Amount */}
             <div className="form-control">
