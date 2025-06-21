@@ -12,6 +12,8 @@ import TextDiffTool from '@/app/components/tools/TextDiffTool';
 import TextDiffToolFAQ from '@/app/components/faqs/TextDiffToolFAQ';
 import UuidGeneratorTool from '@/app/components/tools/UuidGeneratorTool';
 import UuidGeneratorFAQ from '@/app/components/faqs/UuidGeneratorFAQ';
+import ColorConverterTool from '@/app/components/tools/ColorConverterTool';
+import ColorConverterFAQ from '@/app/components/faqs/ColorConverterFAQ';
 
 interface Props {
   params: Promise<{
@@ -108,6 +110,8 @@ export default async function ToolPage({ params }: Props) {
         return <TextDiffTool />;
       case 'uuid-generator-online-tool':
         return <UuidGeneratorTool />;
+      case 'color-converter-hex-rgb-hsl-online':
+        return <ColorConverterTool />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
@@ -139,6 +143,7 @@ export default async function ToolPage({ params }: Props) {
     'base64-encoder-decoder-online': <Base64ToolFAQ />,
     'text-diff-checker-online-tool': <TextDiffToolFAQ />,
     'uuid-generator-online-tool': <UuidGeneratorFAQ />,
+    'color-converter-hex-rgb-hsl-online': <ColorConverterFAQ />,
     // Add more mappings as you add more FAQ components
   };
 
