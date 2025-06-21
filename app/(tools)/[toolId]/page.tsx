@@ -8,6 +8,8 @@ import dynamic from 'next/dynamic';
 import JwtDebuggerFAQ from '../../components/faqs/JwtDebuggerFAQ';
 import Base64Tool from '@/app/components/tools/Base64Tool';
 import Base64ToolFAQ from '@/app/components/faqs/Base64ToolFAQ';
+import TextDiffTool from '@/app/components/tools/TextDiffTool';
+import TextDiffToolFAQ from '@/app/components/faqs/TextDiffToolFAQ';
 
 interface Props {
   params: Promise<{
@@ -100,6 +102,8 @@ export default async function ToolPage({ params }: Props) {
         return <Base64Tool />;
       case 'jwt-debugger-online':
         return <JwtDebuggerTool />;
+      case 'text-diff-checker-online-tool':
+        return <TextDiffTool />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
@@ -129,6 +133,7 @@ export default async function ToolPage({ params }: Props) {
   const toolFaqComponents: Record<string, React.ReactNode> = {
     'jwt-debugger-online': <JwtDebuggerFAQ />,
     'base64-encoder-decoder-online': <Base64ToolFAQ />,
+    'text-diff-checker-online-tool': <TextDiffToolFAQ />,
     // Add more mappings as you add more FAQ components
   };
 
