@@ -12,7 +12,7 @@ export const financeTools: Tool[] = [
     faqs: [
       {
         question: "What is a Personal Loan Calculator?",
-        answer: "A Personal Loan Calculator helps you estimate monthly EMI, total interest payable, and complete repayment schedule for personal loans using principal amount, interest rate, and loan tenure."
+        answer: "A Personal Loan Calculator helps you estimate monthly EMI, total interest payable, and repayment schedule for personal loans using principal amount, interest rate, and loan tenure."
       },
       {
         question: "How is EMI calculated for personal loans?",
@@ -46,7 +46,49 @@ export const financeTools: Tool[] = [
     description: "Plan repayment strategies and explore refinancing options for education loans.",
     icon: "🎓",
     category: "finance",
-    link: "/student-loan-calculator"
+    link: "/student-loan-calculator",
+    faqs: [
+      {
+        question: "What is a Student Loan Calculator?",
+        answer: "A Student Loan Calculator helps you estimate monthly payments, total interest, and repayment schedule for education loans. It considers factors like principal amount, interest rate, loan tenure, and grace periods to provide accurate calculations."
+      },
+      {
+        question: "How do student loans differ from other loans?",
+        answer: "Student loans often have grace periods (no payments during studies), different repayment plans (income-based, graduated), and may offer deferment options. They typically have lower interest rates than personal loans but longer repayment terms."
+      },
+      {
+        question: "What is a grace period in student loans?",
+        answer: "A grace period is a time after graduation or leaving school when you don't have to make payments. Interest may still accrue during this period, but it gives you time to find employment before starting repayment."
+      },
+      {
+        question: "What are the different student loan repayment plans?",
+        answer: "Common repayment plans include Standard (fixed payments), Graduated (payments increase over time), Income-Based (payments based on income), and Extended (longer term with lower payments). Each has different benefits and considerations."
+      },
+      {
+        question: "How does student loan refinancing work?",
+        answer: "Student loan refinancing involves taking a new loan with a private lender to pay off existing student loans. This can lower your interest rate and monthly payment, but you may lose federal loan benefits like income-based repayment and loan forgiveness."
+      },
+      {
+        question: "What is the difference between subsidized and unsubsidized loans?",
+        answer: "Subsidized loans don't accrue interest while you're in school or during grace periods, while unsubsidized loans start accruing interest immediately. Subsidized loans are need-based and have lower limits."
+      },
+      {
+        question: "How can I reduce my student loan payments?",
+        answer: "You can reduce payments by choosing income-based repayment plans, consolidating multiple loans, refinancing for better rates, making extra payments when possible, or exploring loan forgiveness programs if eligible."
+      },
+      {
+        question: "What is student loan forgiveness?",
+        answer: "Loan forgiveness programs cancel remaining debt after meeting specific requirements. Common programs include Public Service Loan Forgiveness (PSLF), Teacher Loan Forgiveness, and income-driven repayment forgiveness after 20-25 years of payments."
+      },
+      {
+        question: "Should I pay off student loans early?",
+        answer: "It depends on your financial situation. Consider factors like interest rates, other debt, emergency savings, and investment opportunities. High-interest student loans should typically be prioritized over low-interest ones."
+      },
+      {
+        question: "How do I calculate the total cost of my student loan?",
+        answer: "Use this calculator to determine total interest paid over the loan term, add it to the principal amount, and include any fees. Consider refinancing options if you can get a lower rate to reduce total cost."
+      }
+    ]
   },
   {
     id: "debt-snowball-avalanche-calculator",
