@@ -14,6 +14,7 @@ import UuidGeneratorTool from '@/app/components/tools/UuidGeneratorTool';
 import UuidGeneratorFAQ from '@/app/components/faqs/UuidGeneratorFAQ';
 import ColorConverterTool from '@/app/components/tools/ColorConverterTool';
 import ColorConverterFAQ from '@/app/components/faqs/ColorConverterFAQ';
+import UrlEncoderTool from '@/app/components/tools/UrlEncoderTool';
 
 interface Props {
   params: Promise<{
@@ -112,6 +113,8 @@ export default async function ToolPage({ params }: Props) {
         return <UuidGeneratorTool />;
       case 'color-converter-hex-rgb-hsl-online':
         return <ColorConverterTool />;
+      case 'url-encoder-decoder-online-tool':
+        return <UrlEncoderTool />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (

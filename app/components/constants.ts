@@ -85,7 +85,29 @@ export const tools: Tool[] = [
     description: "Encode and decode URLs, handle special characters, and convert between URL-safe formats.",
     icon: "🔗",
     category: "development",
-    link: "/url-encoder"
+    link: "/url-encoder",
+    faqs: [
+      {
+        question: "What is URL encoding?",
+        answer: "URL encoding (percent-encoding) converts special characters in URLs to a format that can be safely transmitted over the internet. It replaces characters with a percent sign (%) followed by two hexadecimal digits."
+      },
+      {
+        question: "When do I need to encode URLs?",
+        answer: "You need to encode URLs when they contain spaces, special characters, non-ASCII characters (Unicode), or when passing data in query parameters for web applications and API calls."
+      },
+      {
+        question: "What's the difference between encodeURI and encodeURIComponent?",
+        answer: "encodeURI encodes a complete URL while preserving reserved characters. encodeURIComponent encodes URL components and encodes reserved characters. Use encodeURI for complete URLs and encodeURIComponent for query parameters."
+      },
+      {
+        question: "How does the tool handle Unicode characters?",
+        answer: "The tool automatically encodes Unicode characters using UTF-8 encoding. For example, 'José' becomes 'Jos%C3%A9' and Chinese characters like '北京' become '%E5%8C%97%E4%BA%AC'."
+      },
+      {
+        question: "What are the encoding options for?",
+        answer: "The encoding options give you fine control: Encode Spaces (convert to %20), Encode Unicode (handle non-ASCII), Encode Special Chars (dangerous characters), and Preserve Reserved (keep URL structure characters intact)."
+      }
+    ]
   },
   {
     id: "hash-generator-md5-sha1-sha256-online",
