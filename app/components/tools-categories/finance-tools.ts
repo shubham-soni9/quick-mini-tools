@@ -430,7 +430,49 @@ export const financeTools: Tool[] = [
     description: "Determine maturity amount and interest earned on fixed deposits with different tenures.",
     icon: "🏦",
     category: "finance",
-    link: "/fd-calculator"
+    link: "/fd-calculator",
+    faqs: [
+      {
+        question: "What is a Fixed Deposit (FD)?",
+        answer: "A Fixed Deposit is a financial instrument offered by banks and financial institutions where you deposit a lump sum amount for a fixed period at a predetermined interest rate. FDs offer guaranteed returns and are considered one of the safest investment options with minimal risk."
+      },
+      {
+        question: "How is FD interest calculated?",
+        answer: "FD interest is calculated using the formula: Interest = (Principal × Rate × Time) / (365 × 100). For compound interest (when interest is paid periodically), the formula becomes: A = P(1 + r/n)^(nt), where A is the maturity amount, P is principal, r is annual rate, n is compounding frequency, and t is time in years."
+      },
+      {
+        question: "What are the different interest payout options?",
+        answer: "FDs offer various interest payout frequencies: 1) At Maturity - interest paid at the end of the term, 2) Monthly - interest paid every month, 3) Quarterly - interest paid every 3 months, 4) Half-Yearly - interest paid every 6 months, 5) Yearly - interest paid annually. The payout frequency affects the effective returns due to compounding."
+      },
+      {
+        question: "What is the difference between simple and compound interest in FDs?",
+        answer: "Simple interest is calculated only on the principal amount throughout the tenure. Compound interest is calculated on both the principal and the accumulated interest. When you choose periodic interest payouts (monthly, quarterly, etc.), the interest gets reinvested, leading to compound growth and higher effective returns."
+      },
+      {
+        question: "Do senior citizens get higher FD rates?",
+        answer: "Yes, most banks offer 0.25% to 0.75% higher interest rates for senior citizens (typically 60+ years). This is to provide better returns for retirees who often rely on fixed income investments. The exact rate varies by bank and tenure."
+      },
+      {
+        question: "What is TDS on FD interest?",
+        answer: "TDS (Tax Deducted at Source) is automatically deducted from FD interest at 10% if the total interest exceeds ₹40,000 in a financial year (₹50,000 for senior citizens). You can submit Form 15G/15H to avoid TDS if your total income is below the taxable limit."
+      },
+      {
+        question: "Can I withdraw my FD before maturity?",
+        answer: "Yes, you can withdraw your FD before maturity, but this is called premature withdrawal. Banks usually charge a penalty of 0.5% to 1% on the interest rate. The penalty reduces your effective returns, so it's better to choose the right tenure initially."
+      },
+      {
+        question: "What is the minimum and maximum FD amount?",
+        answer: "The minimum FD amount varies by bank, typically ranging from ₹1,000 to ₹10,000. There's usually no maximum limit, but very large amounts may require special approval. Most banks offer preferential rates for deposits above certain thresholds (like ₹1 lakh or ₹10 lakh)."
+      },
+      {
+        question: "Are FDs taxable?",
+        answer: "Yes, FD interest is fully taxable as 'Income from Other Sources' and is added to your total income. The interest is taxed according to your income tax slab. However, you can claim deductions under Section 80C for tax-saving FDs (5-year lock-in period)."
+      },
+      {
+        question: "What is the effective rate of return?",
+        answer: "The effective rate of return is the actual return you earn after considering factors like TDS, premature withdrawal penalties, and inflation. It's calculated as: ((Net Amount Received - Principal) / Principal) × 100. This gives you the true picture of your investment performance."
+      }
+    ]
   },
   {
     id: "rd-calculator-recurring-deposit",
