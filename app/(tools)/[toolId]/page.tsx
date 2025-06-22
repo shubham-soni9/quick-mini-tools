@@ -55,6 +55,7 @@ import PPFCalculator from '@/app/components/tools/PPFCalculator';
 import MutualFundCalculator from '@/app/components/tools/MutualFundCalculator';
 import LumpsumVsSIPCalculator from '@/app/components/tools/LumpsumVsSIPCalculator';
 import StockReturnCalculator from '@/app/components/tools/StockReturnCalculator';
+import CAGRCalculator from '@/app/components/tools/CAGRCalculator';
 
 interface Props {
   params: Promise<{
@@ -235,6 +236,8 @@ export default async function ToolPage({ params }: Props) {
         return <LumpsumVsSIPCalculator />;
       case 'stock-return-calculator-online':
         return <StockReturnCalculator />;
+      case 'cagr-calculator-compound-annual-growth-rate':
+        return <CAGRCalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
