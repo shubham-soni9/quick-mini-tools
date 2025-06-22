@@ -45,6 +45,7 @@ import CapitalGainsTaxCalculator from '@/app/components/tools/CapitalGainsTaxCal
 import InterestCalculator from '@/app/components/tools/InterestCalculator';
 import InflationAdjustedReturnCalculator from '@/app/components/tools/InflationAdjustedReturnCalculator';
 import ROICalculator from '@/app/components/tools/ROICalculator';
+import ReverseMortgageCalculator from '@/app/components/tools/ReverseMortgageCalculator';
 
 interface Props {
   params: Promise<{
@@ -205,6 +206,8 @@ export default async function ToolPage({ params }: Props) {
         return <InflationAdjustedReturnCalculator />;
       case 'roi-calculator-return-on-investment':
         return <ROICalculator />;
+      case 'reverse-mortgage-calculator':
+        return <ReverseMortgageCalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (

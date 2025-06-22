@@ -228,7 +228,49 @@ export const financeTools: Tool[] = [
     description: "Calculate how much money seniors can receive from a reverse mortgage.",
     icon: "👴",
     category: "finance",
-    link: "/reverse-mortgage-calculator"
+    link: "/reverse-mortgage-calculator",
+    faqs: [
+      {
+        question: "What is a reverse mortgage?",
+        answer: "A reverse mortgage is a loan available to homeowners aged 62 and older that allows them to borrow against their home equity without making monthly payments. The loan is repaid when the borrower moves out, sells the home, or passes away. It's designed to provide income for seniors while allowing them to stay in their home."
+      },
+      {
+        question: "Who qualifies for a reverse mortgage?",
+        answer: "To qualify for a reverse mortgage, you must be at least 62 years old, own your home outright or have significant equity, live in the home as your primary residence, and be able to maintain the property and pay property taxes and insurance. The home must be a single-family home, 2-4 unit property, or approved condominium."
+      },
+      {
+        question: "What are the different types of reverse mortgage payments?",
+        answer: "There are four main payment options: 1) Lump Sum - one-time payment of the full loan amount, 2) Monthly Payment - regular monthly payments for life, 3) Line of Credit - draw money as needed, and 4) Tenure - fixed monthly payments for life. You can also combine these options."
+      },
+      {
+        question: "How much can I borrow with a reverse mortgage?",
+        answer: "The amount you can borrow depends on your age (older borrowers can borrow more), your home's value, current interest rates, and the type of reverse mortgage. Generally, you can borrow 50-60% of your home's value, with older borrowers qualifying for higher amounts."
+      },
+      {
+        question: "What is the principal limit factor?",
+        answer: "The principal limit factor is a percentage that determines how much of your home's value you can borrow. It's based on your age (youngest borrower if there are co-borrowers), current interest rates, and the expected appreciation of your home. The factor increases with age and decreases with higher interest rates."
+      },
+      {
+        question: "Do I have to make monthly payments on a reverse mortgage?",
+        answer: "No, you don't have to make monthly payments on a reverse mortgage. The lender pays you instead. However, you must continue to pay property taxes, homeowners insurance, and maintain the property. If you don't, the loan could become due."
+      },
+      {
+        question: "What happens to my heirs when I pass away?",
+        answer: "When you pass away, your heirs have several options: 1) Pay off the loan and keep the home, 2) Sell the home and keep any remaining equity, 3) Deed the home to the lender if the loan balance exceeds the home's value. They typically have 6-12 months to decide."
+      },
+      {
+        question: "Can I lose my home with a reverse mortgage?",
+        answer: "You can lose your home if you don't meet the loan requirements, such as failing to pay property taxes or insurance, not maintaining the property, or moving out for more than 12 consecutive months. The loan also becomes due if you pass away or sell the home."
+      },
+      {
+        question: "What are the costs of a reverse mortgage?",
+        answer: "Reverse mortgage costs include origination fees (up to 2% of the first $200,000, 1% of the remaining amount), mortgage insurance premiums (2% upfront, 0.5% annually), appraisal fees, title insurance, and closing costs. These can total $10,000-$20,000 or more."
+      },
+      {
+        question: "Is a reverse mortgage right for me?",
+        answer: "A reverse mortgage may be right if you're 62+, have significant home equity, need additional income, and plan to stay in your home. Consider alternatives like downsizing, home equity loans, or selling and renting. Consult with a financial advisor and reverse mortgage counselor before deciding."
+      }
+    ]
   },
   {
     id: "property-tax-calculator-online",
