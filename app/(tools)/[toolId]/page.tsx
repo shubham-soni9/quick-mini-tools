@@ -33,6 +33,7 @@ import EmergencyFundCalculator from '@/app/components/tools/EmergencyFundCalcula
 import SavingsGoalCalculator from '@/app/components/tools/SavingsGoalCalculator';
 import SimpleBudgetCalculator from '@/app/components/tools/SimpleBudgetCalculator';
 import EmiCalculator from '@/app/components/tools/EmiCalculator';
+import Calculator401k from '@/app/components/tools/401kCalculator';
 
 interface Props {
   params: Promise<{
@@ -169,6 +170,8 @@ export default async function ToolPage({ params }: Props) {
         return <SimpleBudgetCalculator/>;
       case 'emi-calculator-equated-monthly-installment':
         return <EmiCalculator />;
+      case '401k-calculator-online':
+        return <Calculator401k />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
