@@ -23,6 +23,11 @@ import DebtPayoffCalculator from '@/app/components/tools/DebtPayoffCalculator';
 import PaydayLoanCalculator from '@/app/components/tools/PaydayLoanCalculator';
 import LoanComparisonCalculator from '@/app/components/tools/LoanComparisonCalculator';
 import CreditCardPayoffCalculator from '@/app/components/tools/CreditCardPayoffCalculator';
+import BusinessLoanCalculator from '@/app/components/tools/BusinessLoanCalculator';
+import DebtToIncomeCalculator from '@/app/components/tools/DebtToIncomeCalculator';
+import RentVsBuyCalculator from '@/app/components/tools/RentVsBuyCalculator';
+import MortgageCalculator from '@/app/components/tools/MortgageCalculator';
+import HomeAffordabilityCalculator from '@/app/components/tools/HomeAffordabilityCalculator';
 
 interface Props {
   params: Promise<{
@@ -139,6 +144,16 @@ export default async function ToolPage({ params }: Props) {
         return <LoanComparisonCalculator />;
       case 'credit-card-payoff-calculator':
         return <CreditCardPayoffCalculator />;
+      case 'business-loan-calculator-online':
+        return <BusinessLoanCalculator />;
+      case 'debt-to-income-ratio-calculator':
+        return <DebtToIncomeCalculator />;
+      case 'rent-vs-buy-calculator-online':
+        return <RentVsBuyCalculator />;
+      case 'mortgage-calculator-online':
+        return <MortgageCalculator />;
+      case 'home-affordability-calculator':
+        return <HomeAffordabilityCalculator/>;  
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
