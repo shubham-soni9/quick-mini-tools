@@ -28,6 +28,7 @@ import DebtToIncomeCalculator from '@/app/components/tools/DebtToIncomeCalculato
 import RentVsBuyCalculator from '@/app/components/tools/RentVsBuyCalculator';
 import MortgageCalculator from '@/app/components/tools/MortgageCalculator';
 import HomeAffordabilityCalculator from '@/app/components/tools/HomeAffordabilityCalculator';
+import PensionCalculator from '@/app/components/tools/PensionCalculator';
 
 interface Props {
   params: Promise<{
@@ -153,7 +154,9 @@ export default async function ToolPage({ params }: Props) {
       case 'mortgage-calculator-online':
         return <MortgageCalculator />;
       case 'home-affordability-calculator':
-        return <HomeAffordabilityCalculator/>;  
+        return <HomeAffordabilityCalculator/>;
+      case 'pension-calculator-online':
+        return <PensionCalculator/>;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
