@@ -21,6 +21,7 @@ import StudentLoanCalculator from '@/app/components/tools/StudentLoanCalculator'
 import AutoLoanCalculator from '@/app/components/tools/AutoLoanCalculator';
 import DebtPayoffCalculator from '@/app/components/tools/DebtPayoffCalculator';
 import PaydayLoanCalculator from '@/app/components/tools/PaydayLoanCalculator';
+import LoanComparisonCalculator from '@/app/components/tools/LoanComparisonCalculator';
 
 interface Props {
   params: Promise<{
@@ -133,6 +134,8 @@ export default async function ToolPage({ params }: Props) {
         return <DebtPayoffCalculator />;
       case 'payday-loan-calculator-online':
         return <PaydayLoanCalculator />;
+      case 'loan-comparison-calculator-online':
+        return <LoanComparisonCalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
