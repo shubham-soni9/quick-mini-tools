@@ -478,7 +478,49 @@ export const financeTools: Tool[] = [
     description: "Estimate how much you need to save for retirement goals and lifestyle.",
     icon: "👴",
     category: "finance",
-    link: "/retirement-savings-calculator"
+    link: "/retirement-savings-calculator",
+    faqs: [
+      {
+        question: "What is a Retirement Savings Calculator?",
+        answer: "A Retirement Savings Calculator helps you estimate how much money you need to save to maintain your desired lifestyle after retirement. It considers factors like current age, retirement age, life expectancy, income needs, inflation, and expected investment returns."
+      },
+      {
+        question: "How much should I save for retirement?",
+        answer: "A common rule of thumb is to save 10-15% of your income, but the exact amount depends on your age, desired retirement lifestyle, and other factors. This calculator helps you determine the specific amount needed based on your unique situation."
+      },
+      {
+        question: "What is the 4% rule?",
+        answer: "The 4% rule suggests you can safely withdraw 4% of your retirement savings annually without running out of money. This is based on historical market returns and is used to estimate how much you need to save for retirement."
+      },
+      {
+        question: "How does inflation affect retirement planning?",
+        answer: "Inflation reduces the purchasing power of money over time. A 2-3% annual inflation rate means your retirement income needs will be significantly higher than your current income needs. The calculator accounts for this by inflating your desired retirement income."
+      },
+      {
+        question: "What is a replacement ratio?",
+        answer: "The replacement ratio is the percentage of your pre-retirement income you'll need in retirement. Most people need 70-80% of their pre-retirement income, as some expenses (like work-related costs) decrease while others (like healthcare) may increase."
+      },
+      {
+        question: "How do I account for Social Security?",
+        answer: "Social Security provides a base income in retirement. You can estimate your benefits using the Social Security Administration's calculator. Include this amount in the calculator to reduce the amount you need to save from other sources."
+      },
+      {
+        question: "What if I start saving late?",
+        answer: "Starting late means you'll need to save more aggressively or adjust your retirement goals. The calculator shows the monthly savings needed, which may be higher for late starters. Consider working longer or reducing retirement expenses."
+      },
+      {
+        question: "How do investment returns affect my savings needs?",
+        answer: "Higher expected returns mean you need to save less, but they also come with more risk. Conservative estimates (5-7%) are safer for planning. The calculator uses your expected return to project how your savings will grow over time."
+      },
+      {
+        question: "What is a savings gap?",
+        answer: "The savings gap is the difference between what you need to save and what your current savings will grow to by retirement. A positive gap means you need to save more; a negative gap means you're on track or ahead of schedule."
+      },
+      {
+        question: "Should I include other income sources?",
+        answer: "Yes, include all expected income sources like pensions, rental income, part-time work, or other investments. This reduces the amount you need to save and provides a more accurate retirement plan."
+      }
+    ]
   },
   {
     id: "401k-calculator-online",
