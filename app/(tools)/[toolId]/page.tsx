@@ -56,6 +56,7 @@ import MutualFundCalculator from '@/app/components/tools/MutualFundCalculator';
 import LumpsumVsSIPCalculator from '@/app/components/tools/LumpsumVsSIPCalculator';
 import StockReturnCalculator from '@/app/components/tools/StockReturnCalculator';
 import CAGRCalculator from '@/app/components/tools/CAGRCalculator';
+import DividendReinvestmentCalculator from '@/app/components/tools/DividendReinvestmentCalculator';
 
 interface Props {
   params: Promise<{
@@ -238,6 +239,8 @@ export default async function ToolPage({ params }: Props) {
         return <StockReturnCalculator />;
       case 'cagr-calculator-compound-annual-growth-rate':
         return <CAGRCalculator />;
+      case 'dividend-reinvestment-calculator-drip':
+        return <DividendReinvestmentCalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
