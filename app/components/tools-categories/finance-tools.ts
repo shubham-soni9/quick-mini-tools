@@ -278,7 +278,49 @@ export const financeTools: Tool[] = [
     description: "Estimate annual property tax based on home value and local tax rates.",
     icon: "🏛️",
     category: "finance",
-    link: "/property-tax-calculator"
+    link: "/property-tax-calculator",
+    faqs: [
+      {
+        question: "What is property tax?",
+        answer: "Property tax is an annual tax levied by local governments (county, city, school district) based on the assessed value of real estate. It's a primary source of revenue for funding essential services like schools, roads, police, fire protection, libraries, and local government operations."
+      },
+      {
+        question: "How is property tax calculated?",
+        answer: "Property tax is calculated by: 1) Determining the property's market value, 2) Applying an assessment ratio (typically 70-90% of market value), 3) Subtracting any applicable exemptions (like homestead exemption), 4) Multiplying the taxable value by the combined tax rates from all taxing jurisdictions."
+      },
+      {
+        question: "What is the assessment ratio?",
+        answer: "The assessment ratio is the percentage of a property's market value that is used for tax purposes. For example, if your home is worth ₹10 lakh and the assessment ratio is 80%, your assessed value would be ₹8 lakh. Assessment ratios vary by location and are set by local governments."
+      },
+      {
+        question: "What is a homestead exemption?",
+        answer: "A homestead exemption reduces the taxable value of your primary residence, lowering your property tax bill. It can be a fixed amount (e.g., ₹50,000) or a percentage of the assessed value. Eligibility requirements vary by location but typically require the property to be your primary residence."
+      },
+      {
+        question: "What are the different types of property tax rates?",
+        answer: "Property tax rates typically include: County tax (funds county government), City tax (funds municipal services), School tax (funds public education), and Special tax (funds specific projects like roads, parks, or economic development). Each jurisdiction sets its own rate."
+      },
+      {
+        question: "How often are property taxes assessed?",
+        answer: "Property assessments are typically conducted annually, but the frequency varies by location. Some areas reassess every year, while others may do so every 2-5 years. Major renovations or changes in ownership may trigger additional assessments."
+      },
+      {
+        question: "Can I appeal my property tax assessment?",
+        answer: "Yes, most jurisdictions allow property owners to appeal their tax assessment if they believe it's incorrect. The appeal process usually involves providing evidence of comparable property sales or assessments. Deadlines and procedures vary by location."
+      },
+      {
+        question: "What is the effective tax rate?",
+        answer: "The effective tax rate is the total property tax paid divided by the property's market value, expressed as a percentage. It shows the true cost of property taxes relative to your home's value and is useful for comparing tax burdens across different areas."
+      },
+      {
+        question: "How do property taxes affect homeownership costs?",
+        answer: "Property taxes are a significant ongoing cost of homeownership. They're typically paid monthly (as part of your mortgage payment) or annually. High property taxes can significantly impact affordability, especially in areas with expensive homes or high tax rates."
+      },
+      {
+        question: "Are property taxes deductible?",
+        answer: "Property taxes on your primary residence are generally deductible on your income tax return, subject to certain limitations. However, tax laws change, so it's important to consult with a tax professional about current deductibility rules in your jurisdiction."
+      }
+    ]
   },
 
   // Finance Tools - Investments & Wealth
