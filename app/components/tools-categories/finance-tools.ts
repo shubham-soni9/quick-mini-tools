@@ -530,7 +530,49 @@ export const financeTools: Tool[] = [
     description: "Estimate maturity amount and tax-free returns of PPF investment over 15 years.",
     icon: "🏛️",
     category: "finance",
-    link: "/ppf-calculator"
+    link: "/ppf-calculator",
+    faqs: [
+      {
+        question: "What is PPF (Public Provident Fund)?",
+        answer: "PPF is a government-backed long-term savings scheme with a 15-year lock-in period. It offers tax-free returns and is considered one of the safest investment options. PPF accounts can be opened at post offices and authorized banks."
+      },
+      {
+        question: "What are the PPF contribution limits?",
+        answer: "The minimum contribution is ₹500 per year, and the maximum is ₹1.5 lakh per year. You can contribute in multiple installments throughout the year, but the total should not exceed ₹1.5 lakh."
+      },
+      {
+        question: "What is the PPF interest rate?",
+        answer: "The PPF interest rate is set by the government and is currently 7.1% per annum (as of 2024). The rate is reviewed quarterly and is compounded yearly. Interest is credited to the account at the end of each financial year."
+      },
+      {
+        question: "What is the lock-in period for PPF?",
+        answer: "PPF has a lock-in period of 15 years from the date of opening the account. After 15 years, you can either withdraw the entire amount or extend the account in blocks of 5 years with or without contributions."
+      },
+      {
+        question: "Can I withdraw money from PPF before maturity?",
+        answer: "Yes, partial withdrawals are allowed from the 7th financial year onwards. You can withdraw up to 50% of the balance at the end of the 4th year or 50% of the balance at the end of the preceding year, whichever is lower. Only one withdrawal is allowed per financial year."
+      },
+      {
+        question: "What are the tax benefits of PPF?",
+        answer: "PPF offers triple tax benefits: 1) Tax deduction under Section 80C up to ₹1.5 lakh, 2) Tax-free interest earned, 3) Tax-free maturity amount. This makes it an EET (Exempt-Exempt-Exempt) investment."
+      },
+      {
+        question: "Can I extend my PPF account beyond 15 years?",
+        answer: "Yes, you can extend your PPF account beyond 15 years in blocks of 5 years. You can choose to extend with or without making further contributions. The extension can be done indefinitely."
+      },
+      {
+        question: "What happens if I don't contribute to PPF?",
+        answer: "If you don't contribute for a year, your account becomes inactive. To reactivate it, you need to pay a penalty of ₹50 for each year of default and contribute ₹500 for each defaulted year."
+      },
+      {
+        question: "Can I take a loan against my PPF?",
+        answer: "Yes, you can take a loan against your PPF balance from the 3rd financial year onwards. The loan amount can be up to 25% of the balance at the end of the 2nd year. The loan must be repaid within 36 months."
+      },
+      {
+        question: "How is PPF different from other fixed deposits?",
+        answer: "PPF offers tax-free returns, government guarantee, and longer lock-in period (15 years vs 1-10 years for FDs). PPF interest is compounded yearly, while FD interest can be compounded monthly, quarterly, or yearly. PPF has contribution limits, while FDs don't."
+      }
+    ]
   },
   {
     id: "mutual-fund-calculator-online",
