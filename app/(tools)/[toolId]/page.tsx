@@ -40,7 +40,7 @@ import CryptoProfitCalculator from '@/app/components/tools/CryptoProfitCalculato
 import DepreciationCalculator from '@/app/components/tools/DepreciationCalculator';
 import SelfEmploymentTaxCalculator from '@/app/components/tools/SelfEmploymentTaxCalculator';
 import GratuityCalculator from '@/app/components/tools/GratuityCalculator';
-import VatCalculator from '@/app/components/tools/VatCalculatorTool';
+import VatCalculatorTool from '@/app/components/tools/VatCalculatorTool';
 
 interface Props {
   params: Promise<{
@@ -192,7 +192,7 @@ export default async function ToolPage({ params }: Props) {
       case 'gratuity-calculator-online':
         return <GratuityCalculator />;
       case 'vat-calculator-online':
-        return <VatCalculator/>;
+        return <VatCalculatorTool/>;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
