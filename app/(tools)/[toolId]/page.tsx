@@ -20,6 +20,7 @@ import PersonalLoanCalculator from '@/app/components/tools/PersonalLoanCalculato
 import StudentLoanCalculator from '@/app/components/tools/StudentLoanCalculator';
 import AutoLoanCalculator from '@/app/components/tools/AutoLoanCalculator';
 import DebtPayoffCalculator from '@/app/components/tools/DebtPayoffCalculator';
+import PaydayLoanCalculator from '@/app/components/tools/PaydayLoanCalculator';
 
 interface Props {
   params: Promise<{
@@ -130,6 +131,8 @@ export default async function ToolPage({ params }: Props) {
         return <AutoLoanCalculator />;
       case 'debt-snowball-avalanche-calculator':
         return <DebtPayoffCalculator />;
+      case 'payday-loan-calculator-online':
+        return <PaydayLoanCalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
