@@ -37,6 +37,7 @@ import Calculator401k from '@/app/components/tools/401kCalculator';
 import RetirementSavingsCalculator from '@/app/components/tools/RetirementSavingsCalculator';
 import ForexTradingCalculator from '@/app/components/tools/ForexTradingCalculator';
 import CryptoProfitCalculator from '@/app/components/tools/CryptoProfitCalculator';
+import DepreciationCalculator from '@/app/components/tools/DepreciationCalculator';
 
 interface Props {
   params: Promise<{
@@ -181,6 +182,8 @@ export default async function ToolPage({ params }: Props) {
         return <ForexTradingCalculator />;
       case 'crypto-profit-calculator-online':
         return <CryptoProfitCalculator />;
+      case 'depreciation-calculator-straight-line-declining-balance':
+        return <DepreciationCalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (

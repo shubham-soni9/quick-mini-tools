@@ -442,7 +442,49 @@ export const financeTools: Tool[] = [
     description: "Estimate depreciation on business assets using straight-line or declining balance methods.",
     icon: "📉",
     category: "finance",
-    link: "/depreciation-calculator"
+    link: "/depreciation-calculator",
+    faqs: [
+      {
+        question: "What is depreciation?",
+        answer: "Depreciation is the systematic allocation of an asset's cost over its useful life. It reflects the wear and tear, obsolescence, or decline in value of business assets over time. It's an accounting method that allows businesses to spread the cost of an asset over multiple years."
+      },
+      {
+        question: "What is the straight-line depreciation method?",
+        answer: "Straight-line depreciation allocates an equal amount of depreciation expense each year over the asset's useful life. The formula is: (Asset Cost - Salvage Value) ÷ Useful Life. This method is simple, predictable, and most commonly used for financial reporting."
+      },
+      {
+        question: "What is the declining balance depreciation method?",
+        answer: "Declining balance depreciation applies a higher depreciation rate in the early years of an asset's life, with decreasing amounts in later years. This method reflects the reality that many assets lose value more quickly in their early years. Common rates include 150%, 200% (double declining), and 250%."
+      },
+      {
+        question: "What is salvage value?",
+        answer: "Salvage value (also called residual value) is the estimated amount an asset will be worth at the end of its useful life. It's the amount you expect to receive when you sell or dispose of the asset. This value is subtracted from the asset cost to determine the depreciable amount."
+      },
+      {
+        question: "What is useful life?",
+        answer: "Useful life is the estimated period over which an asset is expected to be useful for the business. It's the time during which the asset will generate economic benefits. Useful life can be based on physical wear and tear, technological obsolescence, or legal/contractual limits."
+      },
+      {
+        question: "When should I use straight-line vs declining balance?",
+        answer: "Use straight-line when you want consistent, predictable expenses and the asset loses value evenly over time. Use declining balance when the asset loses value more quickly in early years (like technology equipment) or when you want higher tax deductions in early years."
+      },
+      {
+        question: "What is accumulated depreciation?",
+        answer: "Accumulated depreciation is the total amount of depreciation expense that has been recorded for an asset since it was acquired. It's a contra-asset account that reduces the book value of the asset on the balance sheet."
+      },
+      {
+        question: "What is book value?",
+        answer: "Book value (also called carrying value) is the asset's original cost minus accumulated depreciation. It represents the remaining value of the asset on the company's books. Book value may differ significantly from market value."
+      },
+      {
+        question: "How does depreciation affect taxes?",
+        answer: "Depreciation reduces taxable income by allowing businesses to deduct a portion of the asset's cost each year. This can provide significant tax benefits, especially with accelerated depreciation methods that allow larger deductions in early years."
+      },
+      {
+        question: "What are first-year conventions?",
+        answer: "First-year conventions determine how much depreciation to claim in the year an asset is placed in service. Full-year assumes the asset was used for the entire year. Half-year assumes 6 months of use. Mid-month assumes the asset was placed in service in the middle of the month."
+      }
+    ]
   },
 
   // Finance Tools - Currency & Crypto
