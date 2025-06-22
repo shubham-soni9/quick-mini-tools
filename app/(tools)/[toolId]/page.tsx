@@ -43,6 +43,7 @@ import GratuityCalculator from '@/app/components/tools/GratuityCalculator';
 import VatCalculatorTool from '@/app/components/tools/VatCalculatorTool';
 import CapitalGainsTaxCalculator from '@/app/components/tools/CapitalGainsTaxCalculator';
 import InterestCalculator from '@/app/components/tools/InterestCalculator';
+import InflationAdjustedReturnCalculator from '@/app/components/tools/InflationAdjustedReturnCalculator';
 
 interface Props {
   params: Promise<{
@@ -199,6 +200,8 @@ export default async function ToolPage({ params }: Props) {
         return <CapitalGainsTaxCalculator />;
       case 'interest-calculator-simple-compound':
         return <InterestCalculator />;
+      case 'inflation-adjusted-return-calculator':
+        return <InflationAdjustedReturnCalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
