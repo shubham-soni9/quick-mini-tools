@@ -48,6 +48,7 @@ import ROICalculator from '@/app/components/tools/ROICalculator';
 import ReverseMortgageCalculator from '@/app/components/tools/ReverseMortgageCalculator';
 import PropertyTaxCalculator from '@/app/components/tools/PropertyTaxCalculator';
 import InvestmentCalculator from '@/app/components/tools/InvestmentCalculator';
+import SIPCalculator from '@/app/components/tools/SIPCalculator';
 
 interface Props {
   params: Promise<{
@@ -214,6 +215,8 @@ export default async function ToolPage({ params }: Props) {
         return <PropertyTaxCalculator />;
       case 'investment-calculator-online':
         return <InvestmentCalculator />;
+      case 'sip-calculator-systematic-investment-plan':
+        return <SIPCalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (

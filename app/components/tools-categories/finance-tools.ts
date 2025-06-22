@@ -380,7 +380,49 @@ export const financeTools: Tool[] = [
     description: "Calculate returns from periodic mutual fund investments with compound growth.",
     icon: "📊",
     category: "finance",
-    link: "/sip-calculator"
+    link: "/sip-calculator",
+    faqs: [
+      {
+        question: "What is SIP (Systematic Investment Plan)?",
+        answer: "SIP is an investment strategy where you invest a fixed amount regularly (usually monthly) in mutual funds. Instead of investing a large lump sum, you invest smaller amounts periodically, which helps in rupee-cost averaging and reduces the impact of market volatility on your investments."
+      },
+      {
+        question: "How does SIP work?",
+        answer: "In SIP, you authorize your bank to automatically debit a fixed amount from your account on a specified date each month. This amount is used to purchase units of a mutual fund at the prevailing Net Asset Value (NAV). Over time, you accumulate more units, and the power of compound interest helps your investment grow significantly."
+      },
+      {
+        question: "What is rupee-cost averaging?",
+        answer: "Rupee-cost averaging is the benefit of SIP where you buy more units when the market is down (lower NAV) and fewer units when the market is up (higher NAV). This averages out your purchase cost over time and reduces the risk of investing at market peaks."
+      },
+      {
+        question: "What is Step-Up SIP?",
+        answer: "Step-Up SIP allows you to increase your monthly investment amount periodically (monthly, quarterly, or yearly). This is useful when your income increases over time. For example, you can start with ₹5,000 per month and increase it by ₹500 every year, helping you save more as your earning capacity grows."
+      },
+      {
+        question: "How is SIP return calculated?",
+        answer: "SIP returns are calculated using the compound interest formula: FV = P × (((1 + r)^n - 1) / r) × (1 + r), where P is the monthly investment, r is the monthly return rate, and n is the total number of months. The calculator also accounts for expense ratios and shows both gross and net returns."
+      },
+      {
+        question: "What is the expense ratio?",
+        answer: "The expense ratio is the annual fee charged by mutual funds to manage your investments. It's expressed as a percentage of your total investment. For example, a 1.5% expense ratio means ₹1.50 is deducted for every ₹100 invested. Lower expense ratios generally mean higher net returns."
+      },
+      {
+        question: "What is the difference between absolute return and annualized return?",
+        answer: "Absolute return is the total percentage gain over the entire investment period, while annualized return is the average yearly return. For example, if you invest for 10 years and get 100% absolute return, your annualized return would be approximately 7.2% (using compound annual growth rate)."
+      },
+      {
+        question: "When should I start SIP?",
+        answer: "The best time to start SIP is now. SIP works best over long periods (5+ years), so starting early gives you more time for compound interest to work. Even small amounts like ₹1,000 per month can grow into significant wealth over 15-20 years with consistent investing."
+      },
+      {
+        question: "Can I stop or modify my SIP?",
+        answer: "Yes, you can stop, pause, or modify your SIP at any time. You can increase/decrease the amount, change the frequency, or switch to a different fund. However, it's recommended to stay invested for the long term to benefit from compound growth and rupee-cost averaging."
+      },
+      {
+        question: "What are the tax implications of SIP?",
+        answer: "SIP investments in equity mutual funds are subject to capital gains tax. Short-term gains (held < 1 year) are taxed at 15%, while long-term gains (held ≥ 1 year) up to ₹1 lakh are tax-free, and gains above ₹1 lakh are taxed at 10%. For debt funds, gains are taxed as per your income tax slab."
+      }
+    ]
   },
   {
     id: "fd-calculator-fixed-deposit-online",
