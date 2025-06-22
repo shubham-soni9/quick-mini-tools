@@ -480,7 +480,49 @@ export const financeTools: Tool[] = [
     description: "Compute returns on monthly recurring deposits with compound interest calculation.",
     icon: "💰",
     category: "finance",
-    link: "/rd-calculator"
+    link: "/rd-calculator",
+    faqs: [
+      {
+        question: "What is a Recurring Deposit (RD)?",
+        answer: "A Recurring Deposit is a savings scheme where you deposit a fixed amount every month for a fixed tenure at a predetermined interest rate. RDs are ideal for building a lump sum for future goals and offer guaranteed returns with low risk."
+      },
+      {
+        question: "How is RD interest calculated?",
+        answer: "RD interest is compounded (usually quarterly) and calculated on each monthly deposit for the remaining period. The formula is: M = P × n + P × n(n+1) × r / (2×12×100), where M is maturity, P is monthly deposit, n is number of months, r is annual rate. For compounding, iterative calculation is used."
+      },
+      {
+        question: "What are the compounding options for RD?",
+        answer: "Most banks compound RD interest quarterly, but some offer monthly or yearly compounding. The more frequent the compounding, the higher your effective returns."
+      },
+      {
+        question: "Do senior citizens get higher RD rates?",
+        answer: "Yes, most banks offer 0.25% to 0.75% higher interest rates for senior citizens (typically 60+ years). This helps retirees earn better returns on their savings."
+      },
+      {
+        question: "What is TDS on RD interest?",
+        answer: "TDS (Tax Deducted at Source) is deducted at 10% if the total interest exceeds ₹40,000 in a financial year (₹50,000 for senior citizens). You can submit Form 15G/15H to avoid TDS if your total income is below the taxable limit."
+      },
+      {
+        question: "Can I withdraw my RD before maturity?",
+        answer: "Yes, you can withdraw your RD before maturity, but banks usually charge a penalty on the interest rate. The penalty reduces your effective returns."
+      },
+      {
+        question: "Are RDs taxable?",
+        answer: "Yes, RD interest is fully taxable as 'Income from Other Sources' and is added to your total income. The interest is taxed according to your income tax slab."
+      },
+      {
+        question: "What is the minimum and maximum RD amount?",
+        answer: "The minimum RD amount varies by bank, typically starting from ₹100 or ₹500 per month. There's usually no maximum limit, but very large amounts may require special approval."
+      },
+      {
+        question: "What happens if I miss an RD installment?",
+        answer: "If you miss an RD installment, banks may charge a penalty or reduce the interest rate. Repeated defaults can lead to account closure. Always check your bank's policy."
+      },
+      {
+        question: "What is the effective rate of return?",
+        answer: "The effective rate of return is the actual return you earn after considering TDS, penalties, and compounding. It's calculated as: ((Net Amount Received - Total Deposit) / Total Deposit) × 100."
+      }
+    ]
   },
   {
     id: "ppf-calculator-public-provident-fund",

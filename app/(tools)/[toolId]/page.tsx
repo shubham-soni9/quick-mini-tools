@@ -50,6 +50,7 @@ import PropertyTaxCalculator from '@/app/components/tools/PropertyTaxCalculator'
 import InvestmentCalculator from '@/app/components/tools/InvestmentCalculator';
 import SIPCalculator from '@/app/components/tools/SIPCalculator';
 import FDCalculator from '@/app/components/tools/FDCalculator';
+import RDCalculator from '@/app/components/tools/RDCalculator';
 
 interface Props {
   params: Promise<{
@@ -220,6 +221,8 @@ export default async function ToolPage({ params }: Props) {
         return <SIPCalculator />;
       case 'fd-calculator-fixed-deposit-online':
         return <FDCalculator />;
+      case 'rd-calculator-recurring-deposit':
+        return <RDCalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
