@@ -460,7 +460,49 @@ export const financeTools: Tool[] = [
     description: "Calculate ROI for buying/selling cryptocurrencies with transaction fees.",
     icon: "₿",
     category: "finance",
-    link: "/crypto-profit-calculator"
+    link: "/crypto-profit-calculator",
+    faqs: [
+      {
+        question: "What is a Crypto Profit Calculator?",
+        answer: "A Crypto Profit Calculator helps you calculate the profit or loss from cryptocurrency trades, including fees, ROI, and annualized returns. It's essential for understanding the true cost and potential gains of crypto investments."
+      },
+      {
+        question: "How do I calculate crypto profit?",
+        answer: "Crypto profit is calculated as: (Sell Price - Buy Price) × Amount - Total Fees. The calculator accounts for both buy and sell fees, which can significantly impact your actual returns."
+      },
+      {
+        question: "What are crypto trading fees?",
+        answer: "Crypto trading fees include exchange fees (usually 0.1-0.5%), network fees (gas fees for Ethereum), and withdrawal fees. These fees can be percentage-based or fixed amounts and vary by exchange and cryptocurrency."
+      },
+      {
+        question: "How do I calculate ROI in crypto?",
+        answer: "ROI (Return on Investment) is calculated as: ((Current Value - Initial Investment) / Initial Investment) × 100. The calculator shows both simple ROI and annualized ROI for better comparison."
+      },
+      {
+        question: "What is annualized ROI?",
+        answer: "Annualized ROI converts your return to an annual rate, making it easier to compare investments held for different time periods. It's calculated using compound interest formulas."
+      },
+      {
+        question: "What is a breakeven price?",
+        answer: "The breakeven price is the price at which you neither profit nor lose money after accounting for all fees. You need to sell above this price to make a profit."
+      },
+      {
+        question: "How do fees affect my profits?",
+        answer: "Fees reduce your effective buy price and increase your effective sell price. For example, a 0.1% fee on a $1,000 purchase adds $1 to your cost, and the same fee on a $1,200 sale reduces proceeds by $1.20."
+      },
+      {
+        question: "Should I include gas fees?",
+        answer: "Yes, include all transaction costs including gas fees, especially for Ethereum-based tokens. Gas fees can vary significantly and should be factored into your profit calculations."
+      },
+      {
+        question: "What is dollar-cost averaging?",
+        answer: "Dollar-cost averaging involves buying a fixed dollar amount of crypto regularly, regardless of price. This strategy reduces the impact of volatility and can lower your average purchase price over time."
+      },
+      {
+        question: "How do I manage crypto taxes?",
+        answer: "Crypto gains are typically taxable. Keep detailed records of all transactions including dates, amounts, and prices. Consider using crypto tax software to track your cost basis and calculate gains/losses accurately."
+      }
+    ]
   },
   {
     id: "forex-trading-calculator",

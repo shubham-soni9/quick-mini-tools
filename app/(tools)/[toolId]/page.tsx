@@ -36,6 +36,7 @@ import EmiCalculator from '@/app/components/tools/EmiCalculator';
 import Calculator401k from '@/app/components/tools/401kCalculator';
 import RetirementSavingsCalculator from '@/app/components/tools/RetirementSavingsCalculator';
 import ForexTradingCalculator from '@/app/components/tools/ForexTradingCalculator';
+import CryptoProfitCalculator from '@/app/components/tools/CryptoProfitCalculator';
 
 interface Props {
   params: Promise<{
@@ -178,6 +179,8 @@ export default async function ToolPage({ params }: Props) {
         return <RetirementSavingsCalculator />;
       case 'forex-trading-calculator':
         return <ForexTradingCalculator />;
+      case 'crypto-profit-calculator-online':
+        return <CryptoProfitCalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
