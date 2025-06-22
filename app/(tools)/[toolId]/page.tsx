@@ -54,6 +54,7 @@ import RDCalculator from '@/app/components/tools/RDCalculator';
 import PPFCalculator from '@/app/components/tools/PPFCalculator';
 import MutualFundCalculator from '@/app/components/tools/MutualFundCalculator';
 import LumpsumVsSIPCalculator from '@/app/components/tools/LumpsumVsSIPCalculator';
+import StockReturnCalculator from '@/app/components/tools/StockReturnCalculator';
 
 interface Props {
   params: Promise<{
@@ -232,6 +233,8 @@ export default async function ToolPage({ params }: Props) {
         return <MutualFundCalculator />;
       case 'lumpsum-vs-sip-calculator':
         return <LumpsumVsSIPCalculator />;
+      case 'stock-return-calculator-online':
+        return <StockReturnCalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
