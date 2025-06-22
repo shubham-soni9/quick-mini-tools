@@ -30,6 +30,7 @@ import MortgageCalculator from '@/app/components/tools/MortgageCalculator';
 import HomeAffordabilityCalculator from '@/app/components/tools/HomeAffordabilityCalculator';
 import PensionCalculator from '@/app/components/tools/PensionCalculator';
 import EmergencyFundCalculator from '@/app/components/tools/EmergencyFundCalculator';
+import SavingsGoalCalculator from '@/app/components/tools/SavingsGoalCalculator';
 
 interface Props {
   params: Promise<{
@@ -160,6 +161,8 @@ export default async function ToolPage({ params }: Props) {
         return <PensionCalculator/>;
       case 'emergency-fund-calculator':
         return <EmergencyFundCalculator/>;
+      case 'savings-goal-calculator-online':
+        return <SavingsGoalCalculator/>;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
