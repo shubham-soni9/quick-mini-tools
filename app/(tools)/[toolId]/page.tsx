@@ -42,6 +42,7 @@ import SelfEmploymentTaxCalculator from '@/app/components/tools/SelfEmploymentTa
 import GratuityCalculator from '@/app/components/tools/GratuityCalculator';
 import VatCalculatorTool from '@/app/components/tools/VatCalculatorTool';
 import CapitalGainsTaxCalculator from '@/app/components/tools/CapitalGainsTaxCalculator';
+import InterestCalculator from '@/app/components/tools/InterestCalculator';
 
 interface Props {
   params: Promise<{
@@ -196,6 +197,8 @@ export default async function ToolPage({ params }: Props) {
         return <VatCalculatorTool/>;
       case 'capital-gains-tax-calculator':
         return <CapitalGainsTaxCalculator />;
+      case 'interest-calculator-simple-compound':
+        return <InterestCalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
