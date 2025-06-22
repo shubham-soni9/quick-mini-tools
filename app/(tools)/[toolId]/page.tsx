@@ -29,6 +29,7 @@ import RentVsBuyCalculator from '@/app/components/tools/RentVsBuyCalculator';
 import MortgageCalculator from '@/app/components/tools/MortgageCalculator';
 import HomeAffordabilityCalculator from '@/app/components/tools/HomeAffordabilityCalculator';
 import PensionCalculator from '@/app/components/tools/PensionCalculator';
+import EmergencyFundCalculator from '@/app/components/tools/EmergencyFundCalculator';
 
 interface Props {
   params: Promise<{
@@ -157,6 +158,8 @@ export default async function ToolPage({ params }: Props) {
         return <HomeAffordabilityCalculator/>;
       case 'pension-calculator-online':
         return <PensionCalculator/>;
+      case 'emergency-fund-calculator':
+        return <EmergencyFundCalculator/>;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
