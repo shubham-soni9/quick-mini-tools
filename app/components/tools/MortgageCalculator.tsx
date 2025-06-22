@@ -736,7 +736,7 @@ AFFORDABILITY: ${mortgageDetails.totalMonthlyPayment < 30000 ? 'Very affordable'
         </div>
 
         {/* FAQ Section */}
-        {tool && <ToolFAQ tool={tool} />}
+        <ToolFAQ faqs={tool?.faqs || []} />
       </div>
     </div>
   );

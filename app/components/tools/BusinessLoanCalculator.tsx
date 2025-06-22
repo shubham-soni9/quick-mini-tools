@@ -650,7 +650,7 @@ RECOMMENDATION: ${loanDetails.debtServiceCoverageRatio > 1.5 ? 'Strong debt serv
         </div>
 
         {/* FAQ Section */}
-        {tool && <ToolFAQ tool={tool} />}
+        <ToolFAQ faqs={tool?.faqs || []} />
       </div>
     </div>
   );

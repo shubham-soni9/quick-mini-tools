@@ -38,6 +38,9 @@ import RetirementSavingsCalculator from '@/app/components/tools/RetirementSaving
 import ForexTradingCalculator from '@/app/components/tools/ForexTradingCalculator';
 import CryptoProfitCalculator from '@/app/components/tools/CryptoProfitCalculator';
 import DepreciationCalculator from '@/app/components/tools/DepreciationCalculator';
+import SelfEmploymentTaxCalculator from '@/app/components/tools/SelfEmploymentTaxCalculator';
+import GratuityCalculator from '@/app/components/tools/GratuityCalculator';
+import VatCalculator from '@/app/components/tools/VatCalculatorTool';
 
 interface Props {
   params: Promise<{
@@ -184,6 +187,12 @@ export default async function ToolPage({ params }: Props) {
         return <CryptoProfitCalculator />;
       case 'depreciation-calculator-straight-line-declining-balance':
         return <DepreciationCalculator />;
+      case 'self-employment-tax-calculator':
+        return <SelfEmploymentTaxCalculator />;
+      case 'gratuity-calculator-online':
+        return <GratuityCalculator />;
+      case 'vat-calculator-online':
+        return <VatCalculator/>;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (

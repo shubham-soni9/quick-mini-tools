@@ -12,7 +12,7 @@ export const financeTools: Tool[] = [
     faqs: [
       {
         question: "What is a Personal Loan Calculator?",
-        answer: "A Personal Loan Calculator helps you estimate monthly EMI, total interest payable, and repayment schedule for personal loans using principal amount, interest rate, and loan tenure."
+        answer: "A Personal Loan Calculator helps you estimate monthly EMI, total interest, and repayment schedule for personal loans using principal amount, interest rate, and loan tenure."
       },
       {
         question: "How is EMI calculated for personal loans?",
@@ -418,7 +418,49 @@ export const financeTools: Tool[] = [
     description: "Estimate tax liabilities for freelancers or self-employed individuals.",
     icon: "👨‍💼",
     category: "finance",
-    link: "/self-employment-tax-calculator"
+    link: "/self-employment-tax-calculator",
+    faqs: [
+      {
+        question: "What is self-employment tax?",
+        answer: "Self-employment tax consists of Social Security and Medicare taxes for individuals who work for themselves. Unlike employees who have these taxes withheld by their employers, self-employed individuals must pay both the employee and employer portions, totaling 15.3% of net earnings."
+      },
+      {
+        question: "How is self-employment tax calculated?",
+        answer: "Self-employment tax is calculated as 15.3% of your net earnings from self-employment. This includes 12.4% for Social Security (up to the annual limit of $168,600 in 2024) and 2.9% for Medicare (no income limit). You can deduct 50% of the self-employment tax from your income for income tax purposes."
+      },
+      {
+        question: "What is the difference between self-employment tax and income tax?",
+        answer: "Self-employment tax is specifically for Social Security and Medicare contributions, while income tax is based on your total taxable income after deductions. Self-employed individuals must pay both, and the self-employment tax is calculated on net earnings before income tax deductions."
+      },
+      {
+        question: "When do I need to pay estimated taxes?",
+        answer: "If you expect to owe $1,000 or more in taxes for the year, you must make quarterly estimated tax payments. These are due on April 15, June 17, September 16, and January 15 of the following year. Failure to pay can result in penalties and interest."
+      },
+      {
+        question: "How much should I set aside for taxes?",
+        answer: "As a general rule, self-employed individuals should set aside 25-30% of their net earnings for taxes. This includes self-employment tax (15.3%), federal income tax, and state/local taxes. The exact percentage depends on your income level and deductions."
+      },
+      {
+        question: "What deductions can I take as a self-employed person?",
+        answer: "Common deductions include business expenses (office supplies, equipment, travel), health insurance premiums, retirement contributions (SEP-IRA, Solo 401(k)), home office expenses, and vehicle expenses for business use. Keep detailed records of all business-related expenses."
+      },
+      {
+        question: "What is the Social Security earnings limit?",
+        answer: "In 2024, Social Security tax applies only to the first $168,600 of net earnings. Any earnings above this amount are not subject to the 12.4% Social Security tax, but the 2.9% Medicare tax continues to apply to all earnings."
+      },
+      {
+        question: "Can I reduce my self-employment tax?",
+        answer: "You can reduce your self-employment tax by maximizing legitimate business deductions, which lower your net earnings. Additionally, contributing to retirement plans like SEP-IRA or Solo 401(k) can reduce your taxable income and overall tax burden."
+      },
+      {
+        question: "What happens if I don't pay estimated taxes?",
+        answer: "If you don't pay estimated taxes when required, you may face penalties and interest charges. The IRS can also require you to pay taxes in larger installments in the future. It's important to stay current with your tax obligations."
+      },
+      {
+        question: "How do I file self-employment taxes?",
+        answer: "Self-employed individuals file Schedule C (Profit or Loss From Business) with their Form 1040, and Schedule SE (Self-Employment Tax). You may also need to file quarterly estimated tax payments using Form 1040-ES. Consider using tax software or consulting a tax professional."
+      }
+    ]
   },
   {
     id: "gratuity-calculator-online",
@@ -426,7 +468,49 @@ export const financeTools: Tool[] = [
     description: "Compute gratuity benefits based on tenure and last drawn salary.",
     icon: "🎁",
     category: "finance",
-    link: "/gratuity-calculator"
+    link: "/gratuity-calculator",
+    faqs: [
+      {
+        question: "What is gratuity?",
+        answer: "Gratuity is a statutory benefit paid by employers to employees who have completed at least 5 years of continuous service. It's a form of retirement benefit that rewards long-term employment and is calculated based on the last drawn salary and years of service."
+      },
+      {
+        question: "How is gratuity calculated?",
+        answer: "Gratuity is calculated differently for government and private sector employees. Government employees: (Basic + DA) ÷ 30 × 7 × years of service. Private/Public sector: (Basic + DA) ÷ 26 × 15 × years of service. The maximum limit is ₹20 lakhs for private/public sector employees."
+      },
+      {
+        question: "What is the minimum service requirement for gratuity?",
+        answer: "Employees must complete at least 5 years of continuous service with the same employer to be eligible for gratuity. This includes regular employment, not including breaks or temporary assignments."
+      },
+      {
+        question: "What is the maximum gratuity limit?",
+        answer: "For private and public sector employees, the maximum gratuity amount is ₹20 lakhs (₹2,000,000). Government employees have no upper limit on gratuity amount. Any amount above ₹20 lakhs is not payable as gratuity."
+      },
+      {
+        question: "Is gratuity taxable?",
+        answer: "Government employees receive gratuity that is fully tax-exempt. For private/public sector employees, gratuity up to ₹20 lakhs is tax-exempt. Any amount above ₹20 lakhs is taxable as 'Income from Salary'."
+      },
+      {
+        question: "What is Dearness Allowance (DA)?",
+        answer: "Dearness Allowance is a cost-of-living adjustment allowance paid to employees to offset the impact of inflation. It's calculated as a percentage of basic salary and is included in gratuity calculations along with basic salary."
+      },
+      {
+        question: "When is gratuity paid?",
+        answer: "Gratuity is typically paid when an employee: 1) Retires from service, 2) Resigns after 5+ years, 3) Dies while in service, 4) Becomes disabled due to accident/disease, 5) Completes 5 years of service and leaves."
+      },
+      {
+        question: "Can gratuity be forfeited?",
+        answer: "Yes, gratuity can be forfeited if an employee is terminated for misconduct, fraud, or violent behavior. However, the employer must prove the misconduct and follow proper procedures. Gratuity cannot be forfeited for simple resignation."
+      },
+      {
+        question: "How does gratuity differ from other benefits?",
+        answer: "Gratuity is distinct from other benefits like provident fund, pension, or leave encashment. It's specifically a retirement benefit for long-term service, calculated based on salary and tenure, and has statutory protection under the Payment of Gratuity Act."
+      },
+      {
+        question: "What if I change jobs before 5 years?",
+        answer: "If you change jobs before completing 5 years with any single employer, you won't be eligible for gratuity from that employer. However, if you complete 5+ years with a subsequent employer, you'll be eligible for gratuity from them."
+      }
+    ]
   },
   {
     id: "vat-calculator-online",
@@ -434,7 +518,49 @@ export const financeTools: Tool[] = [
     description: "Add or remove Value-Added Tax from product prices with different tax rates.",
     icon: "🧮",
     category: "finance",
-    link: "/vat-calculator"
+    link: "/vat-calculator",
+    faqs: [
+      {
+        question: "What is VAT?",
+        answer: "VAT (Value Added Tax) is a consumption tax levied on goods and services at each stage of the supply chain. It's calculated as a percentage of the selling price and is ultimately borne by the end consumer. In India, GST has largely replaced VAT, but the concept remains important for business calculations."
+      },
+      {
+        question: "How do I add VAT to a price?",
+        answer: "To add VAT to a net price, multiply the price by (1 + VAT rate/100). For example, to add 18% VAT to ₹1000: ₹1000 × (1 + 18/100) = ₹1000 × 1.18 = ₹1180. The VAT amount would be ₹180."
+      },
+      {
+        question: "How do I remove VAT from a price?",
+        answer: "To remove VAT from a gross price, divide the price by (1 + VAT rate/100). For example, to remove 18% VAT from ₹1180: ₹1180 ÷ (1 + 18/100) = ₹1180 ÷ 1.18 = ₹1000. The VAT amount removed would be ₹180."
+      },
+      {
+        question: "What are the common VAT rates in India?",
+        answer: "Common VAT rates include: 0% (essential goods, exports), 5% (basic necessities), 12% (standard rate for some goods), 18% (standard rate for most goods), and 28% (luxury items, demerit goods). However, GST has largely replaced VAT in India."
+      },
+      {
+        question: "What's the difference between net price and gross price?",
+        answer: "Net price is the price excluding VAT, while gross price is the price including VAT. When adding VAT, you start with net price and calculate gross price. When removing VAT, you start with gross price and calculate net price."
+      },
+      {
+        question: "How do I calculate VAT amount?",
+        answer: "VAT amount = Price × VAT rate. When adding VAT: VAT = Net price × (VAT rate/100). When removing VAT: VAT = Gross price × (VAT rate/(100 + VAT rate))."
+      },
+      {
+        question: "Is VAT the same as sales tax?",
+        answer: "No, VAT and sales tax are different. Sales tax is levied only at the final sale to the consumer, while VAT is levied at each stage of the supply chain. VAT allows for input tax credit, making it more efficient and reducing tax cascading."
+      },
+      {
+        question: "When should I use VAT calculations?",
+        answer: "Use VAT calculations when: pricing products for sale, preparing invoices, calculating tax liabilities, comparing prices across different tax jurisdictions, or when working with international transactions where VAT applies."
+      },
+      {
+        question: "How do I handle multiple VAT rates in one transaction?",
+        answer: "Calculate VAT separately for each item based on its applicable rate, then sum the total. For example, if you have items with 5%, 12%, and 18% VAT, calculate each separately and add them together for the total VAT amount."
+      },
+      {
+        question: "What if I need to calculate VAT for a different currency?",
+        answer: "The VAT calculation formulas remain the same regardless of currency. Simply apply the same percentage calculations to your price in the local currency. The calculator works with any currency - just replace the ₹ symbol with your currency symbol."
+      }
+    ]
   },
   {
     id: "depreciation-calculator-straight-line-declining-balance",

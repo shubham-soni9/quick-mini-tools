@@ -732,7 +732,7 @@ ${analysis.recommendations.join('\n')}`;
         </div>
 
         {/* FAQ Section */}
-        {tool && <ToolFAQ tool={tool} />}
+        <ToolFAQ faqs={tool?.faqs || []} />
       </div>
     </div>
   );

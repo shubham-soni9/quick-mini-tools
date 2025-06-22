@@ -678,7 +678,7 @@ RECOMMENDATION: ${savings > 0 ? `Avalanche saves ₹${savings.toLocaleString()} 
         </div>
 
         {/* FAQ Section */}
-        {tool && <ToolFAQ tool={tool} />}
+        <ToolFAQ faqs={tool?.faqs || []} />
       </div>
     </div>
   );
