@@ -504,7 +504,41 @@ export const financeTools: Tool[] = [
     description: "Compute monthly repayment for any type of loan with interest and principal breakdown.",
     icon: "💰",
     category: "finance",
-    link: "/emi-calculator"
+    link: "/emi-calculator",
+    faqs: [
+      {
+        question: "What is EMI?",
+        answer: "EMI (Equated Monthly Installment) is a fixed payment amount made by a borrower to a lender at a specified date each calendar month. It includes both principal and interest components, ensuring the loan is fully repaid over the agreed tenure."
+      },
+      {
+        question: "How is EMI calculated?",
+        answer: "EMI is calculated using the formula: EMI = P × r × (1 + r)^n / ((1 + r)^n - 1), where P is the principal amount, r is the monthly interest rate (annual rate ÷ 12 ÷ 100), and n is the total number of months."
+      },
+      {
+        question: "What is the difference between principal and interest in EMI?",
+        answer: "In early EMI payments, a larger portion goes towards interest and a smaller portion towards principal. As the loan progresses, the interest component decreases and the principal component increases, but the total EMI amount remains the same."
+      },
+      {
+        question: "How does loan tenure affect EMI?",
+        answer: "Longer loan tenure results in lower monthly EMI but higher total interest paid. Shorter tenure means higher monthly EMI but lower total interest. Choose based on your monthly budget and total cost preference."
+      },
+      {
+        question: "What is the effective interest rate?",
+        answer: "The effective interest rate includes all costs like processing fees and gives you the true cost of borrowing. It's higher than the nominal rate because it accounts for additional charges."
+      },
+      {
+        question: "Can I prepay my loan?",
+        answer: "Yes, most loans allow prepayment, but there may be prepayment charges. Early prepayment can save significant interest, especially in the later years when more of your EMI goes towards principal."
+      },
+      {
+        question: "What is an amortization schedule?",
+        answer: "An amortization schedule shows the breakdown of each EMI payment into principal and interest components, along with the remaining loan balance after each payment. It helps understand how your loan balance decreases over time."
+      },
+      {
+        question: "How do processing fees affect my loan?",
+        answer: "Processing fees are one-time charges that increase the total loan cost and affect the effective interest rate. They can be fixed amounts or percentages of the loan amount."
+      }
+    ]
   },
   {
     id: "simple-budget-calculator-online",
