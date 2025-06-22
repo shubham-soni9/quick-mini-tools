@@ -468,7 +468,49 @@ export const financeTools: Tool[] = [
     description: "Determine pip values, profit/loss, and margins for forex trades.",
     icon: "💱",
     category: "finance",
-    link: "/forex-trading-calculator"
+    link: "/forex-trading-calculator",
+    faqs: [
+      {
+        question: "What is a Forex Trading Calculator?",
+        answer: "A Forex Trading Calculator helps you calculate position sizes, risk management parameters, profit/loss scenarios, and margin requirements for forex trades. It's essential for proper risk management and trade planning."
+      },
+      {
+        question: "What is a pip in forex trading?",
+        answer: "A pip (percentage in point) is the smallest price movement in forex trading. For most currency pairs, a pip is 0.0001, except for JPY pairs where it's 0.01. Pips are used to measure price changes and calculate profits/losses."
+      },
+      {
+        question: "How do I calculate position size?",
+        answer: "Position size is calculated based on your risk tolerance and stop loss. The formula is: Position Size = Risk Amount / (Stop Loss Pips × Pip Value). This ensures you only risk a predetermined percentage of your account on each trade."
+      },
+      {
+        question: "What is leverage in forex trading?",
+        answer: "Leverage allows you to control a larger position with a smaller amount of capital. For example, 100:1 leverage means you can control $100,000 with $1,000. While leverage amplifies profits, it also amplifies losses, so use it carefully."
+      },
+      {
+        question: "What is margin in forex trading?",
+        answer: "Margin is the amount of money required to open and maintain a leveraged position. It's calculated as: Margin = (Position Size × Contract Size × Price) / Leverage. Higher leverage requires less margin but increases risk."
+      },
+      {
+        question: "How do I calculate risk-reward ratio?",
+        answer: "Risk-reward ratio is calculated by dividing potential profit by potential loss. For example, if you risk $100 to make $200, your ratio is 2:1. A ratio of 2:1 or higher is generally recommended for profitable trading."
+      },
+      {
+        question: "What is the 1% risk rule?",
+        answer: "The 1% risk rule states that you should never risk more than 1% of your account balance on a single trade. This helps protect your capital and allows you to survive losing streaks while maintaining your trading account."
+      },
+      {
+        question: "How do spreads affect my trades?",
+        answer: "Spreads are the difference between buy and sell prices. They represent a cost that must be overcome before you can profit. Tighter spreads are better for traders as they reduce the breakeven point and increase potential profits."
+      },
+      {
+        question: "What is breakeven analysis?",
+        answer: "Breakeven analysis calculates how many pips you need to move in your favor to cover trading costs (spread + commission). This helps you understand the minimum movement needed to be profitable on a trade."
+      },
+      {
+        question: "How do I manage risk in forex trading?",
+        answer: "Risk management includes: 1) Never risking more than 1-2% per trade, 2) Using stop losses, 3) Maintaining proper risk-reward ratios, 4) Diversifying across currency pairs, 5) Avoiding over-leveraging, and 6) Keeping detailed trading records."
+      }
+    ]
   },
 
   // Finance Tools - Retirement & Savings
