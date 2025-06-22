@@ -410,7 +410,49 @@ export const financeTools: Tool[] = [
     description: "Calculate taxes on gains from stocks, crypto, or property investments.",
     icon: "📈",
     category: "finance",
-    link: "/capital-gains-tax-calculator"
+    link: "/capital-gains-tax-calculator",
+    faqs: [
+      {
+        question: "What is capital gains tax?",
+        answer: "Capital gains tax is levied on profits earned from the sale of capital assets like stocks, property, mutual funds, bonds, gold, and cryptocurrencies. It's calculated as the difference between the sale price and purchase price of the asset."
+      },
+      {
+        question: "What is the difference between short-term and long-term capital gains?",
+        answer: "Short-term capital gains (STCG) occur when assets are held for less than the specified period: stocks/mutual funds (1 year), property/bonds/gold (3 years), crypto (3 years). Long-term capital gains (LTCG) occur when assets are held beyond these periods. Tax rates differ significantly between STCG and LTCG."
+      },
+      {
+        question: "What are the tax rates for different assets?",
+        answer: "For long-term gains: Stocks/Mutual Funds (10% without indexation), Property/Bonds/Gold (20% with indexation), Crypto (30% without indexation). For short-term gains: All assets are taxed as per your income tax slab rates."
+      },
+      {
+        question: "What is indexation and when is it applicable?",
+        answer: "Indexation adjusts the purchase price for inflation using Cost Inflation Index (CII). It's available for long-term gains on property, bonds, and gold. Indexation reduces the taxable gain by increasing the cost basis, thereby reducing tax liability."
+      },
+      {
+        question: "How is indexation calculated?",
+        answer: "Indexed Cost = Original Cost × (CII of sale year / CII of purchase year). For example, if you bought property for ₹10 lakh in 2010 and sold in 2024, the indexed cost would be ₹10 lakh × (363/148) = ₹24.5 lakh, reducing your taxable gain."
+      },
+      {
+        question: "Are there any exemptions for capital gains?",
+        answer: "Yes, several exemptions exist: 1) Sale of residential property (reinvest in another property), 2) Sale of agricultural land (reinvest in agricultural land), 3) Sale of long-term assets (reinvest in specified bonds), 4) Gains up to ₹1 lakh on equity shares/mutual funds (LTCG)."
+      },
+      {
+        question: "How do I calculate capital gains on multiple transactions?",
+        answer: "For the same asset, you can use FIFO (First In, First Out) or weighted average method. Add all gains and losses from different assets to arrive at net capital gains. Short-term and long-term gains are calculated separately."
+      },
+      {
+        question: "What is the tax treatment for cryptocurrency gains?",
+        answer: "Cryptocurrency gains are treated as capital gains. Short-term gains (held < 3 years) are taxed as per income tax slabs. Long-term gains (held ≥ 3 years) are taxed at 30% without indexation benefit. No loss can be set off against other income."
+      },
+      {
+        question: "Can I set off capital losses against other income?",
+        answer: "Short-term capital losses can be set off against any capital gains (short-term or long-term) and other income. Long-term capital losses can only be set off against long-term capital gains. Unabsorbed losses can be carried forward for 8 years."
+      },
+      {
+        question: "When do I need to pay capital gains tax?",
+        answer: "Capital gains tax is typically paid when you file your income tax return. However, if you have significant gains, you may need to pay advance tax. For property sales, TDS may be deducted by the buyer if the sale consideration exceeds ₹50 lakh."
+      }
+    ]
   },
   {
     id: "self-employment-tax-calculator",
