@@ -52,6 +52,7 @@ import SIPCalculator from '@/app/components/tools/SIPCalculator';
 import FDCalculator from '@/app/components/tools/FDCalculator';
 import RDCalculator from '@/app/components/tools/RDCalculator';
 import PPFCalculator from '@/app/components/tools/PPFCalculator';
+import MutualFundCalculator from '@/app/components/tools/MutualFundCalculator';
 
 interface Props {
   params: Promise<{
@@ -226,6 +227,8 @@ export default async function ToolPage({ params }: Props) {
         return <RDCalculator />;
       case 'ppf-calculator-public-provident-fund':
         return <PPFCalculator />;
+      case 'mutual-fund-calculator-online':
+        return <MutualFundCalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (

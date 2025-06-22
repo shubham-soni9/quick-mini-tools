@@ -580,7 +580,49 @@ export const financeTools: Tool[] = [
     description: "Calculate fund value growth via lump sum or SIP investments with expense ratio.",
     icon: "📊",
     category: "finance",
-    link: "/mutual-fund-calculator"
+    link: "/mutual-fund-calculator",
+    faqs: [
+      {
+        question: "What is a Mutual Fund Calculator?",
+        answer: "A Mutual Fund Calculator helps you estimate the future value of your mutual fund investments, whether through lump sum or SIP (Systematic Investment Plan). It considers factors like expected returns, expense ratios, investment period, and inflation to provide accurate projections of your investment growth."
+      },
+      {
+        question: "What is the difference between lump sum and SIP investments?",
+        answer: "Lump sum investment is a one-time investment of a large amount, while SIP (Systematic Investment Plan) involves investing smaller amounts regularly (monthly, quarterly, or yearly). SIP helps in rupee-cost averaging and reduces the impact of market volatility, making it suitable for investors with regular income."
+      },
+      {
+        question: "How do expense ratios affect my returns?",
+        answer: "Expense ratio is the annual fee charged by mutual funds to manage your investments. It's deducted from the fund's returns, so a higher expense ratio means lower net returns. For example, if a fund earns 12% but has a 1.5% expense ratio, your net return is 10.5%. Lower expense ratios generally mean higher net returns."
+      },
+      {
+        question: "What are the different types of mutual funds?",
+        answer: "Common types include: Equity funds (invest in stocks, higher risk-return), Debt funds (invest in bonds, lower risk), Hybrid funds (mix of equity and debt), Index funds (track market indices, low expense), and Sectoral funds (focus on specific sectors). Each has different risk-return profiles and expense ratios."
+      },
+      {
+        question: "How is the expected return calculated?",
+        answer: "Expected return is based on historical performance of similar funds and market conditions. Equity funds typically expect 10-15% returns, debt funds 6-8%, and hybrid funds 8-12%. However, past performance doesn't guarantee future returns, so it's important to be conservative in your estimates."
+      },
+      {
+        question: "What is rupee-cost averaging in SIP?",
+        answer: "Rupee-cost averaging is the benefit of SIP where you buy more units when the market is down (lower NAV) and fewer units when the market is up (higher NAV). This averages out your purchase cost over time and reduces the risk of investing at market peaks."
+      },
+      {
+        question: "How do I choose between different fund types?",
+        answer: "Choose based on your risk tolerance, investment horizon, and financial goals. Equity funds for long-term growth (5+ years), debt funds for short-term stability, hybrid funds for balanced approach, index funds for low-cost passive investing, and sectoral funds for specific sector exposure."
+      },
+      {
+        question: "What is the impact of inflation on mutual fund returns?",
+        answer: "Inflation reduces the purchasing power of your returns. If your fund earns 12% but inflation is 6%, your real return is only 6%. The calculator shows both nominal returns and inflation-adjusted (real) returns to help you understand the actual value of your investment."
+      },
+      {
+        question: "Should I invest in high expense ratio funds?",
+        answer: "Generally, lower expense ratios are better as they leave more money for you. However, some actively managed funds with higher expense ratios may justify their costs through superior performance. Compare net returns (after expenses) rather than just expense ratios when choosing funds."
+      },
+      {
+        question: "How often should I review my mutual fund investments?",
+        answer: "Review your mutual fund portfolio at least annually. Check if the fund's performance aligns with your expectations, if the fund's strategy has changed, and if your investment goals or risk tolerance have evolved. Consider rebalancing if your asset allocation has drifted significantly."
+      }
+    ]
   },
   {
     id: "lumpsum-vs-sip-calculator",
