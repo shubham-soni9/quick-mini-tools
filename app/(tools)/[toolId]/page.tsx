@@ -19,6 +19,7 @@ import HashGeneratorTool from '@/app/components/tools/HashGeneratorTool';
 import PersonalLoanCalculator from '@/app/components/tools/PersonalLoanCalculator';
 import StudentLoanCalculator from '@/app/components/tools/StudentLoanCalculator';
 import AutoLoanCalculator from '@/app/components/tools/AutoLoanCalculator';
+import DebtPayoffCalculator from '@/app/components/tools/DebtPayoffCalculator';
 
 interface Props {
   params: Promise<{
@@ -127,6 +128,8 @@ export default async function ToolPage({ params }: Props) {
         return <StudentLoanCalculator />;
       case 'auto-loan-calculator-online':
         return <AutoLoanCalculator />;
+      case 'debt-snowball-avalanche-calculator':
+        return <DebtPayoffCalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
