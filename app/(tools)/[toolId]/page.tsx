@@ -47,6 +47,7 @@ import InflationAdjustedReturnCalculator from '@/app/components/tools/InflationA
 import ROICalculator from '@/app/components/tools/ROICalculator';
 import ReverseMortgageCalculator from '@/app/components/tools/ReverseMortgageCalculator';
 import PropertyTaxCalculator from '@/app/components/tools/PropertyTaxCalculator';
+import InvestmentCalculator from '@/app/components/tools/InvestmentCalculator';
 
 interface Props {
   params: Promise<{
@@ -211,6 +212,8 @@ export default async function ToolPage({ params }: Props) {
         return <ReverseMortgageCalculator />;
       case 'property-tax-calculator-online':
         return <PropertyTaxCalculator />;
+      case 'investment-calculator-online':
+        return <InvestmentCalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (

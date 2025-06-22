@@ -330,7 +330,49 @@ export const financeTools: Tool[] = [
     description: "Project future investment value based on returns, time period, and compound interest.",
     icon: "📈",
     category: "finance",
-    link: "/investment-calculator"
+    link: "/investment-calculator",
+    faqs: [
+      {
+        question: "What is an Investment Calculator?",
+        answer: "An Investment Calculator helps you project how your money will grow over time through compound interest. It considers your initial investment, regular contributions, expected returns, time horizon, and factors like inflation and taxes to show you the potential future value of your investments."
+      },
+      {
+        question: "How does compound interest work?",
+        answer: "Compound interest is when you earn interest not only on your original investment but also on the accumulated interest from previous periods. This creates exponential growth over time. For example, if you invest ₹10,000 at 8% annually, after one year you'll have ₹10,800, and after two years you'll earn interest on ₹10,800, not just the original ₹10,000."
+      },
+      {
+        question: "What is the difference between simple and compound interest?",
+        answer: "Simple interest is calculated only on the principal amount, while compound interest is calculated on both the principal and the accumulated interest. Compound interest grows faster because you're earning 'interest on interest.' Over long periods, compound interest can significantly outperform simple interest."
+      },
+      {
+        question: "How does compound frequency affect returns?",
+        answer: "The more frequently interest is compounded, the higher your returns will be. For example, ₹10,000 at 8% for 10 years: Annually = ₹21,589, Semi-annually = ₹21,911, Quarterly = ₹22,080, Monthly = ₹22,196, Daily = ₹22,253. More frequent compounding means faster growth."
+      },
+      {
+        question: "What is the real return?",
+        answer: "Real return is your investment return after accounting for inflation. If your investment earns 8% but inflation is 3%, your real return is approximately 5%. This shows the actual purchasing power growth of your money, which is more important than nominal returns for long-term planning."
+      },
+      {
+        question: "How do taxes affect investment returns?",
+        answer: "Taxes reduce your actual returns. For example, if you earn ₹10,000 in interest and pay 15% tax, you keep only ₹8,500. The calculator accounts for taxes to show your after-tax returns, which is what you actually get to keep and reinvest."
+      },
+      {
+        question: "What is dollar-cost averaging?",
+        answer: "Dollar-cost averaging is investing a fixed amount regularly (like monthly) regardless of market conditions. This strategy reduces the impact of market volatility and can lower your average purchase price over time. It's a disciplined approach to building wealth."
+      },
+      {
+        question: "How important is the time horizon for investments?",
+        answer: "Time is one of the most powerful factors in investing. The longer you invest, the more time compound interest has to work. Starting early allows you to invest less money to reach the same goal, or reach a much larger goal with the same investment amount."
+      },
+      {
+        question: "What is a reasonable expected return rate?",
+        answer: "Expected returns depend on your investment mix. Historically: Stocks 7-10%, Bonds 3-5%, Cash 1-2%. A balanced portfolio might expect 6-8%. Be conservative in your estimates - it's better to be pleasantly surprised than disappointed. Consider your risk tolerance and investment goals."
+      },
+      {
+        question: "How do I use this calculator for retirement planning?",
+        answer: "Use the calculator to estimate how much you need to save monthly to reach your retirement goal. Start with your target retirement amount, work backwards to find required monthly contributions, or adjust your time horizon and return assumptions to see different scenarios. Remember to account for inflation and taxes in your planning."
+      }
+    ]
   },
   {
     id: "sip-calculator-systematic-investment-plan",
