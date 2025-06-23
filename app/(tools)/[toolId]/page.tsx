@@ -76,6 +76,7 @@ import NSLookup from '@/app/components/tools/NSLookup';
 import NSLookupFAQ from '@/app/components/faqs/NSLookupFAQ';
 import CNAMELookup from '@/app/components/tools/CNAMELookup';
 import IPToHostnameLookup from '@/app/components/tools/IPToHostnameLookup';
+import GeoIPLookup from '@/app/components/tools/GeoIPLookup';
 
 interface Props {
   params: Promise<{
@@ -290,6 +291,8 @@ export default async function ToolPage({ params }: Props) {
         return <CNAMELookup />;
       case 'ip-to-hostname-lookup-reverse':
         return <IPToHostnameLookup />;
+      case 'geo-ip-lookup-location-finder':
+        return <GeoIPLookup />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
