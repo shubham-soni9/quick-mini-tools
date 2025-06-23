@@ -77,6 +77,7 @@ import NSLookupFAQ from '@/app/components/faqs/NSLookupFAQ';
 import CNAMELookup from '@/app/components/tools/CNAMELookup';
 import IPToHostnameLookup from '@/app/components/tools/IPToHostnameLookup';
 import GeoIPLookup from '@/app/components/tools/GeoIPLookup';
+import PingSimulator from '@/app/components/tools/PingSimulator';
 
 interface Props {
   params: Promise<{
@@ -293,6 +294,8 @@ export default async function ToolPage({ params }: Props) {
         return <IPToHostnameLookup />;
       case 'geo-ip-lookup-location-finder':
         return <GeoIPLookup />;
+      case 'ping-simulator-online-tool':
+        return <PingSimulator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
