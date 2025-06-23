@@ -61,6 +61,7 @@ import NPVCalculator from '@/app/components/tools/NPVCalculator';
 import IRRCalculator from '@/app/components/tools/IRRCalculator';
 import APYCalculator from '@/app/components/tools/APYCalculator';
 import CreditScoreSimulator from '@/app/components/tools/CreditScoreSimulator';
+import BalanceTransferCalculator from '@/app/components/tools/BalanceTransferCalculator';
 
 interface Props {
   params: Promise<{
@@ -253,6 +254,8 @@ export default async function ToolPage({ params }: Props) {
         return <APYCalculator />;
       case 'credit-score-simulator-online':
         return <CreditScoreSimulator />;
+      case 'balance-transfer-calculator':
+        return <BalanceTransferCalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
