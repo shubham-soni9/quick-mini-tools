@@ -57,6 +57,7 @@ import LumpsumVsSIPCalculator from '@/app/components/tools/LumpsumVsSIPCalculato
 import StockReturnCalculator from '@/app/components/tools/StockReturnCalculator';
 import CAGRCalculator from '@/app/components/tools/CAGRCalculator';
 import DividendReinvestmentCalculator from '@/app/components/tools/DividendReinvestmentCalculator';
+import NPVCalculator from '@/app/components/tools/NPVCalculator';
 
 interface Props {
   params: Promise<{
@@ -241,6 +242,8 @@ export default async function ToolPage({ params }: Props) {
         return <CAGRCalculator />;
       case 'dividend-reinvestment-calculator-drip':
         return <DividendReinvestmentCalculator />;
+      case 'npv-calculator-net-present-value':
+        return <NPVCalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
