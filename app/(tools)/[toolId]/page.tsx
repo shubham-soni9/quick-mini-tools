@@ -63,6 +63,7 @@ import APYCalculator from '@/app/components/tools/APYCalculator';
 import CreditScoreSimulator from '@/app/components/tools/CreditScoreSimulator';
 import BalanceTransferCalculator from '@/app/components/tools/BalanceTransferCalculator';
 import CDCalculator from '@/app/components/tools/CDCalculator';
+import WhatIsMyIP from '@/app/components/tools/WhatIsMyIP';
 
 interface Props {
   params: Promise<{
@@ -259,6 +260,8 @@ export default async function ToolPage({ params }: Props) {
         return <BalanceTransferCalculator />;
       case 'cd-calculator-certificate-of-deposit':
         return <CDCalculator />;
+      case 'what-is-my-ip-address-checker':
+        return <WhatIsMyIP />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
