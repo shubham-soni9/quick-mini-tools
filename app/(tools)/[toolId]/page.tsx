@@ -65,6 +65,7 @@ import BalanceTransferCalculator from '@/app/components/tools/BalanceTransferCal
 import CDCalculator from '@/app/components/tools/CDCalculator';
 import WhatIsMyIP from '@/app/components/tools/WhatIsMyIP';
 import LocalIPFinder from '@/app/components/tools/LocalIPFinder';
+import DNSLookup from '@/app/components/tools/DNSLookup';
 
 interface Props {
   params: Promise<{
@@ -265,6 +266,8 @@ export default async function ToolPage({ params }: Props) {
         return <WhatIsMyIP />;
       case 'local-ip-finder-private-ip-detector':
         return <LocalIPFinder />;
+      case 'dns-lookup-tool-online':
+        return <DNSLookup />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
