@@ -78,6 +78,7 @@ import CNAMELookup from '@/app/components/tools/CNAMELookup';
 import IPToHostnameLookup from '@/app/components/tools/IPToHostnameLookup';
 import GeoIPLookup from '@/app/components/tools/GeoIPLookup';
 import PingSimulator from '@/app/components/tools/PingSimulator';
+import TracerouteVisualizer from '@/app/components/tools/TracerouteVisualizer';
 
 interface Props {
   params: Promise<{
@@ -296,6 +297,8 @@ export default async function ToolPage({ params }: Props) {
         return <GeoIPLookup />;
       case 'ping-simulator-online-tool':
         return <PingSimulator />;
+      case 'traceroute-visualizer-network-path':  
+        return <TracerouteVisualizer />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
