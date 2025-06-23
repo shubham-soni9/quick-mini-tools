@@ -81,6 +81,7 @@ import PingSimulator from '@/app/components/tools/PingSimulator';
 import TracerouteVisualizer from '@/app/components/tools/TracerouteVisualizer';
 import BandwidthSpeedTest from '@/app/components/tools/BandwidthSpeedTest';
 import CookieInspector from '@/app/components/tools/CookieInspector';
+import BMICalculator from '@/app/components/tools/BMICalculator';
 
 interface Props {
   params: Promise<{
@@ -305,6 +306,8 @@ export default async function ToolPage({ params }: Props) {
         return <BandwidthSpeedTest/>;
       case 'cookie-inspector-browser-tool':
         return <CookieInspector />;
+      case 'bmi-calculator-body-mass-index':
+        return <BMICalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
