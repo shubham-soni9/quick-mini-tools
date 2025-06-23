@@ -79,6 +79,7 @@ import IPToHostnameLookup from '@/app/components/tools/IPToHostnameLookup';
 import GeoIPLookup from '@/app/components/tools/GeoIPLookup';
 import PingSimulator from '@/app/components/tools/PingSimulator';
 import TracerouteVisualizer from '@/app/components/tools/TracerouteVisualizer';
+import BandwidthSpeedTest from '@/app/components/tools/BandwidthSpeedTest';
 
 interface Props {
   params: Promise<{
@@ -299,6 +300,8 @@ export default async function ToolPage({ params }: Props) {
         return <PingSimulator />;
       case 'traceroute-visualizer-network-path':  
         return <TracerouteVisualizer />;
+      case 'bandwidth-speed-test-online':
+        return <BandwidthSpeedTest/>;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
