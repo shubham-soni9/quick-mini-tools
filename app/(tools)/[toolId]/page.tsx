@@ -80,6 +80,7 @@ import GeoIPLookup from '@/app/components/tools/GeoIPLookup';
 import PingSimulator from '@/app/components/tools/PingSimulator';
 import TracerouteVisualizer from '@/app/components/tools/TracerouteVisualizer';
 import BandwidthSpeedTest from '@/app/components/tools/BandwidthSpeedTest';
+import CookieInspector from '@/app/components/tools/CookieInspector';
 
 interface Props {
   params: Promise<{
@@ -302,6 +303,8 @@ export default async function ToolPage({ params }: Props) {
         return <TracerouteVisualizer />;
       case 'bandwidth-speed-test-online':
         return <BandwidthSpeedTest/>;
+      case 'cookie-inspector-browser-tool':
+        return <CookieInspector />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
