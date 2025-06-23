@@ -70,6 +70,8 @@ import WHOISLookup from '@/app/components/tools/WHOISLookup';
 import WHOISLookupFAQ from '@/app/components/faqs/WHOISLookupFAQ';
 import ReverseDNSLookup from '@/app/components/tools/ReverseDNSLookup';
 import ReverseDNSLookupFAQ from '@/app/components/faqs/ReverseDNSLookupFAQ';
+import MXRecordChecker from '@/app/components/tools/MXRecordChecker';
+import MXRecordCheckerFAQ from '@/app/components/faqs/MXRecordCheckerFAQ';
 
 interface Props {
   params: Promise<{
@@ -276,6 +278,8 @@ export default async function ToolPage({ params }: Props) {
         return <WHOISLookup />;
       case 'reverse-dns-lookup-ptr-records':
         return <ReverseDNSLookup />;
+      case 'mx-record-checker-email-dns':
+        return <MXRecordChecker />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
@@ -310,6 +314,7 @@ export default async function ToolPage({ params }: Props) {
     'color-converter-hex-rgb-hsl-online': <ColorConverterFAQ />,
     'whois-lookup-domain-information': <WHOISLookupFAQ />,
     'reverse-dns-lookup-ptr-records': <ReverseDNSLookupFAQ />,
+    'mx-record-checker-email-dns': <MXRecordCheckerFAQ />,
     // Add more mappings as you add more FAQ components
   };
 
