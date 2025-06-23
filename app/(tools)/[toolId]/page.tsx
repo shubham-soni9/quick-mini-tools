@@ -59,6 +59,7 @@ import CAGRCalculator from '@/app/components/tools/CAGRCalculator';
 import DividendReinvestmentCalculator from '@/app/components/tools/DividendReinvestmentCalculator';
 import NPVCalculator from '@/app/components/tools/NPVCalculator';
 import IRRCalculator from '@/app/components/tools/IRRCalculator';
+import APYCalculator from '@/app/components/tools/APYCalculator';
 
 interface Props {
   params: Promise<{
@@ -247,6 +248,8 @@ export default async function ToolPage({ params }: Props) {
         return <NPVCalculator />;
       case 'irr-calculator-internal-rate-of-return':
         return <IRRCalculator />;
+      case 'apy-calculator-annual-percentage-yield':
+        return <APYCalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
