@@ -66,6 +66,10 @@ import CDCalculator from '@/app/components/tools/CDCalculator';
 import WhatIsMyIP from '@/app/components/tools/WhatIsMyIP';
 import LocalIPFinder from '@/app/components/tools/LocalIPFinder';
 import DNSLookup from '@/app/components/tools/DNSLookup';
+import WHOISLookup from '@/app/components/tools/WHOISLookup';
+import WHOISLookupFAQ from '@/app/components/faqs/WHOISLookupFAQ';
+import ReverseDNSLookup from '@/app/components/tools/ReverseDNSLookup';
+import ReverseDNSLookupFAQ from '@/app/components/faqs/ReverseDNSLookupFAQ';
 
 interface Props {
   params: Promise<{
@@ -268,6 +272,10 @@ export default async function ToolPage({ params }: Props) {
         return <LocalIPFinder />;
       case 'dns-lookup-tool-online':
         return <DNSLookup />;
+      case 'whois-lookup-domain-information':
+        return <WHOISLookup />;
+      case 'reverse-dns-lookup-ptr-records':
+        return <ReverseDNSLookup />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
@@ -300,6 +308,8 @@ export default async function ToolPage({ params }: Props) {
     'text-diff-checker-online-tool': <TextDiffToolFAQ />,
     'uuid-generator-online-tool': <UuidGeneratorFAQ />,
     'color-converter-hex-rgb-hsl-online': <ColorConverterFAQ />,
+    'whois-lookup-domain-information': <WHOISLookupFAQ />,
+    'reverse-dns-lookup-ptr-records': <ReverseDNSLookupFAQ />,
     // Add more mappings as you add more FAQ components
   };
 
