@@ -58,6 +58,7 @@ import StockReturnCalculator from '@/app/components/tools/StockReturnCalculator'
 import CAGRCalculator from '@/app/components/tools/CAGRCalculator';
 import DividendReinvestmentCalculator from '@/app/components/tools/DividendReinvestmentCalculator';
 import NPVCalculator from '@/app/components/tools/NPVCalculator';
+import IRRCalculator from '@/app/components/tools/IRRCalculator';
 
 interface Props {
   params: Promise<{
@@ -244,6 +245,8 @@ export default async function ToolPage({ params }: Props) {
         return <DividendReinvestmentCalculator />;
       case 'npv-calculator-net-present-value':
         return <NPVCalculator />;
+      case 'irr-calculator-internal-rate-of-return':
+        return <IRRCalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
