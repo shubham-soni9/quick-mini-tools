@@ -62,6 +62,7 @@ import IRRCalculator from '@/app/components/tools/IRRCalculator';
 import APYCalculator from '@/app/components/tools/APYCalculator';
 import CreditScoreSimulator from '@/app/components/tools/CreditScoreSimulator';
 import BalanceTransferCalculator from '@/app/components/tools/BalanceTransferCalculator';
+import CDCalculator from '@/app/components/tools/CDCalculator';
 
 interface Props {
   params: Promise<{
@@ -256,6 +257,8 @@ export default async function ToolPage({ params }: Props) {
         return <CreditScoreSimulator />;
       case 'balance-transfer-calculator':
         return <BalanceTransferCalculator />;
+      case 'cd-calculator-certificate-of-deposit':
+        return <CDCalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
