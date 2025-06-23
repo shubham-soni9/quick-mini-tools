@@ -64,6 +64,7 @@ import CreditScoreSimulator from '@/app/components/tools/CreditScoreSimulator';
 import BalanceTransferCalculator from '@/app/components/tools/BalanceTransferCalculator';
 import CDCalculator from '@/app/components/tools/CDCalculator';
 import WhatIsMyIP from '@/app/components/tools/WhatIsMyIP';
+import LocalIPFinder from '@/app/components/tools/LocalIPFinder';
 
 interface Props {
   params: Promise<{
@@ -262,6 +263,8 @@ export default async function ToolPage({ params }: Props) {
         return <CDCalculator />;
       case 'what-is-my-ip-address-checker':
         return <WhatIsMyIP />;
+      case 'local-ip-finder-private-ip-detector':
+        return <LocalIPFinder />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
