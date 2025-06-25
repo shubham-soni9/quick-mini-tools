@@ -1,42 +1,62 @@
 export const speedConverterFAQs = [
   {
-    question: "What is a Speed Converter?",
-    answer: "A Speed Converter is a tool that converts speed measurements between different units such as kilometers per hour (km/h), miles per hour (mph), meters per second (m/s), knots, feet per second (ft/s), and other velocity measurements used in various fields."
-  },
-  {
-    question: "What are the most common speed units?",
-    answer: "The most common speed units include: km/h (kilometers per hour) - used in most countries, mph (miles per hour) - used in the US and UK, m/s (meters per second) - used in physics and engineering, knots - used in aviation and maritime navigation, and ft/s (feet per second) - used in some engineering applications."
+    question: "What is a speed converter?",
+    answer: "A speed converter is a tool that converts speed measurements between different units like kilometers per hour (km/h), miles per hour (mph), meters per second (m/s), knots, and other velocity units. It's useful for travel, sports, engineering, and everyday calculations."
   },
   {
     question: "How do I convert km/h to mph?",
-    answer: "To convert km/h to mph, multiply the speed in km/h by 0.621371. For example, 100 km/h = 100 × 0.621371 = 62.14 mph. Our tool automates this conversion for you with high precision."
+    answer: "To convert kilometers per hour to miles per hour, multiply by 0.621371. Formula: mph = km/h × 0.621371. For example, 100 km/h = 100 × 0.621371 = 62.14 mph. This conversion accounts for the different lengths of kilometers and miles."
   },
   {
     question: "How do I convert mph to km/h?",
-    answer: "To convert mph to km/h, multiply the speed in mph by 1.60934. For example, 60 mph = 60 × 1.60934 = 96.56 km/h. This is the reverse of the km/h to mph conversion."
-  },
-  {
-    question: "What are knots and when are they used?",
-    answer: "Knots are a unit of speed equal to one nautical mile per hour. They are primarily used in aviation and maritime navigation. One knot equals approximately 1.15078 mph or 1.852 km/h. The term comes from the practice of measuring ship speed using a log line with knots tied at regular intervals."
+    answer: "To convert miles per hour to kilometers per hour, multiply by 1.60934. Formula: km/h = mph × 1.60934. For example, 60 mph = 60 × 1.60934 = 96.56 km/h. This is the reverse of the km/h to mph conversion."
   },
   {
     question: "How do I convert m/s to km/h?",
-    answer: "To convert m/s to km/h, multiply the speed in m/s by 3.6. For example, 10 m/s = 10 × 3.6 = 36 km/h. This conversion is useful in physics and engineering calculations."
+    answer: "To convert meters per second to kilometers per hour, multiply by 3.6. Formula: km/h = m/s × 3.6. For example, 10 m/s = 10 × 3.6 = 36 km/h. This works because 1 km/h = 1000 m/3600 s = 1/3.6 m/s."
   },
   {
-    question: "What's the difference between speed and velocity?",
-    answer: "Speed is a scalar quantity that measures how fast an object is moving (magnitude only), while velocity is a vector quantity that includes both speed and direction. Our converter deals with speed measurements, which are the magnitude component of velocity."
+    question: "How do I convert km/h to m/s?",
+    answer: "To convert kilometers per hour to meters per second, divide by 3.6. Formula: m/s = km/h ÷ 3.6. For example, 36 km/h = 36 ÷ 3.6 = 10 m/s. This is the reverse of the m/s to km/h conversion."
   },
   {
-    question: "How accurate are the speed conversions?",
-    answer: "Our tool provides high-precision conversions with up to 6 decimal places. The conversion factors used are internationally recognized standards, ensuring accurate results for scientific, engineering, and everyday applications."
+    question: "What are knots and how do I convert them?",
+    answer: "A knot is a unit of speed equal to one nautical mile per hour. 1 knot = 1.852 km/h = 1.15078 mph. To convert knots to km/h: multiply by 1.852. To convert knots to mph: multiply by 1.15078. Knots are commonly used in aviation and maritime navigation."
   },
   {
-    question: "What are some practical applications of speed conversion?",
-    answer: "Speed conversion is used in: driving and navigation (converting speed limits between countries), aviation and maritime navigation (knots to km/h), sports and athletics (track and field measurements), engineering and physics calculations, weather forecasting, and automotive industry specifications."
+    question: "What is the difference between speed and velocity?",
+    answer: "Speed is a scalar quantity that measures how fast something moves (magnitude only). Velocity is a vector quantity that measures both speed and direction. In everyday use, they're often used interchangeably, but in physics, velocity includes direction information."
   },
   {
-    question: "Is this tool free to use?",
-    answer: "Yes! Our Speed Converter is completely free to use. No registration, no downloads, and no limitations on the number of conversions you can perform. It works instantly in your browser."
+    question: "What are common speed limits in different units?",
+    answer: "Common speed limits: 30 mph = 48 km/h (urban areas), 60 mph = 97 km/h (highways), 70 mph = 113 km/h (motorways), 50 km/h = 31 mph (European urban), 130 km/h = 81 mph (European highways)."
+  },
+  {
+    question: "How do I convert speed for running or athletics?",
+    answer: "Running speeds are often measured in minutes per mile/km. To convert: 1) Convert to km/h or mph, 2) Use the standard conversion formulas. For example, 6:00 min/mile = 10 mph = 16.09 km/h. Pace calculators can help with these conversions."
+  },
+  {
+    question: "What is Mach speed and how do I convert it?",
+    answer: "Mach speed is the ratio of an object's speed to the speed of sound in air. Mach 1 = 343 m/s = 1235 km/h = 767 mph (at sea level, 20°C). To convert Mach to other units, multiply by the speed of sound in those units."
+  },
+  {
+    question: "How do I convert speed for wind measurements?",
+    answer: "Wind speed is commonly measured in knots (aviation), mph (US), or km/h (most countries). The Beaufort scale relates wind speed to observable effects. For example, 25 knots = 29 mph = 46 km/h = Beaufort Force 6 (strong breeze)."
+  },
+  {
+    question: "What are the fastest speeds in different units?",
+    answer: "Some record speeds: Land speed record: 763 mph = 1228 km/h, Speed of sound: 767 mph = 1235 km/h, Speed of light: 186,282 mph = 299,792 km/s, Commercial jet: 575 mph = 925 km/h."
+  },
+  {
+    question: "How do I calculate average speed?",
+    answer: "Average speed = Total distance ÷ Total time. For example, if you travel 100 km in 2 hours: 100 km ÷ 2 hours = 50 km/h. This works regardless of the units used, as long as you're consistent."
+  },
+  {
+    question: "How do I convert speed for fuel efficiency?",
+    answer: "Fuel efficiency is often measured in miles per gallon (mpg) or liters per 100 km (L/100km). Speed affects efficiency - generally, moderate speeds (50-70 mph) are most efficient. Higher speeds increase air resistance and fuel consumption."
+  },
+  {
+    question: "What are some speed conversion shortcuts?",
+    answer: "Quick approximations: km/h to mph: multiply by 0.6 (rough), mph to km/h: multiply by 1.6 (rough), m/s to km/h: multiply by 4 (rough). For precise calculations, always use the exact conversion factors."
   }
 ]; 

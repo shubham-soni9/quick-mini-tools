@@ -135,7 +135,11 @@ import {
   areaConverterFAQs,
   numberBaseConverterFAQs,
   angleConverterFAQs,
-  volumeConverterFAQs
+  volumeConverterFAQs,
+  weightMassConverterFAQs,
+  interestRateConverterFAQs,
+  timeConverterFAQs,
+  cookingMeasurementConverterFAQs
 } from '@/app/components/faqs/data';
 
 interface Props {
@@ -493,6 +497,14 @@ export default async function ToolPage({ params }: Props) {
     'number-base-converter': numberBaseConverterFAQs,
     'angle-converter-degrees-radians-gradians': angleConverterFAQs,
     'volume-converter-liters-ml-gallons-m3': volumeConverterFAQs,
+    'kilogram-to-pound-converter': weightMassConverterFAQs,
+    'gram-to-ounce-converter': weightMassConverterFAQs,
+    'metric-ton-us-ton-converter': weightMassConverterFAQs,
+    'stone-pound-converter': weightMassConverterFAQs,
+    'carat-converter-jewelry': weightMassConverterFAQs,
+    'interest-rate-converter-nominal-effective': interestRateConverterFAQs,
+    'time-converter-hours-minutes-seconds': timeConverterFAQs,
+    'cooking-measurement-converter': cookingMeasurementConverterFAQs,
     // Add more mappings as you add more FAQ data
   };
 

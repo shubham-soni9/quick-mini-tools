@@ -1,82 +1,62 @@
 export const currencyConverterFAQs = [
   {
-    question: "What is a Currency Converter?",
-    answer: "A Currency Converter is a tool that converts monetary values between different currencies using current or historical exchange rates. It helps you understand the value of money in different countries and currencies for travel, business, or financial planning."
+    question: "What is a currency converter?",
+    answer: "A currency converter is a tool that converts amounts between different currencies using current or historical exchange rates. It helps you understand the value of money in different countries for travel, business, investment, or personal finance."
   },
   {
-    question: "How accurate are currency conversion rates?",
-    answer: "Currency conversion rates fluctuate constantly throughout the day due to market conditions. Our converter uses sample rates for demonstration purposes. For real transactions, always check with your bank or financial institution for the most current rates."
+    question: "How do currency exchange rates work?",
+    answer: "Exchange rates represent how much one currency is worth in terms of another. For example, if 1 USD = 0.85 EUR, then $100 = €85. Rates fluctuate constantly based on economic factors, market demand, and central bank policies."
   },
   {
-    question: "What is an exchange rate?",
-    answer: "An exchange rate is the value of one currency expressed in terms of another currency. For example, if 1 USD = 0.85 EUR, it means one US dollar is worth 0.85 euros. Exchange rates are determined by supply and demand in the foreign exchange market."
+    question: "What affects currency exchange rates?",
+    answer: "Exchange rates are influenced by: interest rates, inflation, economic growth, political stability, trade balances, central bank policies, market speculation, and global events. Stronger economies typically have stronger currencies."
   },
   {
-    question: "Why do exchange rates change?",
-    answer: "Exchange rates change due to various factors including: economic indicators (GDP, inflation, employment), interest rates, political stability, trade balances, market speculation, and central bank interventions. These factors affect the supply and demand for currencies."
+    question: "How often do exchange rates change?",
+    answer: "Exchange rates change continuously during trading hours (24/5 for major currencies). Rates can fluctuate by the second during active trading. For practical use, rates are often quoted daily or hourly, but real-time rates are available for active trading."
   },
   {
     question: "What is the difference between buying and selling rates?",
-    answer: "The buying rate (bid) is what banks pay when you sell foreign currency to them. The selling rate (ask) is what banks charge when you buy foreign currency from them. The difference between these rates is called the spread and represents the bank's profit."
+    answer: "Banks and exchange services offer different rates: buying rate (what they pay for your currency) and selling rate (what they charge to sell you currency). The difference is called the spread and represents their profit margin."
   },
   {
-    question: "What are major world currencies?",
-    answer: "Major world currencies include: US Dollar (USD), Euro (EUR), British Pound (GBP), Japanese Yen (JPY), Swiss Franc (CHF), Canadian Dollar (CAD), Australian Dollar (AUD), and Chinese Yuan (CNY). These are the most traded currencies globally."
-  },
-  {
-    question: "What is a floating vs fixed exchange rate?",
-    answer: "A floating exchange rate is determined by market forces (supply and demand). A fixed exchange rate is set by a country's government or central bank and maintained through interventions. Most major currencies use floating rates."
-  },
-  {
-    question: "How do I convert currency for travel?",
-    answer: "For travel, consider: 1) Check current rates before departure, 2) Use credit cards with no foreign transaction fees, 3) Exchange some cash at banks or airports, 4) Be aware of exchange fees and commissions, 5) Keep track of your spending in local currency."
-  },
-  {
-    question: "What are currency conversion fees?",
-    answer: "Currency conversion fees include: exchange rate spreads, transaction fees, ATM fees, credit card foreign transaction fees, and bank processing fees. These can add 1-5% to your conversion cost, so it's important to compare options."
-  },
-  {
-    question: "What is a currency pair?",
-    answer: "A currency pair shows the exchange rate between two currencies. For example, EUR/USD = 1.18 means 1 Euro equals 1.18 US Dollars. The first currency (EUR) is the base currency, and the second (USD) is the quote currency."
-  },
-  {
-    question: "What is the best time to exchange currency?",
-    answer: "There's no guaranteed best time, but consider: 1) Avoid exchanging at airports (higher fees), 2) Use banks or reputable exchange services, 3) Monitor rates over time for large amounts, 4) Consider using credit cards for purchases abroad."
-  },
-  {
-    question: "What is currency hedging?",
-    answer: "Currency hedging is a strategy to protect against exchange rate fluctuations. Businesses and investors use financial instruments like forward contracts, options, or currency swaps to lock in exchange rates for future transactions."
-  },
-  {
-    question: "What is a currency crisis?",
-    answer: "A currency crisis occurs when a country's currency loses value rapidly, often due to economic problems, political instability, or loss of confidence. This can lead to inflation, capital flight, and economic recession."
-  },
-  {
-    question: "How do central banks affect exchange rates?",
-    answer: "Central banks influence exchange rates through: 1) Interest rate changes, 2) Currency market interventions, 3) Monetary policy announcements, 4) Foreign exchange reserves management. Their actions can significantly impact currency values."
-  },
-  {
-    question: "What is the difference between nominal and real exchange rates?",
-    answer: "The nominal exchange rate is the actual rate at which currencies trade. The real exchange rate adjusts for differences in price levels between countries, giving a more accurate picture of purchasing power parity."
-  },
-  {
-    question: "What are cryptocurrency exchange rates?",
-    answer: "Cryptocurrency exchange rates show the value of digital currencies like Bitcoin, Ethereum, etc., in terms of traditional currencies. These rates are highly volatile and determined by market demand, unlike traditional currencies."
+    question: "What are the most traded currencies?",
+    answer: "Major currencies include: USD (US Dollar), EUR (Euro), JPY (Japanese Yen), GBP (British Pound), CHF (Swiss Franc), CAD (Canadian Dollar), AUD (Australian Dollar), CNY (Chinese Yuan). These account for most global trading volume."
   },
   {
     question: "How do I calculate currency conversion manually?",
-    answer: "To convert manually: multiply your amount by the exchange rate. Example: Convert 100 USD to EUR at rate 0.85 EUR/USD: 100 × 0.85 = 85 EUR. Remember to account for any fees or spreads."
+    answer: "To convert manually: multiply your amount by the exchange rate. For example, to convert $100 to EUR at rate 0.85: $100 × 0.85 = €85. For reverse conversion: divide by the rate. €85 ÷ 0.85 = $100."
   },
   {
-    question: "What is the impact of inflation on exchange rates?",
-    answer: "High inflation typically weakens a currency because it reduces purchasing power. Countries with lower inflation rates usually have stronger currencies. Central banks often raise interest rates to combat inflation, which can strengthen the currency."
+    question: "What are exchange rate fees and commissions?",
+    answer: "Fees include: bank charges, credit card foreign transaction fees (1-3%), ATM fees, exchange service commissions, and spread costs. Always check total costs, not just the exchange rate, when converting currency."
   },
   {
-    question: "What are currency exchange limits?",
-    answer: "Some countries have limits on currency exchange for capital controls or anti-money laundering purposes. These limits can apply to both individuals and businesses. Always check local regulations when exchanging large amounts."
+    question: "What is a cross-rate conversion?",
+    answer: "Cross-rate conversion involves converting between two currencies using a third currency as reference. For example, converting EUR to JPY using USD rates: EUR→USD→JPY. This is common when direct rates aren't available."
   },
   {
-    question: "How do I protect against currency risk?",
-    answer: "To protect against currency risk: 1) Use forward contracts to lock in rates, 2) Diversify investments across currencies, 3) Use currency-hedged investment products, 4) Monitor exchange rate trends, 5) Consider timing of transactions."
+    question: "How do I get the best exchange rates?",
+    answer: "For best rates: compare multiple providers, avoid airport/hotel exchanges, use credit cards with no foreign fees, consider online services, exchange larger amounts, and avoid weekend/holiday conversions when markets are closed."
+  },
+  {
+    question: "What are fixed vs floating exchange rates?",
+    answer: "Fixed rates are set by governments and don't change (like some Gulf currencies). Floating rates change based on market forces (like USD, EUR). Most major currencies use floating rates, which can be more volatile but reflect true market value."
+  },
+  {
+    question: "How do I convert for international travel?",
+    answer: "For travel: research local currency, check exchange rates before departure, consider prepaid travel cards, notify your bank, carry some local cash, and use ATMs for better rates than exchange bureaus."
+  },
+  {
+    question: "What are currency pairs?",
+    answer: "Currency pairs show the exchange rate between two currencies (e.g., EUR/USD = 1.18 means 1 EUR = 1.18 USD). The first currency is the base, the second is the quote. Major pairs include EUR/USD, GBP/USD, USD/JPY."
+  },
+  {
+    question: "How do I convert for online shopping?",
+    answer: "For online shopping: check if prices are in local currency, use real-time converters, consider shipping costs, check for foreign transaction fees, and compare total costs including currency conversion."
+  },
+  {
+    question: "What are historical exchange rates used for?",
+    answer: "Historical rates are used for: financial reporting, tax calculations, investment analysis, accounting for international transactions, tracking currency performance over time, and calculating gains/losses on foreign investments."
   }
 ]; 
