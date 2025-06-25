@@ -1,5 +1,11 @@
 // Common types for FAQ components and other reusable content
 
+// Simple FAQ type for basic question/answer format
+export type FAQ = {
+  question: string;
+  answer: string;
+};
+
 // FAQ Content Types
 export type TextContent = {
   type: "text";

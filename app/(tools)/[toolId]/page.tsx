@@ -79,6 +79,34 @@ import DecimalToBinaryConverter from '@/app/components/tools/DecimalToBinary';
 import HexDecimalConverter from '@/app/components/tools/HexDecimalConverter';
 import DecimalToHexConverter from '@/app/components/tools/DecimalHexConverter';
 import OctalConverter from '@/app/components/tools/OctalConverter';
+import RomanNumeralConverter from '@/app/components/tools/RomanNumeralConverter';
+import TemperatureConverter from '@/app/components/tools/TemperatureConverter';
+import CurrencyConverter from '@/app/components/tools/CurrencyConverter';
+import LengthDistanceConverter from '@/app/components/tools/LengthDistanceConverter';
+import FractionToDecimalConverter from '@/app/components/tools/FractionToDecimalConverter';
+import PercentageCalculator from '@/app/components/tools/PercentageCalculator';
+import SpeedConverter from '@/app/components/tools/SpeedConverter';
+import AreaConverter from '@/app/components/tools/AreaConverter';
+import RatioSimplifierConverter from '@/app/components/tools/RatioSimplifierConverter';
+import PressureConverter from '@/app/components/tools/PressureConverter';
+import ForceConverter from '@/app/components/tools/ForceConverter';
+import EnergyConverter from '@/app/components/tools/EnergyConverter';
+import PowerConverter from '@/app/components/tools/PowerConverter';
+import FrequencyConverter from '@/app/components/tools/FrequencyConverter';
+import TorqueConverter from '@/app/components/tools/TorqueConverter';
+import VoltageConverter from '@/app/components/tools/VoltageConverter';
+import CurrentConverter from '@/app/components/tools/CurrentConverter';
+import ResistanceConverter from '@/app/components/tools/ResistanceConverter';
+import CapacitanceConverter from '@/app/components/tools/CapacitanceConverter';
+import InductanceConverter from '@/app/components/tools/InductanceConverter';
+import DataStorageConverter from '@/app/components/tools/DataStorageConverter';
+import NumberBaseConverter from '@/app/components/tools/NumberBaseConverter';
+import AngleConverter from '@/app/components/tools/AngleConverter';
+import VolumeConverter from '@/app/components/tools/VolumeConverter';
+import WeightMassConverter from '@/app/components/tools/WeightMassConverter';
+import InterestRateConverter from '@/app/components/tools/InterestRateConverter';
+import TimeConverter from '@/app/components/tools/TimeConverter';
+import CookingMeasurementConverter from '@/app/components/tools/CookingMeasurementConverter';
 import GenericFAQ from '@/app/components/faqs/GenericFAQ';
 import {
   base64ToolFAQs,
@@ -96,7 +124,18 @@ import {
   bmiCalculatorFAQs,
   octalConverterFAQs,
   reverseDNSLookupFAQs,
-  jwtDebuggerFAQs
+  jwtDebuggerFAQs,
+  romanNumeralConverterFAQs,
+  temperatureConverterFAQs,
+  currencyConverterFAQs,
+  lengthDistanceConverterFAQs,
+  fractionToDecimalConverterFAQs,
+  percentageCalculatorFAQs,
+  speedConverterFAQs,
+  areaConverterFAQs,
+  numberBaseConverterFAQs,
+  angleConverterFAQs,
+  volumeConverterFAQs
 } from '@/app/components/faqs/data';
 
 interface Props {
@@ -336,6 +375,66 @@ export default async function ToolPage({ params }: Props) {
         return <DecimalToHexConverter />;
       case 'octal-converter':
         return <OctalConverter />;
+      case 'roman-numeral-converter':
+        return <RomanNumeralConverter />;
+      case 'temperature-converter-celsius-fahrenheit-kelvin':
+        return <TemperatureConverter />;
+      case 'currency-converter-online':
+        return <CurrencyConverter />;
+      case 'length-distance-converter-m-cm-inch-feet-km-miles':
+        return <LengthDistanceConverter />;
+      case 'fraction-to-decimal-converter':
+        return <FractionToDecimalConverter />;
+      case 'percentage-calculator':
+        return <PercentageCalculator />;
+      case 'speed-converter-kmh-mph-ms-knots':
+        return <SpeedConverter />;
+      case 'area-converter-sqm-sqft-acre-hectare':
+        return <AreaConverter />;
+      case 'ratio-simplifier-converter':
+        return <RatioSimplifierConverter />;
+      case 'pressure-converter':
+        return <PressureConverter />;
+      case 'force-converter':
+        return <ForceConverter />;
+      case 'energy-converter':
+        return <EnergyConverter />;
+      case 'power-converter':
+        return <PowerConverter />;
+      case 'frequency-converter':
+        return <FrequencyConverter />;
+      case 'torque-converter':
+        return <TorqueConverter />;
+      case 'voltage-converter':
+        return <VoltageConverter />;
+      case 'current-converter':
+        return <CurrentConverter />;
+      case 'resistance-converter':
+        return <ResistanceConverter />;
+      case 'capacitance-converter':
+        return <CapacitanceConverter />;
+      case 'inductance-converter':
+        return <InductanceConverter />;
+      case 'data-storage-converter':
+        return <DataStorageConverter />;
+      case 'number-base-converter':
+        return <NumberBaseConverter />;
+      case 'angle-converter-degrees-radians-gradians':
+        return <AngleConverter />;
+      case 'volume-converter-liters-ml-gallons-m3':
+        return <VolumeConverter />;
+      case 'kilogram-to-pound-converter':
+      case 'gram-to-ounce-converter':
+      case 'metric-ton-us-ton-converter':
+      case 'stone-pound-converter':
+      case 'carat-converter-jewelry':
+        return <WeightMassConverter />;
+      case 'interest-rate-converter-nominal-effective':
+        return <InterestRateConverter />;
+      case 'time-converter-hours-minutes-seconds':
+        return <TimeConverter />;
+      case 'cooking-measurement-converter':
+        return <CookingMeasurementConverter />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
@@ -382,6 +481,18 @@ export default async function ToolPage({ params }: Props) {
     'decimal-to-binary-converter': numberSystemConverterFAQs,
     'hex-to-decimal-converter': numberSystemConverterFAQs,
     'decimal-to-hex-converter': numberSystemConverterFAQs,
+    'roman-numeral-converter': romanNumeralConverterFAQs,
+    'temperature-converter-celsius-fahrenheit-kelvin': temperatureConverterFAQs,
+    'currency-converter-online': currencyConverterFAQs,
+    'length-distance-converter-m-cm-inch-feet-km-miles': lengthDistanceConverterFAQs,
+    'fraction-to-decimal-converter': fractionToDecimalConverterFAQs,
+    'percentage-calculator': percentageCalculatorFAQs,
+    'speed-converter-kmh-mph-ms-knots': speedConverterFAQs,
+    'area-converter-sqm-sqft-acre-hectare': areaConverterFAQs,
+    // New converter tool FAQs
+    'number-base-converter': numberBaseConverterFAQs,
+    'angle-converter-degrees-radians-gradians': angleConverterFAQs,
+    'volume-converter-liters-ml-gallons-m3': volumeConverterFAQs,
     // Add more mappings as you add more FAQ data
   };
 
