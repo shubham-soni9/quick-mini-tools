@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import ToolFAQ from './ToolFAQ';
+
 import { getToolById } from '../constants';
 
 interface DiffResult {
@@ -496,8 +496,6 @@ This is a new line added.`
         </div>
       </div>
 
-      {/* FAQ Section */}
-      <ToolFAQ faqs={getToolById('text-diff-checker-online-tool')?.faqs || []} />
-    </div>
+      {/* FAQ Section */}</div>
   );
 } 

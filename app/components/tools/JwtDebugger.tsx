@@ -333,7 +333,6 @@ export default function JwtDebuggerTool() {
         </div>
       </div>
 
-    
       <div className="card bg-base-100 shadow-xs">
           <div className="card-body">
             <h3 className="card-title text-base">

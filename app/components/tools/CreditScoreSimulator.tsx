@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import ToolFAQ from './ToolFAQ';
+
 import { getToolById } from '../tools-categories';
 import {
   BarChart,
@@ -608,9 +608,6 @@ export default function CreditScoreSimulator() {
             </table>
           </div>
         </div>
-      </div>
-      
-      <ToolFAQ faqs={tool?.faqs || []} />
-    </div>
+      </div></div>
   );
 }

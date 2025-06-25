@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import ToolFAQ from './ToolFAQ';
+
 import { getToolById } from '../tools-categories';
 
 interface LoanDetails {
@@ -325,8 +325,6 @@ export default function AutoLoanCalculator() {
         </div>
       </div>
 
-      {/* FAQ Section */}
-      <ToolFAQ faqs={getToolById('auto-loan-calculator-online')?.faqs || []} />
-    </div>
+      {/* FAQ Section */}</div>
   );
 } 

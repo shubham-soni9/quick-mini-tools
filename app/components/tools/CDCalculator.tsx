@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import ToolFAQ from './ToolFAQ';
+
 import { getToolById } from '../tools-categories';
 import {
   BarChart,
@@ -327,8 +327,6 @@ export default function CDCalculator() {
           </div>
         </div>
       </div>
-      {/* FAQ Section */}
-      <ToolFAQ faqs={tool?.faqs || []} />
-    </div>
+      {/* FAQ Section */}</div>
   );
 } 

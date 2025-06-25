@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import ToolFAQ from './ToolFAQ';
+
 import { getToolById } from '../constants';
 
 export default function Base64Tool() {
@@ -376,8 +376,6 @@ export default function Base64Tool() {
         </div>
       </div>
 
-      {/* FAQ Section */}
-      <ToolFAQ faqs={getToolById('base64')?.faqs || []} />
-    </div>
+      {/* FAQ Section */}</div>
   );
 }

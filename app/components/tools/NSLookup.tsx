@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import ToolFAQ from './ToolFAQ';
+
 import { getToolById } from '../tools-categories';
 
 interface NSRecord {
@@ -417,8 +417,6 @@ export default function NSLookup() {
         </div>
       </div>
       
-      {/* FAQ Section */}
-      <ToolFAQ faqs={tool?.faqs || []} />
-    </div>
+      {/* FAQ Section */}</div>
   );
 } 

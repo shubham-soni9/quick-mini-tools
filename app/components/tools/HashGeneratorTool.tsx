@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import ToolFAQ from './ToolFAQ';
+
 import { getToolById } from '../constants';
 import CryptoJS from 'crypto-js';
 
@@ -591,8 +591,6 @@ export default function HashGeneratorTool() {
         </div>
       </div>
 
-      {/* FAQ Section */}
-      <ToolFAQ faqs={getToolById('hash-generator-md5-sha1-sha256-online')?.faqs || []} />
-    </div>
+      {/* FAQ Section */}</div>
   );
 }

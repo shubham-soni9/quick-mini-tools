@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import ToolFAQ from './ToolFAQ';
+
 import { getToolById } from '../tools-categories';
 
 interface CapitalGainsDetails {
@@ -457,8 +457,6 @@ export default function CapitalGainsTaxCalculator() {
         </div>
       </div>
 
-      {/* FAQ Section */}
-      <ToolFAQ faqs={getToolById('capital-gains-tax-calculator')?.faqs || []} />
-    </div>
+      {/* FAQ Section */}</div>
   );
 } 

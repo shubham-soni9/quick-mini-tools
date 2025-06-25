@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import ToolFAQ from './ToolFAQ';
+
 import { getToolById } from '../tools-categories';
 
 interface NetworkInfo {
@@ -477,8 +477,6 @@ export default function LocalIPFinder() {
         </div>
       </div>
       
-      {/* FAQ Section */}
-      <ToolFAQ faqs={tool?.faqs || []} />
-    </div>
+      {/* FAQ Section */}</div>
   );
 } 

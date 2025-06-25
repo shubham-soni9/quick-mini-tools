@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import ToolFAQ from './ToolFAQ';
+
 import { getToolById } from '../tools-categories';
 import {
   Chart as ChartJS,
@@ -1044,9 +1044,7 @@ ${comparison.reasoning.join('\n')}`;
           </div>
         </div>
 
-        {/* FAQ Section */}
-        <ToolFAQ faqs={tool?.faqs || []} />
-      </div>
+        {/* FAQ Section */}</div>
     </div>
   );
 } 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import ToolFAQ from './ToolFAQ';
+
 import { getToolById } from '../constants';
 
 interface EncodingOptions {
@@ -491,8 +491,6 @@ export default function UrlEncoderTool() {
         </div>
       </div>
 
-      {/* FAQ Section */}
-      <ToolFAQ faqs={getToolById('url-encoder-decoder-online-tool')?.faqs || []} />
-    </div>
+      {/* FAQ Section */}</div>
   );
 } 

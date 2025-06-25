@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import ToolFAQ from './ToolFAQ';
+
 import { getToolById } from '../constants';
 
 interface UuidConfig {
@@ -193,6 +193,8 @@ export default function UuidGeneratorTool() {
   const loadSampleNamespace = (ns: keyof typeof sampleNamespaces) => {
     setNamespace(sampleNamespaces[ns]);
   };
+
+  const tool = getToolById('uuid-generator-online-tool');
 
   return (
     <div className="space-y-3 mx-auto">
@@ -476,9 +478,6 @@ export default function UuidGeneratorTool() {
           </div>
         </div>
       </div>
-
-      {/* FAQ Section */}
-      <ToolFAQ faqs={getToolById('uuid-generator-online-tool')?.faqs || []} />
     </div>
   );
 } 

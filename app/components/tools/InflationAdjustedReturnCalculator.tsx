@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import ToolFAQ from './ToolFAQ';
+
 import { getToolById } from '../tools-categories';
 
 interface InflationAdjustedDetails {
@@ -249,8 +249,6 @@ export default function InflationAdjustedReturnCalculator() {
         </div>
       </div>
       
-      {/* FAQ Section */}
-      <ToolFAQ faqs={tool?.faqs || []} />
-    </div>
+      {/* FAQ Section */}</div>
   );
 } 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import ToolFAQ from './ToolFAQ';
+
 import { getToolById } from '../tools-categories';
 import {
   Chart as ChartJS,
@@ -750,8 +750,6 @@ export default function PersonalLoanCalculator() {
         </div>
       </div>
 
-      {/* FAQ Section */}
-      <ToolFAQ faqs={getToolById('personal-loan-calculator-online')?.faqs || []} />
-    </div>
+      {/* FAQ Section */}</div>
   );
 }

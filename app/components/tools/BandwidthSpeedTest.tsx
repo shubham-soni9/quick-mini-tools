@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from 'react';
-import ToolFAQ from './ToolFAQ';
+
 import { getToolById } from '../tools-categories';
 import {
   LineChart,
@@ -687,8 +687,6 @@ Test Date: ${new Date(results.timestamp).toLocaleString()}`;
         </div>
       </div>
       
-      {/* FAQ Section */}
-      <ToolFAQ faqs={tool?.faqs || []} />
-    </div>
+      {/* FAQ Section */}</div>
   );
 } 

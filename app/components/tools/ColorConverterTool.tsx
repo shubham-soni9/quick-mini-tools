@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import ToolFAQ from './ToolFAQ';
+
 import { getToolById } from '../constants';
 
 interface Color {
@@ -492,9 +492,6 @@ export default function ColorConverterTool() {
             </div>
           </div>
         </div>
-      </div>
-
-      <ToolFAQ faqs={getToolById('color-converter-hex-rgb-hsl-online')?.faqs || []} />
-    </div>
+      </div></div>
   );
 } 
