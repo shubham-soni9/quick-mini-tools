@@ -83,6 +83,8 @@ import BandwidthSpeedTest from '@/app/components/tools/BandwidthSpeedTest';
 import CookieInspector from '@/app/components/tools/CookieInspector';
 import BMICalculator from '@/app/components/tools/BMICalculator';
 import BMRCalculator from '@/app/components/tools/BMRCalculator';
+import BinaryDecimalConverter from '@/app/components/tools/BinaryToDecimal';
+import DecimalToBinaryConverter from '@/app/components/tools/DecimalToBinary';
 
 interface Props {
   params: Promise<{
@@ -311,6 +313,10 @@ export default async function ToolPage({ params }: Props) {
         return <BMICalculator />;
       case 'bmr-calculator-basal-metabolic-rate':
         return <BMRCalculator />;
+      case 'binary-to-decimal-converter':
+        return <BinaryDecimalConverter />;
+      case 'decimal-to-binary-converter':
+        return <DecimalToBinaryConverter />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
