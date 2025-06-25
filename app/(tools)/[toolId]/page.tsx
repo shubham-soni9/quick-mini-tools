@@ -87,6 +87,8 @@ import BinaryDecimalConverter from '@/app/components/tools/BinaryToDecimal';
 import DecimalToBinaryConverter from '@/app/components/tools/DecimalToBinary';
 import HexDecimalConverter from '@/app/components/tools/HexDecimalConverter';
 import DecimalToHexConverter from '@/app/components/tools/DecimalHexConverter';
+import OctalConverter from '@/app/components/tools/OctalConverter';
+import OctalConverterFAQ from '@/app/components/faqs/OctalConverterFAQ';
 
 interface Props {
   params: Promise<{
@@ -323,6 +325,8 @@ export default async function ToolPage({ params }: Props) {
         return <HexDecimalConverter />;
       case 'decimal-to-hex-converter':
         return <DecimalToHexConverter />;
+      case 'octal-converter':
+        return <OctalConverter />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
@@ -359,6 +363,7 @@ export default async function ToolPage({ params }: Props) {
     'reverse-dns-lookup-ptr-records': <ReverseDNSLookupFAQ />,
     'mx-record-checker-email-dns': <MXRecordCheckerFAQ />,
     'ns-lookup-name-server-checker': <NSLookupFAQ />,
+    'octal-converter': <OctalConverterFAQ />,
     // Add more mappings as you add more FAQ components
   };
 
