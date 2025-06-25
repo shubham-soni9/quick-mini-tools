@@ -82,6 +82,7 @@ import TracerouteVisualizer from '@/app/components/tools/TracerouteVisualizer';
 import BandwidthSpeedTest from '@/app/components/tools/BandwidthSpeedTest';
 import CookieInspector from '@/app/components/tools/CookieInspector';
 import BMICalculator from '@/app/components/tools/BMICalculator';
+import BMRCalculator from '@/app/components/tools/BMRCalculator';
 
 interface Props {
   params: Promise<{
@@ -308,6 +309,8 @@ export default async function ToolPage({ params }: Props) {
         return <CookieInspector />;
       case 'bmi-calculator-body-mass-index':
         return <BMICalculator />;
+      case 'bmr-calculator-basal-metabolic-rate':
+        return <BMRCalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
