@@ -80,17 +80,23 @@ import HexDecimalConverter from '@/app/components/tools/HexDecimalConverter';
 import DecimalToHexConverter from '@/app/components/tools/DecimalHexConverter';
 import OctalConverter from '@/app/components/tools/OctalConverter';
 import GenericFAQ from '@/app/components/faqs/GenericFAQ';
-import { 
-  octalConverterFAQs, 
-  reverseDNSLookupFAQs, 
-  jwtDebuggerFAQs, 
+import {
   base64ToolFAQs,
   whoisLookupFAQs,
   personalLoanCalculatorFAQs,
   autoLoanCalculatorFAQs,
   mortgageCalculatorFAQs,
   hashGeneratorFAQs,
-  numberSystemConverterFAQs
+  numberSystemConverterFAQs,
+  studentLoanCalculatorFAQs,
+  investmentCalculatorFAQs,
+  colorConverterFAQs,
+  urlEncoderFAQs,
+  uuidGeneratorFAQs,
+  bmiCalculatorFAQs,
+  octalConverterFAQs,
+  reverseDNSLookupFAQs,
+  jwtDebuggerFAQs
 } from '@/app/components/faqs/data';
 
 interface Props {
@@ -366,6 +372,12 @@ export default async function ToolPage({ params }: Props) {
     'auto-loan-calculator-online': autoLoanCalculatorFAQs,
     'mortgage-calculator-online': mortgageCalculatorFAQs,
     'hash-generator-md5-sha1-sha256-online': hashGeneratorFAQs,
+    'student-loan-calculator-online': studentLoanCalculatorFAQs,
+    'investment-calculator-online': investmentCalculatorFAQs,
+    'color-converter-hex-rgb-hsl-online': colorConverterFAQs,
+    'url-encoder-decoder-online-tool': urlEncoderFAQs,
+    'uuid-generator-online-tool': uuidGeneratorFAQs,
+    'bmi-calculator-body-mass-index': bmiCalculatorFAQs,
     'binary-to-decimal-converter': numberSystemConverterFAQs,
     'decimal-to-binary-converter': numberSystemConverterFAQs,
     'hex-to-decimal-converter': numberSystemConverterFAQs,
