@@ -85,7 +85,8 @@ import {
   reverseDNSLookupFAQs, 
   jwtDebuggerFAQs, 
   base64ToolFAQs,
-  whoisLookupFAQs
+  whoisLookupFAQs,
+  personalLoanCalculatorFAQs
 } from '@/app/components/faqs/data';
 
 interface Props {
@@ -357,6 +358,7 @@ export default async function ToolPage({ params }: Props) {
     'reverse-dns-lookup-ptr-records': reverseDNSLookupFAQs,
     'octal-converter': octalConverterFAQs,
     'whois-lookup-domain-information': whoisLookupFAQs,
+    'personal-loan-calculator-online': personalLoanCalculatorFAQs,
     // Add more mappings as you add more FAQ data
   };
 
