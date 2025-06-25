@@ -86,7 +86,11 @@ import {
   jwtDebuggerFAQs, 
   base64ToolFAQs,
   whoisLookupFAQs,
-  personalLoanCalculatorFAQs
+  personalLoanCalculatorFAQs,
+  autoLoanCalculatorFAQs,
+  mortgageCalculatorFAQs,
+  hashGeneratorFAQs,
+  numberSystemConverterFAQs
 } from '@/app/components/faqs/data';
 
 interface Props {
@@ -359,6 +363,13 @@ export default async function ToolPage({ params }: Props) {
     'octal-converter': octalConverterFAQs,
     'whois-lookup-domain-information': whoisLookupFAQs,
     'personal-loan-calculator-online': personalLoanCalculatorFAQs,
+    'auto-loan-calculator-online': autoLoanCalculatorFAQs,
+    'mortgage-calculator-online': mortgageCalculatorFAQs,
+    'hash-generator-md5-sha1-sha256-online': hashGeneratorFAQs,
+    'binary-to-decimal-converter': numberSystemConverterFAQs,
+    'decimal-to-binary-converter': numberSystemConverterFAQs,
+    'hex-to-decimal-converter': numberSystemConverterFAQs,
+    'decimal-to-hex-converter': numberSystemConverterFAQs,
     // Add more mappings as you add more FAQ data
   };
 
