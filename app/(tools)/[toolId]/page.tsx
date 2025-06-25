@@ -85,6 +85,8 @@ import BMICalculator from '@/app/components/tools/BMICalculator';
 import BMRCalculator from '@/app/components/tools/BMRCalculator';
 import BinaryDecimalConverter from '@/app/components/tools/BinaryToDecimal';
 import DecimalToBinaryConverter from '@/app/components/tools/DecimalToBinary';
+import HexDecimalConverter from '@/app/components/tools/HexDecimalConverter';
+import DecimalToHexConverter from '@/app/components/tools/DecimalHexConverter';
 
 interface Props {
   params: Promise<{
@@ -317,6 +319,10 @@ export default async function ToolPage({ params }: Props) {
         return <BinaryDecimalConverter />;
       case 'decimal-to-binary-converter':
         return <DecimalToBinaryConverter />;
+      case 'hex-to-decimal-converter':
+        return <HexDecimalConverter />;
+      case 'decimal-to-hex-converter':
+        return <DecimalToHexConverter />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
