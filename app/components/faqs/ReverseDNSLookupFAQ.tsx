@@ -1,7 +1,6 @@
-import { FAQ } from './types';
 import { getToolById } from '../tools-categories';
 
-const reverseDNSLookupFAQs: FAQ[] = [
+const reverseDNSLookupFAQs = [
   {
     question: "What is a reverse DNS lookup?",
     answer: "A reverse DNS lookup is the process of converting an IP address back to a hostname using PTR (Pointer) records. It's the opposite of forward DNS lookup, which converts hostnames to IP addresses."
