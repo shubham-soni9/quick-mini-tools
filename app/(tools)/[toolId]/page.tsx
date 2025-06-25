@@ -139,7 +139,15 @@ import {
   weightMassConverterFAQs,
   interestRateConverterFAQs,
   timeConverterFAQs,
-  cookingMeasurementConverterFAQs
+  cookingMeasurementConverterFAQs,
+  pressureConverterFAQs,
+  forceConverterFAQs,
+  energyConverterFAQs,
+  powerConverterFAQs,
+  frequencyConverterFAQs,
+  torqueConverterFAQs,
+  voltageConverterFAQs,
+  currentConverterFAQs
 } from '@/app/components/faqs/data';
 
 interface Props {
@@ -397,21 +405,21 @@ export default async function ToolPage({ params }: Props) {
         return <AreaConverter />;
       case 'ratio-simplifier-converter':
         return <RatioSimplifierConverter />;
-      case 'pressure-converter':
+      case 'pressure-converter-pa-atm-psi-bar':
         return <PressureConverter />;
-      case 'force-converter':
+      case 'force-converter-newtons-dynes-pound-force':
         return <ForceConverter />;
-      case 'energy-converter':
+      case 'energy-converter-joules-calories-btu-kwh':
         return <EnergyConverter />;
-      case 'power-converter':
+      case 'power-converter-watts-horsepower-btu-hr':
         return <PowerConverter />;
-      case 'frequency-converter':
+      case 'frequency-converter-hz-khz-mhz-ghz':
         return <FrequencyConverter />;
-      case 'torque-converter':
+      case 'torque-converter-nm-ft-lb-in-lb':
         return <TorqueConverter />;
-      case 'voltage-converter':
+      case 'voltage-converter-volts-millivolts-kilovolts':
         return <VoltageConverter />;
-      case 'current-converter':
+      case 'current-converter-amperes-milliamps':
         return <CurrentConverter />;
       case 'resistance-converter':
         return <ResistanceConverter />;
@@ -505,6 +513,14 @@ export default async function ToolPage({ params }: Props) {
     'interest-rate-converter-nominal-effective': interestRateConverterFAQs,
     'time-converter-hours-minutes-seconds': timeConverterFAQs,
     'cooking-measurement-converter': cookingMeasurementConverterFAQs,
+    'pressure-converter-pa-atm-psi-bar': pressureConverterFAQs,
+    'force-converter-newtons-dynes-pound-force': forceConverterFAQs,
+    'energy-converter-joules-calories-btu-kwh': energyConverterFAQs,
+    'power-converter-watts-horsepower-btu-hr': powerConverterFAQs,
+    'frequency-converter-hz-khz-mhz-ghz': frequencyConverterFAQs,
+    'torque-converter-nm-ft-lb-in-lb': torqueConverterFAQs,
+    'voltage-converter-volts-millivolts-kilovolts': voltageConverterFAQs,
+    'current-converter-amperes-milliamps': currentConverterFAQs,
     // Add more mappings as you add more FAQ data
   };
 
