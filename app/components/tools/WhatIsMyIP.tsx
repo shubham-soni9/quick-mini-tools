@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import ToolFAQ from './ToolFAQ';
 import { getToolById } from '../tools-categories';
 import axios from 'axios';
+import GenericFAQ from '../faqs/GenericFAQ';
 
 interface IPInfo {
   ip: string;
@@ -416,7 +416,7 @@ export default function WhatIsMyIP() {
       </div>
       
       {/* FAQ Section */}
-      <ToolFAQ faqs={tool?.faqs || []} />
+      <GenericFAQ faqs={tool?.faqs || []} />
     </div>
   );
 } 

@@ -1,6 +1,4 @@
-import { getToolById } from '../tools-categories';
-
-const reverseDNSLookupFAQs = [
+export const reverseDNSLookupFAQs = [
   {
     question: "What is a reverse DNS lookup?",
     answer: "A reverse DNS lookup is the process of converting an IP address back to a hostname using PTR (Pointer) records. It's the opposite of forward DNS lookup, which converts hostnames to IP addresses."
@@ -49,31 +47,4 @@ const reverseDNSLookupFAQs = [
     question: "Can reverse DNS be used for security?",
     answer: "Yes, reverse DNS can be used for security purposes like email spam filtering, network monitoring, and identifying suspicious IP addresses. However, it should not be relied upon as the sole security measure since PTR records can be spoofed."
   }
-];
-
-export default function ReverseDNSLookupFAQ() {
-  const tool = getToolById('reverse-dns-lookup-ptr-records');
-  
-  return (
-    <div className="card bg-base-100 shadow-xs">
-      <div className="card-body">
-        <h3 className="card-title text-base">Frequently Asked Questions</h3>
-        <div className="space-y-4">
-          {reverseDNSLookupFAQs.map((faq, index) => (
-            <div key={index} className="collapse collapse-arrow bg-base-200">
-              <input type="radio" name="reverse-dns-faq-accordion" defaultChecked={index === 0} />
-              <div className="collapse-title text-sm font-medium">
-                {faq.question}
-              </div>
-              <div className="collapse-content">
-                <p className="text-sm text-base-content/80 leading-relaxed">
-                  {faq.answer}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-} 
+]; 

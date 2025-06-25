@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import ToolFAQ from "./ToolFAQ";
 import { getToolById } from "../tools-categories";
+import GenericFAQ from "../faqs/GenericFAQ";
 
 interface VatCalculation {
   originalPrice: number;
@@ -320,7 +320,7 @@ ${calculationType === 'add' ? 'Net Price (without VAT):' : 'Gross Price (with VA
       </div>
 
       {/* FAQ Section */}
-      <ToolFAQ faqs={tool?.faqs || []} />
+      <GenericFAQ faqs={tool?.faqs || []} />
     </div>
   );
 }

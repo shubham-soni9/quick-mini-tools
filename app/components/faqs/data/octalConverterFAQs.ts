@@ -1,6 +1,4 @@
-import ToolFAQ from '../tools/ToolFAQ';
-
-const faqs = [
+export const octalConverterFAQs = [
   {
     question: "What is the octal number system?",
     answer: "The octal (base-8) number system uses eight distinct symbols (0-7) to represent numbers. Each digit in an octal number represents a power of 8, similar to how decimal uses powers of 10. For example, the octal number 123 represents 1×8² + 2×8¹ + 3×8⁰ = 64 + 16 + 3 = 83 in decimal."
@@ -41,8 +39,4 @@ const faqs = [
     question: "How do I convert between octal and binary?",
     answer: "To convert octal to binary, replace each octal digit with its 3-bit binary equivalent: 0=000, 1=001, 2=010, 3=011, 4=100, 5=101, 6=110, 7=111. To convert binary to octal, group binary digits in sets of 3 from right to left, then convert each group to its octal equivalent. For example, binary 1010011 = 101 001 1 = 5 1 3 = 513 (octal)."
   }
-];
-
-export default function OctalConverterFAQ() {
-  return <ToolFAQ faqs={faqs} />;
-} 
+]; 

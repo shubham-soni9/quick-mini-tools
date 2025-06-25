@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import ToolFAQ from './ToolFAQ';
 import { getToolById } from '../tools-categories';
+import GenericFAQ from '../faqs/GenericFAQ';
 
 interface WHOISData {
   domainName: string;
@@ -482,7 +482,7 @@ DNSSEC: unsigned`
       </div>
       
       {/* FAQ Section */}
-      <ToolFAQ faqs={tool?.faqs || []} />
+      <GenericFAQ faqs={tool?.faqs || []} />
     </div>
   );
 } 

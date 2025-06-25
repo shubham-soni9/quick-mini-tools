@@ -5,15 +5,10 @@ import ToolSkeleton from '../../components/ToolSkeleton';
 import JsonToCsvTool from '../../components/tools/JsonToCsvTool';
 import JwtDebuggerTool from '@/app/components/tools/JwtDebugger';
 import dynamic from 'next/dynamic';
-import JwtDebuggerFAQ from '../../components/faqs/JwtDebuggerFAQ';
 import Base64Tool from '@/app/components/tools/Base64Tool';
-import Base64ToolFAQ from '@/app/components/faqs/Base64ToolFAQ';
 import TextDiffTool from '@/app/components/tools/TextDiffTool';
-import TextDiffToolFAQ from '@/app/components/faqs/TextDiffToolFAQ';
 import UuidGeneratorTool from '@/app/components/tools/UuidGeneratorTool';
-import UuidGeneratorFAQ from '@/app/components/faqs/UuidGeneratorFAQ';
 import ColorConverterTool from '@/app/components/tools/ColorConverterTool';
-import ColorConverterFAQ from '@/app/components/faqs/ColorConverterFAQ';
 import UrlEncoderTool from '@/app/components/tools/UrlEncoderTool';
 import HashGeneratorTool from '@/app/components/tools/HashGeneratorTool';
 import PersonalLoanCalculator from '@/app/components/tools/PersonalLoanCalculator';
@@ -67,13 +62,9 @@ import WhatIsMyIP from '@/app/components/tools/WhatIsMyIP';
 import LocalIPFinder from '@/app/components/tools/LocalIPFinder';
 import DNSLookup from '@/app/components/tools/DNSLookup';
 import WHOISLookup from '@/app/components/tools/WHOISLookup';
-import WHOISLookupFAQ from '@/app/components/faqs/WHOISLookupFAQ';
 import ReverseDNSLookup from '@/app/components/tools/ReverseDNSLookup';
-import ReverseDNSLookupFAQ from '@/app/components/faqs/ReverseDNSLookupFAQ';
 import MXRecordChecker from '@/app/components/tools/MXRecordChecker';
-import MXRecordCheckerFAQ from '@/app/components/faqs/MXRecordCheckerFAQ';
 import NSLookup from '@/app/components/tools/NSLookup';
-import NSLookupFAQ from '@/app/components/faqs/NSLookupFAQ';
 import CNAMELookup from '@/app/components/tools/CNAMELookup';
 import IPToHostnameLookup from '@/app/components/tools/IPToHostnameLookup';
 import GeoIPLookup from '@/app/components/tools/GeoIPLookup';
@@ -88,7 +79,14 @@ import DecimalToBinaryConverter from '@/app/components/tools/DecimalToBinary';
 import HexDecimalConverter from '@/app/components/tools/HexDecimalConverter';
 import DecimalToHexConverter from '@/app/components/tools/DecimalHexConverter';
 import OctalConverter from '@/app/components/tools/OctalConverter';
-import OctalConverterFAQ from '@/app/components/faqs/OctalConverterFAQ';
+import GenericFAQ from '@/app/components/faqs/GenericFAQ';
+import { 
+  octalConverterFAQs, 
+  reverseDNSLookupFAQs, 
+  jwtDebuggerFAQs, 
+  base64ToolFAQs,
+  whoisLookupFAQs
+} from '@/app/components/faqs/data';
 
 interface Props {
   params: Promise<{
@@ -352,26 +350,26 @@ export default async function ToolPage({ params }: Props) {
     }
   };
 
-  // Map tool ids to FAQ components
-  const toolFaqComponents: Record<string, React.ReactNode> = {
-    'jwt-debugger-online': <JwtDebuggerFAQ />,
-    'base64-encoder-decoder-online': <Base64ToolFAQ />,
-    'text-diff-checker-online-tool': <TextDiffToolFAQ />,
-    'uuid-generator-online-tool': <UuidGeneratorFAQ />,
-    'color-converter-hex-rgb-hsl-online': <ColorConverterFAQ />,
-    'whois-lookup-domain-information': <WHOISLookupFAQ />,
-    'reverse-dns-lookup-ptr-records': <ReverseDNSLookupFAQ />,
-    'mx-record-checker-email-dns': <MXRecordCheckerFAQ />,
-    'ns-lookup-name-server-checker': <NSLookupFAQ />,
-    'octal-converter': <OctalConverterFAQ />,
-    // Add more mappings as you add more FAQ components
+  // Map tool ids to FAQ data
+  const toolFaqData: Record<string, any[]> = {
+    'jwt-debugger-online': jwtDebuggerFAQs,
+    'base64-encoder-decoder-online': base64ToolFAQs,
+    'reverse-dns-lookup-ptr-records': reverseDNSLookupFAQs,
+    'octal-converter': octalConverterFAQs,
+    'whois-lookup-domain-information': whoisLookupFAQs,
+    // Add more mappings as you add more FAQ data
   };
 
   return (
     <ToolSkeleton tool={tool} category={category}>
       {renderToolComponent()}
-      {toolFaqComponents[tool.id] && (
-        <div className="mt-3">{toolFaqComponents[tool.id]}</div>
+      {toolFaqData[tool.id] && (
+        <div className="mt-3">
+          <GenericFAQ 
+            faqs={toolFaqData[tool.id]} 
+            accordionName={`${tool.id}-faq-accordion`}
+          />
+        </div>
       )}
     </ToolSkeleton>
   );
