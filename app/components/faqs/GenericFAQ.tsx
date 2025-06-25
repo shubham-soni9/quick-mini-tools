@@ -21,7 +21,7 @@ export default function GenericFAQ({
         <div className="space-y-4">
           {faqs.map((faq, index) => (
             <div key={index} className="collapse collapse-arrow bg-base-200">
-              <input type="radio" name={accordionName} defaultChecked={index === 0} />
+              <input type="checkbox" name={`${accordionName}-${index}`} />
               <div className="collapse-title text-sm font-medium">
                 {faq.question}
               </div>
