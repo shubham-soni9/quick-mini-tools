@@ -42,4 +42,14 @@ export { calendarWeekConverterFAQs } from './calendarWeekConverterFAQs';
 export { timezoneOffsetConverterFAQs } from './timezoneOffsetConverterFAQs';
 export { dateDurationCalculatorFAQs } from './dateDurationCalculatorFAQs';
 export { ageInDaysSecondsCalculatorFAQs } from './ageInDaysSecondsCalculatorFAQs';
-export { fuelEfficiencyConverterFAQs } from './fuelEfficiencyConverterFAQs'; 
+export { fuelEfficiencyConverterFAQs } from './fuelEfficiencyConverterFAQs';
+// New calculator and converter tool FAQs
+export { unitPriceCalculatorFAQs } from './unitPriceCalculatorFAQs';
+export { discountCalculatorFAQs } from './discountCalculatorFAQs';
+export { gstCalculatorFAQs } from './gstCalculatorFAQs';
+export { tipCalculatorFAQs } from './tipCalculatorFAQs';
+export { emiAffordabilityCalculatorFAQs } from './emiAffordabilityCalculatorFAQs';
+export { shoeSizeConverterFAQs } from './shoeSizeConverterFAQs';
+export { ringSizeConverterFAQs } from './ringSizeConverterFAQs';
+export { clothingSizeConverterFAQs } from './clothingSizeConverterFAQs';
+export { bodyMeasurementConverterFAQs } from './bodyMeasurementConverterFAQs'; 

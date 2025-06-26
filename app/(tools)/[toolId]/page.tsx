@@ -173,7 +173,17 @@ import {
   timezoneOffsetConverterFAQs,
   dateDurationCalculatorFAQs,
   ageInDaysSecondsCalculatorFAQs,
-  fuelEfficiencyConverterFAQs
+  fuelEfficiencyConverterFAQs,
+  // New calculator and converter tool FAQs
+  unitPriceCalculatorFAQs,
+  discountCalculatorFAQs,
+  gstCalculatorFAQs,
+  tipCalculatorFAQs,
+  emiAffordabilityCalculatorFAQs,
+  shoeSizeConverterFAQs,
+  ringSizeConverterFAQs,
+  clothingSizeConverterFAQs,
+  bodyMeasurementConverterFAQs
 } from '@/app/components/faqs/data';
 
 interface Props {
@@ -589,6 +599,16 @@ export default async function ToolPage({ params }: Props) {
     'date-duration-calculator': dateDurationCalculatorFAQs,
     'age-in-days-seconds-calculator': ageInDaysSecondsCalculatorFAQs,
     'fuel-efficiency-converter-kml-mpg-l100km': fuelEfficiencyConverterFAQs,
+    // New calculator and converter tool FAQs
+    'unit-price-calculator': unitPriceCalculatorFAQs,
+    'discount-calculator-percentage-off': discountCalculatorFAQs,
+    'gst-calculator-tax-add-remove': gstCalculatorFAQs,
+    'tip-calculator-split-bill': tipCalculatorFAQs,
+    'emi-affordability-calculator': emiAffordabilityCalculatorFAQs,
+    'shoe-size-converter-us-uk-eu-cm': shoeSizeConverterFAQs,
+    'ring-size-converter-us-uk-eu': ringSizeConverterFAQs,
+    'clothing-size-converter': clothingSizeConverterFAQs,
+    'body-measurement-converter-inches-cm': bodyMeasurementConverterFAQs,
     // Add more mappings as you add more FAQ data
   };
 
