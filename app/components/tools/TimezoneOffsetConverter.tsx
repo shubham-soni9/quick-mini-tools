@@ -1,6 +1,7 @@
-'use client';
+"use client";
 
 import React, { useState, useEffect } from 'react';
+import { getToolById } from "../tools-categories";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 interface TimezoneConversion {
@@ -20,6 +21,7 @@ const TimezoneOffsetConverter: React.FC = () => {
   const [error, setError] = useState<string>('');
   const [history, setHistory] = useState<TimezoneConversion[]>([]);
   const [showHistory, setShowHistory] = useState<boolean>(false);
+  const [copied, setCopied] = useState<null | "from" | "to">(null);
 
   const timezones = [
     { value: 'UTC', name: 'UTC (Coordinated Universal Time)', offset: 0 },
@@ -180,6 +182,16 @@ const TimezoneOffsetConverter: React.FC = () => {
     localStorage.removeItem('timezoneConverterHistory');
   };
 
+  // Copy to clipboard
+  const copyToClipboard = (type: "from" | "to") => {
+    const text = type === "from" 
+      ? `${formatTimezoneName(result?.fromTimezone || '')} ${result?.fromTime || ''}`
+      : `${formatTimezoneName(result?.toTimezone || '')} ${result?.toTime || ''}`;
+    navigator.clipboard.writeText(text);
+    setCopied(type);
+    setTimeout(() => setCopied(null), 1000);
+  };
+
   // Quick examples
   const quickExamples = [
     { fromTime: '09:00', fromTimezone: 'UTC', toTimezone: 'America/New_York', description: '9 AM UTC to EST' },
@@ -210,234 +222,246 @@ const TimezoneOffsetConverter: React.FC = () => {
     return tz ? tz.name.split(' ')[0] : timezone;
   };
 
+  const tool = getToolById("timezone-offset-converter-utc-ist-est");
+
   return (
-    <div className="space-y-6">
-      {/* Main Converter */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-        <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
-          Timezone Offset Converter
-        </h2>
-        
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
-          {/* From Timezone */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              From Timezone
-            </label>
-            <select
-              value={fromTimezone}
-              onChange={(e) => setFromTimezone(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-            >
-              {timezones.map(tz => (
-                <option key={tz.value} value={tz.value}>
-                  {tz.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Input Time */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Time (24h format)
-            </label>
-            <input
-              type="time"
-              value={fromTime}
-              onChange={(e) => setFromTime(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-            />
-          </div>
-
-          {/* To Timezone */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              To Timezone
-            </label>
-            <select
-              value={toTimezone}
-              onChange={(e) => setToTimezone(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-            >
-              {timezones.map(tz => (
-                <option key={tz.value} value={tz.value}>
-                  {tz.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Current Time Display */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Current Time
-            </label>
-            <div className="px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md text-sm text-gray-900 dark:text-white">
-              {getCurrentTimeInTimezone(toTimezone)}
+    <div className="space-y-3 mx-auto">
+      <div className="flex flex-col lg:flex-row gap-2">
+        {/* Input Section */}
+        <div className="card bg-base-100 shadow-xs h-fit">
+          <div className="card-body space-y-4">
+            <div className="flex justify-between items-start gap-4">
+              <h2 className="card-title text-md md:text-xl font-bold text-base-content">
+                Timezone Offset Converter
+              </h2>
             </div>
-          </div>
-        </div>
+            <p className="text-sm text-base-content/70">
+              Convert between timezones including UTC, IST, EST, and other global time zones
+            </p>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* From Timezone */}
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-medium text-base-content">From Timezone</span>
+                </label>
+                <select
+                  value={fromTimezone}
+                  onChange={(e) => setFromTimezone(e.target.value)}
+                  className="select select-bordered w-full"
+                >
+                  {timezones.map(tz => (
+                    <option key={tz.value} value={tz.value}>
+                      {tz.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-        {/* Error Display */}
-        {error && (
-          <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md">
-            <p className="text-red-800 dark:text-red-200 text-sm">{error}</p>
-          </div>
-        )}
+              {/* Input Time */}
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-medium text-base-content">Time (24h format)</span>
+                </label>
+                <input
+                  type="time"
+                  value={fromTime}
+                  onChange={(e) => setFromTime(e.target.value)}
+                  className="input input-bordered w-full"
+                />
+              </div>
 
-        {/* Result Display */}
-        {result && (
-          <div className="p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-md">
-            <h4 className="font-medium text-blue-900 dark:text-blue-100 mb-2">
-              Conversion Result
-            </h4>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-              <div>
-                <span className="font-medium text-blue-800 dark:text-blue-200">From:</span>
-                <br />
-                <span className="text-blue-700 dark:text-blue-300">
-                  {formatTimezoneName(result.fromTimezone)} - {result.fromTime}
-                </span>
+              {/* To Timezone */}
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-medium text-base-content">To Timezone</span>
+                </label>
+                <select
+                  value={toTimezone}
+                  onChange={(e) => setToTimezone(e.target.value)}
+                  className="select select-bordered w-full"
+                >
+                  {timezones.map(tz => (
+                    <option key={tz.value} value={tz.value}>
+                      {tz.name}
+                    </option>
+                  ))}
+                </select>
               </div>
-              <div>
-                <span className="font-medium text-blue-800 dark:text-blue-200">To:</span>
-                <br />
-                <span className="text-blue-700 dark:text-blue-300">
-                  {formatTimezoneName(result.toTimezone)} - {result.toTime}
-                </span>
-              </div>
-              <div>
-                <span className="font-medium text-blue-800 dark:text-blue-200">Offset:</span>
-                <br />
-                <span className="text-blue-700 dark:text-blue-300">
-                  {result.offset > 0 ? '+' : ''}{result.offset} hours
-                </span>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
 
-      {/* Quick Examples */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-        <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4">
-          Quick Examples
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-          {quickExamples.map((example, index) => (
-            <button
-              key={index}
-              onClick={() => handleQuickExample(example)}
-              className="p-3 text-sm bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 rounded-md transition duration-200 text-gray-700 dark:text-gray-300 text-left"
-            >
-              <div className="font-medium">{example.description}</div>
-              <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                {example.fromTime} {formatTimezoneName(example.fromTimezone)} → {formatTimezoneName(example.toTimezone)}
-              </div>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Timezone Offset Chart */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-        <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4">
-          Timezone Offsets (vs UTC)
-        </h3>
-        <div className="h-64">
-          <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
-              <XAxis 
-                dataKey="timezone" 
-                stroke="#6B7280"
-                tick={{ fill: '#6B7280', fontSize: 10 }}
-                angle={-45}
-                textAnchor="end"
-                height={80}
-              />
-              <YAxis 
-                stroke="#6B7280"
-                tick={{ fill: '#6B7280', fontSize: 12 }}
-              />
-              <Tooltip 
-                contentStyle={{ 
-                  backgroundColor: '#1F2937', 
-                  border: '1px solid #374151',
-                  borderRadius: '8px',
-                  color: '#F9FAFB'
-                }}
-              />
-              <Line 
-                type="monotone" 
-                dataKey="offset" 
-                stroke="#3B82F6" 
-                strokeWidth={2}
-                name="Offset (hours)"
-                dot={{ fill: '#3B82F6', strokeWidth: 2, r: 4 }}
-              />
-            </LineChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
-
-      {/* Current Times Around the World */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-        <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4">
-          Current Times Around the World
-        </h3>
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-          {timezones.slice(0, 12).map(tz => (
-            <div key={tz.value} className="p-3 bg-gray-50 dark:bg-gray-700 rounded-md">
-              <div className="text-sm font-medium text-gray-900 dark:text-white">
-                {tz.name.split(' ')[0]}
-              </div>
-              <div className="text-lg font-bold text-blue-600 dark:text-blue-400">
-                {getCurrentTimeInTimezone(tz.value)}
-              </div>
-              <div className="text-xs text-gray-500 dark:text-gray-400">
-                UTC{tz.offset > 0 ? '+' : ''}{tz.offset}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* History */}
-      {history.length > 0 && (
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-          <div className="flex justify-between items-center mb-4">
-            <h3 className="text-lg font-medium text-gray-900 dark:text-white">
-              Recent Conversions
-            </h3>
-            <button
-              onClick={clearHistory}
-              className="text-sm text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
-            >
-              Clear History
-            </button>
-          </div>
-          <div className="space-y-2">
-            {history.slice(0, 5).map((item, index) => (
-              <div key={index} className="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-700 rounded-md">
-                <div className="text-sm">
-                  <span className="font-medium text-gray-900 dark:text-white">
-                    {formatTimezoneName(item.fromTimezone)} {item.fromTime}
-                  </span>
-                  <span className="text-gray-500 dark:text-gray-400 mx-2">→</span>
-                  <span className="font-medium text-gray-900 dark:text-white">
-                    {formatTimezoneName(item.toTimezone)} {item.toTime}
-                  </span>
+              {/* Current Time Display */}
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-medium text-base-content">Current Time</span>
+                </label>
+                <div className="input input-bordered bg-base-200 text-base-content">
+                  {getCurrentTimeInTimezone(toTimezone)}
                 </div>
-                <span className="text-sm text-blue-600 dark:text-blue-400">
-                  {item.offset > 0 ? '+' : ''}{item.offset}h
-                </span>
               </div>
-            ))}
+            </div>
+
+            {error && (
+              <div className="alert alert-error">
+                <span>{error}</span>
+              </div>
+            )}
+            
+            <div className="divider"></div>
+            
+            {/* Result Display */}
+            {result && (
+              <div className="space-y-3">
+                <div className="text-center p-4 bg-primary/10 rounded-lg">
+                  <div className="text-2xl font-bold text-primary">
+                    {formatTimezoneName(result.fromTimezone)} {result.fromTime} → {formatTimezoneName(result.toTimezone)} {result.toTime}
+                  </div>
+                  <div className="text-sm text-base-content/70 mt-1">
+                    Offset: {result.offset > 0 ? '+' : ''}{result.offset} hours
+                  </div>
+                </div>
+                
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="text-center p-2 bg-base-200 rounded">
+                    <div className="text-sm text-base-content/70">From</div>
+                    <div className="text-lg font-bold">
+                      {formatTimezoneName(result.fromTimezone)} {result.fromTime}
+                    </div>
+                    <button
+                      onClick={() => copyToClipboard("from")}
+                      className="btn btn-xs btn-ghost mt-1"
+                    >
+                      {copied === "from" ? "Copied!" : "Copy"}
+                    </button>
+                  </div>
+                  <div className="text-center p-2 bg-base-200 rounded">
+                    <div className="text-sm text-base-content/70">To</div>
+                    <div className="text-lg font-bold">
+                      {formatTimezoneName(result.toTimezone)} {result.toTime}
+                    </div>
+                    <button
+                      onClick={() => copyToClipboard("to")}
+                      className="btn btn-xs btn-ghost mt-1"
+                    >
+                      {copied === "to" ? "Copied!" : "Copy"}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Quick Examples */}
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium text-base-content">Quick Examples</span>
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                {quickExamples.map((example, index) => (
+                  <button
+                    key={index}
+                    onClick={() => handleQuickExample(example)}
+                    className="btn btn-outline btn-xs text-left"
+                  >
+                    <div className="text-xs">{example.description}</div>
+                    <div className="text-xs text-base-content/50">
+                      {example.fromTime} {formatTimezoneName(example.fromTimezone)} → {formatTimezoneName(example.toTimezone)}
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
-      )}
+        
+        {/* Results Section */}
+        <div className="space-y-3 flex-1">
+          {/* Timezone Offset Chart */}
+          <div className="card bg-base-100 shadow-xs">
+            <div className="card-body">
+              <h3 className="card-title text-base">Timezone Offsets (vs UTC)</h3>
+              <div className="h-64">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={chartData}>
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis 
+                      dataKey="timezone" 
+                      angle={-45}
+                      textAnchor="end"
+                      height={80}
+                    />
+                    <YAxis />
+                    <Tooltip />
+                    <Line 
+                      type="monotone" 
+                      dataKey="offset" 
+                      stroke="#3B82F6" 
+                      strokeWidth={2}
+                      name="Offset (hours)"
+                      dot={{ fill: '#3B82F6', strokeWidth: 2, r: 4 }}
+                    />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+          </div>
+
+          {/* Current Times Around the World */}
+          <div className="card bg-base-100 shadow-xs">
+            <div className="card-body">
+              <h3 className="card-title text-base">Current Times Around the World</h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                {timezones.slice(0, 12).map(tz => (
+                  <div key={tz.value} className="p-3 bg-base-200 rounded-lg">
+                    <div className="text-sm font-medium text-base-content">
+                      {tz.name.split(' ')[0]}
+                    </div>
+                    <div className="text-lg font-bold text-primary">
+                      {getCurrentTimeInTimezone(tz.value)}
+                    </div>
+                    <div className="text-xs text-base-content/50">
+                      UTC{tz.offset > 0 ? '+' : ''}{tz.offset}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* History */}
+          {history.length > 0 && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <div className="flex justify-between items-center mb-4">
+                  <h3 className="card-title text-base">Recent Conversions</h3>
+                  <button
+                    onClick={clearHistory}
+                    className="btn btn-xs btn-error"
+                  >
+                    Clear History
+                  </button>
+                </div>
+                <div className="space-y-2 max-h-64 overflow-y-auto">
+                  {history.slice(0, 5).map((item, index) => (
+                    <div key={index} className="flex justify-between items-center p-3 bg-base-200 rounded-lg">
+                      <div className="text-sm">
+                        <span className="font-medium text-base-content">
+                          {formatTimezoneName(item.fromTimezone)} {item.fromTime}
+                        </span>
+                        <span className="text-base-content/50 mx-2">→</span>
+                        <span className="font-medium text-base-content">
+                          {formatTimezoneName(item.toTimezone)} {item.toTime}
+                        </span>
+                      </div>
+                      <span className="text-sm text-primary">
+                        {item.offset > 0 ? '+' : ''}{item.offset}h
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 };

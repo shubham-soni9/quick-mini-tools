@@ -1,6 +1,7 @@
-'use client';
+"use client";
 
 import React, { useState, useEffect } from 'react';
+import { getToolById } from "../tools-categories";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 interface AgeResult {
@@ -27,6 +28,7 @@ const AgeInDaysSecondsCalculator: React.FC = () => {
   const [history, setHistory] = useState<AgeResult[]>([]);
   const [showHistory, setShowHistory] = useState<boolean>(false);
   const [liveUpdate, setLiveUpdate] = useState<boolean>(true);
+  const [copied, setCopied] = useState<null | "age" | "totalDays" | "totalSeconds">(null);
 
   // Calculate age from birth date
   const calculateAge = (birth: Date, current: Date): AgeResult => {
@@ -162,6 +164,27 @@ const AgeInDaysSecondsCalculator: React.FC = () => {
     localStorage.removeItem('ageCalculatorHistory');
   };
 
+  // Copy to clipboard
+  const copyToClipboard = (type: "age" | "totalDays" | "totalSeconds") => {
+    if (!result) return;
+    
+    let text = '';
+    switch (type) {
+      case "age":
+        text = formatAge(result);
+        break;
+      case "totalDays":
+        text = formatNumber(result.totalDays);
+        break;
+      case "totalSeconds":
+        text = formatNumber(result.totalSeconds);
+        break;
+    }
+    navigator.clipboard.writeText(text);
+    setCopied(type);
+    setTimeout(() => setCopied(null), 1000);
+  };
+
   // Quick examples
   const quickExamples = [
     { 
@@ -231,308 +254,307 @@ const AgeInDaysSecondsCalculator: React.FC = () => {
     return num.toLocaleString();
   };
 
+  const tool = getToolById("age-in-days-seconds-calculator");
+
   return (
-    <div className="space-y-6">
-      {/* Main Calculator */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-        <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
-          Age in Days/Seconds Calculator
-        </h2>
+    <div className="space-y-3 mx-auto">
+      <div className="flex flex-col lg:flex-row gap-2">
+        {/* Input Section */}
+        <div className="card bg-base-100 shadow-xs h-fit">
+          <div className="card-body space-y-4">
+            <div className="flex justify-between items-start gap-4">
+              <h2 className="card-title text-md md:text-xl font-bold text-base-content">
+                Age in Days/Seconds Calculator
+              </h2>
+            </div>
+            <p className="text-sm text-base-content/70">
+              Calculate exact age in days, hours, minutes, and seconds from birth date
+            </p>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* Birth Date */}
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-medium text-base-content">Birth Date</span>
+                </label>
+                <input
+                  type="date"
+                  value={birthDate}
+                  onChange={(e) => setBirthDate(e.target.value)}
+                  max={new Date().toISOString().split('T')[0]}
+                  className="input input-bordered w-full"
+                />
+              </div>
+
+              {/* Current Date */}
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-medium text-base-content">Current Date</span>
+                </label>
+                <input
+                  type="date"
+                  value={currentDate}
+                  onChange={(e) => setCurrentDate(e.target.value)}
+                  className="input input-bordered w-full"
+                />
+              </div>
+            </div>
+
+            {/* Live Update Toggle */}
+            <div className="form-control">
+              <label className="label cursor-pointer">
+                <span className="label-text">Live update (updates every second)</span>
+                <input
+                  type="checkbox"
+                  checked={liveUpdate}
+                  onChange={(e) => setLiveUpdate(e.target.checked)}
+                  className="checkbox checkbox-primary"
+                />
+              </label>
+            </div>
+
+            {error && (
+              <div className="alert alert-error">
+                <span>{error}</span>
+              </div>
+            )}
+            
+            <div className="divider"></div>
+            
+            {/* Result Display */}
+            {result && (
+              <div className="space-y-3">
+                <div className="text-center p-4 bg-primary/10 rounded-lg">
+                  <div className="text-2xl font-bold text-primary">
+                    {formatAge(result)}
+                  </div>
+                  <div className="text-sm text-base-content/70 mt-1">
+                    {result.hours}h {result.minutes}m {result.seconds}s
+                  </div>
+                  <button
+                    onClick={() => copyToClipboard("age")}
+                    className="btn btn-xs btn-ghost mt-2"
+                  >
+                    {copied === "age" ? "Copied!" : "Copy Age"}
+                  </button>
+                </div>
+                
+                {/* Age Breakdown */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div className="text-center p-3 bg-base-200 rounded-lg">
+                    <div className="text-2xl font-bold text-primary">
+                      {result.years}
+                    </div>
+                    <div className="text-xs text-base-content/50">
+                      Years
+                    </div>
+                  </div>
+                  <div className="text-center p-3 bg-base-200 rounded-lg">
+                    <div className="text-2xl font-bold text-success">
+                      {result.months}
+                    </div>
+                    <div className="text-xs text-base-content/50">
+                      Months
+                    </div>
+                  </div>
+                  <div className="text-center p-3 bg-base-200 rounded-lg">
+                    <div className="text-2xl font-bold text-warning">
+                      {result.days}
+                    </div>
+                    <div className="text-xs text-base-content/50">
+                      Days
+                    </div>
+                  </div>
+                  <div className="text-center p-3 bg-base-200 rounded-lg">
+                    <div className="text-2xl font-bold text-info">
+                      {result.hours}
+                    </div>
+                    <div className="text-xs text-base-content/50">
+                      Hours
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Total Units */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="p-3 bg-base-200 rounded-lg">
+                    <div className="text-sm font-medium text-base-content">
+                      Total Days
+                    </div>
+                    <div className="text-lg font-bold text-primary">
+                      {formatNumber(result.totalDays)}
+                    </div>
+                    <button
+                      onClick={() => copyToClipboard("totalDays")}
+                      className="btn btn-xs btn-ghost mt-1"
+                    >
+                      {copied === "totalDays" ? "Copied!" : "Copy"}
+                    </button>
+                  </div>
+                  <div className="p-3 bg-base-200 rounded-lg">
+                    <div className="text-sm font-medium text-base-content">
+                      Total Hours
+                    </div>
+                    <div className="text-lg font-bold text-success">
+                      {formatNumber(result.totalHours)}
+                    </div>
+                  </div>
+                  <div className="p-3 bg-base-200 rounded-lg">
+                    <div className="text-sm font-medium text-base-content">
+                      Total Seconds
+                    </div>
+                    <div className="text-lg font-bold text-warning">
+                      {formatNumber(result.totalSeconds)}
+                    </div>
+                    <button
+                      onClick={() => copyToClipboard("totalSeconds")}
+                      className="btn btn-xs btn-ghost mt-1"
+                    >
+                      {copied === "totalSeconds" ? "Copied!" : "Copy"}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Quick Examples */}
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium text-base-content">Quick Examples</span>
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                {quickExamples.map((example, index) => (
+                  <button
+                    key={index}
+                    onClick={() => handleQuickExample(example)}
+                    className="btn btn-outline btn-xs text-left"
+                  >
+                    <div className="text-xs">{example.description}</div>
+                    <div className="text-xs text-base-content/50">
+                      {example.birthDate}
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-          {/* Birth Date */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Birth Date
-            </label>
-            <input
-              type="date"
-              value={birthDate}
-              onChange={(e) => setBirthDate(e.target.value)}
-              max={new Date().toISOString().split('T')[0]}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-            />
-          </div>
-
-          {/* Current Date */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Current Date
-            </label>
-            <input
-              type="date"
-              value={currentDate}
-              onChange={(e) => setCurrentDate(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-            />
-          </div>
-        </div>
-
-        {/* Live Update Toggle */}
-        <div className="mb-4">
-          <label className="flex items-center">
-            <input
-              type="checkbox"
-              checked={liveUpdate}
-              onChange={(e) => setLiveUpdate(e.target.checked)}
-              className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"
-            />
-            <span className="ml-2 text-sm text-gray-700 dark:text-gray-300">
-              Live update (updates every second)
-            </span>
-          </label>
-        </div>
-
-        {/* Error Display */}
-        {error && (
-          <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md">
-            <p className="text-red-800 dark:text-red-200 text-sm">{error}</p>
-          </div>
-        )}
-
-        {/* Result Display */}
-        {result && (
-          <div className="p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-md">
-            <h4 className="font-medium text-blue-900 dark:text-blue-100 mb-2">
-              Age Calculation Result
-            </h4>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm mb-4">
-              <div>
-                <span className="font-medium text-blue-800 dark:text-blue-200">Birth Date:</span>
-                <br />
-                <span className="text-blue-700 dark:text-blue-300">
-                  {formatDate(result.birthDate)}
-                </span>
-              </div>
-              <div>
-                <span className="font-medium text-blue-800 dark:text-blue-200">Current Date:</span>
-                <br />
-                <span className="text-blue-700 dark:text-blue-300">
-                  {formatDate(result.currentDate)}
-                </span>
-              </div>
-            </div>
-            
-            {/* Age Breakdown */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-              <div className="text-center p-3 bg-white dark:bg-gray-700 rounded-md">
-                <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
-                  {result.years}
-                </div>
-                <div className="text-xs text-gray-500 dark:text-gray-400">
-                  Years
-                </div>
-              </div>
-              <div className="text-center p-3 bg-white dark:bg-gray-700 rounded-md">
-                <div className="text-2xl font-bold text-green-600 dark:text-green-400">
-                  {result.months}
-                </div>
-                <div className="text-xs text-gray-500 dark:text-gray-400">
-                  Months
-                </div>
-              </div>
-              <div className="text-center p-3 bg-white dark:bg-gray-700 rounded-md">
-                <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">
-                  {result.days}
-                </div>
-                <div className="text-xs text-gray-500 dark:text-gray-400">
-                  Days
-                </div>
-              </div>
-              <div className="text-center p-3 bg-white dark:bg-gray-700 rounded-md">
-                <div className="text-2xl font-bold text-orange-600 dark:text-orange-400">
-                  {result.hours}
-                </div>
-                <div className="text-xs text-gray-500 dark:text-gray-400">
-                  Hours
-                </div>
-              </div>
-            </div>
-            
-            {/* Total Units */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-3 bg-white dark:bg-gray-700 rounded-md">
-                <div className="text-sm font-medium text-gray-900 dark:text-white">
-                  Total Days
-                </div>
-                <div className="text-lg font-bold text-blue-600 dark:text-blue-400">
-                  {formatNumber(result.totalDays)}
-                </div>
-              </div>
-              <div className="p-3 bg-white dark:bg-gray-700 rounded-md">
-                <div className="text-sm font-medium text-gray-900 dark:text-white">
-                  Total Hours
-                </div>
-                <div className="text-lg font-bold text-green-600 dark:text-green-400">
-                  {formatNumber(result.totalHours)}
-                </div>
-              </div>
-              <div className="p-3 bg-white dark:bg-gray-700 rounded-md">
-                <div className="text-sm font-medium text-gray-900 dark:text-white">
-                  Total Seconds
-                </div>
-                <div className="text-lg font-bold text-purple-600 dark:text-purple-400">
-                  {formatNumber(result.totalSeconds)}
-                </div>
-              </div>
-            </div>
-            
-            <div className="mt-4 p-3 bg-white dark:bg-gray-700 rounded-md">
-              <div className="text-sm text-gray-600 dark:text-gray-300">
-                <span className="font-medium">Age:</span> {formatAge(result)}
-              </div>
-              <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                {result.hours}h {result.minutes}m {result.seconds}s
+        {/* Results Section */}
+        <div className="space-y-3 flex-1">
+          {/* Age Visualization Chart */}
+          <div className="card bg-base-100 shadow-xs">
+            <div className="card-body">
+              <h3 className="card-title text-base">Age vs Time Units</h3>
+              <div className="h-64">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={chartData}>
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis 
+                      dataKey="age" 
+                    />
+                    <YAxis />
+                    <Tooltip />
+                    <Line 
+                      type="monotone" 
+                      dataKey="totalDays" 
+                      stroke="#3B82F6" 
+                      strokeWidth={2}
+                      name="Total Days"
+                    />
+                    <Line 
+                      type="monotone" 
+                      dataKey="totalHours" 
+                      stroke="#10B981" 
+                      strokeWidth={2}
+                      name="Total Hours"
+                    />
+                    <Line 
+                      type="monotone" 
+                      dataKey="totalMinutes" 
+                      stroke="#F59E0B" 
+                      strokeWidth={2}
+                      name="Total Minutes"
+                    />
+                  </LineChart>
+                </ResponsiveContainer>
               </div>
             </div>
           </div>
-        )}
-      </div>
 
-      {/* Quick Examples */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-        <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4">
-          Quick Examples
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-          {quickExamples.map((example, index) => (
-            <button
-              key={index}
-              onClick={() => handleQuickExample(example)}
-              className="p-3 text-sm bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 rounded-md transition duration-200 text-gray-700 dark:text-gray-300 text-left"
-            >
-              <div className="font-medium">{example.description}</div>
-              <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                {example.birthDate}
-              </div>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Age Visualization Chart */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-        <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4">
-          Age vs Time Units
-        </h3>
-        <div className="h-64">
-          <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
-              <XAxis 
-                dataKey="age" 
-                stroke="#6B7280"
-                tick={{ fill: '#6B7280', fontSize: 12 }}
-              />
-              <YAxis 
-                stroke="#6B7280"
-                tick={{ fill: '#6B7280', fontSize: 12 }}
-              />
-              <Tooltip 
-                contentStyle={{ 
-                  backgroundColor: '#1F2937', 
-                  border: '1px solid #374151',
-                  borderRadius: '8px',
-                  color: '#F9FAFB'
-                }}
-              />
-              <Line 
-                type="monotone" 
-                dataKey="totalDays" 
-                stroke="#3B82F6" 
-                strokeWidth={2}
-                name="Total Days"
-              />
-              <Line 
-                type="monotone" 
-                dataKey="totalHours" 
-                stroke="#10B981" 
-                strokeWidth={2}
-                name="Total Hours"
-              />
-              <Line 
-                type="monotone" 
-                dataKey="totalMinutes" 
-                stroke="#F59E0B" 
-                strokeWidth={2}
-                name="Total Minutes"
-              />
-            </LineChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
-
-      {/* Age Milestones */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-        <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4">
-          Age Milestones
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-3 bg-gray-50 dark:bg-gray-700 rounded-md">
-            <div className="text-sm font-medium text-gray-900 dark:text-white">1 Day</div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">24 hours, 1,440 minutes</div>
-          </div>
-          <div className="p-3 bg-gray-50 dark:bg-gray-700 rounded-md">
-            <div className="text-sm font-medium text-gray-900 dark:text-white">1 Week</div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">7 days, 168 hours</div>
-          </div>
-          <div className="p-3 bg-gray-50 dark:bg-gray-700 rounded-md">
-            <div className="text-sm font-medium text-gray-900 dark:text-white">1 Month</div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">~30.44 days, ~730 hours</div>
-          </div>
-          <div className="p-3 bg-gray-50 dark:bg-gray-700 rounded-md">
-            <div className="text-sm font-medium text-gray-900 dark:text-white">1 Year</div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">365.25 days, 8,766 hours</div>
-          </div>
-          <div className="p-3 bg-gray-50 dark:bg-gray-700 rounded-md">
-            <div className="text-sm font-medium text-gray-900 dark:text-white">10 Years</div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">3,652.5 days, 87,660 hours</div>
-          </div>
-          <div className="p-3 bg-gray-50 dark:bg-gray-700 rounded-md">
-            <div className="text-sm font-medium text-gray-900 dark:text-white">25 Years</div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">9,131.25 days, 219,150 hours</div>
-          </div>
-          <div className="p-3 bg-gray-50 dark:bg-gray-700 rounded-md">
-            <div className="text-sm font-medium text-gray-900 dark:text-white">50 Years</div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">18,262.5 days, 438,300 hours</div>
-          </div>
-          <div className="p-3 bg-gray-50 dark:bg-gray-700 rounded-md">
-            <div className="text-sm font-medium text-gray-900 dark:text-white">100 Years</div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">36,525 days, 876,600 hours</div>
-          </div>
-        </div>
-      </div>
-
-      {/* History */}
-      {history.length > 0 && (
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-          <div className="flex justify-between items-center mb-4">
-            <h3 className="text-lg font-medium text-gray-900 dark:text-white">
-              Recent Calculations
-            </h3>
-            <button
-              onClick={clearHistory}
-              className="text-sm text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
-            >
-              Clear History
-            </button>
-          </div>
-          <div className="space-y-2">
-            {history.slice(0, 5).map((item, index) => (
-              <div key={index} className="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-700 rounded-md">
-                <div className="text-sm">
-                  <span className="font-medium text-gray-900 dark:text-white">
-                    {formatDate(item.birthDate)}
-                  </span>
+          {/* Age Milestones */}
+          <div className="card bg-base-100 shadow-xs">
+            <div className="card-body">
+              <h3 className="card-title text-base">Age Milestones</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="p-3 bg-base-200 rounded-lg">
+                  <div className="text-sm font-medium text-base-content">1 Day</div>
+                  <div className="text-xs text-base-content/50">24 hours, 1,440 minutes</div>
                 </div>
-                <span className="text-sm text-blue-600 dark:text-blue-400">
-                  {formatAge(item)} ({formatNumber(item.totalDays)} days)
-                </span>
+                <div className="p-3 bg-base-200 rounded-lg">
+                  <div className="text-sm font-medium text-base-content">1 Week</div>
+                  <div className="text-xs text-base-content/50">7 days, 168 hours</div>
+                </div>
+                <div className="p-3 bg-base-200 rounded-lg">
+                  <div className="text-sm font-medium text-base-content">1 Month</div>
+                  <div className="text-xs text-base-content/50">~30.44 days, ~730 hours</div>
+                </div>
+                <div className="p-3 bg-base-200 rounded-lg">
+                  <div className="text-sm font-medium text-base-content">1 Year</div>
+                  <div className="text-xs text-base-content/50">365.25 days, 8,766 hours</div>
+                </div>
+                <div className="p-3 bg-base-200 rounded-lg">
+                  <div className="text-sm font-medium text-base-content">10 Years</div>
+                  <div className="text-xs text-base-content/50">3,652.5 days, 87,660 hours</div>
+                </div>
+                <div className="p-3 bg-base-200 rounded-lg">
+                  <div className="text-sm font-medium text-base-content">25 Years</div>
+                  <div className="text-xs text-base-content/50">9,131.25 days, 219,150 hours</div>
+                </div>
+                <div className="p-3 bg-base-200 rounded-lg">
+                  <div className="text-sm font-medium text-base-content">50 Years</div>
+                  <div className="text-xs text-base-content/50">18,262.5 days, 438,300 hours</div>
+                </div>
+                <div className="p-3 bg-base-200 rounded-lg">
+                  <div className="text-sm font-medium text-base-content">100 Years</div>
+                  <div className="text-xs text-base-content/50">36,525 days, 876,600 hours</div>
+                </div>
               </div>
-            ))}
+            </div>
           </div>
+
+          {/* History */}
+          {history.length > 0 && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <div className="flex justify-between items-center mb-4">
+                  <h3 className="card-title text-base">Recent Calculations</h3>
+                  <button
+                    onClick={clearHistory}
+                    className="btn btn-xs btn-error"
+                  >
+                    Clear History
+                  </button>
+                </div>
+                <div className="space-y-2 max-h-64 overflow-y-auto">
+                  {history.slice(0, 5).map((item, index) => (
+                    <div key={index} className="flex justify-between items-center p-3 bg-base-200 rounded-lg">
+                      <div className="text-sm">
+                        <span className="font-medium text-base-content">
+                          {formatDate(item.birthDate)}
+                        </span>
+                      </div>
+                      <span className="text-sm text-primary">
+                        {formatAge(item)} ({formatNumber(item.totalDays)} days)
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 };

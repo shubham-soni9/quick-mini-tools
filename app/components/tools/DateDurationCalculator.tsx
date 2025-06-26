@@ -1,6 +1,7 @@
-'use client';
+"use client";
 
 import React, { useState, useEffect } from 'react';
+import { getToolById } from "../tools-categories";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 interface DurationResult {
@@ -23,6 +24,7 @@ const DateDurationCalculator: React.FC = () => {
   const [error, setError] = useState<string>('');
   const [history, setHistory] = useState<DurationResult[]>([]);
   const [showHistory, setShowHistory] = useState<boolean>(false);
+  const [copied, setCopied] = useState<null | "duration" | "days" | "weeks">(null);
 
   // Calculate duration between two dates
   const calculateDuration = (start: Date, end: Date): DurationResult => {
@@ -136,6 +138,27 @@ const DateDurationCalculator: React.FC = () => {
     localStorage.removeItem('dateDurationCalculatorHistory');
   };
 
+  // Copy to clipboard
+  const copyToClipboard = (type: "duration" | "days" | "weeks") => {
+    if (!result) return;
+    
+    let text = '';
+    switch (type) {
+      case "duration":
+        text = formatDuration(result);
+        break;
+      case "days":
+        text = result.days.toString();
+        break;
+      case "weeks":
+        text = result.weeks.toString();
+        break;
+    }
+    navigator.clipboard.writeText(text);
+    setCopied(type);
+    setTimeout(() => setCopied(null), 1000);
+  };
+
   // Quick examples
   const quickExamples = [
     { 
@@ -207,259 +230,277 @@ const DateDurationCalculator: React.FC = () => {
     return parts.join(', ');
   };
 
+  const tool = getToolById("date-duration-calculator");
+
   return (
-    <div className="space-y-6">
-      {/* Main Calculator */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-        <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
-          Date Duration Calculator
-        </h2>
+    <div className="space-y-3 mx-auto">
+      <div className="flex flex-col lg:flex-row gap-2">
+        {/* Input Section */}
+        <div className="card bg-base-100 shadow-xs h-fit">
+          <div className="card-body space-y-4">
+            <div className="flex justify-between items-start gap-4">
+              <h2 className="card-title text-md md:text-xl font-bold text-base-content">
+                Date Duration Calculator
+              </h2>
+            </div>
+            <p className="text-sm text-base-content/70">
+              Calculate duration between two dates in days, weeks, months, and years
+            </p>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* Start Date */}
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-medium text-base-content">Start Date</span>
+                </label>
+                <input
+                  type="date"
+                  value={startDate}
+                  onChange={(e) => setStartDate(e.target.value)}
+                  className="input input-bordered w-full"
+                />
+              </div>
+
+              {/* End Date */}
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-medium text-base-content">End Date</span>
+                </label>
+                <input
+                  type="date"
+                  value={endDate}
+                  onChange={(e) => setEndDate(e.target.value)}
+                  className="input input-bordered w-full"
+                />
+              </div>
+            </div>
+
+            {error && (
+              <div className="alert alert-error">
+                <span>{error}</span>
+              </div>
+            )}
+            
+            <div className="divider"></div>
+            
+            {/* Result Display */}
+            {result && (
+              <div className="space-y-3">
+                <div className="text-center p-4 bg-primary/10 rounded-lg">
+                  <div className="text-2xl font-bold text-primary">
+                    {formatDuration(result)}
+                  </div>
+                  <div className="text-sm text-base-content/70 mt-1">
+                    {result.hours} hours, {result.minutes} minutes, {result.seconds} seconds
+                  </div>
+                  <button
+                    onClick={() => copyToClipboard("duration")}
+                    className="btn btn-xs btn-ghost mt-2"
+                  >
+                    {copied === "duration" ? "Copied!" : "Copy Duration"}
+                  </button>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <span className="font-medium text-base-content">From:</span>
+                    <br />
+                    <span className="text-base-content/70">
+                      {formatDate(result.startDate)}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="font-medium text-base-content">To:</span>
+                    <br />
+                    <span className="text-base-content/70">
+                      {formatDate(result.endDate)}
+                    </span>
+                  </div>
+                </div>
+                
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div className="text-center p-3 bg-base-200 rounded-lg">
+                    <div className="text-2xl font-bold text-primary">
+                      {result.years}
+                    </div>
+                    <div className="text-xs text-base-content/50">
+                      Years
+                    </div>
+                  </div>
+                  <div className="text-center p-3 bg-base-200 rounded-lg">
+                    <div className="text-2xl font-bold text-success">
+                      {result.months}
+                    </div>
+                    <div className="text-xs text-base-content/50">
+                      Months
+                    </div>
+                  </div>
+                  <div className="text-center p-3 bg-base-200 rounded-lg">
+                    <div className="text-2xl font-bold text-warning">
+                      {result.weeks}
+                    </div>
+                    <div className="text-xs text-base-content/50">
+                      Weeks
+                    </div>
+                    <button
+                      onClick={() => copyToClipboard("weeks")}
+                      className="btn btn-xs btn-ghost mt-1"
+                    >
+                      {copied === "weeks" ? "Copied!" : "Copy"}
+                    </button>
+                  </div>
+                  <div className="text-center p-3 bg-base-200 rounded-lg">
+                    <div className="text-2xl font-bold text-info">
+                      {result.days}
+                    </div>
+                    <div className="text-xs text-base-content/50">
+                      Days
+                    </div>
+                    <button
+                      onClick={() => copyToClipboard("days")}
+                      className="btn btn-xs btn-ghost mt-1"
+                    >
+                      {copied === "days" ? "Copied!" : "Copy"}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Quick Examples */}
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium text-base-content">Quick Examples</span>
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                {quickExamples.map((example, index) => (
+                  <button
+                    key={index}
+                    onClick={() => handleQuickExample(example)}
+                    className="btn btn-outline btn-xs text-left"
+                  >
+                    <div className="text-xs">{example.description}</div>
+                    <div className="text-xs text-base-content/50">
+                      {example.startDate} to {example.endDate}
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-          {/* Start Date */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Start Date
-            </label>
-            <input
-              type="date"
-              value={startDate}
-              onChange={(e) => setStartDate(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-            />
-          </div>
-
-          {/* End Date */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              End Date
-            </label>
-            <input
-              type="date"
-              value={endDate}
-              onChange={(e) => setEndDate(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-            />
-          </div>
-        </div>
-
-        {/* Error Display */}
-        {error && (
-          <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md">
-            <p className="text-red-800 dark:text-red-200 text-sm">{error}</p>
-          </div>
-        )}
-
-        {/* Result Display */}
-        {result && (
-          <div className="p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-md">
-            <h4 className="font-medium text-blue-900 dark:text-blue-100 mb-2">
-              Duration Result
-            </h4>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-              <div>
-                <span className="font-medium text-blue-800 dark:text-blue-200">From:</span>
-                <br />
-                <span className="text-blue-700 dark:text-blue-300">
-                  {formatDate(result.startDate)}
-                </span>
-              </div>
-              <div>
-                <span className="font-medium text-blue-800 dark:text-blue-200">To:</span>
-                <br />
-                <span className="text-blue-700 dark:text-blue-300">
-                  {formatDate(result.endDate)}
-                </span>
-              </div>
-            </div>
-            
-            <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="text-center p-3 bg-white dark:bg-gray-700 rounded-md">
-                <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
-                  {result.years}
-                </div>
-                <div className="text-xs text-gray-500 dark:text-gray-400">
-                  Years
-                </div>
-              </div>
-              <div className="text-center p-3 bg-white dark:bg-gray-700 rounded-md">
-                <div className="text-2xl font-bold text-green-600 dark:text-green-400">
-                  {result.months}
-                </div>
-                <div className="text-xs text-gray-500 dark:text-gray-400">
-                  Months
-                </div>
-              </div>
-              <div className="text-center p-3 bg-white dark:bg-gray-700 rounded-md">
-                <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">
-                  {result.weeks}
-                </div>
-                <div className="text-xs text-gray-500 dark:text-gray-400">
-                  Weeks
-                </div>
-              </div>
-              <div className="text-center p-3 bg-white dark:bg-gray-700 rounded-md">
-                <div className="text-2xl font-bold text-orange-600 dark:text-orange-400">
-                  {result.days}
-                </div>
-                <div className="text-xs text-gray-500 dark:text-gray-400">
-                  Days
-                </div>
-              </div>
-            </div>
-            
-            <div className="mt-4 p-3 bg-white dark:bg-gray-700 rounded-md">
-              <div className="text-sm text-gray-600 dark:text-gray-300">
-                <span className="font-medium">Total Duration:</span> {formatDuration(result)}
-              </div>
-              <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                {result.hours} hours, {result.minutes} minutes, {result.seconds} seconds
+        {/* Results Section */}
+        <div className="space-y-3 flex-1">
+          {/* Duration Visualization Chart */}
+          <div className="card bg-base-100 shadow-xs">
+            <div className="card-body">
+              <h3 className="card-title text-base">Duration from Start of 2024</h3>
+              <div className="h-64">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={chartData}>
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis 
+                      dataKey="month" 
+                    />
+                    <YAxis />
+                    <Tooltip />
+                    <Line 
+                      type="monotone" 
+                      dataKey="days" 
+                      stroke="#3B82F6" 
+                      strokeWidth={2}
+                      name="Days"
+                    />
+                    <Line 
+                      type="monotone" 
+                      dataKey="weeks" 
+                      stroke="#10B981" 
+                      strokeWidth={2}
+                      name="Weeks"
+                    />
+                    <Line 
+                      type="monotone" 
+                      dataKey="months" 
+                      stroke="#F59E0B" 
+                      strokeWidth={2}
+                      name="Months"
+                    />
+                  </LineChart>
+                </ResponsiveContainer>
               </div>
             </div>
           </div>
-        )}
-      </div>
 
-      {/* Quick Examples */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-        <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4">
-          Quick Examples
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-          {quickExamples.map((example, index) => (
-            <button
-              key={index}
-              onClick={() => handleQuickExample(example)}
-              className="p-3 text-sm bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 rounded-md transition duration-200 text-gray-700 dark:text-gray-300 text-left"
-            >
-              <div className="font-medium">{example.description}</div>
-              <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                {example.startDate} to {example.endDate}
-              </div>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Duration Visualization Chart */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-        <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4">
-          Duration from Start of 2024
-        </h3>
-        <div className="h-64">
-          <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
-              <XAxis 
-                dataKey="month" 
-                stroke="#6B7280"
-                tick={{ fill: '#6B7280', fontSize: 12 }}
-              />
-              <YAxis 
-                stroke="#6B7280"
-                tick={{ fill: '#6B7280', fontSize: 12 }}
-              />
-              <Tooltip 
-                contentStyle={{ 
-                  backgroundColor: '#1F2937', 
-                  border: '1px solid #374151',
-                  borderRadius: '8px',
-                  color: '#F9FAFB'
-                }}
-              />
-              <Line 
-                type="monotone" 
-                dataKey="days" 
-                stroke="#3B82F6" 
-                strokeWidth={2}
-                name="Days"
-              />
-              <Line 
-                type="monotone" 
-                dataKey="weeks" 
-                stroke="#10B981" 
-                strokeWidth={2}
-                name="Weeks"
-              />
-              <Line 
-                type="monotone" 
-                dataKey="months" 
-                stroke="#F59E0B" 
-                strokeWidth={2}
-                name="Months"
-              />
-            </LineChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
-
-      {/* Common Duration Reference */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-        <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4">
-          Common Duration Reference
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div className="p-3 bg-gray-50 dark:bg-gray-700 rounded-md">
-            <div className="text-sm font-medium text-gray-900 dark:text-white">1 Week</div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">7 days, 168 hours</div>
-          </div>
-          <div className="p-3 bg-gray-50 dark:bg-gray-700 rounded-md">
-            <div className="text-sm font-medium text-gray-900 dark:text-white">1 Month</div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">~30.44 days, ~730 hours</div>
-          </div>
-          <div className="p-3 bg-gray-50 dark:bg-gray-700 rounded-md">
-            <div className="text-sm font-medium text-gray-900 dark:text-white">1 Quarter</div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">~91.31 days, ~2,191 hours</div>
-          </div>
-          <div className="p-3 bg-gray-50 dark:bg-gray-700 rounded-md">
-            <div className="text-sm font-medium text-gray-900 dark:text-white">1 Year</div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">365.25 days, 8,766 hours</div>
-          </div>
-          <div className="p-3 bg-gray-50 dark:bg-gray-700 rounded-md">
-            <div className="text-sm font-medium text-gray-900 dark:text-white">1 Decade</div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">3,652.5 days, 87,660 hours</div>
-          </div>
-          <div className="p-3 bg-gray-50 dark:bg-gray-700 rounded-md">
-            <div className="text-sm font-medium text-gray-900 dark:text-white">1 Century</div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">36,525 days, 876,600 hours</div>
-          </div>
-        </div>
-      </div>
-
-      {/* History */}
-      {history.length > 0 && (
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-          <div className="flex justify-between items-center mb-4">
-            <h3 className="text-lg font-medium text-gray-900 dark:text-white">
-              Recent Calculations
-            </h3>
-            <button
-              onClick={clearHistory}
-              className="text-sm text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
-            >
-              Clear History
-            </button>
-          </div>
-          <div className="space-y-2">
-            {history.slice(0, 5).map((item, index) => (
-              <div key={index} className="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-700 rounded-md">
-                <div className="text-sm">
-                  <span className="font-medium text-gray-900 dark:text-white">
-                    {formatDate(item.startDate)}
-                  </span>
-                  <span className="text-gray-500 dark:text-gray-400 mx-2">to</span>
-                  <span className="font-medium text-gray-900 dark:text-white">
-                    {formatDate(item.endDate)}
-                  </span>
+          {/* Common Duration Reference */}
+          <div className="card bg-base-100 shadow-xs">
+            <div className="card-body">
+              <h3 className="card-title text-base">Common Duration Reference</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="p-3 bg-base-200 rounded-lg">
+                  <div className="text-sm font-medium text-base-content">1 Week</div>
+                  <div className="text-xs text-base-content/50">7 days, 168 hours</div>
                 </div>
-                <span className="text-sm text-blue-600 dark:text-blue-400">
-                  {formatDuration(item)}
-                </span>
+                <div className="p-3 bg-base-200 rounded-lg">
+                  <div className="text-sm font-medium text-base-content">1 Month</div>
+                  <div className="text-xs text-base-content/50">~30.44 days, ~730 hours</div>
+                </div>
+                <div className="p-3 bg-base-200 rounded-lg">
+                  <div className="text-sm font-medium text-base-content">1 Quarter</div>
+                  <div className="text-xs text-base-content/50">~91.31 days, ~2,191 hours</div>
+                </div>
+                <div className="p-3 bg-base-200 rounded-lg">
+                  <div className="text-sm font-medium text-base-content">1 Year</div>
+                  <div className="text-xs text-base-content/50">365.25 days, 8,766 hours</div>
+                </div>
+                <div className="p-3 bg-base-200 rounded-lg">
+                  <div className="text-sm font-medium text-base-content">1 Decade</div>
+                  <div className="text-xs text-base-content/50">3,652.5 days, 87,660 hours</div>
+                </div>
+                <div className="p-3 bg-base-200 rounded-lg">
+                  <div className="text-sm font-medium text-base-content">1 Century</div>
+                  <div className="text-xs text-base-content/50">36,525 days, 876,600 hours</div>
+                </div>
               </div>
-            ))}
+            </div>
           </div>
+
+          {/* History */}
+          {history.length > 0 && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <div className="flex justify-between items-center mb-4">
+                  <h3 className="card-title text-base">Recent Calculations</h3>
+                  <button
+                    onClick={clearHistory}
+                    className="btn btn-xs btn-error"
+                  >
+                    Clear History
+                  </button>
+                </div>
+                <div className="space-y-2 max-h-64 overflow-y-auto">
+                  {history.slice(0, 5).map((item, index) => (
+                    <div key={index} className="flex justify-between items-center p-3 bg-base-200 rounded-lg">
+                      <div className="text-sm">
+                        <span className="font-medium text-base-content">
+                          {formatDate(item.startDate)}
+                        </span>
+                        <span className="text-base-content/50 mx-2">to</span>
+                        <span className="font-medium text-base-content">
+                          {formatDate(item.endDate)}
+                        </span>
+                      </div>
+                      <span className="text-sm text-primary">
+                        {formatDuration(item)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 };
