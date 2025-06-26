@@ -113,6 +113,10 @@ import TimezoneOffsetConverter from '@/app/components/tools/TimezoneOffsetConver
 import DateDurationCalculator from '@/app/components/tools/DateDurationCalculator';
 import AgeInDaysSecondsCalculator from '@/app/components/tools/AgeInDaysSecondsCalculator';
 import FuelEfficiencyConverter from '@/app/components/tools/FuelEfficiencyConverter';
+// New geometry tools
+import PerimeterCalculator from '@/app/components/tools/PerimeterCalculator';
+import SurfaceAreaConverter from '@/app/components/tools/SurfaceAreaConverter';
+import CubeCubicUnitConverter from '@/app/components/tools/CubeCubicUnitConverter';
 import GenericFAQ from '@/app/components/faqs/GenericFAQ';
 import {
   base64ToolFAQs,
@@ -469,6 +473,13 @@ export default async function ToolPage({ params }: Props) {
         return <AgeInDaysSecondsCalculator />;
       case 'fuel-efficiency-converter-kml-mpg-l100km':
         return <FuelEfficiencyConverter />;
+      // New geometry tools
+      case 'perimeter-calculator-rectangles-circles':
+        return <PerimeterCalculator />;
+      case 'surface-area-converter':
+        return <SurfaceAreaConverter />;
+      case 'cube-cubic-unit-converter':
+        return <CubeCubicUnitConverter />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
