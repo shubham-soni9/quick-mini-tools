@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
 import { useState, useEffect } from 'react';
+import { getToolById } from "../tools-categories";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar } from 'recharts';
-import { Calculator, History, Info, Zap, Divide } from 'lucide-react';
 
 interface ConversionHistory {
   id: string;
@@ -18,6 +18,7 @@ export default function FractionToDecimalConverter() {
   const [percentage, setPercentage] = useState<number | null>(null);
   const [error, setError] = useState('');
   const [history, setHistory] = useState<ConversionHistory[]>([]);
+  const [copied, setCopied] = useState<null | "decimal" | "percentage">(null);
 
   // Sample data for charts
   const commonFractions = [
@@ -127,6 +128,15 @@ export default function FractionToDecimalConverter() {
     localStorage.removeItem('fractionConverterHistory');
   };
 
+  const copyToClipboard = (type: "decimal" | "percentage") => {
+    const text = type === "decimal" 
+      ? decimal?.toFixed(6).replace(/\.?0+$/, '') || '0'
+      : `${percentage?.toFixed(2)}%`;
+    navigator.clipboard.writeText(text);
+    setCopied(type);
+    setTimeout(() => setCopied(null), 1000);
+  };
+
   const quickExamples = [
     { fraction: '1/2', result: '0.5 (50%)' },
     { fraction: '1/3', result: '0.333... (33.33%)' },
@@ -153,224 +163,229 @@ export default function FractionToDecimalConverter() {
     return `${numerator}/${denominator}`;
   };
 
+  const tool = getToolById("fraction-to-decimal-converter");
+
   return (
-    <div className="space-y-6">
-      {/* Main Converter */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-        <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <Divide className="h-5 w-5" />
-            Fraction to Decimal Converter
-          </h2>
-          <p className="text-gray-600 dark:text-gray-400 mt-1">
-            Convert fractions to decimals and percentages with high precision
-          </p>
-        </div>
-        <div className="p-6">
-          <div className="space-y-4">
-            <div className="space-y-2">
-              <label htmlFor="fraction" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                Fraction
+    <div className="space-y-3 mx-auto">
+      <div className="flex flex-col lg:flex-row gap-2">
+        {/* Input Section */}
+        <div className="card bg-base-100 shadow-xs h-fit">
+          <div className="card-body space-y-4">
+            <div className="flex justify-between items-start gap-4">
+              <h2 className="card-title text-md md:text-xl font-bold text-base-content">
+                Fraction to Decimal Converter
+              </h2>
+            </div>
+            <p className="text-sm text-base-content/70">
+              Convert fractions to decimals and percentages with high precision
+            </p>
+            
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium text-base-content">Fraction</span>
               </label>
               <input
-                id="fraction"
                 type="text"
                 placeholder="e.g., 1/2, 3/4, 1 1/2, 0.5, or 50%"
                 value={fraction}
                 onChange={(e) => setFraction(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                className="input input-bordered w-full"
               />
-              <p className="text-sm text-gray-500">
-                Supports: fractions (1/2), mixed numbers (1 1/2), decimals (0.5), percentages (50%)
-              </p>
+              <label className="label">
+                <span className="label-text-alt text-base-content/60">
+                  Supports: fractions (1/2), mixed numbers (1 1/2), decimals (0.5), percentages (50%)
+                </span>
+              </label>
             </div>
             
             <button
               onClick={convertFraction}
-              className="w-full px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+              className="btn btn-primary w-full"
             >
               Convert
             </button>
             
             {error && (
-              <div className="p-4 bg-red-50 dark:bg-red-900/20 rounded-lg">
-                <div className="text-sm text-red-600 dark:text-red-400">{error}</div>
+              <div className="alert alert-error">
+                <span>{error}</span>
               </div>
             )}
             
             {(decimal !== null || percentage !== null) && !error && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="p-4 bg-green-50 dark:bg-green-900/20 rounded-lg">
-                  <div className="text-sm text-green-600 dark:text-green-400 mb-1">Decimal:</div>
-                  <div className="text-2xl font-mono text-green-800 dark:text-green-200">
+                <div className="bg-success/10 p-4 rounded-lg">
+                  <div className="text-sm text-success mb-1">Decimal:</div>
+                  <div className="text-2xl font-mono text-success">
                     {decimal?.toFixed(6).replace(/\.?0+$/, '') || '0'}
                   </div>
+                  <button
+                    onClick={() => copyToClipboard("decimal")}
+                    className="btn btn-xs btn-ghost mt-2"
+                  >
+                    {copied === "decimal" ? "Copied!" : "Copy"}
+                  </button>
                 </div>
-                <div className="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                  <div className="text-sm text-blue-600 dark:text-blue-400 mb-1">Percentage:</div>
-                  <div className="text-2xl font-mono text-blue-800 dark:text-blue-200">
+                <div className="bg-info/10 p-4 rounded-lg">
+                  <div className="text-sm text-info mb-1">Percentage:</div>
+                  <div className="text-2xl font-mono text-info">
                     {percentage?.toFixed(2)}%
                   </div>
+                  <button
+                    onClick={() => copyToClipboard("percentage")}
+                    className="btn btn-xs btn-ghost mt-2"
+                  >
+                    {copied === "percentage" ? "Copied!" : "Copy"}
+                  </button>
                 </div>
               </div>
             )}
-          </div>
-        </div>
-      </div>
-
-      {/* Quick Examples */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-        <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <Zap className="h-5 w-5" />
-            Quick Examples
-          </h3>
-        </div>
-        <div className="p-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {quickExamples.map((example, index) => (
-              <div
-                key={index}
-                className="p-3 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer"
-                onClick={() => handleQuickExample(example)}
-              >
-                <div className="text-sm text-gray-500 mb-1">
-                  {example.fraction}
-                </div>
-                <div className="font-mono text-lg font-semibold">{example.result}</div>
+            
+            <div className="divider"></div>
+            
+            {/* Quick Examples */}
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium text-base-content">Quick Examples</span>
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                {quickExamples.map((example, index) => (
+                  <button
+                    key={index}
+                    onClick={() => handleQuickExample(example)}
+                    className="btn btn-outline btn-xs text-left"
+                  >
+                    <div className="text-xs">{example.fraction}</div>
+                    <div className="text-xs font-mono">{example.result}</div>
+                  </button>
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Charts */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-          <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Common Fractions</h3>
-            <p className="text-gray-600 dark:text-gray-400 text-sm">Everyday fractions and their decimal equivalents</p>
-          </div>
-          <div className="p-6">
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={commonFractions}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="fraction" />
-                <YAxis />
-                <Tooltip formatter={(value) => [value, 'Decimal']} />
-                <Bar dataKey="decimal" fill="#3b82f6" name="Decimal" />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-          <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Decimal Trends</h3>
-            <p className="text-gray-600 dark:text-gray-400 text-sm">How fractions convert to decimals and percentages</p>
-          </div>
-          <div className="p-6">
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={decimalTrends}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="fraction" />
-                <YAxis />
-                <Tooltip formatter={(value) => [value, 'Value']} />
-                <Line type="monotone" dataKey="decimal" stroke="#3b82f6" strokeWidth={2} name="Decimal" />
-                <Line type="monotone" dataKey="percentage" stroke="#10b981" strokeWidth={2} name="Percentage" />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-      </div>
-
-      {/* Conversion History */}
-      {history.length > 0 && (
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-          <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-            <div className="flex items-center justify-between">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                <History className="h-5 w-5" />
-                Recent Conversions
-              </h3>
-              <button
-                onClick={clearHistory}
-                className="px-3 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-700"
-              >
-                Clear History
-              </button>
             </div>
           </div>
-          <div className="p-6">
-            <div className="space-y-2">
-              {history.map((entry) => (
-                <div key={entry.id} className="flex items-center justify-between p-3 border rounded-lg">
-                  <div className="flex items-center gap-3">
-                    <span className="px-2 py-1 text-xs border border-gray-300 dark:border-gray-600 rounded-md">
-                      {formatFraction(entry.fraction)}
-                    </span>
-                    <div>
-                      <div className="font-mono">{entry.fraction}</div>
-                      <div className="text-sm text-gray-500">
-                        {entry.timestamp.toLocaleString()}
+        </div>
+        
+        {/* Results Section */}
+        <div className="space-y-3 flex-1">
+          {/* Charts */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Common Fractions</h3>
+                <p className="text-sm text-base-content/70">Everyday fractions and their decimal equivalents</p>
+                <div className="h-64">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={commonFractions}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="fraction" />
+                      <YAxis />
+                      <Tooltip formatter={(value) => [value, 'Decimal']} />
+                      <Bar dataKey="decimal" fill="#3b82f6" name="Decimal" />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
+
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Decimal Trends</h3>
+                <p className="text-sm text-base-content/70">How fractions convert to decimals and percentages</p>
+                <div className="h-64">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={decimalTrends}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="fraction" />
+                      <YAxis />
+                      <Tooltip formatter={(value) => [value, 'Value']} />
+                      <Line type="monotone" dataKey="decimal" stroke="#3b82f6" strokeWidth={2} name="Decimal" />
+                      <Line type="monotone" dataKey="percentage" stroke="#10b981" strokeWidth={2} name="Percentage" />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Conversion History */}
+          {history.length > 0 && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <div className="flex justify-between items-center mb-4">
+                  <h3 className="card-title text-base">Recent Conversions</h3>
+                  <button
+                    onClick={clearHistory}
+                    className="btn btn-xs btn-error"
+                  >
+                    Clear History
+                  </button>
+                </div>
+                <div className="space-y-2 max-h-64 overflow-y-auto">
+                  {history.map((entry) => (
+                    <div key={entry.id} className="flex items-center justify-between p-3 bg-base-200 rounded-lg">
+                      <div className="flex items-center gap-3">
+                        <span className="badge badge-outline">
+                          {formatFraction(entry.fraction)}
+                        </span>
+                        <div>
+                          <div className="font-mono text-sm">{entry.fraction}</div>
+                          <div className="text-xs text-base-content/50">
+                            {entry.timestamp.toLocaleString()}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className="font-mono font-semibold text-sm">
+                          {entry.decimal.toFixed(6).replace(/\.?0+$/, '')}
+                        </div>
+                        <div className="text-xs text-base-content/50">
+                          {entry.percentage.toFixed(2)}%
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  <div className="text-right">
-                    <div className="font-mono font-semibold">
-                      {entry.decimal.toFixed(6).replace(/\.?0+$/, '')}
-                    </div>
-                    <div className="text-sm text-gray-500">
-                      {entry.percentage.toFixed(2)}%
-                    </div>
-                  </div>
+                  ))}
                 </div>
-              ))}
+              </div>
             </div>
-          </div>
+          )}
         </div>
-      )}
+      </div>
 
-      {/* Information */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-        <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <Info className="h-5 w-5" />
-            Fraction Converter Information
-          </h3>
-        </div>
-        <div className="p-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <h4 className="font-semibold mb-3">Supported Formats:</h4>
-              <div className="space-y-2 text-sm">
-                <div><strong>Simple Fractions:</strong> 1/2, 3/4, 5/8</div>
-                <div><strong>Mixed Numbers:</strong> 1 1/2, 2 3/4</div>
-                <div><strong>Decimals:</strong> 0.5, 0.75, 1.25</div>
-                <div><strong>Percentages:</strong> 50%, 75%, 125%</div>
-                <div><strong>Improper Fractions:</strong> 5/2, 7/3</div>
+      {/* Information Section */}
+      <div className="card bg-base-100 shadow-xs">
+        <div className="card-body">
+          <h3 className="card-title text-base">Fraction Converter Information</h3>
+          <div className="space-y-3 text-sm">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <h4 className="font-medium mb-2">Supported Formats:</h4>
+                <ul className="space-y-1 text-xs">
+                  <li>• <strong>Simple Fractions:</strong> 1/2, 3/4, 5/8</li>
+                  <li>• <strong>Mixed Numbers:</strong> 1 1/2, 2 3/4</li>
+                  <li>• <strong>Decimals:</strong> 0.5, 0.75, 1.25</li>
+                  <li>• <strong>Percentages:</strong> 50%, 75%, 125%</li>
+                  <li>• <strong>Improper Fractions:</strong> 5/2, 7/3</li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-medium mb-2">Common Uses:</h4>
+                <ul className="space-y-1 text-xs text-base-content/70">
+                  <li>• Cooking and recipe measurements</li>
+                  <li>• Construction and woodworking</li>
+                  <li>• Academic and educational purposes</li>
+                  <li>• Financial calculations</li>
+                  <li>• Statistical analysis</li>
+                </ul>
               </div>
             </div>
-            <div>
-              <h4 className="font-semibold mb-3">Common Uses:</h4>
-              <div className="space-y-1 text-sm text-gray-600 dark:text-gray-400">
-                <div>• Cooking and recipe measurements</div>
-                <div>• Construction and woodworking</div>
-                <div>• Academic and educational purposes</div>
-                <div>• Financial calculations</div>
-                <div>• Statistical analysis</div>
-              </div>
+            <div className="bg-base-200 p-3 rounded-lg">
+              <h4 className="font-medium mb-2">Tips:</h4>
+              <ul className="space-y-1 text-xs text-base-content/70">
+                <li>• Use forward slash (/) to separate numerator and denominator</li>
+                <li>• Mixed numbers use space between whole number and fraction</li>
+                <li>• The tool automatically simplifies fractions when possible</li>
+                <li>• Results show both decimal and percentage equivalents</li>
+                <li>• All conversions are saved in history for easy reference</li>
+              </ul>
             </div>
-          </div>
-          <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg mt-4">
-            <h4 className="font-semibold mb-2">Tips:</h4>
-            <ul className="space-y-1 text-sm text-gray-600 dark:text-gray-400">
-              <li>• Use forward slash (/) to separate numerator and denominator</li>
-              <li>• Mixed numbers use space between whole number and fraction</li>
-              <li>• The tool automatically simplifies fractions when possible</li>
-              <li>• Results show both decimal and percentage equivalents</li>
-              <li>• All conversions are saved in history for easy reference</li>
-            </ul>
           </div>
         </div>
       </div>
