@@ -36,4 +36,10 @@ export { powerConverterFAQs } from './powerConverterFAQs';
 export { frequencyConverterFAQs } from './frequencyConverterFAQs';
 export { torqueConverterFAQs } from './torqueConverterFAQs';
 export { voltageConverterFAQs } from './voltageConverterFAQs';
-export { currentConverterFAQs } from './currentConverterFAQs'; 
+export { currentConverterFAQs } from './currentConverterFAQs';
+// New converter tool FAQs
+export { calendarWeekConverterFAQs } from './calendarWeekConverterFAQs';
+export { timezoneOffsetConverterFAQs } from './timezoneOffsetConverterFAQs';
+export { dateDurationCalculatorFAQs } from './dateDurationCalculatorFAQs';
+export { ageInDaysSecondsCalculatorFAQs } from './ageInDaysSecondsCalculatorFAQs';
+export { fuelEfficiencyConverterFAQs } from './fuelEfficiencyConverterFAQs'; 

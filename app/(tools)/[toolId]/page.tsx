@@ -153,7 +153,13 @@ import {
   frequencyConverterFAQs,
   torqueConverterFAQs,
   voltageConverterFAQs,
-  currentConverterFAQs
+  currentConverterFAQs,
+  // New converter tool FAQs
+  calendarWeekConverterFAQs,
+  timezoneOffsetConverterFAQs,
+  dateDurationCalculatorFAQs,
+  ageInDaysSecondsCalculatorFAQs,
+  fuelEfficiencyConverterFAQs
 } from '@/app/components/faqs/data';
 
 interface Props {
@@ -537,6 +543,12 @@ export default async function ToolPage({ params }: Props) {
     'torque-converter-nm-ft-lb-in-lb': torqueConverterFAQs,
     'voltage-converter-volts-millivolts-kilovolts': voltageConverterFAQs,
     'current-converter-amperes-milliamps': currentConverterFAQs,
+    // New converter tool FAQs
+    'calendar-week-converter': calendarWeekConverterFAQs,
+    'timezone-offset-converter-utc-ist-est': timezoneOffsetConverterFAQs,
+    'date-duration-calculator': dateDurationCalculatorFAQs,
+    'age-in-days-seconds-calculator': ageInDaysSecondsCalculatorFAQs,
+    'fuel-efficiency-converter-kml-mpg-l100km': fuelEfficiencyConverterFAQs,
     // Add more mappings as you add more FAQ data
   };
 
