@@ -1,6 +1,7 @@
-'use client';
+"use client";
 
 import React, { useState, useEffect } from 'react';
+import { getToolById } from "../tools-categories";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 interface ConversionHistory {
@@ -19,6 +20,7 @@ const NumberBaseConverter: React.FC = () => {
   const [error, setError] = useState<string>('');
   const [history, setHistory] = useState<ConversionHistory[]>([]);
   const [showHistory, setShowHistory] = useState<boolean>(false);
+  const [copied, setCopied] = useState<null | "result" | "fromValue">(null);
 
   // Common bases with their names
   const commonBases = [
@@ -125,6 +127,14 @@ const NumberBaseConverter: React.FC = () => {
     localStorage.removeItem('numberBaseConverterHistory');
   };
 
+  // Copy to clipboard
+  const copyToClipboard = (type: "result" | "fromValue") => {
+    const text = type === "result" ? result : fromValue;
+    navigator.clipboard.writeText(text);
+    setCopied(type);
+    setTimeout(() => setCopied(null), 1000);
+  };
+
   // Quick examples
   const quickExamples = [
     { fromValue: '255', fromBase: 10, toBase: 16, description: 'Decimal to Hex' },
@@ -147,230 +157,272 @@ const NumberBaseConverter: React.FC = () => {
     efficiency: Math.log2(base.value)
   }));
 
+  const tool = getToolById("number-base-converter");
+
   return (
-    <div className="space-y-6">
-      {/* Main Converter */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-        <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
-          Number Base Converter
-        </h2>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-          {/* From Base */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              From Base
-            </label>
-            <select
-              value={fromBase}
-              onChange={(e) => setFromBase(Number(e.target.value))}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-            >
-              {commonBases.map(base => (
-                <option key={base.value} value={base.value}>
-                  {base.name}
-                </option>
-              ))}
-              {customBases.map(base => (
-                <option key={base} value={base}>
-                  Base {base}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Input Value */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Input Value
-            </label>
-            <input
-              type="text"
-              value={fromValue}
-              onChange={(e) => setFromValue(e.target.value.toUpperCase())}
-              placeholder={`Enter number in base ${fromBase}`}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-            />
-          </div>
-
-          {/* To Base */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              To Base
-            </label>
-            <select
-              value={toBase}
-              onChange={(e) => setToBase(Number(e.target.value))}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-            >
-              {commonBases.map(base => (
-                <option key={base.value} value={base.value}>
-                  {base.name}
-                </option>
-              ))}
-              {customBases.map(base => (
-                <option key={base} value={base}>
-                  Base {base}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        {/* Result */}
-        <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
-          <div className="text-sm text-gray-600 dark:text-gray-400 mb-1">Result:</div>
-          <div className="text-2xl font-mono text-gray-900 dark:text-white break-all">
-            {result || 'Enter a value to convert'}
-          </div>
-          {error && (
-            <div className="text-red-600 dark:text-red-400 text-sm mt-2">
-              {error}
+    <div className="space-y-3 mx-auto">
+      <div className="flex flex-col lg:flex-row gap-2">
+        {/* Input Section */}
+        <div className="card bg-base-100 shadow-xs h-fit">
+          <div className="card-body space-y-4">
+            <div className="flex justify-between items-start gap-4">
+              <h2 className="card-title text-md md:text-xl font-bold text-base-content">
+                Number Base Converter
+              </h2>
             </div>
-          )}
-        </div>
-      </div>
-
-      {/* Quick Examples */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-          Quick Examples
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-          {quickExamples.map((example, index) => (
-            <button
-              key={index}
-              onClick={() => handleQuickExample(example)}
-              className="p-3 text-left border border-gray-200 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
-            >
-              <div className="text-sm font-medium text-gray-900 dark:text-white">
-                {example.description}
+            <p className="text-sm text-base-content/70">
+              Convert numbers between any base from 2 to 36 with comprehensive base conversion
+            </p>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {/* From Base */}
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-medium text-base-content">From Base</span>
+                </label>
+                <select
+                  value={fromBase}
+                  onChange={(e) => setFromBase(Number(e.target.value))}
+                  className="select select-bordered w-full"
+                >
+                  {commonBases.map(base => (
+                    <option key={base.value} value={base.value}>
+                      {base.name}
+                    </option>
+                  ))}
+                  {customBases.map(base => (
+                    <option key={base} value={base}>
+                      Base {base}
+                    </option>
+                  ))}
+                </select>
               </div>
-              <div className="text-xs text-gray-600 dark:text-gray-400">
-                {example.fromValue} (base {example.fromBase}) → base {example.toBase}
+
+              {/* Input Value */}
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-medium text-base-content">Input Value</span>
+                </label>
+                <input
+                  type="text"
+                  value={fromValue}
+                  onChange={(e) => setFromValue(e.target.value.toUpperCase())}
+                  placeholder={`Enter number in base ${fromBase}`}
+                  className="input input-bordered w-full"
+                />
               </div>
-            </button>
-          ))}
-        </div>
-      </div>
 
-      {/* Chart */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-          Base Conversion Efficiency
-        </h3>
-        <div className="h-64">
-          <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis 
-                dataKey="base" 
-                label={{ value: 'Base', position: 'insideBottom', offset: -5 }}
-              />
-              <YAxis 
-                label={{ value: 'Efficiency (log₂)', angle: -90, position: 'insideLeft' }}
-              />
-              <Tooltip 
-                formatter={(value: number) => [value.toFixed(2), 'Efficiency']}
-                labelFormatter={(label) => `Base ${label}`}
-              />
-              <Line 
-                type="monotone" 
-                dataKey="efficiency" 
-                stroke="#3b82f6" 
-                strokeWidth={2}
-                dot={{ fill: '#3b82f6', strokeWidth: 2, r: 4 }}
-              />
-            </LineChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
+              {/* To Base */}
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-medium text-base-content">To Base</span>
+                </label>
+                <select
+                  value={toBase}
+                  onChange={(e) => setToBase(Number(e.target.value))}
+                  className="select select-bordered w-full"
+                >
+                  {commonBases.map(base => (
+                    <option key={base.value} value={base.value}>
+                      {base.name}
+                    </option>
+                  ))}
+                  {customBases.map(base => (
+                    <option key={base} value={base}>
+                      Base {base}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
 
-      {/* Conversion History */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-        <div className="flex justify-between items-center mb-4">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-            Conversion History
-          </h3>
-          <div className="space-x-2">
-            <button
-              onClick={() => setShowHistory(!showHistory)}
-              className="px-3 py-1 text-sm bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded hover:bg-blue-200 dark:hover:bg-blue-800"
-            >
-              {showHistory ? 'Hide' : 'Show'} History
-            </button>
-            {history.length > 0 && (
-              <button
-                onClick={clearHistory}
-                className="px-3 py-1 text-sm bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 rounded hover:bg-red-200 dark:hover:bg-red-800"
-              >
-                Clear
-              </button>
+            {error && (
+              <div className="alert alert-error">
+                <span>{error}</span>
+              </div>
             )}
+            
+            <div className="divider"></div>
+            
+            {/* Result */}
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium text-base-content">Result</span>
+              </label>
+              <div className="bg-base-200 rounded-lg p-4">
+                <div className="text-2xl font-mono text-base-content break-all">
+                  {result || 'Enter a value to convert'}
+                </div>
+                {result && (
+                  <button
+                    onClick={() => copyToClipboard("result")}
+                    className="btn btn-xs btn-ghost mt-2"
+                  >
+                    {copied === "result" ? "Copied!" : "Copy Result"}
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Quick Examples */}
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium text-base-content">Quick Examples</span>
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                {quickExamples.map((example, index) => (
+                  <button
+                    key={index}
+                    onClick={() => handleQuickExample(example)}
+                    className="btn btn-outline btn-xs"
+                  >
+                    {example.description}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
         
-        {showHistory && (
-          <div className="space-y-2 max-h-64 overflow-y-auto">
-            {history.length === 0 ? (
-              <p className="text-gray-500 dark:text-gray-400 text-sm">
-                No conversion history yet.
-              </p>
-            ) : (
-              history.map((item, index) => (
-                <div
-                  key={index}
-                  className="p-3 bg-gray-50 dark:bg-gray-700 rounded-lg text-sm"
-                >
-                  <div className="flex justify-between items-start">
-                    <div className="flex-1">
-                      <div className="font-mono">
-                        {item.fromValue} (base {item.fromBase}) → {item.result} (base {item.toBase})
-                      </div>
-                      <div className="text-gray-500 dark:text-gray-400 text-xs mt-1">
-                        {item.timestamp.toLocaleString()}
-                      </div>
-                    </div>
-                    <button
-                      onClick={() => {
-                        setFromValue(item.fromValue);
-                        setFromBase(item.fromBase);
-                        setToBase(item.toBase);
-                      }}
-                      className="ml-2 px-2 py-1 text-xs bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded hover:bg-blue-200 dark:hover:bg-blue-800"
-                    >
-                      Use
-                    </button>
-                  </div>
-                </div>
-              ))
-            )}
+        {/* Results Section */}
+        <div className="space-y-3 flex-1">
+          {/* Chart */}
+          <div className="card bg-base-100 shadow-xs">
+            <div className="card-body">
+              <h3 className="card-title text-base">Base Conversion Efficiency</h3>
+              <div className="h-64">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={chartData}>
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis 
+                      dataKey="base" 
+                      label={{ value: 'Base', position: 'insideBottom', offset: -5 }}
+                    />
+                    <YAxis 
+                      label={{ value: 'Efficiency (log₂)', angle: -90, position: 'insideLeft' }}
+                    />
+                    <Tooltip 
+                      formatter={(value: number) => [value.toFixed(2), 'Efficiency']}
+                      labelFormatter={(label) => `Base ${label}`}
+                    />
+                    <Line 
+                      type="monotone" 
+                      dataKey="efficiency" 
+                      stroke="#3b82f6" 
+                      strokeWidth={2}
+                      dot={{ fill: '#3b82f6', strokeWidth: 2, r: 4 }}
+                    />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
           </div>
-        )}
+
+          {/* Conversion History */}
+          <div className="card bg-base-100 shadow-xs">
+            <div className="card-body">
+              <div className="flex justify-between items-center mb-4">
+                <h3 className="card-title text-base">Conversion History</h3>
+                <div className="space-x-2">
+                  <button
+                    onClick={() => setShowHistory(!showHistory)}
+                    className="btn btn-xs btn-outline"
+                  >
+                    {showHistory ? 'Hide' : 'Show'} History
+                  </button>
+                  {history.length > 0 && (
+                    <button
+                      onClick={clearHistory}
+                      className="btn btn-xs btn-error"
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+              </div>
+              
+              {showHistory && (
+                <div className="space-y-2 max-h-64 overflow-y-auto">
+                  {history.length === 0 ? (
+                    <p className="text-base-content/50 text-sm">
+                      No conversion history yet.
+                    </p>
+                  ) : (
+                    history.map((item, index) => (
+                      <div
+                        key={index}
+                        className="bg-base-200 p-3 rounded-lg text-sm"
+                      >
+                        <div className="flex justify-between items-start">
+                          <div className="flex-1">
+                            <div className="font-mono">
+                              {item.fromValue} (base {item.fromBase}) → {item.result} (base {item.toBase})
+                            </div>
+                            <div className="text-base-content/50 text-xs mt-1">
+                              {item.timestamp.toLocaleString()}
+                            </div>
+                          </div>
+                          <button
+                            onClick={() => {
+                              setFromValue(item.fromValue);
+                              setFromBase(item.fromBase);
+                              setToBase(item.toBase);
+                            }}
+                            className="ml-2 btn btn-xs btn-ghost"
+                          >
+                            Use
+                          </button>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
       </div>
 
-      {/* Unit Information */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-          About Number Base Conversion
-        </h3>
-        <div className="prose dark:prose-invert max-w-none">
-          <p className="text-gray-600 dark:text-gray-400 mb-4">
-            Number base conversion is the process of changing a number from one base (radix) to another. 
-            The most common bases are:
-          </p>
-          <ul className="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-400">
-            <li><strong>Binary (Base 2):</strong> Uses only 0 and 1, fundamental in computer science</li>
-            <li><strong>Octal (Base 8):</strong> Uses digits 0-7, useful in Unix file permissions</li>
-            <li><strong>Decimal (Base 10):</strong> Standard number system using digits 0-9</li>
-            <li><strong>Hexadecimal (Base 16):</strong> Uses digits 0-9 and letters A-F, common in programming</li>
-            <li><strong>Base 32:</strong> Uses digits 0-9 and letters A-V, used in some encoding schemes</li>
-            <li><strong>Base 36:</strong> Uses digits 0-9 and letters A-Z, maximum base for alphanumeric representation</li>
-          </ul>
-          <p className="text-gray-600 dark:text-gray-400 mt-4">
-            This converter supports all bases from 2 to 36, allowing you to convert between any combination 
-            of these number systems for programming, mathematics, and various technical applications.
-          </p>
+      {/* About Section */}
+      <div className="card bg-base-100 shadow-xs">
+        <div className="card-body">
+          <h3 className="card-title text-base">About Number Base Conversion</h3>
+          <div className="space-y-3 text-sm">
+            <p className="text-base-content/80 leading-relaxed">
+              Number base conversion is the process of changing a number from one base (radix) to another. 
+              The most common bases are:
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <h4 className="font-medium mb-2">Common Number Systems:</h4>
+                <ul className="space-y-1 text-xs">
+                  <li>• <strong>Binary (Base 2):</strong> Uses only 0 and 1, fundamental in computer science</li>
+                  <li>• <strong>Octal (Base 8):</strong> Uses digits 0-7, useful in Unix file permissions</li>
+                  <li>• <strong>Decimal (Base 10):</strong> Standard number system using digits 0-9</li>
+                  <li>• <strong>Hexadecimal (Base 16):</strong> Uses digits 0-9 and letters A-F, common in programming</li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-medium mb-2">Extended Bases:</h4>
+                <ul className="space-y-1 text-xs">
+                  <li>• <strong>Base 32:</strong> Uses digits 0-9 and letters A-V, used in some encoding schemes</li>
+                  <li>• <strong>Base 36:</strong> Uses digits 0-9 and letters A-Z, maximum base for alphanumeric representation</li>
+                  <li>• <strong>Custom Bases:</strong> Any base from 2 to 36 is supported</li>
+                  <li>• <strong>Conversion:</strong> All conversions go through decimal as an intermediate step</li>
+                </ul>
+              </div>
+            </div>
+            <div className="bg-base-200 p-3 rounded-lg">
+              <h4 className="font-medium mb-2">Applications:</h4>
+              <ul className="space-y-1 text-xs">
+                <li>• Computer programming and software development</li>
+                <li>• Digital electronics and computer architecture</li>
+                <li>• Cryptography and data encoding</li>
+                <li>• Mathematical research and education</li>
+                <li>• Network protocols and data transmission</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </div>
