@@ -117,6 +117,16 @@ import FuelEfficiencyConverter from '@/app/components/tools/FuelEfficiencyConver
 import PerimeterCalculator from '@/app/components/tools/PerimeterCalculator';
 import SurfaceAreaConverter from '@/app/components/tools/SurfaceAreaConverter';
 import CubeCubicUnitConverter from '@/app/components/tools/CubeCubicUnitConverter';
+// New calculator and converter tools
+import UnitPriceCalculator from '@/app/components/tools/UnitPriceCalculator';
+import DiscountCalculator from '@/app/components/tools/DiscountCalculator';
+import GSTCalculator from '@/app/components/tools/GSTCalculator';
+import TipCalculator from '@/app/components/tools/TipCalculator';
+import EMIAffordabilityCalculator from '@/app/components/tools/EMIAffordabilityCalculator';
+import ShoeSizeConverter from '@/app/components/tools/ShoeSizeConverter';
+import RingSizeConverter from '@/app/components/tools/RingSizeConverter';
+import ClothingSizeConverter from '@/app/components/tools/ClothingSizeConverter';
+import BodyMeasurementConverter from '@/app/components/tools/BodyMeasurementConverter';
 import GenericFAQ from '@/app/components/faqs/GenericFAQ';
 import {
   base64ToolFAQs,
@@ -480,6 +490,25 @@ export default async function ToolPage({ params }: Props) {
         return <SurfaceAreaConverter />;
       case 'cube-cubic-unit-converter':
         return <CubeCubicUnitConverter />;
+      // New calculator and converter tools
+      case 'unit-price-calculator':
+        return <UnitPriceCalculator />;
+      case 'discount-calculator-percentage-off':
+        return <DiscountCalculator />;
+      case 'gst-calculator-tax-add-remove':
+        return <GSTCalculator />;
+      case 'tip-calculator-split-bill':
+        return <TipCalculator />;
+      case 'emi-affordability-calculator':
+        return <EMIAffordabilityCalculator />;
+      case 'shoe-size-converter-us-uk-eu-cm':
+        return <ShoeSizeConverter />;
+      case 'ring-size-converter-us-uk-eu':
+        return <RingSizeConverter />;
+      case 'clothing-size-converter':
+        return <ClothingSizeConverter />;
+      case 'body-measurement-converter-inches-cm':
+        return <BodyMeasurementConverter />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
