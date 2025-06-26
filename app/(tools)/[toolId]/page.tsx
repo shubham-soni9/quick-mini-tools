@@ -107,6 +107,12 @@ import WeightMassConverter from '@/app/components/tools/WeightMassConverter';
 import InterestRateConverter from '@/app/components/tools/InterestRateConverter';
 import TimeConverter from '@/app/components/tools/TimeConverter';
 import CookingMeasurementConverter from '@/app/components/tools/CookingMeasurementConverter';
+// New converter tools
+import CalendarWeekConverter from '@/app/components/tools/CalendarWeekConverter';
+import TimezoneOffsetConverter from '@/app/components/tools/TimezoneOffsetConverter';
+import DateDurationCalculator from '@/app/components/tools/DateDurationCalculator';
+import AgeInDaysSecondsCalculator from '@/app/components/tools/AgeInDaysSecondsCalculator';
+import FuelEfficiencyConverter from '@/app/components/tools/FuelEfficiencyConverter';
 import GenericFAQ from '@/app/components/faqs/GenericFAQ';
 import {
   base64ToolFAQs,
@@ -447,6 +453,16 @@ export default async function ToolPage({ params }: Props) {
         return <TimeConverter />;
       case 'cooking-measurement-converter':
         return <CookingMeasurementConverter />;
+      case 'calendar-week-converter':
+        return <CalendarWeekConverter />;
+      case 'timezone-offset-converter-utc-ist-est':
+        return <TimezoneOffsetConverter />;
+      case 'date-duration-calculator':
+        return <DateDurationCalculator />;
+      case 'age-in-days-seconds-calculator':
+        return <AgeInDaysSecondsCalculator />;
+      case 'fuel-efficiency-converter-kml-mpg-l100km':
+        return <FuelEfficiencyConverter />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
