@@ -42,10 +42,10 @@ export default function CurrentConverter() {
   // Sample data for charts
   const currentComparisons = [
     { source: 'LED Light', A: 0.02, mA: 20, μA: 20000 },
-    { source: 'Phone Charger', A: 1, mA: 1000, μA: 1000000 },
-    { source: 'Laptop Charger', A: 3, mA: 3000, μA: 3000000 },
-    { source: 'Electric Heater', A: 10, mA: 10000, μA: 10000000 },
-    { source: 'Industrial Motor', A: 100, mA: 100000, μA: 100000000 },
+    { source: 'USB Device', A: 0.5, mA: 500, μA: 500000 },
+    { source: 'Laptop Charger', A: 2, mA: 2000, μA: 2000000 },
+    { source: 'Car Starter', A: 100, mA: 100000, μA: 100000000 },
+    { source: 'Lightning Bolt', A: 30000, mA: 30000000, μA: 30000000000 },
   ];
 
   const currentTrends = [
@@ -104,8 +104,8 @@ export default function CurrentConverter() {
     { value: '1000', fromUnit: 'mA', toUnit: 'A', result: '1 A' },
     { value: '1', fromUnit: 'kA', toUnit: 'A', result: '1,000 A' },
     { value: '1', fromUnit: 'MA', toUnit: 'kA', result: '1,000 kA' },
-    { value: '1', fromUnit: 'μA', toUnit: 'A', result: '0.000001 A' },
-    { value: '1', fromUnit: 'abA', toUnit: 'A', result: '10 A' },
+    { value: '1', fromUnit: 'μA', toUnit: 'nA', result: '1,000 nA' },
+    { value: '1', fromUnit: 'statA', toUnit: 'A', result: '3.34e-10 A' },
   ];
 
   const handleQuickExample = (example: any) => {
@@ -116,185 +116,188 @@ export default function CurrentConverter() {
   };
 
   return (
-    <div className="space-y-6">
-      {/* Main Converter */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-        <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <CurrentIcon className="h-5 w-5" />
-            Current Converter
-          </h2>
-          <p className="text-gray-600 dark:text-gray-400 mt-1">
-            Convert current measurements between different units with high precision
-          </p>
-        </div>
-        <div className="p-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="space-y-2">
-              <label htmlFor="from-value" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                Current Value
-              </label>
-              <input
-                id="from-value"
-                type="text"
-                placeholder="e.g., 1"
-                value={fromValue}
-                onChange={(e) => setFromValue(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-              />
+    <div className="space-y-3 mx-auto">
+      <div className="flex flex-col lg:flex-row gap-2">
+        {/* Main Converter */}
+        <div className="card bg-base-100 shadow-xs h-fit">
+          <div className="card-body space-y-4">
+            <div className="flex justify-between items-start gap-4">
+              <h2 className="card-title text-md md:text-xl font-bold text-base-content">
+                <CurrentIcon className="h-5 w-5" />
+                Current Converter
+              </h2>
             </div>
-            <div className="space-y-2">
-              <label htmlFor="from-unit" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                From Unit
-              </label>
-              <select
-                id="from-unit"
-                value={fromUnit}
-                onChange={(e) => setFromUnit(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-              >
-                {currentUnits.map((unit) => (
-                  <option key={unit.symbol} value={unit.symbol}>
-                    {unit.symbol} - {unit.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="space-y-2">
-              <label htmlFor="to-unit" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                To Unit
-              </label>
-              <select
-                id="to-unit"
-                value={toUnit}
-                onChange={(e) => setToUnit(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-              >
-                {currentUnits.map((unit) => (
-                  <option key={unit.symbol} value={unit.symbol}>
-                    {unit.symbol} - {unit.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-          
-          <button
-            onClick={convertCurrent}
-            className="w-full mt-4 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-          >
-            Convert Current
-          </button>
-          
-          {result !== null && (
-            <div className="p-4 bg-green-50 dark:bg-green-900/20 rounded-lg mt-4">
-              <div className="text-sm text-green-600 dark:text-green-400 mb-1">Result:</div>
-              <div className="text-2xl font-mono text-green-800 dark:text-green-200">
-                {result.toFixed(4)} {toUnit}
+            <p className="text-sm text-base-content/70">
+              Convert current measurements between different units with high precision
+            </p>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-medium text-base-content">Current Value</span>
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g., 1"
+                  value={fromValue}
+                  onChange={(e) => setFromValue(e.target.value)}
+                  className="input input-bordered w-full"
+                />
               </div>
-              <div className="text-sm text-green-600 dark:text-green-400 mt-1">
-                {fromValue} {fromUnit} = {result.toFixed(4)} {toUnit}
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-medium text-base-content">From Unit</span>
+                </label>
+                <select
+                  value={fromUnit}
+                  onChange={(e) => setFromUnit(e.target.value)}
+                  className="select select-bordered w-full"
+                >
+                  {currentUnits.map((unit) => (
+                    <option key={unit.symbol} value={unit.symbol}>
+                      {unit.symbol} - {unit.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-medium text-base-content">To Unit</span>
+                </label>
+                <select
+                  value={toUnit}
+                  onChange={(e) => setToUnit(e.target.value)}
+                  className="select select-bordered w-full"
+                >
+                  {currentUnits.map((unit) => (
+                    <option key={unit.symbol} value={unit.symbol}>
+                      {unit.symbol} - {unit.name}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
-          )}
-        </div>
-      </div>
-
-      {/* Quick Examples */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-        <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <Zap className="h-5 w-5" />
-            Quick Examples
-          </h3>
-        </div>
-        <div className="p-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {quickExamples.map((example, index) => (
-              <div
-                key={index}
-                className="p-3 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer"
-                onClick={() => handleQuickExample(example)}
-              >
-                <div className="text-sm text-gray-500 mb-1">
-                  {example.value} {example.fromUnit} → {example.toUnit}
+            
+            <button
+              onClick={convertCurrent}
+              className="btn btn-primary w-full"
+            >
+              Convert Current
+            </button>
+            
+            {result !== null && (
+              <div className="alert alert-success">
+                <div>
+                  <div className="text-sm">Result:</div>
+                  <div className="text-2xl font-mono">
+                    {result.toFixed(4)} {toUnit}
+                  </div>
+                  <div className="text-sm mt-1">
+                    {fromValue} {fromUnit} = {result.toFixed(4)} {toUnit}
+                  </div>
                 </div>
-                <div className="font-mono text-lg font-semibold">{example.result}</div>
               </div>
-            ))}
+            )}
           </div>
         </div>
-      </div>
+        
+        {/* Results Section */}
+        <div className="space-y-3 flex-1">
+          {/* Quick Examples */}
+          <div className="card bg-base-100 shadow-xs">
+            <div className="card-body">
+              <h3 className="card-title text-base">
+                <Zap className="h-5 w-5" />
+                Quick Examples
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {quickExamples.map((example, index) => (
+                  <div
+                    key={index}
+                    className="card bg-base-200 hover:bg-base-300 cursor-pointer transition-colors"
+                    onClick={() => handleQuickExample(example)}
+                  >
+                    <div className="card-body p-4">
+                      <div className="text-sm text-base-content/50 mb-1">
+                        {example.value} {example.fromUnit} → {example.toUnit}
+                      </div>
+                      <div className="font-mono text-lg font-semibold">{example.result}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
 
-      {/* Charts */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-          <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Current Comparisons</h3>
-            <p className="text-gray-600 dark:text-gray-400 text-sm">Common current levels in different units</p>
-          </div>
-          <div className="p-6">
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={currentComparisons}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="source" />
-                <YAxis />
-                <Tooltip formatter={(value) => [value, 'Current']} />
-                <Bar dataKey="A" fill="#3b82f6" name="A" />
-                <Bar dataKey="mA" fill="#10b981" name="mA" />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
+          {/* Charts */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Current Comparisons</h3>
+                <p className="text-sm text-base-content/70">Common current levels in different units</p>
+                <div className="h-64">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={currentComparisons}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="source" />
+                      <YAxis />
+                      <Tooltip formatter={(value) => [value, 'Current']} />
+                      <Bar dataKey="A" fill="#3b82f6" name="A" />
+                      <Bar dataKey="mA" fill="#10b981" name="mA" />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
 
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-          <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Current Trends</h3>
-            <p className="text-gray-600 dark:text-gray-400 text-sm">How current units relate to each other</p>
-          </div>
-          <div className="p-6">
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={currentTrends}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="A" />
-                <YAxis />
-                <Tooltip formatter={(value) => [value, 'Current']} />
-                <Line type="monotone" dataKey="mA" stroke="#10b981" strokeWidth={2} name="mA" />
-                <Line type="monotone" dataKey="μA" stroke="#f59e0b" strokeWidth={2} name="μA" />
-              </LineChart>
-            </ResponsiveContainer>
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Current Trends</h3>
+                <p className="text-sm text-base-content/70">How current units relate to each other</p>
+                <div className="h-64">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={currentTrends}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="A" />
+                      <YAxis />
+                      <Tooltip formatter={(value) => [value, 'Current']} />
+                      <Line type="monotone" dataKey="mA" stroke="#10b981" strokeWidth={2} name="mA" />
+                      <Line type="monotone" dataKey="μA" stroke="#f59e0b" strokeWidth={2} name="μA" />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
       {/* Conversion History */}
       {history.length > 0 && (
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-          <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-            <div className="flex items-center justify-between">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+        <div className="card bg-base-100 shadow-xs">
+          <div className="card-body">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="card-title text-base">
                 <History className="h-5 w-5" />
                 Recent Conversions
               </h3>
               <button
                 onClick={clearHistory}
-                className="px-3 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-700"
+                className="btn btn-sm btn-outline"
               >
                 Clear History
               </button>
             </div>
-          </div>
-          <div className="p-6">
             <div className="space-y-2">
               {history.map((entry) => (
-                <div key={entry.id} className="flex items-center justify-between p-3 border rounded-lg">
+                <div key={entry.id} className="flex items-center justify-between p-3 bg-base-200 rounded-lg">
                   <div className="flex items-center gap-3">
-                    <span className="px-2 py-1 text-xs border border-gray-300 dark:border-gray-600 rounded-md">
+                    <span className="badge badge-outline">
                       {entry.fromUnit} → {entry.toUnit}
                     </span>
                     <div>
                       <div className="font-mono">{entry.fromValue} {entry.fromUnit}</div>
-                      <div className="text-sm text-gray-500">
+                      <div className="text-sm text-base-content/50">
                         {entry.timestamp.toLocaleString()}
                       </div>
                     </div>
@@ -310,14 +313,12 @@ export default function CurrentConverter() {
       )}
 
       {/* Unit Information */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-        <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+      <div className="card bg-base-100 shadow-xs">
+        <div className="card-body">
+          <h3 className="card-title text-base">
             <Info className="h-5 w-5" />
             Current Units Information
           </h3>
-        </div>
-        <div className="p-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <h4 className="font-semibold mb-3">Common Units:</h4>
@@ -331,22 +332,22 @@ export default function CurrentConverter() {
             </div>
             <div>
               <h4 className="font-semibold mb-3">Conversion Factors:</h4>
-              <div className="space-y-1 text-sm text-gray-600 dark:text-gray-400">
-                <div>• 1 A = 1,000 mA</div>
-                <div>• 1 kA = 1,000 A</div>
+              <div className="space-y-1 text-sm text-base-content/70">
                 <div>• 1 mA = 0.001 A</div>
+                <div>• 1 kA = 1,000 A</div>
                 <div>• 1 μA = 0.000001 A</div>
                 <div>• 1 MA = 1,000,000 A</div>
+                <div>• 1 statA = 3.34e-10 A</div>
               </div>
             </div>
           </div>
-          <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg mt-4">
+          <div className="bg-base-200 p-4 rounded-lg mt-4">
             <h4 className="font-semibold mb-2">Tips:</h4>
-            <ul className="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+            <ul className="space-y-1 text-sm text-base-content/70">
               <li>• Use A for most electrical measurements and calculations</li>
               <li>• mA is common for small devices and electronics</li>
-              <li>• kA is used for high power applications and industrial equipment</li>
-              <li>• μA is used for very sensitive measurements and microelectronics</li>
+              <li>• kA is used for power distribution and industrial applications</li>
+              <li>• μA is used for very sensitive measurements</li>
               <li>• The tool automatically handles all conversion factors with high precision</li>
             </ul>
           </div>

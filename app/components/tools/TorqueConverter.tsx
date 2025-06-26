@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar } from 'recharts';
-import { Calculator, History, Info, Zap, Settings } from 'lucide-react';
+import { Calculator, History, Info, Zap, RotateCcw } from 'lucide-react';
 
 interface TorqueUnit {
   name: string;
@@ -29,33 +29,33 @@ const torqueUnits: TorqueUnit[] = [
   { name: 'Dyne-centimeters', symbol: 'dyn⋅cm', toNm: 1e-7 },
   { name: 'Kilonewton-meters', symbol: 'kN⋅m', toNm: 1000 },
   { name: 'Meganewton-meters', symbol: 'MN⋅m', toNm: 1000000 },
-  { name: 'Gram-force centimeters', symbol: 'gf⋅cm', toNm: 0.0000980665 },
-  { name: 'Ounce-force inches', symbol: 'ozf⋅in', toNm: 0.00706155 },
-  { name: 'Poundal-feet', symbol: 'pdl⋅ft', toNm: 0.0421401 },
+  { name: 'Millinewton-meters', symbol: 'mN⋅m', toNm: 0.001 },
+  { name: 'Micronewton-meters', symbol: 'μN⋅m', toNm: 0.000001 },
+  { name: 'Ounce-force inches', symbol: 'ozf⋅in', toNm: 0.007062 },
 ];
 
 export default function TorqueConverter() {
   const [fromValue, setFromValue] = useState('');
-  const [fromUnit, setFromUnit] = useState('ft-lb');
-  const [toUnit, setToUnit] = useState('N⋅m');
+  const [fromUnit, setFromUnit] = useState('N⋅m');
+  const [toUnit, setToUnit] = useState('ft-lb');
   const [result, setResult] = useState<number | null>(null);
   const [history, setHistory] = useState<ConversionHistory[]>([]);
 
   // Sample data for charts
   const torqueComparisons = [
-    { source: 'Bicycle Pedal', 'N⋅m': 30, 'ft-lb': 22.1, 'in-lb': 265.5 },
-    { source: 'Car Wheel Nut', 'N⋅m': 100, 'ft-lb': 73.8, 'in-lb': 885.1 },
-    { source: 'Engine Crankshaft', 'N⋅m': 300, 'ft-lb': 221.3, 'in-lb': 2655.2 },
-    { source: 'Industrial Motor', 'N⋅m': 1000, 'ft-lb': 737.6, 'in-lb': 8850.7 },
-    { source: 'Heavy Machinery', 'N⋅m': 5000, 'ft-lb': 3687.8, 'in-lb': 44253.7 },
+    { source: 'Small Screw', Nm: 0.1, ft_lb: 0.074, in_lb: 0.885 },
+    { source: 'Bicycle Pedal', Nm: 30, ft_lb: 22.1, in_lb: 265 },
+    { source: 'Car Wheel Nut', Nm: 100, ft_lb: 73.8, in_lb: 885 },
+    { source: 'Engine Crankshaft', Nm: 300, ft_lb: 221, in_lb: 2655 },
+    { source: 'Industrial Motor', Nm: 1000, ft_lb: 738, in_lb: 8850 },
   ];
 
   const torqueTrends = [
-    { 'N⋅m': 1, 'ft-lb': 0.738, 'in-lb': 8.85 },
-    { 'N⋅m': 10, 'ft-lb': 7.38, 'in-lb': 88.5 },
-    { 'N⋅m': 100, 'ft-lb': 73.8, 'in-lb': 885.1 },
-    { 'N⋅m': 1000, 'ft-lb': 737.6, 'in-lb': 8850.7 },
-    { 'N⋅m': 10000, 'ft-lb': 7375.6, 'in-lb': 88507.4 },
+    { Nm: 1, ft_lb: 0.738, in_lb: 8.85 },
+    { Nm: 10, ft_lb: 7.38, in_lb: 88.5 },
+    { Nm: 100, ft_lb: 73.8, in_lb: 885 },
+    { Nm: 1000, ft_lb: 738, in_lb: 8850 },
+    { Nm: 10000, ft_lb: 7380, in_lb: 88500 },
   ];
 
   useEffect(() => {
@@ -102,12 +102,12 @@ export default function TorqueConverter() {
   };
 
   const quickExamples = [
-    { value: '1', fromUnit: 'ft-lb', toUnit: 'N⋅m', result: '1.36 N⋅m' },
-    { value: '100', fromUnit: 'N⋅m', toUnit: 'ft-lb', result: '73.8 ft-lb' },
-    { value: '1', fromUnit: 'in-lb', toUnit: 'N⋅m', result: '0.113 N⋅m' },
+    { value: '1', fromUnit: 'N⋅m', toUnit: 'ft-lb', result: '0.738 ft-lb' },
+    { value: '100', fromUnit: 'ft-lb', toUnit: 'N⋅m', result: '135.6 N⋅m' },
     { value: '1', fromUnit: 'kgf⋅m', toUnit: 'N⋅m', result: '9.81 N⋅m' },
-    { value: '1', fromUnit: 'kN⋅m', toUnit: 'ft-lb', result: '737.6 ft-lb' },
     { value: '12', fromUnit: 'in-lb', toUnit: 'ft-lb', result: '1 ft-lb' },
+    { value: '1', fromUnit: 'kN⋅m', toUnit: 'ft-lb', result: '738 ft-lb' },
+    { value: '1', fromUnit: 'lbf⋅ft', toUnit: 'N⋅m', result: '1.36 N⋅m' },
   ];
 
   const handleQuickExample = (example: any) => {
@@ -118,185 +118,188 @@ export default function TorqueConverter() {
   };
 
   return (
-    <div className="space-y-6">
-      {/* Main Converter */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-        <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <Settings className="h-5 w-5" />
-            Torque Converter
-          </h2>
-          <p className="text-gray-600 dark:text-gray-400 mt-1">
-            Convert torque measurements between different units with high precision
-          </p>
-        </div>
-        <div className="p-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="space-y-2">
-              <label htmlFor="from-value" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                Torque Value
-              </label>
-              <input
-                id="from-value"
-                type="text"
-                placeholder="e.g., 1"
-                value={fromValue}
-                onChange={(e) => setFromValue(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-              />
+    <div className="space-y-3 mx-auto">
+      <div className="flex flex-col lg:flex-row gap-2">
+        {/* Main Converter */}
+        <div className="card bg-base-100 shadow-xs h-fit">
+          <div className="card-body space-y-4">
+            <div className="flex justify-between items-start gap-4">
+              <h2 className="card-title text-md md:text-xl font-bold text-base-content">
+                <RotateCcw className="h-5 w-5" />
+                Torque Converter
+              </h2>
             </div>
-            <div className="space-y-2">
-              <label htmlFor="from-unit" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                From Unit
-              </label>
-              <select
-                id="from-unit"
-                value={fromUnit}
-                onChange={(e) => setFromUnit(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-              >
-                {torqueUnits.map((unit) => (
-                  <option key={unit.symbol} value={unit.symbol}>
-                    {unit.symbol} - {unit.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="space-y-2">
-              <label htmlFor="to-unit" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                To Unit
-              </label>
-              <select
-                id="to-unit"
-                value={toUnit}
-                onChange={(e) => setToUnit(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-              >
-                {torqueUnits.map((unit) => (
-                  <option key={unit.symbol} value={unit.symbol}>
-                    {unit.symbol} - {unit.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-          
-          <button
-            onClick={convertTorque}
-            className="w-full mt-4 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-          >
-            Convert Torque
-          </button>
-          
-          {result !== null && (
-            <div className="p-4 bg-green-50 dark:bg-green-900/20 rounded-lg mt-4">
-              <div className="text-sm text-green-600 dark:text-green-400 mb-1">Result:</div>
-              <div className="text-2xl font-mono text-green-800 dark:text-green-200">
-                {result.toFixed(4)} {toUnit}
+            <p className="text-sm text-base-content/70">
+              Convert torque measurements between different units with high precision
+            </p>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-medium text-base-content">Torque Value</span>
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g., 1"
+                  value={fromValue}
+                  onChange={(e) => setFromValue(e.target.value)}
+                  className="input input-bordered w-full"
+                />
               </div>
-              <div className="text-sm text-green-600 dark:text-green-400 mt-1">
-                {fromValue} {fromUnit} = {result.toFixed(4)} {toUnit}
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-medium text-base-content">From Unit</span>
+                </label>
+                <select
+                  value={fromUnit}
+                  onChange={(e) => setFromUnit(e.target.value)}
+                  className="select select-bordered w-full"
+                >
+                  {torqueUnits.map((unit) => (
+                    <option key={unit.symbol} value={unit.symbol}>
+                      {unit.symbol} - {unit.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-medium text-base-content">To Unit</span>
+                </label>
+                <select
+                  value={toUnit}
+                  onChange={(e) => setToUnit(e.target.value)}
+                  className="select select-bordered w-full"
+                >
+                  {torqueUnits.map((unit) => (
+                    <option key={unit.symbol} value={unit.symbol}>
+                      {unit.symbol} - {unit.name}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
-          )}
-        </div>
-      </div>
-
-      {/* Quick Examples */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-        <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <Zap className="h-5 w-5" />
-            Quick Examples
-          </h3>
-        </div>
-        <div className="p-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {quickExamples.map((example, index) => (
-              <div
-                key={index}
-                className="p-3 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer"
-                onClick={() => handleQuickExample(example)}
-              >
-                <div className="text-sm text-gray-500 mb-1">
-                  {example.value} {example.fromUnit} → {example.toUnit}
+            
+            <button
+              onClick={convertTorque}
+              className="btn btn-primary w-full"
+            >
+              Convert Torque
+            </button>
+            
+            {result !== null && (
+              <div className="alert alert-success">
+                <div>
+                  <div className="text-sm">Result:</div>
+                  <div className="text-2xl font-mono">
+                    {result.toFixed(4)} {toUnit}
+                  </div>
+                  <div className="text-sm mt-1">
+                    {fromValue} {fromUnit} = {result.toFixed(4)} {toUnit}
+                  </div>
                 </div>
-                <div className="font-mono text-lg font-semibold">{example.result}</div>
               </div>
-            ))}
+            )}
           </div>
         </div>
-      </div>
+        
+        {/* Results Section */}
+        <div className="space-y-3 flex-1">
+          {/* Quick Examples */}
+          <div className="card bg-base-100 shadow-xs">
+            <div className="card-body">
+              <h3 className="card-title text-base">
+                <Zap className="h-5 w-5" />
+                Quick Examples
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {quickExamples.map((example, index) => (
+                  <div
+                    key={index}
+                    className="card bg-base-200 hover:bg-base-300 cursor-pointer transition-colors"
+                    onClick={() => handleQuickExample(example)}
+                  >
+                    <div className="card-body p-4">
+                      <div className="text-sm text-base-content/50 mb-1">
+                        {example.value} {example.fromUnit} → {example.toUnit}
+                      </div>
+                      <div className="font-mono text-lg font-semibold">{example.result}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
 
-      {/* Charts */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-          <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Torque Comparisons</h3>
-            <p className="text-gray-600 dark:text-gray-400 text-sm">Common torque levels in different units</p>
-          </div>
-          <div className="p-6">
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={torqueComparisons}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="source" />
-                <YAxis />
-                <Tooltip formatter={(value) => [value, 'Torque']} />
-                <Bar dataKey="N⋅m" fill="#3b82f6" name="N⋅m" />
-                <Bar dataKey="ft-lb" fill="#10b981" name="ft-lb" />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
+          {/* Charts */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Torque Comparisons</h3>
+                <p className="text-sm text-base-content/70">Common torque levels in different units</p>
+                <div className="h-64">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={torqueComparisons}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="source" />
+                      <YAxis />
+                      <Tooltip formatter={(value) => [value, 'Torque']} />
+                      <Bar dataKey="Nm" fill="#3b82f6" name="N⋅m" />
+                      <Bar dataKey="ft_lb" fill="#10b981" name="ft-lb" />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
 
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-          <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Torque Trends</h3>
-            <p className="text-gray-600 dark:text-gray-400 text-sm">How torque units relate to each other</p>
-          </div>
-          <div className="p-6">
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={torqueTrends}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="N⋅m" />
-                <YAxis />
-                <Tooltip formatter={(value) => [value, 'Torque']} />
-                <Line type="monotone" dataKey="ft-lb" stroke="#10b981" strokeWidth={2} name="ft-lb" />
-                <Line type="monotone" dataKey="in-lb" stroke="#f59e0b" strokeWidth={2} name="in-lb" />
-              </LineChart>
-            </ResponsiveContainer>
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Torque Trends</h3>
+                <p className="text-sm text-base-content/70">How torque units relate to each other</p>
+                <div className="h-64">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={torqueTrends}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="Nm" />
+                      <YAxis />
+                      <Tooltip formatter={(value) => [value, 'Torque']} />
+                      <Line type="monotone" dataKey="ft_lb" stroke="#10b981" strokeWidth={2} name="ft-lb" />
+                      <Line type="monotone" dataKey="in_lb" stroke="#f59e0b" strokeWidth={2} name="in-lb" />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
       {/* Conversion History */}
       {history.length > 0 && (
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-          <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-            <div className="flex items-center justify-between">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+        <div className="card bg-base-100 shadow-xs">
+          <div className="card-body">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="card-title text-base">
                 <History className="h-5 w-5" />
                 Recent Conversions
               </h3>
               <button
                 onClick={clearHistory}
-                className="px-3 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-700"
+                className="btn btn-sm btn-outline"
               >
                 Clear History
               </button>
             </div>
-          </div>
-          <div className="p-6">
             <div className="space-y-2">
               {history.map((entry) => (
-                <div key={entry.id} className="flex items-center justify-between p-3 border rounded-lg">
+                <div key={entry.id} className="flex items-center justify-between p-3 bg-base-200 rounded-lg">
                   <div className="flex items-center gap-3">
-                    <span className="px-2 py-1 text-xs border border-gray-300 dark:border-gray-600 rounded-md">
+                    <span className="badge badge-outline">
                       {entry.fromUnit} → {entry.toUnit}
                     </span>
                     <div>
                       <div className="font-mono">{entry.fromValue} {entry.fromUnit}</div>
-                      <div className="text-sm text-gray-500">
+                      <div className="text-sm text-base-content/50">
                         {entry.timestamp.toLocaleString()}
                       </div>
                     </div>
@@ -312,14 +315,12 @@ export default function TorqueConverter() {
       )}
 
       {/* Unit Information */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-        <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+      <div className="card bg-base-100 shadow-xs">
+        <div className="card-body">
+          <h3 className="card-title text-base">
             <Info className="h-5 w-5" />
             Torque Units Information
           </h3>
-        </div>
-        <div className="p-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <h4 className="font-semibold mb-3">Common Units:</h4>
@@ -328,27 +329,27 @@ export default function TorqueConverter() {
                 <div><strong>ft-lb (Foot-pounds):</strong> Used in US automotive and mechanical applications</div>
                 <div><strong>in-lb (Inch-pounds):</strong> Used for smaller torque measurements</div>
                 <div><strong>kgf⋅m (Kilogram-force meters):</strong> Used in some engineering applications</div>
-                <div><strong>kN⋅m (Kilonewton-meters):</strong> Used for large torque measurements</div>
+                <div><strong>lbf⋅ft (Pound-force feet):</strong> Alternative to ft-lb in some contexts</div>
               </div>
             </div>
             <div>
               <h4 className="font-semibold mb-3">Conversion Factors:</h4>
-              <div className="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+              <div className="space-y-1 text-sm text-base-content/70">
                 <div>• 1 ft-lb = 1.356 N⋅m</div>
                 <div>• 1 in-lb = 0.113 N⋅m</div>
                 <div>• 1 kgf⋅m = 9.807 N⋅m</div>
-                <div>• 1 kN⋅m = 1,000 N⋅m</div>
+                <div>• 1 lbf⋅ft = 1.356 N⋅m</div>
                 <div>• 12 in-lb = 1 ft-lb</div>
               </div>
             </div>
           </div>
-          <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg mt-4">
+          <div className="bg-base-200 p-4 rounded-lg mt-4">
             <h4 className="font-semibold mb-2">Tips:</h4>
-            <ul className="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+            <ul className="space-y-1 text-sm text-base-content/70">
               <li>• Use N⋅m for scientific and engineering calculations</li>
               <li>• ft-lb is common in US automotive and mechanical applications</li>
-              <li>• in-lb is used for smaller torque measurements like electronics</li>
-              <li>• kN⋅m is used for large industrial applications</li>
+              <li>• in-lb is used for smaller fasteners and precision work</li>
+              <li>• kgf⋅m is sometimes used in mechanical engineering</li>
               <li>• The tool automatically handles all conversion factors with high precision</li>
             </ul>
           </div>

@@ -118,185 +118,188 @@ export default function PressureConverter() {
   };
 
   return (
-    <div className="space-y-6">
-      {/* Main Converter */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-        <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <Gauge className="h-5 w-5" />
-            Pressure Converter
-          </h2>
-          <p className="text-gray-600 dark:text-gray-400 mt-1">
-            Convert pressure measurements between different units with high precision
-          </p>
-        </div>
-        <div className="p-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="space-y-2">
-              <label htmlFor="from-value" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                Pressure Value
-              </label>
-              <input
-                id="from-value"
-                type="text"
-                placeholder="e.g., 1"
-                value={fromValue}
-                onChange={(e) => setFromValue(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-              />
+    <div className="space-y-3 mx-auto">
+      <div className="flex flex-col lg:flex-row gap-2">
+        {/* Main Converter */}
+        <div className="card bg-base-100 shadow-xs h-fit">
+          <div className="card-body space-y-4">
+            <div className="flex justify-between items-start gap-4">
+              <h2 className="card-title text-md md:text-xl font-bold text-base-content">
+                <Gauge className="h-5 w-5" />
+                Pressure Converter
+              </h2>
             </div>
-            <div className="space-y-2">
-              <label htmlFor="from-unit" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                From Unit
-              </label>
-              <select
-                id="from-unit"
-                value={fromUnit}
-                onChange={(e) => setFromUnit(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-              >
-                {pressureUnits.map((unit) => (
-                  <option key={unit.symbol} value={unit.symbol}>
-                    {unit.symbol} - {unit.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="space-y-2">
-              <label htmlFor="to-unit" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                To Unit
-              </label>
-              <select
-                id="to-unit"
-                value={toUnit}
-                onChange={(e) => setToUnit(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-              >
-                {pressureUnits.map((unit) => (
-                  <option key={unit.symbol} value={unit.symbol}>
-                    {unit.symbol} - {unit.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-          
-          <button
-            onClick={convertPressure}
-            className="w-full mt-4 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-          >
-            Convert Pressure
-          </button>
-          
-          {result !== null && (
-            <div className="p-4 bg-green-50 dark:bg-green-900/20 rounded-lg mt-4">
-              <div className="text-sm text-green-600 dark:text-green-400 mb-1">Result:</div>
-              <div className="text-2xl font-mono text-green-800 dark:text-green-200">
-                {result.toFixed(4)} {toUnit}
+            <p className="text-sm text-base-content/70">
+              Convert pressure measurements between different units with high precision
+            </p>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-medium text-base-content">Pressure Value</span>
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g., 1"
+                  value={fromValue}
+                  onChange={(e) => setFromValue(e.target.value)}
+                  className="input input-bordered w-full"
+                />
               </div>
-              <div className="text-sm text-green-600 dark:text-green-400 mt-1">
-                {fromValue} {fromUnit} = {result.toFixed(4)} {toUnit}
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-medium text-base-content">From Unit</span>
+                </label>
+                <select
+                  value={fromUnit}
+                  onChange={(e) => setFromUnit(e.target.value)}
+                  className="select select-bordered w-full"
+                >
+                  {pressureUnits.map((unit) => (
+                    <option key={unit.symbol} value={unit.symbol}>
+                      {unit.symbol} - {unit.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-medium text-base-content">To Unit</span>
+                </label>
+                <select
+                  value={toUnit}
+                  onChange={(e) => setToUnit(e.target.value)}
+                  className="select select-bordered w-full"
+                >
+                  {pressureUnits.map((unit) => (
+                    <option key={unit.symbol} value={unit.symbol}>
+                      {unit.symbol} - {unit.name}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
-          )}
-        </div>
-      </div>
-
-      {/* Quick Examples */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-        <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <Zap className="h-5 w-5" />
-            Quick Examples
-          </h3>
-        </div>
-        <div className="p-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {quickExamples.map((example, index) => (
-              <div
-                key={index}
-                className="p-3 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer"
-                onClick={() => handleQuickExample(example)}
-              >
-                <div className="text-sm text-gray-500 mb-1">
-                  {example.value} {example.fromUnit} → {example.toUnit}
+            
+            <button
+              onClick={convertPressure}
+              className="btn btn-primary w-full"
+            >
+              Convert Pressure
+            </button>
+            
+            {result !== null && (
+              <div className="alert alert-success">
+                <div>
+                  <div className="text-sm">Result:</div>
+                  <div className="text-2xl font-mono">
+                    {result.toFixed(4)} {toUnit}
+                  </div>
+                  <div className="text-sm mt-1">
+                    {fromValue} {fromUnit} = {result.toFixed(4)} {toUnit}
+                  </div>
                 </div>
-                <div className="font-mono text-lg font-semibold">{example.result}</div>
               </div>
-            ))}
+            )}
           </div>
         </div>
-      </div>
+        
+        {/* Results Section */}
+        <div className="space-y-3 flex-1">
+          {/* Quick Examples */}
+          <div className="card bg-base-100 shadow-xs">
+            <div className="card-body">
+              <h3 className="card-title text-base">
+                <Zap className="h-5 w-5" />
+                Quick Examples
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {quickExamples.map((example, index) => (
+                  <div
+                    key={index}
+                    className="card bg-base-200 hover:bg-base-300 cursor-pointer transition-colors"
+                    onClick={() => handleQuickExample(example)}
+                  >
+                    <div className="card-body p-4">
+                      <div className="text-sm text-base-content/50 mb-1">
+                        {example.value} {example.fromUnit} → {example.toUnit}
+                      </div>
+                      <div className="font-mono text-lg font-semibold">{example.result}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
 
-      {/* Charts */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-          <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Pressure Comparisons</h3>
-            <p className="text-gray-600 dark:text-gray-400 text-sm">Common pressure levels in different units</p>
-          </div>
-          <div className="p-6">
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={pressureComparisons}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="source" />
-                <YAxis />
-                <Tooltip formatter={(value) => [value, 'Pressure']} />
-                <Bar dataKey="bar" fill="#3b82f6" name="bar" />
-                <Bar dataKey="psi" fill="#10b981" name="psi" />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
+          {/* Charts */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Pressure Comparisons</h3>
+                <p className="text-sm text-base-content/70">Common pressure levels in different units</p>
+                <div className="h-64">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={pressureComparisons}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="source" />
+                      <YAxis />
+                      <Tooltip formatter={(value) => [value, 'Pressure']} />
+                      <Bar dataKey="bar" fill="#3b82f6" name="bar" />
+                      <Bar dataKey="psi" fill="#10b981" name="psi" />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
 
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-          <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Pressure Trends</h3>
-            <p className="text-gray-600 dark:text-gray-400 text-sm">How pressure units relate to each other</p>
-          </div>
-          <div className="p-6">
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={pressureTrends}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="bar" />
-                <YAxis />
-                <Tooltip formatter={(value) => [value, 'Pressure']} />
-                <Line type="monotone" dataKey="psi" stroke="#10b981" strokeWidth={2} name="psi" />
-                <Line type="monotone" dataKey="atm" stroke="#f59e0b" strokeWidth={2} name="atm" />
-              </LineChart>
-            </ResponsiveContainer>
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Pressure Trends</h3>
+                <p className="text-sm text-base-content/70">How pressure units relate to each other</p>
+                <div className="h-64">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={pressureTrends}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="bar" />
+                      <YAxis />
+                      <Tooltip formatter={(value) => [value, 'Pressure']} />
+                      <Line type="monotone" dataKey="psi" stroke="#10b981" strokeWidth={2} name="psi" />
+                      <Line type="monotone" dataKey="atm" stroke="#f59e0b" strokeWidth={2} name="atm" />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
       {/* Conversion History */}
       {history.length > 0 && (
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-          <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-            <div className="flex items-center justify-between">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+        <div className="card bg-base-100 shadow-xs">
+          <div className="card-body">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="card-title text-base">
                 <History className="h-5 w-5" />
                 Recent Conversions
               </h3>
               <button
                 onClick={clearHistory}
-                className="px-3 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-700"
+                className="btn btn-sm btn-outline"
               >
                 Clear History
               </button>
             </div>
-          </div>
-          <div className="p-6">
             <div className="space-y-2">
               {history.map((entry) => (
-                <div key={entry.id} className="flex items-center justify-between p-3 border rounded-lg">
+                <div key={entry.id} className="flex items-center justify-between p-3 bg-base-200 rounded-lg">
                   <div className="flex items-center gap-3">
-                    <span className="px-2 py-1 text-xs border border-gray-300 dark:border-gray-600 rounded-md">
+                    <span className="badge badge-outline">
                       {entry.fromUnit} → {entry.toUnit}
                     </span>
                     <div>
                       <div className="font-mono">{entry.fromValue} {entry.fromUnit}</div>
-                      <div className="text-sm text-gray-500">
+                      <div className="text-sm text-base-content/50">
                         {entry.timestamp.toLocaleString()}
                       </div>
                     </div>
@@ -312,14 +315,12 @@ export default function PressureConverter() {
       )}
 
       {/* Unit Information */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-        <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+      <div className="card bg-base-100 shadow-xs">
+        <div className="card-body">
+          <h3 className="card-title text-base">
             <Info className="h-5 w-5" />
             Pressure Units Information
           </h3>
-        </div>
-        <div className="p-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <h4 className="font-semibold mb-3">Common Units:</h4>
@@ -333,7 +334,7 @@ export default function PressureConverter() {
             </div>
             <div>
               <h4 className="font-semibold mb-3">Conversion Factors:</h4>
-              <div className="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+              <div className="space-y-1 text-sm text-base-content/70">
                 <div>• 1 atm = 101,325 Pa</div>
                 <div>• 1 bar = 100,000 Pa</div>
                 <div>• 1 psi = 6,894.76 Pa</div>
@@ -342,9 +343,9 @@ export default function PressureConverter() {
               </div>
             </div>
           </div>
-          <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg mt-4">
+          <div className="bg-base-200 p-4 rounded-lg mt-4">
             <h4 className="font-semibold mb-2">Tips:</h4>
-            <ul className="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+            <ul className="space-y-1 text-sm text-base-content/70">
               <li>• Use Pa for scientific and engineering calculations</li>
               <li>• PSI is common in US automotive and industrial applications</li>
               <li>• Bar is widely used in European countries</li>

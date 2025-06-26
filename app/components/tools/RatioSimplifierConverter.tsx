@@ -126,180 +126,188 @@ export default function RatioSimplifierConverter() {
   };
 
   return (
-    <div className="space-y-6">
-      {/* Main Converter */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-        <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <Divide className="h-5 w-5" />
-            Ratio Simplifier and Converter
-          </h2>
-          <p className="text-gray-600 dark:text-gray-400 mt-1">
-            Simplify ratios to their lowest terms and convert to decimal and percentage
-          </p>
-        </div>
-        <div className="p-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <label htmlFor="ratio1" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                First Number
-              </label>
-              <input
-                id="ratio1"
-                type="text"
-                placeholder="e.g., 8"
-                value={ratio1}
-                onChange={(e) => setRatio1(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-              />
+    <div className="space-y-3 mx-auto">
+      <div className="flex flex-col lg:flex-row gap-2">
+        {/* Main Converter */}
+        <div className="card bg-base-100 shadow-xs h-fit">
+          <div className="card-body space-y-4">
+            <div className="flex justify-between items-start gap-4">
+              <h2 className="card-title text-md md:text-xl font-bold text-base-content">
+                <Divide className="h-5 w-5" />
+                Ratio Simplifier and Converter
+              </h2>
             </div>
-            <div className="space-y-2">
-              <label htmlFor="ratio2" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                Second Number
-              </label>
-              <input
-                id="ratio2"
-                type="text"
-                placeholder="e.g., 12"
-                value={ratio2}
-                onChange={(e) => setRatio2(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-              />
+            <p className="text-sm text-base-content/70">
+              Simplify ratios to their lowest terms and convert to decimal and percentage
+            </p>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-medium text-base-content">First Number</span>
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g., 8"
+                  value={ratio1}
+                  onChange={(e) => setRatio1(e.target.value)}
+                  className="input input-bordered w-full"
+                />
+              </div>
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-medium text-base-content">Second Number</span>
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g., 12"
+                  value={ratio2}
+                  onChange={(e) => setRatio2(e.target.value)}
+                  className="input input-bordered w-full"
+                />
+              </div>
+            </div>
+            
+            <button
+              onClick={simplifyRatio}
+              className="btn btn-primary w-full"
+            >
+              Simplify Ratio
+            </button>
+            
+            {error && (
+              <div className="alert alert-error">
+                <span>{error}</span>
+              </div>
+            )}
+            
+            {(simplifiedRatio || decimalValue !== null) && !error && (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="alert alert-success">
+                  <div>
+                    <div className="text-sm">Simplified Ratio:</div>
+                    <div className="text-2xl font-mono">
+                      {simplifiedRatio}
+                    </div>
+                  </div>
+                </div>
+                <div className="alert alert-info">
+                  <div>
+                    <div className="text-sm">Decimal Value:</div>
+                    <div className="text-2xl font-mono">
+                      {decimalValue?.toFixed(4)}
+                    </div>
+                  </div>
+                </div>
+                <div className="alert alert-warning">
+                  <div>
+                    <div className="text-sm">Percentage:</div>
+                    <div className="text-2xl font-mono">
+                      {percentage}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+        
+        {/* Results Section */}
+        <div className="space-y-3 flex-1">
+          {/* Quick Examples */}
+          <div className="card bg-base-100 shadow-xs">
+            <div className="card-body">
+              <h3 className="card-title text-base">
+                <Zap className="h-5 w-5" />
+                Quick Examples
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {quickExamples.map((example, index) => (
+                  <div
+                    key={index}
+                    className="card bg-base-200 hover:bg-base-300 cursor-pointer transition-colors"
+                    onClick={() => handleQuickExample(example)}
+                  >
+                    <div className="card-body p-4">
+                      <div className="text-sm text-base-content/50 mb-1">
+                        {example.ratio1}:{example.ratio2}
+                      </div>
+                      <div className="font-mono text-lg font-semibold">{example.result}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-          
-          <button
-            onClick={simplifyRatio}
-            className="w-full mt-4 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-          >
-            Simplify Ratio
-          </button>
-          
-          {error && (
-            <div className="p-4 bg-red-50 dark:bg-red-900/20 rounded-lg mt-4">
-              <div className="text-sm text-red-600 dark:text-red-400">{error}</div>
-            </div>
-          )}
-          
-          {(simplifiedRatio || decimalValue !== null) && !error && (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
-              <div className="p-4 bg-green-50 dark:bg-green-900/20 rounded-lg">
-                <div className="text-sm text-green-600 dark:text-green-400 mb-1">Simplified Ratio:</div>
-                <div className="text-2xl font-mono text-green-800 dark:text-green-200">
-                  {simplifiedRatio}
-                </div>
-              </div>
-              <div className="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                <div className="text-sm text-blue-600 dark:text-blue-400 mb-1">Decimal Value:</div>
-                <div className="text-2xl font-mono text-blue-800 dark:text-blue-200">
-                  {decimalValue?.toFixed(4)}
-                </div>
-              </div>
-              <div className="p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
-                <div className="text-sm text-purple-600 dark:text-purple-400 mb-1">Percentage:</div>
-                <div className="text-2xl font-mono text-purple-800 dark:text-purple-200">
-                  {percentage}
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
 
-      {/* Quick Examples */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-        <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <Zap className="h-5 w-5" />
-            Quick Examples
-          </h3>
-        </div>
-        <div className="p-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {quickExamples.map((example, index) => (
-              <div
-                key={index}
-                className="p-3 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer"
-                onClick={() => handleQuickExample(example)}
-              >
-                <div className="text-sm text-gray-500 mb-1">
-                  {example.ratio1}:{example.ratio2}
+          {/* Charts */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Common Ratios</h3>
+                <p className="text-sm text-base-content/70">Everyday ratios and their simplified forms</p>
+                <div className="h-64">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={commonRatios}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="ratio" />
+                      <YAxis />
+                      <Tooltip formatter={(value) => [value, 'Decimal']} />
+                      <Bar dataKey="decimal" fill="#3b82f6" name="Decimal" />
+                    </BarChart>
+                  </ResponsiveContainer>
                 </div>
-                <div className="font-mono text-lg font-semibold">{example.result}</div>
               </div>
-            ))}
-          </div>
-        </div>
-      </div>
+            </div>
 
-      {/* Charts */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-          <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Common Ratios</h3>
-            <p className="text-gray-600 dark:text-gray-400 text-sm">Everyday ratios and their simplified forms</p>
-          </div>
-          <div className="p-6">
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={commonRatios}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="ratio" />
-                <YAxis />
-                <Tooltip formatter={(value) => [value, 'Decimal']} />
-                <Bar dataKey="decimal" fill="#3b82f6" name="Decimal" />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-          <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Ratio Trends</h3>
-            <p className="text-gray-600 dark:text-gray-400 text-sm">How ratios convert to decimals and percentages</p>
-          </div>
-          <div className="p-6">
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={ratioTrends}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="ratio" />
-                <YAxis />
-                <Tooltip formatter={(value) => [value, 'Value']} />
-                <Line type="monotone" dataKey="decimal" stroke="#3b82f6" strokeWidth={2} name="Decimal" />
-                <Line type="monotone" dataKey="percentage" stroke="#10b981" strokeWidth={2} name="Percentage" />
-              </LineChart>
-            </ResponsiveContainer>
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Ratio Trends</h3>
+                <p className="text-sm text-base-content/70">How ratios convert to decimals and percentages</p>
+                <div className="h-64">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={ratioTrends}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="ratio" />
+                      <YAxis />
+                      <Tooltip formatter={(value) => [value, 'Value']} />
+                      <Line type="monotone" dataKey="decimal" stroke="#3b82f6" strokeWidth={2} name="Decimal" />
+                      <Line type="monotone" dataKey="percentage" stroke="#10b981" strokeWidth={2} name="Percentage" />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
       {/* Conversion History */}
       {history.length > 0 && (
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-          <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-            <div className="flex items-center justify-between">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+        <div className="card bg-base-100 shadow-xs">
+          <div className="card-body">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="card-title text-base">
                 <History className="h-5 w-5" />
                 Recent Conversions
               </h3>
               <button
                 onClick={clearHistory}
-                className="px-3 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-700"
+                className="btn btn-sm btn-outline"
               >
                 Clear History
               </button>
             </div>
-          </div>
-          <div className="p-6">
             <div className="space-y-2">
               {history.map((entry) => (
-                <div key={entry.id} className="flex items-center justify-between p-3 border rounded-lg">
+                <div key={entry.id} className="flex items-center justify-between p-3 bg-base-200 rounded-lg">
                   <div className="flex items-center gap-3">
-                    <span className="px-2 py-1 text-xs border border-gray-300 dark:border-gray-600 rounded-md">
+                    <span className="badge badge-outline">
                       {entry.originalRatio} → {entry.simplifiedRatio}
                     </span>
                     <div>
                       <div className="font-mono">{entry.originalRatio}</div>
-                      <div className="text-sm text-gray-500">
+                      <div className="text-sm text-base-content/50">
                         {entry.timestamp.toLocaleString()}
                       </div>
                     </div>
@@ -308,7 +316,7 @@ export default function RatioSimplifierConverter() {
                     <div className="font-mono font-semibold">
                       {entry.simplifiedRatio}
                     </div>
-                    <div className="text-sm text-gray-500">
+                    <div className="text-sm text-base-content/50">
                       {entry.percentage}
                     </div>
                   </div>
@@ -320,14 +328,12 @@ export default function RatioSimplifierConverter() {
       )}
 
       {/* Information */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-        <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+      <div className="card bg-base-100 shadow-xs">
+        <div className="card-body">
+          <h3 className="card-title text-base">
             <Info className="h-5 w-5" />
             Ratio Converter Information
           </h3>
-        </div>
-        <div className="p-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <h4 className="font-semibold mb-3">How Ratios Work:</h4>
@@ -341,7 +347,7 @@ export default function RatioSimplifierConverter() {
             </div>
             <div>
               <h4 className="font-semibold mb-3">Common Uses:</h4>
-              <div className="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+              <div className="space-y-1 text-sm text-base-content/70">
                 <div>• Aspect ratios in photography and design</div>
                 <div>• Financial ratios and proportions</div>
                 <div>• Recipe scaling and cooking</div>
@@ -350,9 +356,9 @@ export default function RatioSimplifierConverter() {
               </div>
             </div>
           </div>
-          <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg mt-4">
+          <div className="bg-base-200 p-4 rounded-lg mt-4">
             <h4 className="font-semibold mb-2">Tips:</h4>
-            <ul className="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+            <ul className="space-y-1 text-sm text-base-content/70">
               <li>• Ratios are always simplified to their lowest terms</li>
               <li>• The order matters: 2:3 is different from 3:2</li>
               <li>• Use the tool to verify your manual calculations</li>
