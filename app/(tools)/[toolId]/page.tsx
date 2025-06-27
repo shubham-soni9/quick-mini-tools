@@ -189,6 +189,7 @@ import {
   clothingSizeConverterFAQs,
   bodyMeasurementConverterFAQs
 } from '@/app/components/faqs/data';
+import CaloriesBurnedCalculator from '@/app/components/tools/CaloriesBurnedCalculator';
 
 interface Props {
   params: Promise<{
@@ -425,6 +426,8 @@ export default async function ToolPage({ params }: Props) {
         return <WaistToHeightRatioCalculator />;
       case 'waist-to-hip-ratio-calculator':
         return <WaistToHipRatioCalculator />;
+      case 'calories-burned-calculator':
+        return <CaloriesBurnedCalculator />;
       case 'binary-to-decimal-converter':
         return <BinaryDecimalConverter />;
       case 'decimal-to-binary-converter':
