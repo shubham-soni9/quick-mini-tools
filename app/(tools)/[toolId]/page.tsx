@@ -190,6 +190,9 @@ import {
   bodyMeasurementConverterFAQs
 } from '@/app/components/faqs/data';
 import CaloriesBurnedCalculator from '@/app/components/tools/CaloriesBurnedCalculator';
+import DailyCalorieNeedsCalculator from '@/app/components/tools/DailyCalorieNeedsCalculator';
+import TargetHeartRateCalculator from '@/app/components/tools/TargetHeartRateCalculator';
+import MaxHeartRateCalculator from '@/app/components/tools/MaxHeartRateCalculator';
 
 interface Props {
   params: Promise<{
@@ -428,6 +431,12 @@ export default async function ToolPage({ params }: Props) {
         return <WaistToHipRatioCalculator />;
       case 'calories-burned-calculator':
         return <CaloriesBurnedCalculator />;
+      case 'daily-calorie-needs-calculator':
+        return <DailyCalorieNeedsCalculator />;
+      case 'target-heart-rate-calculator':
+        return <TargetHeartRateCalculator />;
+      case 'max-heart-rate-calculator':
+        return <MaxHeartRateCalculator />;
       case 'binary-to-decimal-converter':
         return <BinaryDecimalConverter />;
       case 'decimal-to-binary-converter':
