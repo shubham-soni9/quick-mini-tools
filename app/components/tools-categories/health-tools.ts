@@ -273,14 +273,6 @@ export const healthTools: Tool[] = [
     link: "/ovulation-calculator"
   },
   {
-    id: "menstrual-cycle-tracker",
-    name: "Menstrual Cycle Tracker",
-    description: "Track menstrual periods, ovulation, and related symptoms for cycle awareness.",
-    icon: "📊",
-    category: "health",
-    link: "/menstrual-cycle-tracker"
-  },
-  {
     id: "conception-date-estimator",
     name: "Conception Date Estimator",
     description: "Approximate conception date based on due date and pregnancy timeline.",
@@ -297,56 +289,6 @@ export const healthTools: Tool[] = [
     link: "/baby-growth-percentile-calculator"
   },
   {
-    id: "kick-counter-fetal-movement",
-    name: "Kick Counter",
-    description: "Tap-to-count fetal kicks and monitor baby's movement patterns during pregnancy.",
-    icon: "👶",
-    category: "health",
-    link: "/kick-counter"
-  },
-  {
-    id: "contraction-timer-labor",
-    name: "Contraction Timer",
-    description: "Track duration and frequency of contractions during labor and delivery.",
-    icon: "⏱️",
-    category: "health",
-    link: "/contraction-timer"
-  },
-  {
-    id: "pregnancy-weight-gain-tracker",
-    name: "Pregnancy Weight Gain Tracker",
-    description: "Monitor weight gain throughout pregnancy by trimester with recommended ranges.",
-    icon: "⚖️",
-    category: "health",
-    link: "/pregnancy-weight-gain-tracker"
-  },
-  {
-    id: "child-immunization-schedule-tool",
-    name: "Child Immunization Schedule Tool",
-    description: "Visual guide showing recommended vaccines by age for children's health.",
-    icon: "💉",
-    category: "health",
-    link: "/child-immunization-schedule-tool"
-  },
-
-  // Health Tools - Health Condition Trackers
-  {
-    id: "blood-pressure-log-tool",
-    name: "Blood Pressure Log Tool",
-    description: "Log and visualize blood pressure readings over time for health monitoring.",
-    icon: "🩺",
-    category: "health",
-    link: "/blood-pressure-log-tool"
-  },
-  {
-    id: "blood-sugar-log-tool",
-    name: "Blood Sugar Log Tool",
-    description: "Track fasting and post-meal glucose levels for diabetes management.",
-    icon: "🩸",
-    category: "health",
-    link: "/blood-sugar-log-tool"
-  },
-  {
     id: "cholesterol-ratio-calculator",
     name: "Cholesterol Ratio Calculator",
     description: "Calculate cardiovascular risk using HDL, LDL, and total cholesterol ratios.",
@@ -361,53 +303,5 @@ export const healthTools: Tool[] = [
     icon: "📊",
     category: "health",
     link: "/hba1c-to-average-glucose-converter"
-  },
-  {
-    id: "migraine-diary-tracker",
-    name: "Migraine Diary",
-    description: "Track migraine frequency, duration, triggers, and symptoms for pattern analysis.",
-    icon: "😵",
-    category: "health",
-    link: "/migraine-diary"
-  },
-  {
-    id: "medication-reminder-timer",
-    name: "Medication Reminder Timer",
-    description: "Set countdown timers and alerts for medication doses and schedules.",
-    icon: "💊",
-    category: "health",
-    link: "/medication-reminder-timer"
-  },
-  {
-    id: "pain-scale-tracker",
-    name: "Pain Scale Tracker",
-    description: "Log pain levels using 1-10 scale for chronic pain management and tracking.",
-    icon: "😣",
-    category: "health",
-    link: "/pain-scale-tracker"
-  },
-  {
-    id: "body-temperature-tracker",
-    name: "Body Temperature Tracker",
-    description: "Enter and view daily body temperature readings for health monitoring.",
-    icon: "🌡️",
-    category: "health",
-    link: "/body-temperature-tracker"
-  },
-  {
-    id: "symptom-checker-journal",
-    name: "Symptom Checker Journal",
-    description: "Log and review common symptoms for health tracking and medical consultations.",
-    icon: "📝",
-    category: "health",
-    link: "/symptom-checker-journal"
-  },
-  {
-    id: "health-risk-assessment-quiz",
-    name: "Health Risk Assessment Quiz",
-    description: "General lifestyle and health condition questionnaire with scoring and recommendations.",
-    icon: "🔍",
-    category: "health",
-    link: "/health-risk-assessment-quiz"
   }
 ]; 
