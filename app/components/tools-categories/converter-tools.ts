@@ -156,14 +156,6 @@ export const converterTools: Tool[] = [
     category: "converter",
     link: "/voltage-converter"
   },
-  {
-    id: "current-converter-amperes-milliamps",
-    name: "Current Converter",
-    description: "Convert current units including Amperes, milliamps, and other current measurements.",
-    icon: "⚡",
-    category: "converter",
-    link: "/current-converter"
-  },
 
   // Converter Tools - Math & Geometry Tools
   {

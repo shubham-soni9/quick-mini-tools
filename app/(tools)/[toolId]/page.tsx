@@ -74,6 +74,10 @@ import BandwidthSpeedTest from '@/app/components/tools/BandwidthSpeedTest';
 import CookieInspector from '@/app/components/tools/CookieInspector';
 import BMICalculator from '@/app/components/tools/BMICalculator';
 import BMRCalculator from '@/app/components/tools/BMRCalculator';
+import BodyFatPercentageCalculator from '@/app/components/tools/BodyFatPercentageCalculator';
+import IdealBodyWeightCalculator from '@/app/components/tools/IdealBodyWeightCalculator';
+import WaistToHeightRatioCalculator from '@/app/components/tools/WaistToHeightRatioCalculator';
+import WaistToHipRatioCalculator from '@/app/components/tools/WaistToHipRatioCalculator';
 import BinaryDecimalConverter from '@/app/components/tools/BinaryToDecimal';
 import DecimalToBinaryConverter from '@/app/components/tools/DecimalToBinary';
 import HexDecimalConverter from '@/app/components/tools/HexDecimalConverter';
@@ -413,6 +417,14 @@ export default async function ToolPage({ params }: Props) {
         return <BMICalculator />;
       case 'bmr-calculator-basal-metabolic-rate':
         return <BMRCalculator />;
+      case 'body-fat-percentage-calculator':
+        return <BodyFatPercentageCalculator />;
+      case 'ideal-body-weight-calculator':
+        return <IdealBodyWeightCalculator />;
+      case 'waist-to-height-ratio-calculator':
+        return <WaistToHeightRatioCalculator />;
+      case 'waist-to-hip-ratio-calculator':
+        return <WaistToHipRatioCalculator />;
       case 'binary-to-decimal-converter':
         return <BinaryDecimalConverter />;
       case 'decimal-to-binary-converter':
