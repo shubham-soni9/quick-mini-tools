@@ -193,6 +193,9 @@ import CaloriesBurnedCalculator from '@/app/components/tools/CaloriesBurnedCalcu
 import DailyCalorieNeedsCalculator from '@/app/components/tools/DailyCalorieNeedsCalculator';
 import TargetHeartRateCalculator from '@/app/components/tools/TargetHeartRateCalculator';
 import MaxHeartRateCalculator from '@/app/components/tools/MaxHeartRateCalculator';
+import MacroCalculator from '@/app/components/tools/MacroCalculator';
+import WaterIntakeCalculator from '@/app/components/tools/WaterIntakeCalculator';
+import KetoMacroCalculator from '@/app/components/tools/KetoMacroCalculator';
 
 interface Props {
   params: Promise<{
@@ -437,6 +440,12 @@ export default async function ToolPage({ params }: Props) {
         return <TargetHeartRateCalculator />;
       case 'max-heart-rate-calculator':
         return <MaxHeartRateCalculator />;
+      case 'macro-calculator-protein-carbs-fat':
+        return <MacroCalculator />;
+      case 'water-intake-calculator-daily':
+        return <WaterIntakeCalculator />;
+      case 'keto-macro-calculator':
+        return <KetoMacroCalculator />;
       case 'binary-to-decimal-converter':
         return <BinaryDecimalConverter />;
       case 'decimal-to-binary-converter':
