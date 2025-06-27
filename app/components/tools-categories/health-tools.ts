@@ -101,14 +101,6 @@ export const healthTools: Tool[] = [
     link: "/water-intake-calculator"
   },
   {
-    id: "intermittent-fasting-timer",
-    name: "Intermittent Fasting Timer",
-    description: "Track fasting and eating windows with visual timer for various intermittent fasting protocols.",
-    icon: "⏰",
-    category: "health",
-    link: "/intermittent-fasting-timer"
-  },
-  {
     id: "keto-macro-calculator",
     name: "Keto Macro Calculator",
     description: "Calculate macronutrient ratios for ketogenic diet with fat, protein, and carb targets.",
@@ -175,28 +167,12 @@ export const healthTools: Tool[] = [
     link: "/sleep-cycle-calculator"
   },
   {
-    id: "sleep-debt-tracker",
-    name: "Sleep Debt Tracker",
-    description: "Track cumulative sleep shortage or surplus over time for better sleep management.",
-    icon: "📊",
-    category: "health",
-    link: "/sleep-debt-tracker"
-  },
-  {
     id: "stress-level-self-assessment",
     name: "Stress Level Self-Assessment Tool",
     description: "Questionnaire-based tool to assess stress levels and identify stress triggers.",
     icon: "😰",
     category: "health",
     link: "/stress-level-self-assessment"
-  },
-  {
-    id: "mood-tracker-daily",
-    name: "Mood Tracker",
-    description: "Simple interface to log and track daily mood states and emotional patterns.",
-    icon: "😊",
-    category: "health",
-    link: "/mood-tracker"
   },
   {
     id: "caffeine-intake-calculator",
@@ -221,30 +197,6 @@ export const healthTools: Tool[] = [
     icon: "🍷",
     category: "health",
     link: "/alcohol-unit-calculator"
-  },
-  {
-    id: "screen-time-tracker",
-    name: "Screen Time Tracker",
-    description: "Track daily screen usage and encourage healthy digital habits and breaks.",
-    icon: "📱",
-    category: "health",
-    link: "/screen-time-tracker"
-  },
-  {
-    id: "digital-detox-timer",
-    name: "Digital Detox Timer",
-    description: "Timer tool for reducing phone and computer usage during digital detox sessions.",
-    icon: "🌿",
-    category: "health",
-    link: "/digital-detox-timer"
-  },
-  {
-    id: "work-break-reminder",
-    name: "Work Break Reminder",
-    description: "JavaScript-based reminder system for taking regular breaks during long work hours.",
-    icon: "⏸️",
-    category: "health",
-    link: "/work-break-reminder"
   },
 
   // Health Tools - Pregnancy & Baby
