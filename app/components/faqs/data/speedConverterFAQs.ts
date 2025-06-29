@@ -58,5 +58,25 @@ export const speedConverterFAQs = [
   {
     question: "What are some speed conversion shortcuts?",
     answer: "Quick approximations: km/h to mph: multiply by 0.6 (rough), mph to km/h: multiply by 1.6 (rough), m/s to km/h: multiply by 4 (rough). For precise calculations, always use the exact conversion factors."
+  },
+  {
+    question: "What are the historical origins of speed units?",
+    answer: "Miles per hour: Based on Roman mile (1000 paces). Kilometers per hour: Metric system unit (1000 meters). Knots: Maritime navigation, based on nautical mile (1 minute of latitude). Meters per second: Scientific unit from metric system."
+  },
+  {
+    question: "How do speed conversions work in different contexts?",
+    answer: "Context affects unit choice: Aviation uses knots, automotive uses mph/km/h, athletics uses pace, physics uses m/s, maritime uses knots. Converting between units is essential for international communication and comparing data from different sources."
+  },
+  {
+    question: "What are relativistic speeds and how do they affect conversion?",
+    answer: "At speeds approaching the speed of light, Einstein's theory of relativity applies. Time dilation and length contraction occur, making traditional speed conversions inaccurate. For everyday speeds (much less than light speed), classical conversions work perfectly."
+  },
+  {
+    question: "How do I convert speed for different altitudes and conditions?",
+    answer: "Speed of sound varies with altitude, temperature, and humidity. At higher altitudes, Mach 1 is slower. For precise aviation calculations, use standard atmosphere tables. For everyday use, sea-level values are sufficient."
+  },
+  {
+    question: "What are the practical applications of speed conversion?",
+    answer: "Applications include: international travel planning, vehicle specifications, sports performance analysis, weather forecasting, aviation and maritime navigation, scientific research, engineering calculations, and educational purposes."
   }
 ]; 

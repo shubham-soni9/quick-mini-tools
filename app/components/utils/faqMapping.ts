@@ -40,6 +40,7 @@ import {
   torqueConverterFAQs,
   voltageConverterFAQs,
   currentConverterFAQs,
+  ratioSimplifierConverterFAQs,
   // New converter tool FAQs
   calendarWeekConverterFAQs,
   timezoneOffsetConverterFAQs,
@@ -109,6 +110,7 @@ export const toolFaqData: Record<string, any[]> = {
   'length-distance-converter-m-cm-inch-feet-km-miles': lengthDistanceConverterFAQs,
   'fraction-to-decimal-converter': fractionToDecimalConverterFAQs,
   'percentage-calculator': percentageCalculatorFAQs,
+  'ratio-simplifier-converter': ratioSimplifierConverterFAQs,
   'speed-converter-kmh-mph-ms-knots': speedConverterFAQs,
   'area-converter-sqm-sqft-acre-hectare': areaConverterFAQs,
   // New converter tool FAQs

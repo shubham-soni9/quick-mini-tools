@@ -40,7 +40,7 @@ export const converterTools: Tool[] = [
     description: "Convert between Roman numerals and Arabic numbers with validation.",
     icon: "📜",
     category: "converter",
-    ready: false
+    ready: true
   },
   {
     id: "fraction-to-decimal-converter",

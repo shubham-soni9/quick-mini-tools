@@ -41,6 +41,7 @@ export { frequencyConverterFAQs } from './frequencyConverterFAQs';
 export { torqueConverterFAQs } from './torqueConverterFAQs';
 export { voltageConverterFAQs } from './voltageConverterFAQs';
 export { currentConverterFAQs } from './currentConverterFAQs';
+export { ratioSimplifierConverterFAQs } from './ratioSimplifierConverterFAQs';
 // New converter tool FAQs
 export { calendarWeekConverterFAQs } from './calendarWeekConverterFAQs';
 export { timezoneOffsetConverterFAQs } from './timezoneOffsetConverterFAQs';

@@ -58,5 +58,25 @@ export const temperatureConverterFAQs = [
   {
     question: "What are some common temperature conversion shortcuts?",
     answer: "Quick approximations: °C to °F: double and add 30 (approximate), °F to °C: subtract 30 and halve (approximate). For exact conversions, always use the proper formulas. These shortcuts are only rough estimates."
+  },
+  {
+    question: "What are the historical origins of temperature scales?",
+    answer: "Celsius (1742): Created by Anders Celsius using water's freezing/boiling points. Fahrenheit (1724): Created by Daniel Fahrenheit using brine solution and human body temperature. Kelvin (1848): Created by Lord Kelvin based on absolute zero and thermodynamic principles."
+  },
+  {
+    question: "How do temperature conversions work in cooking and baking?",
+    answer: "Cooking temperatures often need conversion between Celsius and Fahrenheit. Common conversions: 180°C = 350°F (baking), 200°C = 400°F (roasting), 220°C = 425°F (high-heat cooking). Precision is important for recipe success."
+  },
+  {
+    question: "What are Rankine and Réaumur temperature scales?",
+    answer: "Rankine (°R): Absolute temperature scale using Fahrenheit degrees, where 0°R = absolute zero. Réaumur (°Ré): Uses water's freezing point (0°Ré) and boiling point (80°Ré). These scales are rarely used today but have historical significance."
+  },
+  {
+    question: "How do temperature conversions affect scientific calculations?",
+    answer: "In scientific work, Kelvin is preferred for calculations involving gas laws, thermodynamics, and absolute temperature. Celsius is used for most other scientific measurements. Converting between scales is essential for comparing data from different sources."
+  },
+  {
+    question: "What are the practical applications of temperature conversion?",
+    answer: "Applications include: weather forecasting, cooking and food safety, scientific research, industrial processes, HVAC systems, medical applications, international travel, and educational purposes. Accurate temperature conversion is crucial in many fields."
   }
 ]; 

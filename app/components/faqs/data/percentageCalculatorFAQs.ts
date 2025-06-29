@@ -58,5 +58,25 @@ export const percentageCalculatorFAQs = [
   {
     question: "How do I calculate weighted percentages?",
     answer: "For weighted percentages, multiply each value by its weight, sum the products, then divide by the sum of weights. Formula: Σ(Value × Weight) ÷ Σ(Weights). Example: If 80% of grade is worth 0.8 and 20% is worth 0.2: (80×0.8 + 20×0.2) ÷ (0.8+0.2) = 68%."
+  },
+  {
+    question: "How do I calculate percentage change over multiple periods?",
+    answer: "For multiple periods, use the compound growth formula: Final = Initial × (1 + r₁) × (1 + r₂) × ... × (1 + rₙ) where r is the percentage change as a decimal. For average annual growth: use geometric mean or compound annual growth rate (CAGR)."
+  },
+  {
+    question: "What is the difference between simple and compound interest percentages?",
+    answer: "Simple interest: Interest = Principal × Rate × Time. Compound interest: Amount = Principal × (1 + Rate)^Time. Compound interest grows faster because you earn interest on previously earned interest. The percentage rate is the same, but the total interest differs significantly over time."
+  },
+  {
+    question: "How do I calculate percentage of completion or progress?",
+    answer: "Percentage of completion = (Completed Work ÷ Total Work) × 100. For project management: (Tasks Completed ÷ Total Tasks) × 100. For time-based progress: (Time Elapsed ÷ Total Time) × 100. Always ensure the units are consistent."
+  },
+  {
+    question: "What are percentage-based probability calculations?",
+    answer: "Probability percentages represent likelihood from 0% (impossible) to 100% (certain). To convert probability to percentage: multiply by 100. To convert percentage to probability: divide by 100. Example: 0.25 probability = 25% chance."
+  },
+  {
+    question: "How do I handle percentage calculations with negative numbers?",
+    answer: "Negative percentages work the same way as positive ones. -20% of 100 = -20. Percentage change can be negative (decrease). Be careful with signs: a 20% decrease from 100 = 80, but -20% of 100 = -20. Context determines the interpretation."
   }
 ]; 

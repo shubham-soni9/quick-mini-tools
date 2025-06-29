@@ -58,5 +58,25 @@ export const fractionToDecimalConverterFAQs = [
   {
     question: "Can I convert percentages to fractions using this tool?",
     answer: "Yes! First convert percentage to decimal (divide by 100), then use the decimal to fraction conversion. For example, 75% = 0.75 = 75/100 = 3/4."
+  },
+  {
+    question: "How do I handle complex fractions (fractions within fractions)?",
+    answer: "For complex fractions like (3/4)/(1/2), first convert both numerator and denominator to decimals: 0.75/0.5 = 1.5. Alternatively, use the rule: (a/b)/(c/d) = (a×d)/(b×c) = (3×2)/(4×1) = 6/4 = 1.5."
+  },
+  {
+    question: "What are unit fractions and how do they convert?",
+    answer: "Unit fractions have numerator 1 (like 1/2, 1/3, 1/4). They convert to decimals by dividing 1 by the denominator. Unit fractions often result in repeating decimals when the denominator has prime factors other than 2 and 5."
+  },
+  {
+    question: "How do I convert fractions with irrational denominators?",
+    answer: "Fractions with irrational denominators (like 1/√2) require special handling. Convert the irrational number to decimal first, then divide. For example, 1/√2 ≈ 1/1.414 ≈ 0.707. These often result in irrational decimals."
+  },
+  {
+    question: "What are the applications in computer programming?",
+    answer: "In programming, fraction-to-decimal conversion is used for: floating-point arithmetic, financial calculations, scientific computing, game development (ratios, probabilities), data analysis, and when interfacing with systems that require decimal input."
+  },
+  {
+    question: "How do I handle precision issues in fraction conversions?",
+    answer: "Precision issues arise with repeating decimals and very large numbers. Use appropriate rounding (usually 4-6 decimal places for most applications), and be aware that some fractions cannot be represented exactly in binary floating-point systems."
   }
 ]; 
