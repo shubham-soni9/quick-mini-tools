@@ -3,20 +3,12 @@ import { Tool } from '../constants';
 export const converterTools: Tool[] = [
   // Converter Tools - Numerical & System Converters
   {
-    id: "binary-to-decimal-converter",
-    name: "Binary to Decimal Converter",
+    id: "binary-decimal-converter",
+    name: "Binary Decimal Converter",
     description: "Convert binary numbers to decimal format with step-by-step calculation process.",
     icon: "🔢",
     category: "converter",
-    ready: false
-  },
-  {
-    id: "decimal-to-binary-converter",
-    name: "Decimal to Binary Converter",
-    description: "Convert decimal numbers to binary format with detailed conversion steps.",
-    icon: "🔢",
-    category: "converter",
-    ready: false
+    ready: true
   },
   {
     id: "hex-to-decimal-converter",

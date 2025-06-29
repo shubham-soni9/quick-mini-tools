@@ -79,7 +79,6 @@ import IdealBodyWeightCalculator from '@/app/components/tools/IdealBodyWeightCal
 import WaistToHeightRatioCalculator from '@/app/components/tools/WaistToHeightRatioCalculator';
 import WaistToHipRatioCalculator from '@/app/components/tools/WaistToHipRatioCalculator';
 import BinaryDecimalConverter from '@/app/components/tools/BinaryToDecimal';
-import DecimalToBinaryConverter from '@/app/components/tools/DecimalToBinary';
 import HexDecimalConverter from '@/app/components/tools/HexDecimalConverter';
 import DecimalToHexConverter from '@/app/components/tools/DecimalHexConverter';
 import OctalConverter from '@/app/components/tools/OctalConverter';
@@ -466,10 +465,8 @@ export default async function ToolPage({ params }: Props) {
         return <WaterIntakeCalculator />;
       case 'keto-macro-calculator':
         return <KetoMacroCalculator />;
-      case 'binary-to-decimal-converter':
+      case 'binary-decimal-converter':
         return <BinaryDecimalConverter />;
-      case 'decimal-to-binary-converter':
-        return <DecimalToBinaryConverter />;
       case 'hex-to-decimal-converter':
         return <HexDecimalConverter />;
       case 'decimal-to-hex-converter':
