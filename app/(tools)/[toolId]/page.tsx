@@ -187,7 +187,14 @@ import {
   shoeSizeConverterFAQs,
   ringSizeConverterFAQs,
   clothingSizeConverterFAQs,
-  bodyMeasurementConverterFAQs
+  bodyMeasurementConverterFAQs,
+  // New health tool FAQs
+  cholesterolRatioCalculatorFAQs,
+  hba1cToAverageGlucoseConverterFAQs,
+  babyGrowthPercentileCalculatorFAQs,
+  ovulationCalculatorFAQs,
+  pregnancyWeekCalculatorFAQs,
+  conceptionDateEstimatorFAQs
 } from '@/app/components/faqs/data';
 import CaloriesBurnedCalculator from '@/app/components/tools/CaloriesBurnedCalculator';
 import DailyCalorieNeedsCalculator from '@/app/components/tools/DailyCalorieNeedsCalculator';
@@ -196,6 +203,13 @@ import MaxHeartRateCalculator from '@/app/components/tools/MaxHeartRateCalculato
 import MacroCalculator from '@/app/components/tools/MacroCalculator';
 import WaterIntakeCalculator from '@/app/components/tools/WaterIntakeCalculator';
 import KetoMacroCalculator from '@/app/components/tools/KetoMacroCalculator';
+// New health tools
+import CholesterolRatioCalculator from '@/app/components/tools/CholesterolRatioCalculator';
+import HbA1cToAverageGlucoseConverter from '@/app/components/tools/HbA1cToAverageGlucoseConverter';
+import BabyGrowthPercentileCalculator from '@/app/components/tools/BabyGrowthPercentileCalculator';
+import OvulationCalculator from '@/app/components/tools/OvulationCalculator';
+import PregnancyWeekCalculator from '@/app/components/tools/PregnancyWeekCalculator';
+import ConceptionDateEstimator from '@/app/components/tools/ConceptionDateEstimator';
 
 interface Props {
   params: Promise<{
@@ -552,6 +566,19 @@ export default async function ToolPage({ params }: Props) {
         return <ClothingSizeConverter />;
       case 'body-measurement-converter-inches-cm':
         return <BodyMeasurementConverter />;
+      // New health tools
+      case 'cholesterol-ratio-calculator':
+        return <CholesterolRatioCalculator />;
+      case 'hba1c-to-average-glucose-converter':
+        return <HbA1cToAverageGlucoseConverter />;
+      case 'baby-growth-percentile-calculator':
+        return <BabyGrowthPercentileCalculator />;
+      case 'ovulation-calculator':
+        return <OvulationCalculator />;
+      case 'pregnancy-week-calculator':
+        return <PregnancyWeekCalculator />;
+      case 'conception-date-estimator':
+        return <ConceptionDateEstimator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
@@ -642,6 +669,13 @@ export default async function ToolPage({ params }: Props) {
     'ring-size-converter-us-uk-eu': ringSizeConverterFAQs,
     'clothing-size-converter': clothingSizeConverterFAQs,
     'body-measurement-converter-inches-cm': bodyMeasurementConverterFAQs,
+    // New health tool FAQs
+    'cholesterol-ratio-calculator': cholesterolRatioCalculatorFAQs,
+    'hba1c-to-average-glucose-converter': hba1cToAverageGlucoseConverterFAQs,
+    'baby-growth-percentile-calculator': babyGrowthPercentileCalculatorFAQs,
+    'ovulation-calculator': ovulationCalculatorFAQs,
+    'pregnancy-week-calculator': pregnancyWeekCalculatorFAQs,
+    'conception-date-estimator': conceptionDateEstimatorFAQs,
     // Add more mappings as you add more FAQ data
   };
 

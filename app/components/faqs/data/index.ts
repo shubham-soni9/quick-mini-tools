@@ -52,4 +52,11 @@ export { emiAffordabilityCalculatorFAQs } from './emiAffordabilityCalculatorFAQs
 export { shoeSizeConverterFAQs } from './shoeSizeConverterFAQs';
 export { ringSizeConverterFAQs } from './ringSizeConverterFAQs';
 export { clothingSizeConverterFAQs } from './clothingSizeConverterFAQs';
-export { bodyMeasurementConverterFAQs } from './bodyMeasurementConverterFAQs'; 
+export { bodyMeasurementConverterFAQs } from './bodyMeasurementConverterFAQs';
+// New health tool FAQs
+export { cholesterolRatioCalculatorFAQs } from './cholesterolRatioCalculatorFAQs';
+export { hba1cToAverageGlucoseConverterFAQs } from './hba1cToAverageGlucoseConverterFAQs';
+export { babyGrowthPercentileCalculatorFAQs } from './babyGrowthPercentileCalculatorFAQs';
+export { ovulationCalculatorFAQs } from './ovulationCalculatorFAQs';
+export { pregnancyWeekCalculatorFAQs } from './pregnancyWeekCalculatorFAQs';
+export { conceptionDateEstimatorFAQs } from './conceptionDateEstimatorFAQs'; 
