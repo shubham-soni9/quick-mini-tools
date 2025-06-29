@@ -377,45 +377,6 @@ export default function PersonalLoanCalculator() {
         {/* Input Section - Left Side */}
         <div className="card bg-base-100 shadow-xs h-fit">
           <div className="card-body space-y-4">
-            {/* Header with title and buttons on same row */}
-            <div className="flex justify-between items-start gap-4">
-              <div className="flex items-center gap-2">
-            
-                <h2 className="card-title text-md md:text-xl font-bold text-base-content">
-                  Personal Loan Calculator
-                </h2>
-              </div>
-              <div className="flex flex-wrap gap-1 sm:gap-2 min-w-0 flex-shrink-0">
-                <button
-                  onClick={() => copyToClipboard(
-                    `Loan Amount: ₹${loanDetails.principal.toLocaleString()}\nEMI: ₹${loanDetails.emi.toLocaleString()}\nTotal Interest: ₹${loanDetails.totalInterest.toLocaleString()}\nTotal Amount: ₹${loanDetails.totalAmount.toLocaleString()}`,
-                    'summary'
-                  )}
-                  disabled={loanDetails.emi === 0}
-                  className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                  </svg>
-                  <span className="hidden sm:inline">Copy Summary</span>
-                </button>
-                <button
-                  onClick={clearAll}
-                  className="btn btn-outline btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                  </svg>
-                  <span className="hidden sm:inline">Clear</span>
-                </button>
-              </div>
-            </div>
-            
-            {/* Description below title and buttons */}
-            <p className="text-sm text-base-content/70">
-              Calculate EMIs, interest, and repayment schedule for personal loans
-            </p>
-
             {/* Loan Amount and Interest Rate - Side by side on larger screens */}
             <div className="flex flex-col lg:flex-row gap-4">
               {/* Loan Amount - Takes more space on large screens */}
@@ -505,6 +466,32 @@ export default function PersonalLoanCalculator() {
                   Loan repayment period in years or months
                 </span>
               </div>
+            </div>
+
+            {/* Action buttons - positioned above Advanced Options */}
+            <div className="flex justify-end gap-2">
+              <button
+                onClick={() => copyToClipboard(
+                  `Loan Amount: ₹${loanDetails.principal.toLocaleString()}\nEMI: ₹${loanDetails.emi.toLocaleString()}\nTotal Interest: ₹${loanDetails.totalInterest.toLocaleString()}\nTotal Amount: ₹${loanDetails.totalAmount.toLocaleString()}`,
+                  'summary'
+                )}
+                disabled={loanDetails.emi === 0}
+                className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy Summary</span>
+              </button>
+              <button
+                onClick={clearAll}
+                className="btn btn-outline btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <span className="hidden sm:inline">Clear</span>
+              </button>
             </div>
 
             {/* Advanced Options */}
