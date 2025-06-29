@@ -64,7 +64,7 @@ export const networkTools: Tool[] = [
     description: "Resolve canonical name records and trace CNAME chains for domain aliases.",
     icon: "🔗",
     category: "network",
-    ready: false
+    ready: true
   },
   {
     id: "ip-to-hostname-lookup-reverse",
