@@ -32,7 +32,7 @@ export const converterTools: Tool[] = [
     description: "Convert numbers between any base from 2 to 36 with comprehensive base conversion.",
     icon: "🔢",
     category: "converter",
-    ready: false
+    ready: true
   },
   {
     id: "roman-numeral-converter",

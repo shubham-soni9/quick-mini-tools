@@ -50,5 +50,33 @@ export const numberBaseConverterFAQs = [
   {
     question: "How do I use this for programming?",
     answer: "This converter is useful for debugging, understanding memory addresses, working with color codes, analyzing binary data, and learning number systems. It's particularly helpful when working with low-level programming, embedded systems, or when you need to understand how data is represented in different bases."
+  },
+  {
+    question: "What are the advantages of different number bases?",
+    answer: "Binary (base 2): Direct representation of computer data, fundamental to digital electronics. Octal (base 8): Compact representation of 3-bit groups, useful for Unix permissions. Decimal (base 10): Human-readable, standard for everyday use. Hexadecimal (base 16): Compact representation of 4-bit groups, widely used in programming. Higher bases (32, 36): Efficient for encoding large numbers in limited character sets."
+  },
+  {
+    question: "How do I convert between non-decimal bases directly?",
+    answer: "To convert between non-decimal bases directly, first convert to decimal as an intermediate step, then convert to the target base. For example, to convert binary 1101 to hexadecimal: 1101 (binary) = 13 (decimal) = D (hex). This two-step process ensures accuracy and is the standard method used by most converters."
+  },
+  {
+    question: "What are common errors when working with different bases?",
+    answer: "Common errors include: using invalid characters for a base (e.g., using 8 or 9 in octal), forgetting that letters are case-insensitive in hex (A-F or a-f), confusing base prefixes (0x for hex, 0b for binary), and misinterpreting the position values when converting manually."
+  },
+  {
+    question: "How do I validate input for different bases?",
+    answer: "To validate input for a base, check that all characters are valid for that base. For base N, valid characters are the first N characters from the sequence 0-9, A-Z. You can use regular expressions like /^[0-7]+$/ for octal or /^[0-9A-Fa-f]+$/ for hexadecimal."
+  },
+  {
+    question: "What are the practical applications of base conversion?",
+    answer: "Practical applications include: computer programming and debugging, digital electronics design, cryptography and security, data compression and encoding, network protocol analysis, color representation in graphics, memory address analysis, and educational purposes for understanding number systems."
+  },
+  {
+    question: "How do I handle very large numbers in different bases?",
+    answer: "For very large numbers, use programming libraries that support arbitrary-precision arithmetic. JavaScript's built-in methods have limitations (typically 2^53 - 1). For larger numbers, consider using BigInt or specialized libraries. The converter will show an error if the number exceeds JavaScript's precision limits."
+  },
+  {
+    question: "What is the relationship between number bases and information theory?",
+    answer: "Number bases relate to information theory through the concept of information density. Higher bases can represent more information per digit, but require more symbols. Base 2 (binary) is fundamental to information theory as it represents the basic unit of information (bit). The choice of base affects data representation efficiency and human readability."
   }
 ]; 

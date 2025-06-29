@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { getToolById } from "../tools-categories";
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line } from 'recharts';
 
 interface ConversionHistory {
   fromValue: string;
@@ -150,12 +150,24 @@ const NumberBaseConverter: React.FC = () => {
   };
 
   // Chart data for base conversion visualization
-  const chartData = commonBases.map(base => ({
-    base: base.value,
-    name: base.name,
-    maxValue: Math.pow(base.value, 3) - 1,
-    efficiency: Math.log2(base.value)
-  }));
+  const chartData = [
+    { base: 2, name: 'Binary', maxDigits: 8, example: '1101', decimal: 13, commonUse: 'Computer data' },
+    { base: 8, name: 'Octal', maxDigits: 3, example: '15', decimal: 13, commonUse: 'Unix permissions' },
+    { base: 10, name: 'Decimal', maxDigits: 2, example: '13', decimal: 13, commonUse: 'Everyday numbers' },
+    { base: 16, name: 'Hexadecimal', maxDigits: 2, example: 'D', decimal: 13, commonUse: 'Programming' },
+    { base: 32, name: 'Base 32', maxDigits: 1, example: 'D', decimal: 13, commonUse: 'Encoding' },
+    { base: 36, name: 'Base 36', maxDigits: 1, example: 'D', decimal: 13, commonUse: 'URL encoding' }
+  ];
+
+  // Base comparison data
+  const baseComparison = [
+    { base: 2, name: 'Binary', digits: '0-1', bitsPerDigit: 1, compactness: 1, readability: 1 },
+    { base: 8, name: 'Octal', digits: '0-7', bitsPerDigit: 3, compactness: 3, readability: 4 },
+    { base: 10, name: 'Decimal', digits: '0-9', bitsPerDigit: 3.32, compactness: 3.32, readability: 5 },
+    { base: 16, name: 'Hexadecimal', digits: '0-9, A-F', bitsPerDigit: 4, compactness: 4, readability: 4 },
+    { base: 32, name: 'Base 32', digits: '0-9, A-V', bitsPerDigit: 5, compactness: 5, readability: 3 },
+    { base: 36, name: 'Base 36', digits: '0-9, A-Z', bitsPerDigit: 5.17, compactness: 5.17, readability: 2 }
+  ];
 
   const tool = getToolById("number-base-converter");
 
@@ -286,31 +298,159 @@ const NumberBaseConverter: React.FC = () => {
         
         {/* Results Section */}
         <div className="space-y-3 flex-1">
-          {/* Chart */}
+          {/* Base Comparison Table */}
           <div className="card bg-base-100 shadow-xs">
             <div className="card-body">
-              <h3 className="card-title text-base">Base Conversion Efficiency</h3>
+              <h3 className="card-title text-base">Base Comparison</h3>
+              <div className="overflow-x-auto">
+                <table className="table table-xs">
+                  <thead>
+                    <tr>
+                      <th>Base</th>
+                      <th>Digits</th>
+                      <th>Bits/Digit</th>
+                      <th>Compactness</th>
+                      <th>Readability</th>
+                      <th>Common Use</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {baseComparison.map((item) => (
+                      <tr key={item.base} className={fromBase === item.base || toBase === item.base ? 'bg-primary/10' : ''}>
+                        <td className="font-mono font-bold">{item.base}</td>
+                        <td className="text-xs">{item.digits}</td>
+                        <td>{item.bitsPerDigit.toFixed(2)}</td>
+                        <td>
+                          <div className="flex items-center gap-1">
+                            <div className="w-8 bg-base-300 rounded-full h-2">
+                              <div 
+                                className="bg-primary h-2 rounded-full" 
+                                style={{ width: `${(item.compactness / 5.17) * 100}%` }}
+                              ></div>
+                            </div>
+                            <span className="text-xs">{item.compactness.toFixed(1)}</span>
+                          </div>
+                        </td>
+                        <td>
+                          <div className="flex items-center gap-1">
+                            <div className="w-8 bg-base-300 rounded-full h-2">
+                              <div 
+                                className="bg-secondary h-2 rounded-full" 
+                                style={{ width: `${(item.readability / 5) * 100}%` }}
+                              ></div>
+                            </div>
+                            <span className="text-xs">{item.readability}/5</span>
+                          </div>
+                        </td>
+                        <td className="text-xs">{item.base === 2 ? 'Computer data' : 
+                           item.base === 8 ? 'Unix permissions' : 
+                           item.base === 10 ? 'Everyday numbers' : 
+                           item.base === 16 ? 'Programming' : 
+                           item.base === 32 ? 'Encoding' : 'URL encoding'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          {/* Conversion Examples */}
+          <div className="card bg-base-100 shadow-xs">
+            <div className="card-body">
+              <h3 className="card-title text-base">Conversion Examples (Decimal 13)</h3>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                {chartData.map((item) => (
+                  <div key={item.base} className="bg-base-200 p-3 rounded-lg text-center">
+                    <div className="text-lg font-mono font-bold text-primary">{item.name}</div>
+                    <div className="text-2xl font-mono">{item.example}</div>
+                    <div className="text-xs text-base-content/70 mt-1">{item.commonUse}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Quick Reference */}
+          <div className="card bg-base-100 shadow-xs">
+            <div className="card-body">
+              <h3 className="card-title text-base">Quick Reference</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                <div>
+                  <h4 className="font-medium mb-2">Common Conversions:</h4>
+                  <ul className="space-y-1 text-xs">
+                    <li>• Binary to Hex: Group by 4 bits</li>
+                    <li>• Binary to Octal: Group by 3 bits</li>
+                    <li>• Hex to Binary: Each hex digit = 4 bits</li>
+                    <li>• Octal to Binary: Each octal digit = 3 bits</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-medium mb-2">Programming Prefixes:</h4>
+                  <ul className="space-y-1 text-xs">
+                    <li>• Binary: 0b (e.g., 0b1101)</li>
+                    <li>• Octal: 0o (e.g., 0o15)</li>
+                    <li>• Hex: 0x (e.g., 0xD)</li>
+                    <li>• Decimal: No prefix (e.g., 13)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Digit Length Comparison Chart */}
+          <div className="card bg-base-100 shadow-xs">
+            <div className="card-body">
+              <h3 className="card-title text-base">Digit Length Comparison</h3>
+              <p className="text-xs text-base-content/70 mb-4">Number of digits needed to represent different value ranges</p>
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={chartData}>
+                  <BarChart data={[
+                    { range: '0-255', binary: 8, octal: 3, decimal: 3, hex: 2, base32: 2, base36: 2 },
+                    { range: '0-999', binary: 10, octal: 4, decimal: 3, hex: 3, base32: 2, base36: 2 },
+                    { range: '0-9999', binary: 14, octal: 5, decimal: 4, hex: 4, base32: 3, base36: 3 },
+                    { range: '0-99999', binary: 17, octal: 6, decimal: 5, hex: 5, base32: 4, base36: 3 }
+                  ]}>
                     <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis 
-                      dataKey="base" 
-                      label={{ value: 'Base', position: 'insideBottom', offset: -5 }}
-                    />
-                    <YAxis 
-                      label={{ value: 'Efficiency (log₂)', angle: -90, position: 'insideLeft' }}
-                    />
+                    <XAxis dataKey="range" />
+                    <YAxis />
                     <Tooltip 
-                      formatter={(value: number) => [value.toFixed(2), 'Efficiency']}
+                      formatter={(value: number) => [value, 'Digits']}
+                      labelFormatter={(label) => `Range: ${label}`}
+                    />
+                    <Bar dataKey="binary" fill="#ef4444" name="Binary" />
+                    <Bar dataKey="octal" fill="#f97316" name="Octal" />
+                    <Bar dataKey="decimal" fill="#eab308" name="Decimal" />
+                    <Bar dataKey="hex" fill="#22c55e" name="Hex" />
+                    <Bar dataKey="base32" fill="#3b82f6" name="Base 32" />
+                    <Bar dataKey="base36" fill="#8b5cf6" name="Base 36" />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+          </div>
+
+          {/* Conversion Efficiency Chart */}
+          <div className="card bg-base-100 shadow-xs">
+            <div className="card-body">
+              <h3 className="card-title text-base">Information Density</h3>
+              <p className="text-xs text-base-content/70 mb-4">Bits of information per digit for each base</p>
+              <div className="h-64">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={baseComparison}>
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis dataKey="base" />
+                    <YAxis />
+                    <Tooltip 
+                      formatter={(value: number) => [value.toFixed(2), 'Bits per digit']}
                       labelFormatter={(label) => `Base ${label}`}
                     />
                     <Line 
                       type="monotone" 
-                      dataKey="efficiency" 
+                      dataKey="bitsPerDigit" 
                       stroke="#3b82f6" 
-                      strokeWidth={2}
-                      dot={{ fill: '#3b82f6', strokeWidth: 2, r: 4 }}
+                      strokeWidth={3}
+                      dot={{ fill: '#3b82f6', strokeWidth: 2, r: 5 }}
                     />
                   </LineChart>
                 </ResponsiveContainer>
