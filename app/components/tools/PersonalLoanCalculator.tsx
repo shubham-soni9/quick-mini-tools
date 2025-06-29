@@ -63,6 +63,7 @@ export default function PersonalLoanCalculator() {
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [showDownloadOptions, setShowDownloadOptions] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);
+  const [displayedMonths, setDisplayedMonths] = useState(10);
 
   // Calculate EMI using the formula: EMI = P × r × (1 + r)^n / ((1 + r)^n - 1)
   const calculateEMI = (principal: number, rate: number, tenure: number): number => {
@@ -135,6 +136,7 @@ export default function PersonalLoanCalculator() {
     
     setAmortizationSchedule(schedule);
     setIsCalculated(true);
+    setDisplayedMonths(10); // Reset to show first 10 months
   };
 
   // Auto-calculate when inputs change - REMOVED for performance
@@ -245,6 +247,7 @@ export default function PersonalLoanCalculator() {
     });
     setAmortizationSchedule([]);
     setIsCalculated(false);
+    setDisplayedMonths(10);
   };
 
   // Prepare data for charts
@@ -833,7 +836,7 @@ export default function PersonalLoanCalculator() {
                   </tr>
                 </thead>
                 <tbody>
-                  {amortizationSchedule.slice(0, 12).map((row) => (
+                  {amortizationSchedule.slice(0, displayedMonths).map((row) => (
                     <tr key={row.month}>
                       <td className="font-mono">{row.month}</td>
                       <td className="font-mono">{row.emi.toLocaleString()}</td>
@@ -842,15 +845,29 @@ export default function PersonalLoanCalculator() {
                       <td className="font-mono">{row.remainingBalance.toLocaleString()}</td>
                     </tr>
                   ))}
-                  {amortizationSchedule.length > 12 && (
+                  {amortizationSchedule.length > displayedMonths && (
                     <tr>
                       <td colSpan={5} className="text-center text-base-content/60">
-                        ... and {amortizationSchedule.length - 12} more months
+                        ... and {amortizationSchedule.length - displayedMonths} more months
                       </td>
                     </tr>
                   )}
                 </tbody>
               </table>
+            </div>
+            <div className="mt-4 text-center">
+              {amortizationSchedule.length > displayedMonths ? (
+                <button
+                  onClick={() => setDisplayedMonths(Math.min(displayedMonths + 20, amortizationSchedule.length))}
+                  className="btn btn-outline btn-sm"
+                >
+                  Show {Math.min(20, amortizationSchedule.length - displayedMonths)} More Months
+                </button>
+              ) : (
+                <div className="text-sm text-base-content/60">
+                  All {amortizationSchedule.length} months displayed
+                </div>
+              )}
             </div>
           </div>
         </div>
