@@ -20,6 +20,8 @@ import {
   Area
 } from 'recharts';
 import AmountInWords from '../AmountInWords';
+import CurrencySelector from '../CurrencySelector';
+import { getCurrencySymbol } from '../utils/currencyUtils';
 
 interface LoanDetails {
   principal: number;
@@ -65,6 +67,7 @@ export default function PersonalLoanCalculator() {
   const [showDownloadOptions, setShowDownloadOptions] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);
   const [displayedMonths, setDisplayedMonths] = useState(10);
+  const [selectedCurrency, setSelectedCurrency] = useState('INR');
 
   // Calculate EMI using the formula: EMI = P × r × (1 + r)^n / ((1 + r)^n - 1)
   const calculateEMI = (principal: number, rate: number, tenure: number): number => {
@@ -421,7 +424,7 @@ export default function PersonalLoanCalculator() {
               <div className="w-full lg:w-3/4">
                 <div className="form-control">
                   <label className="label">
-                    <span className="label-text font-medium text-base-content">Loan Amount (₹)</span>
+                    <span className="label-text font-medium text-base-content">Loan Amount</span>
                     <span className="label-text-alt text-base-content/60">Required</span>
                   </label>
                   <input
@@ -433,7 +436,7 @@ export default function PersonalLoanCalculator() {
                     min="0"
                     step="1000"
                   />
-                  <AmountInWords amount={loanDetails.principal} />
+                  <AmountInWords amount={loanDetails.principal} currency={selectedCurrency} />
                   <div className="mt-2 text-sm text-base-content/50">
                     <span className="block sm:inline">
                       Enter the principal amount you want to borrow
@@ -467,6 +470,12 @@ export default function PersonalLoanCalculator() {
                 </div>
               </div>
             </div>
+
+            {/* Currency Selector */}
+            <CurrencySelector
+              selectedCurrency={selectedCurrency}
+              onCurrencyChange={setSelectedCurrency}
+            />
 
             {/* Tenure */}
             <div className="form-control">
@@ -581,20 +590,20 @@ export default function PersonalLoanCalculator() {
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-base-content/70">Monthly EMI:</span>
-                    <span className="font-bold text-lg text-primary">₹{loanDetails.emi.toLocaleString()}</span>
+                    <span className="font-bold text-lg text-primary">{getCurrencySymbol(selectedCurrency)}{loanDetails.emi.toLocaleString()}</span>
                   </div>
-                  <AmountInWords amount={loanDetails.emi} />
+                  <AmountInWords amount={loanDetails.emi} currency={selectedCurrency} />
                   <div className="flex justify-between items-center">
                     <span className="text-base-content/70">Total Interest:</span>
-                    <span className="font-semibold">₹{loanDetails.totalInterest.toLocaleString()}</span>
+                    <span className="font-semibold">{getCurrencySymbol(selectedCurrency)}{loanDetails.totalInterest.toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-base-content/70">Total Amount:</span>
-                    <span className="font-semibold">₹{loanDetails.totalAmount.toLocaleString()}</span>
+                    <span className="font-semibold">{getCurrencySymbol(selectedCurrency)}{loanDetails.totalAmount.toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-base-content/70">Processing Fee:</span>
-                    <span className="font-semibold">₹{loanDetails.processingFeeAmount.toLocaleString()}</span>
+                    <span className="font-semibold">{getCurrencySymbol(selectedCurrency)}{loanDetails.processingFeeAmount.toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-base-content/70">Effective Rate:</span>
