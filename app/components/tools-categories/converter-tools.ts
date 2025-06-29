@@ -48,7 +48,7 @@ export const converterTools: Tool[] = [
     description: "Convert fractions to decimal numbers and vice versa with precise calculations.",
     icon: "📊",
     category: "converter",
-    ready: false
+    ready: true
   },
   {
     id: "percentage-calculator",
