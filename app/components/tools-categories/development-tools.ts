@@ -7,7 +7,7 @@ export const developmentTools: Tool[] = [
     description: "Encode and decode Base64 strings.",
     icon: "💻",
     category: "development",
-    ready: false
+    ready: true
   },
   {
     id: "jwt-debugger-online",
@@ -15,7 +15,7 @@ export const developmentTools: Tool[] = [
     description: "Inspect and debug JWT tokens.",
     icon: "💻",
     category: "development",
-    ready: false
+    ready: true
   },
   {
     id: "text-diff-checker-online-tool",
