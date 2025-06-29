@@ -6,6 +6,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Override DaisyUI card body padding globally */
+.card-body {
+  padding-left: 1rem !important; /* px-4 */
+  padding-right: 1rem !important; /* px-4 */
+}
+
 /* Reset and base styles */
 html {
   box-sizing: border-box;
