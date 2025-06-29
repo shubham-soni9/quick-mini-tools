@@ -294,7 +294,7 @@ export const networkTools: Tool[] = [
     description: "Perform bitwise operations (AND, OR, XOR, NOT) on IP addresses and network values.",
     icon: "🔧",
     category: "network",
-    ready: false
+    ready: true
   },
   {
     id: "ttl-value-decoder-ip-packets",

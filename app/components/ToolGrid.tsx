@@ -27,6 +27,14 @@ export default function ToolsSection() {
     return () => window.removeEventListener('hashchange', updateCategoryFromHash);
   }, []);
 
+  // Calculate tool counts for each category
+  const getToolCount = (categorySlug: string) => {
+    if (categorySlug === "all") {
+      return tools.filter(tool => tool.ready !== false).length;
+    }
+    return tools.filter(tool => tool.category === categorySlug && tool.ready !== false).length;
+  };
+
   const filteredTools = tools
     .filter(tool => activeCategory === "all" || tool.category === activeCategory)
     .filter(tool => tool.ready !== false);
@@ -39,20 +47,26 @@ export default function ToolsSection() {
           <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4 sm:mb-6">Browse Tools</h2>
           <div className="relative">
             <div className="flex space-x-2 pb-3 overflow-x-auto scrollbar-hide">
-              {categories.map((cat) => (
-                <button
-                  key={cat.slug}
-                  onClick={() => setActiveCategory(cat.slug)}
-                  className={`btn btn-sm ${
-                    activeCategory === cat.slug
-                      ? "btn-primary btn-success"
-                      : "btn-soft btn-primary"
-                  }`}
-                >
-                  {cat.icon && <span className="text-sm">{cat.icon}</span>}
-                  <span>{cat.name}</span>
-                </button>
-              ))}
+              {categories.map((cat) => {
+                const toolCount = getToolCount(cat.slug);
+                return (
+                  <button
+                    key={cat.slug}
+                    onClick={() => setActiveCategory(cat.slug)}
+                    className={`btn btn-sm ${
+                      activeCategory === cat.slug
+                        ? "btn-primary btn-success"
+                        : "btn-soft btn-primary"
+                    }`}
+                  >
+                    {cat.icon && <span className="text-sm">{cat.icon}</span>}
+                    <span>{cat.name}</span>
+                    <span className="badge badge-sm ml-1 bg-transparent text-base-content/70">
+                      {toolCount}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
