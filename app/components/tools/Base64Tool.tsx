@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import ToolFAQ from './ToolFAQ';
+
 import { getToolById } from '../constants';
 
 export default function Base64Tool() {
@@ -118,19 +118,17 @@ export default function Base64Tool() {
         {/* Input Section - Left Side */}
         <div className="card bg-base-100 shadow-xs h-fit">
           <div className="card-body space-y-4">
-            <div className="flex justify-between items-center">
-              <div>
+            {/* Header with title and buttons on same row */}
+            <div className="flex justify-between items-start gap-4">
+              <div className="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+                </svg>
                 <h2 className="card-title text-sm md:text-xl font-bold text-base-content">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
-                  </svg>
                   Base64 {operation === 'encode' ? 'Encoder' : 'Decoder'}
                 </h2>
-                <p className="text-sm text-base-content/70 mt-1">
-                  {operation === 'encode' ? 'Convert text to Base64 encoding' : 'Decode Base64 text back to original format'}
-                </p>
               </div>
-              <div className="flex flex-wrap gap-1 sm:gap-2 min-w-0">
+              <div className="flex flex-wrap gap-1 sm:gap-2 min-w-0 flex-shrink-0">
                 <button
                   onClick={loadPreset}
                   className="btn btn-ghost btn-sm gap-1 sm:gap-2 text-primary hover:text-primary-focus hidden md:flex"
@@ -172,6 +170,11 @@ export default function Base64Tool() {
                 </button>
               </div>
             </div>
+            
+            {/* Description below title and buttons */}
+            <p className="text-sm text-base-content/70">
+              {operation === 'encode' ? 'Convert text to Base64 encoding' : 'Decode Base64 text back to original format'}
+            </p>
 
             {/* Presets and Auto-detect */}
             <div className="flex flex-wrap gap-2">
@@ -373,8 +376,6 @@ export default function Base64Tool() {
         </div>
       </div>
 
-      {/* FAQ Section */}
-      <ToolFAQ faqs={getToolById('base64')?.faqs || []} />
-    </div>
+      {/* FAQ Section */}</div>
   );
 }

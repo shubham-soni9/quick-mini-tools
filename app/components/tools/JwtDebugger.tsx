@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import { Base64 } from 'js-base64';
-import ToolFAQ from './ToolFAQ';
 import { getToolById } from '../constants';
+import GenericFAQ from '../faqs/GenericFAQ';
 
 export default function JwtDebuggerTool() {
   const [jwtInput, setJwtInput] = useState('');
@@ -110,18 +110,17 @@ export default function JwtDebuggerTool() {
       {/* Input Section - Left Side */}
         <div className="card bg-base-100 shadow-xs h-fit">
           <div className="card-body space-y-4">
-            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
-              <div className="flex-1 min-w-0">
+            {/* Header with title and buttons on same row */}
+            <div className="flex justify-between items-start gap-4">
+              <div className="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
                 <h2 className="card-title text-sm md:text-xl font-bold text-base-content">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-                  </svg>
-                  JWT Token Input
+                  JWT Debugger
                 </h2>
-                <p className="text-sm text-base-content/70 mt-1">Paste your JWT token to decode and analyze</p>
               </div>
-              <div className="flex flex-wrap gap-1 sm:gap-2 shrink-0">
+              <div className="flex flex-wrap gap-1 sm:gap-2 min-w-0 flex-shrink-0">
                 <button
                   onClick={loadSampleToken}
                   className="btn btn-ghost btn-sm gap-1 sm:gap-2 text-primary hover:text-primary-focus hidden md:flex"
@@ -163,6 +162,9 @@ export default function JwtDebuggerTool() {
                 </button>
               </div>
             </div>
+            
+            {/* Description below title and buttons */}
+            <p className="text-sm text-base-content/70">Paste your JWT token to decode and analyze</p>
             
             <div className="form-control">
               <label className="label">
@@ -330,7 +332,6 @@ export default function JwtDebuggerTool() {
         </div>
       </div>
 
-    
       <div className="card bg-base-100 shadow-xs">
           <div className="card-body">
             <h3 className="card-title text-base">
@@ -368,9 +369,6 @@ export default function JwtDebuggerTool() {
             </div>
           </div>
         </div>
-
-      {/* FAQ Section */}
-      <ToolFAQ faqs={getToolById('jwt-debugger')?.faqs || []} />
     </div>
   );
 }
