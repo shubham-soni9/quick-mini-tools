@@ -12,6 +12,7 @@ export { urlEncoderFAQs } from './urlEncoderFAQs';
 export { uuidGeneratorFAQs } from './uuidGeneratorFAQs';
 export { bmiCalculatorFAQs } from './bmiCalculatorFAQs';
 export { bmrCalculatorFAQs } from './bmrCalculatorFAQs';
+export { bodyFatPercentageCalculatorFAQs } from './bodyFatPercentageCalculatorFAQs';
 export { cnameLookupFAQs } from './cnameLookupFAQs';
 export { octalConverterFAQs } from './octalConverterFAQs';
 export { reverseDNSLookupFAQs } from './reverseDNSLookupFAQs';

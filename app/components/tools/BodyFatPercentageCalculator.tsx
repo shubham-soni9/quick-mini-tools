@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { getToolById } from "../tools-categories";
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, PieChart, Pie, Cell } from 'recharts';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, PieChart, Pie, Cell, AreaChart, Area } from 'recharts';
 
 interface BodyFatResult {
   method: string;
@@ -24,22 +24,23 @@ const BodyFatPercentageCalculator: React.FC = () => {
   const [results, setResults] = useState<BodyFatResult[]>([]);
   const [showHistory, setShowHistory] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
+  const [selectedChart, setSelectedChart] = useState<'categories' | 'composition' | 'progress'>('categories');
 
-  // Body fat categories
+  // Body fat categories with detailed information
   const bodyFatCategories = {
     male: [
-      { range: [2, 5], category: 'Essential Fat', color: '#3b82f6' },
-      { range: [6, 13], category: 'Athletes', color: '#10b981' },
-      { range: [14, 17], category: 'Fitness', color: '#f59e0b' },
-      { range: [18, 24], category: 'Average', color: '#ef4444' },
-      { range: [25, 100], category: 'Obese', color: '#dc2626' }
+      { range: [2, 5], category: 'Essential Fat', color: '#3b82f6', description: 'Minimum required for survival', healthRisk: 'Very Low' },
+      { range: [6, 13], category: 'Athletes', color: '#10b981', description: 'Optimal for performance', healthRisk: 'Very Low' },
+      { range: [14, 17], category: 'Fitness', color: '#f59e0b', description: 'Good for health and fitness', healthRisk: 'Low' },
+      { range: [18, 24], category: 'Average', color: '#ef4444', description: 'Typical for general population', healthRisk: 'Moderate' },
+      { range: [25, 100], category: 'Obese', color: '#dc2626', description: 'Associated with health risks', healthRisk: 'High' }
     ],
     female: [
-      { range: [10, 13], category: 'Essential Fat', color: '#3b82f6' },
-      { range: [14, 20], category: 'Athletes', color: '#10b981' },
-      { range: [21, 24], category: 'Fitness', color: '#f59e0b' },
-      { range: [25, 31], category: 'Average', color: '#ef4444' },
-      { range: [32, 100], category: 'Obese', color: '#dc2626' }
+      { range: [10, 13], category: 'Essential Fat', color: '#3b82f6', description: 'Minimum required for survival', healthRisk: 'Very Low' },
+      { range: [14, 20], category: 'Athletes', color: '#10b981', description: 'Optimal for performance', healthRisk: 'Very Low' },
+      { range: [21, 24], category: 'Fitness', color: '#f59e0b', description: 'Good for health and fitness', healthRisk: 'Low' },
+      { range: [25, 31], category: 'Average', color: '#ef4444', description: 'Typical for general population', healthRisk: 'Moderate' },
+      { range: [32, 100], category: 'Obese', color: '#dc2626', description: 'Associated with health risks', healthRisk: 'High' }
     ]
   };
 
@@ -159,12 +160,35 @@ const BodyFatPercentageCalculator: React.FC = () => {
     }
   };
 
-  // Chart data for body fat distribution
+  // Chart data for body fat categories
   const chartData = bodyFatCategories[gender].map(cat => ({
     category: cat.category,
     range: `${cat.range[0]}-${cat.range[1]}%`,
-    color: cat.color
+    color: cat.color,
+    description: cat.description,
+    healthRisk: cat.healthRisk
   }));
+
+  // Body composition data for pie chart
+  const getBodyCompositionData = () => {
+    if (results.length === 0) return [];
+    const bodyFatPercent = results[0].percentage;
+    const leanMassPercent = 100 - bodyFatPercent;
+    
+    return [
+      { name: 'Body Fat', value: bodyFatPercent, color: '#ef4444' },
+      { name: 'Lean Mass', value: leanMassPercent, color: '#10b981' }
+    ];
+  };
+
+  // Progress tracking data
+  const getProgressData = () => {
+    return results.slice().reverse().map((result, index) => ({
+      date: result.timestamp.toLocaleDateString(),
+      percentage: result.percentage,
+      method: result.method
+    }));
+  };
 
   const tool = getToolById("body-fat-percentage-calculator");
 
@@ -344,21 +368,174 @@ const BodyFatPercentageCalculator: React.FC = () => {
         
         {/* Results Section */}
         <div className="space-y-3 flex-1">
-          {/* Chart */}
+          {/* Chart Selection */}
           <div className="card bg-base-100 shadow-xs">
             <div className="card-body">
-              <h3 className="card-title text-base">Body Fat Categories</h3>
-              <div className="h-64">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={chartData}>
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="category" />
-                    <YAxis />
-                    <Tooltip />
-                    <Bar dataKey="range" fill="#3b82f6" />
-                  </BarChart>
-                </ResponsiveContainer>
+              <div className="flex justify-between items-center mb-4">
+                <h3 className="card-title text-base">Body Fat Analysis</h3>
+                <div className="tabs tabs-boxed">
+                  <button
+                    className={`tab ${selectedChart === 'categories' ? 'tab-active' : ''}`}
+                    onClick={() => setSelectedChart('categories')}
+                  >
+                    Categories
+                  </button>
+                  <button
+                    className={`tab ${selectedChart === 'composition' ? 'tab-active' : ''}`}
+                    onClick={() => setSelectedChart('composition')}
+                  >
+                    Composition
+                  </button>
+                  <button
+                    className={`tab ${selectedChart === 'progress' ? 'tab-active' : ''}`}
+                    onClick={() => setSelectedChart('progress')}
+                  >
+                    Progress
+                  </button>
+                </div>
               </div>
+
+              {/* Categories Chart */}
+              {selectedChart === 'categories' && (
+                <div className="space-y-4">
+                  <div className="h-64">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={chartData}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="category" />
+                        <YAxis />
+                        <Tooltip 
+                          content={({ active, payload, label }) => {
+                            if (active && payload && payload.length) {
+                              const data = payload[0].payload;
+                              return (
+                                <div className="bg-base-300 p-3 rounded-lg border">
+                                  <p className="font-bold">{data.category}</p>
+                                  <p className="text-sm">{data.range}</p>
+                                  <p className="text-sm">{data.description}</p>
+                                  <p className="text-sm">Health Risk: {data.healthRisk}</p>
+                                </div>
+                              );
+                            }
+                            return null;
+                          }}
+                        />
+                        <Bar dataKey="range" fill="#3b82f6" />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+                    {chartData.map((cat, index) => (
+                      <div key={index} className="flex items-center gap-2 p-2 bg-base-200 rounded">
+                        <div className="w-3 h-3 rounded" style={{ backgroundColor: cat.color }}></div>
+                        <span className="font-medium">{cat.category}:</span>
+                        <span>{cat.range}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Composition Chart */}
+              {selectedChart === 'composition' && (
+                <div className="space-y-4">
+                  <div className="h-64">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart>
+                        <Pie
+                          data={getBodyCompositionData()}
+                          cx="50%"
+                          cy="50%"
+                          innerRadius={60}
+                          outerRadius={100}
+                          paddingAngle={5}
+                          dataKey="value"
+                        >
+                          {getBodyCompositionData().map((entry, index) => (
+                            <Cell key={`cell-${index}`} fill={entry.color} />
+                          ))}
+                        </Pie>
+                        <Tooltip 
+                          content={({ active, payload }) => {
+                            if (active && payload && payload.length) {
+                              const data = payload[0].payload;
+                              return (
+                                <div className="bg-base-300 p-3 rounded-lg border">
+                                  <p className="font-bold">{data.name}</p>
+                                  <p className="text-sm">{data.value.toFixed(1)}%</p>
+                                  <p className="text-sm">
+                                    {data.name === 'Body Fat' 
+                                      ? `${(data.value * weight / 100).toFixed(1)} kg`
+                                      : `${(data.value * weight / 100).toFixed(1)} kg`
+                                    }
+                                  </p>
+                                </div>
+                              );
+                            }
+                            return null;
+                          }}
+                        />
+                      </PieChart>
+                    </ResponsiveContainer>
+                  </div>
+                  {results.length > 0 && (
+                    <div className="grid grid-cols-2 gap-4 text-center">
+                      <div className="bg-red-100 dark:bg-red-900/20 p-3 rounded">
+                        <div className="text-lg font-bold text-red-600 dark:text-red-400">
+                          {(results[0].percentage * weight / 100).toFixed(1)} kg
+                        </div>
+                        <div className="text-sm text-red-600 dark:text-red-400">Body Fat</div>
+                      </div>
+                      <div className="bg-green-100 dark:bg-green-900/20 p-3 rounded">
+                        <div className="text-lg font-bold text-green-600 dark:text-green-400">
+                          {((100 - results[0].percentage) * weight / 100).toFixed(1)} kg
+                        </div>
+                        <div className="text-sm text-green-600 dark:text-green-400">Lean Mass</div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Progress Chart */}
+              {selectedChart === 'progress' && (
+                <div className="space-y-4">
+                  <div className="h-64">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <AreaChart data={getProgressData()}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="date" />
+                        <YAxis />
+                        <Tooltip 
+                          content={({ active, payload, label }) => {
+                            if (active && payload && payload.length) {
+                              const data = payload[0].payload;
+                              return (
+                                <div className="bg-base-300 p-3 rounded-lg border">
+                                  <p className="font-bold">{data.date}</p>
+                                  <p className="text-sm">{data.percentage}% body fat</p>
+                                  <p className="text-sm">Method: {data.method}</p>
+                                </div>
+                              );
+                            }
+                            return null;
+                          }}
+                        />
+                        <Area 
+                          type="monotone" 
+                          dataKey="percentage" 
+                          stroke="#3b82f6" 
+                          fill="#3b82f6" 
+                          fillOpacity={0.3} 
+                        />
+                      </AreaChart>
+                    </ResponsiveContainer>
+                  </div>
+                  <div className="text-center text-sm text-base-content/70">
+                    Track your body fat percentage changes over time
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 

@@ -24,7 +24,7 @@ export const healthTools: Tool[] = [
     description: "Estimate body fat percentage using circumference measurements or BMI-based methods.",
     icon: "📊",
     category: "health",
-    ready: false
+    ready: true
   },
   {
     id: "ideal-body-weight-calculator",
