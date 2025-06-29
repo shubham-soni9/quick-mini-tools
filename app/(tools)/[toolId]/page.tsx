@@ -194,7 +194,14 @@ import {
   babyGrowthPercentileCalculatorFAQs,
   ovulationCalculatorFAQs,
   pregnancyWeekCalculatorFAQs,
-  conceptionDateEstimatorFAQs
+  conceptionDateEstimatorFAQs,
+  // Additional health tool FAQs
+  dueDateCalculatorFAQs,
+  alcoholUnitCalculatorFAQs,
+  smokingCostCalculatorFAQs,
+  caffeineIntakeCalculatorFAQs,
+  stressLevelSelfAssessmentFAQs,
+  sleepCycleCalculatorFAQs
 } from '@/app/components/faqs/data';
 import CaloriesBurnedCalculator from '@/app/components/tools/CaloriesBurnedCalculator';
 import DailyCalorieNeedsCalculator from '@/app/components/tools/DailyCalorieNeedsCalculator';
@@ -210,6 +217,13 @@ import BabyGrowthPercentileCalculator from '@/app/components/tools/BabyGrowthPer
 import OvulationCalculator from '@/app/components/tools/OvulationCalculator';
 import PregnancyWeekCalculator from '@/app/components/tools/PregnancyWeekCalculator';
 import ConceptionDateEstimator from '@/app/components/tools/ConceptionDateEstimator';
+// New health tools
+import DueDateCalculator from '@/app/components/tools/DueDateCalculator';
+import AlcoholUnitCalculator from '@/app/components/tools/AlcoholUnitCalculator';
+import SmokingCostCalculator from '@/app/components/tools/SmokingCostCalculator';
+import CaffeineIntakeCalculator from '@/app/components/tools/CaffeineIntakeCalculator';
+import StressLevelSelfAssessment from '@/app/components/tools/StressLevelSelfAssessment';
+import SleepCycleCalculator from '@/app/components/tools/SleepCycleCalculator';
 
 interface Props {
   params: Promise<{
@@ -579,6 +593,18 @@ export default async function ToolPage({ params }: Props) {
         return <PregnancyWeekCalculator />;
       case 'conception-date-estimator':
         return <ConceptionDateEstimator />;
+      case 'due-date-calculator-pregnancy':
+        return <DueDateCalculator />;
+      case 'alcohol-unit-calculator':
+        return <AlcoholUnitCalculator />;
+      case 'smoking-cost-calculator':
+        return <SmokingCostCalculator />;
+      case 'caffeine-intake-calculator':
+        return <CaffeineIntakeCalculator />;
+      case 'stress-level-self-assessment':
+        return <StressLevelSelfAssessment />;
+      case 'sleep-cycle-calculator':
+        return <SleepCycleCalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
@@ -676,6 +702,12 @@ export default async function ToolPage({ params }: Props) {
     'ovulation-calculator': ovulationCalculatorFAQs,
     'pregnancy-week-calculator': pregnancyWeekCalculatorFAQs,
     'conception-date-estimator': conceptionDateEstimatorFAQs,
+    'due-date-calculator-pregnancy': dueDateCalculatorFAQs,
+    'alcohol-unit-calculator': alcoholUnitCalculatorFAQs,
+    'smoking-cost-calculator': smokingCostCalculatorFAQs,
+    'caffeine-intake-calculator': caffeineIntakeCalculatorFAQs,
+    'stress-level-self-assessment': stressLevelSelfAssessmentFAQs,
+    'sleep-cycle-calculator': sleepCycleCalculatorFAQs,
     // Add more mappings as you add more FAQ data
   };
 

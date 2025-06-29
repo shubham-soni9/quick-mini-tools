@@ -59,4 +59,10 @@ export { hba1cToAverageGlucoseConverterFAQs } from './hba1cToAverageGlucoseConve
 export { babyGrowthPercentileCalculatorFAQs } from './babyGrowthPercentileCalculatorFAQs';
 export { ovulationCalculatorFAQs } from './ovulationCalculatorFAQs';
 export { pregnancyWeekCalculatorFAQs } from './pregnancyWeekCalculatorFAQs';
-export { conceptionDateEstimatorFAQs } from './conceptionDateEstimatorFAQs'; 
+export { conceptionDateEstimatorFAQs } from './conceptionDateEstimatorFAQs';
+export { dueDateCalculatorFAQs } from './dueDateCalculatorFAQs';
+export { alcoholUnitCalculatorFAQs } from './alcoholUnitCalculatorFAQs';
+export { smokingCostCalculatorFAQs } from './smokingCostCalculatorFAQs';
+export { caffeineIntakeCalculatorFAQs } from './caffeineIntakeCalculatorFAQs';
+export { stressLevelSelfAssessmentFAQs } from './stressLevelSelfAssessmentFAQs';
+export { sleepCycleCalculatorFAQs } from './sleepCycleCalculatorFAQs'; 

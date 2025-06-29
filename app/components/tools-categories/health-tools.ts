@@ -206,7 +206,7 @@ export const healthTools: Tool[] = [
     description: "Estimate pregnancy due date based on last menstrual period and cycle length.",
     icon: "👶",
     category: "health",
-    link: "/due-date-calculator"
+    link: "/due-date-calculator-pregnancy"
   },
   {
     id: "pregnancy-week-calculator",
