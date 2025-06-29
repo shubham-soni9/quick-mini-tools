@@ -16,7 +16,7 @@ export const healthTools: Tool[] = [
     description: "Estimate the calories your body needs at rest to maintain basic life functions.",
     icon: "🔥",
     category: "health",
-    ready: false
+    ready: true
   },
   {
     id: "body-fat-percentage-calculator",

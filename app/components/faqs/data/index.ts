@@ -11,6 +11,7 @@ export { colorConverterFAQs } from './colorConverterFAQs';
 export { urlEncoderFAQs } from './urlEncoderFAQs';
 export { uuidGeneratorFAQs } from './uuidGeneratorFAQs';
 export { bmiCalculatorFAQs } from './bmiCalculatorFAQs';
+export { bmrCalculatorFAQs } from './bmrCalculatorFAQs';
 export { octalConverterFAQs } from './octalConverterFAQs';
 export { reverseDNSLookupFAQs } from './reverseDNSLookupFAQs';
 export { whoisLookupFAQs } from './whoisLookupFAQs';

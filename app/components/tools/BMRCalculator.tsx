@@ -3,30 +3,22 @@
 import { useState, useEffect } from "react";
 import { getToolById } from "../tools-categories";
 import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
+  LineChart,
+  Line,
+  BarChart,
+  Bar,
+  PieChart,
+  Pie,
+  Cell,
+  XAxis,
+  YAxis,
+  CartesianGrid,
   Tooltip,
   Legend,
-  ArcElement,
-  Filler,
-} from "chart.js";
-import { Line, Doughnut, Bar } from "react-chartjs-2";
-
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-  ArcElement,
-  Filler
-);
+  ResponsiveContainer,
+} from "recharts";
+import GenericFAQ from "../faqs/GenericFAQ";
+import { bmrCalculatorFAQs } from "../faqs/data";
 
 interface Inputs {
   gender: "male" | "female";
@@ -120,76 +112,28 @@ export default function BMRCalculator() {
     setTimeout(() => setCopied(null), 1000);
   };
 
-  const pieChartData = {
-    labels: ['BMR', 'Activity Calories'],
-    datasets: [{
-      data: [
-        results.bmr,
-        results.maintenanceCalories - results.bmr
-      ],
-      backgroundColor: [
-        'rgba(54, 162, 235, 0.8)',
-        'rgba(255, 99, 132, 0.8)'
-      ],
-      borderColor: [
-        'rgba(54, 162, 235, 1)',
-        'rgba(255, 99, 132, 1)'
-      ],
-      borderWidth: 2
-    }]
-  };
+  const pieChartData = [
+    { name: 'BMR', value: results.bmr },
+    { name: 'Activity Calories', value: results.maintenanceCalories - results.bmr }
+  ];
 
-  const lineChartData = {
-    labels: ['Sedentary', 'Light', 'Moderate', 'Active', 'Very Active'],
-    datasets: [
-      {
-        label: 'Daily Calories',
-        data: [
-          Math.round(results.bmr * 1.2),
-          Math.round(results.bmr * 1.375),
-          Math.round(results.bmr * 1.55),
-          Math.round(results.bmr * 1.725),
-          Math.round(results.bmr * 1.9)
-        ],
-        borderColor: 'rgba(54, 162, 235, 1)',
-        backgroundColor: 'rgba(54, 162, 235, 0.1)',
-        fill: true,
-        tension: 0.4
-      }
-    ]
-  };
+  const lineChartData = [
+    { name: 'Sedentary', value: Math.round(results.bmr * 1.2) },
+    { name: 'Light', value: Math.round(results.bmr * 1.375) },
+    { name: 'Moderate', value: Math.round(results.bmr * 1.55) },
+    { name: 'Active', value: Math.round(results.bmr * 1.725) },
+    { name: 'Very Active', value: Math.round(results.bmr * 1.9) }
+  ];
 
-  const barChartData = {
-    labels: ['Weight Loss (20% deficit)', 'Mild Weight Loss (10% deficit)', 'Maintenance', 'Mild Weight Gain (10% surplus)', 'Weight Gain (20% surplus)'],
-    datasets: [
-      {
-        label: 'Daily Calories',
-        data: [
-          Math.round(results.maintenanceCalories * 0.8),
-          Math.round(results.maintenanceCalories * 0.9),
-          results.maintenanceCalories,
-          Math.round(results.maintenanceCalories * 1.1),
-          Math.round(results.maintenanceCalories * 1.2)
-        ],
-        backgroundColor: 'rgba(75, 192, 192, 0.8)'
-      }
-    ]
-  };
+  const barChartData = [
+    { name: 'Weight Loss (20% deficit)', value: Math.round(results.maintenanceCalories * 0.8) },
+    { name: 'Mild Weight Loss (10% deficit)', value: Math.round(results.maintenanceCalories * 0.9) },
+    { name: 'Maintenance', value: results.maintenanceCalories },
+    { name: 'Mild Weight Gain (10% surplus)', value: Math.round(results.maintenanceCalories * 1.1) },
+    { name: 'Weight Gain (20% surplus)', value: Math.round(results.maintenanceCalories * 1.2) }
+  ];
 
-  const chartOptions = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: { position: "bottom" as const },
-      tooltip: {
-        callbacks: {
-          label: function (context: any) {
-            return `${context.label}: ${context.parsed.toLocaleString()} calories`;
-          },
-        },
-      },
-    },
-  };
+  const COLORS = ['#36A2EB', '#FF6384', '#4BC0C0', '#FFCD56', '#9966FF'];
 
   const tool = getToolById("bmr-calculator-basal-metabolic-rate");
 
@@ -358,9 +302,68 @@ export default function BMRCalculator() {
                 </div>
               </div>
               <div className="h-64">
-                {activeChart === 'pie' && <Doughnut data={pieChartData} options={chartOptions} />}
-                {activeChart === 'line' && <Line data={lineChartData} options={chartOptions} />}
-                {activeChart === 'bar' && <Bar data={barChartData} options={chartOptions} />}
+                {activeChart === 'pie' && (
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={pieChartData}
+                        cx="50%"
+                        cy="50%"
+                        labelLine={false}
+                        outerRadius={80}
+                        fill="#8884d8"
+                        dataKey="value"
+                        label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                      >
+                        {pieChartData.map((entry, index) => (
+                          <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                        ))}
+                      </Pie>
+                      <Tooltip 
+                        formatter={(value) => [`${value} calories`, 'Daily Calories']}
+                      />
+                      <Legend />
+                    </PieChart>
+                  </ResponsiveContainer>
+                )}
+                {activeChart === 'line' && (
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={lineChartData}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="name" />
+                      <YAxis />
+                      <Tooltip 
+                        formatter={(value) => [`${value} calories`, 'Daily Calories']}
+                      />
+                      <Legend />
+                      <Line 
+                        type="monotone" 
+                        dataKey="value" 
+                        stroke="#8884d8" 
+                        strokeWidth={2}
+                        activeDot={{ r: 8 }} 
+                      />
+                    </LineChart>
+                  </ResponsiveContainer>
+                )}
+                {activeChart === 'bar' && (
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={barChartData}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="name" />
+                      <YAxis />
+                      <Tooltip 
+                        formatter={(value) => [`${value} calories`, 'Daily Calories']}
+                      />
+                      <Legend />
+                      <Bar dataKey="value" fill="#8884d8">
+                        {barChartData.map((entry, index) => (
+                          <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                        ))}
+                      </Bar>
+                    </BarChart>
+                  </ResponsiveContainer>
+                )}
               </div>
             </div>
           </div>
@@ -399,6 +402,12 @@ export default function BMRCalculator() {
         </div>
       </div>
       
-      {/* FAQ Section */}</div>
+      {/* FAQ Section */}
+      <GenericFAQ 
+        faqs={bmrCalculatorFAQs} 
+        title="BMR Calculator FAQs"
+        accordionName="bmr-faq"
+      />
+    </div>
   );
 }
