@@ -80,7 +80,6 @@ import WaistToHeightRatioCalculator from '@/app/components/tools/WaistToHeightRa
 import WaistToHipRatioCalculator from '@/app/components/tools/WaistToHipRatioCalculator';
 import BinaryDecimalConverter from '@/app/components/tools/BinaryToDecimal';
 import HexDecimalConverter from '@/app/components/tools/HexDecimalConverter';
-import DecimalToHexConverter from '@/app/components/tools/DecimalHexConverter';
 import OctalConverter from '@/app/components/tools/OctalConverter';
 import RomanNumeralConverter from '@/app/components/tools/RomanNumeralConverter';
 import TemperatureConverter from '@/app/components/tools/TemperatureConverter';
@@ -467,10 +466,8 @@ export default async function ToolPage({ params }: Props) {
         return <KetoMacroCalculator />;
       case 'binary-decimal-converter':
         return <BinaryDecimalConverter />;
-      case 'hex-to-decimal-converter':
+      case 'hex-decimal-converter':
         return <HexDecimalConverter />;
-      case 'decimal-to-hex-converter':
-        return <DecimalToHexConverter />;
       case 'octal-converter':
         return <OctalConverter />;
       case 'roman-numeral-converter':

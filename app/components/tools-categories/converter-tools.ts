@@ -11,20 +11,12 @@ export const converterTools: Tool[] = [
     ready: true
   },
   {
-    id: "hex-to-decimal-converter",
-    name: "Hex to Decimal Converter",
+    id: "hex-decimal-converter",
+    name: "Hex Decimal Converter",
     description: "Convert hexadecimal numbers to decimal format for programming and calculations.",
     icon: "🔢",
     category: "converter",
-    ready: false
-  },
-  {
-    id: "decimal-to-hex-converter",
-    name: "Decimal to Hex Converter",
-    description: "Convert decimal numbers to hexadecimal format for computer programming.",
-    icon: "🔢",
-    category: "converter",
-    ready: false
+    ready: true
   },
   {
     id: "octal-converter",
