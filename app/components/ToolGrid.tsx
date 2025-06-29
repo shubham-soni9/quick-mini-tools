@@ -64,7 +64,7 @@ export default function ToolsSection() {
             const lightColor = category?.lightColor || "bg-gray-50 dark:bg-gray-800";
             
             return (
-              <div key={tool.link} className="h-full">
+              <div key={tool.id} className="h-full">
                 <Link href={`/${tool.id}`} className="block h-full">
                   <div className={`card h-full duration-200 ${lightColor}`}>
                     <div className="card-body p-3 sm:p-4">

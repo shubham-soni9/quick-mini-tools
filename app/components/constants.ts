@@ -11,7 +11,6 @@ export interface Tool {
   description: string;
   icon: string;
   category: string;
-  link: string;
   hidden?: boolean;
   comingSoon?: boolean;
   featured?: boolean;
