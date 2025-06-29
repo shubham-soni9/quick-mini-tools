@@ -1,36 +1,24 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-
 import { getToolById } from '../tools-categories';
 import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  BarElement,
-  Title,
+  BarChart,
+  Bar,
+  LineChart,
+  Line,
+  PieChart,
+  Pie,
+  Cell,
+  XAxis,
+  YAxis,
+  CartesianGrid,
   Tooltip,
   Legend,
-  ArcElement,
-  Filler,
-} from 'chart.js';
-import { Line, Bar, Doughnut } from 'react-chartjs-2';
-
-// Register Chart.js components
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend,
-  ArcElement,
-  Filler
-);
+  ResponsiveContainer,
+  AreaChart,
+  Area
+} from 'recharts';
 
 interface LoanDetails {
   principal: number;
@@ -71,7 +59,7 @@ export default function PersonalLoanCalculator() {
 
   const [amortizationSchedule, setAmortizationSchedule] = useState<AmortizationRow[]>([]);
   const [copied, setCopied] = useState<null | 'summary' | 'schedule'>(null);
-  const [activeChart, setActiveChart] = useState<'pie' | 'line' | 'bar'>('pie');
+  const [activeChart, setActiveChart] = useState<'breakdown' | 'payment' | 'balance' | 'yearly'>('breakdown');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [showDownloadOptions, setShowDownloadOptions] = useState(false);
 
@@ -255,96 +243,120 @@ export default function PersonalLoanCalculator() {
     });
   };
 
-  // Chart data
-  const pieChartData = {
-    labels: ['Principal', 'Interest', 'Processing Fee'],
-    datasets: [{
-      data: [loanDetails.principal, loanDetails.totalInterest, loanDetails.processingFeeAmount],
-      backgroundColor: [
-        'rgba(54, 162, 235, 0.8)',
-        'rgba(255, 99, 132, 0.8)',
-        'rgba(255, 205, 86, 0.8)'
-      ],
-      borderColor: [
-        'rgba(54, 162, 235, 1)',
-        'rgba(255, 99, 132, 1)',
-        'rgba(255, 205, 86, 1)'
-      ],
-      borderWidth: 2
-    }]
-  };
+  // Prepare data for charts
+  const breakdownData = [
+    { name: 'Principal', value: loanDetails.principal },
+    { name: 'Interest', value: loanDetails.totalInterest },
+    { name: 'Processing Fee', value: loanDetails.processingFeeAmount }
+  ];
 
-  const lineChartData = {
-    labels: amortizationSchedule.slice(0, 24).map(row => `Month ${row.month}`),
-    datasets: [
-      {
-        label: 'Principal Paid',
-        data: amortizationSchedule.slice(0, 24).map(row => row.principal),
-        borderColor: 'rgba(54, 162, 235, 1)',
-        backgroundColor: 'rgba(54, 162, 235, 0.1)',
-        fill: true,
-        tension: 0.4
-      },
-      {
-        label: 'Interest Paid',
-        data: amortizationSchedule.slice(0, 24).map(row => row.interest),
-        borderColor: 'rgba(255, 99, 132, 1)',
-        backgroundColor: 'rgba(255, 99, 132, 0.1)',
-        fill: true,
-        tension: 0.4
-      }
-    ]
-  };
+  const COLORS = ['#0088FE', '#FF8042', '#FFBB28'];
 
-  const barChartData = {
-    labels: ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'],
-    datasets: [
-      {
-        label: 'Principal Paid',
-        data: [0, 0, 0, 0, 0], // Will be calculated
-        backgroundColor: 'rgba(54, 162, 235, 0.8)'
-      },
-      {
-        label: 'Interest Paid',
-        data: [0, 0, 0, 0, 0], // Will be calculated
-        backgroundColor: 'rgba(255, 99, 132, 0.8)'
-      }
-    ]
-  };
+  // Prepare payment composition data for first 24 months
+  const paymentCompositionData = amortizationSchedule.slice(0, 24).map(row => ({
+    month: row.month,
+    principal: row.principal,
+    interest: row.interest
+  }));
 
-  // Calculate yearly breakdown for bar chart
-  useEffect(() => {
-    if (amortizationSchedule.length > 0) {
-      const yearlyData = { principal: [0, 0, 0, 0, 0], interest: [0, 0, 0, 0, 0] };
+  // Prepare balance data for first 24 months
+  const balanceData = amortizationSchedule.slice(0, 24).map(row => ({
+    month: row.month,
+    balance: row.remainingBalance
+  }));
+
+  // Prepare yearly breakdown data
+  const yearlyBreakdown = [];
+  if (amortizationSchedule.length > 0) {
+    const years = Math.min(5, Math.ceil(amortizationSchedule.length / 12));
+    for (let year = 1; year <= years; year++) {
+      const startMonth = (year - 1) * 12;
+      const endMonth = Math.min(year * 12, amortizationSchedule.length);
       
-      amortizationSchedule.forEach((row, index) => {
-        const year = Math.floor(index / 12);
-        if (year < 5) {
-          yearlyData.principal[year] += row.principal;
-          yearlyData.interest[year] += row.interest;
-        }
+      let principal = 0;
+      let interest = 0;
+      
+      for (let i = startMonth; i < endMonth; i++) {
+        principal += amortizationSchedule[i].principal;
+        interest += amortizationSchedule[i].interest;
+      }
+      
+      yearlyBreakdown.push({
+        year: `Year ${year}`,
+        principal: Math.round(principal),
+        interest: Math.round(interest),
+        total: Math.round(principal + interest)
       });
-      
-      barChartData.datasets[0].data = yearlyData.principal;
-      barChartData.datasets[1].data = yearlyData.interest;
     }
-  }, [amortizationSchedule]);
+  }
 
-  const chartOptions = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: {
-        position: 'bottom' as const,
-      },
-      tooltip: {
-        callbacks: {
-          label: function(context: any) {
-            return `${context.label}: ₹${context.parsed.toLocaleString()}`;
-          }
-        }
-      }
+  // Custom tooltip for payment composition chart
+  const PaymentTooltip = ({ active, payload, label }: any) => {
+    if (active && payload && payload.length) {
+      const principal = payload.find((item: any) => item.dataKey === 'principal')?.value;
+      const interest = payload.find((item: any) => item.dataKey === 'interest')?.value;
+      const total = principal + interest;
+      
+      return (
+        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
+          <p className="font-semibold">Month {label}</p>
+          <p className="text-sm">
+            <span className="inline-block w-3 h-3 bg-blue-500 mr-1"></span>
+            Principal: <span className="font-medium">₹{principal?.toLocaleString()}</span>
+          </p>
+          <p className="text-sm">
+            <span className="inline-block w-3 h-3 bg-orange-500 mr-1"></span>
+            Interest: <span className="font-medium">₹{interest?.toLocaleString()}</span>
+          </p>
+          <p className="text-sm mt-1">
+            Total Payment: <span className="font-medium">₹{total?.toLocaleString()}</span>
+          </p>
+        </div>
+      );
     }
+    return null;
+  };
+
+  // Custom tooltip for balance chart
+  const BalanceTooltip = ({ active, payload, label }: any) => {
+    if (active && payload && payload.length) {
+      return (
+        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
+          <p className="font-semibold">Month {label}</p>
+          <p className="text-sm">
+            Remaining Balance: <span className="font-medium">₹{payload[0].value.toLocaleString()}</span>
+          </p>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  // Custom tooltip for yearly breakdown
+  const YearlyTooltip = ({ active, payload, label }: any) => {
+    if (active && payload && payload.length) {
+      const principal = payload.find((item: any) => item.dataKey === 'principal')?.value;
+      const interest = payload.find((item: any) => item.dataKey === 'interest')?.value;
+      const total = principal + interest;
+      
+      return (
+        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
+          <p className="font-semibold">{label}</p>
+          <p className="text-sm">
+            <span className="inline-block w-3 h-3 bg-blue-500 mr-1"></span>
+            Principal: <span className="font-medium">₹{principal?.toLocaleString()}</span>
+          </p>
+          <p className="text-sm">
+            <span className="inline-block w-3 h-3 bg-orange-500 mr-1"></span>
+            Interest: <span className="font-medium">₹{interest?.toLocaleString()}</span>
+          </p>
+          <p className="text-sm mt-1">
+            Total Payment: <span className="font-medium">₹{total?.toLocaleString()}</span>
+          </p>
+        </div>
+      );
+    }
+    return null;
   };
 
   return (
@@ -395,48 +407,55 @@ export default function PersonalLoanCalculator() {
               Calculate EMIs, interest, and repayment schedule for personal loans
             </p>
 
-            {/* Loan Amount */}
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium text-base-content">Loan Amount (₹)</span>
-                <span className="label-text-alt text-base-content/60">Required</span>
-              </label>
-              <input
-                type="number"
-                value={loanDetails.principal}
-                onChange={(e) => setLoanDetails({ ...loanDetails, principal: Number(e.target.value) })}
-                placeholder="Enter loan amount"
-                className="input input-bordered w-full"
-                min="0"
-                step="1000"
-              />
-              <div className="mt-2 text-sm text-base-content/50">
-                <span className="block sm:inline">
-                  Enter the principal amount you want to borrow
-                </span>
+            {/* Loan Amount and Interest Rate - Side by side on larger screens */}
+            <div className="flex flex-col lg:flex-row gap-4">
+              {/* Loan Amount - Takes more space on large screens */}
+              <div className="w-full lg:w-3/4">
+                <div className="form-control">
+                  <label className="label">
+                    <span className="label-text font-medium text-base-content">Loan Amount (₹)</span>
+                    <span className="label-text-alt text-base-content/60">Required</span>
+                  </label>
+                  <input
+                    type="number"
+                    value={loanDetails.principal}
+                    onChange={(e) => setLoanDetails({ ...loanDetails, principal: Number(e.target.value) })}
+                    placeholder="Enter loan amount"
+                    className="input input-bordered w-full"
+                    min="0"
+                    step="1000"
+                  />
+                  <div className="mt-2 text-sm text-base-content/50">
+                    <span className="block sm:inline">
+                      Enter the principal amount you want to borrow
+                    </span>
+                  </div>
+                </div>
               </div>
-            </div>
 
-            {/* Interest Rate */}
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium text-base-content">Interest Rate (% per annum)</span>
-                <span className="label-text-alt text-base-content/60">Required</span>
-              </label>
-              <input
-                type="number"
-                value={loanDetails.interestRate}
-                onChange={(e) => setLoanDetails({ ...loanDetails, interestRate: Number(e.target.value) })}
-                placeholder="Enter interest rate"
-                className="input input-bordered w-full"
-                min="0"
-                max="50"
-                step="0.1"
-              />
-              <div className="mt-2 text-sm text-base-content/50">
-                <span className="block sm:inline">
-                  Annual interest rate charged by the lender
-                </span>
+              {/* Interest Rate - Takes less space on large screens */}
+              <div className="w-full lg:w-1/4">
+                <div className="form-control">
+                  <label className="label">
+                    <span className="label-text font-medium text-base-content">Interest Rate (% per annum)</span>
+                    <span className="label-text-alt text-base-content/60">Required</span>
+                  </label>
+                  <input
+                    type="number"
+                    value={loanDetails.interestRate}
+                    onChange={(e) => setLoanDetails({ ...loanDetails, interestRate: Number(e.target.value) })}
+                    placeholder="Enter interest rate"
+                    className="input input-bordered w-full"
+                    min="0"
+                    max="50"
+                    step="0.1"
+                  />
+                  <div className="mt-2 text-sm text-base-content/50">
+                    <span className="block sm:inline">
+                      Annual interest rate charged by the lender
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -575,35 +594,127 @@ export default function PersonalLoanCalculator() {
                 <h3 className="card-title text-base">Visual Analysis</h3>
                 <div className="flex gap-1">
                   <button
-                    onClick={() => setActiveChart('pie')}
-                    className={`btn btn-xs ${activeChart === 'pie' ? 'btn-primary' : 'btn-ghost'}`}
+                    onClick={() => setActiveChart('breakdown')}
+                    className={`btn btn-xs ${activeChart === 'breakdown' ? 'btn-primary' : 'btn-ghost'}`}
                   >
-                    Pie
+                    Breakdown
                   </button>
                   <button
-                    onClick={() => setActiveChart('line')}
-                    className={`btn btn-xs ${activeChart === 'line' ? 'btn-primary' : 'btn-ghost'}`}
+                    onClick={() => setActiveChart('payment')}
+                    className={`btn btn-xs ${activeChart === 'payment' ? 'btn-primary' : 'btn-ghost'}`}
                   >
-                    Line
+                    Payments
                   </button>
                   <button
-                    onClick={() => setActiveChart('bar')}
-                    className={`btn btn-xs ${activeChart === 'bar' ? 'btn-primary' : 'btn-ghost'}`}
+                    onClick={() => setActiveChart('balance')}
+                    className={`btn btn-xs ${activeChart === 'balance' ? 'btn-primary' : 'btn-ghost'}`}
                   >
-                    Bar
+                    Balance
+                  </button>
+                  <button
+                    onClick={() => setActiveChart('yearly')}
+                    className={`btn btn-xs ${activeChart === 'yearly' ? 'btn-primary' : 'btn-ghost'}`}
+                  >
+                    Yearly
                   </button>
                 </div>
               </div>
               
               <div className="h-64">
-                {activeChart === 'pie' && (
-                  <Doughnut data={pieChartData} options={chartOptions} />
+                {activeChart === 'breakdown' && (
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={breakdownData}
+                        cx="50%"
+                        cy="50%"
+                        labelLine={false}
+                        outerRadius={80}
+                        fill="#8884d8"
+                        dataKey="value"
+                        label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(1)}%`}
+                      >
+                        {breakdownData.map((entry, index) => (
+                          <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                        ))}
+                      </Pie>
+                      <Tooltip 
+                        formatter={(value) => [`₹${Number(value).toLocaleString()}`, '']}
+                      />
+                      <Legend />
+                    </PieChart>
+                  </ResponsiveContainer>
                 )}
-                {activeChart === 'line' && (
-                  <Line data={lineChartData} options={chartOptions} />
+                
+                {activeChart === 'payment' && (
+                  <ResponsiveContainer width="100%" height="100%">
+                    <AreaChart
+                      data={paymentCompositionData}
+                      margin={{
+                        top: 10,
+                        right: 30,
+                        left: 0,
+                        bottom: 0,
+                      }}
+                    >
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="month" />
+                      <YAxis 
+                        tickFormatter={(value) => `₹${(value / 1000).toFixed(0)}k`}
+                      />
+                      <Tooltip content={<PaymentTooltip />} />
+                      <Area type="monotone" dataKey="principal" stackId="1" stroke="#0088FE" fill="#0088FE" />
+                      <Area type="monotone" dataKey="interest" stackId="1" stroke="#FF8042" fill="#FF8042" />
+                      <Legend />
+                    </AreaChart>
+                  </ResponsiveContainer>
                 )}
-                {activeChart === 'bar' && (
-                  <Bar data={barChartData} options={chartOptions} />
+                
+                {activeChart === 'balance' && (
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart
+                      data={balanceData}
+                      margin={{
+                        top: 10,
+                        right: 30,
+                        left: 0,
+                        bottom: 0,
+                      }}
+                    >
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="month" />
+                      <YAxis 
+                        tickFormatter={(value) => `₹${(value / 100000).toFixed(1)}L`}
+                      />
+                      <Tooltip content={<BalanceTooltip />} />
+                      <Line type="monotone" dataKey="balance" stroke="#8884d8" strokeWidth={2} dot={false} />
+                      <Legend />
+                    </LineChart>
+                  </ResponsiveContainer>
+                )}
+                
+                {activeChart === 'yearly' && (
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart
+                      data={yearlyBreakdown}
+                      margin={{
+                        top: 10,
+                        right: 30,
+                        left: 0,
+                        bottom: 0,
+                      }}
+                    >
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="year" />
+                      <YAxis 
+                        tickFormatter={(value) => `₹${(value / 100000).toFixed(1)}L`}
+                      />
+                      <Tooltip content={<YearlyTooltip />} />
+                      <Legend />
+                      <Bar dataKey="principal" stackId="a" fill="#0088FE" name="Principal" />
+                      <Bar dataKey="interest" stackId="a" fill="#FF8042" name="Interest" />
+                    </BarChart>
+                  </ResponsiveContainer>
                 )}
               </div>
             </div>
@@ -749,7 +860,6 @@ export default function PersonalLoanCalculator() {
           </div>
         </div>
       </div>
-
-      {/* FAQ Section */}</div>
+    </div>
   );
 }

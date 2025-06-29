@@ -8,7 +8,7 @@ export const financeTools: Tool[] = [
     description: "Estimate EMIs, total interest, and repayment schedule for personal loans with detailed breakdown.",
     icon: "💳",
     category: "finance",
-    ready: false
+    ready: true
   },
   {
     id: "auto-loan-calculator-online",
