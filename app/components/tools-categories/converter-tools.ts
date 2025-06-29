@@ -56,7 +56,7 @@ export const converterTools: Tool[] = [
     description: "Calculate percentages, find percentage of numbers, and solve percentage problems.",
     icon: "📊",
     category: "converter",
-    ready: false
+    ready: true
   },
   {
     id: "ratio-simplifier-converter",

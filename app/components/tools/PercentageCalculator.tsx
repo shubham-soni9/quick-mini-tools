@@ -72,9 +72,30 @@ export default function PercentageCalculator() {
     localStorage.setItem('percentageCalculatorHistory', JSON.stringify(updatedHistory));
   };
 
+  const calculationTypeOptions = [
+    { value: 'percentage-of-number', label: 'Percentage of Number' },
+    { value: 'number-from-percentage', label: 'Number from Percentage' },
+    { value: 'percentage-change', label: 'Percentage Change' },
+    { value: 'percentage-difference', label: 'Percentage Difference' },
+    { value: 'compound-percentage', label: 'Compound Percentage' },
+  ];
+
+  // Clear result when calculation type changes
+  const handleCalculationTypeChange = (newType: CalculationType) => {
+    setCalculationType(newType);
+    setResult(null); // Clear old result
+  };
+
+  // Clear result when inputs change
+  const handleInputChange = (field: string, value: string) => {
+    setInputs(prev => ({ ...prev, [field]: value }));
+    setResult(null); // Clear old result when inputs change
+  };
+
   const calculatePercentage = () => {
     let calculatedResult = 0;
     let calculationInputs = {};
+    let isValid = false;
 
     switch (calculationType) {
       case 'percentage-of-number':
@@ -83,6 +104,7 @@ export default function PercentageCalculator() {
         if (!isNaN(number) && !isNaN(percentage)) {
           calculatedResult = (number * percentage) / 100;
           calculationInputs = { number, percentage };
+          isValid = true;
         }
         break;
 
@@ -92,6 +114,7 @@ export default function PercentageCalculator() {
         if (!isNaN(resultValue) && !isNaN(resultPercentage) && resultPercentage !== 0) {
           calculatedResult = (resultValue * 100) / resultPercentage;
           calculationInputs = { resultValue, resultPercentage };
+          isValid = true;
         }
         break;
 
@@ -101,6 +124,7 @@ export default function PercentageCalculator() {
         if (!isNaN(original) && !isNaN(newVal) && original !== 0) {
           calculatedResult = ((newVal - original) / original) * 100;
           calculationInputs = { original, newVal };
+          isValid = true;
         }
         break;
 
@@ -111,6 +135,7 @@ export default function PercentageCalculator() {
           const average = (val1 + val2) / 2;
           calculatedResult = Math.abs((val1 - val2) / average) * 100;
           calculationInputs = { val1, val2 };
+          isValid = true;
         }
         break;
 
@@ -121,13 +146,16 @@ export default function PercentageCalculator() {
         if (!isNaN(principal) && !isNaN(rate) && !isNaN(time)) {
           calculatedResult = principal * Math.pow(1 + rate / 100, time);
           calculationInputs = { principal, rate, time };
+          isValid = true;
         }
         break;
     }
 
-    if (calculatedResult !== 0) {
+    if (isValid) {
       setResult(calculatedResult);
       saveToHistory(calculationType, calculationInputs, calculatedResult);
+    } else {
+      setResult(null);
     }
   };
 
@@ -184,17 +212,65 @@ export default function PercentageCalculator() {
   const handleQuickExample = (example: any) => {
     setCalculationType(example.type as CalculationType);
     setInputs(example.inputs);
+    setResult(null); // Clear old result
     // Trigger calculation after state update
-    setTimeout(() => calculatePercentage(), 0);
+    setTimeout(() => {
+      // Re-trigger calculation with the new inputs
+      const newInputs = example.inputs;
+      let calculatedResult = 0;
+      let calculationInputs = {};
+      
+      switch (example.type) {
+        case 'percentage-of-number':
+          const number = parseFloat(newInputs.number);
+          const percentage = parseFloat(newInputs.percentage);
+          if (!isNaN(number) && !isNaN(percentage)) {
+            calculatedResult = (number * percentage) / 100;
+            calculationInputs = { number, percentage };
+          }
+          break;
+        case 'number-from-percentage':
+          const resultValue = parseFloat(newInputs.number);
+          const resultPercentage = parseFloat(newInputs.percentage);
+          if (!isNaN(resultValue) && !isNaN(resultPercentage) && resultPercentage !== 0) {
+            calculatedResult = (resultValue * 100) / resultPercentage;
+            calculationInputs = { resultValue, resultPercentage };
+          }
+          break;
+        case 'percentage-change':
+          const original = parseFloat(newInputs.originalValue);
+          const newVal = parseFloat(newInputs.newValue);
+          if (!isNaN(original) && !isNaN(newVal) && original !== 0) {
+            calculatedResult = ((newVal - original) / original) * 100;
+            calculationInputs = { original, newVal };
+          }
+          break;
+        case 'percentage-difference':
+          const val1 = parseFloat(newInputs.value1);
+          const val2 = parseFloat(newInputs.value2);
+          if (!isNaN(val1) && !isNaN(val2)) {
+            const average = (val1 + val2) / 2;
+            calculatedResult = Math.abs((val1 - val2) / average) * 100;
+            calculationInputs = { val1, val2 };
+          }
+          break;
+        case 'compound-percentage':
+          const principal = parseFloat(newInputs.principal);
+          const rate = parseFloat(newInputs.rate);
+          const time = parseFloat(newInputs.time);
+          if (!isNaN(principal) && !isNaN(rate) && !isNaN(time)) {
+            calculatedResult = principal * Math.pow(1 + rate / 100, time);
+            calculationInputs = { principal, rate, time };
+          }
+          break;
+      }
+      
+      if (calculatedResult !== 0) {
+        setResult(calculatedResult);
+        saveToHistory(example.type, calculationInputs, calculatedResult);
+      }
+    }, 100);
   };
-
-  const calculationTypeOptions = [
-    { value: 'percentage-of-number', label: 'Percentage of Number' },
-    { value: 'number-from-percentage', label: 'Number from Percentage' },
-    { value: 'percentage-change', label: 'Percentage Change' },
-    { value: 'percentage-difference', label: 'Percentage Difference' },
-    { value: 'compound-percentage', label: 'Compound Percentage' },
-  ];
 
   return (
     <div className="space-y-3 mx-auto">
@@ -220,7 +296,7 @@ export default function PercentageCalculator() {
               <div className="relative">
                 <select
                   value={calculationType}
-                  onChange={(e) => setCalculationType(e.target.value as CalculationType)}
+                  onChange={(e) => handleCalculationTypeChange(e.target.value as CalculationType)}
                   className="select select-bordered w-full appearance-none pr-10"
                 >
                   {calculationTypeOptions.map((option) => (
@@ -245,7 +321,7 @@ export default function PercentageCalculator() {
                       type="text"
                       placeholder="e.g., 100"
                       value={inputs.number}
-                      onChange={(e) => setInputs({ ...inputs, number: e.target.value })}
+                      onChange={(e) => handleInputChange('number', e.target.value)}
                       className="input input-bordered w-full"
                     />
                   </div>
@@ -257,7 +333,7 @@ export default function PercentageCalculator() {
                       type="text"
                       placeholder="e.g., 15"
                       value={inputs.percentage}
-                      onChange={(e) => setInputs({ ...inputs, percentage: e.target.value })}
+                      onChange={(e) => handleInputChange('percentage', e.target.value)}
                       className="input input-bordered w-full"
                     />
                   </div>
@@ -274,7 +350,7 @@ export default function PercentageCalculator() {
                       type="text"
                       placeholder="e.g., 25"
                       value={inputs.number}
-                      onChange={(e) => setInputs({ ...inputs, number: e.target.value })}
+                      onChange={(e) => handleInputChange('number', e.target.value)}
                       className="input input-bordered w-full"
                     />
                   </div>
@@ -286,7 +362,7 @@ export default function PercentageCalculator() {
                       type="text"
                       placeholder="e.g., 20"
                       value={inputs.percentage}
-                      onChange={(e) => setInputs({ ...inputs, percentage: e.target.value })}
+                      onChange={(e) => handleInputChange('percentage', e.target.value)}
                       className="input input-bordered w-full"
                     />
                   </div>
@@ -303,7 +379,7 @@ export default function PercentageCalculator() {
                       type="text"
                       placeholder="e.g., 50"
                       value={inputs.originalValue}
-                      onChange={(e) => setInputs({ ...inputs, originalValue: e.target.value })}
+                      onChange={(e) => handleInputChange('originalValue', e.target.value)}
                       className="input input-bordered w-full"
                     />
                   </div>
@@ -315,7 +391,7 @@ export default function PercentageCalculator() {
                       type="text"
                       placeholder="e.g., 65"
                       value={inputs.newValue}
-                      onChange={(e) => setInputs({ ...inputs, newValue: e.target.value })}
+                      onChange={(e) => handleInputChange('newValue', e.target.value)}
                       className="input input-bordered w-full"
                     />
                   </div>
@@ -332,7 +408,7 @@ export default function PercentageCalculator() {
                       type="text"
                       placeholder="e.g., 80"
                       value={inputs.value1}
-                      onChange={(e) => setInputs({ ...inputs, value1: e.target.value })}
+                      onChange={(e) => handleInputChange('value1', e.target.value)}
                       className="input input-bordered w-full"
                     />
                   </div>
@@ -344,7 +420,7 @@ export default function PercentageCalculator() {
                       type="text"
                       placeholder="e.g., 100"
                       value={inputs.value2}
-                      onChange={(e) => setInputs({ ...inputs, value2: e.target.value })}
+                      onChange={(e) => handleInputChange('value2', e.target.value)}
                       className="input input-bordered w-full"
                     />
                   </div>
@@ -361,7 +437,7 @@ export default function PercentageCalculator() {
                       type="text"
                       placeholder="e.g., 1000"
                       value={inputs.principal}
-                      onChange={(e) => setInputs({ ...inputs, principal: e.target.value })}
+                      onChange={(e) => handleInputChange('principal', e.target.value)}
                       className="input input-bordered w-full"
                     />
                   </div>
@@ -373,7 +449,7 @@ export default function PercentageCalculator() {
                       type="text"
                       placeholder="e.g., 5"
                       value={inputs.rate}
-                      onChange={(e) => setInputs({ ...inputs, rate: e.target.value })}
+                      onChange={(e) => handleInputChange('rate', e.target.value)}
                       className="input input-bordered w-full"
                     />
                   </div>
@@ -385,7 +461,7 @@ export default function PercentageCalculator() {
                       type="text"
                       placeholder="e.g., 3"
                       value={inputs.time}
-                      onChange={(e) => setInputs({ ...inputs, time: e.target.value })}
+                      onChange={(e) => handleInputChange('time', e.target.value)}
                       className="input input-bordered w-full"
                     />
                   </div>
