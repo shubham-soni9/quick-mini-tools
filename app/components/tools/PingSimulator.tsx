@@ -1,0 +1,679 @@
+"use client";
+
+import { useState, useEffect, useRef } from 'react';
+
+import { getToolById } from '../tools-categories';
+
+interface PingResult {
+  sequence: number;
+  target: string;
+  responseTime: number;
+  status: 'success' | 'timeout' | 'error';
+  timestamp: string;
+  ttl?: number;
+  bytes?: number;
+}
+
+interface PingStats {
+  target: string;
+  totalPings: number;
+  successfulPings: number;
+  failedPings: number;
+  minResponseTime: number;
+  maxResponseTime: number;
+  avgResponseTime: number;
+  packetLoss: number;
+  startTime: string;
+  endTime: string;
+  duration: number;
+}
+
+interface PingConfig {
+  count: number;
+  interval: number;
+  timeout: number;
+  packetSize: number;
+  ttl: number;
+}
+
+export default function PingSimulator() {
+  const [target, setTarget] = useState<string>('');
+  const [isRunning, setIsRunning] = useState(false);
+  const [results, setResults] = useState<PingResult[]>([]);
+  const [stats, setStats] = useState<PingStats | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [copied, setCopied] = useState<null | 'summary' | 'results'>(null);
+  const [history, setHistory] = useState<PingStats[]>([]);
+  const [showAdvanced, setShowAdvanced] = useState(false);
+  const [config, setConfig] = useState<PingConfig>({
+    count: 10,
+    interval: 1000,
+    timeout: 5000,
+    packetSize: 64,
+    ttl: 64
+  });
+  const [showChart, setShowChart] = useState(true);
+  const [autoScroll, setAutoScroll] = useState(true);
+  
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const resultsEndRef = useRef<HTMLDivElement>(null);
+
+  const validateTarget = (target: string): boolean => {
+    if (!target.trim()) return false;
+    
+    // Basic validation for IP addresses and hostnames
+    const ipv4Regex = /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
+    const hostnameRegex = /^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
+    
+    return ipv4Regex.test(target) || hostnameRegex.test(target);
+  };
+
+  const simulatePing = async (target: string, sequence: number): Promise<PingResult> => {
+    const startTime = Date.now();
+    
+    // Simulate network latency and potential failures
+    const baseLatency = Math.random() * 50 + 10; // 10-60ms base latency
+    const jitter = (Math.random() - 0.5) * 20; // ±10ms jitter
+    const responseTime = Math.max(1, baseLatency + jitter);
+    
+    // Simulate packet loss (5% chance)
+    const packetLoss = Math.random() < 0.05;
+    
+    // Simulate timeout (2% chance)
+    const timeout = Math.random() < 0.02;
+    
+    await new Promise(resolve => window.setTimeout(resolve, Math.min(responseTime, 100)));
+    
+    if (timeout) {
+      return {
+        sequence,
+        target,
+        responseTime: config.timeout,
+        status: 'timeout',
+        timestamp: new Date().toISOString()
+      };
+    }
+    
+    if (packetLoss) {
+      return {
+        sequence,
+        target,
+        responseTime: 0,
+        status: 'error',
+        timestamp: new Date().toISOString()
+      };
+    }
+    
+    return {
+      sequence,
+      target,
+      responseTime: Math.round(responseTime),
+      status: 'success',
+      timestamp: new Date().toISOString(),
+      ttl: config.ttl,
+      bytes: config.packetSize
+    };
+  };
+
+  const startPing = async () => {
+    if (!target.trim()) {
+      setError('Please enter a target hostname or IP address');
+      return;
+    }
+
+    if (!validateTarget(target.trim())) {
+      setError('Please enter a valid hostname or IP address');
+      return;
+    }
+
+    try {
+      setIsRunning(true);
+      setError(null);
+      setResults([]);
+      setStats(null);
+
+      const startTime = new Date();
+      const pingResults: PingResult[] = [];
+      const normalizedTarget = target.trim();
+
+      for (let i = 1; i <= config.count; i++) {
+        if (!isRunning) break; // Allow stopping mid-ping
+
+        const result = await simulatePing(normalizedTarget, i);
+        pingResults.push(result);
+        setResults([...pingResults]);
+
+        // Auto-scroll to bottom
+        if (autoScroll && resultsEndRef.current) {
+          resultsEndRef.current.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Wait for interval (except for last ping)
+        if (i < config.count) {
+          await new Promise(resolve => window.setTimeout(resolve, config.interval));
+        }
+      }
+
+      const endTime = new Date();
+      const duration = endTime.getTime() - startTime.getTime();
+      
+      // Calculate statistics
+      const successfulPings = pingResults.filter(r => r.status === 'success');
+      const failedPings = pingResults.filter(r => r.status !== 'success');
+      const responseTimes = successfulPings.map(r => r.responseTime);
+      
+      const pingStats: PingStats = {
+        target: normalizedTarget,
+        totalPings: pingResults.length,
+        successfulPings: successfulPings.length,
+        failedPings: failedPings.length,
+        minResponseTime: responseTimes.length > 0 ? Math.min(...responseTimes) : 0,
+        maxResponseTime: responseTimes.length > 0 ? Math.max(...responseTimes) : 0,
+        avgResponseTime: responseTimes.length > 0 ? Math.round(responseTimes.reduce((a, b) => a + b, 0) / responseTimes.length) : 0,
+        packetLoss: Math.round((failedPings.length / pingResults.length) * 100),
+        startTime: startTime.toISOString(),
+        endTime: endTime.toISOString(),
+        duration
+      };
+
+      setStats(pingStats);
+      
+      // Add to history
+      setHistory(prev => [pingStats, ...prev.slice(0, 9)]); // Keep last 10 results
+
+    } catch (err) {
+      setError('Failed to perform ping test. Please try again.');
+    } finally {
+      setIsRunning(false);
+    }
+  };
+
+  const stopPing = () => {
+    setIsRunning(false);
+  };
+
+  const copyToClipboard = async (text: string, type: 'summary' | 'results') => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(type);
+      window.setTimeout(() => setCopied(null), 2000);
+    } catch (err) {
+      console.error('Failed to copy to clipboard:', err);
+    }
+  };
+
+  const getStatusColor = (status: string): string => {
+    switch (status) {
+      case 'success': return 'text-green-600';
+      case 'timeout': return 'text-yellow-600';
+      case 'error': return 'text-red-600';
+      default: return 'text-gray-600';
+    }
+  };
+
+  const getStatusIcon = (status: string): string => {
+    switch (status) {
+      case 'success': return '✅';
+      case 'timeout': return '⏰';
+      case 'error': return '❌';
+      default: return '❓';
+    }
+  };
+
+  const generateSummary = (): string => {
+    if (!stats) return '';
+    
+    return `Ping Statistics for ${stats.target}
+Packets: Sent = ${stats.totalPings}, Received = ${stats.successfulPings}, Lost = ${stats.failedPings} (${stats.packetLoss}% loss)
+Approximate round trip times in milliseconds:
+    Minimum = ${stats.minResponseTime}ms, Maximum = ${stats.maxResponseTime}ms, Average = ${stats.avgResponseTime}ms
+Duration: ${Math.round(stats.duration / 1000)}s
+Start: ${new Date(stats.startTime).toLocaleString()}
+End: ${new Date(stats.endTime).toLocaleString()}`;
+  };
+
+  const generateResults = (): string => {
+    if (!results.length) return '';
+    
+    return results.map(result => {
+      if (result.status === 'success') {
+        return `Reply from ${result.target}: bytes=${result.bytes} time=${result.responseTime}ms TTL=${result.ttl}`;
+      } else if (result.status === 'timeout') {
+        return `Request timed out.`;
+      } else {
+        return `Request failed.`;
+      }
+    }).join('\n');
+  };
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && !isRunning) {
+      startPing();
+    }
+  };
+
+  const quickTargets = [
+    '8.8.8.8',      // Google DNS
+    '1.1.1.1',      // Cloudflare DNS
+    '208.67.222.222', // OpenDNS
+    'google.com',   // Google
+    'github.com',   // GitHub
+    'stackoverflow.com' // Stack Overflow
+  ];
+
+  // Calculate chart data
+  const chartData = results.map((result, index) => ({
+    sequence: result.sequence,
+    responseTime: result.status === 'success' ? result.responseTime : 0,
+    status: result.status
+  }));
+
+  return (
+    <div className="space-y-6">
+      {/* Input Section */}
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+        <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+          Ping Simulator Tool
+        </h2>
+        
+        <div className="space-y-4">
+          <div>
+            <label htmlFor="target" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              Target Hostname or IP Address
+            </label>
+            <div className="flex gap-2">
+              <input
+                type="text"
+                id="target"
+                value={target}
+                onChange={(e) => setTarget(e.target.value)}
+                onKeyPress={handleKeyPress}
+                placeholder="Enter target (e.g., google.com or 8.8.8.8)"
+                className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                disabled={isRunning}
+              />
+              <button
+                onClick={isRunning ? stopPing : startPing}
+                className={`px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 ${
+                  isRunning 
+                    ? 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500' 
+                    : 'bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500'
+                }`}
+              >
+                {isRunning ? 'Stop' : 'Start Ping'}
+              </button>
+            </div>
+          </div>
+
+          {/* Quick Target Buttons */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              Quick Targets
+            </label>
+            <div className="flex flex-wrap gap-2">
+              {quickTargets.map((quickTarget) => (
+                <button
+                  key={quickTarget}
+                  onClick={() => {
+                    setTarget(quickTarget);
+                    if (!isRunning) {
+                      startPing();
+                    }
+                  }}
+                  disabled={isRunning}
+                  className="px-3 py-1 text-sm bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-md hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors disabled:opacity-50"
+                >
+                  {quickTarget}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Advanced Options */}
+          <div>
+            <button
+              onClick={() => setShowAdvanced(!showAdvanced)}
+              className="text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
+            >
+              {showAdvanced ? 'Hide' : 'Show'} Advanced Options
+            </button>
+            
+            {showAdvanced && (
+              <div className="mt-3 space-y-3 p-4 bg-gray-50 dark:bg-gray-700 rounded-md">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm text-gray-700 dark:text-gray-300 mb-1">
+                      Number of Pings
+                    </label>
+                    <input
+                      type="number"
+                      min="1"
+                      max="100"
+                      value={config.count}
+                      onChange={(e) => setConfig(prev => ({ ...prev, count: Number(e.target.value) }))}
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm dark:bg-gray-600 dark:text-white"
+                    />
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm text-gray-700 dark:text-gray-300 mb-1">
+                      Interval (ms)
+                    </label>
+                    <input
+                      type="number"
+                      min="100"
+                      max="10000"
+                      step="100"
+                      value={config.interval}
+                      onChange={(e) => setConfig(prev => ({ ...prev, interval: Number(e.target.value) }))}
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm dark:bg-gray-600 dark:text-white"
+                    />
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm text-gray-700 dark:text-gray-300 mb-1">
+                      Timeout (ms)
+                    </label>
+                    <input
+                      type="number"
+                      min="1000"
+                      max="30000"
+                      step="1000"
+                      value={config.timeout}
+                      onChange={(e) => setConfig(prev => ({ ...prev, timeout: Number(e.target.value) }))}
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm dark:bg-gray-600 dark:text-white"
+                    />
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm text-gray-700 dark:text-gray-300 mb-1">
+                      Packet Size (bytes)
+                    </label>
+                    <input
+                      type="number"
+                      min="32"
+                      max="65507"
+                      step="1"
+                      value={config.packetSize}
+                      onChange={(e) => setConfig(prev => ({ ...prev, packetSize: Number(e.target.value) }))}
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm dark:bg-gray-600 dark:text-white"
+                    />
+                  </div>
+                </div>
+                
+                <div className="flex items-center space-x-4">
+                  <div className="flex items-center">
+                    <input
+                      type="checkbox"
+                      id="showChart"
+                      checked={showChart}
+                      onChange={(e) => setShowChart(e.target.checked)}
+                      className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                    />
+                    <label htmlFor="showChart" className="ml-2 text-sm text-gray-700 dark:text-gray-300">
+                      Show response time chart
+                    </label>
+                  </div>
+                  
+                  <div className="flex items-center">
+                    <input
+                      type="checkbox"
+                      id="autoScroll"
+                      checked={autoScroll}
+                      onChange={(e) => setAutoScroll(e.target.checked)}
+                      className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                    />
+                    <label htmlFor="autoScroll" className="ml-2 text-sm text-gray-700 dark:text-gray-300">
+                      Auto-scroll results
+                    </label>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {error && (
+            <div className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md">
+              <p className="text-red-800 dark:text-red-200 text-sm">{error}</p>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Results Section */}
+      {results.length > 0 && (
+        <div className="space-y-6">
+          {/* Statistics Card */}
+          {stats && (
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                  Ping Statistics
+                </h3>
+                <button
+                  onClick={() => copyToClipboard(generateSummary(), 'summary')}
+                  className="text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
+                >
+                  {copied === 'summary' ? 'Copied!' : 'Copy Summary'}
+                </button>
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Target</div>
+                  <div className="text-lg font-semibold text-gray-900 dark:text-white">{stats.target}</div>
+                </div>
+                <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Packets</div>
+                  <div className="text-lg font-semibold text-gray-900 dark:text-white">
+                    {stats.successfulPings}/{stats.totalPings} ({stats.packetLoss}% loss)
+                  </div>
+                </div>
+                <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Avg Response</div>
+                  <div className="text-lg font-semibold text-gray-900 dark:text-white">{stats.avgResponseTime}ms</div>
+                </div>
+                <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Duration</div>
+                  <div className="text-lg font-semibold text-gray-900 dark:text-white">{Math.round(stats.duration / 1000)}s</div>
+                </div>
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="flex justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                  <span className="text-gray-700 dark:text-gray-300">Min Response Time</span>
+                  <span className="font-medium text-gray-900 dark:text-white">{stats.minResponseTime}ms</span>
+                </div>
+                <div className="flex justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                  <span className="text-gray-700 dark:text-gray-300">Max Response Time</span>
+                  <span className="font-medium text-gray-900 dark:text-white">{stats.maxResponseTime}ms</span>
+                </div>
+                <div className="flex justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                  <span className="text-gray-700 dark:text-gray-300">Packet Loss</span>
+                  <span className="font-medium text-gray-900 dark:text-white">{stats.packetLoss}%</span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Response Time Chart */}
+          {showChart && chartData.length > 0 && (
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+                Response Time Chart
+              </h3>
+              
+              <div className="h-64 bg-gray-50 dark:bg-gray-700 rounded-lg p-4 overflow-x-auto">
+                <div className="flex items-end h-full space-x-1 min-w-max">
+                  {chartData.map((data, index) => {
+                    const maxResponseTime = Math.max(...chartData.map(d => d.responseTime));
+                    const height = maxResponseTime > 0 ? (data.responseTime / maxResponseTime) * 100 : 0;
+                    
+                    return (
+                      <div key={index} className="flex flex-col items-center">
+                        <div 
+                          className={`w-8 rounded-t ${
+                            data.status === 'success' 
+                              ? 'bg-green-500' 
+                              : data.status === 'timeout' 
+                                ? 'bg-yellow-500' 
+                                : 'bg-red-500'
+                          }`}
+                          style={{ height: `${Math.max(height, 4)}%` }}
+                        />
+                        <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">
+                          {data.sequence}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+              
+              <div className="flex justify-center space-x-6 mt-4 text-sm text-gray-600 dark:text-gray-400">
+                <div className="flex items-center">
+                  <div className="w-3 h-3 bg-green-500 rounded mr-2"></div>
+                  Success
+                </div>
+                <div className="flex items-center">
+                  <div className="w-3 h-3 bg-yellow-500 rounded mr-2"></div>
+                  Timeout
+                </div>
+                <div className="flex items-center">
+                  <div className="w-3 h-3 bg-red-500 rounded mr-2"></div>
+                  Failed
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Ping Results */}
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                Ping Results
+              </h3>
+              <button
+                onClick={() => copyToClipboard(generateResults(), 'results')}
+                className="text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
+              >
+                {copied === 'results' ? 'Copied!' : 'Copy Results'}
+              </button>
+            </div>
+            
+            <div className="max-h-96 overflow-y-auto bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+              <div className="space-y-2">
+                {results.map((result, index) => (
+                  <div key={index} className="flex items-center justify-between p-2 bg-white dark:bg-gray-800 rounded">
+                    <div className="flex items-center space-x-3">
+                      <span className={`text-sm font-medium ${getStatusColor(result.status)}`}>
+                        {getStatusIcon(result.status)}
+                      </span>
+                      <span className="text-sm text-gray-900 dark:text-white">
+                        #{result.sequence}
+                      </span>
+                      <span className="text-sm text-gray-600 dark:text-gray-400">
+                        {result.target}
+                      </span>
+                    </div>
+                    
+                    <div className="text-sm text-gray-600 dark:text-gray-400">
+                      {result.status === 'success' ? (
+                        <>
+                          <span className="text-green-600">{result.responseTime}ms</span>
+                          <span className="ml-2">TTL={result.ttl}</span>
+                        </>
+                      ) : result.status === 'timeout' ? (
+                        <span className="text-yellow-600">Request timed out</span>
+                      ) : (
+                        <span className="text-red-600">Request failed</span>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div ref={resultsEndRef} />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* History Section */}
+      {history.length > 0 && (
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+            Recent Ping Tests
+          </h3>
+          
+          <div className="space-y-2">
+            {history.map((pingStat, index) => (
+              <div
+                key={index}
+                onClick={() => {
+                  setTarget(pingStat.target);
+                  if (!isRunning) {
+                    startPing();
+                  }
+                }}
+                className="p-3 bg-gray-50 dark:bg-gray-700 rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors"
+              >
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="font-medium text-gray-900 dark:text-white">{pingStat.target}</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">
+                      {pingStat.successfulPings}/{pingStat.totalPings} packets ({pingStat.packetLoss}% loss) - Avg: {pingStat.avgResponseTime}ms
+                    </div>
+                  </div>
+                  <div className="text-sm text-gray-500 dark:text-gray-400">
+                    {new Date(pingStat.startTime).toLocaleTimeString()}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* About Section */}
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+          About Ping Simulator
+        </h3>
+        
+        <div className="prose dark:prose-invert max-w-none">
+          <p className="text-gray-600 dark:text-gray-400 mb-4">
+            Ping simulator tests network connectivity by sending ICMP echo request packets to a target host 
+            and measuring the response times. This tool helps diagnose network issues, measure latency, 
+            and assess network performance.
+          </p>
+          
+          <h4 className="text-md font-semibold text-gray-900 dark:text-white mb-2">How It Works:</h4>
+          <ul className="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-1 mb-4">
+            <li>Sends ICMP echo request packets to the target host</li>
+            <li>Measures round-trip time for each packet</li>
+            <li>Calculates packet loss percentage</li>
+            <li>Provides statistical analysis of response times</li>
+          </ul>
+          
+          <h4 className="text-md font-semibold text-gray-900 dark:text-white mb-2">Common Uses:</h4>
+          <ul className="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-1 mb-4">
+            <li>Network connectivity testing and troubleshooting</li>
+            <li>Measuring network latency and performance</li>
+            <li>Detecting network congestion and packet loss</li>
+            <li>Monitoring network stability over time</li>
+            <li>Testing DNS resolution and routing</li>
+          </ul>
+          
+          <h4 className="text-md font-semibold text-gray-900 dark:text-white mb-2">Important Notes:</h4>
+          <ul className="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-1">
+            <li>This is a simulation - real ping requires system-level access</li>
+            <li>Some networks may block ICMP packets</li>
+            <li>Response times may vary based on network conditions</li>
+            <li>Packet loss can indicate network congestion or issues</li>
+            <li>High latency may indicate network problems or distance</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
