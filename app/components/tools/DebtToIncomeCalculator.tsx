@@ -1,36 +1,27 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-
 import { getToolById } from '../tools-categories';
 import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  BarElement,
-  Title,
+  BarChart,
+  Bar,
+  LineChart,
+  Line,
+  PieChart,
+  Pie,
+  Cell,
+  XAxis,
+  YAxis,
+  CartesianGrid,
   Tooltip,
   Legend,
-  ArcElement,
-  Filler,
-} from 'chart.js';
-import { Line, Bar, Doughnut } from 'react-chartjs-2';
-
-// Register Chart.js components
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend,
-  ArcElement,
-  Filler
-);
+  ResponsiveContainer,
+  AreaChart,
+  Area
+} from 'recharts';
+import AmountInWords from '../AmountInWords';
+import CurrencySelector from '../CurrencySelector';
+import { getCurrencySymbol } from '../utils/currencyUtils';
 
 interface IncomeSource {
   id: string;
@@ -114,6 +105,8 @@ export default function DebtToIncomeCalculator() {
   const [copied, setCopied] = useState<null | 'summary' | 'analysis'>(null);
   const [activeChart, setActiveChart] = useState<'dti' | 'breakdown' | 'recommendations'>('dti');
   const [showAdvanced, setShowAdvanced] = useState(false);
+  const [isCalculated, setIsCalculated] = useState(false);
+  const [selectedCurrency, setSelectedCurrency] = useState('INR');
 
   // Convert different frequencies to monthly amounts
   const convertToMonthly = (amount: number, frequency: string): number => {
@@ -192,6 +185,8 @@ export default function DebtToIncomeCalculator() {
       maxRecommendedDebt,
       availableForNewDebt
     });
+    
+    setIsCalculated(true);
   };
 
   // Auto-calculate when inputs change
@@ -253,17 +248,39 @@ export default function DebtToIncomeCalculator() {
     setTimeout(() => setCopied(null), 1000);
   };
 
+  // Clear all data
+  const clearAll = () => {
+    setIncomeSources([
+      {
+        id: '1',
+        name: 'Primary Job',
+        amount: 0,
+        frequency: 'monthly'
+      }
+    ]);
+    setDebtObligations([
+      {
+        id: '1',
+        name: 'Home Loan EMI',
+        amount: 0,
+        frequency: 'monthly',
+        type: 'mortgage'
+      }
+    ]);
+    setIsCalculated(false);
+  };
+
   // Generate summary text
   const generateSummary = () => {
     return `Debt-to-Income Ratio Calculator Summary
 
 MONTHLY INCOME:
-${incomeSources.map(income => `- ${income.name}: ₹${convertToMonthly(income.amount, income.frequency).toLocaleString()}`).join('\n')}
-Total Monthly Income: ₹${analysis.totalMonthlyIncome.toLocaleString()}
+${incomeSources.map(income => `- ${income.name}: ${getCurrencySymbol(selectedCurrency)}${convertToMonthly(income.amount, income.frequency).toLocaleString()}`).join('\n')}
+Total Monthly Income: ${getCurrencySymbol(selectedCurrency)}${analysis.totalMonthlyIncome.toLocaleString()}
 
 MONTHLY DEBT OBLIGATIONS:
-${debtObligations.map(debt => `- ${debt.name}: ₹${convertToMonthly(debt.amount, debt.frequency).toLocaleString()}`).join('\n')}
-Total Monthly Debt: ₹${analysis.totalMonthlyDebt.toLocaleString()}
+${debtObligations.map(debt => `- ${debt.name}: ${getCurrencySymbol(selectedCurrency)}${convertToMonthly(debt.amount, debt.frequency).toLocaleString()}`).join('\n')}
+Total Monthly Debt: ${getCurrencySymbol(selectedCurrency)}${analysis.totalMonthlyDebt.toLocaleString()}
 
 DTI ANALYSIS:
 - Debt-to-Income Ratio: ${analysis.dtiRatio.toFixed(1)}%
@@ -274,157 +291,117 @@ DTI ANALYSIS:
 RECOMMENDATIONS:
 ${analysis.recommendations.join('\n')}
 
-AVAILABLE FOR NEW DEBT: ₹${analysis.availableForNewDebt.toLocaleString()}`;
+AVAILABLE FOR NEW DEBT: ${getCurrencySymbol(selectedCurrency)}${analysis.availableForNewDebt.toLocaleString()}`;
   };
 
   // Chart data
-  const dtiChartData = {
-    labels: ['Income', 'Debt', 'Available'],
-    datasets: [
-      {
-        data: [
-          analysis.totalMonthlyIncome,
-          analysis.totalMonthlyDebt,
-          analysis.availableForNewDebt
-        ],
-        backgroundColor: [
-          'rgba(34, 197, 94, 0.8)',
-          'rgba(239, 68, 68, 0.8)',
-          'rgba(59, 130, 246, 0.8)'
-        ],
-        borderColor: [
-          'rgba(34, 197, 94, 1)',
-          'rgba(239, 68, 68, 1)',
-          'rgba(59, 130, 246, 1)'
-        ],
-        borderWidth: 1
-      }
-    ]
-  };
+  const dtiChartData = [
+    { name: 'Income', value: analysis.totalMonthlyIncome, color: '#22c55e' },
+    { name: 'Debt', value: analysis.totalMonthlyDebt, color: '#ef4444' },
+    { name: 'Available', value: analysis.availableForNewDebt, color: '#3b82f6' }
+  ];
 
-  const breakdownChartData = {
-    labels: debtObligations.map(debt => debt.name),
-    datasets: [
-      {
-        label: 'Monthly Payment (₹)',
-        data: debtObligations.map(debt => convertToMonthly(debt.amount, debt.frequency)),
-        backgroundColor: debtObligations.map((_, index) => 
-          index % 2 === 0 ? 'rgba(239, 68, 68, 0.8)' : 'rgba(245, 158, 11, 0.8)'
-        ),
-        borderColor: debtObligations.map((_, index) => 
-          index % 2 === 0 ? 'rgba(239, 68, 68, 1)' : 'rgba(245, 158, 11, 1)'
-        ),
-        borderWidth: 1
-      }
-    ]
-  };
+  const breakdownChartData = debtObligations.map(debt => ({
+    name: debt.name,
+    amount: convertToMonthly(debt.amount, debt.frequency)
+  }));
 
-  const recommendationsChartData = {
-    labels: ['Current DTI', 'Recommended Max', 'Available'],
-    datasets: [
-      {
-        data: [
-          analysis.dtiRatio,
-          43 - analysis.dtiRatio,
-          analysis.availableForNewDebt / analysis.totalMonthlyIncome * 100
-        ],
-        backgroundColor: [
-          analysis.dtiRatio > 43 ? 'rgba(239, 68, 68, 0.8)' : 'rgba(34, 197, 94, 0.8)',
-          'rgba(59, 130, 246, 0.8)',
-          'rgba(34, 197, 94, 0.8)'
-        ],
-        borderColor: [
-          analysis.dtiRatio > 43 ? 'rgba(239, 68, 68, 1)' : 'rgba(34, 197, 94, 1)',
-          'rgba(59, 130, 246, 1)',
-          'rgba(34, 197, 94, 1)'
-        ],
-        borderWidth: 1
-      }
-    ]
-  };
+  const recommendationsChartData = [
+    { name: 'Current DTI', value: analysis.dtiRatio, color: analysis.dtiRatio > 43 ? '#ef4444' : '#22c55e' },
+    { name: 'Recommended Max', value: 43 - analysis.dtiRatio, color: '#3b82f6' },
+    { name: 'Available', value: analysis.availableForNewDebt / analysis.totalMonthlyIncome * 100, color: '#22c55e' }
+  ];
 
   const tool = getToolById('debt-to-income-ratio-calculator');
 
   const getCategoryColor = (category: string) => {
     switch (category) {
-      case 'excellent': return 'text-green-600 bg-green-50';
-      case 'good': return 'text-blue-600 bg-blue-50';
-      case 'fair': return 'text-yellow-600 bg-yellow-50';
-      case 'poor': return 'text-orange-600 bg-orange-50';
-      case 'very-poor': return 'text-red-600 bg-red-50';
-      default: return 'text-gray-600 bg-gray-50';
+      case 'excellent': return 'text-success';
+      case 'good': return 'text-info';
+      case 'fair': return 'text-warning';
+      case 'poor': return 'text-error';
+      case 'very-poor': return 'text-error';
+      default: return 'text-base-content';
+    }
+  };
+
+  const getCategoryBadge = (category: string) => {
+    switch (category) {
+      case 'excellent': return 'badge badge-success';
+      case 'good': return 'badge badge-info';
+      case 'fair': return 'badge badge-warning';
+      case 'poor': return 'badge badge-error';
+      case 'very-poor': return 'badge badge-error';
+      default: return 'badge badge-neutral';
     }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 to-teal-100 py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
-            Debt-to-Income Ratio Calculator
-          </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Assess your financial health based on monthly income and debt payments
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Input Section */}
-          <div className="lg:col-span-1">
+    <div className="space-y-3 mx-auto">
+      {/* Main Calculator Section */}
+      <div className="flex flex-col lg:flex-row gap-2">
+        {/* Input Section - Left Side */}
+        <div className="card bg-base-100 shadow-xs h-fit">
+          <div className="card-body space-y-4">
             {/* Income Sources */}
-            <div className="bg-white rounded-lg shadow-lg p-6 mb-6">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">Income Sources</h2>
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium text-base-content">Income Sources</span>
+                <span className="label-text-alt text-base-content/60">Required</span>
+              </label>
               
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {incomeSources.map((income, index) => (
-                  <div key={income.id} className="border border-gray-200 rounded-lg p-4">
-                    <div className="flex justify-between items-center mb-3">
-                      <h3 className="font-medium text-gray-900">Income {index + 1}</h3>
-                      {incomeSources.length > 1 && (
-                        <button
-                          onClick={() => removeIncomeSource(income.id)}
-                          className="text-red-500 hover:text-red-700"
+                  <div key={income.id} className="card bg-base-200/50 shadow-xs">
+                    <div className="card-body p-4">
+                      <div className="flex justify-between items-center mb-3">
+                        <h3 className="font-medium text-base-content">Income {index + 1}</h3>
+                        {incomeSources.length > 1 && (
+                          <button
+                            onClick={() => removeIncomeSource(income.id)}
+                            className="btn btn-ghost btn-xs text-error"
+                          >
+                            ✕
+                          </button>
+                        )}
+                      </div>
+                      
+                      <div className="space-y-3">
+                        <input
+                          type="text"
+                          value={income.name}
+                          onChange={(e) => updateIncomeSource(income.id, 'name', e.target.value)}
+                          className="input input-bordered w-full"
+                          placeholder="Income source name"
+                        />
+                        
+                        <input
+                          type="number"
+                          value={income.amount}
+                          onChange={(e) => updateIncomeSource(income.id, 'amount', Number(e.target.value))}
+                          className="input input-bordered w-full"
+                          placeholder="Amount"
+                          min="0"
+                        />
+                        
+                        <select
+                          value={income.frequency}
+                          onChange={(e) => updateIncomeSource(income.id, 'frequency', e.target.value as any)}
+                          className="select select-bordered w-full"
                         >
-                          ✕
-                        </button>
-                      )}
-                    </div>
-                    
-                    <div className="space-y-3">
-                      <input
-                        type="text"
-                        value={income.name}
-                        onChange={(e) => updateIncomeSource(income.id, 'name', e.target.value)}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                        placeholder="Income source name"
-                      />
-                      
-                      <input
-                        type="number"
-                        value={income.amount}
-                        onChange={(e) => updateIncomeSource(income.id, 'amount', Number(e.target.value))}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                        placeholder="Amount"
-                      />
-                      
-                      <select
-                        value={income.frequency}
-                        onChange={(e) => updateIncomeSource(income.id, 'frequency', e.target.value as any)}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                      >
-                        <option value="monthly">Monthly</option>
-                        <option value="weekly">Weekly</option>
-                        <option value="bi-weekly">Bi-weekly</option>
-                        <option value="annual">Annual</option>
-                      </select>
+                          <option value="monthly">Monthly</option>
+                          <option value="weekly">Weekly</option>
+                          <option value="bi-weekly">Bi-weekly</option>
+                          <option value="annual">Annual</option>
+                        </select>
+                      </div>
                     </div>
                   </div>
                 ))}
                 
                 <button
                   onClick={addIncomeSource}
-                  className="w-full py-2 px-4 border-2 border-dashed border-gray-300 rounded-lg text-gray-600 hover:border-gray-400 hover:text-gray-800 transition-colors"
+                  className="btn btn-outline btn-sm w-full"
                 >
                   + Add Income Source
                 </button>
@@ -432,294 +409,394 @@ AVAILABLE FOR NEW DEBT: ₹${analysis.availableForNewDebt.toLocaleString()}`;
             </div>
 
             {/* Debt Obligations */}
-            <div className="bg-white rounded-lg shadow-lg p-6 mb-6">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">Debt Obligations</h2>
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium text-base-content">Debt Obligations</span>
+                <span className="label-text-alt text-base-content/60">Required</span>
+              </label>
               
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {debtObligations.map((debt, index) => (
-                  <div key={debt.id} className="border border-gray-200 rounded-lg p-4">
-                    <div className="flex justify-between items-center mb-3">
-                      <h3 className="font-medium text-gray-900">Debt {index + 1}</h3>
-                      {debtObligations.length > 1 && (
-                        <button
-                          onClick={() => removeDebtObligation(debt.id)}
-                          className="text-red-500 hover:text-red-700"
+                  <div key={debt.id} className="card bg-base-200/50 shadow-xs">
+                    <div className="card-body p-4">
+                      <div className="flex justify-between items-center mb-3">
+                        <h3 className="font-medium text-base-content">Debt {index + 1}</h3>
+                        {debtObligations.length > 1 && (
+                          <button
+                            onClick={() => removeDebtObligation(debt.id)}
+                            className="btn btn-ghost btn-xs text-error"
+                          >
+                            ✕
+                          </button>
+                        )}
+                      </div>
+                      
+                      <div className="space-y-3">
+                        <input
+                          type="text"
+                          value={debt.name}
+                          onChange={(e) => updateDebtObligation(debt.id, 'name', e.target.value)}
+                          className="input input-bordered w-full"
+                          placeholder="Debt name"
+                        />
+                        
+                        <input
+                          type="number"
+                          value={debt.amount}
+                          onChange={(e) => updateDebtObligation(debt.id, 'amount', Number(e.target.value))}
+                          className="input input-bordered w-full"
+                          placeholder="Payment amount"
+                          min="0"
+                        />
+                        
+                        <select
+                          value={debt.frequency}
+                          onChange={(e) => updateDebtObligation(debt.id, 'frequency', e.target.value as any)}
+                          className="select select-bordered w-full"
                         >
-                          ✕
-                        </button>
-                      )}
-                    </div>
-                    
-                    <div className="space-y-3">
-                      <input
-                        type="text"
-                        value={debt.name}
-                        onChange={(e) => updateDebtObligation(debt.id, 'name', e.target.value)}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                        placeholder="Debt name"
-                      />
-                      
-                      <input
-                        type="number"
-                        value={debt.amount}
-                        onChange={(e) => updateDebtObligation(debt.id, 'amount', Number(e.target.value))}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                        placeholder="Payment amount"
-                      />
-                      
-                      <select
-                        value={debt.frequency}
-                        onChange={(e) => updateDebtObligation(debt.id, 'frequency', e.target.value as any)}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                      >
-                        <option value="monthly">Monthly</option>
-                        <option value="weekly">Weekly</option>
-                        <option value="bi-weekly">Bi-weekly</option>
-                        <option value="annual">Annual</option>
-                      </select>
-                      
-                      <select
-                        value={debt.type}
-                        onChange={(e) => updateDebtObligation(debt.id, 'type', e.target.value as any)}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                      >
-                        <option value="mortgage">Mortgage/Home Loan</option>
-                        <option value="auto-loan">Auto Loan</option>
-                        <option value="personal-loan">Personal Loan</option>
-                        <option value="credit-card">Credit Card</option>
-                        <option value="student-loan">Student Loan</option>
-                        <option value="other">Other</option>
-                      </select>
+                          <option value="monthly">Monthly</option>
+                          <option value="weekly">Weekly</option>
+                          <option value="bi-weekly">Bi-weekly</option>
+                          <option value="annual">Annual</option>
+                        </select>
+                        
+                        <select
+                          value={debt.type}
+                          onChange={(e) => updateDebtObligation(debt.id, 'type', e.target.value as any)}
+                          className="select select-bordered w-full"
+                        >
+                          <option value="mortgage">Mortgage/Home Loan</option>
+                          <option value="auto-loan">Auto Loan</option>
+                          <option value="personal-loan">Personal Loan</option>
+                          <option value="credit-card">Credit Card</option>
+                          <option value="student-loan">Student Loan</option>
+                          <option value="other">Other</option>
+                        </select>
+                      </div>
                     </div>
                   </div>
                 ))}
                 
                 <button
                   onClick={addDebtObligation}
-                  className="w-full py-2 px-4 border-2 border-dashed border-gray-300 rounded-lg text-gray-600 hover:border-gray-400 hover:text-gray-800 transition-colors"
+                  className="btn btn-outline btn-sm w-full"
                 >
                   + Add Debt Obligation
                 </button>
               </div>
             </div>
-          </div>
 
-          {/* Results Section */}
-          <div className="lg:col-span-2">
-            {/* DTI Summary */}
-            <div className="bg-white rounded-lg shadow-lg p-6 mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">DTI Analysis</h2>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center p-4 bg-green-50 rounded-lg">
-                    <span className="text-gray-700">Total Monthly Income:</span>
-                    <span className="font-semibold text-lg text-green-600">₹{analysis.totalMonthlyIncome.toLocaleString()}</span>
-                  </div>
-                  
-                  <div className="flex justify-between items-center p-4 bg-red-50 rounded-lg">
-                    <span className="text-gray-700">Total Monthly Debt:</span>
-                    <span className="font-semibold text-lg text-red-600">₹{analysis.totalMonthlyDebt.toLocaleString()}</span>
-                  </div>
-                  
-                  <div className="flex justify-between items-center p-4 bg-blue-50 rounded-lg">
-                    <span className="text-gray-700">Available for New Debt:</span>
-                    <span className="font-semibold text-lg text-blue-600">₹{analysis.availableForNewDebt.toLocaleString()}</span>
-                  </div>
-                </div>
-                
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center p-4 bg-purple-50 rounded-lg">
-                    <span className="text-gray-700">DTI Ratio:</span>
-                    <span className="font-semibold text-lg text-purple-600">{analysis.dtiRatio.toFixed(1)}%</span>
-                  </div>
-                  
-                  <div className="flex justify-between items-center p-4 bg-yellow-50 rounded-lg">
-                    <span className="text-gray-700">Front-End Ratio:</span>
-                    <span className="font-semibold text-lg text-yellow-600">{analysis.frontEndRatio.toFixed(1)}%</span>
-                  </div>
-                  
-                  <div className={`flex justify-between items-center p-4 rounded-lg ${getCategoryColor(analysis.category)}`}>
-                    <span className="text-gray-700">Category:</span>
-                    <span className="font-semibold text-lg">{analysis.category.charAt(0).toUpperCase() + analysis.category.slice(1)}</span>
-                  </div>
-                </div>
-              </div>
+            {/* Currency Selector */}
+            <CurrencySelector
+              selectedCurrency={selectedCurrency}
+              onCurrencyChange={setSelectedCurrency}
+            />
 
-              {/* Recommendations */}
-              {analysis.recommendations.length > 0 && (
-                <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
-                  <h4 className="font-medium text-gray-900 mb-2">Recommendations:</h4>
-                  <ul className="space-y-1">
-                    {analysis.recommendations.map((rec, index) => (
-                      <li key={index} className="text-sm text-gray-600 flex items-start">
-                        <span className="text-emerald-500 mr-2">✓</span>
-                        {rec}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+            {/* Action buttons */}
+            <div className="flex justify-end gap-2">
+              <button
+                onClick={() => copyToClipboard(generateSummary(), 'summary')}
+                disabled={!isCalculated}
+                className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy Summary</span>
+              </button>
+              <button
+                onClick={clearAll}
+                className="btn btn-outline btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <span className="hidden sm:inline">Clear</span>
+              </button>
             </div>
 
-            {/* Charts */}
-            <div className="bg-white rounded-lg shadow-lg p-6 mb-8">
-              <div className="flex space-x-4 mb-6">
-                <button
-                  onClick={() => setActiveChart('dti')}
-                  className={`px-4 py-2 rounded-lg ${
-                    activeChart === 'dti' 
-                      ? 'bg-emerald-500 text-white' 
-                      : 'bg-gray-200 text-gray-700'
-                  }`}
-                >
-                  DTI Overview
-                </button>
-                <button
-                  onClick={() => setActiveChart('breakdown')}
-                  className={`px-4 py-2 rounded-lg ${
-                    activeChart === 'breakdown' 
-                      ? 'bg-emerald-500 text-white' 
-                      : 'bg-gray-200 text-gray-700'
-                  }`}
-                >
-                  Debt Breakdown
-                </button>
-                <button
-                  onClick={() => setActiveChart('recommendations')}
-                  className={`px-4 py-2 rounded-lg ${
-                    activeChart === 'recommendations' 
-                      ? 'bg-emerald-500 text-white' 
-                      : 'bg-gray-200 text-gray-700'
-                  }`}
-                >
-                  Recommendations
-                </button>
-              </div>
-
-              <div className="h-80">
-                {activeChart === 'dti' && (
-                  <Doughnut 
-                    data={dtiChartData}
-                    options={{
-                      responsive: true,
-                      maintainAspectRatio: false,
-                      plugins: {
-                        legend: { position: 'top' },
-                        title: { display: true, text: 'Income vs Debt Overview' }
-                      }
-                    }}
-                  />
-                )}
-                {activeChart === 'breakdown' && (
-                  <Bar 
-                    data={breakdownChartData}
-                    options={{
-                      responsive: true,
-                      maintainAspectRatio: false,
-                      plugins: {
-                        legend: { position: 'top' },
-                        title: { display: true, text: 'Monthly Debt Breakdown' }
-                      }
-                    }}
-                  />
-                )}
-                {activeChart === 'recommendations' && (
-                  <Doughnut 
-                    data={recommendationsChartData}
-                    options={{
-                      responsive: true,
-                      maintainAspectRatio: false,
-                      plugins: {
-                        legend: { position: 'top' },
-                        title: { display: true, text: 'DTI Ratio Analysis' }
-                      }
-                    }}
-                  />
-                )}
-              </div>
+            {/* Advanced Options */}
+            <div className="form-control">
+              <button
+                onClick={() => setShowAdvanced(!showAdvanced)}
+                className="btn btn-ghost btn-sm justify-start"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+                Advanced Analysis
+              </button>
             </div>
-
-            {/* Action Buttons */}
-            <div className="bg-white rounded-lg shadow-lg p-6 mb-8">
-              <div className="flex flex-wrap gap-4">
-                <button
-                  onClick={() => copyToClipboard(generateSummary(), 'summary')}
-                  className="px-6 py-2 bg-emerald-500 text-white rounded-lg hover:bg-emerald-600 transition-colors"
-                >
-                  {copied === 'summary' ? 'Copied!' : 'Copy Summary'}
-                </button>
-                <button
-                  onClick={() => setShowAdvanced(!showAdvanced)}
-                  className="px-6 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors"
-                >
-                  {showAdvanced ? 'Hide' : 'Show'} Advanced Analysis
-                </button>
-              </div>
-            </div>
-
-            {/* Advanced Analysis */}
-            {showAdvanced && (
-              <div className="bg-white rounded-lg shadow-lg p-6 mb-8">
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">Advanced Analysis</h3>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {/* DTI Guidelines */}
-                  <div>
-                    <h4 className="font-medium text-gray-900 mb-3">DTI Ratio Guidelines</h4>
-                    <div className="space-y-2">
-                      <div className="flex justify-between items-center p-2 bg-green-50 rounded">
-                        <span className="text-sm">Excellent (0-20%)</span>
-                        <span className="text-sm font-medium text-green-600">Strong borrowing capacity</span>
-                      </div>
-                      <div className="flex justify-between items-center p-2 bg-blue-50 rounded">
-                        <span className="text-sm">Good (21-30%)</span>
-                        <span className="text-sm font-medium text-blue-600">Good financial health</span>
-                      </div>
-                      <div className="flex justify-between items-center p-2 bg-yellow-50 rounded">
-                        <span className="text-sm">Fair (31-40%)</span>
-                        <span className="text-sm font-medium text-yellow-600">Monitor closely</span>
-                      </div>
-                      <div className="flex justify-between items-center p-2 bg-orange-50 rounded">
-                        <span className="text-sm">Poor (41-50%)</span>
-                        <span className="text-sm font-medium text-orange-600">Reduce debt</span>
-                      </div>
-                      <div className="flex justify-between items-center p-2 bg-red-50 rounded">
-                        <span className="text-sm">Very Poor (50%+)</span>
-                        <span className="text-sm font-medium text-red-600">Immediate action needed</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Financial Health Score */}
-                  <div>
-                    <h4 className="font-medium text-gray-900 mb-3">Financial Health Score</h4>
-                    <div className="space-y-3">
-                      <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
-                        <span className="text-sm">Current DTI:</span>
-                        <span className="text-sm font-medium">{analysis.dtiRatio.toFixed(1)}%</span>
-                      </div>
-                      <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
-                        <span className="text-sm">Recommended Max:</span>
-                        <span className="text-sm font-medium">43%</span>
-                      </div>
-                      <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
-                        <span className="text-sm">Available Capacity:</span>
-                        <span className="text-sm font-medium">{(43 - analysis.dtiRatio).toFixed(1)}%</span>
-                      </div>
-                      <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
-                        <span className="text-sm">Monthly Available:</span>
-                        <span className="text-sm font-medium">₹{analysis.availableForNewDebt.toLocaleString()}</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
           </div>
         </div>
 
-        {/* FAQ Section */}</div>
+        {/* Results Section - Right Side */}
+        <div className="space-y-3">
+          {/* Calculate Button */}
+          <div className="card bg-base-100 shadow-xs">
+            <div className="card-body">
+              <button
+                onClick={calculateDTI}
+                className="btn btn-primary w-full btn-lg"
+                disabled={incomeSources.length === 0 || debtObligations.length === 0}
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+                Calculate DTI Ratio
+              </button>
+              {!isCalculated && (
+                <p className="text-sm text-base-content/60 text-center mt-2">
+                  Enter income and debt details to see your DTI analysis
+                </p>
+              )}
+            </div>
+          </div>
+
+          {/* DTI Summary - Only show when calculated */}
+          {isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">DTI Analysis</h3>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Total Monthly Income:</span>
+                    <span className="font-bold text-lg text-success">{getCurrencySymbol(selectedCurrency)}{analysis.totalMonthlyIncome.toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Total Monthly Debt:</span>
+                    <span className="font-semibold text-error">{getCurrencySymbol(selectedCurrency)}{analysis.totalMonthlyDebt.toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">DTI Ratio:</span>
+                    <span className="font-semibold text-lg text-primary">{analysis.dtiRatio.toFixed(1)}%</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Category:</span>
+                    <span className={`font-semibold ${getCategoryColor(analysis.category)}`}>
+                      {analysis.category.charAt(0).toUpperCase() + analysis.category.slice(1)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Available for New Debt:</span>
+                    <span className="font-semibold text-info">{getCurrencySymbol(selectedCurrency)}{analysis.availableForNewDebt.toLocaleString()}</span>
+                  </div>
+                  <div className="divider"></div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Front-End Ratio:</span>
+                    <span className="font-semibold">{analysis.frontEndRatio.toFixed(1)}%</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Back-End Ratio:</span>
+                    <span className="font-semibold">{analysis.backEndRatio.toFixed(1)}%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Recommendations - Only show when calculated */}
+          {isCalculated && analysis.recommendations.length > 0 && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Recommendations</h3>
+                <div className="space-y-2">
+                  {analysis.recommendations.map((rec, index) => (
+                    <div key={index} className="flex items-start gap-2">
+                      <span className="text-success text-sm mt-0.5">✓</span>
+                      <span className="text-sm text-base-content/80">{rec}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Charts - Only show when calculated */}
+          {isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Visual Analysis</h3>
+                
+                {/* Chart Tabs */}
+                <div className="tabs tabs-boxed mb-4">
+                  <button
+                    onClick={() => setActiveChart('dti')}
+                    className={`tab ${activeChart === 'dti' ? 'tab-active' : ''}`}
+                  >
+                    DTI Overview
+                  </button>
+                  <button
+                    onClick={() => setActiveChart('breakdown')}
+                    className={`tab ${activeChart === 'breakdown' ? 'tab-active' : ''}`}
+                  >
+                    Debt Breakdown
+                  </button>
+                  <button
+                    onClick={() => setActiveChart('recommendations')}
+                    className={`tab ${activeChart === 'recommendations' ? 'tab-active' : ''}`}
+                  >
+                    Recommendations
+                  </button>
+                </div>
+
+                {/* Charts */}
+                <div className="h-80">
+                  {activeChart === 'dti' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart>
+                        <Pie
+                          data={dtiChartData}
+                          cx="50%"
+                          cy="50%"
+                          outerRadius={80}
+                          dataKey="value"
+                          label={({ name, value }) => `${name}: ${getCurrencySymbol(selectedCurrency)}${value.toLocaleString()}`}
+                        >
+                          {dtiChartData.map((entry, index) => (
+                            <Cell key={`cell-${index}`} fill={entry.color} />
+                          ))}
+                        </Pie>
+                        <Tooltip formatter={(value: number) => [`${getCurrencySymbol(selectedCurrency)}${value.toLocaleString()}`, 'Amount']} />
+                        <Legend />
+                      </PieChart>
+                    </ResponsiveContainer>
+                  )}
+                  
+                  {activeChart === 'breakdown' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={breakdownChartData}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="name" />
+                        <YAxis tickFormatter={(value) => `${getCurrencySymbol(selectedCurrency)}${(value / 1000).toFixed(0)}K`} />
+                        <Tooltip formatter={(value: number) => [`${getCurrencySymbol(selectedCurrency)}${value.toLocaleString()}`, 'Monthly Payment']} />
+                        <Bar dataKey="amount" fill="#ef4444" />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  )}
+                  
+                  {activeChart === 'recommendations' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart>
+                        <Pie
+                          data={recommendationsChartData}
+                          cx="50%"
+                          cy="50%"
+                          outerRadius={80}
+                          dataKey="value"
+                          label={({ name, value }) => `${name}: ${value.toFixed(1)}%`}
+                        >
+                          {recommendationsChartData.map((entry, index) => (
+                            <Cell key={`cell-${index}`} fill={entry.color} />
+                          ))}
+                        </Pie>
+                        <Tooltip formatter={(value: number) => [`${value.toFixed(1)}%`, 'Percentage']} />
+                        <Legend />
+                      </PieChart>
+                    </ResponsiveContainer>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Advanced Analysis - Only show when calculated and advanced is enabled */}
+      {isCalculated && showAdvanced && (
+        <div className="card bg-base-100 shadow-xs">
+          <div className="card-body">
+            <h3 className="card-title text-base">Advanced Analysis</h3>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {/* DTI Guidelines */}
+              <div>
+                <h4 className="font-medium mb-3">DTI Ratio Guidelines</h4>
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center p-2 bg-success/10 rounded">
+                    <span className="text-sm">Excellent (0-20%)</span>
+                    <span className="text-sm font-medium text-success">Strong borrowing capacity</span>
+                  </div>
+                  <div className="flex justify-between items-center p-2 bg-info/10 rounded">
+                    <span className="text-sm">Good (21-30%)</span>
+                    <span className="text-sm font-medium text-info">Good financial health</span>
+                  </div>
+                  <div className="flex justify-between items-center p-2 bg-warning/10 rounded">
+                    <span className="text-sm">Fair (31-40%)</span>
+                    <span className="text-sm font-medium text-warning">Monitor closely</span>
+                  </div>
+                  <div className="flex justify-between items-center p-2 bg-error/10 rounded">
+                    <span className="text-sm">Poor (41-50%)</span>
+                    <span className="text-sm font-medium text-error">Reduce debt</span>
+                  </div>
+                  <div className="flex justify-between items-center p-2 bg-error/20 rounded">
+                    <span className="text-sm">Very Poor (50%+)</span>
+                    <span className="text-sm font-medium text-error">Immediate action needed</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Financial Health Score */}
+              <div>
+                <h4 className="font-medium mb-3">Financial Health Score</h4>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center p-2 bg-base-200 rounded">
+                    <span className="text-sm">Current DTI:</span>
+                    <span className={`text-sm font-medium ${getCategoryColor(analysis.category)}`}>{analysis.dtiRatio.toFixed(1)}%</span>
+                  </div>
+                  <div className="flex justify-between items-center p-2 bg-base-200 rounded">
+                    <span className="text-sm">Recommended Max:</span>
+                    <span className="text-sm font-medium">43%</span>
+                  </div>
+                  <div className="flex justify-between items-center p-2 bg-base-200 rounded">
+                    <span className="text-sm">Available Capacity:</span>
+                    <span className="text-sm font-medium">{(43 - analysis.dtiRatio).toFixed(1)}%</span>
+                  </div>
+                  <div className="flex justify-between items-center p-2 bg-base-200 rounded">
+                    <span className="text-sm">Monthly Available:</span>
+                    <span className="text-sm font-medium">{getCurrencySymbol(selectedCurrency)}{analysis.availableForNewDebt.toLocaleString()}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* About DTI Ratio Section */}
+      <div className="card bg-base-100 shadow-xs">
+        <div className="card-body">
+          <h3 className="card-title text-base">
+            About Debt-to-Income Ratio
+          </h3>
+          <div className="space-y-3 text-sm">
+            <p className="text-base-content/80 leading-relaxed">
+              The Debt-to-Income (DTI) ratio is a key financial metric that measures your monthly debt payments relative to your monthly income. 
+              It's used by lenders to assess your ability to manage additional debt and is a crucial factor in loan approval decisions.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <h4 className="font-medium mb-2">Key Components:</h4>
+                <ul className="space-y-1 text-xs">
+                  <li>• Monthly income from all sources</li>
+                  <li>• Monthly debt payments</li>
+                  <li>• Front-end ratio (housing only)</li>
+                  <li>• Back-end ratio (all debt)</li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-medium mb-2">Lender Guidelines:</h4>
+                <ul className="space-y-1 text-xs">
+                  <li>• Conventional loans: 36-43%</li>
+                  <li>• FHA loans: 43-50%</li>
+                  <li>• VA loans: 41-50%</li>
+                  <li>• Personal loans: 40-50%</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 } 

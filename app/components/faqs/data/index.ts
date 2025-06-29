@@ -74,4 +74,6 @@ export { breastfeedingCalorieCalculatorFAQs } from './breastfeedingCalorieCalcul
 export { foodCalorieEstimatorFAQs } from './foodCalorieEstimatorFAQs';
 export { pregnancyCalorieCalculatorFAQs } from './pregnancyCalorieCalculatorFAQs';
 export { fiberIntakeCalculatorFAQs } from './fiberIntakeCalculatorFAQs';
-export { sugarIntakeCalculatorFAQs } from './sugarIntakeCalculatorFAQs'; 
+export { sugarIntakeCalculatorFAQs } from './sugarIntakeCalculatorFAQs';
+// Finance tool FAQs
+export { debtToIncomeCalculatorFAQs } from './debtToIncomeCalculatorFAQs'; 

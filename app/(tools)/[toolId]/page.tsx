@@ -205,7 +205,9 @@ import {
   foodCalorieEstimatorFAQs,
   pregnancyCalorieCalculatorFAQs,
   fiberIntakeCalculatorFAQs,
-  sugarIntakeCalculatorFAQs
+  sugarIntakeCalculatorFAQs,
+  // Finance tool FAQs
+  debtToIncomeCalculatorFAQs
 } from '@/app/components/faqs/data';
 import CaloriesBurnedCalculator from '@/app/components/tools/CaloriesBurnedCalculator';
 import DailyCalorieNeedsCalculator from '@/app/components/tools/DailyCalorieNeedsCalculator';
@@ -710,6 +712,8 @@ export default async function ToolPage({ params }: Props) {
     'pregnancy-calorie-calculator': pregnancyCalorieCalculatorFAQs,
     'fiber-intake-calculator': fiberIntakeCalculatorFAQs,
     'sugar-intake-calculator': sugarIntakeCalculatorFAQs,
+    // Finance tool FAQs
+    'debt-to-income-ratio-calculator': debtToIncomeCalculatorFAQs,
     // Add more mappings as you add more FAQ data
   };
 

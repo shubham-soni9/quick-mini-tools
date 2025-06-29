@@ -72,7 +72,7 @@ export const financeTools: Tool[] = [
     description: "Assess your financial health based on monthly income and debt payments.",
     icon: "📈",
     category: "finance",
-    ready: false
+    ready: true
   },
 
   // Finance Tools - Mortgage & Real Estate
