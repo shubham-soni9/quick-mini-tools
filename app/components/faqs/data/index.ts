@@ -76,4 +76,5 @@ export { pregnancyCalorieCalculatorFAQs } from './pregnancyCalorieCalculatorFAQs
 export { fiberIntakeCalculatorFAQs } from './fiberIntakeCalculatorFAQs';
 export { sugarIntakeCalculatorFAQs } from './sugarIntakeCalculatorFAQs';
 // Finance tool FAQs
-export { debtToIncomeCalculatorFAQs } from './debtToIncomeCalculatorFAQs'; 
+export { debtToIncomeCalculatorFAQs } from './debtToIncomeCalculatorFAQs';
+export { bitwiseCalculatorFAQs } from './bitwiseCalculatorFAQs'; 

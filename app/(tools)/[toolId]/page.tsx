@@ -236,6 +236,8 @@ import FoodCalorieEstimator from '@/app/components/tools/FoodCalorieEstimator';
 import PregnancyCalorieCalculator from '@/app/components/tools/PregnancyCalorieCalculator';
 import FiberIntakeCalculator from '@/app/components/tools/FiberIntakeCalculator';
 import SugarIntakeCalculator from '@/app/components/tools/SugarIntakeCalculator';
+import BitwiseCalculator from '@/app/components/tools/BitwiseCalculator';
+import { bitwiseCalculatorFAQs } from '@/app/components/faqs/data/bitwiseCalculatorFAQs';
 
 interface Props {
   params: Promise<{
@@ -603,6 +605,8 @@ export default async function ToolPage({ params }: Props) {
         return <FiberIntakeCalculator />;
       case 'sugar-intake-calculator':
         return <SugarIntakeCalculator />;
+      case 'bitwise-calculator-network-tool':
+        return <BitwiseCalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
@@ -714,7 +718,7 @@ export default async function ToolPage({ params }: Props) {
     'sugar-intake-calculator': sugarIntakeCalculatorFAQs,
     // Finance tool FAQs
     'debt-to-income-ratio-calculator': debtToIncomeCalculatorFAQs,
-    // Add more mappings as you add more FAQ data
+    'bitwise-calculator-network-tool': bitwiseCalculatorFAQs,
   };
 
   return (
