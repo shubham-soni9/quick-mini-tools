@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, PieChart, Pie, Cell } from 'recharts';
-import { Calculator, History, Info, Zap, Percent } from 'lucide-react';
+import { Calculator, History, Info, Zap, Percent, ChevronDown } from 'lucide-react';
 
 interface CalculationHistory {
   id: string;
@@ -188,6 +188,14 @@ export default function PercentageCalculator() {
     setTimeout(() => calculatePercentage(), 0);
   };
 
+  const calculationTypeOptions = [
+    { value: 'percentage-of-number', label: 'Percentage of Number' },
+    { value: 'number-from-percentage', label: 'Number from Percentage' },
+    { value: 'percentage-change', label: 'Percentage Change' },
+    { value: 'percentage-difference', label: 'Percentage Difference' },
+    { value: 'compound-percentage', label: 'Compound Percentage' },
+  ];
+
   return (
     <div className="space-y-3 mx-auto">
       <div className="flex flex-col lg:flex-row gap-2">
@@ -204,23 +212,25 @@ export default function PercentageCalculator() {
               {getCalculationDescription()}
             </p>
             
-            {/* Calculation Type Tabs */}
-            <div className="tabs tabs-boxed">
-              {[
-                { value: 'percentage-of-number', label: 'Percentage of Number' },
-                { value: 'number-from-percentage', label: 'Number from Percentage' },
-                { value: 'percentage-change', label: 'Percentage Change' },
-                { value: 'percentage-difference', label: 'Percentage Difference' },
-                { value: 'compound-percentage', label: 'Compound Percentage' },
-              ].map((tab) => (
-                <button
-                  key={tab.value}
-                  onClick={() => setCalculationType(tab.value as CalculationType)}
-                  className={`tab ${calculationType === tab.value ? 'tab-active' : ''}`}
+            {/* Calculation Type Dropdown */}
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium text-base-content">Calculation Type</span>
+              </label>
+              <div className="relative">
+                <select
+                  value={calculationType}
+                  onChange={(e) => setCalculationType(e.target.value as CalculationType)}
+                  className="select select-bordered w-full appearance-none pr-10"
                 >
-                  {tab.label}
-                </button>
-              ))}
+                  {calculationTypeOptions.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-base-content/50 pointer-events-none" />
+              </div>
             </div>
 
             {/* Input Fields */}
