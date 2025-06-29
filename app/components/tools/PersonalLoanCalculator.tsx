@@ -62,6 +62,7 @@ export default function PersonalLoanCalculator() {
   const [activeChart, setActiveChart] = useState<'breakdown' | 'payment' | 'balance' | 'yearly'>('breakdown');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [showDownloadOptions, setShowDownloadOptions] = useState(false);
+  const [isCalculated, setIsCalculated] = useState(false);
 
   // Calculate EMI using the formula: EMI = P × r × (1 + r)^n / ((1 + r)^n - 1)
   const calculateEMI = (principal: number, rate: number, tenure: number): number => {
@@ -133,12 +134,13 @@ export default function PersonalLoanCalculator() {
     }));
     
     setAmortizationSchedule(schedule);
+    setIsCalculated(true);
   };
 
-  // Auto-calculate when inputs change
-  useEffect(() => {
-    calculateLoan();
-  }, [loanDetails.principal, loanDetails.interestRate, loanDetails.tenure, loanDetails.tenureType, loanDetails.processingFee, loanDetails.processingFeeType]);
+  // Auto-calculate when inputs change - REMOVED for performance
+  // useEffect(() => {
+  //   calculateLoan();
+  // }, [loanDetails.principal, loanDetails.interestRate, loanDetails.tenure, loanDetails.tenureType, loanDetails.processingFee, loanDetails.processingFeeType]);
 
   // Copy to clipboard
   const copyToClipboard = (content: string, type: 'summary' | 'schedule') => {
@@ -241,6 +243,8 @@ export default function PersonalLoanCalculator() {
       processingFeeAmount: 0,
       effectiveRate: 0
     });
+    setAmortizationSchedule([]);
+    setIsCalculated(false);
   };
 
   // Prepare data for charts
@@ -252,15 +256,15 @@ export default function PersonalLoanCalculator() {
 
   const COLORS = ['#0088FE', '#FF8042', '#FFBB28'];
 
-  // Prepare payment composition data for first 24 months
-  const paymentCompositionData = amortizationSchedule.slice(0, 24).map(row => ({
+  // Prepare payment composition data for all months
+  const paymentCompositionData = amortizationSchedule.map(row => ({
     month: row.month,
     principal: row.principal,
     interest: row.interest
   }));
 
-  // Prepare balance data for first 24 months
-  const balanceData = amortizationSchedule.slice(0, 24).map(row => ({
+  // Prepare balance data for all months
+  const balanceData = amortizationSchedule.map(row => ({
     month: row.month,
     balance: row.remainingBalance
   }));
@@ -268,8 +272,8 @@ export default function PersonalLoanCalculator() {
   // Prepare yearly breakdown data
   const yearlyBreakdown = [];
   if (amortizationSchedule.length > 0) {
-    const years = Math.min(5, Math.ceil(amortizationSchedule.length / 12));
-    for (let year = 1; year <= years; year++) {
+    const totalYears = Math.ceil(amortizationSchedule.length / 12);
+    for (let year = 1; year <= totalYears; year++) {
       const startMonth = (year - 1) * 12;
       const endMonth = Math.min(year * 12, amortizationSchedule.length);
       
@@ -543,250 +547,277 @@ export default function PersonalLoanCalculator() {
 
         {/* Results Section - Right Side */}
         <div className="space-y-3">
-          {/* Loan Summary */}
+          {/* Calculate Button */}
           <div className="card bg-base-100 shadow-xs">
             <div className="card-body">
-              <h3 className="card-title text-base">Loan Summary</h3>
-              <div className="space-y-3">
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Monthly EMI:</span>
-                  <span className="font-bold text-lg text-primary">₹{loanDetails.emi.toLocaleString()}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Total Interest:</span>
-                  <span className="font-semibold">₹{loanDetails.totalInterest.toLocaleString()}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Total Amount:</span>
-                  <span className="font-semibold">₹{loanDetails.totalAmount.toLocaleString()}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Processing Fee:</span>
-                  <span className="font-semibold">₹{loanDetails.processingFeeAmount.toLocaleString()}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Effective Rate:</span>
-                  <span className="font-semibold text-warning">{loanDetails.effectiveRate}%</span>
-                </div>
-                <div className="divider"></div>
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Tenure:</span>
-                  <span className="font-semibold">
-                    {loanDetails.tenure} {loanDetails.tenureType}
-                    {loanDetails.tenureType === 'years' && loanDetails.tenure > 1 ? 's' : ''}
-                    {loanDetails.tenureType === 'months' && loanDetails.tenure > 1 ? 's' : ''}
-                  </span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Total Payments:</span>
-                  <span className="font-semibold">
-                    {loanDetails.tenureType === 'years' ? loanDetails.tenure * 12 : loanDetails.tenure} months
-                  </span>
-                </div>
-              </div>
+              <button
+                onClick={calculateLoan}
+                className="btn btn-primary w-full btn-lg"
+                disabled={loanDetails.principal <= 0 || loanDetails.interestRate <= 0 || loanDetails.tenure <= 0}
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+                Calculate Loan
+              </button>
+              {!isCalculated && (
+                <p className="text-sm text-base-content/60 text-center mt-2">
+                  Enter loan details and click Calculate to see results
+                </p>
+              )}
             </div>
           </div>
 
-          {/* Charts Section */}
-          <div className="card bg-base-100 shadow-xs">
-            <div className="card-body">
-              <div className="flex justify-between items-center mb-4">
-                <h3 className="card-title text-base">Visual Analysis</h3>
-                <div className="flex gap-1">
-                  <button
-                    onClick={() => setActiveChart('breakdown')}
-                    className={`btn btn-xs ${activeChart === 'breakdown' ? 'btn-primary' : 'btn-ghost'}`}
-                  >
-                    Breakdown
-                  </button>
-                  <button
-                    onClick={() => setActiveChart('payment')}
-                    className={`btn btn-xs ${activeChart === 'payment' ? 'btn-primary' : 'btn-ghost'}`}
-                  >
-                    Payments
-                  </button>
-                  <button
-                    onClick={() => setActiveChart('balance')}
-                    className={`btn btn-xs ${activeChart === 'balance' ? 'btn-primary' : 'btn-ghost'}`}
-                  >
-                    Balance
-                  </button>
-                  <button
-                    onClick={() => setActiveChart('yearly')}
-                    className={`btn btn-xs ${activeChart === 'yearly' ? 'btn-primary' : 'btn-ghost'}`}
-                  >
-                    Yearly
-                  </button>
-                </div>
-              </div>
-              
-              <div className="h-64">
-                {activeChart === 'breakdown' && (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={breakdownData}
-                        cx="50%"
-                        cy="50%"
-                        labelLine={false}
-                        outerRadius={80}
-                        fill="#8884d8"
-                        dataKey="value"
-                        label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(1)}%`}
-                      >
-                        {breakdownData.map((entry, index) => (
-                          <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                        ))}
-                      </Pie>
-                      <Tooltip 
-                        formatter={(value) => [`₹${Number(value).toLocaleString()}`, '']}
-                      />
-                      <Legend />
-                    </PieChart>
-                  </ResponsiveContainer>
-                )}
-                
-                {activeChart === 'payment' && (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart
-                      data={paymentCompositionData}
-                      margin={{
-                        top: 10,
-                        right: 30,
-                        left: 0,
-                        bottom: 0,
-                      }}
-                    >
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="month" />
-                      <YAxis 
-                        tickFormatter={(value) => `₹${(value / 1000).toFixed(0)}k`}
-                      />
-                      <Tooltip content={<PaymentTooltip />} />
-                      <Area type="monotone" dataKey="principal" stackId="1" stroke="#0088FE" fill="#0088FE" />
-                      <Area type="monotone" dataKey="interest" stackId="1" stroke="#FF8042" fill="#FF8042" />
-                      <Legend />
-                    </AreaChart>
-                  </ResponsiveContainer>
-                )}
-                
-                {activeChart === 'balance' && (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart
-                      data={balanceData}
-                      margin={{
-                        top: 10,
-                        right: 30,
-                        left: 0,
-                        bottom: 0,
-                      }}
-                    >
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="month" />
-                      <YAxis 
-                        tickFormatter={(value) => `₹${(value / 100000).toFixed(1)}L`}
-                      />
-                      <Tooltip content={<BalanceTooltip />} />
-                      <Line type="monotone" dataKey="balance" stroke="#8884d8" strokeWidth={2} dot={false} />
-                      <Legend />
-                    </LineChart>
-                  </ResponsiveContainer>
-                )}
-                
-                {activeChart === 'yearly' && (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart
-                      data={yearlyBreakdown}
-                      margin={{
-                        top: 10,
-                        right: 30,
-                        left: 0,
-                        bottom: 0,
-                      }}
-                    >
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="year" />
-                      <YAxis 
-                        tickFormatter={(value) => `₹${(value / 100000).toFixed(1)}L`}
-                      />
-                      <Tooltip content={<YearlyTooltip />} />
-                      <Legend />
-                      <Bar dataKey="principal" stackId="a" fill="#0088FE" name="Principal" />
-                      <Bar dataKey="interest" stackId="a" fill="#FF8042" name="Interest" />
-                    </BarChart>
-                  </ResponsiveContainer>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* Quick Actions */}
-          <div className="card bg-base-100 shadow-xs">
-            <div className="card-body">
-              <h3 className="card-title text-base">Quick Actions</h3>
-              <div className="space-y-2">
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    onClick={() => setShowDownloadOptions(!showDownloadOptions)}
-                    disabled={amortizationSchedule.length === 0}
-                    className="btn btn-outline btn-sm"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
-                    Download Schedule
-                  </button>
-                  <button
-                    onClick={() => copyToClipboard(
-                      amortizationSchedule.map(row => 
-                        `Month ${row.month}: EMI ₹${row.emi}, Principal ₹${row.principal}, Interest ₹${row.interest}, Balance ₹${row.remainingBalance}`
-                      ).join('\n'),
-                      'schedule'
-                    )}
-                    disabled={amortizationSchedule.length === 0}
-                    className="btn btn-outline btn-sm"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                    </svg>
-                    Copy Schedule
-                  </button>
-                </div>
-                
-                {/* Download Options */}
-                {showDownloadOptions && (
-                  <div className="p-3 bg-base-200/50 rounded-lg space-y-2">
-                    <p className="text-sm font-medium text-base-content/80">Choose format:</p>
-                    <div className="flex flex-wrap gap-2">
-                      <button
-                        onClick={downloadCSV}
-                        className="btn btn-sm btn-ghost text-success hover:text-success-focus"
-                      >
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                        CSV
-                      </button>
-                      <button
-                        onClick={downloadExcel}
-                        className="btn btn-sm btn-ghost text-info hover:text-info-focus"
-                      >
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                        Excel
-                      </button>
-                    </div>
+          {/* Loan Summary - Only show when calculated */}
+          {isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Loan Summary</h3>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Monthly EMI:</span>
+                    <span className="font-bold text-lg text-primary">₹{loanDetails.emi.toLocaleString()}</span>
                   </div>
-                )}
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Total Interest:</span>
+                    <span className="font-semibold">₹{loanDetails.totalInterest.toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Total Amount:</span>
+                    <span className="font-semibold">₹{loanDetails.totalAmount.toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Processing Fee:</span>
+                    <span className="font-semibold">₹{loanDetails.processingFeeAmount.toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Effective Rate:</span>
+                    <span className="font-semibold text-warning">{loanDetails.effectiveRate}%</span>
+                  </div>
+                  <div className="divider"></div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Tenure:</span>
+                    <span className="font-semibold">
+                      {loanDetails.tenure} {loanDetails.tenureType}
+                      {loanDetails.tenureType === 'years' && loanDetails.tenure > 1 ? 's' : ''}
+                      {loanDetails.tenureType === 'months' && loanDetails.tenure > 1 ? 's' : ''}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Total Payments:</span>
+                    <span className="font-semibold">
+                      {loanDetails.tenureType === 'years' ? loanDetails.tenure * 12 : loanDetails.tenure} months
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
+          )}
+
+          {/* Charts Section - Only show when calculated */}
+          {isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <div className="flex justify-between items-center mb-4">
+                  <h3 className="card-title text-base">Visual Analysis</h3>
+                  <div className="flex gap-1">
+                    <button
+                      onClick={() => setActiveChart('breakdown')}
+                      className={`btn btn-xs ${activeChart === 'breakdown' ? 'btn-primary' : 'btn-ghost'}`}
+                    >
+                      Breakdown
+                    </button>
+                    <button
+                      onClick={() => setActiveChart('payment')}
+                      className={`btn btn-xs ${activeChart === 'payment' ? 'btn-primary' : 'btn-ghost'}`}
+                    >
+                      Payments
+                    </button>
+                    <button
+                      onClick={() => setActiveChart('balance')}
+                      className={`btn btn-xs ${activeChart === 'balance' ? 'btn-primary' : 'btn-ghost'}`}
+                    >
+                      Balance
+                    </button>
+                    <button
+                      onClick={() => setActiveChart('yearly')}
+                      className={`btn btn-xs ${activeChart === 'yearly' ? 'btn-primary' : 'btn-ghost'}`}
+                    >
+                      Yearly
+                    </button>
+                  </div>
+                </div>
+                
+                <div className="h-64">
+                  {activeChart === 'breakdown' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart>
+                        <Pie
+                          data={breakdownData}
+                          cx="50%"
+                          cy="50%"
+                          labelLine={false}
+                          outerRadius={80}
+                          fill="#8884d8"
+                          dataKey="value"
+                          label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(1)}%`}
+                        >
+                          {breakdownData.map((entry, index) => (
+                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                          ))}
+                        </Pie>
+                        <Tooltip 
+                          formatter={(value) => [`₹${Number(value).toLocaleString()}`, '']}
+                        />
+                        <Legend />
+                      </PieChart>
+                    </ResponsiveContainer>
+                  )}
+                  
+                  {activeChart === 'payment' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <AreaChart
+                        data={paymentCompositionData}
+                        margin={{
+                          top: 10,
+                          right: 30,
+                          left: 0,
+                          bottom: 0,
+                        }}
+                      >
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="month" />
+                        <YAxis 
+                          tickFormatter={(value) => `₹${(value / 1000).toFixed(0)}k`}
+                        />
+                        <Tooltip content={<PaymentTooltip />} />
+                        <Area type="monotone" dataKey="principal" stackId="1" stroke="#0088FE" fill="#0088FE" />
+                        <Area type="monotone" dataKey="interest" stackId="1" stroke="#FF8042" fill="#FF8042" />
+                        <Legend />
+                      </AreaChart>
+                    </ResponsiveContainer>
+                  )}
+                  
+                  {activeChart === 'balance' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart
+                        data={balanceData}
+                        margin={{
+                          top: 10,
+                          right: 30,
+                          left: 0,
+                          bottom: 0,
+                        }}
+                      >
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="month" />
+                        <YAxis 
+                          tickFormatter={(value) => `₹${(value / 100000).toFixed(1)}L`}
+                        />
+                        <Tooltip content={<BalanceTooltip />} />
+                        <Line type="monotone" dataKey="balance" stroke="#8884d8" strokeWidth={2} dot={false} />
+                        <Legend />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  )}
+                  
+                  {activeChart === 'yearly' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart
+                        data={yearlyBreakdown}
+                        margin={{
+                          top: 10,
+                          right: 30,
+                          left: 0,
+                          bottom: 0,
+                        }}
+                      >
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="year" />
+                        <YAxis 
+                          tickFormatter={(value) => `₹${(value / 100000).toFixed(1)}L`}
+                        />
+                        <Tooltip content={<YearlyTooltip />} />
+                        <Legend />
+                        <Bar dataKey="principal" stackId="a" fill="#0088FE" name="Principal" />
+                        <Bar dataKey="interest" stackId="a" fill="#FF8042" name="Interest" />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Quick Actions - Only show when calculated */}
+          {isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Quick Actions</h3>
+                <div className="space-y-2">
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      onClick={() => setShowDownloadOptions(!showDownloadOptions)}
+                      disabled={amortizationSchedule.length === 0}
+                      className="btn btn-outline btn-sm"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                      </svg>
+                      Download Schedule
+                    </button>
+                    <button
+                      onClick={() => copyToClipboard(
+                        amortizationSchedule.map(row => 
+                          `Month ${row.month}: EMI ₹${row.emi}, Principal ₹${row.principal}, Interest ₹${row.interest}, Balance ₹${row.remainingBalance}`
+                        ).join('\n'),
+                        'schedule'
+                      )}
+                      disabled={amortizationSchedule.length === 0}
+                      className="btn btn-outline btn-sm"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                      </svg>
+                      Copy Schedule
+                    </button>
+                  </div>
+                  
+                  {/* Download Options */}
+                  {showDownloadOptions && (
+                    <div className="p-3 bg-base-200/50 rounded-lg space-y-2">
+                      <p className="text-sm font-medium text-base-content/80">Choose format:</p>
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          onClick={downloadCSV}
+                          className="btn btn-sm btn-ghost text-success hover:text-success-focus"
+                        >
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                          </svg>
+                          CSV
+                        </button>
+                        <button
+                          onClick={downloadExcel}
+                          className="btn btn-sm btn-ghost text-info hover:text-info-focus"
+                        >
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                          </svg>
+                          Excel
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
       {/* Amortization Schedule */}
-      {amortizationSchedule.length > 0 && (
+      {isCalculated && amortizationSchedule.length > 0 && (
         <div className="card bg-base-100 shadow-xs">
           <div className="card-body">
             <h3 className="card-title text-base">Amortization Schedule</h3>
