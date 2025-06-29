@@ -318,9 +318,6 @@ ${calculationType === 'add' ? 'Net Price (without VAT):' : 'Gross Price (with VA
           </div>
         </div>
       </div>
-
-      {/* FAQ Section */}
-      <GenericFAQ faqs={tool?.faqs || []} />
     </div>
   );
 }

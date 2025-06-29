@@ -29,7 +29,6 @@ export default function ToolsSection() {
 
   const filteredTools = tools
     .filter(tool => activeCategory === "all" || tool.category === activeCategory)
-    .filter(tool => !tool.hidden)
     .filter(tool => tool.ready !== false);
 
   return (

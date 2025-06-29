@@ -414,9 +414,6 @@ export default function WhatIsMyIP() {
           </div>
         </div>
       </div>
-      
-      {/* FAQ Section */}
-      <GenericFAQ faqs={tool?.faqs || []} />
     </div>
   );
 } 

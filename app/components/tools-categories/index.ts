@@ -31,7 +31,7 @@ export function getToolById(id: string): Tool | undefined {
 // Helper function to get all tool IDs for static generation
 export function getAllToolIds(): string[] {
   return tools
-    .filter(tool => !tool.comingSoon && tool.ready !== false)
+    .filter(tool => tool.ready !== false)
     .map(tool => tool.id);
 }
 

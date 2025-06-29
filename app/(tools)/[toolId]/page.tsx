@@ -299,26 +299,6 @@ export default async function ToolPage({ params }: Props) {
     notFound();
   }
 
-  if (tool.comingSoon) {
-    return (
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
-        <div className="text-center">
-          <div className="text-6xl mb-4">🚧</div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Coming Soon</h1>
-          <p className="text-gray-600 dark:text-gray-400 mb-4">
-            {tool.name} is currently under development.
-          </p>
-          <a 
-            href="/"
-            className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
-          >
-            ← Back to Tools
-          </a>
-        </div>
-      </div>
-    );
-  }
-
   const category = categories.find(c => c.slug === tool.category);
 
   // Render the appropriate tool component

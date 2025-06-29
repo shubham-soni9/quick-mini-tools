@@ -480,9 +480,6 @@ DNSSEC: unsigned`
           </div>
         </div>
       </div>
-      
-      {/* FAQ Section */}
-      <GenericFAQ faqs={tool?.faqs || []} />
     </div>
   );
 } 

@@ -11,11 +11,7 @@ export interface Tool {
   description: string;
   icon: string;
   category: string;
-  hidden?: boolean;
-  comingSoon?: boolean;
-  featured?: boolean;
   ready?: boolean; // defaults to true - set to false to hide from website and sitemap
-  faqs?: { question: string; answer: string }[];
 }
 
 export const categories: Category[] = [

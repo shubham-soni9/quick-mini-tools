@@ -370,9 +370,6 @@ export default function JwtDebuggerTool() {
             </div>
           </div>
         </div>
-
-      {/* FAQ Section */}
-      <GenericFAQ faqs={getToolById('jwt-debugger')?.faqs || []} />
     </div>
   );
 }
