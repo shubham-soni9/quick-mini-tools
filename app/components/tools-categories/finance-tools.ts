@@ -24,7 +24,7 @@ export const financeTools: Tool[] = [
     description: "Plan repayment strategies and explore refinancing options for education loans.",
     icon: "🎓",
     category: "finance",
-    ready: false
+    ready: true
   },
   {
     id: "debt-snowball-avalanche-calculator",

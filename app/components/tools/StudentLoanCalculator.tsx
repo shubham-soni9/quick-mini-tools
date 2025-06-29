@@ -4,33 +4,25 @@ import { useState, useEffect } from 'react';
 
 import { getToolById } from '../tools-categories';
 import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  BarElement,
-  Title,
+  BarChart,
+  Bar,
+  LineChart,
+  Line,
+  PieChart,
+  Pie,
+  Cell,
+  XAxis,
+  YAxis,
+  CartesianGrid,
   Tooltip,
   Legend,
-  ArcElement,
-  Filler,
-} from 'chart.js';
-import { Line, Bar, Doughnut } from 'react-chartjs-2';
-
-// Register Chart.js components
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend,
-  ArcElement,
-  Filler
-);
+  ResponsiveContainer,
+  AreaChart,
+  Area
+} from 'recharts';
+import AmountInWords from '../AmountInWords';
+import CurrencySelector from '../CurrencySelector';
+import { getCurrencySymbol } from '../utils/currencyUtils';
 
 interface LoanDetails {
   principal: number;
@@ -80,9 +72,12 @@ export default function StudentLoanCalculator() {
 
   const [amortizationSchedule, setAmortizationSchedule] = useState<AmortizationRow[]>([]);
   const [copied, setCopied] = useState<null | 'summary' | 'schedule'>(null);
-  const [activeChart, setActiveChart] = useState<'pie' | 'line' | 'bar'>('pie');
+  const [activeChart, setActiveChart] = useState<'breakdown' | 'payment' | 'balance' | 'yearly'>('breakdown');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [showDownloadOptions, setShowDownloadOptions] = useState(false);
+  const [isCalculated, setIsCalculated] = useState(false);
+  const [displayedMonths, setDisplayedMonths] = useState(10);
+  const [selectedCurrency, setSelectedCurrency] = useState('INR');
 
   // Calculate EMI using the formula: EMI = P × r × (1 + r)^n / ((1 + r)^n - 1)
   const calculateEMI = (principal: number, rate: number, tenure: number): number => {
@@ -209,12 +204,9 @@ export default function StudentLoanCalculator() {
     }));
     
     setAmortizationSchedule(schedule);
+    setIsCalculated(true);
+    setDisplayedMonths(10); // Reset to show first 10 months
   };
-
-  // Auto-calculate when inputs change
-  useEffect(() => {
-    calculateLoan();
-  }, [loanDetails.principal, loanDetails.interestRate, loanDetails.tenure, loanDetails.tenureType, loanDetails.gracePeriod, loanDetails.gracePeriodType, loanDetails.repaymentPlan, loanDetails.originationFee, loanDetails.originationFeeType]);
 
   // Copy to clipboard
   const copyToClipboard = (content: string, type: 'summary' | 'schedule') => {
@@ -225,7 +217,7 @@ export default function StudentLoanCalculator() {
 
   // Download as CSV
   const downloadCSV = () => {
-    const headers = 'Month,EMI (₹),Principal (₹),Interest (₹),Remaining Balance (₹),Grace Period\n';
+    const headers = `Month,EMI (${getCurrencySymbol(selectedCurrency)}),Principal (${getCurrencySymbol(selectedCurrency)}),Interest (${getCurrencySymbol(selectedCurrency)}),Remaining Balance (${getCurrencySymbol(selectedCurrency)}),Grace Period\n`;
     const csvContent = headers + amortizationSchedule.map(row => 
       `${row.month},${row.emi},${row.principal},${row.interest},${row.remainingBalance},${row.isGracePeriod ? 'Yes' : 'No'}`
     ).join('\n');
@@ -258,14 +250,14 @@ export default function StudentLoanCalculator() {
           <div class="summary">
             <h2>Student Loan Summary</h2>
             <table>
-              <tr><td>Loan Amount:</td><td>₹${loanDetails.principal.toLocaleString()}</td></tr>
+              <tr><td>Loan Amount:</td><td>${getCurrencySymbol(selectedCurrency)}${loanDetails.principal.toLocaleString()}</td></tr>
               <tr><td>Interest Rate:</td><td>${loanDetails.interestRate}%</td></tr>
               <tr><td>Tenure:</td><td>${loanDetails.tenure} ${loanDetails.tenureType}</td></tr>
               <tr><td>Grace Period:</td><td>${loanDetails.gracePeriod} ${loanDetails.gracePeriodType}</td></tr>
               <tr><td>Repayment Plan:</td><td>${loanDetails.repaymentPlan.charAt(0).toUpperCase() + loanDetails.repaymentPlan.slice(1)}</td></tr>
-              <tr><td>Average Monthly Payment:</td><td>₹${loanDetails.emi.toLocaleString()}</td></tr>
-              <tr><td>Total Interest:</td><td>₹${loanDetails.totalInterest.toLocaleString()}</td></tr>
-              <tr><td>Total Amount:</td><td>₹${loanDetails.totalAmount.toLocaleString()}</td></tr>
+              <tr><td>Average Monthly Payment:</td><td>${getCurrencySymbol(selectedCurrency)}${loanDetails.emi.toLocaleString()}</td></tr>
+              <tr><td>Total Interest:</td><td>${getCurrencySymbol(selectedCurrency)}${loanDetails.totalInterest.toLocaleString()}</td></tr>
+              <tr><td>Total Amount:</td><td>${getCurrencySymbol(selectedCurrency)}${loanDetails.totalAmount.toLocaleString()}</td></tr>
             </table>
           </div>
           <h2>Amortization Schedule</h2>
@@ -273,10 +265,10 @@ export default function StudentLoanCalculator() {
             <thead>
               <tr>
                 <th>Month</th>
-                <th>EMI (₹)</th>
-                <th>Principal (₹)</th>
-                <th>Interest (₹)</th>
-                <th>Remaining Balance (₹)</th>
+                <th>EMI (${getCurrencySymbol(selectedCurrency)})</th>
+                <th>Principal (${getCurrencySymbol(selectedCurrency)})</th>
+                <th>Interest (${getCurrencySymbol(selectedCurrency)})</th>
+                <th>Remaining Balance (${getCurrencySymbol(selectedCurrency)})</th>
                 <th>Grace Period</th>
               </tr>
             </thead>
@@ -325,98 +317,125 @@ export default function StudentLoanCalculator() {
       effectiveRate: 0,
       totalWithGraceInterest: 0
     });
+    setAmortizationSchedule([]);
+    setIsCalculated(false);
+    setDisplayedMonths(10);
   };
 
-  // Chart data
-  const pieChartData = {
-    labels: ['Principal', 'Interest', 'Origination Fee'],
-    datasets: [{
-      data: [loanDetails.principal, loanDetails.totalInterest, loanDetails.originationFeeAmount],
-      backgroundColor: [
-        'rgba(54, 162, 235, 0.8)',
-        'rgba(255, 99, 132, 0.8)',
-        'rgba(255, 205, 86, 0.8)'
-      ],
-      borderColor: [
-        'rgba(54, 162, 235, 1)',
-        'rgba(255, 99, 132, 1)',
-        'rgba(255, 205, 86, 1)'
-      ],
-      borderWidth: 2
-    }]
-  };
+  // Prepare data for charts
+  const breakdownData = [
+    { name: 'Principal', value: loanDetails.principal },
+    { name: 'Interest', value: loanDetails.totalInterest },
+    { name: 'Origination Fee', value: loanDetails.originationFeeAmount }
+  ];
 
-  const lineChartData = {
-    labels: amortizationSchedule.slice(0, 24).map(row => `Month ${row.month}`),
-    datasets: [
-      {
-        label: 'Principal Paid',
-        data: amortizationSchedule.slice(0, 24).map(row => row.principal),
-        borderColor: 'rgba(54, 162, 235, 1)',
-        backgroundColor: 'rgba(54, 162, 235, 0.1)',
-        fill: true,
-        tension: 0.4
-      },
-      {
-        label: 'Interest Paid',
-        data: amortizationSchedule.slice(0, 24).map(row => row.interest),
-        borderColor: 'rgba(255, 99, 132, 1)',
-        backgroundColor: 'rgba(255, 99, 132, 0.1)',
-        fill: true,
-        tension: 0.4
-      }
-    ]
-  };
+  const COLORS = ['#0088FE', '#FF8042', '#FFBB28'];
 
-  const barChartData = {
-    labels: ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'],
-    datasets: [
-      {
-        label: 'Principal Paid',
-        data: [0, 0, 0, 0, 0], // Will be calculated
-        backgroundColor: 'rgba(54, 162, 235, 0.8)'
-      },
-      {
-        label: 'Interest Paid',
-        data: [0, 0, 0, 0, 0], // Will be calculated
-        backgroundColor: 'rgba(255, 99, 132, 0.8)'
-      }
-    ]
-  };
+  // Prepare payment composition data for all months
+  const paymentCompositionData = amortizationSchedule.map(row => ({
+    month: row.month,
+    principal: row.principal,
+    interest: row.interest
+  }));
 
-  // Calculate yearly breakdown for bar chart
-  useEffect(() => {
-    if (amortizationSchedule.length > 0) {
-      const yearlyData = { principal: [0, 0, 0, 0, 0], interest: [0, 0, 0, 0, 0] };
+  // Prepare balance data for all months
+  const balanceData = amortizationSchedule.map(row => ({
+    month: row.month,
+    balance: row.remainingBalance
+  }));
+
+  // Prepare yearly breakdown data
+  const yearlyBreakdown = [];
+  if (amortizationSchedule.length > 0) {
+    const totalYears = Math.ceil(amortizationSchedule.length / 12);
+    for (let year = 1; year <= totalYears; year++) {
+      const startMonth = (year - 1) * 12;
+      const endMonth = Math.min(year * 12, amortizationSchedule.length);
       
-      amortizationSchedule.forEach((row, index) => {
-        const year = Math.floor(index / 12);
-        if (year < 5) {
-          yearlyData.principal[year] += row.principal;
-          yearlyData.interest[year] += row.interest;
-        }
+      let principal = 0;
+      let interest = 0;
+      
+      for (let i = startMonth; i < endMonth; i++) {
+        principal += amortizationSchedule[i].principal;
+        interest += amortizationSchedule[i].interest;
+      }
+      
+      yearlyBreakdown.push({
+        year: `Year ${year}`,
+        principal: Math.round(principal),
+        interest: Math.round(interest),
+        total: Math.round(principal + interest)
       });
-      
-      barChartData.datasets[0].data = yearlyData.principal;
-      barChartData.datasets[1].data = yearlyData.interest;
     }
-  }, [amortizationSchedule]);
+  }
 
-  const chartOptions = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: {
-        position: 'bottom' as const,
-      },
-      tooltip: {
-        callbacks: {
-          label: function(context: any) {
-            return `${context.label}: ₹${context.parsed.toLocaleString()}`;
-          }
-        }
-      }
+  // Custom tooltip for payment composition chart
+  const PaymentTooltip = ({ active, payload, label }: any) => {
+    if (active && payload && payload.length) {
+      const principal = payload.find((item: any) => item.dataKey === 'principal')?.value;
+      const interest = payload.find((item: any) => item.dataKey === 'interest')?.value;
+      const total = principal + interest;
+      
+      return (
+        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
+          <p className="font-semibold">Month {label}</p>
+          <p className="text-sm">
+            <span className="inline-block w-3 h-3 bg-blue-500 mr-1"></span>
+            Principal: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{principal?.toLocaleString()}</span>
+          </p>
+          <p className="text-sm">
+            <span className="inline-block w-3 h-3 bg-orange-500 mr-1"></span>
+            Interest: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{interest?.toLocaleString()}</span>
+          </p>
+          <p className="text-sm mt-1">
+            Total Payment: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{total?.toLocaleString()}</span>
+          </p>
+        </div>
+      );
     }
+    return null;
+  };
+
+  // Custom tooltip for balance chart
+  const BalanceTooltip = ({ active, payload, label }: any) => {
+    if (active && payload && payload.length) {
+      return (
+        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
+          <p className="font-semibold">Month {label}</p>
+          <p className="text-sm">
+            Remaining Balance: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{payload[0].value.toLocaleString()}</span>
+          </p>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  // Custom tooltip for yearly breakdown
+  const YearlyTooltip = ({ active, payload, label }: any) => {
+    if (active && payload && payload.length) {
+      const principal = payload.find((item: any) => item.dataKey === 'principal')?.value;
+      const interest = payload.find((item: any) => item.dataKey === 'interest')?.value;
+      const total = principal + interest;
+      
+      return (
+        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
+          <p className="font-semibold">{label}</p>
+          <p className="text-sm">
+            <span className="inline-block w-3 h-3 bg-blue-500 mr-1"></span>
+            Principal: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{principal?.toLocaleString()}</span>
+          </p>
+          <p className="text-sm">
+            <span className="inline-block w-3 h-3 bg-orange-500 mr-1"></span>
+            Interest: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{interest?.toLocaleString()}</span>
+          </p>
+          <p className="text-sm mt-1">
+            Total Payment: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{total?.toLocaleString()}</span>
+          </p>
+        </div>
+      );
+    }
+    return null;
   };
 
   return (
@@ -440,7 +459,7 @@ export default function StudentLoanCalculator() {
               <div className="flex flex-wrap gap-1 sm:gap-2 min-w-0 flex-shrink-0">
                 <button
                   onClick={() => copyToClipboard(
-                    `Loan Amount: ₹${loanDetails.principal.toLocaleString()}\nGrace Period: ${loanDetails.gracePeriod} ${loanDetails.gracePeriodType}\nAverage EMI: ₹${loanDetails.emi.toLocaleString()}\nTotal Interest: ₹${loanDetails.totalInterest.toLocaleString()}\nTotal Amount: ₹${loanDetails.totalAmount.toLocaleString()}`,
+                    `Loan Amount: ${getCurrencySymbol(selectedCurrency)}${loanDetails.principal.toLocaleString()}\nGrace Period: ${loanDetails.gracePeriod} ${loanDetails.gracePeriodType}\nAverage EMI: ${getCurrencySymbol(selectedCurrency)}${loanDetails.emi.toLocaleString()}\nTotal Interest: ${getCurrencySymbol(selectedCurrency)}${loanDetails.totalInterest.toLocaleString()}\nTotal Amount: ${getCurrencySymbol(selectedCurrency)}${loanDetails.totalAmount.toLocaleString()}`,
                     'summary'
                   )}
                   disabled={loanDetails.emi === 0}
@@ -471,7 +490,7 @@ export default function StudentLoanCalculator() {
             {/* Loan Amount */}
             <div className="form-control">
               <label className="label">
-                <span className="label-text font-medium text-base-content">Loan Amount (₹)</span>
+                <span className="label-text font-medium text-base-content">Loan Amount</span>
                 <span className="label-text-alt text-base-content/60">Required</span>
               </label>
               <input
@@ -483,12 +502,19 @@ export default function StudentLoanCalculator() {
                 min="0"
                 step="1000"
               />
+              <AmountInWords amount={loanDetails.principal} currency={selectedCurrency} />
               <div className="mt-2 text-sm text-base-content/50">
                 <span className="block sm:inline">
                   Enter the principal amount you want to borrow
                 </span>
               </div>
             </div>
+
+            {/* Currency Selector */}
+            <CurrencySelector
+              selectedCurrency={selectedCurrency}
+              onCurrencyChange={setSelectedCurrency}
+            />
 
             {/* Interest Rate */}
             <div className="form-control">
@@ -651,162 +677,282 @@ export default function StudentLoanCalculator() {
 
         {/* Results Section - Right Side */}
         <div className="space-y-3">
-          {/* Loan Summary */}
+          {/* Calculate Button */}
           <div className="card bg-base-100 shadow-xs">
             <div className="card-body">
-              <h3 className="card-title text-base">Loan Summary</h3>
-              <div className="space-y-3">
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Average Monthly Payment:</span>
-                  <span className="font-bold text-lg text-primary">₹{loanDetails.emi.toLocaleString()}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Total Interest:</span>
-                  <span className="font-semibold">₹{loanDetails.totalInterest.toLocaleString()}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Total Amount:</span>
-                  <span className="font-semibold">₹{loanDetails.totalAmount.toLocaleString()}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Origination Fee:</span>
-                  <span className="font-semibold">₹{loanDetails.originationFeeAmount.toLocaleString()}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Effective Rate:</span>
-                  <span className="font-semibold text-warning">{loanDetails.effectiveRate}%</span>
-                </div>
-                <div className="divider"></div>
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Grace Period:</span>
-                  <span className="font-semibold">
-                    {loanDetails.gracePeriod} {loanDetails.gracePeriodType}
-                    {loanDetails.gracePeriodType === 'years' && loanDetails.gracePeriod > 1 ? 's' : ''}
-                    {loanDetails.gracePeriodType === 'months' && loanDetails.gracePeriod > 1 ? 's' : ''}
-                  </span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Repayment Plan:</span>
-                  <span className="font-semibold capitalize">{loanDetails.repaymentPlan}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Total Payments:</span>
-                  <span className="font-semibold">
-                    {loanDetails.tenureType === 'years' ? loanDetails.tenure * 12 : loanDetails.tenure} months
-                  </span>
-                </div>
-              </div>
+              <button
+                onClick={calculateLoan}
+                className="btn btn-primary w-full btn-lg"
+                disabled={loanDetails.principal <= 0 || loanDetails.interestRate <= 0 || loanDetails.tenure <= 0}
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+                Calculate Loan
+              </button>
+              {!isCalculated && (
+                <p className="text-sm text-base-content/60 text-center mt-2">
+                  Enter loan details and click Calculate to see results
+                </p>
+              )}
             </div>
           </div>
 
-          {/* Charts Section */}
-          <div className="card bg-base-100 shadow-xs">
-            <div className="card-body">
-              <div className="flex justify-between items-center mb-4">
-                <h3 className="card-title text-base">Visual Analysis</h3>
-                <div className="flex gap-1">
-                  <button
-                    onClick={() => setActiveChart('pie')}
-                    className={`btn btn-xs ${activeChart === 'pie' ? 'btn-primary' : 'btn-ghost'}`}
-                  >
-                    Pie
-                  </button>
-                  <button
-                    onClick={() => setActiveChart('line')}
-                    className={`btn btn-xs ${activeChart === 'line' ? 'btn-primary' : 'btn-ghost'}`}
-                  >
-                    Line
-                  </button>
-                  <button
-                    onClick={() => setActiveChart('bar')}
-                    className={`btn btn-xs ${activeChart === 'bar' ? 'btn-primary' : 'btn-ghost'}`}
-                  >
-                    Bar
-                  </button>
+          {/* Loan Summary - Only show when calculated */}
+          {isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Loan Summary</h3>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Average Monthly Payment:</span>
+                    <span className="font-bold text-lg text-primary">{getCurrencySymbol(selectedCurrency)}{loanDetails.emi.toLocaleString()}</span>
+                  </div>
+                  <AmountInWords amount={loanDetails.emi} currency={selectedCurrency} />
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Total Interest:</span>
+                    <span className="font-semibold">{getCurrencySymbol(selectedCurrency)}{loanDetails.totalInterest.toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Total Amount:</span>
+                    <span className="font-semibold">{getCurrencySymbol(selectedCurrency)}{loanDetails.totalAmount.toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Origination Fee:</span>
+                    <span className="font-semibold">{getCurrencySymbol(selectedCurrency)}{loanDetails.originationFeeAmount.toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Effective Rate:</span>
+                    <span className="font-semibold text-warning">{loanDetails.effectiveRate}%</span>
+                  </div>
+                  <div className="divider"></div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Grace Period:</span>
+                    <span className="font-semibold">
+                      {loanDetails.gracePeriod} {loanDetails.gracePeriodType}
+                      {loanDetails.gracePeriodType === 'years' && loanDetails.gracePeriod > 1 ? 's' : ''}
+                      {loanDetails.gracePeriodType === 'months' && loanDetails.gracePeriod > 1 ? 's' : ''}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Repayment Plan:</span>
+                    <span className="font-semibold capitalize">{loanDetails.repaymentPlan}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Total Payments:</span>
+                    <span className="font-semibold">
+                      {loanDetails.tenureType === 'years' ? loanDetails.tenure * 12 : loanDetails.tenure} months
+                    </span>
+                  </div>
                 </div>
               </div>
-              
-              <div className="h-64">
-                {activeChart === 'pie' && (
-                  <Doughnut data={pieChartData} options={chartOptions} />
-                )}
-                {activeChart === 'line' && (
-                  <Line data={lineChartData} options={chartOptions} />
-                )}
-                {activeChart === 'bar' && (
-                  <Bar data={barChartData} options={chartOptions} />
-                )}
-              </div>
             </div>
-          </div>
+          )}
 
-          {/* Quick Actions */}
-          <div className="card bg-base-100 shadow-xs">
-            <div className="card-body">
-              <h3 className="card-title text-base">Quick Actions</h3>
-              <div className="space-y-2">
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    onClick={() => setShowDownloadOptions(!showDownloadOptions)}
-                    disabled={amortizationSchedule.length === 0}
-                    className="btn btn-outline btn-sm"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
-                    Download Schedule
-                  </button>
-                  <button
-                    onClick={() => copyToClipboard(
-                      amortizationSchedule.map(row => 
-                        `Month ${row.month}: EMI ₹${row.emi}, Principal ₹${row.principal}, Interest ₹${row.interest}, Balance ₹${row.remainingBalance}${row.isGracePeriod ? ' (Grace Period)' : ''}`
-                      ).join('\n'),
-                      'schedule'
-                    )}
-                    disabled={amortizationSchedule.length === 0}
-                    className="btn btn-outline btn-sm"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                    </svg>
-                    Copy Schedule
-                  </button>
+          {/* Charts Section - Only show when calculated */}
+          {isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <div className="flex justify-between items-center mb-4">
+                  <h3 className="card-title text-base">Visual Analysis</h3>
+                  <div className="flex gap-1">
+                    <button
+                      onClick={() => setActiveChart('breakdown')}
+                      className={`btn btn-xs ${activeChart === 'breakdown' ? 'btn-primary' : 'btn-ghost'}`}
+                    >
+                      Breakdown
+                    </button>
+                    <button
+                      onClick={() => setActiveChart('payment')}
+                      className={`btn btn-xs ${activeChart === 'payment' ? 'btn-primary' : 'btn-ghost'}`}
+                    >
+                      Payments
+                    </button>
+                    <button
+                      onClick={() => setActiveChart('balance')}
+                      className={`btn btn-xs ${activeChart === 'balance' ? 'btn-primary' : 'btn-ghost'}`}
+                    >
+                      Balance
+                    </button>
+                    <button
+                      onClick={() => setActiveChart('yearly')}
+                      className={`btn btn-xs ${activeChart === 'yearly' ? 'btn-primary' : 'btn-ghost'}`}
+                    >
+                      Yearly
+                    </button>
+                  </div>
                 </div>
                 
-                {/* Download Options */}
-                {showDownloadOptions && (
-                  <div className="p-3 bg-base-200/50 rounded-lg space-y-2">
-                    <p className="text-sm font-medium text-base-content/80">Choose format:</p>
-                    <div className="flex flex-wrap gap-2">
-                      <button
-                        onClick={downloadCSV}
-                        className="btn btn-sm btn-ghost text-success hover:text-success-focus"
+                <div className="h-64">
+                  {activeChart === 'breakdown' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart>
+                        <Pie
+                          data={breakdownData}
+                          cx="50%"
+                          cy="50%"
+                          labelLine={false}
+                          outerRadius={80}
+                          fill="#8884d8"
+                          dataKey="value"
+                          label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(1)}%`}
+                        >
+                          {breakdownData.map((entry, index) => (
+                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                          ))}
+                        </Pie>
+                        <Tooltip 
+                          formatter={(value) => [`${getCurrencySymbol(selectedCurrency)}${Number(value).toLocaleString()}`, '']}
+                        />
+                        <Legend />
+                      </PieChart>
+                    </ResponsiveContainer>
+                  )}
+                  
+                  {activeChart === 'payment' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <AreaChart
+                        data={paymentCompositionData}
+                        margin={{
+                          top: 10,
+                          right: 30,
+                          left: 0,
+                          bottom: 0,
+                        }}
                       >
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                        CSV
-                      </button>
-                      <button
-                        onClick={downloadExcel}
-                        className="btn btn-sm btn-ghost text-info hover:text-info-focus"
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="month" />
+                        <YAxis 
+                          tickFormatter={(value) => `${getCurrencySymbol(selectedCurrency)}${(value / 1000).toFixed(0)}k`}
+                        />
+                        <Tooltip content={<PaymentTooltip />} />
+                        <Area type="monotone" dataKey="principal" stackId="1" stroke="#0088FE" fill="#0088FE" />
+                        <Area type="monotone" dataKey="interest" stackId="1" stroke="#FF8042" fill="#FF8042" />
+                        <Legend />
+                      </AreaChart>
+                    </ResponsiveContainer>
+                  )}
+                  
+                  {activeChart === 'balance' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart
+                        data={balanceData}
+                        margin={{
+                          top: 10,
+                          right: 30,
+                          left: 0,
+                          bottom: 0,
+                        }}
                       >
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                        Excel
-                      </button>
-                    </div>
-                  </div>
-                )}
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="month" />
+                        <YAxis 
+                          tickFormatter={(value) => `${getCurrencySymbol(selectedCurrency)}${(value / 100000).toFixed(1)}L`}
+                        />
+                        <Tooltip content={<BalanceTooltip />} />
+                        <Line type="monotone" dataKey="balance" stroke="#8884d8" strokeWidth={2} dot={false} />
+                        <Legend />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  )}
+                  
+                  {activeChart === 'yearly' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart
+                        data={yearlyBreakdown}
+                        margin={{
+                          top: 10,
+                          right: 30,
+                          left: 0,
+                          bottom: 0,
+                        }}
+                      >
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="year" />
+                        <YAxis 
+                          tickFormatter={(value) => `${getCurrencySymbol(selectedCurrency)}${(value / 100000).toFixed(1)}L`}
+                        />
+                        <Tooltip content={<YearlyTooltip />} />
+                        <Legend />
+                        <Bar dataKey="principal" stackId="a" fill="#0088FE" name="Principal" />
+                        <Bar dataKey="interest" stackId="a" fill="#FF8042" name="Interest" />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
+          )}
+
+          {/* Quick Actions - Only show when calculated */}
+          {isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Quick Actions</h3>
+                <div className="space-y-2">
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      onClick={() => setShowDownloadOptions(!showDownloadOptions)}
+                      disabled={amortizationSchedule.length === 0}
+                      className="btn btn-outline btn-sm"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                      </svg>
+                      Download Schedule
+                    </button>
+                    <button
+                      onClick={() => copyToClipboard(
+                        amortizationSchedule.map(row => 
+                          `Month ${row.month}: EMI ${getCurrencySymbol(selectedCurrency)}${row.emi}, Principal ${getCurrencySymbol(selectedCurrency)}${row.principal}, Interest ${getCurrencySymbol(selectedCurrency)}${row.interest}, Balance ${getCurrencySymbol(selectedCurrency)}${row.remainingBalance}${row.isGracePeriod ? ' (Grace Period)' : ''}`
+                        ).join('\n'),
+                        'schedule'
+                      )}
+                      disabled={amortizationSchedule.length === 0}
+                      className="btn btn-outline btn-sm"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                      </svg>
+                      Copy Schedule
+                    </button>
+                  </div>
+                  
+                  {/* Download Options */}
+                  {showDownloadOptions && (
+                    <div className="p-3 bg-base-200/50 rounded-lg space-y-2">
+                      <p className="text-sm font-medium text-base-content/80">Choose format:</p>
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          onClick={downloadCSV}
+                          className="btn btn-sm btn-ghost text-success hover:text-success-focus"
+                        >
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                          </svg>
+                          CSV
+                        </button>
+                        <button
+                          onClick={downloadExcel}
+                          className="btn btn-sm btn-ghost text-info hover:text-info-focus"
+                        >
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                          </svg>
+                          Excel
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
       {/* Amortization Schedule */}
-      {amortizationSchedule.length > 0 && (
+      {isCalculated && amortizationSchedule.length > 0 && (
         <div className="card bg-base-100 shadow-xs">
           <div className="card-body">
             <h3 className="card-title text-base">Amortization Schedule</h3>
@@ -815,15 +961,15 @@ export default function StudentLoanCalculator() {
                 <thead>
                   <tr>
                     <th>Month</th>
-                    <th>EMI (₹)</th>
-                    <th>Principal (₹)</th>
-                    <th>Interest (₹)</th>
-                    <th>Remaining Balance (₹)</th>
+                    <th>EMI ({getCurrencySymbol(selectedCurrency)})</th>
+                    <th>Principal ({getCurrencySymbol(selectedCurrency)})</th>
+                    <th>Interest ({getCurrencySymbol(selectedCurrency)})</th>
+                    <th>Remaining Balance ({getCurrencySymbol(selectedCurrency)})</th>
                     <th>Grace Period</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {amortizationSchedule.slice(0, 12).map((row) => (
+                  {amortizationSchedule.slice(0, displayedMonths).map((row) => (
                     <tr key={row.month} className={row.isGracePeriod ? 'bg-warning/10' : ''}>
                       <td className="font-mono">{row.month}</td>
                       <td className="font-mono">{row.emi.toLocaleString()}</td>
@@ -833,15 +979,29 @@ export default function StudentLoanCalculator() {
                       <td className="font-mono">{row.isGracePeriod ? 'Yes' : 'No'}</td>
                     </tr>
                   ))}
-                  {amortizationSchedule.length > 12 && (
+                  {amortizationSchedule.length > displayedMonths && (
                     <tr>
                       <td colSpan={6} className="text-center text-base-content/60">
-                        ... and {amortizationSchedule.length - 12} more months
+                        ... and {amortizationSchedule.length - displayedMonths} more months
                       </td>
                     </tr>
                   )}
                 </tbody>
               </table>
+            </div>
+            <div className="mt-4 text-center">
+              {amortizationSchedule.length > displayedMonths ? (
+                <button
+                  onClick={() => setDisplayedMonths(Math.min(displayedMonths + 20, amortizationSchedule.length))}
+                  className="btn btn-outline btn-sm"
+                >
+                  Show {Math.min(20, amortizationSchedule.length - displayedMonths)} More Months
+                </button>
+              ) : (
+                <div className="text-sm text-base-content/60">
+                  All {amortizationSchedule.length} months displayed
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -882,7 +1042,6 @@ export default function StudentLoanCalculator() {
           </div>
         </div>
       </div>
-
-      {/* FAQ Section */}</div>
+    </div>
   );
 }

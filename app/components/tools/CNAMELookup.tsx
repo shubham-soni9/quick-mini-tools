@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react';
 
 import { getToolById } from '../tools-categories';
+import GenericFAQ from '../faqs/GenericFAQ';
+import { cnameLookupFAQs } from '../faqs/data';
 
 interface CNAMERecord {
   name: string;
@@ -451,6 +453,13 @@ ${results.records.map(record =>
           </ul>
         </div>
       </div>
+
+      {/* FAQ Section */}
+      <GenericFAQ 
+        faqs={cnameLookupFAQs} 
+        title="CNAME Lookup FAQs"
+        accordionName="cname-faq"
+      />
     </div>
   );
 } 
