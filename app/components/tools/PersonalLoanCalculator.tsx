@@ -19,6 +19,7 @@ import {
   AreaChart,
   Area
 } from 'recharts';
+import AmountInWords from '../AmountInWords';
 
 interface LoanDetails {
   principal: number;
@@ -432,6 +433,7 @@ export default function PersonalLoanCalculator() {
                     min="0"
                     step="1000"
                   />
+                  <AmountInWords amount={loanDetails.principal} />
                   <div className="mt-2 text-sm text-base-content/50">
                     <span className="block sm:inline">
                       Enter the principal amount you want to borrow
@@ -581,6 +583,7 @@ export default function PersonalLoanCalculator() {
                     <span className="text-base-content/70">Monthly EMI:</span>
                     <span className="font-bold text-lg text-primary">₹{loanDetails.emi.toLocaleString()}</span>
                   </div>
+                  <AmountInWords amount={loanDetails.emi} />
                   <div className="flex justify-between items-center">
                     <span className="text-base-content/70">Total Interest:</span>
                     <span className="font-semibold">₹{loanDetails.totalInterest.toLocaleString()}</span>
