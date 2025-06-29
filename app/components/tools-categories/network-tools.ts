@@ -8,7 +8,7 @@ export const networkTools: Tool[] = [
     description: "Check your public IP address and location information using browser detection methods.",
     icon: "🌍",
     category: "network",
-    ready: false
+    ready: true
   },
   {
     id: "local-ip-finder-private-ip-detector",

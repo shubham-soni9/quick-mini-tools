@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { getToolById } from '../tools-categories';
 import axios from 'axios';
 import GenericFAQ from '../faqs/GenericFAQ';
+import { whatIsMyIPFAQs } from '../faqs/data';
 
 interface IPInfo {
   ip: string;
@@ -298,8 +299,8 @@ export default function WhatIsMyIP() {
             {localInfo && (
               <div className="space-y-4">
                 {/* Local IP Display */}
-                <div className="text-center p-4 bg-secondary/10 rounded-lg">
-                  <div className="text-xl font-mono font-bold text-secondary">
+                <div className="text-center p-4 bg-secondary/20 rounded-lg">
+                  <div className="text-xl font-mono font-bold text-secondary-content">
                     {localInfo.localIP}
                   </div>
                   <div className="text-sm text-base-content/70 mt-1">
@@ -349,14 +350,11 @@ export default function WhatIsMyIP() {
                   </div>
                 </div>
 
-                {/* User Agent (Truncated) */}
+                {/* User Agent (Full) */}
                 <div className="space-y-2">
                   <h3 className="font-semibold text-base-content">User Agent</h3>
                   <div className="text-xs font-mono bg-base-200 p-2 rounded break-all">
-                    {localInfo.userAgent.length > 100 
-                      ? localInfo.userAgent.substring(0, 100) + '...'
-                      : localInfo.userAgent
-                    }
+                    {localInfo.userAgent}
                   </div>
                 </div>
               </div>
@@ -414,6 +412,9 @@ export default function WhatIsMyIP() {
           </div>
         </div>
       </div>
+
+      {/* FAQ Section */}
+      <GenericFAQ faqs={whatIsMyIPFAQs} title="IP Address FAQ" accordionName="ip-faq" />
     </div>
   );
 } 

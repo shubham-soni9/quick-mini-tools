@@ -14,6 +14,7 @@ export { bmiCalculatorFAQs } from './bmiCalculatorFAQs';
 export { octalConverterFAQs } from './octalConverterFAQs';
 export { reverseDNSLookupFAQs } from './reverseDNSLookupFAQs';
 export { whoisLookupFAQs } from './whoisLookupFAQs';
+export { whatIsMyIPFAQs } from './whatIsMyIPFAQs';
 export { romanNumeralConverterFAQs } from './romanNumeralConverterFAQs';
 export { fractionToDecimalConverterFAQs } from './fractionToDecimalConverterFAQs';
 export { percentageCalculatorFAQs } from './percentageCalculatorFAQs';
