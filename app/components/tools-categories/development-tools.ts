@@ -31,7 +31,7 @@ export const developmentTools: Tool[] = [
     description: "Generate unique identifiers (UUIDs) in various formats for database records and API endpoints.",
     icon: "🆔",
     category: "development",
-    ready: false
+    ready: true
   },
   {
     id: "color-converter-hex-rgb-hsl-online",
