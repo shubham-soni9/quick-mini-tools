@@ -110,8 +110,8 @@ export default function JwtDebuggerTool() {
       {/* Input Section - Left Side */}
         <div className="card bg-base-100 shadow-xs h-fit">
           <div className="card-body space-y-4">
-            <div className="flex justify-between items-center">
-              <div>
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
+              <div className="flex-1 min-w-0">
                 <h2 className="card-title text-sm md:text-xl font-bold text-base-content">
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -121,7 +121,7 @@ export default function JwtDebuggerTool() {
                 </h2>
                 <p className="text-sm text-base-content/70 mt-1">Paste your JWT token to decode and analyze</p>
               </div>
-              <div className="flex flex-wrap gap-1 sm:gap-2 min-w-0">
+              <div className="flex flex-wrap gap-1 sm:gap-2 shrink-0">
                 <button
                   onClick={loadSampleToken}
                   className="btn btn-ghost btn-sm gap-1 sm:gap-2 text-primary hover:text-primary-focus hidden md:flex"
@@ -218,9 +218,9 @@ export default function JwtDebuggerTool() {
         {/* Decoded Parts - Right Side */}
         <div className="space-y-3">
           {/* Header and Payload - Side by Side */}
-          <div className="flex gap-2">
+          <div className="flex flex-col lg:flex-row gap-2">
             {/* Header */}
-            <div className="card bg-base-100 w-1/2 shadow-xs">
+            <div className="card bg-base-100 lg:w-1/2 shadow-xs">
               <div className="card-body">
                 <div className="flex justify-between items-center">
                   <h3 className="card-title text-base">Header</h3>
@@ -255,7 +255,7 @@ export default function JwtDebuggerTool() {
               </div>
             </div>
 
-            <div className="card bg-base-100 w-1/2 shadow-xs">
+            <div className="card bg-base-100 lg:w-1/2 shadow-xs">
               <div className="card-body">
                 <div className="flex justify-between items-center">
                   <h3 className="card-title text-base">Payload</h3>
