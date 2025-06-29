@@ -439,7 +439,7 @@ const AlcoholUnitCalculator: React.FC = () => {
                   <li>• <strong>Low Risk:</strong> ≤14 units per week</li>
                   <li>• <strong>Medium Risk:</strong> 15-21 units per week</li>
                   <li>• <strong>High Risk:</strong> 22-35 units per week</li>
-                  <li>• <strong>Very High Risk:</strong> >35 units per week</li>
+                  <li>• <strong>Very High Risk:</strong> &gt;35 units per week</li>
                 </ul>
               </div>
             </div>

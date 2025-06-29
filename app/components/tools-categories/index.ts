@@ -25,15 +25,17 @@ export {
 
 // Helper function to get tool by ID
 export function getToolById(id: string): Tool | undefined {
-  return tools.find(tool => tool.id === id);
+  return tools.find(tool => tool.id === id && tool.ready !== false);
 }
 
 // Helper function to get all tool IDs for static generation
 export function getAllToolIds(): string[] {
-  return tools.filter(tool => !tool.comingSoon).map(tool => tool.id);
+  return tools
+    .filter(tool => !tool.comingSoon && tool.ready !== false)
+    .map(tool => tool.id);
 }
 
 // Helper function to get tools by category
 export function getToolsByCategory(category: string): Tool[] {
-  return tools.filter(tool => tool.category === category);
+  return tools.filter(tool => tool.category === category && tool.ready !== false);
 } 

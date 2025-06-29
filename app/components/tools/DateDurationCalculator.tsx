@@ -71,7 +71,8 @@ const DateDurationCalculator: React.FC = () => {
       years,
       hours,
       minutes,
-      seconds
+      seconds,
+      timestamp: new Date()
     };
   };
 
@@ -94,7 +95,6 @@ const DateDurationCalculator: React.FC = () => {
       }
 
       const duration = calculateDuration(start, end);
-      duration.timestamp = new Date();
       
       setResult(duration);
       

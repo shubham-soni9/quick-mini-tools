@@ -4,10 +4,10 @@ import { getAllToolIds } from './components/constants';
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://quickminitools.com'; // Replace with your actual domain
   
-  // Get all tool IDs for generating tool pages
-  const toolIds = getAllToolIds();
+  // Get all ready tool IDs for generating tool pages
+  const toolIds = getAllToolIds(); // This now only returns ready tools
   
-  // Generate sitemap entries for all tool pages
+  // Generate sitemap entries for all ready tool pages
   const toolPages = toolIds.map((toolId) => ({
     url: `${baseUrl}/${toolId}`,
     lastModified: new Date(),

@@ -235,7 +235,11 @@ const PerimeterCalculator: React.FC = () => {
 
   const handleQuickExample = (example: typeof quickExamples[0]) => {
     setSelectedShape(example.shape);
-    setDimensions(example.dimensions);
+    // Convert all values to strings
+    const stringDims = Object.fromEntries(
+      Object.entries(example.dimensions).map(([k, v]) => [k, String(v)])
+    );
+    setDimensions(stringDims);
   };
 
   // Chart data for perimeter comparison
@@ -480,7 +484,11 @@ const PerimeterCalculator: React.FC = () => {
                           <button
                             onClick={() => {
                               setSelectedShape(shapes.find(s => s.name === item.shape)?.id || 'rectangle');
-                              setDimensions(item.dimensions);
+                              // Convert all values to strings
+                              const stringDims = Object.fromEntries(
+                                Object.entries(item.dimensions).map(([k, v]) => [k, String(v)])
+                              );
+                              setDimensions(stringDims);
                             }}
                             className="ml-2 btn btn-xs btn-ghost"
                           >

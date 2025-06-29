@@ -283,7 +283,10 @@ const WaistToHeightRatioCalculator: React.FC = () => {
                       <CartesianGrid strokeDasharray="3 3" />
                       <XAxis dataKey="level" />
                       <YAxis />
-                      <Tooltip formatter={(value) => [`${value.toFixed(1)}%`, 'WHR']} />
+                      <Tooltip formatter={(value) => [
+                        typeof value === 'number' ? `${value.toFixed(1)}%` : `${value}%`,
+                        'WHR']}
+                      />
                       <Bar dataKey="value" fill="#3b82f6" />
                     </BarChart>
                   </ResponsiveContainer>

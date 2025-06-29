@@ -86,7 +86,8 @@ const AgeInDaysSecondsCalculator: React.FC = () => {
       totalDays,
       totalHours,
       totalMinutes,
-      totalSeconds
+      totalSeconds,
+      timestamp: new Date()
     };
   };
 

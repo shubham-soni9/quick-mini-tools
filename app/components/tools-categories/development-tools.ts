@@ -41,7 +41,8 @@ export const developmentTools: Tool[] = [
     name: "JSON Formatter & Validator",
     description: "Format, validate, and beautify JSON data with syntax highlighting and error detection.",
     icon: "📋",
-    category: "development"
+    category: "development",
+    ready: false
   },
   {
     id: "url-encoder-decoder-online-tool",

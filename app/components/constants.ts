@@ -14,6 +14,7 @@ export interface Tool {
   hidden?: boolean;
   comingSoon?: boolean;
   featured?: boolean;
+  ready?: boolean; // defaults to true - set to false to hide from website and sitemap
   faqs?: { question: string; answer: string }[];
 }
 
