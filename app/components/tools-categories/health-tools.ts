@@ -8,7 +8,7 @@ export const healthTools: Tool[] = [
     description: "Calculate your Body Mass Index to determine weight category and health risk assessment.",
     icon: "⚖️",
     category: "health",
-    ready: false
+    ready: true
   },
   {
     id: "bmr-calculator-basal-metabolic-rate",
