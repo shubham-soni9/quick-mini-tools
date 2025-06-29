@@ -201,7 +201,13 @@ import {
   smokingCostCalculatorFAQs,
   caffeineIntakeCalculatorFAQs,
   stressLevelSelfAssessmentFAQs,
-  sleepCycleCalculatorFAQs
+  sleepCycleCalculatorFAQs,
+  // New health tool FAQs
+  breastfeedingCalorieCalculatorFAQs,
+  foodCalorieEstimatorFAQs,
+  pregnancyCalorieCalculatorFAQs,
+  fiberIntakeCalculatorFAQs,
+  sugarIntakeCalculatorFAQs
 } from '@/app/components/faqs/data';
 import CaloriesBurnedCalculator from '@/app/components/tools/CaloriesBurnedCalculator';
 import DailyCalorieNeedsCalculator from '@/app/components/tools/DailyCalorieNeedsCalculator';
@@ -224,6 +230,12 @@ import SmokingCostCalculator from '@/app/components/tools/SmokingCostCalculator'
 import CaffeineIntakeCalculator from '@/app/components/tools/CaffeineIntakeCalculator';
 import StressLevelSelfAssessment from '@/app/components/tools/StressLevelSelfAssessment';
 import SleepCycleCalculator from '@/app/components/tools/SleepCycleCalculator';
+// New health tools
+import BreastfeedingCalorieCalculator from '@/app/components/tools/BreastfeedingCalorieCalculator';
+import FoodCalorieEstimator from '@/app/components/tools/FoodCalorieEstimator';
+import PregnancyCalorieCalculator from '@/app/components/tools/PregnancyCalorieCalculator';
+import FiberIntakeCalculator from '@/app/components/tools/FiberIntakeCalculator';
+import SugarIntakeCalculator from '@/app/components/tools/SugarIntakeCalculator';
 
 interface Props {
   params: Promise<{
@@ -605,6 +617,16 @@ export default async function ToolPage({ params }: Props) {
         return <StressLevelSelfAssessment />;
       case 'sleep-cycle-calculator':
         return <SleepCycleCalculator />;
+      case 'breastfeeding-calorie-calculator':
+        return <BreastfeedingCalorieCalculator />;
+      case 'food-calorie-estimator':
+        return <FoodCalorieEstimator />;
+      case 'pregnancy-calorie-calculator':
+        return <PregnancyCalorieCalculator />;
+      case 'fiber-intake-calculator':
+        return <FiberIntakeCalculator />;
+      case 'sugar-intake-calculator':
+        return <SugarIntakeCalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (
@@ -708,6 +730,12 @@ export default async function ToolPage({ params }: Props) {
     'caffeine-intake-calculator': caffeineIntakeCalculatorFAQs,
     'stress-level-self-assessment': stressLevelSelfAssessmentFAQs,
     'sleep-cycle-calculator': sleepCycleCalculatorFAQs,
+    // New health tool FAQs
+    'breastfeeding-calorie-calculator': breastfeedingCalorieCalculatorFAQs,
+    'food-calorie-estimator': foodCalorieEstimatorFAQs,
+    'pregnancy-calorie-calculator': pregnancyCalorieCalculatorFAQs,
+    'fiber-intake-calculator': fiberIntakeCalculatorFAQs,
+    'sugar-intake-calculator': sugarIntakeCalculatorFAQs,
     // Add more mappings as you add more FAQ data
   };
 

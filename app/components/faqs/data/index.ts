@@ -65,4 +65,10 @@ export { alcoholUnitCalculatorFAQs } from './alcoholUnitCalculatorFAQs';
 export { smokingCostCalculatorFAQs } from './smokingCostCalculatorFAQs';
 export { caffeineIntakeCalculatorFAQs } from './caffeineIntakeCalculatorFAQs';
 export { stressLevelSelfAssessmentFAQs } from './stressLevelSelfAssessmentFAQs';
-export { sleepCycleCalculatorFAQs } from './sleepCycleCalculatorFAQs'; 
+export { sleepCycleCalculatorFAQs } from './sleepCycleCalculatorFAQs';
+// Additional health tool FAQs
+export { breastfeedingCalorieCalculatorFAQs } from './breastfeedingCalorieCalculatorFAQs';
+export { foodCalorieEstimatorFAQs } from './foodCalorieEstimatorFAQs';
+export { pregnancyCalorieCalculatorFAQs } from './pregnancyCalorieCalculatorFAQs';
+export { fiberIntakeCalculatorFAQs } from './fiberIntakeCalculatorFAQs';
+export { sugarIntakeCalculatorFAQs } from './sugarIntakeCalculatorFAQs'; 
