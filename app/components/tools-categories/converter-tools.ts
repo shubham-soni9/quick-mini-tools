@@ -24,7 +24,7 @@ export const converterTools: Tool[] = [
     description: "Convert between octal, decimal, binary, and hexadecimal number systems.",
     icon: "🔢",
     category: "converter",
-    ready: false
+    ready: true
   },
   {
     id: "number-base-converter",

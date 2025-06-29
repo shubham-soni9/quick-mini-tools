@@ -38,5 +38,45 @@ export const octalConverterFAQs = [
   {
     question: "How do I convert between octal and binary?",
     answer: "To convert octal to binary, replace each octal digit with its 3-bit binary equivalent: 0=000, 1=001, 2=010, 3=011, 4=100, 5=101, 6=110, 7=111. To convert binary to octal, group binary digits in sets of 3 from right to left, then convert each group to its octal equivalent. For example, binary 1010011 = 101 001 1 = 5 1 3 = 513 (octal)."
+  },
+  {
+    question: "How do I perform arithmetic operations in octal?",
+    answer: "Octal arithmetic follows the same principles as decimal arithmetic but uses base-8. For addition, when the sum exceeds 7, you carry over to the next position. For example, 7 + 1 = 10 in octal (which is 8 in decimal). For multiplication, you use the octal multiplication table where 7 × 7 = 61 in octal (which is 49 in decimal)."
+  },
+  {
+    question: "What is the historical significance of octal in computing?",
+    answer: "Octal became popular in early computing because many early computers used 6-bit, 12-bit, 18-bit, or 24-bit word sizes, which are all divisible by 3. This made octal a natural choice for representing binary data. The PDP-8, one of the first successful minicomputers, used 12-bit words, making octal representation very convenient for its instruction set."
+  },
+  {
+    question: "How do I convert octal to hexadecimal?",
+    answer: "To convert octal to hexadecimal, first convert octal to binary by replacing each octal digit with its 3-bit binary equivalent, then group the binary digits in sets of 4 from right to left and convert each group to hexadecimal. For example, octal 123 = binary 001 010 011 = 0010 1001 = 29 (hex)."
+  },
+  {
+    question: "What are octal fractions and how do I convert them?",
+    answer: "Octal fractions work like decimal fractions but use powers of 1/8. For example, 0.1 in octal = 1×8⁻¹ = 1/8 = 0.125 in decimal. To convert octal fractions to decimal, multiply each digit after the decimal point by 8 raised to negative powers. For example, 0.123 (octal) = 1×8⁻¹ + 2×8⁻² + 3×8⁻³ = 0.125 + 0.03125 + 0.005859375 = 0.162109375 (decimal)."
+  },
+  {
+    question: "How do I handle negative numbers in octal?",
+    answer: "Negative numbers in octal are typically represented using the same methods as in other number systems. In signed magnitude representation, the leftmost bit indicates the sign (0 for positive, 1 for negative). In two's complement (common in computers), negative numbers are represented by taking the complement and adding 1, just like in binary."
+  },
+  {
+    question: "What are the common errors when working with octal numbers?",
+    answer: "Common errors include: forgetting that octal only uses digits 0-7 (using 8 or 9 is invalid), misplacing the decimal point during conversions, forgetting to group binary digits in sets of 3 when converting from binary to octal, and confusing octal notation with decimal numbers that start with 0 in programming languages."
+  },
+  {
+    question: "How do I validate if a number is a valid octal number?",
+    answer: "To validate an octal number, check that all digits are between 0 and 7 inclusive. Any digit 8 or 9 makes it invalid octal. For example, 123 is valid octal, but 128 is not (contains digit 8). In programming, you can use regular expressions like /^[0-7]+$/ to validate octal strings."
+  },
+  {
+    question: "What are the practical applications of octal in modern systems?",
+    answer: "Modern applications include: Unix/Linux file permissions (chmod commands), some embedded systems and microcontrollers, certain network protocols, legacy system maintenance, and educational purposes for understanding number systems. While less common than hexadecimal, octal remains useful for specific 3-bit groupings."
+  },
+  {
+    question: "How do I convert large octal numbers efficiently?",
+    answer: "For large octal numbers, use the power method: multiply each digit by 8 raised to its position power. For very large numbers, you can use calculators or programming tools. Alternatively, convert to binary first (which is straightforward), then to decimal or hexadecimal. Breaking large numbers into smaller chunks can also make manual conversion easier."
+  },
+  {
+    question: "What's the relationship between octal and the Yuki language number system?",
+    answer: "The Yuki language of California uses an octal (base-8) counting system, counting the spaces between fingers rather than the fingers themselves. This is one of the few natural languages that uses octal, making it a fascinating example of how different cultures can develop different mathematical concepts. This historical connection shows that octal isn't just a computer invention."
   }
 ]; 
