@@ -7,8 +7,7 @@ export const waterEcologyTools: Tool[] = [
     description: 'Calculate water quality indices and pollution levels',
     icon: '💧',
     category: 'ecology',
-    subcategory: 'water-ecology',
-    ready: false
+    subcategory: 'water-ecology'
   },
   {
     id: 'dissolved-oxygen-calculator',
@@ -16,8 +15,7 @@ export const waterEcologyTools: Tool[] = [
     description: 'Calculate dissolved oxygen levels and saturation',
     icon: '🫧',
     category: 'ecology',
-    subcategory: 'water-ecology',
-    ready: false
+    subcategory: 'water-ecology'
   },
   {
     id: 'eutrophication-calculator',
@@ -25,8 +23,7 @@ export const waterEcologyTools: Tool[] = [
     description: 'Calculate eutrophication potential and nutrient loading',
     icon: '🌿',
     category: 'ecology',
-    subcategory: 'water-ecology',
-    ready: false
+    subcategory: 'water-ecology'
   },
   {
     id: 'stream-health-calculator',
@@ -34,8 +31,7 @@ export const waterEcologyTools: Tool[] = [
     description: 'Calculate stream health and biotic indices',
     icon: '🏞️',
     category: 'ecology',
-    subcategory: 'water-ecology',
-    ready: false
+    subcategory: 'water-ecology'
   },
   {
     id: 'wetland-function-calculator',
@@ -43,8 +39,7 @@ export const waterEcologyTools: Tool[] = [
     description: 'Calculate wetland functions and ecosystem services',
     icon: '🦆',
     category: 'ecology',
-    subcategory: 'water-ecology',
-    ready: false
+    subcategory: 'water-ecology'
   },
   {
     id: 'aquatic-toxicity-calculator',
@@ -52,8 +47,7 @@ export const waterEcologyTools: Tool[] = [
     description: 'Calculate aquatic toxicity and safe concentration levels',
     icon: '🐟',
     category: 'ecology',
-    subcategory: 'water-ecology',
-    ready: false
+    subcategory: 'water-ecology'
   },
   {
     id: 'water-flow-calculator',
@@ -61,8 +55,7 @@ export const waterEcologyTools: Tool[] = [
     description: 'Calculate water flow rates and discharge patterns',
     icon: '🌊',
     category: 'ecology',
-    subcategory: 'water-ecology',
-    ready: false
+    subcategory: 'water-ecology'
   },
   {
     id: 'sediment-transport-calculator',
@@ -70,8 +63,7 @@ export const waterEcologyTools: Tool[] = [
     description: 'Calculate sediment transport and deposition rates',
     icon: '🏔️',
     category: 'ecology',
-    subcategory: 'water-ecology',
-    ready: false
+    subcategory: 'water-ecology'
   },
   {
     id: 'riparian-buffer-calculator',
@@ -79,8 +71,7 @@ export const waterEcologyTools: Tool[] = [
     description: 'Calculate optimal riparian buffer widths and functions',
     icon: '🌳',
     category: 'ecology',
-    subcategory: 'water-ecology',
-    ready: false
+    subcategory: 'water-ecology'
   },
   {
     id: 'water-stress-calculator',
@@ -88,7 +79,6 @@ export const waterEcologyTools: Tool[] = [
     description: 'Calculate water stress and scarcity indices',
     icon: '😰',
     category: 'ecology',
-    subcategory: 'water-ecology',
-    ready: false
+    subcategory: 'water-ecology'
   }
 ]; 

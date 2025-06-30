@@ -7,8 +7,7 @@ export const ecosystemEcologyTools: Tool[] = [
     description: 'Analyze food web structure and trophic levels',
     icon: '🕸️',
     category: 'ecology',
-    subcategory: 'ecosystem-ecology',
-    ready: false
+    subcategory: 'ecosystem-ecology'
   },
   {
     id: 'energy-flow-calculator',
@@ -16,8 +15,7 @@ export const ecosystemEcologyTools: Tool[] = [
     description: 'Calculate energy transfer efficiency between trophic levels',
     icon: '⚡',
     category: 'ecology',
-    subcategory: 'ecosystem-ecology',
-    ready: false
+    subcategory: 'ecosystem-ecology'
   },
   {
     id: 'biomass-calculator',
@@ -25,8 +23,7 @@ export const ecosystemEcologyTools: Tool[] = [
     description: 'Calculate biomass production and standing crop',
     icon: '🌱',
     category: 'ecology',
-    subcategory: 'ecosystem-ecology',
-    ready: false
+    subcategory: 'ecosystem-ecology'
   },
   {
     id: 'productivity-calculator',
@@ -34,8 +31,7 @@ export const ecosystemEcologyTools: Tool[] = [
     description: 'Calculate primary and secondary productivity rates',
     icon: '📈',
     category: 'ecology',
-    subcategory: 'ecosystem-ecology',
-    ready: false
+    subcategory: 'ecosystem-ecology'
   },
   {
     id: 'nutrient-cycling-calculator',
@@ -43,8 +39,7 @@ export const ecosystemEcologyTools: Tool[] = [
     description: 'Analyze nutrient cycling and biogeochemical cycles',
     icon: '🔄',
     category: 'ecology',
-    subcategory: 'ecosystem-ecology',
-    ready: false
+    subcategory: 'ecosystem-ecology'
   },
   {
     id: 'ecosystem-resilience-calculator',
@@ -52,8 +47,7 @@ export const ecosystemEcologyTools: Tool[] = [
     description: 'Calculate ecosystem stability and resilience metrics',
     icon: '🛡️',
     category: 'ecology',
-    subcategory: 'ecosystem-ecology',
-    ready: false
+    subcategory: 'ecosystem-ecology'
   },
   {
     id: 'succession-calculator',
@@ -61,8 +55,7 @@ export const ecosystemEcologyTools: Tool[] = [
     description: 'Analyze ecological succession patterns and rates',
     icon: '🌳',
     category: 'ecology',
-    subcategory: 'ecosystem-ecology',
-    ready: false
+    subcategory: 'ecosystem-ecology'
   },
   {
     id: 'ecosystem-services-calculator',
@@ -70,8 +63,7 @@ export const ecosystemEcologyTools: Tool[] = [
     description: 'Calculate the value of ecosystem services provided',
     icon: '💰',
     category: 'ecology',
-    subcategory: 'ecosystem-ecology',
-    ready: false
+    subcategory: 'ecosystem-ecology'
   },
   {
     id: 'habitat-fragmentation-calculator',
@@ -79,8 +71,7 @@ export const ecosystemEcologyTools: Tool[] = [
     description: 'Analyze habitat fragmentation and connectivity',
     icon: '🧩',
     category: 'ecology',
-    subcategory: 'ecosystem-ecology',
-    ready: false
+    subcategory: 'ecosystem-ecology'
   },
   {
     id: 'ecosystem-metabolism-calculator',
@@ -88,7 +79,6 @@ export const ecosystemEcologyTools: Tool[] = [
     description: 'Calculate ecosystem respiration and metabolism rates',
     icon: '🫁',
     category: 'ecology',
-    subcategory: 'ecosystem-ecology',
-    ready: false
+    subcategory: 'ecosystem-ecology'
   }
 ]; 

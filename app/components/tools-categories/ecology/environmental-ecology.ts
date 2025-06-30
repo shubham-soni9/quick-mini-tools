@@ -7,8 +7,7 @@ export const environmentalEcologyTools: Tool[] = [
     description: 'Calculate carbon footprint and greenhouse gas emissions',
     icon: '🌍',
     category: 'ecology',
-    subcategory: 'environmental-ecology',
-    ready: false
+    subcategory: 'environmental-ecology'
   },
   {
     id: 'ecological-footprint-calculator',
@@ -16,8 +15,7 @@ export const environmentalEcologyTools: Tool[] = [
     description: 'Calculate ecological footprint and biocapacity',
     icon: '👣',
     category: 'ecology',
-    subcategory: 'environmental-ecology',
-    ready: false
+    subcategory: 'environmental-ecology'
   },
   {
     id: 'pollution-dispersion-calculator',
@@ -25,8 +23,7 @@ export const environmentalEcologyTools: Tool[] = [
     description: 'Calculate pollutant dispersion and concentration gradients',
     icon: '☁️',
     category: 'ecology',
-    subcategory: 'environmental-ecology',
-    ready: false
+    subcategory: 'environmental-ecology'
   },
   {
     id: 'bioaccumulation-calculator',
@@ -34,8 +31,7 @@ export const environmentalEcologyTools: Tool[] = [
     description: 'Calculate bioaccumulation and biomagnification factors',
     icon: '🐟',
     category: 'ecology',
-    subcategory: 'environmental-ecology',
-    ready: false
+    subcategory: 'environmental-ecology'
   },
   {
     id: 'toxicity-assessment-calculator',
@@ -43,8 +39,7 @@ export const environmentalEcologyTools: Tool[] = [
     description: 'Calculate toxicity levels and safe exposure limits',
     icon: '☠️',
     category: 'ecology',
-    subcategory: 'environmental-ecology',
-    ready: false
+    subcategory: 'environmental-ecology'
   },
   {
     id: 'environmental-impact-assessment',
@@ -52,8 +47,7 @@ export const environmentalEcologyTools: Tool[] = [
     description: 'Assess environmental impacts of projects and activities',
     icon: '📊',
     category: 'ecology',
-    subcategory: 'environmental-ecology',
-    ready: false
+    subcategory: 'environmental-ecology'
   },
   {
     id: 'noise-pollution-calculator',
@@ -61,8 +55,7 @@ export const environmentalEcologyTools: Tool[] = [
     description: 'Calculate noise levels and their ecological impacts',
     icon: '🔊',
     category: 'ecology',
-    subcategory: 'environmental-ecology',
-    ready: false
+    subcategory: 'environmental-ecology'
   },
   {
     id: 'light-pollution-calculator',
@@ -70,8 +63,7 @@ export const environmentalEcologyTools: Tool[] = [
     description: 'Calculate light pollution and its effects on ecosystems',
     icon: '💡',
     category: 'ecology',
-    subcategory: 'environmental-ecology',
-    ready: false
+    subcategory: 'environmental-ecology'
   },
   {
     id: 'thermal-pollution-calculator',
@@ -79,8 +71,7 @@ export const environmentalEcologyTools: Tool[] = [
     description: 'Calculate thermal pollution effects on aquatic ecosystems',
     icon: '🌡️',
     category: 'ecology',
-    subcategory: 'environmental-ecology',
-    ready: false
+    subcategory: 'environmental-ecology'
   },
   {
     id: 'environmental-risk-calculator',
@@ -88,7 +79,6 @@ export const environmentalEcologyTools: Tool[] = [
     description: 'Calculate environmental risks and hazard assessments',
     icon: '⚠️',
     category: 'ecology',
-    subcategory: 'environmental-ecology',
-    ready: false
+    subcategory: 'environmental-ecology'
   }
 ]; 

@@ -7,8 +7,7 @@ export const wasteEcologyTools: Tool[] = [
     description: 'Calculate waste generation rates and composition',
     icon: '🗑️',
     category: 'ecology',
-    subcategory: 'waste-ecology',
-    ready: false
+    subcategory: 'waste-ecology'
   },
   {
     id: 'waste-reduction-calculator',
@@ -16,8 +15,7 @@ export const wasteEcologyTools: Tool[] = [
     description: 'Calculate waste reduction potential and strategies',
     icon: '♻️',
     category: 'ecology',
-    subcategory: 'waste-ecology',
-    ready: false
+    subcategory: 'waste-ecology'
   },
   {
     id: 'recycling-efficiency-calculator',
@@ -25,8 +23,7 @@ export const wasteEcologyTools: Tool[] = [
     description: 'Calculate recycling rates and material recovery',
     icon: '🔄',
     category: 'ecology',
-    subcategory: 'waste-ecology',
-    ready: false
+    subcategory: 'waste-ecology'
   },
   {
     id: 'composting-calculator',
@@ -34,8 +31,7 @@ export const wasteEcologyTools: Tool[] = [
     description: 'Calculate composting rates and organic waste diversion',
     icon: '🌱',
     category: 'ecology',
-    subcategory: 'waste-ecology',
-    ready: false
+    subcategory: 'waste-ecology'
   },
   {
     id: 'landfill-impact-calculator',
@@ -43,8 +39,7 @@ export const wasteEcologyTools: Tool[] = [
     description: 'Calculate landfill environmental impacts and methane emissions',
     icon: '🏭',
     category: 'ecology',
-    subcategory: 'waste-ecology',
-    ready: false
+    subcategory: 'waste-ecology'
   },
   {
     id: 'waste-to-energy-calculator',
@@ -52,8 +47,7 @@ export const wasteEcologyTools: Tool[] = [
     description: 'Calculate waste-to-energy conversion efficiency',
     icon: '⚡',
     category: 'ecology',
-    subcategory: 'waste-ecology',
-    ready: false
+    subcategory: 'waste-ecology'
   },
   {
     id: 'circular-economy-calculator',
@@ -61,8 +55,7 @@ export const wasteEcologyTools: Tool[] = [
     description: 'Calculate circular economy metrics and material flows',
     icon: '🔄',
     category: 'ecology',
-    subcategory: 'waste-ecology',
-    ready: false
+    subcategory: 'waste-ecology'
   },
   {
     id: 'waste-footprint-calculator',
@@ -70,8 +63,7 @@ export const wasteEcologyTools: Tool[] = [
     description: 'Calculate waste footprint and environmental impact',
     icon: '👣',
     category: 'ecology',
-    subcategory: 'waste-ecology',
-    ready: false
+    subcategory: 'waste-ecology'
   },
   {
     id: 'waste-hierarchy-calculator',
@@ -79,8 +71,7 @@ export const wasteEcologyTools: Tool[] = [
     description: 'Calculate waste hierarchy implementation and benefits',
     icon: '📊',
     category: 'ecology',
-    subcategory: 'waste-ecology',
-    ready: false
+    subcategory: 'waste-ecology'
   },
   {
     id: 'waste-prevention-calculator',
@@ -88,7 +79,6 @@ export const wasteEcologyTools: Tool[] = [
     description: 'Calculate waste prevention potential and cost savings',
     icon: '🚫',
     category: 'ecology',
-    subcategory: 'waste-ecology',
-    ready: false
+    subcategory: 'waste-ecology'
   }
 ]; 
