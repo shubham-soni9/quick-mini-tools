@@ -96,6 +96,26 @@ export const categories: Category[] = [
     ]
   },
   { 
+    name: "Physics", 
+    slug: "physics", 
+    icon: "⚡", 
+    lightColor: "bg-indigo-50 dark:bg-indigo-900/20",
+    subcategories: [
+      { name: "Kinematics", slug: "kinematics", icon: "⏱️", description: "Motion and movement calculations" },
+      { name: "Dynamics", slug: "dynamics", icon: "➡️", description: "Forces and why things move" },
+      { name: "Statics", slug: "statics", icon: "⚖️", description: "When things don't move" },
+      { name: "Energy, Work & Power", slug: "energy-work-power", icon: "⚡", description: "Energy calculations and power systems" },
+      { name: "Rotational & Periodic Motion", slug: "rotational-periodic-motion", icon: "🌎", description: "Circular motion and oscillations" },
+      { name: "Wave & Oscillation", slug: "wave-oscillation", icon: "🌊", description: "Wave properties and oscillations" },
+      { name: "Thermodynamics", slug: "thermodynamics", icon: "🌡️", description: "Heat, temperature, and energy transfer" },
+      { name: "Electromagnetism", slug: "electromagnetism", icon: "⚡", description: "Electric and magnetic fields" },
+      { name: "Optics", slug: "optics", icon: "👁️", description: "Light, lenses, and vision" },
+      { name: "Fluid Mechanics", slug: "fluid-mechanics", icon: "💧", description: "Fluids, pressure, and flow" },
+      { name: "Modern Physics", slug: "modern-physics", icon: "⚛️", description: "Quantum mechanics and relativity" },
+      { name: "Other Physics", slug: "other-physics", icon: "🔬", description: "Miscellaneous physics tools" }
+    ]
+  },
+  { 
     name: "Converter", 
     slug: "converter", 
     icon: "🔄", 
@@ -162,5 +182,6 @@ export {
   networkTools,
   financeTools,
   textTools,
-  chemistryTools
+  chemistryTools,
+  physicsTools
 } from './tools-categories'; 

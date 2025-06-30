@@ -6,6 +6,7 @@ import { networkTools } from './network-tools';
 import { financeTools } from './finance-tools';
 import { textTools } from './text-tools';
 import { chemistryTools } from './chemistry-tools';
+import { physicsTools } from './physics-tools';
 
 // Combine all tools from different categories
 export const tools: Tool[] = [
@@ -15,7 +16,8 @@ export const tools: Tool[] = [
   ...networkTools,
   ...financeTools,
   ...textTools,
-  ...chemistryTools
+  ...chemistryTools,
+  ...physicsTools
 ];
 
 // Export individual category tools for specific use cases
@@ -26,7 +28,8 @@ export {
   networkTools,
   financeTools,
   textTools,
-  chemistryTools
+  chemistryTools,
+  physicsTools
 };
 
 // Helper function to get tool by ID
