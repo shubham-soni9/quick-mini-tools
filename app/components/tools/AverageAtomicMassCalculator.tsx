@@ -401,7 +401,7 @@ ${atomicMassData.isotopes.map((isotope, index) =>
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="isotope" />
                     <YAxis />
-                    <Tooltip formatter={(value) => [`${value.toFixed(6)} u`, 'Contribution']} />
+                    <Tooltip formatter={(value) => [typeof value === 'number' ? `${value.toFixed(6)} u` : String(value), 'Contribution']} />
                     <Bar dataKey="contribution" fill="#8884d8" />
                   </BarChart>
                 </ResponsiveContainer>

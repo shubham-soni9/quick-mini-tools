@@ -280,7 +280,7 @@ Elements: ${molecularWeightData.elements.map(e => `${e.symbol}${e.count > 1 ? e.
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="element" />
                         <YAxis />
-                        <Tooltip formatter={(value) => [value.toFixed(2) + ' g/mol', 'Contribution']} />
+                        <Tooltip formatter={(value) => [typeof value === 'number' ? value.toFixed(2) + ' g/mol' : String(value), 'Contribution']} />
                         <Bar dataKey="contribution" fill="#8884d8">
                           {elementData.map((entry, index) => (
                             <Cell key={`cell-${index}`} fill={entry.color} />
@@ -312,7 +312,7 @@ Elements: ${molecularWeightData.elements.map(e => `${e.symbol}${e.count > 1 ? e.
                             <Cell key={`cell-${index}`} fill={entry.color} />
                           ))}
                         </Pie>
-                        <Tooltip formatter={(value) => [value.toFixed(2) + '%', 'Percentage']} />
+                        <Tooltip formatter={(value) => [typeof value === 'number' ? value.toFixed(2) + '%' : String(value), 'Percentage']} />
                         <Legend />
                       </PieChart>
                     </ResponsiveContainer>

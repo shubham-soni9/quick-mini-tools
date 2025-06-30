@@ -321,7 +321,7 @@ Mole Fraction: ${molalityData.moleFraction.toFixed(4)}`;
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="type" />
                         <YAxis />
-                        <Tooltip formatter={(value, name) => [value.toFixed(4), name]} />
+                        <Tooltip formatter={(value, name) => [typeof value === 'number' ? value.toFixed(4) : String(value), name]} />
                         <Bar dataKey="value" fill="#8884d8">
                           {concentrationData.map((entry, index) => (
                             <Cell key={`cell-${index}`} fill={entry.color} />
@@ -353,7 +353,7 @@ Mole Fraction: ${molalityData.moleFraction.toFixed(4)}`;
                             <Cell key={`cell-${index}`} fill={entry.color} />
                           ))}
                         </Pie>
-                        <Tooltip formatter={(value) => [value.toFixed(1) + ' g', 'Mass']} />
+                        <Tooltip formatter={(value) => [typeof value === 'number' ? value.toFixed(1) + ' g' : String(value), 'Mass']} />
                         <Legend />
                       </PieChart>
                     </ResponsiveContainer>

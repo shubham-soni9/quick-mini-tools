@@ -289,7 +289,12 @@ Atomic Mass: ${atomicMassData.atomicMassKg.toExponential(3)} kg`;
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="particle" />
                     <YAxis />
-                    <Tooltip formatter={(value, name) => [name === 'mass' ? `${value.toFixed(3)} u` : `${value.toFixed(1)}%`, name === 'mass' ? 'Mass' : 'Percentage']} />
+                    <Tooltip formatter={(value, name) => {
+                      if (typeof value === 'number') {
+                        return [name === 'mass' ? `${value.toFixed(3)} u` : `${value.toFixed(1)}%`, name === 'mass' ? 'Mass' : 'Percentage'];
+                      }
+                      return [value, name];
+                    }} />
                     <Bar dataKey="mass" fill="#8884d8" name="Mass" />
                   </BarChart>
                 </ResponsiveContainer>

@@ -378,7 +378,7 @@ Concentration: ${moleData.concentration.toFixed(4)} mol/L`;
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="property" />
                         <YAxis />
-                        <Tooltip formatter={(value, name) => [value.toFixed(4), name]} />
+                        <Tooltip formatter={(value, name) => [typeof value === 'number' ? value.toFixed(4) : String(value), name]} />
                         <Bar dataKey="value" fill="#8884d8">
                           {massMoleData.map((entry, index) => (
                             <Cell key={`cell-${index}`} fill={entry.color} />
@@ -410,7 +410,7 @@ Concentration: ${moleData.concentration.toFixed(4)} mol/L`;
                             <Cell key={`cell-${index}`} fill={entry.color} />
                           ))}
                         </Pie>
-                        <Tooltip formatter={(value) => [value.toExponential(2), 'Count']} />
+                        <Tooltip formatter={(value) => [typeof value === 'number' ? value.toExponential(2) : String(value), 'Count']} />
                         <Legend />
                       </PieChart>
                     </ResponsiveContainer>

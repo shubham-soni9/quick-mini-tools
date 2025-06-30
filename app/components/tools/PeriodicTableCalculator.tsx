@@ -591,7 +591,7 @@ Density: ${elementData.density} g/cm³`;
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="property" />
                     <YAxis />
-                    <Tooltip formatter={(value, name) => [name === 'Density (g/cm³)' ? (value / 100).toFixed(2) : value, name]} />
+                    <Tooltip formatter={(value, name) => [name === 'Density (g/cm³)' ? (typeof value === 'number' ? (value / 100).toFixed(2) : String(value)) : value, name]} />
                     <Bar dataKey="value" fill="#8884d8" />
                   </BarChart>
                 </ResponsiveContainer>
@@ -609,7 +609,7 @@ Density: ${elementData.density} g/cm³`;
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="property" />
                     <YAxis />
-                    <Tooltip formatter={(value, name) => [name === 'Electronegativity' ? (value / 10).toFixed(2) : value, name]} />
+                    <Tooltip formatter={(value, name) => [name === 'Electronegativity' ? (typeof value === 'number' ? (value / 10).toFixed(2) : String(value)) : value, name]} />
                     <Bar dataKey="value" fill="#8884d8" />
                   </BarChart>
                 </ResponsiveContainer>

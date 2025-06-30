@@ -351,7 +351,7 @@ ${molarMassData.elements.map(element =>
                         <Cell key={`cell-${index}`} fill={entry.color} />
                       ))}
                     </Pie>
-                    <Tooltip formatter={(value) => [`${value.toFixed(3)} g/mol`, 'Contribution']} />
+                    <Tooltip formatter={(value) => [typeof value === 'number' ? `${value.toFixed(3)} g/mol` : String(value), 'Contribution']} />
                     <Legend />
                   </PieChart>
                 </ResponsiveContainer>

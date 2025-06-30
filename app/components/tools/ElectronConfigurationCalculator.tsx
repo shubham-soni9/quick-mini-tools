@@ -360,9 +360,9 @@ Valence Electrons: ${electronData.valenceElectrons}`;
                       <td className="font-mono">{orbital.electrons}</td>
                       <td className="font-mono">
                         {orbital.orbital.includes('s') && '↑↓'.slice(0, orbital.electrons)}
-                        {orbital.orbital.includes('p') && '↑↓ ↑↓ ↑↓'.slice(0, orbital.electrons * 2 - 1))}
-                        {orbital.orbital.includes('d') && '↑↓ ↑↓ ↑↓ ↑↓ ↑↓'.slice(0, orbital.electrons * 2 - 1))}
-                        {orbital.orbital.includes('f') && '↑↓ ↑↓ ↑↓ ↑↓ ↑↓ ↑↓ ↑↓'.slice(0, orbital.electrons * 2 - 1))}
+                        {orbital.orbital.includes('p') && '↑↓ ↑↓ ↑↓'.slice(0, orbital.electrons * 2 - 1)}
+                        {orbital.orbital.includes('d') && '↑↓ ↑↓ ↑↓ ↑↓ ↑↓'.slice(0, orbital.electrons * 2 - 1)}
+                        {orbital.orbital.includes('f') && '↑↓ ↑↓ ↑↓ ↑↓ ↑↓ ↑↓ ↑↓'.slice(0, orbital.electrons * 2 - 1)}
                       </td>
                     </tr>
                   ))}

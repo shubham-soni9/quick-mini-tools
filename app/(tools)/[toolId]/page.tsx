@@ -159,6 +159,32 @@ import PregnancyCalorieCalculator from '@/app/components/tools/PregnancyCalorieC
 import FiberIntakeCalculator from '@/app/components/tools/FiberIntakeCalculator';
 import SugarIntakeCalculator from '@/app/components/tools/SugarIntakeCalculator';
 import BitwiseCalculator from '@/app/components/tools/BitwiseCalculator';
+// Chemistry tools
+import ActivityCoefficientCalculator from '@/app/components/tools/ActivityCoefficientCalculator';
+import AFRCalculator from '@/app/components/tools/AFRCalculator';
+import AlligationCalculator from '@/app/components/tools/AlligationCalculator';
+import AtomCalculator from '@/app/components/tools/AtomCalculator';
+import AtomEconomyCalculator from '@/app/components/tools/AtomEconomyCalculator';
+import AtomicMassCalculator from '@/app/components/tools/AtomicMassCalculator';
+import AverageAtomicMassCalculator from '@/app/components/tools/AverageAtomicMassCalculator';
+import AvogadrosNumberCalculator from '@/app/components/tools/AvogadrosNumberCalculator';
+import BleachDilutionCalculator from '@/app/components/tools/BleachDilutionCalculator';
+import BondOrderCalculator from '@/app/components/tools/BondOrderCalculator';
+import BufferCapacityCalculator from '@/app/components/tools/BufferCapacityCalculator';
+import ChemicalNameCalculator from '@/app/components/tools/ChemicalNameCalculator';
+import EffectiveNuclearChargeCalculator from '@/app/components/tools/EffectiveNuclearChargeCalculator';
+import ElectronConfigurationCalculator from '@/app/components/tools/ElectronConfigurationCalculator';
+import ElectronegativityCalculator from '@/app/components/tools/ElectronegativityCalculator';
+import GramsToMolesCalculator from '@/app/components/tools/GramsToMolesCalculator';
+import HydrogenIonConcentrationCalculator from '@/app/components/tools/HydrogenIonConcentrationCalculator';
+import MolalityCalculator from '@/app/components/tools/MolalityCalculator';
+import MolarMassCalculator from '@/app/components/tools/MolarMassCalculator';
+import MolecularWeightCalculator from '@/app/components/tools/MolecularWeightCalculator';
+import PercentCompositionCalculator from '@/app/components/tools/PercentCompositionCalculator';
+import PercentIonicCharacterCalculator from '@/app/components/tools/PercentIonicCharacterCalculator';
+import PeriodicTableCalculator from '@/app/components/tools/PeriodicTableCalculator';
+import PHCalculator from '@/app/components/tools/PHCalculator';
+import PKACalculator from '@/app/components/tools/PKACalculator';
 
 interface Props {
   params: Promise<{
@@ -528,6 +554,57 @@ export default async function ToolPage({ params }: Props) {
         return <SugarIntakeCalculator />;
       case 'bitwise-calculator-network-tool':
         return <BitwiseCalculator />;
+      // Chemistry tools
+      case 'activity-coefficient-calculator':
+        return <ActivityCoefficientCalculator />;
+      case 'afr-calculator':
+        return <AFRCalculator />;
+      case 'alligation-calculator':
+        return <AlligationCalculator />;
+      case 'atom-calculator':
+        return <AtomCalculator />;
+      case 'atom-economy-calculator':
+        return <AtomEconomyCalculator />;
+      case 'atomic-mass-calculator':
+        return <AtomicMassCalculator />;
+      case 'average-atomic-mass-calculator':
+        return <AverageAtomicMassCalculator />;
+      case 'avogadros-number-calculator':
+        return <AvogadrosNumberCalculator />;
+      case 'bleach-dilution-calculator':
+        return <BleachDilutionCalculator />;
+      case 'bond-order-calculator':
+        return <BondOrderCalculator />;
+      case 'buffer-capacity-calculator':
+        return <BufferCapacityCalculator />;
+      case 'chemical-name-calculator':
+        return <ChemicalNameCalculator />;
+      case 'effective-nuclear-charge-calculator':
+        return <EffectiveNuclearChargeCalculator />;
+      case 'electron-configuration-calculator':
+        return <ElectronConfigurationCalculator />;
+      case 'electronegativity-calculator':
+        return <ElectronegativityCalculator />;
+      case 'grams-to-moles-calculator':
+        return <GramsToMolesCalculator />;
+      case 'hydrogen-ion-concentration-calculator':
+        return <HydrogenIonConcentrationCalculator />;
+      case 'molality-calculator':
+        return <MolalityCalculator />;
+      case 'molar-mass-calculator':
+        return <MolarMassCalculator />;
+      case 'molecular-weight-calculator':
+        return <MolecularWeightCalculator />;
+      case 'percent-composition-calculator':
+        return <PercentCompositionCalculator />;
+      case 'percent-ionic-character-calculator':
+        return <PercentIonicCharacterCalculator />;
+      case 'periodic-table-calculator':
+        return <PeriodicTableCalculator />;
+      case 'ph-calculator':
+        return <PHCalculator />;
+      case 'pka-calculator':
+        return <PKACalculator />;
       default:
         // Default placeholder for tools that haven't been implemented yet
         return (

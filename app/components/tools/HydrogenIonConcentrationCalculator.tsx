@@ -312,7 +312,7 @@ Solution Type: ${hydrogenIonData.isAcidic ? 'Acidic' : hydrogenIonData.isBasic ?
                       <CartesianGrid strokeDasharray="3 3" />
                       <XAxis dataKey="ion" />
                       <YAxis />
-                      <Tooltip formatter={(value) => [value.toExponential(2) + ' M', 'Concentration']} />
+                      <Tooltip formatter={(value: any) => [(value as number).toExponential(2) + ' M', 'Concentration']} />
                       <Bar dataKey="concentration" fill="#8884d8">
                         {ionData.map((entry, index) => (
                           <Cell key={`cell-${index}`} fill={entry.color} />
@@ -336,7 +336,7 @@ Solution Type: ${hydrogenIonData.isAcidic ? 'Acidic' : hydrogenIonData.isBasic ?
           <div className="space-y-3 text-sm">
             <p className="text-base-content/80 leading-relaxed">
               Hydrogen ion concentration is a fundamental concept in chemistry that determines the acidity or basicity of a solution. 
-              It's directly related to pH through the relationship pH = -log[H⁺].
+              It&apos;s directly related to pH through the relationship pH = -log[H⁺].
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
@@ -351,9 +351,9 @@ Solution Type: ${hydrogenIonData.isAcidic ? 'Acidic' : hydrogenIonData.isBasic ?
               <div>
                 <h4 className="font-medium mb-2">pH Scale:</h4>
                 <ul className="space-y-1 text-xs">
-                  <li>• pH < 7: Acidic solution</li>
+                  <li>• pH &lt; 7: Acidic solution</li>
                   <li>• pH = 7: Neutral solution</li>
-                  <li>• pH > 7: Basic solution</li>
+                  <li>• pH &gt; 7: Basic solution</li>
                   <li>• Each pH unit = 10× change in [H⁺]</li>
                 </ul>
               </div>

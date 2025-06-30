@@ -428,7 +428,7 @@ Solution: ${phData.isAcidic ? 'Acidic' : phData.isBasic ? 'Basic' : 'Neutral'}`;
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="ion" />
                     <YAxis />
-                    <Tooltip formatter={(value) => [`${value.toExponential(3)} M`, 'Concentration']} />
+                    <Tooltip formatter={(value) => [typeof value === 'number' ? `${value.toExponential(3)} M` : String(value), 'Concentration']} />
                     <Bar dataKey="concentration" fill="#8884d8" />
                   </BarChart>
                 </ResponsiveContainer>
