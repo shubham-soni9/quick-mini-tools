@@ -78,6 +78,24 @@ export const categories: Category[] = [
     ]
   },
   { 
+    name: "Chemistry", 
+    slug: "chemistry", 
+    icon: "🧪", 
+    lightColor: "bg-purple-50 dark:bg-purple-900/20",
+    subcategories: [
+      { name: "General Chemistry", slug: "general-chemistry", icon: "⚛️", description: "Basic atomic and molecular calculations" },
+      { name: "Stoichiometry", slug: "stoichiometry", icon: "🧪", description: "Chemical reaction calculations and mole conversions" },
+      { name: "Mixtures & Solutions", slug: "mixtures-solutions", icon: "⚗️", description: "Solution chemistry and concentration calculations" },
+      { name: "Chemical Reactions", slug: "chemical-reactions", icon: "💥", description: "Reaction kinetics and equilibrium calculations" },
+      { name: "Chemical Thermodynamics", slug: "chemical-thermodynamics", icon: "🌡️", description: "Thermodynamic properties and phase changes" },
+      { name: "Electrochemistry", slug: "electrochemistry", icon: "🔋", description: "Electrochemical cells and reactions" },
+      { name: "Physical Chemistry", slug: "physical-chemistry", icon: "🥼", description: "Physical properties and kinetics" },
+      { name: "Organic Chemistry", slug: "organic-chemistry", icon: "🛢️", description: "Organic compounds and reactions" },
+      { name: "Biochemistry", slug: "biochemistry", icon: "🧫", description: "Biological molecules and enzyme kinetics" },
+      { name: "Other Calculators", slug: "other-calculators", icon: "🔬", description: "Miscellaneous chemistry tools" }
+    ]
+  },
+  { 
     name: "Converter", 
     slug: "converter", 
     icon: "🔄", 
@@ -143,5 +161,6 @@ export {
   converterTools,
   networkTools,
   financeTools,
-  textTools
+  textTools,
+  chemistryTools
 } from './tools-categories'; 
