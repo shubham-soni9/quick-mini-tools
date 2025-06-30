@@ -4,6 +4,7 @@ import { healthTools } from './health-tools';
 import { converterTools } from './converter-tools';
 import { networkTools } from './network-tools';
 import { financeTools } from './finance-tools';
+import { textTools } from './text-tools';
 
 // Combine all tools from different categories
 export const tools: Tool[] = [
@@ -11,7 +12,8 @@ export const tools: Tool[] = [
   ...healthTools,
   ...converterTools,
   ...networkTools,
-  ...financeTools
+  ...financeTools,
+  ...textTools
 ];
 
 // Export individual category tools for specific use cases
@@ -20,7 +22,8 @@ export {
   healthTools,
   converterTools,
   networkTools,
-  financeTools
+  financeTools,
+  textTools
 };
 
 // Helper function to get tool by ID
@@ -38,4 +41,38 @@ export function getAllToolIds(): string[] {
 // Helper function to get tools by category
 export function getToolsByCategory(category: string): Tool[] {
   return tools.filter(tool => tool.category === category && tool.ready !== false);
+}
+
+// Helper function to get tools by subcategory
+export function getToolsBySubcategory(category: string, subcategory: string): Tool[] {
+  return tools.filter(tool => 
+    tool.category === category && 
+    tool.subcategory === subcategory && 
+    tool.ready !== false
+  );
+}
+
+// Helper function to get all subcategories for a category
+export function getSubcategoriesForCategory(category: string): string[] {
+  const subcategories = new Set<string>();
+  tools
+    .filter(tool => tool.category === category && tool.ready !== false)
+    .forEach(tool => {
+      if (tool.subcategory) {
+        subcategories.add(tool.subcategory);
+      }
+    });
+  return Array.from(subcategories);
+}
+
+// Helper function to get tool count by category and subcategory
+export function getToolCount(category: string, subcategory?: string): number {
+  if (subcategory) {
+    return tools.filter(tool => 
+      tool.category === category && 
+      tool.subcategory === subcategory && 
+      tool.ready !== false
+    ).length;
+  }
+  return tools.filter(tool => tool.category === category && tool.ready !== false).length;
 } 

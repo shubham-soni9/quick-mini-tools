@@ -1,0 +1,193 @@
+# 🎯 Cursor Rules for Tiny Tools Project
+
+## Core Requirements
+
+### 1. ✅ DaisyUI for Design
+- Every output uses DaisyUI components for styling consistency
+- Do not use raw HTML/CSS without DaisyUI classes
+- Follow DaisyUI component patterns and class naming conventions
+- Use DaisyUI themes and color schemes consistently
+
+### 2. 📊 Recharts for Charts
+- All charts must be built using Recharts library
+- Ensure proper imports, JSX usage, and configuration (e.g. `<LineChart>`, `<BarChart>`)
+- Use appropriate chart types for data visualization
+- Implement proper chart responsiveness and accessibility
+
+### 3. 🧹 Exhaustive Processing
+- After generating a response, automatically verify if **all** user-given tasks are addressed
+- If any task remains incomplete, continue processing until everything is handled
+- Never leave tasks partially completed
+
+### 4. 🔁 Iterative Check-and-Complete
+- After finishing, run a final validation loop:
+  - If incomplete tasks exist, go back, complete them, and repeat until zero tasks remain
+  - Only then send the final response
+- Ensure all requirements are met before proceeding
+
+### 5. 🔐 Self‑Verification Before Closing
+- Before sending, double‑check:
+  1. All DaisyUI components present
+  2. All charts implemented with Recharts
+  3. All tasks from user input are fulfilled
+  4. No remaining incomplete items
+  5. Code follows project conventions
+
+### 6. 📩 Response Termination Only When Ready
+- Do **not** close the answer prematurely
+- Only respond "Done." after full compliance is confirmed in step 5
+- Ensure complete satisfaction of all requirements
+
+## Project Overview
+This is a Next.js 14+ project called "Tiny Tools" that provides various utility tools and calculators. The project uses TypeScript, DaisyUI, Recharts, and follows modern React patterns.
+
+## Project Structure
+- `/app` - Next.js app directory with pages and components
+- `/app/components` - Reusable React components
+- `/app/components/tools` - Individual tool components
+- `/app/components/faqs` - FAQ components and data
+- `/app/(tools)/[toolId]` - Dynamic tool pages
+- `/lib` - Utility functions and configurations
+- `/public` - Static assets
+
+## Coding Standards
+
+### TypeScript
+- Use strict TypeScript configuration
+- Prefer interfaces over types for object shapes
+- Use proper type annotations for all function parameters and return values
+- Avoid `any` type - use `unknown` or proper typing instead
+
+### React/Next.js
+- Use functional components with hooks
+- Prefer `useState`, `useEffect`, and custom hooks
+- Use proper error boundaries and loading states
+- Follow Next.js 14+ app directory conventions
+- Use server components where possible, client components when needed
+
+### DaisyUI Styling
+- Use DaisyUI components exclusively for UI elements
+- Follow DaisyUI component patterns and class naming
+- Use DaisyUI themes and color schemes
+- Implement responsive design with DaisyUI utilities
+- Avoid custom CSS unless absolutely necessary
+
+### Recharts Implementation
+- Import Recharts components properly
+- Use appropriate chart types for data visualization
+- Implement responsive chart containers
+- Add proper chart accessibility features
+- Handle chart data formatting and validation
+
+### Component Structure
+- Keep components focused and single-purpose
+- Use proper prop interfaces
+- Implement proper error handling
+- Add loading states where appropriate
+- Use semantic HTML elements with DaisyUI classes
+
+### File Naming
+- Use PascalCase for component files
+- Use camelCase for utility files
+- Use kebab-case for page routes
+- Add `.tsx` extension for React components
+- Add `.ts` extension for utility files
+
+## Tool Development Guidelines
+
+### Calculator Tools
+- Implement proper input validation
+- Handle edge cases and errors gracefully
+- Provide clear error messages using DaisyUI alerts
+- Use appropriate number formatting
+- Include unit conversions where relevant
+- Use DaisyUI form components for inputs
+
+### Converter Tools
+- Support bidirectional conversion
+- Validate input formats
+- Provide real-time updates
+- Include common use cases
+- Use DaisyUI input groups and form controls
+
+### Network Tools
+- Implement proper error handling for API calls
+- Add loading states with DaisyUI spinners
+- Handle network timeouts
+- Provide fallback options
+- Use DaisyUI modals for results display
+
+### Chart Tools
+- Always use Recharts for data visualization
+- Implement proper chart responsiveness
+- Add chart legends and tooltips
+- Handle empty data states
+- Use appropriate chart types for data
+
+## Code Quality
+- Write self-documenting code with clear variable names
+- Add JSDoc comments for complex functions
+- Keep functions small and focused
+- Avoid deep nesting
+- Use early returns to reduce complexity
+
+## Performance Considerations
+- Use React.memo for expensive components
+- Implement proper memoization with useMemo and useCallback
+- Optimize bundle size with dynamic imports
+- Use proper image optimization
+- Implement proper caching strategies
+
+## Accessibility
+- Use semantic HTML elements
+- Add proper ARIA labels
+- Ensure keyboard navigation
+- Maintain proper color contrast
+- Test with screen readers
+- Use DaisyUI accessibility features
+
+## Testing
+- Write unit tests for utility functions
+- Test component behavior
+- Mock external dependencies
+- Test error scenarios
+
+## Dependencies
+- Next.js 14+
+- React 18+
+- TypeScript
+- DaisyUI
+- Recharts
+- Various calculation libraries
+
+## Common Patterns
+- Use controlled components for forms with DaisyUI
+- Implement proper form validation
+- Use proper state management
+- Handle async operations correctly
+- Implement proper error boundaries
+- Use Recharts for all data visualization needs
+
+## AI Assistance Preferences
+- Prefer modern React patterns and hooks
+- Use TypeScript for type safety
+- Follow Next.js best practices
+- Implement proper error handling
+- Focus on user experience and accessibility
+- Use DaisyUI for all styling needs
+- Use Recharts for all chart requirements
+- Keep components modular and reusable
+- Ensure exhaustive task completion
+- Verify all requirements before responding
+
+## ✅ Enforcement Example
+
+If user says:
+> "Here are 3 tasks: A, B, C. Use DaisyUI and Recharts."
+
+Bot should:
+1. Build UI with DaisyUI components
+2. Include charts with Recharts as needed
+3. Complete tasks A, B, C
+4. Validate no tasks remain
+5. Send final styled response with full compliance 
