@@ -102,9 +102,9 @@ export default function ToolsSection() {
     <section id="tools" className="scroll-mt-16 mt-8">
       <div className="container mx-auto px-4 sm:px-6">
         {/* Enhanced Category Navigation */}
-        <div className="mb-8">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6">
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-4 sm:mb-0">
+        <div className="mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
+            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-2 sm:mb-0">
               Browse Tools
             </h2>
             <div className="text-sm text-gray-600 dark:text-gray-400">
@@ -112,9 +112,9 @@ export default function ToolsSection() {
             </div>
           </div>
           
-          {/* Main Categories - Enhanced Design */}
-          <div className="mb-6">
-            <div className="flex flex-wrap gap-3">
+          {/* Main Categories - Professional Design */}
+          <div className="mb-4">
+            <div className="flex flex-wrap gap-2">
               {categories.map((cat) => {
                 const toolCount = getToolCount(cat.slug);
                 const isActive = activeCategory === cat.slug;
@@ -124,67 +124,64 @@ export default function ToolsSection() {
                     key={cat.slug}
                     onClick={() => handleCategoryClick(cat.slug)}
                     className={`
-                      group relative px-4 py-3 rounded-xl border-2 transition-all duration-200 
-                      hover:shadow-md hover:scale-105 active:scale-95
+                      group relative px-3 py-2 rounded-lg border transition-all duration-150 
+                      hover:shadow-sm
                       ${isActive 
-                        ? 'border-primary bg-primary text-primary-content shadow-lg' 
+                        ? 'border-primary bg-primary text-primary-content' 
                         : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-primary/50'
                       }
                     `}
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2">
                       {cat.icon && (
-                        <span className={`text-lg transition-transform duration-200 ${isActive ? 'scale-110' : 'group-hover:scale-110'}`}>
+                        <span className="text-sm">
                           {cat.icon}
                         </span>
                       )}
-                      <div className="flex flex-col items-start">
-                        <span className={`font-semibold text-sm ${isActive ? 'text-primary-content' : 'text-gray-900 dark:text-white'}`}>
-                          {cat.name}
-                        </span>
-                        <span className={`text-xs ${isActive ? 'text-primary-content/80' : 'text-gray-500 dark:text-gray-400'}`}>
-                          {toolCount} tool{toolCount !== 1 ? 's' : ''}
-                        </span>
-                      </div>
+                      <span className={`font-medium text-sm ${isActive ? 'text-primary-content' : 'text-gray-900 dark:text-white'}`}>
+                        {cat.name}
+                      </span>
+                      <span className={`text-xs px-1.5 py-0.5 rounded-full ${
+                        isActive 
+                          ? 'bg-primary-content/20 text-primary-content' 
+                          : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                      }`}>
+                        {toolCount}
+                      </span>
                     </div>
-                    
-                    {/* Active indicator */}
-                    {isActive && (
-                      <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-primary rounded-full"></div>
-                    )}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Subcategories - Enhanced Design */}
+          {/* Subcategories - Professional Design */}
           {showSubcategories && currentCategory?.subcategories && (
-            <div className="mb-6">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-1 h-6 bg-primary rounded-full"></div>
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+            <div className="mb-4">
+              <div className="flex items-center gap-2 mb-3">
+                <div className="w-1 h-4 bg-primary rounded-full"></div>
+                <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
                   {currentCategory.name} Categories
                 </h3>
               </div>
               
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5">
                 <button
                   onClick={() => handleSubcategoryClick("all")}
                   className={`
-                    group px-3 py-2 rounded-lg border transition-all duration-200 
-                    hover:shadow-sm hover:scale-105 active:scale-95
+                    group px-2.5 py-1.5 rounded-md border transition-all duration-150 
+                    hover:shadow-sm
                     ${activeSubcategory === "all"
                       ? 'border-primary bg-primary/10 text-primary border-primary' 
                       : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-primary/50'
                     }
                   `}
                 >
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-medium">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-medium">
                       All {currentCategory.name}
                     </span>
-                    <span className={`text-xs px-2 py-1 rounded-full ${
+                    <span className={`text-xs px-1.5 py-0.5 rounded-full ${
                       activeSubcategory === "all"
                         ? 'bg-primary text-primary-content'
                         : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
@@ -203,24 +200,24 @@ export default function ToolsSection() {
                       key={subcat.slug}
                       onClick={() => handleSubcategoryClick(subcat.slug)}
                       className={`
-                        group px-3 py-2 rounded-lg border transition-all duration-200 
-                        hover:shadow-sm hover:scale-105 active:scale-95
+                        group px-2.5 py-1.5 rounded-md border transition-all duration-150 
+                        hover:shadow-sm
                         ${isActive
                           ? 'border-primary bg-primary/10 text-primary border-primary' 
                           : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-primary/50'
                         }
                       `}
                     >
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-1.5">
                         {subcat.icon && (
-                          <span className={`text-sm transition-transform duration-200 ${isActive ? 'scale-110' : 'group-hover:scale-110'}`}>
+                          <span className="text-xs">
                             {subcat.icon}
                           </span>
                         )}
-                        <span className="text-sm font-medium">
+                        <span className="text-xs font-medium">
                           {subcat.name}
                         </span>
-                        <span className={`text-xs px-2 py-1 rounded-full ${
+                        <span className={`text-xs px-1.5 py-0.5 rounded-full ${
                           isActive
                             ? 'bg-primary text-primary-content'
                             : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
@@ -236,58 +233,56 @@ export default function ToolsSection() {
           )}
         </div>
 
-        {/* Enhanced Grid - responsive columns with DaisyUI cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
+        {/* Professional 2-Column Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {filteredTools.map((tool) => {
             const category = categories.find(c => c.slug === tool.category);
             const lightColor = category?.lightColor || "bg-gray-50 dark:bg-gray-800";
             
             return (
-              <div key={tool.id} className="h-full group">
-                <Link href={`/${tool.id}`} className="block h-full">
+              <div key={tool.id} className="group">
+                <Link href={`/${tool.id}`} className="block">
                   <div className={`
-                    card h-full transition-all duration-300 hover:shadow-xl hover:scale-105 
+                    card h-full transition-all duration-200 hover:shadow-md 
                     ${lightColor} border border-gray-200 dark:border-gray-700
-                    hover:border-primary/30 group-hover:shadow-primary/10
+                    hover:border-primary/30
                   `}>
-                    <div className="card-body p-4 sm:p-5">
+                    <div className="card-body p-3">
                       {/* Tool content */}
-                      <div className="flex-grow">
-                        <div className="flex items-start gap-3 mb-4">
-                          <div className="flex-shrink-0">
-                            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-200">
-                              <span className="text-xl text-primary group-hover:scale-110 transition-transform duration-200">
-                                {tool.icon}
-                              </span>
-                            </div>
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <h3 className="card-title text-sm sm:text-base line-clamp-2 mb-2 group-hover:text-primary transition-colors duration-200">
-                              {tool.name}
-                            </h3>
-                            <p className="text-xs sm:text-sm text-base-content/70 line-clamp-3 leading-relaxed">
-                              {tool.description}
-                            </p>
+                      <div className="flex items-start gap-3">
+                        <div className="flex-shrink-0">
+                          <div className="w-8 h-8 rounded-md bg-primary/10 flex items-center justify-center">
+                            <span className="text-base text-primary">
+                              {tool.icon}
+                            </span>
                           </div>
                         </div>
-                        
-                        {/* Category badge */}
-                        {category && (
-                          <div className="flex items-center gap-2 mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
-                            <span className="text-xs text-gray-500 dark:text-gray-400">
-                              {category.name}
-                            </span>
-                            {tool.subcategory && (
-                              <>
-                                <span className="text-gray-300 dark:text-gray-600">•</span>
-                                <span className="text-xs text-gray-500 dark:text-gray-400">
-                                  {currentCategory?.subcategories?.find(s => s.slug === tool.subcategory)?.name || tool.subcategory}
-                                </span>
-                              </>
-                            )}
-                          </div>
-                        )}
+                        <div className="flex-1 min-w-0">
+                          <h3 className="font-semibold text-sm line-clamp-2 mb-1 group-hover:text-primary transition-colors duration-150">
+                            {tool.name}
+                          </h3>
+                          <p className="text-xs text-base-content/70 line-clamp-2 leading-relaxed">
+                            {tool.description}
+                          </p>
+                        </div>
                       </div>
+                      
+                      {/* Category badge */}
+                      {category && (
+                        <div className="flex items-center gap-1.5 mt-2 pt-2 border-t border-gray-200 dark:border-gray-700">
+                          <span className="text-xs text-gray-500 dark:text-gray-400">
+                            {category.name}
+                          </span>
+                          {tool.subcategory && (
+                            <>
+                              <span className="text-gray-300 dark:text-gray-600 text-xs">•</span>
+                              <span className="text-xs text-gray-500 dark:text-gray-400">
+                                {currentCategory?.subcategories?.find(s => s.slug === tool.subcategory)?.name || tool.subcategory}
+                              </span>
+                            </>
+                          )}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </Link>
@@ -296,18 +291,18 @@ export default function ToolsSection() {
           })}
         </div>
 
-        {/* Enhanced No tools found message */}
+        {/* Professional No tools found message */}
         {filteredTools.length === 0 && (
-          <div className="text-center py-16 sm:py-20">
-            <div className="mx-auto w-20 h-20 sm:w-24 sm:h-24 mb-6 text-base-content/30">
+          <div className="text-center py-12">
+            <div className="mx-auto w-16 h-16 mb-4 text-base-content/30">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
-            <h3 className="text-xl sm:text-2xl font-semibold text-base-content mb-3">
+            <h3 className="text-lg font-semibold text-base-content mb-2">
               No tools found
             </h3>
-            <p className="text-base sm:text-lg text-base-content/70 max-w-md mx-auto mb-6">
+            <p className="text-sm text-base-content/70 max-w-md mx-auto mb-4">
               {activeSubcategory !== "all" 
                 ? `No available tools in ${currentCategory?.subcategories?.find(s => s.slug === activeSubcategory)?.name || activeSubcategory}.`
                 : "No available tools in this category."
@@ -315,7 +310,7 @@ export default function ToolsSection() {
             </p>
             <button
               onClick={() => handleCategoryClick("all")}
-              className="btn btn-primary btn-outline"
+              className="btn btn-primary btn-sm"
             >
               View All Tools
             </button>
