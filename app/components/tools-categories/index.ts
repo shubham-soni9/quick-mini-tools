@@ -9,6 +9,7 @@ import { chemistryTools } from './chemistry-tools';
 import { physicsTools } from './physics-tools';
 import { biologyTools } from './biology-tools';
 import { constructionTools } from './construction-tools';
+import { ecologyTools } from './ecology-tools';
 
 // Combine all tools from different categories
 export const tools: Tool[] = [
@@ -21,7 +22,8 @@ export const tools: Tool[] = [
   ...chemistryTools,
   ...physicsTools,
   ...biologyTools,
-  ...constructionTools
+  ...constructionTools,
+  ...ecologyTools
 ];
 
 // Export individual category tools for specific use cases
@@ -35,7 +37,8 @@ export {
   chemistryTools,
   physicsTools,
   biologyTools,
-  constructionTools
+  constructionTools,
+  ecologyTools
 };
 
 // Helper function to get tool by ID

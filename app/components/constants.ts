@@ -164,6 +164,59 @@ export const categories: Category[] = [
       { name: "Goal Tracking", slug: "goal-tracking", icon: "🎯", description: "Goal setting and progress tracking" },
       { name: "Habit Building", slug: "habit-building", icon: "🔄", description: "Habit tracking and building tools" }
     ]
+  },
+  { 
+    name: "Biology", 
+    slug: "biology", 
+    icon: "🧬", 
+    lightColor: "bg-green-50 dark:bg-green-900/20",
+    subcategories: [
+      { name: "General Biology", slug: "general-biology", icon: "🧬", description: "Basic biological calculations and conversions" },
+      { name: "Cell Biology", slug: "cell-biology", icon: "🔬", description: "Cellular processes and molecular biology" },
+      { name: "Genetics", slug: "genetics", icon: "🧬", description: "Genetic calculations and inheritance patterns" },
+      { name: "Physiology", slug: "physiology", icon: "🫀", description: "Physiological processes and body systems" },
+      { name: "Ecology", slug: "ecology", icon: "🌿", description: "Ecological relationships and population dynamics" },
+      { name: "Evolution", slug: "evolution", icon: "🦕", description: "Evolutionary biology and natural selection" },
+      { name: "Microbiology", slug: "microbiology", icon: "🦠", description: "Microbial processes and calculations" },
+      { name: "Biochemistry", slug: "biochemistry", icon: "🧪", description: "Biological molecules and metabolic pathways" },
+      { name: "Other Biology", slug: "other-biology", icon: "🔬", description: "Miscellaneous biology tools" }
+    ]
+  },
+  { 
+    name: "Ecology", 
+    slug: "ecology", 
+    icon: "🌿", 
+    lightColor: "bg-emerald-50 dark:bg-emerald-900/20",
+    subcategories: [
+      { name: "Population Ecology", slug: "population-ecology", icon: "📈", description: "Population dynamics and growth models" },
+      { name: "Ecosystem Ecology", slug: "ecosystem-ecology", icon: "🕸️", description: "Ecosystem structure and energy flow" },
+      { name: "Environmental Ecology", slug: "environmental-ecology", icon: "🌍", description: "Environmental impacts and pollution" },
+      { name: "Conservation Ecology", slug: "conservation-ecology", icon: "🦁", description: "Conservation planning and management" },
+      { name: "Biodiversity Ecology", slug: "biodiversity-ecology", icon: "🦋", description: "Biodiversity measurement and analysis" },
+      { name: "Climate Ecology", slug: "climate-ecology", icon: "🌡️", description: "Climate change impacts and adaptation" },
+      { name: "Water Ecology", slug: "water-ecology", icon: "💧", description: "Aquatic ecosystems and water quality" },
+      { name: "Soil Ecology", slug: "soil-ecology", icon: "🌱", description: "Soil health and nutrient cycling" },
+      { name: "Energy Ecology", slug: "energy-ecology", icon: "⚡", description: "Energy flow and efficiency" },
+      { name: "Waste Ecology", slug: "waste-ecology", icon: "🗑️", description: "Waste management and circular economy" }
+    ]
+  },
+  { 
+    name: "Construction", 
+    slug: "construction", 
+    icon: "🏗️", 
+    lightColor: "bg-orange-50 dark:bg-orange-900/20",
+    subcategories: [
+      { name: "Area & Volume", slug: "area-volume", icon: "📐", description: "Area and volume calculations" },
+      { name: "Concrete", slug: "concrete", icon: "🧱", description: "Concrete calculations and mix design" },
+      { name: "Cost Estimation", slug: "cost-estimation", icon: "💰", description: "Construction cost estimation" },
+      { name: "Structural", slug: "structural", icon: "🏛️", description: "Structural analysis and design" },
+      { name: "Materials", slug: "materials", icon: "🔨", description: "Material calculations and requirements" },
+      { name: "Surveying", slug: "surveying", icon: "📏", description: "Surveying and measurement tools" },
+      { name: "HVAC", slug: "hvac", icon: "❄️", description: "HVAC calculations and design" },
+      { name: "Electrical", slug: "electrical", icon: "⚡", description: "Electrical calculations and design" },
+      { name: "Plumbing", slug: "plumbing", icon: "🚰", description: "Plumbing calculations and design" },
+      { name: "Other Construction", slug: "other-construction", icon: "🔧", description: "Miscellaneous construction tools" }
+    ]
   }
 ];
 
@@ -183,5 +236,7 @@ export {
   financeTools,
   textTools,
   chemistryTools,
-  physicsTools
+  physicsTools,
+  biologyTools,
+  ecologyTools
 } from './tools-categories'; 
