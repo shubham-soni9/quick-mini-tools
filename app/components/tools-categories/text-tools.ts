@@ -8,8 +8,7 @@ export const textTools: Tool[] = [
     description: "Convert text between UPPERCASE, lowercase, Title Case, and other case formats.",
     icon: "📝",
     category: "text-tools",
-    subcategory: "text-processing",
-    ready: false
+    subcategory: "text-processing"
   },
   {
     id: "word-character-counter",
@@ -17,8 +16,7 @@ export const textTools: Tool[] = [
     description: "Count words, characters, sentences, and paragraphs in your text with detailed statistics.",
     icon: "📊",
     category: "text-tools",
-    subcategory: "text-processing",
-    ready: false
+    subcategory: "text-processing"
   },
   {
     id: "text-reverser",
@@ -26,8 +24,7 @@ export const textTools: Tool[] = [
     description: "Reverse text characters, words, or lines for creative writing and analysis.",
     icon: "🔄",
     category: "text-tools",
-    subcategory: "text-processing",
-    ready: false
+    subcategory: "text-processing"
   },
   {
     id: "text-comparison-tool",
@@ -35,8 +32,7 @@ export const textTools: Tool[] = [
     description: "Compare two text files or strings and highlight differences with side-by-side view.",
     icon: "⚖️",
     category: "text-tools",
-    subcategory: "text-processing",
-    ready: false
+    subcategory: "text-processing"
   },
 
   // Text Tools - Formatting
@@ -46,8 +42,7 @@ export const textTools: Tool[] = [
     description: "Format and beautify plain text with proper spacing, indentation, and structure.",
     icon: "🎨",
     category: "text-tools",
-    subcategory: "formatting",
-    ready: false
+    subcategory: "formatting"
   },
   {
     id: "markdown-editor",
@@ -55,8 +50,7 @@ export const textTools: Tool[] = [
     description: "Write and preview Markdown content with real-time rendering and syntax highlighting.",
     icon: "📝",
     category: "text-tools",
-    subcategory: "formatting",
-    ready: false
+    subcategory: "formatting"
   },
   {
     id: "html-formatter",
@@ -64,8 +58,7 @@ export const textTools: Tool[] = [
     description: "Format and beautify HTML code with proper indentation and structure.",
     icon: "🌐",
     category: "text-tools",
-    subcategory: "formatting",
-    ready: false
+    subcategory: "formatting"
   },
   {
     id: "css-formatter",
@@ -73,8 +66,7 @@ export const textTools: Tool[] = [
     description: "Format and beautify CSS code with proper indentation and organization.",
     icon: "🎨",
     category: "text-tools",
-    subcategory: "formatting",
-    ready: false
+    subcategory: "formatting"
   },
 
   // Text Tools - Encryption & Security
@@ -84,8 +76,7 @@ export const textTools: Tool[] = [
     description: "Encrypt and decrypt text using various algorithms (AES, RSA, etc.) for secure communication.",
     icon: "🔐",
     category: "text-tools",
-    subcategory: "encryption-security",
-    ready: false
+    subcategory: "encryption-security"
   },
   {
     id: "password-generator",
@@ -93,8 +84,7 @@ export const textTools: Tool[] = [
     description: "Generate strong, secure passwords with customizable length and character sets.",
     icon: "🔑",
     category: "text-tools",
-    subcategory: "encryption-security",
-    ready: false
+    subcategory: "encryption-security"
   },
   {
     id: "text-hasher",
@@ -102,8 +92,7 @@ export const textTools: Tool[] = [
     description: "Generate cryptographic hashes (MD5, SHA-1, SHA-256) from text input.",
     icon: "🔒",
     category: "text-tools",
-    subcategory: "encryption-security",
-    ready: false
+    subcategory: "encryption-security"
   },
   {
     id: "caesar-cipher",
@@ -111,8 +100,7 @@ export const textTools: Tool[] = [
     description: "Encrypt and decrypt text using the classic Caesar cipher with customizable shift values.",
     icon: "🔢",
     category: "text-tools",
-    subcategory: "encryption-security",
-    ready: false
+    subcategory: "encryption-security"
   },
 
   // Text Tools - Generators
@@ -122,8 +110,7 @@ export const textTools: Tool[] = [
     description: "Generate placeholder text in various lengths and formats for design and development.",
     icon: "📄",
     category: "text-tools",
-    subcategory: "generators",
-    ready: false
+    subcategory: "generators"
   },
   {
     id: "random-text-generator",
@@ -131,8 +118,7 @@ export const textTools: Tool[] = [
     description: "Generate random text, sentences, and paragraphs for testing and creative purposes.",
     icon: "🎲",
     category: "text-tools",
-    subcategory: "generators",
-    ready: false
+    subcategory: "generators"
   },
   {
     id: "acronym-generator",
@@ -140,8 +126,7 @@ export const textTools: Tool[] = [
     description: "Generate acronyms and abbreviations from phrases and company names.",
     icon: "🔤",
     category: "text-tools",
-    subcategory: "generators",
-    ready: false
+    subcategory: "generators"
   },
   {
     id: "text-to-speech-converter",
@@ -149,7 +134,6 @@ export const textTools: Tool[] = [
     description: "Convert text to speech with multiple voice options and download as audio files.",
     icon: "🔊",
     category: "text-tools",
-    subcategory: "generators",
-    ready: false
+    subcategory: "generators"
   }
 ]; 
