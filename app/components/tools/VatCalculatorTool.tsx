@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { getToolById } from "../tools-categories";
-import GenericFAQ from "../faqs/GenericFAQ";
+
 
 interface VatCalculation {
   originalPrice: number;

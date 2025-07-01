@@ -129,7 +129,7 @@ import ShoeSizeConverter from '@/app/components/tools/ShoeSizeConverter';
 import RingSizeConverter from '@/app/components/tools/RingSizeConverter';
 import ClothingSizeConverter from '@/app/components/tools/ClothingSizeConverter';
 import BodyMeasurementConverter from '@/app/components/tools/BodyMeasurementConverter';
-import GenericFAQ from '@/app/components/faqs/GenericFAQ';
+
 import { toolFaqData } from '@/app/components/utils/faqMapping';
 import CaloriesBurnedCalculator from '@/app/components/tools/CaloriesBurnedCalculator';
 import DailyCalorieNeedsCalculator from '@/app/components/tools/DailyCalorieNeedsCalculator';
@@ -631,16 +631,8 @@ export default async function ToolPage({ params }: Props) {
   };
 
   return (
-    <ToolSkeleton tool={tool} category={category}>
+    <ToolSkeleton tool={tool} category={category} faqData={toolFaqData[tool.id]}>
       {renderToolComponent()}
-      {toolFaqData[tool.id] && (
-        <div className="mt-3">
-          <GenericFAQ 
-            faqs={toolFaqData[tool.id]} 
-            accordionName={`${tool.id}-faq-accordion`}
-          />
-        </div>
-      )}
     </ToolSkeleton>
   );
 }

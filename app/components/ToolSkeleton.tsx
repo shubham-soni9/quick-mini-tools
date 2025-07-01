@@ -1,13 +1,15 @@
 import { Tool, Category } from './constants';
 import AdSlot from './AdSlot';
+import GenericFAQ from './tools/GenericFAQ';
 
 interface ToolSkeletonProps {
   tool: Tool;
   category?: Category;
   children: React.ReactNode;
+  faqData?: any[];
 }
 
-export default function ToolSkeleton({ tool, category, children }: ToolSkeletonProps) {
+export default function ToolSkeleton({ tool, category, children, faqData }: ToolSkeletonProps) {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 relative">
       {/* Breadcrumb - Sticky and contained */}
@@ -74,6 +76,16 @@ export default function ToolSkeleton({ tool, category, children }: ToolSkeletonP
             <div className="space-y-3">
               {children}
             </div>
+
+            {/* FAQ Section */}
+            {faqData && faqData.length > 0 && (
+              <div className="mt-3">
+                <GenericFAQ 
+                  faqs={faqData} 
+                  accordionName={`${tool.id}-faq-accordion`}
+                />
+              </div>
+            )}
           </div>
         </div>
 

@@ -3,8 +3,7 @@
 import { useState, useEffect } from 'react';
 import { getToolById } from '../tools-categories';
 import axios from 'axios';
-import GenericFAQ from '../faqs/GenericFAQ';
-import { whatIsMyIPFAQs } from '../faqs/data';
+
 
 interface IPInfo {
   ip: string;
@@ -413,8 +412,6 @@ export default function WhatIsMyIP() {
         </div>
       </div>
 
-      {/* FAQ Section */}
-      <GenericFAQ faqs={whatIsMyIPFAQs} title="IP Address FAQ" accordionName="ip-faq" />
     </div>
   );
 } 

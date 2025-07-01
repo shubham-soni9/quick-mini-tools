@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Base64 } from 'js-base64';
 import { getToolById } from '../constants';
-import GenericFAQ from '../faqs/GenericFAQ';
+
 
 export default function JwtDebuggerTool() {
   const [jwtInput, setJwtInput] = useState('');

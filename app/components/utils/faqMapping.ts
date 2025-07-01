@@ -80,7 +80,7 @@ import {
   // Finance tool FAQs
   debtToIncomeCalculatorFAQs,
   bitwiseCalculatorFAQs
-} from '@/app/components/faqs/data';
+} from '@/app/components/tools';
 
 // Map tool ids to FAQ data
 export const toolFaqData: Record<string, any[]> = {

@@ -17,8 +17,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
-import GenericFAQ from "../faqs/GenericFAQ";
-import { bmrCalculatorFAQs } from "../faqs/data";
+
 
 interface Inputs {
   gender: "male" | "female";
@@ -402,12 +401,6 @@ export default function BMRCalculator() {
         </div>
       </div>
       
-      {/* FAQ Section */}
-      <GenericFAQ 
-        faqs={bmrCalculatorFAQs} 
-        title="BMR Calculator FAQs"
-        accordionName="bmr-faq"
-      />
     </div>
   );
 }

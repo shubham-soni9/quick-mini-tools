@@ -1,5 +1,5 @@
 // Bitwise Calculator FAQ Data
-import { FAQItem } from '../types';
+import { FAQItem } from './types';
 
 export const bitwiseCalculatorFAQs: FAQItem[] = [
   {
