@@ -299,8 +299,6 @@ export default async function ToolPage({ params }: Props) {
         return <SimpleBudgetCalculator/>;
       case 'emi-calculator-equated-monthly-installment':
         return <EmiCalculator />;
-      case '401k-calculator-online':
-        return <Calculator401k />;
       case 'retirement-savings-calculator':
         return <RetirementSavingsCalculator />;
       case 'forex-trading-calculator':
