@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getToolById, getAllToolIds, categories } from '../../components/constants';
 import ToolSkeleton from '../../components/ToolSkeleton';
-import JsonToCsvTool from '../../components/tools/JsonToCsvTool';
+import JsonToCsvTool from '@/app/components/tools/development/Json To CSV Converter/JsonToCsvTool';
 import JwtDebuggerTool from '@/app/components/tools/development/JWT Debugger/JwtDebugger';
 import dynamic from 'next/dynamic';
 import TextDiffTool from '@/app/components/tools/converter/Text Diff Checker/TextDiffTool';
@@ -13,74 +13,74 @@ import HashGeneratorTool from '@/app/components/tools/development/Hash Generator
 import PersonalLoanCalculator from '@/app/components/tools/finance/Personal Loan Calculator/PersonalLoanCalculator';
 import StudentLoanCalculator from '@/app/components/tools/finance/Student Loan Calculator/StudentLoanCalculator';
 import AutoLoanCalculator from '@/app/components/tools/finance/Auto Loan Calculator/AutoLoanCalculator';
-import DebtPayoffCalculator from '@/app/components/tools/DebtPayoffCalculator';
-import PaydayLoanCalculator from '@/app/components/tools/PaydayLoanCalculator';
-import LoanComparisonCalculator from '@/app/components/tools/LoanComparisonCalculator';
-import CreditCardPayoffCalculator from '@/app/components/tools/CreditCardPayoffCalculator';
-import BusinessLoanCalculator from '@/app/components/tools/BusinessLoanCalculator';
-import DebtToIncomeCalculator from '@/app/components/tools/DebtToIncomeCalculator';
-import RentVsBuyCalculator from '@/app/components/tools/RentVsBuyCalculator';
+import DebtPayoffCalculator from '@/app/components/tools/finance/Debt Payoff Calcualator/DebtPayoffCalculator';
+import PaydayLoanCalculator from '@/app/components/tools/finance/Payday Loan Calculator/PaydayLoanCalculator';
+import LoanComparisonCalculator from '@/app/components/tools/finance/Loan Comparison Calculator/LoanComparisonCalculator';
+import CreditCardPayoffCalculator from '@/app/components/tools/finance/Credit Card Payoff Calculator/CreditCardPayoffCalculator';
+import BusinessLoanCalculator from '@/app/components/tools/finance/Business Loan Calculator/BusinessLoanCalculator';
+import DebtToIncomeCalculator from '@/app/components/tools/finance/Debt To Income Calculator/DebtToIncomeCalculator';
+import RentVsBuyCalculator from '@/app/components/tools/finance/Rent VS Buy Calculator/RentVsBuyCalculator';
 import MortgageCalculator from '@/app/components/tools/finance/Mortgage Calculator/MortgageCalculator';
-import HomeAffordabilityCalculator from '@/app/components/tools/HomeAffordabilityCalculator';
-import PensionCalculator from '@/app/components/tools/PensionCalculator';
-import EmergencyFundCalculator from '@/app/components/tools/EmergencyFundCalculator';
-import SavingsGoalCalculator from '@/app/components/tools/SavingsGoalCalculator';
-import SimpleBudgetCalculator from '@/app/components/tools/SimpleBudgetCalculator';
-import EmiCalculator from '@/app/components/tools/EmiCalculator';
-import RetirementSavingsCalculator from '@/app/components/tools/RetirementSavingsCalculator';
-import ForexTradingCalculator from '@/app/components/tools/ForexTradingCalculator';
-import CryptoProfitCalculator from '@/app/components/tools/CryptoProfitCalculator';
-import DepreciationCalculator from '@/app/components/tools/DepreciationCalculator';
-import SelfEmploymentTaxCalculator from '@/app/components/tools/SelfEmploymentTaxCalculator';
-import GratuityCalculator from '@/app/components/tools/GratuityCalculator';
-import VatCalculatorTool from '@/app/components/tools/VatCalculatorTool';
-import CapitalGainsTaxCalculator from '@/app/components/tools/CapitalGainsTaxCalculator';
-import InterestCalculator from '@/app/components/tools/finance/Interest Calculator/InterestCalculator';
-import InflationAdjustedReturnCalculator from '@/app/components/tools/InflationAdjustedReturnCalculator';
-import ROICalculator from '@/app/components/tools/ROICalculator';
-import ReverseMortgageCalculator from '@/app/components/tools/ReverseMortgageCalculator';
-import PropertyTaxCalculator from '@/app/components/tools/PropertyTaxCalculator';
-import InvestmentCalculator from '@/app/components/tools/InvestmentCalculator';
-import SIPCalculator from '@/app/components/tools/SIPCalculator';
-import FDCalculator from '@/app/components/tools/FDCalculator';
-import RDCalculator from '@/app/components/tools/RDCalculator';
-import PPFCalculator from '@/app/components/tools/PPFCalculator';
-import MutualFundCalculator from '@/app/components/tools/MutualFundCalculator';
-import LumpsumVsSIPCalculator from '@/app/components/tools/LumpsumVsSIPCalculator';
-import StockReturnCalculator from '@/app/components/tools/StockReturnCalculator';
-import CAGRCalculator from '@/app/components/tools/CAGRCalculator';
-import DividendReinvestmentCalculator from '@/app/components/tools/DividendReinvestmentCalculator';
-import NPVCalculator from '@/app/components/tools/NPVCalculator';
-import IRRCalculator from '@/app/components/tools/IRRCalculator';
-import APYCalculator from '@/app/components/tools/APYCalculator';
-import CreditScoreSimulator from '@/app/components/tools/CreditScoreSimulator';
-import BalanceTransferCalculator from '@/app/components/tools/BalanceTransferCalculator';
-import CDCalculator from '@/app/components/tools/CDCalculator';
+import HomeAffordabilityCalculator from '@/app/components/tools/finance/Home Affordability Calculator/HomeAffordabilityCalculator';
+import PensionCalculator from '@/app/components/tools/finance/Pension Calculator/PensionCalculator';
+import EmergencyFundCalculator from '@/app/components/tools/finance/Emergency Fund Calculator/EmergencyFundCalculator';
+import SavingsGoalCalculator from '@/app/components/tools/finance/Saving Goals Calculator/SavingsGoalCalculator';
+import SimpleBudgetCalculator from '@/app/components/tools/finance/Simple Budget Calculator/SimpleBudgetCalculator';
+import EmiCalculator from '@/app/components/tools/finance/EMI Calculator/EmiCalculator';
+import RetirementSavingsCalculator from '@/app/components/tools/finance/Retirement Savings Calculator/RetirementSavingsCalculator';
+import ForexTradingCalculator from '@/app/components/tools/finance/Forex Trading Calculator/ForexTradingCalculator';
+import CryptoProfitCalculator from '@/app/components/tools/finance/Crypto Profit Calculator/CryptoProfitCalculator';
+import DepreciationCalculator from '@/app/components/tools/finance/Depreciation Calculator/DepreciationCalculator';
+import SelfEmploymentTaxCalculator from '@/app/components/tools/finance/Self Employment Tax Calculator/SelfEmploymentTaxCalculator';
+import GratuityCalculator from '@/app/components/tools/finance/GratuityCalculator/GratuityCalculator';
+import VatCalculatorTool from '@/app/components/tools/finance/Vat Calculator/VatCalculatorTool';
+import CapitalGainsTaxCalculator from '@/app/components/tools/finance/Capital Gain Tax Calculator/CapitalGainsTaxCalculator';
+import InterestCalculator from '@/app/components/tools/converter/Interest Converter/InterestCalculator';
+import InflationAdjustedReturnCalculator from '@/app/components/tools/finance/Inflation Adjusted Return Calculator/InflationAdjustedReturnCalculator';
+import ROICalculator from '@/app/components/tools/finance/ROI Calculator/ROICalculator';
+import ReverseMortgageCalculator from '@/app/components/tools/finance/Reverse Mortgage Calculator/ReverseMortgageCalculator';
+import PropertyTaxCalculator from '@/app/components/tools/finance/Property Tax Calculator/PropertyTaxCalculator';
+import InvestmentCalculator from '@/app/components/tools/finance/Investment Calculator/InvestmentCalculator';
+import SIPCalculator from '@/app/components/tools/finance/SIP Calculator/SIPCalculator';
+import FDCalculator from '@/app/components/tools/finance/FD Calculator/FDCalculator';
+import RDCalculator from '@/app/components/tools/finance/RD Calculator/RDCalculator';
+import PPFCalculator from '@/app/components/tools/finance/PPF Calculator/PPFCalculator';
+import MutualFundCalculator from '@/app/components/tools/finance/Mutual Fund Calculator/MutualFundCalculator';
+import LumpsumVsSIPCalculator from '@/app/components/tools/finance/Lumpsum Vs SIP Calculator/LumpsumVsSIPCalculator';
+import StockReturnCalculator from '@/app/components/tools/finance/Stock Return Calculator/StockReturnCalculator';
+import CAGRCalculator from '@/app/components/tools/finance/CAGR Calculator/CAGRCalculator';
+import DividendReinvestmentCalculator from '@/app/components/tools/finance/Dividend Reinvestment Calculator/DividendReinvestmentCalculator';
+import NPVCalculator from '@/app/components/tools/network/NPV Calculator/NPVCalculator';
+import IRRCalculator from '@/app/components/tools/finance/IRR Calculator/IRRCalculator';
+import APYCalculator from '@/app/components/tools/finance/APY Calculator/APYCalculator';
+import CreditScoreSimulator from '@/app/components/tools/finance/Credit Score Simulator/CreditScoreSimulator';
+import BalanceTransferCalculator from '@/app/components/tools/finance/Balance Transfer Calculator/BalanceTransferCalculator';
+import CDCalculator from '@/app/components/tools/finance/CD Calculator/CDCalculator';
 import WhatIsMyIP from '@/app/components/tools/network/Who is IP/WhatIsMyIP';
-import LocalIPFinder from '@/app/components/tools/LocalIPFinder';
+import LocalIPFinder from '@/app/components/tools/network/Local IP Finder/LocalIPFinder';
 import DNSLookup from '@/app/components/tools/network/DNS Lookup/DNSLookup';
 import ReverseDNSLookup from '@/app/components/tools/network/Reverse DNS Lookup/ReverseDNSLookup';
-import MXRecordChecker from '@/app/components/tools/MXRecordChecker';
-import NSLookup from '@/app/components/tools/NSLookup';
-import CNAMELookup from '@/app/components/tools/CNAMELookup';
-import IPToHostnameLookup from '@/app/components/tools/IPToHostnameLookup';
-import GeoIPLookup from '@/app/components/tools/GeoIPLookup';
-import PingSimulator from '@/app/components/tools/PingSimulator';
-import TracerouteVisualizer from '@/app/components/tools/TracerouteVisualizer';
-import BandwidthSpeedTest from '@/app/components/tools/BandwidthSpeedTest';
-import CookieInspector from '@/app/components/tools/CookieInspector';
+import MXRecordChecker from '@/app/components/tools/network/MX Record Checker/MXRecordChecker';
+import NSLookup from '@/app/components/tools/network/NS Lookup/NSLookup';
+import CNAMELookup from '@/app/components/tools/network/CNAME Lookup/CNAMELookup';
+import IPToHostnameLookup from '@/app/components/tools/network/IP to Hostname Lookup/IPToHostnameLookup';
+import GeoIPLookup from '@/app/components/tools/network/Geo IP Lookup/GeoIPLookup';
+import PingSimulator from '@/app/components/tools/network/Ping Simulator/PingSimulator';
+import TracerouteVisualizer from '@/app/components/tools/network/Trace Route Visualizer/TracerouteVisualizer';
+import BandwidthSpeedTest from '@/app/components/tools/network/Bandwidth Speed Test/BandwidthSpeedTest';
+import CookieInspector from '@/app/components/tools/network/Cookie Inspector/CookieInspector';
 import BMICalculator from '@/app/components/tools/Health/BMI Calculator/BMICalculator';
-import BMRCalculator from '@/app/components/tools/BMRCalculator';
+import BMRCalculator from '@/app/components/tools/Health/BMR Calculator/BMRCalculator';
 import BodyFatPercentageCalculator from '@/app/components/tools/Health/Body Fat Percentage Calculator/BodyFatPercentageCalculator';
-import IdealBodyWeightCalculator from '@/app/components/tools/IdealBodyWeightCalculator';
-import WaistToHeightRatioCalculator from '@/app/components/tools/WaistToHeightRatioCalculator';
-import WaistToHipRatioCalculator from '@/app/components/tools/WaistToHipRatioCalculator';
-import BinaryDecimalConverter from '@/app/components/tools/BinaryToDecimal';
-import HexDecimalConverter from '@/app/components/tools/HexDecimalConverter';
+import IdealBodyWeightCalculator from '@/app/components/tools/Health/Ideal Body Weight Calculator/IdealBodyWeightCalculator';
+import WaistToHeightRatioCalculator from '@/app/components/tools/Health/Waist To Height Ration Calculator/WaistToHeightRatioCalculator';
+import WaistToHipRatioCalculator from '@/app/components/tools/Health/Waist To Hip Ration Calculator/WaistToHipRatioCalculator';
+import BinaryDecimalConverter from '@/app/components/tools/converter/Binary Decimal Converter/BinaryToDecimal';
+import HexDecimalConverter from '@/app/components/tools/converter/Hex Decimal Converter/HexDecimalConverter';
 import OctalConverter from '@/app/components/tools/converter/Octal Converter/OctalConverter';
 import RomanNumeralConverter from '@/app/components/tools/converter/Roman Numeral Converter/RomanNumeralConverter';
 import TemperatureConverter from '@/app/components/tools/converter/Temperator Converter/TemperatureConverter';
-import CurrencyConverter from '@/app/components/tools/CurrencyConverter';
+import CurrencyConverter from '@/app/components/tools/finance/Currency Converter/CurrencyConverter';
 import LengthDistanceConverter from '@/app/components/tools/converter/Length Distance Converter/LengthDistanceConverter';
 import FractionToDecimalConverter from '@/app/components/tools/converter/Fraction Decimal Converter/FractionToDecimalConverter';
 import PercentageCalculator from '@/app/components/tools/converter/Percentage Calculator/PercentageCalculator';
@@ -95,10 +95,10 @@ import FrequencyConverter from '@/app/components/tools/converter/Frequency Conve
 import TorqueConverter from '@/app/components/tools/converter/Torque Converter/TorqueConverter';
 import VoltageConverter from '@/app/components/tools/converter/Voltage Converter/VoltageConverter';
 import CurrentConverter from '@/app/components/tools/converter/Current Converter/CurrentConverter';
-import ResistanceConverter from '@/app/components/tools/ResistanceConverter';
-import CapacitanceConverter from '@/app/components/tools/CapacitanceConverter';
-import InductanceConverter from '@/app/components/tools/InductanceConverter';
-import DataStorageConverter from '@/app/components/tools/DataStorageConverter';
+import ResistanceConverter from '@/app/components/tools/network/Resistence Converter/ResistanceConverter';
+import CapacitanceConverter from '@/app/components/tools/network/Capacitance Converter/CapacitanceConverter';
+import InductanceConverter from '@/app/components/tools/chemistry/Inductance Converter/InductanceConverter';
+import DataStorageConverter from '@/app/components/tools/network/Data Storage Calculator/DataStorageConverter';
 import NumberBaseConverter from '@/app/components/tools/converter/Number Base Converter/NumberBaseConverter';
 import AngleConverter from '@/app/components/tools/converter/Angle Converter/AngleConverter';
 import VolumeConverter from '@/app/components/tools/converter/Volume Converter/VolumeConverter';
@@ -107,81 +107,80 @@ import InterestRateConverter from '@/app/components/tools/converter/Interest Con
 import TimeConverter from '@/app/components/tools/converter/Time Converter/TimeConverter';
 import CookingMeasurementConverter from '@/app/components/tools/converter/Cooking Measurement Converter/CookingMeasurementConverter';
 // New converter tools
-import CalendarWeekConverter from '@/app/components/tools/CalendarWeekConverter';
-import TimezoneOffsetConverter from '@/app/components/tools/TimezoneOffsetConverter';
-import DateDurationCalculator from '@/app/components/tools/DateDurationCalculator';
-import AgeInDaysSecondsCalculator from '@/app/components/tools/AgeInDaysSecondsCalculator';
-import FuelEfficiencyConverter from '@/app/components/tools/FuelEfficiencyConverter';
+import CalendarWeekConverter from '@/app/components/tools/converter/Calender Week Converter/CalendarWeekConverter';
+import TimezoneOffsetConverter from '@/app/components/tools/converter/Timezone Offset Converter/TimezoneOffsetConverter';
+import DateDurationCalculator from '@/app/components/tools/converter/Date Duration Calculator/DateDurationCalculator';
+import AgeInDaysSecondsCalculator from '@/app/components/tools/converter/Age In Days Seconds Calculator/AgeInDaysSecondsCalculator';
+import FuelEfficiencyConverter from '@/app/components/tools/converter/Fuel Efficiency Calculator/FuelEfficiencyConverter';
 // New geometry tools
-import PerimeterCalculator from '@/app/components/tools/PerimeterCalculator';
-import SurfaceAreaConverter from '@/app/components/tools/SurfaceAreaConverter';
-import CubeCubicUnitConverter from '@/app/components/tools/CubeCubicUnitConverter';
+import PerimeterCalculator from '@/app/components/tools/converter/Perimeter Calculator/PerimeterCalculator';
 // New calculator and converter tools
-import UnitPriceCalculator from '@/app/components/tools/UnitPriceCalculator';
-import DiscountCalculator from '@/app/components/tools/DiscountCalculator';
-import TipCalculator from '@/app/components/tools/TipCalculator';
-import EMIAffordabilityCalculator from '@/app/components/tools/EMIAffordabilityCalculator';
-import ShoeSizeConverter from '@/app/components/tools/ShoeSizeConverter';
-import RingSizeConverter from '@/app/components/tools/RingSizeConverter';
-import ClothingSizeConverter from '@/app/components/tools/ClothingSizeConverter';
-import BodyMeasurementConverter from '@/app/components/tools/BodyMeasurementConverter';
+import UnitPriceCalculator from '@/app/components/tools/converter/Unit Price Conveter/UnitPriceCalculator';
+import DiscountCalculator from '@/app/components/tools/finance/Discount Calculator/DiscountCalculator';
+import TipCalculator from '@/app/components/tools/finance/Tip Calculator/TipCalculator';
+import EMIAffordabilityCalculator from '@/app/components/tools/finance/EMI Affordability Calculator/EMIAffordabilityCalculator';
+import ShoeSizeConverter from '@/app/components/tools/converter/Shoe Size Converter/ShoeSizeConverter';
+import RingSizeConverter from '@/app/components/tools/converter/Ring Size Calculator/RingSizeConverter';
+import ClothingSizeConverter from '@/app/components/tools/converter/Clothing Size Converter/ClothingSizeConverter';
+import BodyMeasurementConverter from '@/app/components/tools/Health/Body Measurement Converter/BodyMeasurementConverter';
 
 import { toolFaqData } from '@/app/components/utils/faqMapping';
-import CaloriesBurnedCalculator from '@/app/components/tools/CaloriesBurnedCalculator';
-import DailyCalorieNeedsCalculator from '@/app/components/tools/DailyCalorieNeedsCalculator';
-import TargetHeartRateCalculator from '@/app/components/tools/TargetHeartRateCalculator';
-import MaxHeartRateCalculator from '@/app/components/tools/MaxHeartRateCalculator';
-import MacroCalculator from '@/app/components/tools/MacroCalculator';
-import WaterIntakeCalculator from '@/app/components/tools/WaterIntakeCalculator';
-import KetoMacroCalculator from '@/app/components/tools/KetoMacroCalculator';
+import CaloriesBurnedCalculator from '@/app/components/tools/Health/Calorie Burned Calculator/CaloriesBurnedCalculator';
+import DailyCalorieNeedsCalculator from '@/app/components/tools/Health/Daily Calorie Needs Calculator/DailyCalorieNeedsCalculator';
+import TargetHeartRateCalculator from '@/app/components/tools/Health/Target Heart Rate Calculator/TargetHeartRateCalculator';
+import MaxHeartRateCalculator from '@/app/components/tools/Health/Max Heart Rate Calculator/MaxHeartRateCalculator';
+import MacroCalculator from '@/app/components/tools/Health/Macro Calculator/MacroCalculator';
+import WaterIntakeCalculator from '@/app/components/tools/Health/Water Intake Calculator/WaterIntakeCalculator';
+import KetoMacroCalculator from '@/app/components/tools/Health/Keto Macro Calculator/KetoMacroCalculator';
 // New health tools
-import CholesterolRatioCalculator from '@/app/components/tools/CholesterolRatioCalculator';
-import HbA1cToAverageGlucoseConverter from '@/app/components/tools/HbA1cToAverageGlucoseConverter';
-import BabyGrowthPercentileCalculator from '@/app/components/tools/BabyGrowthPercentileCalculator';
-import OvulationCalculator from '@/app/components/tools/OvulationCalculator';
-import PregnancyWeekCalculator from '@/app/components/tools/PregnancyWeekCalculator';
-import ConceptionDateEstimator from '@/app/components/tools/ConceptionDateEstimator';
+import CholesterolRatioCalculator from '@/app/components/tools/Health/Cholesterol Ration Calculator/CholesterolRatioCalculator';
+import HbA1cToAverageGlucoseConverter from '@/app/components/tools/Health/Hba1c to Average Glucose Converter/HbA1cToAverageGlucoseConverter';
+import BabyGrowthPercentileCalculator from '@/app/components/tools/Health/Baby Growth Percentile Calculator/BabyGrowthPercentileCalculator';
+import OvulationCalculator from '@/app/components/tools/Health/Ovulation Calculator/OvulationCalculator';
+import PregnancyWeekCalculator from '@/app/components/tools/Health/Pregnancy Week Calculator/PregnancyWeekCalculator';
+import ConceptionDateEstimator from '@/app/components/tools/Health/Conception Calculator/ConceptionDateEstimator';
 // New health tools
-import DueDateCalculator from '@/app/components/tools/DueDateCalculator';
-import AlcoholUnitCalculator from '@/app/components/tools/AlcoholUnitCalculator';
-import SmokingCostCalculator from '@/app/components/tools/SmokingCostCalculator';
-import CaffeineIntakeCalculator from '@/app/components/tools/CaffeineIntakeCalculator';
-import StressLevelSelfAssessment from '@/app/components/tools/StressLevelSelfAssessment';
-import SleepCycleCalculator from '@/app/components/tools/SleepCycleCalculator';
+import DueDateCalculator from '@/app/components/tools/Health/Due Date Calculator/DueDateCalculator';
+import AlcoholUnitCalculator from '@/app/components/tools/Health/Alchohal Unit Calculator/AlcoholUnitCalculator';
+import SmokingCostCalculator from '@/app/components/tools/Health/Smoking Cost Calculator/SmokingCostCalculator';
+import CaffeineIntakeCalculator from '@/app/components/tools/Health/Caffeine Intake Calculator/CaffeineIntakeCalculator';
+import StressLevelSelfAssessment from '@/app/components/tools/Health/Stress Level Self Assessment/StressLevelSelfAssessment';
+import SleepCycleCalculator from '@/app/components/tools/Health/Sleep Cycle Calcualtor/SleepCycleCalculator';
 // New health tools
-import BreastfeedingCalorieCalculator from '@/app/components/tools/BreastfeedingCalorieCalculator';
-import FoodCalorieEstimator from '@/app/components/tools/FoodCalorieEstimator';
-import PregnancyCalorieCalculator from '@/app/components/tools/PregnancyCalorieCalculator';
-import FiberIntakeCalculator from '@/app/components/tools/FiberIntakeCalculator';
-import SugarIntakeCalculator from '@/app/components/tools/SugarIntakeCalculator';
-import BitwiseCalculator from '@/app/components/tools/BitwiseCalculator';
+import BreastfeedingCalorieCalculator from '@/app/components/tools/Health/Breast Feeding Calorie Calculator/BreastfeedingCalorieCalculator';
+import FoodCalorieEstimator from '@/app/components/tools/Health/Food Calorie Estimator/FoodCalorieEstimator';
+import PregnancyCalorieCalculator from '@/app/components/tools/Health/Pregnancy Calorie Calculator/PregnancyCalorieCalculator';
+import FiberIntakeCalculator from '@/app/components/tools/Health/Fiber Intake Calculator/FiberIntakeCalculator';
+import SugarIntakeCalculator from '@/app/components/tools/Health/Suger Intake Calculator/SugarIntakeCalculator';
+import BitwiseCalculator from '@/app/components/tools/converter/Bitwise Calculator/BitwiseCalculator';
 // Chemistry tools
-import ActivityCoefficientCalculator from '@/app/components/tools/ActivityCoefficientCalculator';
-import AFRCalculator from '@/app/components/tools/AFRCalculator';
-import AlligationCalculator from '@/app/components/tools/AlligationCalculator';
-import AtomCalculator from '@/app/components/tools/AtomCalculator';
-import AtomEconomyCalculator from '@/app/components/tools/AtomEconomyCalculator';
-import AtomicMassCalculator from '@/app/components/tools/AtomicMassCalculator';
-import AverageAtomicMassCalculator from '@/app/components/tools/AverageAtomicMassCalculator';
-import AvogadrosNumberCalculator from '@/app/components/tools/AvogadrosNumberCalculator';
-import BleachDilutionCalculator from '@/app/components/tools/BleachDilutionCalculator';
-import BondOrderCalculator from '@/app/components/tools/BondOrderCalculator';
-import BufferCapacityCalculator from '@/app/components/tools/BufferCapacityCalculator';
-import ChemicalNameCalculator from '@/app/components/tools/ChemicalNameCalculator';
-import EffectiveNuclearChargeCalculator from '@/app/components/tools/EffectiveNuclearChargeCalculator';
-import ElectronConfigurationCalculator from '@/app/components/tools/ElectronConfigurationCalculator';
-import ElectronegativityCalculator from '@/app/components/tools/ElectronegativityCalculator';
-import GramsToMolesCalculator from '@/app/components/tools/GramsToMolesCalculator';
-import HydrogenIonConcentrationCalculator from '@/app/components/tools/HydrogenIonConcentrationCalculator';
-import MolalityCalculator from '@/app/components/tools/MolalityCalculator';
-import MolarMassCalculator from '@/app/components/tools/MolarMassCalculator';
-import MolecularWeightCalculator from '@/app/components/tools/MolecularWeightCalculator';
-import PercentCompositionCalculator from '@/app/components/tools/PercentCompositionCalculator';
-import PercentIonicCharacterCalculator from '@/app/components/tools/PercentIonicCharacterCalculator';
-import PeriodicTableCalculator from '@/app/components/tools/PeriodicTableCalculator';
-import PHCalculator from '@/app/components/tools/PHCalculator';
-import PKACalculator from '@/app/components/tools/PKACalculator';
+import ActivityCoefficientCalculator from '@/app/components/tools/chemistry/Activity Coefficient Calculator/ActivityCoefficientCalculator';
+import AFRCalculator from '@/app/components/tools/finance/AFR Calculator/AFRCalculator';
+import AlligationCalculator from '@/app/components/tools/chemistry/Alligation Calculator/AlligationCalculator';
+import AtomCalculator from '@/app/components/tools/chemistry/Atom Calculator/AtomCalculator';
+import AtomEconomyCalculator from '@/app/components/tools/chemistry/Atom Economy Calculator/AtomEconomyCalculator';
+import AtomicMassCalculator from '@/app/components/tools/chemistry/Atomic Mass Calculator/AtomicMassCalculator';
+import AverageAtomicMassCalculator from '@/app/components/tools/chemistry/Average Atomic Mass Calculator/AverageAtomicMassCalculator';
+import AvogadrosNumberCalculator from '@/app/components/tools/chemistry/Avogadros Number Calculator/AvogadrosNumberCalculator';
+import BleachDilutionCalculator from '@/app/components/tools/chemistry/Bleach Dilution Calcualator/BleachDilutionCalculator';
+import BondOrderCalculator from '@/app/components/tools/chemistry/Bond Order Calculator/BondOrderCalculator';
+import BufferCapacityCalculator from '@/app/components/tools/chemistry/Buffer Capacity Calculator/BufferCapacityCalculator';
+import ChemicalNameCalculator from '@/app/components/tools/chemistry/Chemical Name Calculator/ChemicalNameCalculator';
+import EffectiveNuclearChargeCalculator from '@/app/components/tools/chemistry/Effective Nuclear Charge Calculator/EffectiveNuclearChargeCalculator';
+import ElectronConfigurationCalculator from '@/app/components/tools/chemistry/Electron Configuration Calculator/ElectronConfigurationCalculator';
+import ElectronegativityCalculator from '@/app/components/tools/chemistry/Electron Negativity Calculator/ElectronegativityCalculator';
+import GramsToMolesCalculator from '@/app/components/tools/network/Grams To Moles Calculator/GramsToMolesCalculator';
+import HydrogenIonConcentrationCalculator from '@/app/components/tools/chemistry/Hydrogen Concentration Calculator/HydrogenIonConcentrationCalculator';
+import MolalityCalculator from '@/app/components/tools/chemistry/Molatility Calculator/MolalityCalculator';
+import MolarMassCalculator from '@/app/components/tools/chemistry/Molar Mass Calculator/MolarMassCalculator';
+import MolecularWeightCalculator from '@/app/components/tools/chemistry/Molecular Weight Calculator/MolecularWeightCalculator';
+import PercentCompositionCalculator from '@/app/components/tools/chemistry/Percent Composition Calculator/PercentCompositionCalculator';
+import PercentIonicCharacterCalculator from '@/app/components/tools/chemistry/Percent Ionic Character Calculator/PercentIonicCharacterCalculator';
+import PeriodicTableCalculator from '@/app/components/tools/chemistry/Periodic Table Calculator/PeriodicTableCalculator';
+import PHCalculator from '@/app/components/tools/chemistry/PH Calculator/PHCalculator';
+import PKACalculator from '@/app/components/tools/chemistry/PKA Calculator/PKACalculator';
 import Base64Tool from '@/app/components/tools/development/Base64 Encoder/Base64Tool';
+import GSTCalculator from '@/app/components/tools/finance/GST Calculator/GSTCalculator';
 
 interface Props {
   params: Promise<{
@@ -363,7 +362,26 @@ export default async function ToolPage({ params }: Props) {
       case 'dns-lookup-tool-online':
         return <DNSLookup />;
       case 'whois-lookup-domain-information':
-        return <WHOISLookup />;
+        return (
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+            <div className="text-center space-y-4">
+              <div className="text-6xl">🌍</div>
+              <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
+                WHOIS Lookup Tool
+              </h2>
+              <p className="text-gray-600 dark:text-gray-400">
+                Look up domain registration information and ownership details.
+              </p>
+              <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+                <p className="text-sm text-blue-800 dark:text-blue-200">
+                  🚀 This tool is currently under development.
+                  <br />
+                  The WHOIS lookup functionality will be implemented here.
+                </p>
+              </div>
+            </div>
+          </div>
+        );
       case 'reverse-dns-lookup-ptr-records':
         return <ReverseDNSLookup />;
       case 'mx-record-checker-email-dns':
@@ -490,9 +508,47 @@ export default async function ToolPage({ params }: Props) {
       case 'perimeter-calculator-rectangles-circles':
         return <PerimeterCalculator />;
       case 'surface-area-converter':
-        return <SurfaceAreaConverter />;
+        return (
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+            <div className="text-center space-y-4">
+              <div className="text-6xl">📐</div>
+              <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
+                Surface Area Converter
+              </h2>
+              <p className="text-gray-600 dark:text-gray-400">
+                Convert between different surface area units.
+              </p>
+              <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+                <p className="text-sm text-blue-800 dark:text-blue-200">
+                  🚀 This tool is currently under development.
+                  <br />
+                  The surface area conversion functionality will be implemented here.
+                </p>
+              </div>
+            </div>
+          </div>
+        );
       case 'cube-cubic-unit-converter':
-        return <CubeCubicUnitConverter />;
+        return (
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+            <div className="text-center space-y-4">
+              <div className="text-6xl">📦</div>
+              <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
+                Cube Cubic Unit Converter
+              </h2>
+              <p className="text-gray-600 dark:text-gray-400">
+                Convert between different cubic volume units.
+              </p>
+              <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+                <p className="text-sm text-blue-800 dark:text-blue-200">
+                  🚀 This tool is currently under development.
+                  <br />
+                  The cubic unit conversion functionality will be implemented here.
+                </p>
+              </div>
+            </div>
+          </div>
+        );
       // New calculator and converter tools
       case 'unit-price-calculator':
         return <UnitPriceCalculator />;
