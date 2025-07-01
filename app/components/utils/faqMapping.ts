@@ -1,5 +1,11 @@
 import { base64ToolFAQs } from "../tools/base64ToolFAQs";
+import { fractionToDecimalConverterFAQs } from "../tools/converter/Fraction Decimal Converter/fractionToDecimalConverterFAQs";
+import { lengthDistanceConverterFAQs } from "../tools/converter/Length Distance Converter/lengthDistanceConverterFAQs";
 import { octalConverterFAQs } from "../tools/converter/Octal Converter/octalConverterFAQs";
+import { percentageCalculatorFAQs } from "../tools/converter/Percentage Calculator/percentageCalculatorFAQs";
+import { ratioSimplifierConverterFAQs } from "../tools/converter/Ration Simplifier Converter/ratioSimplifierConverterFAQs";
+import { romanNumeralConverterFAQs } from "../tools/converter/Roman Numeral Converter/romanNumeralConverterFAQs";
+import { temperatureConverterFAQs } from "../tools/converter/Temperator Converter/temperatureConverterFAQs";
 import { colorConverterFAQs } from "../tools/development/Color Converter/ColorConverterFAQs";
 import { hashGeneratorFAQs } from "../tools/development/Hash Generator/hashGeneratorFAQs";
 import { jwtDebuggerFAQs } from "../tools/development/JWT Debugger/jwtDebuggerFAQs";
@@ -14,6 +20,7 @@ import { bmiCalculatorFAQs } from "../tools/Health/BMI Calculator/bmiCalculatorF
 import { bodyFatPercentageCalculatorFAQs } from "../tools/Health/Body Fat Percentage Calculator/bodyFatPercentageCalculatorFAQs";
 import { reverseDNSLookupFAQs } from "../tools/network/Reverse DNS Lookup/reverseDNSLookupFAQs";
 import { whoisLookupFAQs } from "../tools/network/Who is Lookup/whoisLookupFAQs";
+import { numberSystemConverterFAQs } from "../tools/numberSystemConverterFAQs";
 
 
 
@@ -41,7 +48,6 @@ export const toolFaqData: Record<string, any[]> = {
   'decimal-to-hex-converter': numberSystemConverterFAQs,
   'roman-numeral-converter': romanNumeralConverterFAQs,
   'temperature-converter-celsius-fahrenheit-kelvin': temperatureConverterFAQs,
-  'currency-converter-online': currencyConverterFAQs,
   'length-distance-converter-m-cm-inch-feet-km-miles': lengthDistanceConverterFAQs,
   'fraction-to-decimal-converter': fractionToDecimalConverterFAQs,
   'percentage-calculator': percentageCalculatorFAQs,
