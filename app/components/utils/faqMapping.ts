@@ -4,11 +4,14 @@ import { colorConverterFAQs } from "../tools/development/Color Converter/ColorCo
 import { hashGeneratorFAQs } from "../tools/development/Hash Generator/hashGeneratorFAQs";
 import { jwtDebuggerFAQs } from "../tools/development/JWT Debugger/jwtDebuggerFAQs";
 import { urlEncoderFAQs } from "../tools/development/URL Encoder/urlEncoderFAQs";
+import { uuidGeneratorFAQs } from "../tools/development/UUID Generator/uuidGeneratorFAQs";
 import { autoLoanCalculatorFAQs } from "../tools/finance/Auto Loan Calculator/autoLoanCalculatorFAQs";
 import { investmentCalculatorFAQs } from "../tools/finance/Investment Calculator/investmentCalculatorFAQs";
 import { mortgageCalculatorFAQs } from "../tools/finance/Mortgage Calculator/mortgageCalculatorFAQs";
 import { personalLoanCalculatorFAQs } from "../tools/finance/Personal Loan Calculator/personalLoanCalculatorFAQs";
 import { studentLoanCalculatorFAQs } from "../tools/finance/Student Loan Calculator/studentLoanCalculatorFAQs";
+import { bmiCalculatorFAQs } from "../tools/Health/BMI Calculator/bmiCalculatorFAQs";
+import { bodyFatPercentageCalculatorFAQs } from "../tools/Health/Body Fat Percentage Calculator/bodyFatPercentageCalculatorFAQs";
 import { reverseDNSLookupFAQs } from "../tools/network/Reverse DNS Lookup/reverseDNSLookupFAQs";
 import { whoisLookupFAQs } from "../tools/network/Who is Lookup/whoisLookupFAQs";
 
