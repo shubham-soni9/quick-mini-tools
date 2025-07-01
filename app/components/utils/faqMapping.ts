@@ -1,86 +1,18 @@
-import {
-  base64ToolFAQs,
-  whoisLookupFAQs,
-  personalLoanCalculatorFAQs,
-  autoLoanCalculatorFAQs,
-  mortgageCalculatorFAQs,
-  hashGeneratorFAQs,
-  numberSystemConverterFAQs,
-  studentLoanCalculatorFAQs,
-  investmentCalculatorFAQs,
-  colorConverterFAQs,
-  urlEncoderFAQs,
-  uuidGeneratorFAQs,
-  bmiCalculatorFAQs,
-  bmrCalculatorFAQs,
-  bodyFatPercentageCalculatorFAQs,
-  octalConverterFAQs,
-  reverseDNSLookupFAQs,
-  jwtDebuggerFAQs,
-  romanNumeralConverterFAQs,
-  temperatureConverterFAQs,
-  currencyConverterFAQs,
-  lengthDistanceConverterFAQs,
-  fractionToDecimalConverterFAQs,
-  percentageCalculatorFAQs,
-  speedConverterFAQs,
-  areaConverterFAQs,
-  numberBaseConverterFAQs,
-  angleConverterFAQs,
-  volumeConverterFAQs,
-  weightMassConverterFAQs,
-  interestRateConverterFAQs,
-  timeConverterFAQs,
-  cookingMeasurementConverterFAQs,
-  pressureConverterFAQs,
-  forceConverterFAQs,
-  energyConverterFAQs,
-  powerConverterFAQs,
-  frequencyConverterFAQs,
-  torqueConverterFAQs,
-  voltageConverterFAQs,
-  currentConverterFAQs,
-  ratioSimplifierConverterFAQs,
-  // New converter tool FAQs
-  calendarWeekConverterFAQs,
-  timezoneOffsetConverterFAQs,
-  dateDurationCalculatorFAQs,
-  ageInDaysSecondsCalculatorFAQs,
-  fuelEfficiencyConverterFAQs,
-  // New calculator and converter tool FAQs
-  unitPriceCalculatorFAQs,
-  discountCalculatorFAQs,
-  gstCalculatorFAQs,
-  tipCalculatorFAQs,
-  emiAffordabilityCalculatorFAQs,
-  shoeSizeConverterFAQs,
-  ringSizeConverterFAQs,
-  clothingSizeConverterFAQs,
-  bodyMeasurementConverterFAQs,
-  // New health tool FAQs
-  cholesterolRatioCalculatorFAQs,
-  hba1cToAverageGlucoseConverterFAQs,
-  babyGrowthPercentileCalculatorFAQs,
-  ovulationCalculatorFAQs,
-  pregnancyWeekCalculatorFAQs,
-  conceptionDateEstimatorFAQs,
-  // Additional health tool FAQs
-  dueDateCalculatorFAQs,
-  alcoholUnitCalculatorFAQs,
-  smokingCostCalculatorFAQs,
-  caffeineIntakeCalculatorFAQs,
-  stressLevelSelfAssessmentFAQs,
-  sleepCycleCalculatorFAQs,
-  // New health tool FAQs
-  breastfeedingCalorieCalculatorFAQs,
-  foodCalorieEstimatorFAQs,
-  pregnancyCalorieCalculatorFAQs,
-  fiberIntakeCalculatorFAQs,
-  sugarIntakeCalculatorFAQs,
-  // Finance tool FAQs
-  debtToIncomeCalculatorFAQs,
-  bitwiseCalculatorFAQs
-} from '@/app/components/tools';
+import { base64ToolFAQs } from "../tools/base64ToolFAQs";
+import { octalConverterFAQs } from "../tools/converter/Octal Converter/octalConverterFAQs";
+import { colorConverterFAQs } from "../tools/development/Color Converter/ColorConverterFAQs";
+import { hashGeneratorFAQs } from "../tools/development/Hash Generator/hashGeneratorFAQs";
+import { jwtDebuggerFAQs } from "../tools/development/JWT Debugger/jwtDebuggerFAQs";
+import { urlEncoderFAQs } from "../tools/development/URL Encoder/urlEncoderFAQs";
+import { autoLoanCalculatorFAQs } from "../tools/finance/Auto Loan Calculator/autoLoanCalculatorFAQs";
+import { investmentCalculatorFAQs } from "../tools/finance/Investment Calculator/investmentCalculatorFAQs";
+import { mortgageCalculatorFAQs } from "../tools/finance/Mortgage Calculator/mortgageCalculatorFAQs";
+import { personalLoanCalculatorFAQs } from "../tools/finance/Personal Loan Calculator/personalLoanCalculatorFAQs";
+import { studentLoanCalculatorFAQs } from "../tools/finance/Student Loan Calculator/studentLoanCalculatorFAQs";
+import { reverseDNSLookupFAQs } from "../tools/network/Reverse DNS Lookup/reverseDNSLookupFAQs";
+import { whoisLookupFAQs } from "../tools/network/Who is Lookup/whoisLookupFAQs";
+
+
 
 // Map tool ids to FAQ data
 export const toolFaqData: Record<string, any[]> = {

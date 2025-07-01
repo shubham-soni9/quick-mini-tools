@@ -5,7 +5,6 @@ import ToolSkeleton from '../../components/ToolSkeleton';
 import JsonToCsvTool from '../../components/tools/JsonToCsvTool';
 import JwtDebuggerTool from '@/app/components/tools/JwtDebugger';
 import dynamic from 'next/dynamic';
-import Base64Tool from '@/app/components/tools/Base64Tool';
 import TextDiffTool from '@/app/components/tools/TextDiffTool';
 import UuidGeneratorTool from '@/app/components/tools/UuidGeneratorTool';
 import ColorConverterTool from '@/app/components/tools/ColorConverterTool';
@@ -28,7 +27,6 @@ import EmergencyFundCalculator from '@/app/components/tools/EmergencyFundCalcula
 import SavingsGoalCalculator from '@/app/components/tools/SavingsGoalCalculator';
 import SimpleBudgetCalculator from '@/app/components/tools/SimpleBudgetCalculator';
 import EmiCalculator from '@/app/components/tools/EmiCalculator';
-import Calculator401k from '@/app/components/tools/401kCalculator';
 import RetirementSavingsCalculator from '@/app/components/tools/RetirementSavingsCalculator';
 import ForexTradingCalculator from '@/app/components/tools/ForexTradingCalculator';
 import CryptoProfitCalculator from '@/app/components/tools/CryptoProfitCalculator';
@@ -122,7 +120,6 @@ import CubeCubicUnitConverter from '@/app/components/tools/CubeCubicUnitConverte
 // New calculator and converter tools
 import UnitPriceCalculator from '@/app/components/tools/UnitPriceCalculator';
 import DiscountCalculator from '@/app/components/tools/DiscountCalculator';
-import GSTCalculator from '@/app/components/tools/GSTCalculator';
 import TipCalculator from '@/app/components/tools/TipCalculator';
 import EMIAffordabilityCalculator from '@/app/components/tools/EMIAffordabilityCalculator';
 import ShoeSizeConverter from '@/app/components/tools/ShoeSizeConverter';
@@ -185,6 +182,7 @@ import PercentIonicCharacterCalculator from '@/app/components/tools/PercentIonic
 import PeriodicTableCalculator from '@/app/components/tools/PeriodicTableCalculator';
 import PHCalculator from '@/app/components/tools/PHCalculator';
 import PKACalculator from '@/app/components/tools/PKACalculator';
+import Base64Tool from '@/app/components/tools/development/Base64 Encoder/Base64Tool';
 
 interface Props {
   params: Promise<{

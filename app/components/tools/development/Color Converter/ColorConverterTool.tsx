@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 
-import { getToolById } from '../constants';
 
 interface Color {
   hex: string;
