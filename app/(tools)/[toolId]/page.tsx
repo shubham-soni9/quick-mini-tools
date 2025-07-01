@@ -59,7 +59,6 @@ import CDCalculator from '@/app/components/tools/CDCalculator';
 import WhatIsMyIP from '@/app/components/tools/network/Who is IP/WhatIsMyIP';
 import LocalIPFinder from '@/app/components/tools/LocalIPFinder';
 import DNSLookup from '@/app/components/tools/network/DNS Lookup/DNSLookup';
-import WHOISLookup from '@/app/components/tools/network/Who is Lookup/WHOISLookup';
 import ReverseDNSLookup from '@/app/components/tools/network/Reverse DNS Lookup/ReverseDNSLookup';
 import MXRecordChecker from '@/app/components/tools/MXRecordChecker';
 import NSLookup from '@/app/components/tools/NSLookup';
