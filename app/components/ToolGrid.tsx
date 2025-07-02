@@ -233,6 +233,28 @@ export default function ToolsSection() {
           )}
         </div>
 
+        {/* Calculators Section */}
+        <div className="mb-8">
+          <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-2xl p-6 border border-blue-200 dark:border-blue-800">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-4">
+                <div className="text-4xl">🧮</div>
+                <div>
+                  <h3 className="text-xl font-bold text-base-content mb-2">
+                    Calculator Collection
+                  </h3>
+                  <p className="text-base-content/70">
+                    Explore our comprehensive collection of calculators for finance, health, science, and more.
+                  </p>
+                </div>
+              </div>
+              <Link href="/calculators" className="btn btn-primary">
+                Browse Calculators
+              </Link>
+            </div>
+          </div>
+        </div>
+
         {/* Professional 2-Column Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {filteredTools.map((tool) => {
@@ -241,7 +263,12 @@ export default function ToolsSection() {
             
             return (
               <div key={tool.id} className="group">
-                <Link href={`/${tool.id}`} className="block">
+                <Link href={
+                  // Use new calculator structure for calculator categories
+                  ['finance', 'health', 'chemistry', 'physics', 'biology', 'ecology', 'converter', 'construction'].includes(tool.category)
+                    ? `/calculators/${tool.category}/${tool.id.replace(`${tool.category}-`, '')}`
+                    : `/${tool.id}`
+                } className="block">
                   <div className={`
                     card h-full transition-all duration-200 hover:shadow-md 
                     ${lightColor} border border-gray-200 dark:border-gray-700

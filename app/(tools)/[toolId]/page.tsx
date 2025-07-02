@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { getToolById, getAllToolIds, categories } from '../../components/constants';
 import ToolSkeleton from '../../components/ToolSkeleton';
 import JsonToCsvTool from '@/app/components/tools/development/Json To CSV Converter/JsonToCsvTool';
@@ -199,56 +199,38 @@ export async function generateStaticParams() {
 // Generate metadata for each tool page (for SEO)
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { toolId } = await params;
-  const tool = getToolById(toolId);
-  
-  if (!tool) {
+  const toolData = getToolById(toolId);
+
+  if (!toolData) {
     return {
-      title: 'Tool Not Found - Quick Mini Tools',
-      description: 'The requested tool could not be found.',
+      title: 'Tool Not Found - Tiny Tools',
     };
   }
 
-  const category = categories.find(c => c.slug === tool.category);
-  
   return {
-    title: `${tool.name} - Free Online Tool | Quick Mini Tools`,
-    description: `${tool.description} Use our free ${tool.name.toLowerCase()} tool online. Fast, secure, and easy to use.`,
-    keywords: [
-      tool.name.toLowerCase(),
-      tool.category,
-      category?.name.toLowerCase() || '',
-      'online tool',
-      'free tool',
-      'converter',
-      'generator',
-      'calculator'
-    ],
-    openGraph: {
-      title: `${tool.name} - Free Online Tool | Quick Mini Tools`,
-      description: tool.description,
-      url: `https://quickminitools.com/${tool.id}`,
-      siteName: 'Quick Mini Tools',
-      type: 'website',
-    },
-    alternates: {
-      canonical: `/${tool.id}`,
-    },
+    title: `${toolData.name} - ${toolData.category} Tool - Tiny Tools`,
+    description: toolData.description,
   };
 }
 
 export default async function ToolPage({ params }: Props) {
   const { toolId } = await params;
-  const tool = getToolById(toolId);
-  
-  if (!tool) {
+  const toolData = getToolById(toolId);
+
+  if (!toolData) {
     notFound();
   }
 
-  const category = categories.find(c => c.slug === tool.category);
+  // Check if this is a calculator tool and redirect to new structure
+  const calculatorCategories = ['finance', 'health', 'chemistry', 'physics', 'biology', 'ecology', 'converter', 'construction'];
+  if (calculatorCategories.includes(toolData.category)) {
+    const newPath = `/calculators/${toolData.category}/${toolId.replace(`${toolData.category}-`, '')}`;
+    redirect(newPath);
+  }
 
-  // Render the appropriate tool component
+  // For non-calculator tools, continue with the existing logic
   const renderToolComponent = () => {
-    switch (tool.id) {
+    switch (toolData.id) {
       case 'base64-encoder-decoder-online':
         return <Base64Tool />;
       case 'jwt-debugger-online':
@@ -661,16 +643,16 @@ export default async function ToolPage({ params }: Props) {
         return (
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
             <div className="text-center space-y-4">
-              <div className="text-6xl">{tool.icon}</div>
+              <div className="text-6xl">{toolData.icon}</div>
               <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
-                {tool.name} Tool
+                {toolData.name} Tool
               </h2>
               <p className="text-gray-600 dark:text-gray-400">
-                {tool.description}
+                {toolData.description}
               </p>
               <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
                 <p className="text-sm text-blue-800 dark:text-blue-200">
-                  🚀 This is a placeholder for the {tool.name} functionality.
+                  🚀 This is a placeholder for the {toolData.name} functionality.
                   <br />
                   The actual tool implementation will be added here.
                 </p>
@@ -682,7 +664,7 @@ export default async function ToolPage({ params }: Props) {
   };
 
   return (
-    <ToolSkeleton tool={tool} category={category} faqData={toolFaqData[tool.id]}>
+    <ToolSkeleton tool={toolData} category={categories.find(c => c.slug === toolData.category)} faqData={toolFaqData[toolData.id]}>
       {renderToolComponent()}
     </ToolSkeleton>
   );
