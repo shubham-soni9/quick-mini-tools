@@ -1,0 +1,1 @@
+export type { FAQItem } from "@/app/components/tools/helper/types"; 

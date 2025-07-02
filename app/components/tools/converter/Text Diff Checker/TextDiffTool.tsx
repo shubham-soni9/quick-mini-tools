@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 
-import { getToolById } from '../constants';
+import { getToolById } from '@/app/components/constants';
 
 interface DiffResult {
   type: 'added' | 'removed' | 'unchanged';

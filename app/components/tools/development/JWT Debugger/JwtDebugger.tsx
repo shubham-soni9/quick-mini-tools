@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Base64 } from 'js-base64';
-import { getToolById } from '../constants';
+import { getToolById } from '@/app/components/constants';
 
 
 export default function JwtDebuggerTool() {

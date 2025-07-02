@@ -1,6 +1,6 @@
 import React from "react";
 import type { FAQItem } from "./types";
-import { FAQContainer } from "./shared-components";
+import { FAQContainer } from "@/app/components/tools/helper/shared-components";
 
 const TEXT_DIFF_FAQ_DATA: FAQItem[] = [
   {

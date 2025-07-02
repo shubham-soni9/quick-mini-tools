@@ -1,5 +1,5 @@
 import { FAQ } from './types';
-import { getToolById } from '../tools-categories';
+import { getToolById } from '@/app/components/tools-categories';
 
 const whoisLookupFAQs: FAQ[] = [
   {

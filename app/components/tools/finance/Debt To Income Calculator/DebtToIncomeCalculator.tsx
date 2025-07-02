@@ -19,9 +19,9 @@ import {
   AreaChart,
   Area
 } from 'recharts';
-import AmountInWords from '../AmountInWords';
+import AmountInWords from '@/app/components/AmountInWords';
 import CurrencySelector from "@/components/CurrencySelector";
-import { formatCurrency, getCurrencySymbol } from "@/components/utils/currencyUtils";
+import { getCurrencySymbol } from "@/app/components/utils/currencyUtils";
 
 interface IncomeSource {
   id: string;

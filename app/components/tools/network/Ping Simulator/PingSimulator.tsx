@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 
-import { getToolById } from '../tools-categories';
+import { getToolById } from '@/app/components/tools-categories';
 
 interface PingResult {
   sequence: number;

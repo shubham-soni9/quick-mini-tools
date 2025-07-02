@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 
-import { getToolById } from '../constants';
+import { getToolById } from '@/app/components/constants';
 import CryptoJS from 'crypto-js';
 
 interface HashResult {
