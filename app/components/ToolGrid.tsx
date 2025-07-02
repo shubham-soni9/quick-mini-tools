@@ -44,33 +44,33 @@ function CollectionCard({
   statColor
 }: CollectionCardProps) {
   return (
-    <div className="mb-8">
-      <div className={`bg-gradient-to-r ${gradientFrom} ${gradientTo} rounded-2xl p-8 border ${borderColor}`}>
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-          <div className="flex items-start space-x-4">
-            <div className="text-5xl">{icon}</div>
+    <div className="mb-6">
+      <div className={`bg-gradient-to-r ${gradientFrom} ${gradientTo} rounded-xl p-6 border ${borderColor}`}>
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div className="flex items-start space-x-3">
+            <div className="text-4xl">{icon}</div>
             <div className="flex-1">
-              <h3 className="text-2xl font-bold text-base-content mb-3">
+              <h3 className="text-xl font-bold text-base-content mb-2">
                 {title}
               </h3>
-              <p className="text-base-content/70 mb-4 text-lg">
+              <p className="text-base-content/70 mb-3 text-base">
                 {description}
               </p>
               
               {/* Feature highlights */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
                 {features.map((feature, index) => (
                   <div key={index} className="flex items-center space-x-2">
-                    <div className={`w-2 h-2 ${dotColor} rounded-full`}></div>
-                    <span className="text-sm text-base-content/80">{feature.text}</span>
+                    <div className={`w-1.5 h-1.5 ${dotColor} rounded-full`}></div>
+                    <span className="text-xs text-base-content/80">{feature.text}</span>
                   </div>
                 ))}
               </div>
               
               {/* Stats */}
-              <div className="flex flex-wrap gap-6 text-sm">
+              <div className="flex flex-wrap gap-4 text-xs">
                 {stats.map((stat, index) => (
-                  <div key={index} className="flex items-center space-x-2">
+                  <div key={index} className="flex items-center space-x-1">
                     <span className={`font-semibold ${statColor}`}>{stat.value}</span>
                     <span className="text-base-content/70">{stat.label}</span>
                   </div>
@@ -79,8 +79,8 @@ function CollectionCard({
             </div>
           </div>
           
-          <div className="flex flex-col items-center lg:items-end space-y-4">
-            <Link href={linkHref} className={`btn ${linkButtonClass} btn-lg`}>
+          <div className="flex flex-col items-center lg:items-end space-y-3">
+            <Link href={linkHref} className={`btn ${linkButtonClass} btn-md`}>
               {linkText}
             </Link>
           </div>
