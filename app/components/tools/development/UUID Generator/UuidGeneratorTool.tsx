@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 
-import { getToolById } from '../constants';
+import { getToolById } from "@/tools-categories";
 
 interface UuidConfig {
   version: 'v4' | 'v1' | 'v3' | 'v5';

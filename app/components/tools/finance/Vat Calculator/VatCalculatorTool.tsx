@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { getToolById } from "../tools-categories";
+import { getToolById } from "@/tools-categories";
 
 
 interface VatCalculation {

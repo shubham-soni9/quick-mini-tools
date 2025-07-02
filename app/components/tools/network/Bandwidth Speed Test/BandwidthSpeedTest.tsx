@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 
-import { getToolById } from '../tools-categories';
+import { getToolById } from "@/tools-categories";
 import {
   LineChart,
   Line,
@@ -687,6 +687,7 @@ Test Date: ${new Date(results.timestamp).toLocaleString()}`;
         </div>
       </div>
       
-      {/* FAQ Section */}</div>
+      {/* FAQ Section */}
+    </div>
   );
 } 

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-import { getToolById } from '../tools-categories';
+import { getToolById } from "@/tools-categories";
 
 interface NSRecord {
   hostname: string;

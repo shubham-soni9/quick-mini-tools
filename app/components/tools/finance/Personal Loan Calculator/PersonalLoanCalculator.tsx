@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { getToolById } from '../tools-categories';
+import { getToolById } from '@/app/components/tools-categories';
 import {
   BarChart,
   Bar,
@@ -19,9 +19,9 @@ import {
   AreaChart,
   Area
 } from 'recharts';
-import AmountInWords from '../AmountInWords';
-import CurrencySelector from '../CurrencySelector';
-import { getCurrencySymbol } from '../utils/currencyUtils';
+import AmountInWords from '@/app/components/AmountInWords';
+import CurrencySelector from '@/app/components/CurrencySelector';
+import { getCurrencySymbol } from '@/app/components/utils/currencyUtils';
 import PersonalLoanAbout from './PersonalLoanAbout';
 
 interface LoanDetails {

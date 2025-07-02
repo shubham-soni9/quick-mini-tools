@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { Tool } from "@/app/components/constants";
 
 interface AlligationData {
   concentration1: number;
@@ -122,13 +121,11 @@ Ratio 2: ${alligationData.ratio2.toFixed(2)}`;
     { component: 'Final Mix', volume: alligationData.totalVolume, concentration: alligationData.targetConcentration }
   ] : [];
 
-  const tool = Tool.find(t => t.id === "alligation-calculator");
-
   return (
     <div className="container mx-auto p-4 max-w-4xl">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-center mb-2">{tool?.name}</h1>
-        <p className="text-center text-gray-600 dark:text-gray-400">{tool?.description}</p>
+        <h1 className="text-3xl font-bold text-center mb-2">Alligation Calculator</h1>
+        <p className="text-center text-gray-600 dark:text-gray-400">This tool helps you calculate the proportions of two solutions with different concentrations that need to be mixed to obtain a desired intermediate concentration.</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

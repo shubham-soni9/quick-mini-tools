@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 
-import { getToolById } from '../tools-categories';
+import { getToolById } from "@/tools-categories";
 import {
   BarChart,
   Bar,
@@ -20,9 +20,9 @@ import {
   AreaChart,
   Area
 } from 'recharts';
-import AmountInWords from '../AmountInWords';
-import CurrencySelector from '../CurrencySelector';
-import { getCurrencySymbol } from '../utils/currencyUtils';
+import AmountInWords from "@/components/AmountInWords";
+import CurrencySelector from "@/components/CurrencySelector";
+import { getCurrencySymbol } from "@/components/utils/currencyUtils";
 
 interface LoanDetails {
   principal: number;

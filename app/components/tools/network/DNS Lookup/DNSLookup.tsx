@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 
-import { getToolById } from '../tools-categories';
+import { getToolById } from "@/tools-categories";
 import dns from 'dns';
 
 interface DNSRecord {

@@ -1,6 +1,6 @@
 import { Tool, Category } from './constants';
 import AdSlot from './AdSlot';
-import GenericFAQ from './tools/GenericFAQ';
+import GenericFAQ from "@/components/tools/helper/GenericFAQ";
 
 interface ToolSkeletonProps {
   tool: Tool;

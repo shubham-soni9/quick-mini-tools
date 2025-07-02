@@ -19,7 +19,11 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "@/components/*": ["./app/components/*"],
+      "@/tools/*": ["./app/components/tools/*"],
+      "@/tools-categories": ["./app/components/tools-categories"],
+      "@/helper/*": ["./app/components/tools/helper/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

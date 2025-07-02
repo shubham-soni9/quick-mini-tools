@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { getToolById } from '../tools-categories';
+import { getToolById } from "@/tools-categories";
 import {
   BarChart,
   Bar,
@@ -20,8 +20,8 @@ import {
   Area
 } from 'recharts';
 import AmountInWords from '../AmountInWords';
-import CurrencySelector from '../CurrencySelector';
-import { getCurrencySymbol } from '../utils/currencyUtils';
+import CurrencySelector from "@/components/CurrencySelector";
+import { formatCurrency, getCurrencySymbol } from "@/components/utils/currencyUtils";
 
 interface IncomeSource {
   id: string;

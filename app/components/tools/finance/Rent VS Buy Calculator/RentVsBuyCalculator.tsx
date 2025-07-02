@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 
-import { getToolById } from '../tools-categories';
+import { getToolById } from "@/tools-categories";
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -126,7 +126,7 @@ export default function RentVsBuyCalculator() {
     years: []
   });
 
-  const [copied, setCopied] = useState<null | 'summary' | 'analysis'>(null);
+  const [copied, setCopied] = useState<null | 'summary' | 'analysis'>('summary');
   const [activeChart, setActiveChart] = useState<'comparison' | 'breakdown' | 'timeline'>('comparison');
   const [showAdvanced, setShowAdvanced] = useState(false);
 
