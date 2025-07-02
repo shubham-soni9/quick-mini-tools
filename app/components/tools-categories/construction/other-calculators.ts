@@ -7,7 +7,7 @@ export const otherCalculators: Tool[] = [
     description: "Calculate angles and measurements for construction projects.",
     icon: "📐",
     category: "construction",
-    subcategory: "other-calculators"
+    tags: "other-calculators"
   },
   {
     id: "gradient-calculator",
@@ -15,7 +15,7 @@ export const otherCalculators: Tool[] = [
     description: "Calculate gradients and slopes for construction projects.",
     icon: "📈",
     category: "construction",
-    subcategory: "other-calculators"
+    tags: "other-calculators"
   },
   {
     id: "insulation-calculator",
@@ -23,7 +23,7 @@ export const otherCalculators: Tool[] = [
     description: "Calculate insulation requirements and R-values.",
     icon: "🧱",
     category: "construction",
-    subcategory: "other-calculators"
+    tags: "other-calculators"
   },
   {
     id: "paint-calculator",
@@ -31,7 +31,7 @@ export const otherCalculators: Tool[] = [
     description: "Calculate paint requirements for walls and surfaces.",
     icon: "🎨",
     category: "construction",
-    subcategory: "other-calculators"
+    tags: "other-calculators"
   },
   {
     id: "siding-calculator",
@@ -39,7 +39,7 @@ export const otherCalculators: Tool[] = [
     description: "Calculate siding materials and installation requirements.",
     icon: "🏠",
     category: "construction",
-    subcategory: "other-calculators"
+    tags: "other-calculators"
   },
   {
     id: "stair-calculator",
@@ -47,7 +47,7 @@ export const otherCalculators: Tool[] = [
     description: "Calculate stair dimensions and construction requirements.",
     icon: "🪜",
     category: "construction",
-    subcategory: "other-calculators"
+    tags: "other-calculators"
   },
   {
     id: "window-calculator",
@@ -55,6 +55,6 @@ export const otherCalculators: Tool[] = [
     description: "Calculate window sizes and installation requirements.",
     icon: "🪟",
     category: "construction",
-    subcategory: "other-calculators"
+    tags: "other-calculators"
   }
 ]; 

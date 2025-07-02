@@ -7,7 +7,7 @@ export const landscapingCalculators: Tool[] = [
     description: "Calculate deck materials and construction requirements.",
     icon: "🏠",
     category: "construction",
-    subcategory: "landscaping-calculators"
+    tags: "landscaping-calculators"
   },
   {
     id: "driveway-calculator",
@@ -15,7 +15,7 @@ export const landscapingCalculators: Tool[] = [
     description: "Calculate driveway materials and construction requirements.",
     icon: "🛣️",
     category: "construction",
-    subcategory: "landscaping-calculators"
+    tags: "landscaping-calculators"
   },
   {
     id: "fence-calculator",
@@ -23,7 +23,7 @@ export const landscapingCalculators: Tool[] = [
     description: "Calculate fence materials and construction requirements.",
     icon: "🚧",
     category: "construction",
-    subcategory: "landscaping-calculators"
+    tags: "landscaping-calculators"
   },
   {
     id: "garden-calculator",
@@ -31,7 +31,7 @@ export const landscapingCalculators: Tool[] = [
     description: "Calculate garden area and planting requirements.",
     icon: "🌱",
     category: "construction",
-    subcategory: "landscaping-calculators"
+    tags: "landscaping-calculators"
   },
   {
     id: "patio-calculator",
@@ -39,7 +39,7 @@ export const landscapingCalculators: Tool[] = [
     description: "Calculate patio materials and construction requirements.",
     icon: "🏠",
     category: "construction",
-    subcategory: "landscaping-calculators"
+    tags: "landscaping-calculators"
   },
   {
     id: "paving-calculator",
@@ -47,7 +47,7 @@ export const landscapingCalculators: Tool[] = [
     description: "Calculate paving materials and construction requirements.",
     icon: "🛣️",
     category: "construction",
-    subcategory: "landscaping-calculators"
+    tags: "landscaping-calculators"
   },
   {
     id: "pool-calculator",
@@ -55,7 +55,7 @@ export const landscapingCalculators: Tool[] = [
     description: "Calculate pool volume and construction requirements.",
     icon: "🏊",
     category: "construction",
-    subcategory: "landscaping-calculators"
+    tags: "landscaping-calculators"
   },
   {
     id: "sprinkler-calculator",
@@ -63,7 +63,7 @@ export const landscapingCalculators: Tool[] = [
     description: "Calculate sprinkler system requirements and coverage.",
     icon: "💧",
     category: "construction",
-    subcategory: "landscaping-calculators"
+    tags: "landscaping-calculators"
   },
   {
     id: "walkway-calculator",
@@ -71,6 +71,6 @@ export const landscapingCalculators: Tool[] = [
     description: "Calculate walkway materials and construction requirements.",
     icon: "🚶",
     category: "construction",
-    subcategory: "landscaping-calculators"
+    tags: "landscaping-calculators"
   }
 ]; 

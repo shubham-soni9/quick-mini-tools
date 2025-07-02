@@ -58,34 +58,34 @@ export function getToolsByCategory(category: string): Tool[] {
   return tools.filter(tool => tool.category === category && tool.ready !== false);
 }
 
-// Helper function to get tools by subcategory
-export function getToolsBySubcategory(category: string, subcategory: string): Tool[] {
+// Helper function to get tools by tags
+export function getToolsByTags(category: string, tags: string): Tool[] {
   return tools.filter(tool => 
     tool.category === category && 
-    tool.subcategory === subcategory && 
+    tool.tags === tags && 
     tool.ready !== false
   );
 }
 
-// Helper function to get all subcategories for a category
-export function getSubcategoriesForCategory(category: string): string[] {
-  const subcategories = new Set<string>();
+// Helper function to get all tags for a category
+export function getTagsForCategory(category: string): string[] {
+  const tags = new Set<string>();
   tools
     .filter(tool => tool.category === category && tool.ready !== false)
     .forEach(tool => {
-      if (tool.subcategory) {
-        subcategories.add(tool.subcategory);
+      if (tool.tags) {
+        tags.add(tool.tags);
       }
     });
-  return Array.from(subcategories);
+  return Array.from(tags);
 }
 
-// Helper function to get tool count by category and subcategory
-export function getToolCount(category: string, subcategory?: string): number {
-  if (subcategory) {
+// Helper function to get tool count by category and tags
+export function getToolCount(category: string, tags?: string): number {
+  if (tags) {
     return tools.filter(tool => 
       tool.category === category && 
-      tool.subcategory === subcategory && 
+      tool.tags === tags && 
       tool.ready !== false
     ).length;
   }

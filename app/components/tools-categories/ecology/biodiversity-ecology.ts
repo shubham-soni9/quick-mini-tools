@@ -7,7 +7,7 @@ export const biodiversityEcologyTools: Tool[] = [
     description: 'Calculate species richness and diversity indices',
     icon: '🦋',
     category: 'ecology',
-    subcategory: 'biodiversity-ecology'
+    tags: 'biodiversity-ecology'
   },
   {
     id: 'shannon-diversity-calculator',
@@ -15,7 +15,7 @@ export const biodiversityEcologyTools: Tool[] = [
     description: 'Calculate Shannon diversity and evenness indices',
     icon: '📊',
     category: 'ecology',
-    subcategory: 'biodiversity-ecology'
+    tags: 'biodiversity-ecology'
   },
   {
     id: 'simpson-diversity-calculator',
@@ -23,7 +23,7 @@ export const biodiversityEcologyTools: Tool[] = [
     description: 'Calculate Simpson diversity and dominance indices',
     icon: '📈',
     category: 'ecology',
-    subcategory: 'biodiversity-ecology'
+    tags: 'biodiversity-ecology'
   },
   {
     id: 'beta-diversity-calculator',
@@ -31,7 +31,7 @@ export const biodiversityEcologyTools: Tool[] = [
     description: 'Calculate beta diversity and community similarity',
     icon: '🔄',
     category: 'ecology',
-    subcategory: 'biodiversity-ecology'
+    tags: 'biodiversity-ecology'
   },
   {
     id: 'species-abundance-calculator',
@@ -39,7 +39,7 @@ export const biodiversityEcologyTools: Tool[] = [
     description: 'Calculate species abundance distributions and patterns',
     icon: '📋',
     category: 'ecology',
-    subcategory: 'biodiversity-ecology'
+    tags: 'biodiversity-ecology'
   },
   {
     id: 'biodiversity-hotspot-calculator',
@@ -47,7 +47,7 @@ export const biodiversityEcologyTools: Tool[] = [
     description: 'Identify and analyze biodiversity hotspots',
     icon: '🔥',
     category: 'ecology',
-    subcategory: 'biodiversity-ecology'
+    tags: 'biodiversity-ecology'
   },
   {
     id: 'endemism-calculator',
@@ -55,7 +55,7 @@ export const biodiversityEcologyTools: Tool[] = [
     description: 'Calculate endemism rates and patterns',
     icon: '📍',
     category: 'ecology',
-    subcategory: 'biodiversity-ecology'
+    tags: 'biodiversity-ecology'
   },
   {
     id: 'phylogenetic-diversity-calculator',
@@ -63,7 +63,7 @@ export const biodiversityEcologyTools: Tool[] = [
     description: 'Calculate phylogenetic diversity and evolutionary distinctness',
     icon: '🌳',
     category: 'ecology',
-    subcategory: 'biodiversity-ecology'
+    tags: 'biodiversity-ecology'
   },
   {
     id: 'functional-diversity-calculator',
@@ -71,7 +71,7 @@ export const biodiversityEcologyTools: Tool[] = [
     description: 'Calculate functional diversity and trait-based metrics',
     icon: '⚙️',
     category: 'ecology',
-    subcategory: 'biodiversity-ecology'
+    tags: 'biodiversity-ecology'
   },
   {
     id: 'biodiversity-loss-calculator',
@@ -79,6 +79,6 @@ export const biodiversityEcologyTools: Tool[] = [
     description: 'Calculate biodiversity loss rates and extinction debt',
     icon: '📉',
     category: 'ecology',
-    subcategory: 'biodiversity-ecology'
+    tags: 'biodiversity-ecology'
   }
 ]; 

@@ -7,7 +7,7 @@ export const plumbingCalculators: Tool[] = [
     description: "Calculate drainage requirements and pipe sizing.",
     icon: "🚰",
     category: "construction",
-    subcategory: "plumbing-calculators"
+    tags: "plumbing-calculators"
   },
   {
     id: "pipe-calculator",
@@ -15,7 +15,7 @@ export const plumbingCalculators: Tool[] = [
     description: "Calculate pipe dimensions and flow rates.",
     icon: "🔧",
     category: "construction",
-    subcategory: "plumbing-calculators"
+    tags: "plumbing-calculators"
   },
   {
     id: "plumbing-fixture-calculator",
@@ -23,7 +23,7 @@ export const plumbingCalculators: Tool[] = [
     description: "Calculate the number of plumbing fixtures needed.",
     icon: "🚽",
     category: "construction",
-    subcategory: "plumbing-calculators"
+    tags: "plumbing-calculators"
   },
   {
     id: "septic-tank-calculator",
@@ -31,7 +31,7 @@ export const plumbingCalculators: Tool[] = [
     description: "Calculate septic tank size and requirements.",
     icon: "🏠",
     category: "construction",
-    subcategory: "plumbing-calculators"
+    tags: "plumbing-calculators"
   },
   {
     id: "water-heater-calculator",
@@ -39,7 +39,7 @@ export const plumbingCalculators: Tool[] = [
     description: "Calculate water heater size and requirements.",
     icon: "🔥",
     category: "construction",
-    subcategory: "plumbing-calculators"
+    tags: "plumbing-calculators"
   },
   {
     id: "water-supply-calculator",
@@ -47,6 +47,6 @@ export const plumbingCalculators: Tool[] = [
     description: "Calculate water supply requirements and pipe sizing.",
     icon: "💧",
     category: "construction",
-    subcategory: "plumbing-calculators"
+    tags: "plumbing-calculators"
   }
 ]; 

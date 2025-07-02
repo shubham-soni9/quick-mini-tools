@@ -7,7 +7,7 @@ export const climateEcologyTools: Tool[] = [
     description: 'Calculate climate change impacts on ecosystems and species',
     icon: '🌡️',
     category: 'ecology',
-    subcategory: 'climate-ecology'
+    tags: 'climate-ecology'
   },
   {
     id: 'carbon-sequestration-calculator',
@@ -15,7 +15,7 @@ export const climateEcologyTools: Tool[] = [
     description: 'Calculate carbon sequestration rates in ecosystems',
     icon: '🌲',
     category: 'ecology',
-    subcategory: 'climate-ecology'
+    tags: 'climate-ecology'
   },
   {
     id: 'climate-refuge-calculator',
@@ -23,7 +23,7 @@ export const climateEcologyTools: Tool[] = [
     description: 'Identify and analyze climate refugia for species',
     icon: '🏔️',
     category: 'ecology',
-    subcategory: 'climate-ecology'
+    tags: 'climate-ecology'
   },
   {
     id: 'phenology-calculator',
@@ -31,7 +31,7 @@ export const climateEcologyTools: Tool[] = [
     description: 'Calculate phenological changes and timing shifts',
     icon: '🌸',
     category: 'ecology',
-    subcategory: 'climate-ecology'
+    tags: 'climate-ecology'
   },
   {
     id: 'range-shift-calculator',
@@ -39,7 +39,7 @@ export const climateEcologyTools: Tool[] = [
     description: 'Calculate species range shifts due to climate change',
     icon: '🗺️',
     category: 'ecology',
-    subcategory: 'climate-ecology'
+    tags: 'climate-ecology'
   },
   {
     id: 'climate-velocity-calculator',
@@ -47,7 +47,7 @@ export const climateEcologyTools: Tool[] = [
     description: 'Calculate climate velocity and species tracking rates',
     icon: '🏃',
     category: 'ecology',
-    subcategory: 'climate-ecology'
+    tags: 'climate-ecology'
   },
   {
     id: 'adaptation-capacity-calculator',
@@ -55,7 +55,7 @@ export const climateEcologyTools: Tool[] = [
     description: 'Calculate species adaptation capacity to climate change',
     icon: '🔄',
     category: 'ecology',
-    subcategory: 'climate-ecology'
+    tags: 'climate-ecology'
   },
   {
     id: 'climate-stress-calculator',
@@ -63,7 +63,7 @@ export const climateEcologyTools: Tool[] = [
     description: 'Calculate climate stress on ecosystems and species',
     icon: '😰',
     category: 'ecology',
-    subcategory: 'climate-ecology'
+    tags: 'climate-ecology'
   },
   {
     id: 'mitigation-potential-calculator',
@@ -71,7 +71,7 @@ export const climateEcologyTools: Tool[] = [
     description: 'Calculate ecosystem-based climate mitigation potential',
     icon: '🌱',
     category: 'ecology',
-    subcategory: 'climate-ecology'
+    tags: 'climate-ecology'
   },
   {
     id: 'climate-resilience-calculator',
@@ -79,6 +79,6 @@ export const climateEcologyTools: Tool[] = [
     description: 'Calculate ecosystem resilience to climate change',
     icon: '🛡️',
     category: 'ecology',
-    subcategory: 'climate-ecology'
+    tags: 'climate-ecology'
   }
 ]; 

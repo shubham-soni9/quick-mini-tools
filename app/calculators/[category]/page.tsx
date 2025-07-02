@@ -77,25 +77,25 @@ export default async function CategoryPage({ params }: PageProps) {
         </p>
       </div>
 
-      {/* Subcategories Section */}
-      {categoryData.subcategories && categoryData.subcategories.length > 0 && (
+      {/* Tags Section */}
+      {categoryData.tags && categoryData.tags.length > 0 && (
         <div className="mb-12">
           <h2 className="text-2xl font-bold text-base-content mb-6">Categories</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {categoryData.subcategories.map((subcategory) => (
+            {categoryData.tags.map((tag) => (
               <div 
-                key={subcategory.slug}
+                key={tag.slug}
                 className="card bg-base-100 shadow-lg hover:shadow-xl transition-all duration-300"
               >
                 <div className="card-body">
                   <div className="flex items-center space-x-3">
-                    <div className="text-2xl">{subcategory.icon}</div>
+                    <div className="text-2xl">{tag.icon}</div>
                     <div>
                       <h3 className="card-title text-lg font-semibold text-base-content">
-                        {subcategory.name}
+                        {tag.name}
                       </h3>
                       <p className="text-sm text-base-content/60">
-                        {subcategory.description}
+                        {tag.description}
                       </p>
                     </div>
                   </div>
@@ -123,9 +123,9 @@ export default async function CategoryPage({ params }: PageProps) {
                     <h3 className="card-title text-lg font-semibold text-base-content">
                       {tool.name}
                     </h3>
-                    {tool.subcategory && (
+                    {tool.tags && (
                       <div className="badge badge-outline badge-sm">
-                        {tool.subcategory}
+                        {tool.tags}
                       </div>
                     )}
                   </div>

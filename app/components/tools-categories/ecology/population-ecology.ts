@@ -7,7 +7,7 @@ export const populationEcologyTools: Tool[] = [
     description: 'Calculate population growth rates, doubling time, and carrying capacity',
     icon: '📈',
     category: 'ecology',
-    subcategory: 'population-ecology'
+    tags: 'population-ecology'
   },
   {
     id: 'logistic-growth-calculator',
@@ -15,7 +15,7 @@ export const populationEcologyTools: Tool[] = [
     description: 'Calculate logistic population growth with carrying capacity limits',
     icon: '🔄',
     category: 'ecology',
-    subcategory: 'population-ecology'
+    tags: 'population-ecology'
   },
   {
     id: 'exponential-growth-calculator',
@@ -23,7 +23,7 @@ export const populationEcologyTools: Tool[] = [
     description: 'Calculate exponential population growth without limiting factors',
     icon: '📊',
     category: 'ecology',
-    subcategory: 'population-ecology'
+    tags: 'population-ecology'
   },
   {
     id: 'population-density-calculator',
@@ -31,7 +31,7 @@ export const populationEcologyTools: Tool[] = [
     description: 'Calculate population density and spatial distribution metrics',
     icon: '🗺️',
     category: 'ecology',
-    subcategory: 'population-ecology'
+    tags: 'population-ecology'
   },
   {
     id: 'demographic-transition-calculator',
@@ -39,7 +39,7 @@ export const populationEcologyTools: Tool[] = [
     description: 'Analyze population age structure and demographic transitions',
     icon: '👥',
     category: 'ecology',
-    subcategory: 'population-ecology'
+    tags: 'population-ecology'
   },
   {
     id: 'life-table-calculator',
@@ -47,7 +47,7 @@ export const populationEcologyTools: Tool[] = [
     description: 'Calculate survival rates, life expectancy, and mortality patterns',
     icon: '📋',
     category: 'ecology',
-    subcategory: 'population-ecology'
+    tags: 'population-ecology'
   },
   {
     id: 'reproductive-rate-calculator',
@@ -55,7 +55,7 @@ export const populationEcologyTools: Tool[] = [
     description: 'Calculate net reproductive rate and generation time',
     icon: '👶',
     category: 'ecology',
-    subcategory: 'population-ecology'
+    tags: 'population-ecology'
   },
   {
     id: 'migration-impact-calculator',
@@ -63,6 +63,6 @@ export const populationEcologyTools: Tool[] = [
     description: 'Analyze the impact of immigration and emigration on populations',
     icon: '🦅',
     category: 'ecology',
-    subcategory: 'population-ecology'
+    tags: 'population-ecology'
   }
 ]; 

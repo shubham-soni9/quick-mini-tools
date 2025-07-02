@@ -3,10 +3,10 @@ export interface Category {
   slug: string;
   icon?: string;
   lightColor?: string; // Light background color for the category
-  subcategories?: Subcategory[];
+  tags?: Tag[];
 }
 
-export interface Subcategory {
+export interface Tag {
   name: string;
   slug: string;
   icon?: string;
@@ -19,7 +19,7 @@ export interface Tool {
   description: string;
   icon: string;
   category: string;
-  subcategory?: string; // New field for subcategory
+  tags?: string; // New field for tags
   ready?: boolean; // defaults to true - set to false to hide from website and sitemap
 }
 
@@ -30,7 +30,7 @@ export const categories: Category[] = [
     slug: "development", 
     icon: "💻", 
     lightColor: "bg-blue-50 dark:bg-blue-900/20",
-    subcategories: [
+    tags: [
       { name: "Code Tools", slug: "code-tools", icon: "💻", description: "Programming and code utilities" },
       { name: "Data Formats", slug: "data-formats", icon: "📋", description: "JSON, XML, and data formatting tools" },
       { name: "Security", slug: "security", icon: "🔐", description: "Encryption, hashing, and security tools" },
@@ -42,7 +42,7 @@ export const categories: Category[] = [
     slug: "finance", 
     icon: "💰", 
     lightColor: "bg-green-50 dark:bg-green-900/20",
-    subcategories: [
+    tags: [
       { name: "Loans & Debt", slug: "loans-debt", icon: "💳", description: "Loan calculators and debt management" },
       { name: "Mortgage & Real Estate", slug: "mortgage-real-estate", icon: "🏠", description: "Home buying and real estate tools" },
       { name: "Investments & Wealth", slug: "investments-wealth", icon: "📈", description: "Investment planning and wealth building" },
@@ -56,7 +56,7 @@ export const categories: Category[] = [
     slug: "network", 
     icon: "🌐", 
     lightColor: "bg-cyan-50 dark:bg-cyan-900/20",
-    subcategories: [
+    tags: [
       { name: "DNS & Domain", slug: "dns-domain", icon: "🌍", description: "DNS lookup and domain tools" },
       { name: "Network Diagnostics", slug: "network-diagnostics", icon: "🔍", description: "Network testing and diagnostics" },
       { name: "Browser & HTTP", slug: "browser-http", icon: "🌐", description: "Browser and HTTP analysis tools" },
@@ -69,7 +69,7 @@ export const categories: Category[] = [
     slug: "health", 
     icon: "❤️", 
     lightColor: "bg-red-50 dark:bg-red-900/20",
-    subcategories: [
+    tags: [
       { name: "Body & Fitness", slug: "body-fitness", icon: "🏃", description: "Body measurements and fitness calculators" },
       { name: "Diet & Nutrition", slug: "diet-nutrition", icon: "🥗", description: "Nutrition and diet planning tools" },
       { name: "Mental & Lifestyle", slug: "mental-lifestyle", icon: "😴", description: "Mental health and lifestyle tools" },
@@ -82,7 +82,7 @@ export const categories: Category[] = [
     slug: "chemistry", 
     icon: "🧪", 
     lightColor: "bg-purple-50 dark:bg-purple-900/20",
-    subcategories: [
+    tags: [
       { name: "General Chemistry", slug: "general-chemistry", icon: "⚛️", description: "Basic atomic and molecular calculations" },
       { name: "Stoichiometry", slug: "stoichiometry", icon: "🧪", description: "Chemical reaction calculations and mole conversions" },
       { name: "Mixtures & Solutions", slug: "mixtures-solutions", icon: "⚗️", description: "Solution chemistry and concentration calculations" },
@@ -100,7 +100,7 @@ export const categories: Category[] = [
     slug: "physics", 
     icon: "⚡", 
     lightColor: "bg-indigo-50 dark:bg-indigo-900/20",
-    subcategories: [
+    tags: [
       { name: "Kinematics", slug: "kinematics", icon: "⏱️", description: "Motion and movement calculations" },
       { name: "Dynamics", slug: "dynamics", icon: "➡️", description: "Forces and why things move" },
       { name: "Statics", slug: "statics", icon: "⚖️", description: "When things don't move" },
@@ -120,7 +120,7 @@ export const categories: Category[] = [
     slug: "converter", 
     icon: "🔄", 
     lightColor: "bg-purple-50 dark:bg-purple-900/20",
-    subcategories: [
+    tags: [
       { name: "Numerical & System", slug: "numerical-system", icon: "🔢", description: "Number system and mathematical converters" },
       { name: "Science & Physics", slug: "science-physics", icon: "⚡", description: "Scientific and physics unit converters" },
       { name: "Math & Geometry", slug: "math-geometry", icon: "📐", description: "Mathematical and geometric calculations" },
@@ -134,7 +134,7 @@ export const categories: Category[] = [
     slug: "text-tools", 
     icon: "📝", 
     lightColor: "bg-orange-50 dark:bg-orange-900/20",
-    subcategories: [
+    tags: [
       { name: "Text Processing", slug: "text-processing", icon: "📝", description: "Text manipulation and processing tools" },
       { name: "Formatting", slug: "formatting", icon: "🎨", description: "Text formatting and beautification" },
       { name: "Encryption & Security", slug: "encryption-security", icon: "🔐", description: "Text encryption and security tools" },
@@ -146,7 +146,7 @@ export const categories: Category[] = [
     slug: "data-tools", 
     icon: "📊", 
     lightColor: "bg-indigo-50 dark:bg-indigo-900/20",
-    subcategories: [
+    tags: [
       { name: "Data Conversion", slug: "data-conversion", icon: "🔄", description: "Data format conversion tools" },
       { name: "Data Analysis", slug: "data-analysis", icon: "📈", description: "Data analysis and visualization" },
       { name: "Data Generation", slug: "data-generation", icon: "⚡", description: "Random data and test data generators" },
@@ -158,7 +158,7 @@ export const categories: Category[] = [
     slug: "productivity-tools", 
     icon: "⚡", 
     lightColor: "bg-yellow-50 dark:bg-yellow-900/20",
-    subcategories: [
+    tags: [
       { name: "Time Management", slug: "time-management", icon: "⏰", description: "Time tracking and management tools" },
       { name: "Task Management", slug: "task-management", icon: "📋", description: "Task and project management tools" },
       { name: "Goal Tracking", slug: "goal-tracking", icon: "🎯", description: "Goal setting and progress tracking" },
@@ -170,7 +170,7 @@ export const categories: Category[] = [
     slug: "biology", 
     icon: "🧬", 
     lightColor: "bg-green-50 dark:bg-green-900/20",
-    subcategories: [
+    tags: [
       { name: "General Biology", slug: "general-biology", icon: "🧬", description: "Basic biological calculations and conversions" },
       { name: "Cell Biology", slug: "cell-biology", icon: "🔬", description: "Cellular processes and molecular biology" },
       { name: "Genetics", slug: "genetics", icon: "🧬", description: "Genetic calculations and inheritance patterns" },
@@ -187,7 +187,7 @@ export const categories: Category[] = [
     slug: "ecology", 
     icon: "🌿", 
     lightColor: "bg-emerald-50 dark:bg-emerald-900/20",
-    subcategories: [
+    tags: [
       { name: "Population Ecology", slug: "population-ecology", icon: "📈", description: "Population dynamics and growth models" },
       { name: "Ecosystem Ecology", slug: "ecosystem-ecology", icon: "🕸️", description: "Ecosystem structure and energy flow" },
       { name: "Environmental Ecology", slug: "environmental-ecology", icon: "🌍", description: "Environmental impacts and pollution" },
@@ -205,7 +205,7 @@ export const categories: Category[] = [
     slug: "construction", 
     icon: "🏗️", 
     lightColor: "bg-orange-50 dark:bg-orange-900/20",
-    subcategories: [
+    tags: [
       { name: "Area & Volume", slug: "area-volume", icon: "📐", description: "Area and volume calculations" },
       { name: "Concrete", slug: "concrete", icon: "🧱", description: "Concrete calculations and mix design" },
       { name: "Cost Estimation", slug: "cost-estimation", icon: "💰", description: "Construction cost estimation" },
@@ -226,8 +226,8 @@ export {
   getToolById, 
   getAllToolIds, 
   getToolsByCategory,
-  getToolsBySubcategory,
-  getSubcategoriesForCategory,
+  getToolsByTags,
+  getTagsForCategory,
   getToolCount,
   developmentTools,
   healthTools,

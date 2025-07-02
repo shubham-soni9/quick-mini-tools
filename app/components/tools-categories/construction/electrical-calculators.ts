@@ -7,7 +7,7 @@ export const electricalCalculators: Tool[] = [
     description: "Calculate electrical loads and circuit requirements.",
     icon: "⚡",
     category: "construction",
-    subcategory: "electrical-calculators"
+    tags: "electrical-calculators"
   },
   {
     id: "electrical-wire-calculator",
@@ -15,7 +15,7 @@ export const electricalCalculators: Tool[] = [
     description: "Calculate wire size and voltage drop for electrical circuits.",
     icon: "🔌",
     category: "construction",
-    subcategory: "electrical-calculators"
+    tags: "electrical-calculators"
   },
   {
     id: "outlet-calculator",
@@ -23,7 +23,7 @@ export const electricalCalculators: Tool[] = [
     description: "Calculate the number of electrical outlets needed.",
     icon: "🔌",
     category: "construction",
-    subcategory: "electrical-calculators"
+    tags: "electrical-calculators"
   },
   {
     id: "panel-board-calculator",
@@ -31,7 +31,7 @@ export const electricalCalculators: Tool[] = [
     description: "Calculate electrical panel board requirements.",
     icon: "⚡",
     category: "construction",
-    subcategory: "electrical-calculators"
+    tags: "electrical-calculators"
   },
   {
     id: "voltage-drop-calculator",
@@ -39,6 +39,6 @@ export const electricalCalculators: Tool[] = [
     description: "Calculate voltage drop in electrical circuits.",
     icon: "📉",
     category: "construction",
-    subcategory: "electrical-calculators"
+    tags: "electrical-calculators"
   }
 ]; 

@@ -7,7 +7,7 @@ export const flooringCalculators: Tool[] = [
     description: "Calculate the amount of carpet needed for your room.",
     icon: "🟫",
     category: "construction",
-    subcategory: "flooring-calculators"
+    tags: "flooring-calculators"
   },
   {
     id: "ceramic-tile-calculator",
@@ -15,7 +15,7 @@ export const flooringCalculators: Tool[] = [
     description: "Calculate the number of ceramic tiles needed for your project.",
     icon: "🧱",
     category: "construction",
-    subcategory: "flooring-calculators"
+    tags: "flooring-calculators"
   },
   {
     id: "flooring-calculator",
@@ -23,7 +23,7 @@ export const flooringCalculators: Tool[] = [
     description: "Calculate the amount of flooring material needed.",
     icon: "🏠",
     category: "construction",
-    subcategory: "flooring-calculators"
+    tags: "flooring-calculators"
   },
   {
     id: "hardwood-flooring-calculator",
@@ -31,7 +31,7 @@ export const flooringCalculators: Tool[] = [
     description: "Calculate the amount of hardwood flooring needed.",
     icon: "🪵",
     category: "construction",
-    subcategory: "flooring-calculators"
+    tags: "flooring-calculators"
   },
   {
     id: "laminate-flooring-calculator",
@@ -39,7 +39,7 @@ export const flooringCalculators: Tool[] = [
     description: "Calculate the amount of laminate flooring needed.",
     icon: "📦",
     category: "construction",
-    subcategory: "flooring-calculators"
+    tags: "flooring-calculators"
   },
   {
     id: "marble-tile-calculator",
@@ -47,7 +47,7 @@ export const flooringCalculators: Tool[] = [
     description: "Calculate the number of marble tiles needed for your project.",
     icon: "🗿",
     category: "construction",
-    subcategory: "flooring-calculators"
+    tags: "flooring-calculators"
   },
   {
     id: "mosaic-tile-calculator",
@@ -55,7 +55,7 @@ export const flooringCalculators: Tool[] = [
     description: "Calculate the number of mosaic tiles needed for your project.",
     icon: "🎨",
     category: "construction",
-    subcategory: "flooring-calculators"
+    tags: "flooring-calculators"
   },
   {
     id: "porcelain-tile-calculator",
@@ -63,7 +63,7 @@ export const flooringCalculators: Tool[] = [
     description: "Calculate the number of porcelain tiles needed for your project.",
     icon: "🏺",
     category: "construction",
-    subcategory: "flooring-calculators"
+    tags: "flooring-calculators"
   },
   {
     id: "stone-tile-calculator",
@@ -71,7 +71,7 @@ export const flooringCalculators: Tool[] = [
     description: "Calculate the number of stone tiles needed for your project.",
     icon: "🪨",
     category: "construction",
-    subcategory: "flooring-calculators"
+    tags: "flooring-calculators"
   },
   {
     id: "vinyl-flooring-calculator",
@@ -79,6 +79,6 @@ export const flooringCalculators: Tool[] = [
     description: "Calculate the amount of vinyl flooring needed.",
     icon: "🎯",
     category: "construction",
-    subcategory: "flooring-calculators"
+    tags: "flooring-calculators"
   }
 ]; 

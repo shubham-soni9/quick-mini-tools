@@ -7,7 +7,7 @@ export const hvacCalculators: Tool[] = [
     description: "Calculate air conditioning requirements and sizing.",
     icon: "❄️",
     category: "construction",
-    subcategory: "hvac-calculators"
+    tags: "hvac-calculators"
   },
   {
     id: "duct-calculator",
@@ -15,7 +15,7 @@ export const hvacCalculators: Tool[] = [
     description: "Calculate duct sizing and air flow requirements.",
     icon: "💨",
     category: "construction",
-    subcategory: "hvac-calculators"
+    tags: "hvac-calculators"
   },
   {
     id: "heating-calculator",
@@ -23,7 +23,7 @@ export const hvacCalculators: Tool[] = [
     description: "Calculate heating requirements and system sizing.",
     icon: "🔥",
     category: "construction",
-    subcategory: "hvac-calculators"
+    tags: "hvac-calculators"
   },
   {
     id: "hvac-load-calculator",
@@ -31,7 +31,7 @@ export const hvacCalculators: Tool[] = [
     description: "Calculate HVAC load requirements for buildings.",
     icon: "🏠",
     category: "construction",
-    subcategory: "hvac-calculators"
+    tags: "hvac-calculators"
   },
   {
     id: "ventilation-calculator",
@@ -39,6 +39,6 @@ export const hvacCalculators: Tool[] = [
     description: "Calculate ventilation requirements and air changes.",
     icon: "💨",
     category: "construction",
-    subcategory: "hvac-calculators"
+    tags: "hvac-calculators"
   }
 ]; 

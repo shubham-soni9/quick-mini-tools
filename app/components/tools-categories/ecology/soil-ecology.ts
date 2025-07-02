@@ -7,7 +7,7 @@ export const soilEcologyTools: Tool[] = [
     description: 'Calculate soil health indices and quality metrics',
     icon: '🌱',
     category: 'ecology',
-    subcategory: 'soil-ecology'
+    tags: 'soil-ecology'
   },
   {
     id: 'soil-organic-matter-calculator',
@@ -15,7 +15,7 @@ export const soilEcologyTools: Tool[] = [
     description: 'Calculate soil organic matter content and carbon storage',
     icon: '🍂',
     category: 'ecology',
-    subcategory: 'soil-ecology'
+    tags: 'soil-ecology'
   },
   {
     id: 'nutrient-cycling-calculator',
@@ -23,7 +23,7 @@ export const soilEcologyTools: Tool[] = [
     description: 'Calculate nutrient cycling rates and availability',
     icon: '🔄',
     category: 'ecology',
-    subcategory: 'soil-ecology'
+    tags: 'soil-ecology'
   },
   {
     id: 'soil-erosion-calculator',
@@ -31,7 +31,7 @@ export const soilEcologyTools: Tool[] = [
     description: 'Calculate soil erosion rates and sediment loss',
     icon: '🏔️',
     category: 'ecology',
-    subcategory: 'soil-ecology'
+    tags: 'soil-ecology'
   },
   {
     id: 'soil-compaction-calculator',
@@ -39,7 +39,7 @@ export const soilEcologyTools: Tool[] = [
     description: 'Calculate soil compaction and bulk density',
     icon: '🔨',
     category: 'ecology',
-    subcategory: 'soil-ecology'
+    tags: 'soil-ecology'
   },
   {
     id: 'soil-moisture-calculator',
@@ -47,7 +47,7 @@ export const soilEcologyTools: Tool[] = [
     description: 'Calculate soil moisture content and water holding capacity',
     icon: '💧',
     category: 'ecology',
-    subcategory: 'soil-ecology'
+    tags: 'soil-ecology'
   },
   {
     id: 'soil-ph-calculator',
@@ -55,7 +55,7 @@ export const soilEcologyTools: Tool[] = [
     description: 'Calculate soil pH and acidity levels',
     icon: '🧪',
     category: 'ecology',
-    subcategory: 'soil-ecology'
+    tags: 'soil-ecology'
   },
   {
     id: 'soil-microbial-activity-calculator',
@@ -63,7 +63,7 @@ export const soilEcologyTools: Tool[] = [
     description: 'Calculate soil microbial activity and respiration rates',
     icon: '🦠',
     category: 'ecology',
-    subcategory: 'soil-ecology'
+    tags: 'soil-ecology'
   },
   {
     id: 'soil-structure-calculator',
@@ -71,7 +71,7 @@ export const soilEcologyTools: Tool[] = [
     description: 'Calculate soil structure and aggregate stability',
     icon: '🧱',
     category: 'ecology',
-    subcategory: 'soil-ecology'
+    tags: 'soil-ecology'
   },
   {
     id: 'soil-degradation-calculator',
@@ -79,6 +79,6 @@ export const soilEcologyTools: Tool[] = [
     description: 'Calculate soil degradation rates and restoration potential',
     icon: '📉',
     category: 'ecology',
-    subcategory: 'soil-ecology'
+    tags: 'soil-ecology'
   }
 ]; 

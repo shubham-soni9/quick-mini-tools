@@ -7,7 +7,7 @@ export const costCalculators: Tool[] = [
     description: "Calculate total construction costs for your project.",
     icon: "💰",
     category: "construction",
-    subcategory: "cost-calculators"
+    tags: "cost-calculators"
   },
   {
     id: "labor-cost-calculator",
@@ -15,7 +15,7 @@ export const costCalculators: Tool[] = [
     description: "Calculate labor costs for construction projects.",
     icon: "👷",
     category: "construction",
-    subcategory: "cost-calculators"
+    tags: "cost-calculators"
   },
   {
     id: "material-cost-calculator",
@@ -23,7 +23,7 @@ export const costCalculators: Tool[] = [
     description: "Calculate material costs for construction projects.",
     icon: "🧱",
     category: "construction",
-    subcategory: "cost-calculators"
+    tags: "cost-calculators"
   },
   {
     id: "project-cost-calculator",
@@ -31,7 +31,7 @@ export const costCalculators: Tool[] = [
     description: "Calculate total project costs including overhead and profit.",
     icon: "📊",
     category: "construction",
-    subcategory: "cost-calculators"
+    tags: "cost-calculators"
   },
   {
     id: "square-footage-calculator",
@@ -39,6 +39,6 @@ export const costCalculators: Tool[] = [
     description: "Calculate square footage and cost per square foot.",
     icon: "📐",
     category: "construction",
-    subcategory: "cost-calculators"
+    tags: "cost-calculators"
   }
 ]; 

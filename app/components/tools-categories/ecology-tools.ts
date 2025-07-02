@@ -10,7 +10,7 @@ import { wasteEcologyTools } from './ecology/waste-ecology';
 import { waterEcologyTools } from './ecology/water-ecology';
 
 
-// Combine all ecology tools from different subcategories
+// Combine all ecology tools from different tags
 export const ecologyTools: Tool[] = [
   ...populationEcologyTools,
   ...ecosystemEcologyTools,

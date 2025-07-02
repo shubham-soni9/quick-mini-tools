@@ -7,7 +7,7 @@ export const energyEcologyTools: Tool[] = [
     description: 'Calculate energy efficiency and conservation metrics',
     icon: '⚡',
     category: 'ecology',
-    subcategory: 'energy-ecology'
+    tags: 'energy-ecology'
   },
   {
     id: 'renewable-energy-potential-calculator',
@@ -15,7 +15,7 @@ export const energyEcologyTools: Tool[] = [
     description: 'Calculate renewable energy potential and capacity',
     icon: '🌞',
     category: 'ecology',
-    subcategory: 'energy-ecology'
+    tags: 'energy-ecology'
   },
   {
     id: 'energy-footprint-calculator',
@@ -23,7 +23,7 @@ export const energyEcologyTools: Tool[] = [
     description: 'Calculate energy footprint and consumption patterns',
     icon: '👣',
     category: 'ecology',
-    subcategory: 'energy-ecology'
+    tags: 'energy-ecology'
   },
   {
     id: 'bioenergy-calculator',
@@ -31,7 +31,7 @@ export const energyEcologyTools: Tool[] = [
     description: 'Calculate bioenergy potential and biomass conversion',
     icon: '🌿',
     category: 'ecology',
-    subcategory: 'energy-ecology'
+    tags: 'energy-ecology'
   },
   {
     id: 'energy-storage-calculator',
@@ -39,7 +39,7 @@ export const energyEcologyTools: Tool[] = [
     description: 'Calculate energy storage capacity and efficiency',
     icon: '🔋',
     category: 'ecology',
-    subcategory: 'energy-ecology'
+    tags: 'energy-ecology'
   },
   {
     id: 'energy-transport-calculator',
@@ -47,7 +47,7 @@ export const energyEcologyTools: Tool[] = [
     description: 'Calculate energy transport efficiency and losses',
     icon: '🚚',
     category: 'ecology',
-    subcategory: 'energy-ecology'
+    tags: 'energy-ecology'
   },
   {
     id: 'energy-demand-calculator',
@@ -55,7 +55,7 @@ export const energyEcologyTools: Tool[] = [
     description: 'Calculate energy demand and consumption patterns',
     icon: '📊',
     category: 'ecology',
-    subcategory: 'energy-ecology'
+    tags: 'energy-ecology'
   },
   {
     id: 'energy-balance-calculator',
@@ -63,7 +63,7 @@ export const energyEcologyTools: Tool[] = [
     description: 'Calculate energy balance and net energy analysis',
     icon: '⚖️',
     category: 'ecology',
-    subcategory: 'energy-ecology'
+    tags: 'energy-ecology'
   },
   {
     id: 'energy-return-calculator',
@@ -71,7 +71,7 @@ export const energyEcologyTools: Tool[] = [
     description: 'Calculate energy return on investment (EROI)',
     icon: '📈',
     category: 'ecology',
-    subcategory: 'energy-ecology'
+    tags: 'energy-ecology'
   },
   {
     id: 'energy-transition-calculator',
@@ -79,6 +79,6 @@ export const energyEcologyTools: Tool[] = [
     description: 'Calculate energy transition scenarios and pathways',
     icon: '🔄',
     category: 'ecology',
-    subcategory: 'energy-ecology'
+    tags: 'energy-ecology'
   }
 ]; 

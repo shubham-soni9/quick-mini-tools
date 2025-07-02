@@ -7,7 +7,7 @@ export const concreteCalculators: Tool[] = [
     description: "Calculate the amount of concrete needed for your project.",
     icon: "🏗️",
     category: "construction",
-    subcategory: "concrete-calculators"
+    tags: "concrete-calculators"
   },
   {
     id: "concrete-block-calculator",
@@ -15,7 +15,7 @@ export const concreteCalculators: Tool[] = [
     description: "Find the number of concrete blocks needed for your wall.",
     icon: "🧱",
     category: "construction",
-    subcategory: "concrete-calculators"
+    tags: "concrete-calculators"
   },
   {
     id: "concrete-column-calculator",
@@ -23,7 +23,7 @@ export const concreteCalculators: Tool[] = [
     description: "Calculate the volume and weight of concrete columns.",
     icon: "🏛️",
     category: "construction",
-    subcategory: "concrete-calculators"
+    tags: "concrete-calculators"
   },
   {
     id: "concrete-footing-calculator",
@@ -31,7 +31,7 @@ export const concreteCalculators: Tool[] = [
     description: "Calculate the amount of concrete needed for footings.",
     icon: "🏠",
     category: "construction",
-    subcategory: "concrete-calculators"
+    tags: "concrete-calculators"
   },
   {
     id: "concrete-pier-calculator",
@@ -39,7 +39,7 @@ export const concreteCalculators: Tool[] = [
     description: "Calculate the volume and weight of concrete piers.",
     icon: "🌉",
     category: "construction",
-    subcategory: "concrete-calculators"
+    tags: "concrete-calculators"
   },
   {
     id: "concrete-slab-calculator",
@@ -47,7 +47,7 @@ export const concreteCalculators: Tool[] = [
     description: "Calculate the amount of concrete needed for slabs.",
     icon: "🏢",
     category: "construction",
-    subcategory: "concrete-calculators"
+    tags: "concrete-calculators"
   },
   {
     id: "concrete-stairs-calculator",
@@ -55,7 +55,7 @@ export const concreteCalculators: Tool[] = [
     description: "Calculate the amount of concrete needed for stairs.",
     icon: "🪜",
     category: "construction",
-    subcategory: "concrete-calculators"
+    tags: "concrete-calculators"
   },
   {
     id: "concrete-wall-calculator",
@@ -63,7 +63,7 @@ export const concreteCalculators: Tool[] = [
     description: "Calculate the amount of concrete needed for walls.",
     icon: "🧱",
     category: "construction",
-    subcategory: "concrete-calculators"
+    tags: "concrete-calculators"
   },
   {
     id: "ready-mix-concrete-calculator",
@@ -71,6 +71,6 @@ export const concreteCalculators: Tool[] = [
     description: "Calculate the number of ready mix concrete trucks needed.",
     icon: "🚛",
     category: "construction",
-    subcategory: "concrete-calculators"
+    tags: "concrete-calculators"
   }
 ]; 

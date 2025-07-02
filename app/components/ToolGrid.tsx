@@ -2,12 +2,12 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { categories, tools, Category, Subcategory } from "./constants";
+import { categories, tools, Category, Tag } from "./constants";
 
 export default function ToolsSection() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
-  const [activeSubcategory, setActiveSubcategory] = useState<string>("all");
-  const [showSubcategories, setShowSubcategories] = useState<boolean>(false);
+  const [activeTag, setActiveTag] = useState<string>("all");
+  const [showTags, setShowTags] = useState<boolean>(false);
 
   // Listen for hash changes and set category from URL
   useEffect(() => {
@@ -16,20 +16,20 @@ export default function ToolsSection() {
         const hash = window.location.hash;
         if (hash.startsWith('#tools')) {
           const categoryMatch = hash.match(/category=([\w-]+)/);
-          const subcategoryMatch = hash.match(/subcategory=([\w-]+)/);
+          const tagMatch = hash.match(/tag=([\w-]+)/);
           
           if (categoryMatch && categoryMatch[1]) {
             setActiveCategory(categoryMatch[1]);
-            setShowSubcategories(true);
+            setShowTags(true);
           } else {
             setActiveCategory('all');
-            setShowSubcategories(false);
+            setShowTags(false);
           }
           
-          if (subcategoryMatch && subcategoryMatch[1]) {
-            setActiveSubcategory(subcategoryMatch[1]);
+          if (tagMatch && tagMatch[1]) {
+            setActiveTag(tagMatch[1]);
           } else {
-            setActiveSubcategory('all');
+            setActiveTag('all');
           }
         }
       }
@@ -40,15 +40,15 @@ export default function ToolsSection() {
   }, []);
 
   // Calculate tool counts for each category
-  const getToolCount = (categorySlug: string, subcategorySlug?: string) => {
+  const getToolCount = (categorySlug: string, tagSlug?: string) => {
     if (categorySlug === "all") {
       return tools.filter(tool => tool.ready !== false).length;
     }
     
-    if (subcategorySlug && subcategorySlug !== "all") {
+    if (tagSlug && tagSlug !== "all") {
       return tools.filter(tool => 
         tool.category === categorySlug && 
-        tool.subcategory === subcategorySlug && 
+        tool.tags === tagSlug && 
         tool.ready !== false
       ).length;
     }
@@ -62,22 +62,22 @@ export default function ToolsSection() {
   // Get current category object
   const currentCategory = categories.find(cat => cat.slug === activeCategory);
 
-  // Filter tools based on active category and subcategory
+  // Filter tools based on active category and tag
   const filteredTools = tools
     .filter(tool => {
       if (activeCategory === "all") return tool.ready !== false;
-      if (activeSubcategory === "all") {
+      if (activeTag === "all") {
         return tool.category === activeCategory && tool.ready !== false;
       }
       return tool.category === activeCategory && 
-             tool.subcategory === activeSubcategory && 
+             tool.tags === activeTag && 
              tool.ready !== false;
     });
 
   const handleCategoryClick = (categorySlug: string) => {
     setActiveCategory(categorySlug);
-    setActiveSubcategory("all");
-    setShowSubcategories(categorySlug !== "all");
+    setActiveTag("all");
+    setShowTags(categorySlug !== "all");
     
     // Update URL hash
     if (categorySlug === "all") {
@@ -87,14 +87,14 @@ export default function ToolsSection() {
     }
   };
 
-  const handleSubcategoryClick = (subcategorySlug: string) => {
-    setActiveSubcategory(subcategorySlug);
+  const handleTagClick = (tagSlug: string) => {
+    setActiveTag(tagSlug);
     
     // Update URL hash
-    if (subcategorySlug === "all") {
+    if (tagSlug === "all") {
       window.location.hash = `#tools?category=${activeCategory}`;
     } else {
-      window.location.hash = `#tools?category=${activeCategory}&subcategory=${subcategorySlug}`;
+      window.location.hash = `#tools?category=${activeCategory}&tag=${tagSlug}`;
     }
   };
 
@@ -155,23 +155,23 @@ export default function ToolsSection() {
             </div>
           </div>
 
-          {/* Subcategories - Professional Design */}
-          {showSubcategories && currentCategory?.subcategories && (
+          {/* Tags - Professional Design */}
+          {showTags && currentCategory?.tags && (
             <div className="mb-4">
               <div className="flex items-center gap-2 mb-3">
                 <div className="w-1 h-4 bg-primary rounded-full"></div>
                 <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
-                  {currentCategory.name} Categories
+                  {currentCategory.name} Tags
                 </h3>
               </div>
               
               <div className="flex flex-wrap gap-1.5">
                 <button
-                  onClick={() => handleSubcategoryClick("all")}
+                  onClick={() => handleTagClick("all")}
                   className={`
                     group px-2.5 py-1.5 rounded-md border transition-all duration-150 
                     hover:shadow-sm
-                    ${activeSubcategory === "all"
+                    ${activeTag === "all"
                       ? 'border-primary bg-primary/10 text-primary border-primary' 
                       : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-primary/50'
                     }
@@ -182,7 +182,7 @@ export default function ToolsSection() {
                       All {currentCategory.name}
                     </span>
                     <span className={`text-xs px-1.5 py-0.5 rounded-full ${
-                      activeSubcategory === "all"
+                      activeTag === "all"
                         ? 'bg-primary text-primary-content'
                         : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
                     }`}>
@@ -191,14 +191,14 @@ export default function ToolsSection() {
                   </div>
                 </button>
                 
-                {currentCategory.subcategories.map((subcat) => {
-                  const toolCount = getToolCount(currentCategory.slug, subcat.slug);
-                  const isActive = activeSubcategory === subcat.slug;
+                {currentCategory.tags.map((tag) => {
+                  const toolCount = getToolCount(currentCategory.slug, tag.slug);
+                  const isActive = activeTag === tag.slug;
                   
                   return (
                     <button
-                      key={subcat.slug}
-                      onClick={() => handleSubcategoryClick(subcat.slug)}
+                      key={tag.slug}
+                      onClick={() => handleTagClick(tag.slug)}
                       className={`
                         group px-2.5 py-1.5 rounded-md border transition-all duration-150 
                         hover:shadow-sm
@@ -209,13 +209,13 @@ export default function ToolsSection() {
                       `}
                     >
                       <div className="flex items-center gap-1.5">
-                        {subcat.icon && (
+                        {tag.icon && (
                           <span className="text-xs">
-                            {subcat.icon}
+                            {tag.icon}
                           </span>
                         )}
                         <span className="text-xs font-medium">
-                          {subcat.name}
+                          {tag.name}
                         </span>
                         <span className={`text-xs px-1.5 py-0.5 rounded-full ${
                           isActive
@@ -300,11 +300,11 @@ export default function ToolsSection() {
                           <span className="text-xs text-gray-500 dark:text-gray-400">
                             {category.name}
                           </span>
-                          {tool.subcategory && (
+                          {tool.tags && (
                             <>
                               <span className="text-gray-300 dark:text-gray-600 text-xs">•</span>
                               <span className="text-xs text-gray-500 dark:text-gray-400">
-                                {currentCategory?.subcategories?.find(s => s.slug === tool.subcategory)?.name || tool.subcategory}
+                                {currentCategory?.tags?.find(t => t.slug === tool.tags)?.name || tool.tags}
                               </span>
                             </>
                           )}
@@ -330,8 +330,8 @@ export default function ToolsSection() {
               No tools found
             </h3>
             <p className="text-sm text-base-content/70 max-w-md mx-auto mb-4">
-              {activeSubcategory !== "all" 
-                ? `No available tools in ${currentCategory?.subcategories?.find(s => s.slug === activeSubcategory)?.name || activeSubcategory}.`
+              {activeTag !== "all" 
+                ? `No available tools in ${currentCategory?.tags?.find(t => t.slug === activeTag)?.name || activeTag}.`
                 : "No available tools in this category."
               }
             </p>

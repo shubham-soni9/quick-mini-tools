@@ -11,7 +11,7 @@ import { landscapingCalculators } from './construction/landscaping-calculators';
 import { costCalculators } from './construction/cost-calculators';
 import { otherCalculators } from './construction/other-calculators';
 
-// Combine all construction tools from different subcategories
+// Combine all construction tools from different tags
 export const constructionTools: Tool[] = [
   ...areaVolumeCalculators,
   ...concreteCalculators,

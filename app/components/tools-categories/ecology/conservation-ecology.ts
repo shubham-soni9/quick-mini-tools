@@ -7,7 +7,7 @@ export const conservationEcologyTools: Tool[] = [
     description: 'Calculate minimum viable population sizes for species conservation',
     icon: '🦁',
     category: 'ecology',
-    subcategory: 'conservation-ecology'
+    tags: 'conservation-ecology'
   },
   {
     id: 'protected-area-calculator',
@@ -15,7 +15,7 @@ export const conservationEcologyTools: Tool[] = [
     description: 'Calculate optimal protected area sizes and configurations',
     icon: '🏞️',
     category: 'ecology',
-    subcategory: 'conservation-ecology'
+    tags: 'conservation-ecology'
   },
   {
     id: 'corridor-design-calculator',
@@ -23,7 +23,7 @@ export const conservationEcologyTools: Tool[] = [
     description: 'Design wildlife corridors and connectivity networks',
     icon: '🛤️',
     category: 'ecology',
-    subcategory: 'conservation-ecology'
+    tags: 'conservation-ecology'
   },
   {
     id: 'extinction-risk-calculator',
@@ -31,7 +31,7 @@ export const conservationEcologyTools: Tool[] = [
     description: 'Calculate extinction risk and population viability analysis',
     icon: '⚠️',
     category: 'ecology',
-    subcategory: 'conservation-ecology'
+    tags: 'conservation-ecology'
   },
   {
     id: 'habitat-suitability-calculator',
@@ -39,7 +39,7 @@ export const conservationEcologyTools: Tool[] = [
     description: 'Calculate habitat suitability and quality indices',
     icon: '🏠',
     category: 'ecology',
-    subcategory: 'conservation-ecology'
+    tags: 'conservation-ecology'
   },
   {
     id: 'conservation-priority-calculator',
@@ -47,7 +47,7 @@ export const conservationEcologyTools: Tool[] = [
     description: 'Prioritize species and habitats for conservation efforts',
     icon: '🎯',
     category: 'ecology',
-    subcategory: 'conservation-ecology'
+    tags: 'conservation-ecology'
   },
   {
     id: 'restoration-success-calculator',
@@ -55,7 +55,7 @@ export const conservationEcologyTools: Tool[] = [
     description: 'Calculate ecological restoration success metrics',
     icon: '🌱',
     category: 'ecology',
-    subcategory: 'conservation-ecology'
+    tags: 'conservation-ecology'
   },
   {
     id: 'invasive-species-impact-calculator',
@@ -63,7 +63,7 @@ export const conservationEcologyTools: Tool[] = [
     description: 'Calculate impacts of invasive species on native ecosystems',
     icon: '🚫',
     category: 'ecology',
-    subcategory: 'conservation-ecology'
+    tags: 'conservation-ecology'
   },
   {
     id: 'conservation-genetics-calculator',
@@ -71,7 +71,7 @@ export const conservationEcologyTools: Tool[] = [
     description: 'Calculate genetic diversity and inbreeding coefficients',
     icon: '🧬',
     category: 'ecology',
-    subcategory: 'conservation-ecology'
+    tags: 'conservation-ecology'
   },
   {
     id: 'ecosystem-restoration-calculator',
@@ -79,6 +79,6 @@ export const conservationEcologyTools: Tool[] = [
     description: 'Calculate ecosystem restoration costs and benefits',
     icon: '🔄',
     category: 'ecology',
-    subcategory: 'conservation-ecology'
+    tags: 'conservation-ecology'
   }
 ]; 

@@ -103,10 +103,10 @@ export default async function CalculatorToolPage({ params }: PageProps) {
         <div className="flex items-center justify-center space-x-2 text-sm text-base-content/50">
           <span>Category:</span>
           <span className="badge badge-outline">{toolData.category}</span>
-          {toolData.subcategory && (
+          {toolData.tags && (
             <>
               <span>•</span>
-              <span className="badge badge-outline">{toolData.subcategory}</span>
+              <span className="badge badge-outline">{toolData.tags}</span>
             </>
           )}
         </div>

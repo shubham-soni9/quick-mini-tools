@@ -43,10 +43,10 @@ export default function CalculatorsPage() {
                   <h2 className="card-title text-xl font-bold text-base-content">
                     {category.name}
                   </h2>
-                  {category.subcategories && (
-                    <p className="text-sm text-base-content/60">
-                      {category.subcategories.length} subcategories
-                    </p>
+                  {category.tags && (
+                    <div className="text-sm text-gray-600 dark:text-gray-400">
+                      {category.tags.length} categories
+                    </div>
                   )}
                 </div>
               </div>

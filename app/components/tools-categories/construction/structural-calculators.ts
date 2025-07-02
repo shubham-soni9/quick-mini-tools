@@ -7,7 +7,7 @@ export const structuralCalculators: Tool[] = [
     description: "Calculate beam loads, reactions, and deflections.",
     icon: "🏗️",
     category: "construction",
-    subcategory: "structural-calculators"
+    tags: "structural-calculators"
   },
   {
     id: "column-calculator",
@@ -15,7 +15,7 @@ export const structuralCalculators: Tool[] = [
     description: "Calculate column loads and buckling capacity.",
     icon: "🏛️",
     category: "construction",
-    subcategory: "structural-calculators"
+    tags: "structural-calculators"
   },
   {
     id: "foundation-calculator",
@@ -23,7 +23,7 @@ export const structuralCalculators: Tool[] = [
     description: "Calculate foundation loads and bearing capacity.",
     icon: "🏠",
     category: "construction",
-    subcategory: "structural-calculators"
+    tags: "structural-calculators"
   },
   {
     id: "joist-calculator",
@@ -31,7 +31,7 @@ export const structuralCalculators: Tool[] = [
     description: "Calculate joist spacing and load capacity.",
     icon: "🪜",
     category: "construction",
-    subcategory: "structural-calculators"
+    tags: "structural-calculators"
   },
   {
     id: "load-calculator",
@@ -39,7 +39,7 @@ export const structuralCalculators: Tool[] = [
     description: "Calculate structural loads and forces.",
     icon: "⚖️",
     category: "construction",
-    subcategory: "structural-calculators"
+    tags: "structural-calculators"
   },
   {
     id: "retaining-wall-calculator",
@@ -47,7 +47,7 @@ export const structuralCalculators: Tool[] = [
     description: "Calculate retaining wall stability and loads.",
     icon: "🧱",
     category: "construction",
-    subcategory: "structural-calculators"
+    tags: "structural-calculators"
   },
   {
     id: "steel-beam-calculator",
@@ -55,7 +55,7 @@ export const structuralCalculators: Tool[] = [
     description: "Calculate steel beam properties and capacity.",
     icon: "🏭",
     category: "construction",
-    subcategory: "structural-calculators"
+    tags: "structural-calculators"
   },
   {
     id: "truss-calculator",
@@ -63,7 +63,7 @@ export const structuralCalculators: Tool[] = [
     description: "Calculate truss loads and member forces.",
     icon: "🏗️",
     category: "construction",
-    subcategory: "structural-calculators"
+    tags: "structural-calculators"
   },
   {
     id: "wall-calculator",
@@ -71,6 +71,6 @@ export const structuralCalculators: Tool[] = [
     description: "Calculate wall loads and structural requirements.",
     icon: "🧱",
     category: "construction",
-    subcategory: "structural-calculators"
+    tags: "structural-calculators"
   }
 ]; 

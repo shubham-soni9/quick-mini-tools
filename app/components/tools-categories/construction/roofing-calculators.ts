@@ -7,7 +7,7 @@ export const roofingCalculators: Tool[] = [
     description: "Calculate the number of asphalt shingles needed for your roof.",
     icon: "🏠",
     category: "construction",
-    subcategory: "roofing-calculators"
+    tags: "roofing-calculators"
   },
   {
     id: "metal-roofing-calculator",
@@ -15,7 +15,7 @@ export const roofingCalculators: Tool[] = [
     description: "Calculate the amount of metal roofing material needed.",
     icon: "🏭",
     category: "construction",
-    subcategory: "roofing-calculators"
+    tags: "roofing-calculators"
   },
   {
     id: "roof-pitch-calculator",
@@ -23,7 +23,7 @@ export const roofingCalculators: Tool[] = [
     description: "Calculate the pitch, angle, and slope of your roof.",
     icon: "📐",
     category: "construction",
-    subcategory: "roofing-calculators"
+    tags: "roofing-calculators"
   },
   {
     id: "roofing-calculator",
@@ -31,7 +31,7 @@ export const roofingCalculators: Tool[] = [
     description: "Calculate the amount of roofing material needed for your project.",
     icon: "🏠",
     category: "construction",
-    subcategory: "roofing-calculators"
+    tags: "roofing-calculators"
   },
   {
     id: "shingle-calculator",
@@ -39,7 +39,7 @@ export const roofingCalculators: Tool[] = [
     description: "Calculate the number of shingles needed for your roof.",
     icon: "🏠",
     category: "construction",
-    subcategory: "roofing-calculators"
+    tags: "roofing-calculators"
   },
   {
     id: "slate-roofing-calculator",
@@ -47,7 +47,7 @@ export const roofingCalculators: Tool[] = [
     description: "Calculate the amount of slate roofing material needed.",
     icon: "🪨",
     category: "construction",
-    subcategory: "roofing-calculators"
+    tags: "roofing-calculators"
   },
   {
     id: "tile-roofing-calculator",
@@ -55,6 +55,6 @@ export const roofingCalculators: Tool[] = [
     description: "Calculate the number of roof tiles needed for your project.",
     icon: "🏺",
     category: "construction",
-    subcategory: "roofing-calculators"
+    tags: "roofing-calculators"
   }
 ]; 
