@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { getToolById } from '../tools-categories';
-import { periodicTable, getElementData } from "@/helper/chemistryData";
+import { getToolById } from '@/app/components/tools-categories';
+import { periodicTable, getElementData, COMMON_COMPOUNDS, parseFormula, calculateMolarMass } from "@/helper/chemistryData";
 import {
   BarChart,
   Bar,
@@ -145,18 +145,18 @@ export default function ChemicalNameCalculator() {
   };
 
   const generateCommonName = (systematicName: string, type: string): string => {
-    const commonCompound = chemistryData.COMMON_COMPOUNDS[chemicalInput as keyof typeof chemistryData.COMMON_COMPOUNDS];
+    const commonCompound = COMMON_COMPOUNDS[chemicalInput as keyof typeof COMMON_COMPOUNDS];
     return commonCompound?.name || systematicName;
   };
 
   const calculateChemicalName = () => {
     if (!chemicalInput.trim()) return;
 
-    const parsedElements = chemistryData.parseFormula(chemicalInput);
+    const parsedElements = parseFormula(chemicalInput);
     if (parsedElements.length === 0) return;
 
     const elements: ElementInfo[] = parsedElements.map(el => {
-      const elementData = chemistryData.periodicTable[el.symbol];
+      const elementData = periodicTable[el.symbol];
       return {
         symbol: el.symbol,
         count: el.count,
@@ -168,7 +168,7 @@ export default function ChemicalNameCalculator() {
     const type = determineCompoundType(elements);
     const systematicName = generateSystematicName(elements, type);
     const commonName = generateCommonName(systematicName, type);
-    const molarMass = chemistryData.calculateMolarMass(chemicalInput);
+    const molarMass = calculateMolarMass(chemicalInput);
     const totalCharge = elements.reduce((sum, el) => sum + (el.charge * el.count), 0);
 
     const explanation = `Formula ${chemicalInput} contains: ${elements.map(el => 
@@ -230,7 +230,7 @@ ${result.explanation}`;
   const elementCompositionData = result?.elements.map(element => ({
     element: element.symbol,
     count: element.count,
-    mass: (chemistryData.periodicTable[element.symbol]?.mass || 0) * element.count
+    mass: (periodicTable[element.symbol]?.mass || 0) * element.count
   })) || [];
 
   const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884D8', '#82CA9D'];

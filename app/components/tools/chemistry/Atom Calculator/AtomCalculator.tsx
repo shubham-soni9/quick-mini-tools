@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { getToolById } from "@/app/components/tools-categories";
-import chemistryData, { periodicTable, getElementData } from "@/app/components/tools/helper/chemistryData";
+import { periodicTable, getElementData } from "@/app/components/tools/helper/chemistryData";
 import {
   BarChart,
   Bar,

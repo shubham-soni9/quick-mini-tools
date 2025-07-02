@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { getToolById } from "@/app/components/tools-categories";
-import chemistryData from "@/app/components/tools/helper/chemistryData";
+import { getElementData } from "@/app/components/tools/helper/chemistryData";
 import {
   BarChart,
   Bar,
@@ -42,8 +42,8 @@ export default function ElectronegativityCalculator() {
 
   // Calculate electronegativity difference and bond type
   const calculateElectronegativity = () => {
-    const element1Data = chemistryData.getElementData(enData.element1);
-    const element2Data = chemistryData.getElementData(enData.element2);
+    const element1Data = getElementData(enData.element1);
+    const element2Data = getElementData(enData.element2);
     
     if (!element1Data || !element2Data) return;
 
