@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { getToolById } from "../constants";
+import { Tool } from "@/app/components/constants";
+import { getToolById } from "@/app/components/tools-categories";
+import chemistryData from "@/app/components/tools/helper/chemistryData";
 
 interface BufferCapacityData {
   acidMoles: number;

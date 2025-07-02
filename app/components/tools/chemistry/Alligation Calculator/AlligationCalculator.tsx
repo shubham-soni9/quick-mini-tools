@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { getToolById } from "../constants";
+import { Tool } from "@/app/components/constants";
 
 interface AlligationData {
   concentration1: number;
@@ -122,7 +122,7 @@ Ratio 2: ${alligationData.ratio2.toFixed(2)}`;
     { component: 'Final Mix', volume: alligationData.totalVolume, concentration: alligationData.targetConcentration }
   ] : [];
 
-  const tool = getToolById("alligation-calculator");
+  const tool = Tool.find(t => t.id === "alligation-calculator");
 
   return (
     <div className="container mx-auto p-4 max-w-4xl">

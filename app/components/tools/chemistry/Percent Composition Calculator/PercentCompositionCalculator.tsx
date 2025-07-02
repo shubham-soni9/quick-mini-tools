@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from 'react';
-import { getToolById } from '../tools-categories';
-import { periodicTable, getElementData, calculateMolarMass, parseFormula } from './chemistryData';
+import { getToolById } from "@/app/components/tools-categories";
+import { periodicTable, getElementData, calculateMolarMass, parseFormula } from "@/app/components/tools/helper/chemistryData";
 import {
   BarChart,
   Bar,

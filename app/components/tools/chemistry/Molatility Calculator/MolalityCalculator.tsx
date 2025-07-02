@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import { getToolById } from '../tools-categories';
+import { getToolById } from "@/app/components/tools-categories";
 import {
   BarChart,
   Bar,
