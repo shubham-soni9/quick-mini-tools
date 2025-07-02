@@ -63,9 +63,6 @@ export default function ToolsSection() {
                 <Link href="/calculators" className="btn btn-primary btn-lg">
                   Browse All Calculators
                 </Link>
-                <p className="text-xs text-base-content/60 text-center lg:text-right max-w-xs">
-                  Free, accurate, and easy-to-use calculators for professionals, students, and everyday users
-                </p>
               </div>
             </div>
           </div>
@@ -127,9 +124,6 @@ export default function ToolsSection() {
                 <Link href="/converters" className="btn btn-success btn-lg">
                   Browse All Converters
                 </Link>
-                <p className="text-xs text-base-content/60 text-center lg:text-right max-w-xs">
-                  Instant conversions with live rates and precise calculations for global use
-                </p>
               </div>
             </div>
           </div>
@@ -191,9 +185,6 @@ export default function ToolsSection() {
                 <Link href="/generators" className="btn btn-secondary btn-lg">
                   Browse All Generators
               </Link>
-                <p className="text-xs text-base-content/60 text-center lg:text-right max-w-xs">
-                  Professional-grade generators with customizable options and secure outputs
-                </p>
               </div>
             </div>
           </div>
