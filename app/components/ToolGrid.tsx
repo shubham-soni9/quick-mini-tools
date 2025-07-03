@@ -44,25 +44,25 @@ function CollectionCard({
   statColor
 }: CollectionCardProps) {
   return (
-    <div className="mb-6">
-      <div className={`bg-gradient-to-r ${gradientFrom} ${gradientTo} rounded-xl p-6 border ${borderColor}`}>
-        <div className="flex items-start space-x-3">
-          <div className="text-4xl">{icon}</div>
+    <div className="mb-4 sm:mb-6">
+      <div className={`bg-gradient-to-r ${gradientFrom} ${gradientTo} rounded-lg sm:rounded-xl p-4 sm:p-6 border ${borderColor}`}>
+        <div className="flex items-start space-x-2 sm:space-x-3">
+          <div className="text-3xl sm:text-4xl">{icon}</div>
           <div className="flex-1">
             <div className="flex items-start justify-between mb-2">
-              <h3 className="text-xl font-bold text-base-content">
+              <h3 className="text-lg sm:text-xl font-bold text-base-content">
                 {title}
               </h3>
-              <Link href={linkHref} className={`btn ${linkButtonClass} btn-sm`}>
+              <Link href={linkHref} className={`btn ${linkButtonClass} btn-xs sm:btn-sm`}>
                 {linkText}
               </Link>
             </div>
-            <p className="text-base-content/70 mb-3 text-base">
+            <p className="text-base-content/70 mb-2 sm:mb-3 text-sm sm:text-base">
               {description}
             </p>
             
-            {/* Feature highlights */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+            {/* Feature highlights - hidden on small devices */}
+            <div className="hidden sm:grid grid-cols-1 lg:grid-cols-2 gap-3 mb-4">
               {features.map((feature, index) => (
                 <div key={index} className="flex items-center space-x-2">
                   <div className={`w-1.5 h-1.5 ${dotColor} rounded-full`}></div>
@@ -72,7 +72,7 @@ function CollectionCard({
             </div>
             
             {/* Stats */}
-            <div className="flex flex-wrap gap-4 text-xs">
+            <div className="flex flex-wrap gap-2 sm:gap-4 text-xs">
               {stats.map((stat, index) => (
                 <div key={index} className="flex items-center space-x-1">
                   <span className={`font-semibold ${statColor}`}>{stat.value}</span>
