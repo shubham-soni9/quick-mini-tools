@@ -98,7 +98,7 @@ export default function CategoryPage({
                 </div>
                 
                 {/* Tools Grid for Desktop/Laptop */}
-                <div className="hidden lg:grid lg:grid-cols-2 lg:gap-4 lg:ml-8">
+                <div className="hidden lg:grid lg:grid-cols-2 2xl:grid-cols-3 lg:gap-4 lg:ml-8">
                   {subcategoryTools.map((tool, index) => (
                     <Link 
                       key={tool.id}
