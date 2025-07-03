@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { categories, getToolsByCategory, getSubcategoriesForCategory, getToolsByCategoryAndSubcategory } from '@/app/components/constants';
+import { toTitleCase } from '@/lib/utils';
 
 interface CategoryPageProps {
   categorySlug: string;
@@ -70,7 +71,7 @@ export default function CategoryPage({
                 <div className="flex items-center space-x-3 mb-4">
                   {subcategoryData?.icon && <span className="text-2xl">{subcategoryData.icon}</span>}
                   <h3 className="text-xl font-semibold text-base-content">
-                    {subcategoryData?.name || subcategory}
+                    {subcategoryData?.name || toTitleCase(subcategory)}
                   </h3>
                   <span className="text-sm text-base-content/50 font-medium">
                     ({subcategoryTools.length} tools)
