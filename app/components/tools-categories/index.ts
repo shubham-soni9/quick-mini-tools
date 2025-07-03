@@ -1,5 +1,5 @@
 import { Tool } from '../constants';
-import { developmentTools } from './development-tools';
+import { developmentTools } from '../../development/components/development-tools';
 import { healthTools } from './health-tools';
 import { converterTools } from './converter-tools';
 import { networkTools } from './network-tools';
@@ -7,8 +7,8 @@ import { financeTools } from './finance-tools';
 import { textTools } from './text-tools';
 import { chemistryTools } from './chemistry-tools';
 import { physicsTools } from './physics-tools';
-import { biologyTools } from './biology-tools';
-import { constructionTools } from './construction-tools';
+import { biologyTools } from '../../biology/components/biology-tools';
+import { constructionTools } from '../../construction/components/construction-tools';
 import { ecologyTools } from './ecology-tools';
 
 // Combine all tools from different categories

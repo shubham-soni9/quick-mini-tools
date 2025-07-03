@@ -1,4 +1,4 @@
-import { Tool } from '../constants';
+import { Tool } from '../../components/constants';
 
 export const biologyTools: Tool[] = [
   // Biology Tools - Bio Laboratory Calculators 🔬
