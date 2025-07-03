@@ -56,35 +56,33 @@ export const getToolsByCategory = (category: string): Tool[] => {
   return tools.filter(tool => tool.category === category);
 };
 
-export const getToolsByTags = (tags: string[] | string): Tool[] => {
-  const tagsArray = Array.isArray(tags) ? tags : [tags];
+export const getToolsBySubcategory = (subcategories: string[] | string): Tool[] => {
+  const subcategoriesArray = Array.isArray(subcategories) ? subcategories : [subcategories];
   return tools.filter(tool => {
-    if (!tool.tags) return false;
-    return tagsArray.some(tag => tool.tags?.includes(tag));
+    if (!tool.subcategory) return false;
+    return subcategoriesArray.some(subcategory => tool.subcategory === subcategory);
   });
 };
 
-export const getToolsByCategoryAndTag = (category: string, tag: string): Tool[] => {
+export const getToolsByCategoryAndSubcategory = (category: string, subcategory: string): Tool[] => {
   return tools.filter(tool => {
     if (tool.category !== category) return false;
-    if (!tool.tags) return false;
-    return tool.tags.includes(tag);
+    if (!tool.subcategory) return false;
+    return tool.subcategory === subcategory;
   });
 };
 
-export const getTagsForCategory = (category: string): string[] => {
+export const getSubcategoriesForCategory = (category: string): string[] => {
   const categoryTools = getToolsByCategory(category);
-  const tags = new Set<string>();
+  const subcategories = new Set<string>();
   
   categoryTools.forEach(tool => {
-    if (tool.tags) {
-      tool.tags.split(',').forEach(tag => {
-        tags.add(tag.trim());
-      });
+    if (tool.subcategory) {
+      subcategories.add(tool.subcategory);
     }
   });
   
-  return Array.from(tags);
+  return Array.from(subcategories);
 };
 
 export const getToolCount = (): number => {

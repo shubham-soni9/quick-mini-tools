@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { categories, getToolsByCategory, getTagsForCategory, getToolsByTags, getToolsByCategoryAndTag } from '@/app/components/constants';
+import { categories, getToolsByCategory, getSubcategoriesForCategory, getToolsBySubcategory, getToolsByCategoryAndSubcategory } from '@/app/components/constants';
 
 interface CategoryPageProps {
   categorySlug: string;
@@ -18,7 +18,7 @@ export default function CategoryPage({
 }: CategoryPageProps) {
   const categoryData = categories.find(cat => cat.slug === categorySlug);
   const tools = getToolsByCategory(categorySlug);
-  const tags = getTagsForCategory(categorySlug);
+  const subcategories = getSubcategoriesForCategory(categorySlug);
 
   if (!categoryData) {
     notFound();
@@ -54,30 +54,30 @@ export default function CategoryPage({
         </p>
       </div>
 
-      {/* Tags Section */}
-      {categoryData.tags && categoryData.tags.length > 0 && (
+      {/* Subcategories Section */}
+      {categoryData.subcategories && categoryData.subcategories.length > 0 && (
         <div className="mb-12">
-          <h2 className="text-2xl font-bold text-base-content mb-6">Categories</h2>
+          <h2 className="text-2xl font-bold text-base-content mb-6">Subcategories</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {categoryData.tags.map((tag) => {
-              const tagTools = getToolsByCategoryAndTag(categorySlug, tag.slug);
+            {categoryData.subcategories.map((subcategory) => {
+              const subcategoryTools = getToolsByCategoryAndSubcategory(categorySlug, subcategory.slug);
               return (
                 <div 
-                  key={tag.slug}
+                  key={subcategory.slug}
                   className="card bg-base-100 shadow-lg hover:shadow-xl transition-all duration-300"
                 >
                   <div className="card-body">
                     <div className="flex items-center space-x-3">
-                      <div className="text-2xl">{tag.icon}</div>
+                      <div className="text-2xl">{subcategory.icon}</div>
                       <div className="flex-1">
                         <h3 className="card-title text-lg font-semibold text-base-content">
-                          {tag.name}
+                          {subcategory.name}
                         </h3>
                         <p className="text-sm text-base-content/60 mb-2">
-                          {tag.description}
+                          {subcategory.description}
                         </p>
                         <div className="text-xs text-base-content/50">
-                          {tagTools.length} tools available
+                          {subcategoryTools.length} tools available
                         </div>
                       </div>
                     </div>
@@ -89,20 +89,20 @@ export default function CategoryPage({
         </div>
       )}
 
-      {/* Tools by Tags */}
-      {tags.map((tag) => {
-        const tagTools = getToolsByCategoryAndTag(categorySlug, tag);
-        const tagData = categoryData.tags?.find(t => t.slug === tag);
+      {/* Tools by Subcategories */}
+      {subcategories.map((subcategory) => {
+        const subcategoryTools = getToolsByCategoryAndSubcategory(categorySlug, subcategory);
+        const subcategoryData = categoryData.subcategories?.find(s => s.slug === subcategory);
         
         return (
-          <div key={tag} className="mb-12">
+          <div key={subcategory} className="mb-12">
             <h2 className="text-2xl font-bold text-base-content mb-6 flex items-center space-x-3">
-              {tagData?.icon && <span className="text-2xl">{tagData.icon}</span>}
-              <span>{tagData?.name || tag}</span>
-              <span className="badge badge-primary">{tagTools.length}</span>
+              {subcategoryData?.icon && <span className="text-2xl">{subcategoryData.icon}</span>}
+              <span>{subcategoryData?.name || subcategory}</span>
+              <span className="badge badge-primary">{subcategoryTools.length}</span>
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {tagTools.map((tool) => (
+              {subcategoryTools.map((tool) => (
                 <Link 
                   key={tool.id}
                   href={`/${categorySlug}/${tool.id.replace(`${categorySlug}-`, '')}`}
@@ -116,7 +116,7 @@ export default function CategoryPage({
                           {tool.name}
                         </h3>
                         <div className="badge badge-outline badge-sm">
-                          {tool.tags}
+                          {tool.subcategory}
                         </div>
                       </div>
                     </div>
@@ -153,9 +153,9 @@ export default function CategoryPage({
                     <h3 className="card-title text-lg font-semibold text-base-content">
                       {tool.name}
                     </h3>
-                    {tool.tags && (
+                    {tool.subcategory && (
                       <div className="badge badge-outline badge-sm">
-                        {tool.tags}
+                        {tool.subcategory}
                       </div>
                     )}
                   </div>

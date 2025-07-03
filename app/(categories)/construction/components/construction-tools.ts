@@ -8,7 +8,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the area of any shape using our area calculator.",
     icon: "📐",
     category: "construction",
-    tags: "area-volume-calculators"
+    subcategory: "area-volume-calculators"
   },
   {
     id: "circle-calculator",
@@ -16,7 +16,7 @@ export const constructionTools: Tool[] = [
     description: "Find the area, circumference, radius, and diameter of a circle.",
     icon: "⭕",
     category: "construction",
-    tags: "area-volume-calculators"
+    subcategory: "area-volume-calculators"
   },
   {
     id: "cylinder-calculator",
@@ -24,7 +24,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the volume, surface area, and other properties of a cylinder.",
     icon: "🥫",
     category: "construction",
-    tags: "area-volume-calculators"
+    subcategory: "area-volume-calculators"
   },
   {
     id: "ellipse-calculator",
@@ -32,7 +32,7 @@ export const constructionTools: Tool[] = [
     description: "Find the area and perimeter of an ellipse.",
     icon: "🥚",
     category: "construction",
-    tags: "area-volume-calculators"
+    subcategory: "area-volume-calculators"
   },
   {
     id: "hexagon-calculator",
@@ -40,7 +40,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the area and perimeter of a regular hexagon.",
     icon: "⬡",
     category: "construction",
-    tags: "area-volume-calculators"
+    subcategory: "area-volume-calculators"
   },
   {
     id: "octagon-calculator",
@@ -48,7 +48,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the area and perimeter of a regular octagon.",
     icon: "⬢",
     category: "construction",
-    tags: "area-volume-calculators"
+    subcategory: "area-volume-calculators"
   },
   {
     id: "parallelogram-calculator",
@@ -56,7 +56,7 @@ export const constructionTools: Tool[] = [
     description: "Find the area and perimeter of a parallelogram.",
     icon: "▱",
     category: "construction",
-    tags: "area-volume-calculators"
+    subcategory: "area-volume-calculators"
   },
   {
     id: "pentagon-calculator",
@@ -64,7 +64,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the area and perimeter of a regular pentagon.",
     icon: "⬟",
     category: "construction",
-    tags: "area-volume-calculators"
+    subcategory: "area-volume-calculators"
   },
   {
     id: "rectangle-calculator",
@@ -72,7 +72,7 @@ export const constructionTools: Tool[] = [
     description: "Find the area and perimeter of a rectangle.",
     icon: "▭",
     category: "construction",
-    tags: "area-volume-calculators"
+    subcategory: "area-volume-calculators"
   },
   {
     id: "rhombus-calculator",
@@ -80,7 +80,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the area and perimeter of a rhombus.",
     icon: "◊",
     category: "construction",
-    tags: "area-volume-calculators"
+    subcategory: "area-volume-calculators"
   },
   {
     id: "sphere-calculator",
@@ -88,7 +88,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the volume and surface area of a sphere.",
     icon: "⚽",
     category: "construction",
-    tags: "area-volume-calculators"
+    subcategory: "area-volume-calculators"
   },
   {
     id: "square-calculator",
@@ -96,7 +96,7 @@ export const constructionTools: Tool[] = [
     description: "Find the area and perimeter of a square.",
     icon: "⬜",
     category: "construction",
-    tags: "area-volume-calculators"
+    subcategory: "area-volume-calculators"
   },
   {
     id: "trapezoid-calculator",
@@ -104,7 +104,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the area and perimeter of a trapezoid.",
     icon: "⏢",
     category: "construction",
-    tags: "area-volume-calculators"
+    subcategory: "area-volume-calculators"
   },
   {
     id: "triangle-calculator",
@@ -112,7 +112,7 @@ export const constructionTools: Tool[] = [
     description: "Find the area and perimeter of a triangle.",
     icon: "△",
     category: "construction",
-    tags: "area-volume-calculators"
+    subcategory: "area-volume-calculators"
   },
   {
     id: "volume-calculator",
@@ -120,7 +120,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the volume of various 3D shapes.",
     icon: "📦",
     category: "construction",
-    tags: "area-volume-calculators"
+    subcategory: "area-volume-calculators"
   },
 
   // Construction Tools - Concrete Calculators 🏗️
@@ -130,7 +130,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the amount of concrete needed for your project.",
     icon: "🏗️",
     category: "construction",
-    tags: "concrete-calculators"
+    subcategory: "concrete-calculators"
   },
   {
     id: "concrete-block-calculator",
@@ -138,7 +138,7 @@ export const constructionTools: Tool[] = [
     description: "Find the number of concrete blocks needed for your wall.",
     icon: "🧱",
     category: "construction",
-    tags: "concrete-calculators"
+    subcategory: "concrete-calculators"
   },
   {
     id: "concrete-column-calculator",
@@ -146,7 +146,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the volume and weight of concrete columns.",
     icon: "🏛️",
     category: "construction",
-    tags: "concrete-calculators"
+    subcategory: "concrete-calculators"
   },
   {
     id: "concrete-footing-calculator",
@@ -154,7 +154,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the amount of concrete needed for footings.",
     icon: "🏠",
     category: "construction",
-    tags: "concrete-calculators"
+    subcategory: "concrete-calculators"
   },
   {
     id: "concrete-pier-calculator",
@@ -162,7 +162,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the volume and weight of concrete piers.",
     icon: "🌉",
     category: "construction",
-    tags: "concrete-calculators"
+    subcategory: "concrete-calculators"
   },
   {
     id: "concrete-slab-calculator",
@@ -170,7 +170,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the amount of concrete needed for slabs.",
     icon: "🏢",
     category: "construction",
-    tags: "concrete-calculators"
+    subcategory: "concrete-calculators"
   },
   {
     id: "concrete-stairs-calculator",
@@ -178,7 +178,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the amount of concrete needed for stairs.",
     icon: "🪜",
     category: "construction",
-    tags: "concrete-calculators"
+    subcategory: "concrete-calculators"
   },
   {
     id: "concrete-wall-calculator",
@@ -186,7 +186,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the amount of concrete needed for walls.",
     icon: "🧱",
     category: "construction",
-    tags: "concrete-calculators"
+    subcategory: "concrete-calculators"
   },
   {
     id: "ready-mix-concrete-calculator",
@@ -194,7 +194,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the number of ready mix concrete trucks needed.",
     icon: "🚛",
     category: "construction",
-    tags: "concrete-calculators"
+    subcategory: "concrete-calculators"
   },
 
   // Construction Tools - Flooring Calculators 🏠
@@ -204,7 +204,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the amount of carpet needed for your room.",
     icon: "🟫",
     category: "construction",
-    tags: "flooring-calculators"
+    subcategory: "flooring-calculators"
   },
   {
     id: "ceramic-tile-calculator",
@@ -212,7 +212,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the number of ceramic tiles needed for your project.",
     icon: "🧱",
     category: "construction",
-    tags: "flooring-calculators"
+    subcategory: "flooring-calculators"
   },
   {
     id: "flooring-calculator",
@@ -220,7 +220,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the amount of flooring material needed.",
     icon: "🏠",
     category: "construction",
-    tags: "flooring-calculators"
+    subcategory: "flooring-calculators"
   },
   {
     id: "hardwood-flooring-calculator",
@@ -228,7 +228,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the amount of hardwood flooring needed.",
     icon: "🪵",
     category: "construction",
-    tags: "flooring-calculators"
+    subcategory: "flooring-calculators"
   },
   {
     id: "laminate-flooring-calculator",
@@ -236,7 +236,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the amount of laminate flooring needed.",
     icon: "📦",
     category: "construction",
-    tags: "flooring-calculators"
+    subcategory: "flooring-calculators"
   },
   {
     id: "marble-tile-calculator",
@@ -244,7 +244,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the number of marble tiles needed for your project.",
     icon: "🗿",
     category: "construction",
-    tags: "flooring-calculators"
+    subcategory: "flooring-calculators"
   },
   {
     id: "mosaic-tile-calculator",
@@ -252,7 +252,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the number of mosaic tiles needed for your project.",
     icon: "🎨",
     category: "construction",
-    tags: "flooring-calculators"
+    subcategory: "flooring-calculators"
   },
   {
     id: "porcelain-tile-calculator",
@@ -260,7 +260,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the number of porcelain tiles needed for your project.",
     icon: "🏺",
     category: "construction",
-    tags: "flooring-calculators"
+    subcategory: "flooring-calculators"
   },
   {
     id: "stone-tile-calculator",
@@ -268,7 +268,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the number of stone tiles needed for your project.",
     icon: "🪨",
     category: "construction",
-    tags: "flooring-calculators"
+    subcategory: "flooring-calculators"
   },
   {
     id: "vinyl-flooring-calculator",
@@ -276,7 +276,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the amount of vinyl flooring needed.",
     icon: "🎯",
     category: "construction",
-    tags: "flooring-calculators"
+    subcategory: "flooring-calculators"
   },
 
   // Construction Tools - Roofing Calculators 🏠
@@ -286,7 +286,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the number of asphalt shingles needed for your roof.",
     icon: "🏠",
     category: "construction",
-    tags: "roofing-calculators"
+    subcategory: "roofing-calculators"
   },
   {
     id: "metal-roofing-calculator",
@@ -294,7 +294,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the amount of metal roofing material needed.",
     icon: "🏭",
     category: "construction",
-    tags: "roofing-calculators"
+    subcategory: "roofing-calculators"
   },
   {
     id: "roof-pitch-calculator",
@@ -302,7 +302,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the pitch, angle, and slope of your roof.",
     icon: "📐",
     category: "construction",
-    tags: "roofing-calculators"
+    subcategory: "roofing-calculators"
   },
   {
     id: "roofing-calculator",
@@ -310,7 +310,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the amount of roofing material needed for your project.",
     icon: "🏠",
     category: "construction",
-    tags: "roofing-calculators"
+    subcategory: "roofing-calculators"
   },
   {
     id: "shingle-calculator",
@@ -318,7 +318,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the number of shingles needed for your roof.",
     icon: "🏠",
     category: "construction",
-    tags: "roofing-calculators"
+    subcategory: "roofing-calculators"
   },
   {
     id: "slate-roofing-calculator",
@@ -326,7 +326,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the amount of slate roofing material needed.",
     icon: "🪨",
     category: "construction",
-    tags: "roofing-calculators"
+    subcategory: "roofing-calculators"
   },
   {
     id: "tile-roofing-calculator",
@@ -334,7 +334,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the number of roof tiles needed for your project.",
     icon: "🏺",
     category: "construction",
-    tags: "roofing-calculators"
+    subcategory: "roofing-calculators"
   },
 
   // Construction Tools - Structural Calculators 🏗️
@@ -344,7 +344,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate beam loads, reactions, and deflections.",
     icon: "🏗️",
     category: "construction",
-    tags: "structural-calculators"
+    subcategory: "structural-calculators"
   },
   {
     id: "column-calculator",
@@ -352,7 +352,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate column loads and buckling capacity.",
     icon: "🏛️",
     category: "construction",
-    tags: "structural-calculators"
+    subcategory: "structural-calculators"
   },
   {
     id: "foundation-calculator",
@@ -360,7 +360,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate foundation loads and bearing capacity.",
     icon: "🏠",
     category: "construction",
-    tags: "structural-calculators"
+    subcategory: "structural-calculators"
   },
   {
     id: "joist-calculator",
@@ -368,7 +368,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate joist spacing and load capacity.",
     icon: "🪜",
     category: "construction",
-    tags: "structural-calculators"
+    subcategory: "structural-calculators"
   },
   {
     id: "load-calculator",
@@ -376,7 +376,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate structural loads and forces.",
     icon: "⚖️",
     category: "construction",
-    tags: "structural-calculators"
+    subcategory: "structural-calculators"
   },
   {
     id: "retaining-wall-calculator",
@@ -384,7 +384,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate retaining wall stability and loads.",
     icon: "🧱",
     category: "construction",
-    tags: "structural-calculators"
+    subcategory: "structural-calculators"
   },
   {
     id: "steel-beam-calculator",
@@ -392,7 +392,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate steel beam properties and capacity.",
     icon: "🏭",
     category: "construction",
-    tags: "structural-calculators"
+    subcategory: "structural-calculators"
   },
   {
     id: "truss-calculator",
@@ -400,7 +400,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate truss loads and member forces.",
     icon: "🏗️",
     category: "construction",
-    tags: "structural-calculators"
+    subcategory: "structural-calculators"
   },
   {
     id: "wall-calculator",
@@ -408,7 +408,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate wall loads and structural requirements.",
     icon: "🧱",
     category: "construction",
-    tags: "structural-calculators"
+    subcategory: "structural-calculators"
   },
 
   // Construction Tools - Electrical Calculators ⚡
@@ -418,7 +418,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate electrical loads and circuit requirements.",
     icon: "⚡",
     category: "construction",
-    tags: "electrical-calculators"
+    subcategory: "electrical-calculators"
   },
   {
     id: "electrical-wire-calculator",
@@ -426,7 +426,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate wire size and voltage drop for electrical circuits.",
     icon: "🔌",
     category: "construction",
-    tags: "electrical-calculators"
+    subcategory: "electrical-calculators"
   },
   {
     id: "outlet-calculator",
@@ -434,7 +434,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the number of electrical outlets needed.",
     icon: "🔌",
     category: "construction",
-    tags: "electrical-calculators"
+    subcategory: "electrical-calculators"
   },
   {
     id: "panel-board-calculator",
@@ -442,7 +442,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate electrical panel board requirements.",
     icon: "⚡",
     category: "construction",
-    tags: "electrical-calculators"
+    subcategory: "electrical-calculators"
   },
   {
     id: "voltage-drop-calculator",
@@ -450,7 +450,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate voltage drop in electrical circuits.",
     icon: "📉",
     category: "construction",
-    tags: "electrical-calculators"
+    subcategory: "electrical-calculators"
   },
 
   // Construction Tools - Plumbing Calculators 🚰
@@ -460,7 +460,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate drainage requirements and pipe sizing.",
     icon: "🚰",
     category: "construction",
-    tags: "plumbing-calculators"
+    subcategory: "plumbing-calculators"
   },
   {
     id: "pipe-calculator",
@@ -468,7 +468,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate pipe dimensions and flow rates.",
     icon: "🔧",
     category: "construction",
-    tags: "plumbing-calculators"
+    subcategory: "plumbing-calculators"
   },
   {
     id: "plumbing-fixture-calculator",
@@ -476,7 +476,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate the number of plumbing fixtures needed.",
     icon: "🚽",
     category: "construction",
-    tags: "plumbing-calculators"
+    subcategory: "plumbing-calculators"
   },
   {
     id: "septic-tank-calculator",
@@ -484,7 +484,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate septic tank size and requirements.",
     icon: "🏠",
     category: "construction",
-    tags: "plumbing-calculators"
+    subcategory: "plumbing-calculators"
   },
   {
     id: "water-heater-calculator",
@@ -492,7 +492,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate water heater size and requirements.",
     icon: "🔥",
     category: "construction",
-    tags: "plumbing-calculators"
+    subcategory: "plumbing-calculators"
   },
   {
     id: "water-supply-calculator",
@@ -500,7 +500,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate water supply requirements and pipe sizing.",
     icon: "💧",
     category: "construction",
-    tags: "plumbing-calculators"
+    subcategory: "plumbing-calculators"
   },
 
   // Construction Tools - HVAC Calculators ❄️
@@ -510,7 +510,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate air conditioning requirements and sizing.",
     icon: "❄️",
     category: "construction",
-    tags: "hvac-calculators"
+    subcategory: "hvac-calculators"
   },
   {
     id: "duct-calculator",
@@ -518,7 +518,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate duct sizing and air flow requirements.",
     icon: "💨",
     category: "construction",
-    tags: "hvac-calculators"
+    subcategory: "hvac-calculators"
   },
   {
     id: "heating-calculator",
@@ -526,7 +526,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate heating requirements and system sizing.",
     icon: "🔥",
     category: "construction",
-    tags: "hvac-calculators"
+    subcategory: "hvac-calculators"
   },
   {
     id: "hvac-load-calculator",
@@ -534,7 +534,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate HVAC load requirements for buildings.",
     icon: "🏠",
     category: "construction",
-    tags: "hvac-calculators"
+    subcategory: "hvac-calculators"
   },
   {
     id: "ventilation-calculator",
@@ -542,7 +542,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate ventilation requirements and air changes.",
     icon: "💨",
     category: "construction",
-    tags: "hvac-calculators"
+    subcategory: "hvac-calculators"
   },
 
   // Construction Tools - Landscaping Calculators 🌱
@@ -552,7 +552,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate deck materials and construction requirements.",
     icon: "🏠",
     category: "construction",
-    tags: "landscaping-calculators"
+    subcategory: "landscaping-calculators"
   },
   {
     id: "driveway-calculator",
@@ -560,7 +560,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate driveway materials and construction requirements.",
     icon: "🛣️",
     category: "construction",
-    tags: "landscaping-calculators"
+    subcategory: "landscaping-calculators"
   },
   {
     id: "fence-calculator",
@@ -568,7 +568,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate fence materials and construction requirements.",
     icon: "🚧",
     category: "construction",
-    tags: "landscaping-calculators"
+    subcategory: "landscaping-calculators"
   },
   {
     id: "garden-calculator",
@@ -576,7 +576,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate garden area and planting requirements.",
     icon: "🌱",
     category: "construction",
-    tags: "landscaping-calculators"
+    subcategory: "landscaping-calculators"
   },
   {
     id: "patio-calculator",
@@ -584,7 +584,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate patio materials and construction requirements.",
     icon: "🏠",
     category: "construction",
-    tags: "landscaping-calculators"
+    subcategory: "landscaping-calculators"
   },
   {
     id: "paving-calculator",
@@ -592,7 +592,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate paving materials and construction requirements.",
     icon: "🛣️",
     category: "construction",
-    tags: "landscaping-calculators"
+    subcategory: "landscaping-calculators"
   },
   {
     id: "pool-calculator",
@@ -600,7 +600,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate pool volume and construction requirements.",
     icon: "🏊",
     category: "construction",
-    tags: "landscaping-calculators"
+    subcategory: "landscaping-calculators"
   },
   {
     id: "sprinkler-calculator",
@@ -608,7 +608,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate sprinkler system requirements and coverage.",
     icon: "💧",
     category: "construction",
-    tags: "landscaping-calculators"
+    subcategory: "landscaping-calculators"
   },
   {
     id: "walkway-calculator",
@@ -616,7 +616,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate walkway materials and construction requirements.",
     icon: "🚶",
     category: "construction",
-    tags: "landscaping-calculators"
+    subcategory: "landscaping-calculators"
   },
 
   // Construction Tools - Cost Calculators 💰
@@ -626,7 +626,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate total construction costs for your project.",
     icon: "💰",
     category: "construction",
-    tags: "cost-calculators"
+    subcategory: "cost-calculators"
   },
   {
     id: "labor-cost-calculator",
@@ -634,7 +634,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate labor costs for construction projects.",
     icon: "👷",
     category: "construction",
-    tags: "cost-calculators"
+    subcategory: "cost-calculators"
   },
   {
     id: "material-cost-calculator",
@@ -642,7 +642,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate material costs for construction projects.",
     icon: "🧱",
     category: "construction",
-    tags: "cost-calculators"
+    subcategory: "cost-calculators"
   },
   {
     id: "project-cost-calculator",
@@ -650,7 +650,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate total project costs including overhead and profit.",
     icon: "📊",
     category: "construction",
-    tags: "cost-calculators"
+    subcategory: "cost-calculators"
   },
   {
     id: "square-footage-calculator",
@@ -658,7 +658,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate square footage and cost per square foot.",
     icon: "📐",
     category: "construction",
-    tags: "cost-calculators"
+    subcategory: "cost-calculators"
   },
 
   // Construction Tools - Other Calculators 🛠️
@@ -668,7 +668,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate angles and measurements for construction projects.",
     icon: "📐",
     category: "construction",
-    tags: "other-calculators"
+    subcategory: "other-calculators"
   },
   {
     id: "gradient-calculator",
@@ -676,7 +676,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate gradients and slopes for construction projects.",
     icon: "📈",
     category: "construction",
-    tags: "other-calculators"
+    subcategory: "other-calculators"
   },
   {
     id: "insulation-calculator",
@@ -684,7 +684,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate insulation requirements and R-values.",
     icon: "🧱",
     category: "construction",
-    tags: "other-calculators"
+    subcategory: "other-calculators"
   },
   {
     id: "paint-calculator",
@@ -692,7 +692,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate paint requirements for walls and surfaces.",
     icon: "🎨",
     category: "construction",
-    tags: "other-calculators"
+    subcategory: "other-calculators"
   },
   {
     id: "siding-calculator",
@@ -700,7 +700,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate siding materials and installation requirements.",
     icon: "🏠",
     category: "construction",
-    tags: "other-calculators"
+    subcategory: "other-calculators"
   },
   {
     id: "stair-calculator",
@@ -708,7 +708,7 @@ export const constructionTools: Tool[] = [
     description: "Calculate stair dimensions and construction requirements.",
     icon: "🪜",
     category: "construction",
-    tags: "other-calculators"
+    subcategory: "other-calculators"
   },
   {
     id: "window-calculator",
@@ -716,6 +716,6 @@ export const constructionTools: Tool[] = [
     description: "Calculate window sizes and installation requirements.",
     icon: "🪟",
     category: "construction",
-    tags: "other-calculators"
+    subcategory: "other-calculators"
   }
 ]; 

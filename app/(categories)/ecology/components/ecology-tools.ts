@@ -8,7 +8,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate population growth rates, doubling time, and carrying capacity',
     icon: '📈',
     category: 'ecology',
-    tags: 'population-ecology'
+    subcategory: 'population-ecology'
   },
   {
     id: 'logistic-growth-calculator',
@@ -16,7 +16,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate logistic population growth with carrying capacity limits',
     icon: '🔄',
     category: 'ecology',
-    tags: 'population-ecology'
+    subcategory: 'population-ecology'
   },
   {
     id: 'exponential-growth-calculator',
@@ -24,7 +24,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate exponential population growth without limiting factors',
     icon: '📊',
     category: 'ecology',
-    tags: 'population-ecology'
+    subcategory: 'population-ecology'
   },
   {
     id: 'population-density-calculator',
@@ -32,7 +32,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate population density and spatial distribution metrics',
     icon: '🗺️',
     category: 'ecology',
-    tags: 'population-ecology'
+    subcategory: 'population-ecology'
   },
   {
     id: 'demographic-transition-calculator',
@@ -40,7 +40,7 @@ export const ecologyTools: Tool[] = [
     description: 'Analyze population age structure and demographic transitions',
     icon: '👥',
     category: 'ecology',
-    tags: 'population-ecology'
+    subcategory: 'population-ecology'
   },
   {
     id: 'life-table-calculator',
@@ -48,7 +48,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate survival rates, life expectancy, and mortality patterns',
     icon: '📋',
     category: 'ecology',
-    tags: 'population-ecology'
+    subcategory: 'population-ecology'
   },
   {
     id: 'reproductive-rate-calculator',
@@ -56,7 +56,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate net reproductive rate and generation time',
     icon: '👶',
     category: 'ecology',
-    tags: 'population-ecology'
+    subcategory: 'population-ecology'
   },
   {
     id: 'migration-impact-calculator',
@@ -64,7 +64,7 @@ export const ecologyTools: Tool[] = [
     description: 'Analyze the impact of immigration and emigration on populations',
     icon: '🦅',
     category: 'ecology',
-    tags: 'population-ecology'
+    subcategory: 'population-ecology'
   },
 
   // Ecology Tools - Ecosystem Ecology 🕸️
@@ -74,7 +74,7 @@ export const ecologyTools: Tool[] = [
     description: 'Analyze food web structure and trophic levels',
     icon: '🕸️',
     category: 'ecology',
-    tags: 'ecosystem-ecology'
+    subcategory: 'ecosystem-ecology'
   },
   {
     id: 'energy-flow-calculator',
@@ -82,7 +82,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate energy transfer efficiency between trophic levels',
     icon: '⚡',
     category: 'ecology',
-    tags: 'ecosystem-ecology'
+    subcategory: 'ecosystem-ecology'
   },
   {
     id: 'biomass-calculator',
@@ -90,7 +90,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate biomass production and standing crop',
     icon: '🌱',
     category: 'ecology',
-    tags: 'ecosystem-ecology'
+    subcategory: 'ecosystem-ecology'
   },
   {
     id: 'productivity-calculator',
@@ -98,7 +98,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate primary and secondary productivity rates',
     icon: '📈',
     category: 'ecology',
-    tags: 'ecosystem-ecology'
+    subcategory: 'ecosystem-ecology'
   },
   {
     id: 'nutrient-cycling-calculator',
@@ -106,7 +106,7 @@ export const ecologyTools: Tool[] = [
     description: 'Analyze nutrient cycling and biogeochemical cycles',
     icon: '🔄',
     category: 'ecology',
-    tags: 'ecosystem-ecology'
+    subcategory: 'ecosystem-ecology'
   },
   {
     id: 'ecosystem-resilience-calculator',
@@ -114,7 +114,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate ecosystem stability and resilience metrics',
     icon: '🛡️',
     category: 'ecology',
-    tags: 'ecosystem-ecology'
+    subcategory: 'ecosystem-ecology'
   },
   {
     id: 'succession-calculator',
@@ -122,7 +122,7 @@ export const ecologyTools: Tool[] = [
     description: 'Analyze ecological succession patterns and rates',
     icon: '🌳',
     category: 'ecology',
-    tags: 'ecosystem-ecology'
+    subcategory: 'ecosystem-ecology'
   },
   {
     id: 'ecosystem-services-calculator',
@@ -130,7 +130,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate the value of ecosystem services provided',
     icon: '💰',
     category: 'ecology',
-    tags: 'ecosystem-ecology'
+    subcategory: 'ecosystem-ecology'
   },
   {
     id: 'habitat-fragmentation-calculator',
@@ -138,7 +138,7 @@ export const ecologyTools: Tool[] = [
     description: 'Analyze habitat fragmentation and connectivity',
     icon: '🧩',
     category: 'ecology',
-    tags: 'ecosystem-ecology'
+    subcategory: 'ecosystem-ecology'
   },
   {
     id: 'ecosystem-metabolism-calculator',
@@ -146,7 +146,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate ecosystem respiration and metabolism rates',
     icon: '🫁',
     category: 'ecology',
-    tags: 'ecosystem-ecology'
+    subcategory: 'ecosystem-ecology'
   },
 
   // Ecology Tools - Environmental Ecology 🌍
@@ -156,7 +156,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate carbon footprint and greenhouse gas emissions',
     icon: '🌍',
     category: 'ecology',
-    tags: 'environmental-ecology'
+    subcategory: 'environmental-ecology'
   },
   {
     id: 'ecological-footprint-calculator',
@@ -164,7 +164,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate ecological footprint and biocapacity',
     icon: '👣',
     category: 'ecology',
-    tags: 'environmental-ecology'
+    subcategory: 'environmental-ecology'
   },
   {
     id: 'pollution-dispersion-calculator',
@@ -172,7 +172,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate pollutant dispersion and concentration gradients',
     icon: '☁️',
     category: 'ecology',
-    tags: 'environmental-ecology'
+    subcategory: 'environmental-ecology'
   },
   {
     id: 'bioaccumulation-calculator',
@@ -180,7 +180,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate bioaccumulation and biomagnification factors',
     icon: '🐟',
     category: 'ecology',
-    tags: 'environmental-ecology'
+    subcategory: 'environmental-ecology'
   },
   {
     id: 'toxicity-assessment-calculator',
@@ -188,7 +188,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate toxicity levels and safe exposure limits',
     icon: '☠️',
     category: 'ecology',
-    tags: 'environmental-ecology'
+    subcategory: 'environmental-ecology'
   },
   {
     id: 'environmental-impact-assessment',
@@ -196,7 +196,7 @@ export const ecologyTools: Tool[] = [
     description: 'Assess environmental impacts of projects and activities',
     icon: '📊',
     category: 'ecology',
-    tags: 'environmental-ecology'
+    subcategory: 'environmental-ecology'
   },
   {
     id: 'noise-pollution-calculator',
@@ -204,7 +204,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate noise levels and their ecological impacts',
     icon: '🔊',
     category: 'ecology',
-    tags: 'environmental-ecology'
+    subcategory: 'environmental-ecology'
   },
   {
     id: 'light-pollution-calculator',
@@ -212,7 +212,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate light pollution and its effects on ecosystems',
     icon: '💡',
     category: 'ecology',
-    tags: 'environmental-ecology'
+    subcategory: 'environmental-ecology'
   },
   {
     id: 'thermal-pollution-calculator',
@@ -220,7 +220,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate thermal pollution effects on aquatic ecosystems',
     icon: '🌡️',
     category: 'ecology',
-    tags: 'environmental-ecology'
+    subcategory: 'environmental-ecology'
   },
   {
     id: 'environmental-risk-calculator',
@@ -228,7 +228,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate environmental risks and hazard assessments',
     icon: '⚠️',
     category: 'ecology',
-    tags: 'environmental-ecology'
+    subcategory: 'environmental-ecology'
   },
 
   // Ecology Tools - Conservation Ecology 🦁
@@ -238,7 +238,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate minimum viable population sizes for species conservation',
     icon: '🦁',
     category: 'ecology',
-    tags: 'conservation-ecology'
+    subcategory: 'conservation-ecology'
   },
   {
     id: 'protected-area-calculator',
@@ -246,7 +246,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate optimal protected area sizes and configurations',
     icon: '🏞️',
     category: 'ecology',
-    tags: 'conservation-ecology'
+    subcategory: 'conservation-ecology'
   },
   {
     id: 'corridor-design-calculator',
@@ -254,7 +254,7 @@ export const ecologyTools: Tool[] = [
     description: 'Design wildlife corridors and connectivity networks',
     icon: '🛤️',
     category: 'ecology',
-    tags: 'conservation-ecology'
+    subcategory: 'conservation-ecology'
   },
   {
     id: 'extinction-risk-calculator',
@@ -262,7 +262,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate extinction risk and population viability analysis',
     icon: '⚠️',
     category: 'ecology',
-    tags: 'conservation-ecology'
+    subcategory: 'conservation-ecology'
   },
   {
     id: 'habitat-suitability-calculator',
@@ -270,7 +270,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate habitat suitability and quality indices',
     icon: '🏠',
     category: 'ecology',
-    tags: 'conservation-ecology'
+    subcategory: 'conservation-ecology'
   },
   {
     id: 'conservation-priority-calculator',
@@ -278,7 +278,7 @@ export const ecologyTools: Tool[] = [
     description: 'Prioritize species and habitats for conservation efforts',
     icon: '🎯',
     category: 'ecology',
-    tags: 'conservation-ecology'
+    subcategory: 'conservation-ecology'
   },
   {
     id: 'restoration-success-calculator',
@@ -286,7 +286,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate ecological restoration success metrics',
     icon: '🌱',
     category: 'ecology',
-    tags: 'conservation-ecology'
+    subcategory: 'conservation-ecology'
   },
   {
     id: 'invasive-species-impact-calculator',
@@ -294,7 +294,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate impacts of invasive species on native ecosystems',
     icon: '🚫',
     category: 'ecology',
-    tags: 'conservation-ecology'
+    subcategory: 'conservation-ecology'
   },
   {
     id: 'conservation-genetics-calculator',
@@ -302,7 +302,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate genetic diversity and inbreeding coefficients',
     icon: '🧬',
     category: 'ecology',
-    tags: 'conservation-ecology'
+    subcategory: 'conservation-ecology'
   },
   {
     id: 'ecosystem-restoration-calculator',
@@ -310,7 +310,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate ecosystem restoration costs and benefits',
     icon: '🔄',
     category: 'ecology',
-    tags: 'conservation-ecology'
+    subcategory: 'conservation-ecology'
   },
 
   // Ecology Tools - Biodiversity Ecology 🦋
@@ -320,7 +320,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate species richness and diversity indices',
     icon: '🦋',
     category: 'ecology',
-    tags: 'biodiversity-ecology'
+    subcategory: 'biodiversity-ecology'
   },
   {
     id: 'shannon-diversity-calculator',
@@ -328,7 +328,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate Shannon diversity and evenness indices',
     icon: '📊',
     category: 'ecology',
-    tags: 'biodiversity-ecology'
+    subcategory: 'biodiversity-ecology'
   },
   {
     id: 'simpson-diversity-calculator',
@@ -336,7 +336,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate Simpson diversity and dominance indices',
     icon: '📈',
     category: 'ecology',
-    tags: 'biodiversity-ecology'
+    subcategory: 'biodiversity-ecology'
   },
   {
     id: 'beta-diversity-calculator',
@@ -344,7 +344,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate beta diversity and community similarity',
     icon: '🔄',
     category: 'ecology',
-    tags: 'biodiversity-ecology'
+    subcategory: 'biodiversity-ecology'
   },
   {
     id: 'species-abundance-calculator',
@@ -352,7 +352,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate species abundance distributions and patterns',
     icon: '📋',
     category: 'ecology',
-    tags: 'biodiversity-ecology'
+    subcategory: 'biodiversity-ecology'
   },
   {
     id: 'biodiversity-hotspot-calculator',
@@ -360,7 +360,7 @@ export const ecologyTools: Tool[] = [
     description: 'Identify and analyze biodiversity hotspots',
     icon: '🔥',
     category: 'ecology',
-    tags: 'biodiversity-ecology'
+    subcategory: 'biodiversity-ecology'
   },
   {
     id: 'endemism-calculator',
@@ -368,7 +368,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate endemism rates and patterns',
     icon: '📍',
     category: 'ecology',
-    tags: 'biodiversity-ecology'
+    subcategory: 'biodiversity-ecology'
   },
   {
     id: 'phylogenetic-diversity-calculator',
@@ -376,7 +376,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate phylogenetic diversity and evolutionary distinctness',
     icon: '🌳',
     category: 'ecology',
-    tags: 'biodiversity-ecology'
+    subcategory: 'biodiversity-ecology'
   },
   {
     id: 'functional-diversity-calculator',
@@ -384,7 +384,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate functional diversity and trait-based metrics',
     icon: '⚙️',
     category: 'ecology',
-    tags: 'biodiversity-ecology'
+    subcategory: 'biodiversity-ecology'
   },
   {
     id: 'biodiversity-loss-calculator',
@@ -392,7 +392,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate biodiversity loss rates and extinction debt',
     icon: '📉',
     category: 'ecology',
-    tags: 'biodiversity-ecology'
+    subcategory: 'biodiversity-ecology'
   },
 
   // Ecology Tools - Climate Ecology 🌡️
@@ -402,7 +402,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate climate change impacts on ecosystems and species',
     icon: '🌡️',
     category: 'ecology',
-    tags: 'climate-ecology'
+    subcategory: 'climate-ecology'
   },
   {
     id: 'carbon-sequestration-calculator',
@@ -410,7 +410,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate carbon sequestration rates in ecosystems',
     icon: '🌲',
     category: 'ecology',
-    tags: 'climate-ecology'
+    subcategory: 'climate-ecology'
   },
   {
     id: 'climate-refuge-calculator',
@@ -418,7 +418,7 @@ export const ecologyTools: Tool[] = [
     description: 'Identify and analyze climate refugia for species',
     icon: '🏔️',
     category: 'ecology',
-    tags: 'climate-ecology'
+    subcategory: 'climate-ecology'
   },
   {
     id: 'phenology-calculator',
@@ -426,7 +426,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate phenological changes and timing shifts',
     icon: '🌸',
     category: 'ecology',
-    tags: 'climate-ecology'
+    subcategory: 'climate-ecology'
   },
   {
     id: 'range-shift-calculator',
@@ -434,7 +434,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate species range shifts due to climate change',
     icon: '🗺️',
     category: 'ecology',
-    tags: 'climate-ecology'
+    subcategory: 'climate-ecology'
   },
   {
     id: 'climate-velocity-calculator',
@@ -442,7 +442,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate climate velocity and species tracking rates',
     icon: '🏃',
     category: 'ecology',
-    tags: 'climate-ecology'
+    subcategory: 'climate-ecology'
   },
   {
     id: 'adaptation-capacity-calculator',
@@ -450,7 +450,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate species adaptation capacity to climate change',
     icon: '🔄',
     category: 'ecology',
-    tags: 'climate-ecology'
+    subcategory: 'climate-ecology'
   },
   {
     id: 'climate-stress-calculator',
@@ -458,7 +458,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate climate stress on ecosystems and species',
     icon: '😰',
     category: 'ecology',
-    tags: 'climate-ecology'
+    subcategory: 'climate-ecology'
   },
   {
     id: 'mitigation-potential-calculator',
@@ -466,7 +466,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate ecosystem-based climate mitigation potential',
     icon: '🌱',
     category: 'ecology',
-    tags: 'climate-ecology'
+    subcategory: 'climate-ecology'
   },
   {
     id: 'climate-resilience-calculator',
@@ -474,7 +474,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate ecosystem resilience to climate change',
     icon: '🛡️',
     category: 'ecology',
-    tags: 'climate-ecology'
+    subcategory: 'climate-ecology'
   },
 
   // Ecology Tools - Water Ecology 💧
@@ -484,7 +484,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate water quality indices and pollution levels',
     icon: '💧',
     category: 'ecology',
-    tags: 'water-ecology'
+    subcategory: 'water-ecology'
   },
   {
     id: 'dissolved-oxygen-calculator',
@@ -492,7 +492,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate dissolved oxygen levels and saturation',
     icon: '🫧',
     category: 'ecology',
-    tags: 'water-ecology'
+    subcategory: 'water-ecology'
   },
   {
     id: 'eutrophication-calculator',
@@ -500,7 +500,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate eutrophication potential and nutrient loading',
     icon: '🌿',
     category: 'ecology',
-    tags: 'water-ecology'
+    subcategory: 'water-ecology'
   },
   {
     id: 'stream-health-calculator',
@@ -508,7 +508,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate stream health and biotic indices',
     icon: '🏞️',
     category: 'ecology',
-    tags: 'water-ecology'
+    subcategory: 'water-ecology'
   },
   {
     id: 'wetland-function-calculator',
@@ -516,7 +516,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate wetland functions and ecosystem services',
     icon: '🦆',
     category: 'ecology',
-    tags: 'water-ecology'
+    subcategory: 'water-ecology'
   },
   {
     id: 'aquatic-toxicity-calculator',
@@ -524,7 +524,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate aquatic toxicity and safe concentration levels',
     icon: '🐟',
     category: 'ecology',
-    tags: 'water-ecology'
+    subcategory: 'water-ecology'
   },
   {
     id: 'water-flow-calculator',
@@ -532,7 +532,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate water flow rates and discharge patterns',
     icon: '🌊',
     category: 'ecology',
-    tags: 'water-ecology'
+    subcategory: 'water-ecology'
   },
   {
     id: 'sediment-transport-calculator',
@@ -540,7 +540,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate sediment transport and deposition rates',
     icon: '🏔️',
     category: 'ecology',
-    tags: 'water-ecology'
+    subcategory: 'water-ecology'
   },
   {
     id: 'riparian-buffer-calculator',
@@ -548,7 +548,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate optimal riparian buffer widths and functions',
     icon: '🌳',
     category: 'ecology',
-    tags: 'water-ecology'
+    subcategory: 'water-ecology'
   },
   {
     id: 'water-stress-calculator',
@@ -556,7 +556,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate water stress and scarcity indices',
     icon: '😰',
     category: 'ecology',
-    tags: 'water-ecology'
+    subcategory: 'water-ecology'
   },
 
   // Ecology Tools - Soil Ecology 🌱
@@ -566,7 +566,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate soil health indices and quality metrics',
     icon: '🌱',
     category: 'ecology',
-    tags: 'soil-ecology'
+    subcategory: 'soil-ecology'
   },
   {
     id: 'soil-organic-matter-calculator',
@@ -574,7 +574,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate soil organic matter content and carbon storage',
     icon: '🍂',
     category: 'ecology',
-    tags: 'soil-ecology'
+    subcategory: 'soil-ecology'
   },
   {
     id: 'nutrient-cycling-calculator',
@@ -582,7 +582,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate nutrient cycling rates and availability',
     icon: '🔄',
     category: 'ecology',
-    tags: 'soil-ecology'
+    subcategory: 'soil-ecology'
   },
   {
     id: 'soil-erosion-calculator',
@@ -590,7 +590,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate soil erosion rates and sediment loss',
     icon: '🏔️',
     category: 'ecology',
-    tags: 'soil-ecology'
+    subcategory: 'soil-ecology'
   },
   {
     id: 'soil-compaction-calculator',
@@ -598,7 +598,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate soil compaction and bulk density',
     icon: '🔨',
     category: 'ecology',
-    tags: 'soil-ecology'
+    subcategory: 'soil-ecology'
   },
   {
     id: 'soil-moisture-calculator',
@@ -606,7 +606,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate soil moisture content and water holding capacity',
     icon: '💧',
     category: 'ecology',
-    tags: 'soil-ecology'
+    subcategory: 'soil-ecology'
   },
   {
     id: 'soil-ph-calculator',
@@ -614,7 +614,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate soil pH and acidity levels',
     icon: '🧪',
     category: 'ecology',
-    tags: 'soil-ecology'
+    subcategory: 'soil-ecology'
   },
   {
     id: 'soil-microbial-activity-calculator',
@@ -622,7 +622,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate soil microbial activity and respiration rates',
     icon: '🦠',
     category: 'ecology',
-    tags: 'soil-ecology'
+    subcategory: 'soil-ecology'
   },
   {
     id: 'soil-structure-calculator',
@@ -630,7 +630,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate soil structure and aggregate stability',
     icon: '🧱',
     category: 'ecology',
-    tags: 'soil-ecology'
+    subcategory: 'soil-ecology'
   },
   {
     id: 'soil-degradation-calculator',
@@ -638,7 +638,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate soil degradation rates and restoration potential',
     icon: '📉',
     category: 'ecology',
-    tags: 'soil-ecology'
+    subcategory: 'soil-ecology'
   },
 
   // Ecology Tools - Waste Ecology 🗑️
@@ -648,7 +648,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate waste generation rates and composition',
     icon: '🗑️',
     category: 'ecology',
-    tags: 'waste-ecology'
+    subcategory: 'waste-ecology'
   },
   {
     id: 'waste-reduction-calculator',
@@ -656,7 +656,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate waste reduction potential and strategies',
     icon: '♻️',
     category: 'ecology',
-    tags: 'waste-ecology'
+    subcategory: 'waste-ecology'
   },
   {
     id: 'recycling-efficiency-calculator',
@@ -664,7 +664,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate recycling rates and material recovery',
     icon: '🔄',
     category: 'ecology',
-    tags: 'waste-ecology'
+    subcategory: 'waste-ecology'
   },
   {
     id: 'composting-calculator',
@@ -672,7 +672,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate composting rates and organic waste diversion',
     icon: '🌱',
     category: 'ecology',
-    tags: 'waste-ecology'
+    subcategory: 'waste-ecology'
   },
   {
     id: 'landfill-impact-calculator',
@@ -680,7 +680,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate landfill environmental impacts and methane emissions',
     icon: '🏭',
     category: 'ecology',
-    tags: 'waste-ecology'
+    subcategory: 'waste-ecology'
   },
   {
     id: 'waste-to-energy-calculator',
@@ -688,7 +688,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate waste-to-energy conversion efficiency',
     icon: '⚡',
     category: 'ecology',
-    tags: 'waste-ecology'
+    subcategory: 'waste-ecology'
   },
   {
     id: 'circular-economy-calculator',
@@ -696,7 +696,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate circular economy metrics and material flows',
     icon: '🔄',
     category: 'ecology',
-    tags: 'waste-ecology'
+    subcategory: 'waste-ecology'
   },
   {
     id: 'waste-footprint-calculator',
@@ -704,7 +704,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate waste footprint and environmental impact',
     icon: '👣',
     category: 'ecology',
-    tags: 'waste-ecology'
+    subcategory: 'waste-ecology'
   },
   {
     id: 'waste-hierarchy-calculator',
@@ -712,7 +712,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate waste hierarchy implementation and benefits',
     icon: '📊',
     category: 'ecology',
-    tags: 'waste-ecology'
+    subcategory: 'waste-ecology'
   },
   {
     id: 'waste-prevention-calculator',
@@ -720,7 +720,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate waste prevention potential and cost savings',
     icon: '🚫',
     category: 'ecology',
-    tags: 'waste-ecology'
+    subcategory: 'waste-ecology'
   },
 
   // Ecology Tools - Energy Ecology ⚡
@@ -730,7 +730,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate energy efficiency and conservation metrics',
     icon: '⚡',
     category: 'ecology',
-    tags: 'energy-ecology'
+    subcategory: 'energy-ecology'
   },
   {
     id: 'renewable-energy-potential-calculator',
@@ -738,7 +738,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate renewable energy potential and capacity',
     icon: '🌞',
     category: 'ecology',
-    tags: 'energy-ecology'
+    subcategory: 'energy-ecology'
   },
   {
     id: 'energy-footprint-calculator',
@@ -746,7 +746,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate energy footprint and consumption patterns',
     icon: '👣',
     category: 'ecology',
-    tags: 'energy-ecology'
+    subcategory: 'energy-ecology'
   },
   {
     id: 'bioenergy-calculator',
@@ -754,7 +754,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate bioenergy potential and biomass conversion',
     icon: '🌿',
     category: 'ecology',
-    tags: 'energy-ecology'
+    subcategory: 'energy-ecology'
   },
   {
     id: 'energy-storage-calculator',
@@ -762,7 +762,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate energy storage capacity and efficiency',
     icon: '🔋',
     category: 'ecology',
-    tags: 'energy-ecology'
+    subcategory: 'energy-ecology'
   },
   {
     id: 'energy-transport-calculator',
@@ -770,7 +770,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate energy transport efficiency and losses',
     icon: '🚚',
     category: 'ecology',
-    tags: 'energy-ecology'
+    subcategory: 'energy-ecology'
   },
   {
     id: 'energy-demand-calculator',
@@ -778,7 +778,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate energy demand and consumption patterns',
     icon: '📊',
     category: 'ecology',
-    tags: 'energy-ecology'
+    subcategory: 'energy-ecology'
   },
   {
     id: 'energy-balance-calculator',
@@ -786,7 +786,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate energy balance and net energy analysis',
     icon: '⚖️',
     category: 'ecology',
-    tags: 'energy-ecology'
+    subcategory: 'energy-ecology'
   },
   {
     id: 'energy-return-calculator',
@@ -794,7 +794,7 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate energy return on investment (EROI)',
     icon: '📈',
     category: 'ecology',
-    tags: 'energy-ecology'
+    subcategory: 'energy-ecology'
   },
   {
     id: 'energy-transition-calculator',
@@ -802,6 +802,6 @@ export const ecologyTools: Tool[] = [
     description: 'Calculate energy transition scenarios and pathways',
     icon: '🔄',
     category: 'ecology',
-    tags: 'energy-ecology'
+    subcategory: 'energy-ecology'
   }
 ]; 

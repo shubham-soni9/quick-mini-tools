@@ -1,139 +1,139 @@
-import { Tool } from '../constants';
+import { Tool } from '@/app/components/constants';
 
 export const textTools: Tool[] = [
-  // Text Tools - Text Processing
+  // Text Processing Tools
+  {
+    id: "text-diff-checker-online-tool",
+    name: "Text Diff Checker",
+    description: "Compare and find differences between two text files or strings with highlighted changes.",
+    icon: "📝",
+    category: "text-tools",
+    subcategory: "text-processing"
+  },
   {
     id: "text-case-converter",
     name: "Text Case Converter",
-    description: "Convert text between UPPERCASE, lowercase, Title Case, and other case formats.",
-    icon: "📝",
+    description: "Convert text between different cases: UPPERCASE, lowercase, Title Case, and more.",
+    icon: "🔄",
     category: "text-tools",
-    tags: "text-processing"
+    subcategory: "text-processing"
   },
   {
-    id: "word-character-counter",
-    name: "Word & Character Counter",
-    description: "Count words, characters, sentences, and paragraphs in your text with detailed statistics.",
+    id: "text-counter-character-word-line",
+    name: "Text Counter",
+    description: "Count characters, words, lines, and paragraphs in text with detailed statistics.",
     icon: "📊",
     category: "text-tools",
-    tags: "text-processing"
+    subcategory: "text-processing"
   },
   {
-    id: "text-reverser",
+    id: "text-reverser-online",
     name: "Text Reverser",
     description: "Reverse text characters, words, or lines for creative writing and analysis.",
     icon: "🔄",
     category: "text-tools",
-    tags: "text-processing"
-  },
-  {
-    id: "text-comparison-tool",
-    name: "Text Comparison Tool",
-    description: "Compare two text files or strings and highlight differences with side-by-side view.",
-    icon: "⚖️",
-    category: "text-tools",
-    tags: "text-processing"
+    subcategory: "text-processing"
   },
 
-  // Text Tools - Formatting
+  // Formatting Tools
   {
-    id: "text-beautifier",
-    name: "Text Beautifier",
-    description: "Format and beautify plain text with proper spacing, indentation, and structure.",
+    id: "json-formatter-validator-online-tool",
+    name: "JSON Formatter & Validator",
+    description: "Format, validate, and beautify JSON data with syntax highlighting and error detection.",
+    icon: "📋",
+    category: "text-tools",
+    subcategory: "formatting"
+  },
+  {
+    id: "xml-formatter-validator",
+    name: "XML Formatter & Validator",
+    description: "Format and validate XML documents with proper indentation and syntax checking.",
+    icon: "📄",
+    category: "text-tools",
+    subcategory: "formatting"
+  },
+  {
+    id: "sql-formatter-beautifier",
+    name: "SQL Formatter & Beautifier",
+    description: "Format SQL queries with proper indentation, capitalization, and readability.",
+    icon: "🗄️",
+    category: "text-tools",
+    subcategory: "formatting"
+  },
+  {
+    id: "css-formatter-beautifier",
+    name: "CSS Formatter & Beautifier",
+    description: "Format CSS code with proper indentation and organization for better readability.",
     icon: "🎨",
     category: "text-tools",
-    tags: "formatting"
-  },
-  {
-    id: "markdown-editor",
-    name: "Markdown Editor & Preview",
-    description: "Write and preview Markdown content with real-time rendering and syntax highlighting.",
-    icon: "📝",
-    category: "text-tools",
-    tags: "formatting"
-  },
-  {
-    id: "html-formatter",
-    name: "HTML Formatter",
-    description: "Format and beautify HTML code with proper indentation and structure.",
-    icon: "🌐",
-    category: "text-tools",
-    tags: "formatting"
-  },
-  {
-    id: "css-formatter",
-    name: "CSS Formatter",
-    description: "Format and beautify CSS code with proper indentation and organization.",
-    icon: "🎨",
-    category: "text-tools",
-    tags: "formatting"
+    subcategory: "formatting"
   },
 
-  // Text Tools - Encryption & Security
+  // Encryption & Security Tools
   {
-    id: "text-encryption-tool",
-    name: "Text Encryption Tool",
-    description: "Encrypt and decrypt text using various algorithms (AES, RSA, etc.) for secure communication.",
+    id: "base64-encoder-decoder-online",
+    name: "Base64 Encoder/Decoder",
+    description: "Encode and decode Base64 strings for data transmission and storage.",
     icon: "🔐",
     category: "text-tools",
-    tags: "encryption-security"
+    subcategory: "encryption-security"
   },
   {
-    id: "password-generator",
-    name: "Password Generator",
-    description: "Generate strong, secure passwords with customizable length and character sets.",
-    icon: "🔑",
-    category: "text-tools",
-    tags: "encryption-security"
-  },
-  {
-    id: "text-hasher",
-    name: "Text Hasher",
-    description: "Generate cryptographic hashes (MD5, SHA-1, SHA-256) from text input.",
+    id: "hash-generator-md5-sha1-sha256-online",
+    name: "Hash Generator",
+    description: "Generate cryptographic hashes (MD5, SHA-1, SHA-256, SHA-512) for data integrity.",
     icon: "🔒",
     category: "text-tools",
-    tags: "encryption-security"
+    subcategory: "encryption-security"
   },
   {
-    id: "caesar-cipher",
-    name: "Caesar Cipher Tool",
-    description: "Encrypt and decrypt text using the classic Caesar cipher with customizable shift values.",
-    icon: "🔢",
+    id: "url-encoder-decoder-online-tool",
+    name: "URL Encoder/Decoder",
+    description: "Encode and decode URLs, handle special characters, and convert between URL-safe formats.",
+    icon: "🔗",
     category: "text-tools",
-    tags: "encryption-security"
+    subcategory: "encryption-security"
+  },
+  {
+    id: "jwt-debugger-online",
+    name: "JWT Debugger",
+    description: "Inspect and debug JWT tokens with header and payload analysis.",
+    icon: "🔍",
+    category: "text-tools",
+    subcategory: "encryption-security"
   },
 
-  // Text Tools - Generators
+  // Generators
+  {
+    id: "uuid-generator-online-tool",
+    name: "UUID Generator",
+    description: "Generate unique identifiers (UUIDs) in various formats for database records and APIs.",
+    icon: "🆔",
+    category: "text-tools",
+    subcategory: "generators"
+  },
   {
     id: "lorem-ipsum-generator",
     name: "Lorem Ipsum Generator",
-    description: "Generate placeholder text in various lengths and formats for design and development.",
+    description: "Generate placeholder text in Lorem Ipsum format for design and development.",
     icon: "📄",
     category: "text-tools",
-    tags: "generators"
+    subcategory: "generators"
+  },
+  {
+    id: "password-generator-online",
+    name: "Password Generator",
+    description: "Generate secure passwords with customizable length and character types.",
+    icon: "🔑",
+    category: "text-tools",
+    subcategory: "generators"
   },
   {
     id: "random-text-generator",
     name: "Random Text Generator",
-    description: "Generate random text, sentences, and paragraphs for testing and creative purposes.",
+    description: "Generate random text strings for testing and placeholder content.",
     icon: "🎲",
     category: "text-tools",
-    tags: "generators"
-  },
-  {
-    id: "acronym-generator",
-    name: "Acronym Generator",
-    description: "Generate acronyms and abbreviations from phrases and company names.",
-    icon: "🔤",
-    category: "text-tools",
-    tags: "generators"
-  },
-  {
-    id: "text-to-speech-converter",
-    name: "Text to Speech Converter",
-    description: "Convert text to speech with multiple voice options and download as audio files.",
-    icon: "🔊",
-    category: "text-tools",
-    tags: "generators"
+    subcategory: "generators"
   }
 ]; 
