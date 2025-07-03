@@ -90,22 +90,22 @@ function CollectionCard({
 export default function ToolsSection() {
   const collections = [
     {
-      icon: "🧮",
-      title: "Calculator Collection",
-      description: "Discover our extensive library of specialized calculators designed to solve real-world problems across multiple domains.",
+      icon: "💻",
+      title: "Development Collection",
+      description: "Essential tools for developers including code generators, formatters, encoders, and debugging utilities.",
       features: [
-        { text: "Financial planning & investment tools" },
-        { text: "Health & fitness calculators" },
-        { text: "Scientific & engineering formulas" },
-        { text: "Unit converters & measurements" }
+        { text: "Code generators & formatters" },
+        { text: "Encryption & security tools" },
+        { text: "Data format converters" },
+        { text: "Web development utilities" }
       ],
       stats: [
-        { value: "100+", label: "Specialized Calculators" },
-        { value: "15+", label: "Categories" },
-        { value: "24/7", label: "Available" }
+        { value: "20+", label: "Development Tools" },
+        { value: "4", label: "Categories" },
+        { value: "Developer", label: "Focused" }
       ],
-      linkHref: "/calculators",
-      linkText: "Browse All Calculators",
+      linkHref: "/development",
+      linkText: "Browse Development Tools",
       linkButtonClass: "btn-primary",
       gradientFrom: "from-blue-50 to-indigo-50",
       gradientTo: "dark:from-blue-900/20 dark:to-indigo-900/20",
@@ -114,22 +114,22 @@ export default function ToolsSection() {
       statColor: "text-blue-600 dark:text-blue-400"
     },
     {
-      icon: "🔄",
-      title: "Converters Collection",
-      description: "Transform values between different units, formats, and systems with our comprehensive converter tools.",
+      icon: "💰",
+      title: "Finance Collection",
+      description: "Comprehensive financial calculators for loans, investments, mortgages, and personal finance planning.",
       features: [
-        { text: "Unit & measurement converters" },
-        { text: "Currency & exchange rates" },
-        { text: "Data format conversions" },
-        { text: "Time zone & date tools" }
+        { text: "Loan & debt calculators" },
+        { text: "Investment & wealth tools" },
+        { text: "Mortgage & real estate" },
+        { text: "Tax & retirement planning" }
       ],
       stats: [
-        { value: "50+", label: "Converter Tools" },
-        { value: "200+", label: "Unit Types" },
-        { value: "Real-time", label: "Updates" }
+        { value: "50+", label: "Finance Tools" },
+        { value: "6", label: "Categories" },
+        { value: "Professional", label: "Grade" }
       ],
-      linkHref: "/converters",
-      linkText: "Browse All Converters",
+      linkHref: "/finance",
+      linkText: "Browse Finance Tools",
       linkButtonClass: "btn-success",
       gradientFrom: "from-green-50 to-emerald-50",
       gradientTo: "dark:from-green-900/20 dark:to-emerald-900/20",
@@ -138,28 +138,244 @@ export default function ToolsSection() {
       statColor: "text-green-600 dark:text-green-400"
     },
     {
-      icon: "⚡",
-      title: "Generators Collection",
-      description: "Create, generate, and produce various types of content, codes, and data with our powerful generator tools.",
+      icon: "❤️",
+      title: "Health Collection",
+      description: "Health and fitness calculators for body measurements, nutrition, pregnancy, and medical monitoring.",
       features: [
-        { text: "Password & security generators" },
-        { text: "Code & hash generators" },
-        { text: "Data & text generators" },
-        { text: "ID & reference generators" }
+        { text: "Body & fitness calculators" },
+        { text: "Diet & nutrition tools" },
+        { text: "Pregnancy & women's health" },
+        { text: "Medical monitoring tools" }
       ],
       stats: [
-        { value: "30+", label: "Generator Tools" },
-        { value: "Secure", label: "Algorithms" },
-        { value: "Instant", label: "Results" }
+        { value: "30+", label: "Health Tools" },
+        { value: "5", label: "Categories" },
+        { value: "Health", label: "Focused" }
       ],
-      linkHref: "/generators",
-      linkText: "Browse All Generators",
+      linkHref: "/health",
+      linkText: "Browse Health Tools",
+      linkButtonClass: "btn-error",
+      gradientFrom: "from-red-50 to-pink-50",
+      gradientTo: "dark:from-red-900/20 dark:to-pink-900/20",
+      borderColor: "border-red-200 dark:border-red-800",
+      dotColor: "bg-red-500",
+      statColor: "text-red-600 dark:text-red-400"
+    },
+    {
+      icon: "🌐",
+      title: "Network Collection",
+      description: "Network utilities for DNS lookup, diagnostics, browser analysis, and developer tools.",
+      features: [
+        { text: "DNS & domain tools" },
+        { text: "Network diagnostics" },
+        { text: "Browser & HTTP analysis" },
+        { text: "Developer utilities" }
+      ],
+      stats: [
+        { value: "25+", label: "Network Tools" },
+        { value: "5", label: "Categories" },
+        { value: "Real-time", label: "Analysis" }
+      ],
+      linkHref: "/network",
+      linkText: "Browse Network Tools",
+      linkButtonClass: "btn-info",
+      gradientFrom: "from-cyan-50 to-blue-50",
+      gradientTo: "dark:from-cyan-900/20 dark:to-blue-900/20",
+      borderColor: "border-cyan-200 dark:border-cyan-800",
+      dotColor: "bg-cyan-500",
+      statColor: "text-cyan-600 dark:text-cyan-400"
+    },
+    {
+      icon: "⚡",
+      title: "Physics Collection",
+      description: "Advanced physics calculators covering mechanics, thermodynamics, electromagnetism, and modern physics.",
+      features: [
+        { text: "Mechanics & dynamics" },
+        { text: "Thermodynamics & energy" },
+        { text: "Electromagnetism" },
+        { text: "Modern physics tools" }
+      ],
+      stats: [
+        { value: "100+", label: "Physics Tools" },
+        { value: "12", label: "Categories" },
+        { value: "Scientific", label: "Accuracy" }
+      ],
+      linkHref: "/physics",
+      linkText: "Browse Physics Tools",
       linkButtonClass: "btn-secondary",
+      gradientFrom: "from-indigo-50 to-purple-50",
+      gradientTo: "dark:from-indigo-900/20 dark:to-purple-900/20",
+      borderColor: "border-indigo-200 dark:border-indigo-800",
+      dotColor: "bg-indigo-500",
+      statColor: "text-indigo-600 dark:text-indigo-400"
+    },
+    {
+      icon: "🏗️",
+      title: "Construction Collection",
+      description: "Construction and engineering calculators for building projects, materials, and structural analysis.",
+      features: [
+        { text: "Building calculations" },
+        { text: "Material estimators" },
+        { text: "Structural analysis" },
+        { text: "Project planning tools" }
+      ],
+      stats: [
+        { value: "15+", label: "Construction Tools" },
+        { value: "3", label: "Categories" },
+        { value: "Professional", label: "Grade" }
+      ],
+      linkHref: "/construction",
+      linkText: "Browse Construction Tools",
+      linkButtonClass: "btn-warning",
+      gradientFrom: "from-orange-50 to-yellow-50",
+      gradientTo: "dark:from-orange-900/20 dark:to-yellow-900/20",
+      borderColor: "border-orange-200 dark:border-orange-800",
+      dotColor: "bg-orange-500",
+      statColor: "text-orange-600 dark:text-orange-400"
+    },
+    {
+      icon: "🌿",
+      title: "Ecology Collection",
+      description: "Environmental and ecological calculators for population dynamics, ecosystem analysis, and conservation.",
+      features: [
+        { text: "Population ecology" },
+        { text: "Ecosystem analysis" },
+        { text: "Environmental impact" },
+        { text: "Conservation planning" }
+      ],
+      stats: [
+        { value: "20+", label: "Ecology Tools" },
+        { value: "10", label: "Categories" },
+        { value: "Environmental", label: "Focused" }
+      ],
+      linkHref: "/ecology",
+      linkText: "Browse Ecology Tools",
+      linkButtonClass: "btn-success",
+      gradientFrom: "from-emerald-50 to-teal-50",
+      gradientTo: "dark:from-emerald-900/20 dark:to-teal-900/20",
+      borderColor: "border-emerald-200 dark:border-emerald-800",
+      dotColor: "bg-emerald-500",
+      statColor: "text-emerald-600 dark:text-emerald-400"
+    },
+    {
+      icon: "🧪",
+      title: "Chemistry Collection",
+      description: "Comprehensive chemistry calculators for molecular calculations, reactions, and chemical analysis.",
+      features: [
+        { text: "Molecular calculations" },
+        { text: "Chemical reactions" },
+        { text: "Stoichiometry tools" },
+        { text: "Physical chemistry" }
+      ],
+      stats: [
+        { value: "80+", label: "Chemistry Tools" },
+        { value: "10", label: "Categories" },
+        { value: "Laboratory", label: "Grade" }
+      ],
+      linkHref: "/chemistry",
+      linkText: "Browse Chemistry Tools",
+      linkButtonClass: "btn-accent",
       gradientFrom: "from-purple-50 to-violet-50",
       gradientTo: "dark:from-purple-900/20 dark:to-violet-900/20",
       borderColor: "border-purple-200 dark:border-purple-800",
       dotColor: "bg-purple-500",
       statColor: "text-purple-600 dark:text-purple-400"
+    },
+    {
+      icon: "🧬",
+      title: "Biology Collection",
+      description: "Biological calculators for genetics, physiology, microbiology, and evolutionary biology.",
+      features: [
+        { text: "Genetic calculations" },
+        { text: "Physiological processes" },
+        { text: "Microbiology tools" },
+        { text: "Evolutionary biology" }
+      ],
+      stats: [
+        { value: "60+", label: "Biology Tools" },
+        { value: "9", label: "Categories" },
+        { value: "Research", label: "Grade" }
+      ],
+      linkHref: "/biology",
+      linkText: "Browse Biology Tools",
+      linkButtonClass: "btn-success",
+      gradientFrom: "from-green-50 to-lime-50",
+      gradientTo: "dark:from-green-900/20 dark:to-lime-900/20",
+      borderColor: "border-green-200 dark:border-green-800",
+      dotColor: "bg-green-500",
+      statColor: "text-green-600 dark:text-green-400"
+    },
+    {
+      icon: "📝",
+      title: "Text Tools Collection",
+      description: "Text processing, formatting, encryption, and generation tools for content creators and developers.",
+      features: [
+        { text: "Text processing tools" },
+        { text: "Formatting utilities" },
+        { text: "Encryption & security" },
+        { text: "Content generators" }
+      ],
+      stats: [
+        { value: "25+", label: "Text Tools" },
+        { value: "4", label: "Categories" },
+        { value: "Content", label: "Focused" }
+      ],
+      linkHref: "/text-tools",
+      linkText: "Browse Text Tools",
+      linkButtonClass: "btn-warning",
+      gradientFrom: "from-orange-50 to-amber-50",
+      gradientTo: "dark:from-orange-900/20 dark:to-amber-900/20",
+      borderColor: "border-orange-200 dark:border-orange-800",
+      dotColor: "bg-orange-500",
+      statColor: "text-orange-600 dark:text-orange-400"
+    },
+    {
+      icon: "🧮",
+      title: "Math Tools Collection",
+      description: "Mathematical calculators, converters, and computational tools for students and professionals.",
+      features: [
+        { text: "Mathematical calculators" },
+        { text: "Number converters" },
+        { text: "Geometric calculations" },
+        { text: "Statistical tools" }
+      ],
+      stats: [
+        { value: "40+", label: "Math Tools" },
+        { value: "6", label: "Categories" },
+        { value: "Educational", label: "Focused" }
+      ],
+      linkHref: "/math-tools",
+      linkText: "Browse Math Tools",
+      linkButtonClass: "btn-primary",
+      gradientFrom: "from-blue-50 to-sky-50",
+      gradientTo: "dark:from-blue-900/20 dark:to-sky-900/20",
+      borderColor: "border-blue-200 dark:border-blue-800",
+      dotColor: "bg-blue-500",
+      statColor: "text-blue-600 dark:text-blue-400"
+    },
+    {
+      icon: "🔄",
+      title: "Common Collection",
+      description: "General-purpose converters and utilities for everyday use including units, measurements, and formats.",
+      features: [
+        { text: "Unit converters" },
+        { text: "Measurement tools" },
+        { text: "Format converters" },
+        { text: "Everyday utilities" }
+      ],
+      stats: [
+        { value: "50+", label: "Common Tools" },
+        { value: "6", label: "Categories" },
+        { value: "Daily", label: "Use" }
+      ],
+      linkHref: "/common",
+      linkText: "Browse Common Tools",
+      linkButtonClass: "btn-neutral",
+      gradientFrom: "from-gray-50 to-slate-50",
+      gradientTo: "dark:from-gray-900/20 dark:to-slate-900/20",
+      borderColor: "border-gray-200 dark:border-gray-800",
+      dotColor: "bg-gray-500",
+      statColor: "text-gray-600 dark:text-gray-400"
     }
   ];
 
