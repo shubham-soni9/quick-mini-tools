@@ -31,7 +31,7 @@ export async function generateStaticParams() {
   }));
 }
 
-export default function EcologyToolPage({ params }: PageProps) {
+export default async function EcologyToolPage({ params }: PageProps) {
   const { tool } = await params;
   
   return (

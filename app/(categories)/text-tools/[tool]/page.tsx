@@ -31,7 +31,7 @@ export async function generateStaticParams() {
   }));
 }
 
-export default function TextToolsToolPage({ params }: PageProps) {
+export default async function TextToolsToolPage({ params }: PageProps) {
   const { tool } = await params;
   
   return (

@@ -31,7 +31,7 @@ export async function generateStaticParams() {
   }));
 }
 
-export default function BiologyToolPage({ params }: PageProps) {
+export default async function BiologyToolPage({ params }: PageProps) {
   const { tool } = await params;
   
   return (

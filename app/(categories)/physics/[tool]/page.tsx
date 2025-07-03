@@ -31,7 +31,7 @@ export async function generateStaticParams() {
   }));
 }
 
-export default function PhysicsToolPage({ params }: PageProps) {
+export default async function PhysicsToolPage({ params }: PageProps) {
   const { tool } = await params;
   
   return (

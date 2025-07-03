@@ -34,7 +34,7 @@ export async function generateStaticParams() {
   }));
 }
 
-export default function FinanceToolPage({ params }: PageProps) {
+export default async function FinanceToolPage({ params }: PageProps) {
   const { tool } = await params;
   
   return (

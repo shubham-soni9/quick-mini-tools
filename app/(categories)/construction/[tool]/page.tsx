@@ -31,7 +31,7 @@ export async function generateStaticParams() {
   }));
 }
 
-export default function ConstructionToolPage({ params }: PageProps) {
+export default async function ConstructionToolPage({ params }: PageProps) {
   const { tool } = await params;
   
   return (

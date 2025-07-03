@@ -31,7 +31,7 @@ export async function generateStaticParams() {
   }));
 }
 
-export default function ChemistryToolPage({ params }: PageProps) {
+export default async function ChemistryToolPage({ params }: PageProps) {
   const { tool } = await params;
   
   return (
