@@ -238,5 +238,6 @@ export {
   chemistryTools,
   physicsTools,
   biologyTools,
-  ecologyTools
-} from './tools-categories'; 
+  ecologyTools,
+  constructionTools
+} from './tools-categories/index'; 

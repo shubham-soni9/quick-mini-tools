@@ -1,93 +1,83 @@
-import { Tool } from '../constants';
-import { developmentTools } from '../../development/components/development-tools';
-import { healthTools } from './health-tools';
+import { Tool } from '@/app/components/constants';
+
+// Import all tool arrays from their respective category directories
 import { converterTools } from './converter-tools';
-import { networkTools } from './network-tools';
-import { financeTools } from './finance-tools';
-import { textTools } from './text-tools';
-import { chemistryTools } from './chemistry-tools';
-import { physicsTools } from './physics-tools';
-import { biologyTools } from '../../biology/components/biology-tools';
-import { constructionTools } from '../../construction/components/construction-tools';
-import { ecologyTools } from './ecology-tools';
+import { developmentTools } from '@/app/(categories)/development/components/development-tools';
+import { healthTools } from '@/app/(categories)/health/components/health-tools';
+import { networkTools } from '@/app/(categories)/network/components/network-tools';
+import { financeTools } from '@/app/(categories)/finance/components/finance-tools';
+import { textTools } from '@/app/(categories)/text-tools/components/text-tools';
+import { chemistryTools } from '@/app/(categories)/chemistry/components/chemistry-tools';
+import { physicsTools } from '@/app/(categories)/physics/components/physics-tools';
+import { biologyTools } from '@/app/(categories)/biology/components/biology-tools';
+import { ecologyTools } from '@/app/(categories)/ecology/components/ecology-tools';
+import { constructionTools } from '@/app/(categories)/construction/components/construction-tools';
 
-// Combine all tools from different categories
-export const tools: Tool[] = [
-  ...developmentTools,
-  ...healthTools,
-  ...converterTools,
-  ...networkTools,
-  ...financeTools,
-  ...textTools,
-  ...chemistryTools,
-  ...physicsTools,
-  ...biologyTools,
-  ...constructionTools,
-  ...ecologyTools
-];
-
-// Export individual category tools for specific use cases
-export {
+// Re-export all tool arrays
+export { 
+  converterTools,
   developmentTools,
   healthTools,
-  converterTools,
   networkTools,
   financeTools,
   textTools,
   chemistryTools,
   physicsTools,
   biologyTools,
-  constructionTools,
-  ecologyTools
+  ecologyTools,
+  constructionTools
 };
 
-// Helper function to get tool by ID
-export function getToolById(id: string): Tool | undefined {
-  return tools.find(tool => tool.id === id && tool.ready !== false);
-}
+// Combine all tools into a single array
+export const tools: Tool[] = [
+  ...converterTools,
+  ...developmentTools,
+  ...healthTools,
+  ...networkTools,
+  ...financeTools,
+  ...textTools,
+  ...chemistryTools,
+  ...physicsTools,
+  ...biologyTools,
+  ...ecologyTools,
+  ...constructionTools
+];
 
-// Helper function to get all tool IDs for static generation
-export function getAllToolIds(): string[] {
-  return tools
-    .filter(tool => tool.ready !== false)
-    .map(tool => tool.id);
-}
+// Utility functions
+export const getToolById = (id: string): Tool | undefined => {
+  return tools.find(tool => tool.id === id);
+};
 
-// Helper function to get tools by category
-export function getToolsByCategory(category: string): Tool[] {
-  return tools.filter(tool => tool.category === category && tool.ready !== false);
-}
+export const getAllToolIds = (): string[] => {
+  return tools.map(tool => tool.id);
+};
 
-// Helper function to get tools by tags
-export function getToolsByTags(category: string, tags: string): Tool[] {
-  return tools.filter(tool => 
-    tool.category === category && 
-    tool.tags === tags && 
-    tool.ready !== false
-  );
-}
+export const getToolsByCategory = (category: string): Tool[] => {
+  return tools.filter(tool => tool.category === category);
+};
 
-// Helper function to get all tags for a category
-export function getTagsForCategory(category: string): string[] {
+export const getToolsByTags = (tags: string[]): Tool[] => {
+  return tools.filter(tool => {
+    if (!tool.tags) return false;
+    return tags.some(tag => tool.tags?.includes(tag));
+  });
+};
+
+export const getTagsForCategory = (category: string): string[] => {
+  const categoryTools = getToolsByCategory(category);
   const tags = new Set<string>();
-  tools
-    .filter(tool => tool.category === category && tool.ready !== false)
-    .forEach(tool => {
-      if (tool.tags) {
-        tags.add(tool.tags);
-      }
-    });
+  
+  categoryTools.forEach(tool => {
+    if (tool.tags) {
+      tool.tags.split(',').forEach(tag => {
+        tags.add(tag.trim());
+      });
+    }
+  });
+  
   return Array.from(tags);
-}
+};
 
-// Helper function to get tool count by category and tags
-export function getToolCount(category: string, tags?: string): number {
-  if (tags) {
-    return tools.filter(tool => 
-      tool.category === category && 
-      tool.tags === tags && 
-      tool.ready !== false
-    ).length;
-  }
-  return tools.filter(tool => tool.category === category && tool.ready !== false).length;
-} 
+export const getToolCount = (): number => {
+  return tools.length;
+}; 
