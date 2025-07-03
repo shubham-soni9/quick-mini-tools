@@ -22,7 +22,6 @@ import {
 import AmountInWords from '@/app/components/AmountInWords';
 import CurrencySelector from '@/app/components/CurrencySelector';
 import { getCurrencySymbol } from '@/app/components/utils/currencyUtils';
-import PersonalLoanAbout from './PersonalLoanCalculatorAbout';
 
 interface LoanDetails {
   principal: number;
@@ -871,8 +870,6 @@ export default function PersonalLoanCalculator() {
         </div>
       )}
 
-      {/* About Personal Loans Section */}
-      <PersonalLoanAbout />
     </div>
   );
 }

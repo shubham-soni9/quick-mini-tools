@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getToolById, getAllToolIds, categories, Category } from '@/app/components/constants';
 import ToolSkeleton from '@/app/components/ToolSkeleton';
 import PersonalLoanCalculator from '../components/Personal Loan Calculator/PersonalLoanCalculator';
+import PersonalLoanAbout from '../components/Personal Loan Calculator/PersonalLoanCalculatorAbout';
 import { toolFaqData } from '@/app/components/utils/faqMapping';
 
 interface Props {
@@ -99,8 +100,23 @@ export default async function ToolPage({ params }: Props) {
     }
   };
 
+  // Get about content for specific tools
+  const getAboutContent = () => {
+    switch (toolObj.id) {
+      case 'personal-loan-calculator-online':
+        return <PersonalLoanAbout />;
+      default:
+        return null;
+    }
+  };
+
   return (
-    <ToolSkeleton tool={toolObj} category={category} faqData={toolFaqData[toolObj.id]}>
+    <ToolSkeleton 
+      tool={toolObj} 
+      category={category} 
+      faqData={toolFaqData[toolObj.id]}
+      aboutContent={getAboutContent()}
+    >
       {renderToolComponent()}
     </ToolSkeleton>
   );

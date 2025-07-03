@@ -7,9 +7,10 @@ interface ToolSkeletonProps {
   category?: Category;
   children: React.ReactNode;
   faqData?: any[];
+  aboutContent?: React.ReactNode;
 }
 
-export default function ToolSkeleton({ tool, category, children, faqData }: ToolSkeletonProps) {
+export default function ToolSkeleton({ tool, category, children, faqData, aboutContent }: ToolSkeletonProps) {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 relative">
       {/* Breadcrumb - Sticky and contained */}
@@ -76,6 +77,13 @@ export default function ToolSkeleton({ tool, category, children, faqData }: Tool
             <div className="space-y-3">
               {children}
             </div>
+
+            {/* About Section */}
+            {aboutContent && (
+              <div className="mt-3">
+                {aboutContent}
+              </div>
+            )}
 
             {/* FAQ Section */}
             {faqData && faqData.length > 0 && (
