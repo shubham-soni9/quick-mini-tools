@@ -337,30 +337,6 @@ export default function ToolsSection() {
       borderColor: "border-orange-200 dark:border-orange-800",
       dotColor: "bg-orange-500",
       statColor: "text-orange-600 dark:text-orange-400"
-    },
-    {
-      icon: "🔄",
-      title: "Converter Collection",
-      description: "General-purpose converters and utilities for everyday use including units, measurements, and formats.",
-      features: [
-        { text: "Unit converters" },
-        { text: "Measurement tools" },
-        { text: "Format converters" },
-        { text: "Everyday utilities" }
-      ],
-      stats: [
-        { value: `${getActualToolCount("converter")}+`, label: "Converter Tools" },
-        { value: `${getActualSubcategoryCount("converter")}`, label: "Categories" },
-        { value: "Daily", label: "Use" }
-      ],
-      linkHref: "/converter",
-      linkText: "Browse Converter Tools",
-      linkButtonClass: "btn-neutral",
-      gradientFrom: "from-gray-50 to-slate-50",
-      gradientTo: "dark:from-gray-900/20 dark:to-slate-900/20",
-      borderColor: "border-gray-200 dark:border-gray-800",
-      dotColor: "bg-gray-500",
-      statColor: "text-gray-600 dark:text-gray-400"
     }
   ];
 
