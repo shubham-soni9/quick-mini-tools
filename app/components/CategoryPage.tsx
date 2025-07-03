@@ -78,7 +78,7 @@ export default function CategoryPage({
                 </div>
                 
                 {/* Tools List */}
-                <div className="ml-8 space-y-2">
+                <div className="ml-8 space-y-2 lg:hidden">
                   {subcategoryTools.map((tool, index) => (
                     <div key={tool.id} className="flex items-center space-x-3">
                       <span className="text-base-content/60 font-medium min-w-[2rem]">
@@ -94,6 +94,25 @@ export default function CategoryPage({
                         </span>
                       </Link>
                     </div>
+                  ))}
+                </div>
+                
+                {/* Tools Grid for Desktop/Laptop */}
+                <div className="hidden lg:grid lg:grid-cols-2 lg:gap-4 lg:ml-8">
+                  {subcategoryTools.map((tool, index) => (
+                    <Link 
+                      key={tool.id}
+                      href={`/${categorySlug}/${tool.id.replace(`${categorySlug}-`, '')}`}
+                      className="flex items-center space-x-3 p-3 rounded-lg hover:bg-base-200 transition-all duration-200 hover:scale-105"
+                    >
+                      <span className="text-base-content/60 font-medium min-w-[2rem]">
+                        {index + 1}.
+                      </span>
+                      <span className="text-lg">{tool.icon}</span>
+                      <span className="font-medium text-base-content hover:text-primary">
+                        {tool.name}
+                      </span>
+                    </Link>
                   ))}
                 </div>
               </div>
