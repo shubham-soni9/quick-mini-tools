@@ -88,3 +88,20 @@ export const getSubcategoriesForCategory = (category: string): string[] => {
 export const getToolCount = (): number => {
   return tools.length;
 };
+
+export const getToolCountByCategory = (category: string): number => {
+  return getToolsByCategory(category).length;
+};
+
+export const getToolCountsByCategory = (): Record<string, number> => {
+  const counts: Record<string, number> = {};
+  
+  // Get unique categories
+  const categories = new Set(tools.map(tool => tool.category));
+  
+  categories.forEach(category => {
+    counts[category] = getToolCountByCategory(category);
+  });
+  
+  return counts;
+};

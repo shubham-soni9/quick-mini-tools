@@ -230,6 +230,8 @@ export {
   getToolsByCategoryAndSubcategory,
   getSubcategoriesForCategory,
   getToolCount,
+  getToolCountByCategory,
+  getToolCountsByCategory,
   developmentTools,
   healthTools,
   converterTools,

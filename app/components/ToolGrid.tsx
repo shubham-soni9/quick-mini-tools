@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { categories, tools } from "./constants";
+import { categories, tools, getToolCountByCategory, getSubcategoriesForCategory } from "./constants";
 
 interface FeatureHighlight {
   text: string;
@@ -88,6 +88,15 @@ function CollectionCard({
 }
 
 export default function ToolsSection() {
+  // Calculate actual tool counts and subcategory counts
+  const getActualToolCount = (categorySlug: string): number => {
+    return getToolCountByCategory(categorySlug);
+  };
+
+  const getActualSubcategoryCount = (categorySlug: string): number => {
+    return getSubcategoriesForCategory(categorySlug).length;
+  };
+
   const collections = [
     {
       icon: "💻",
@@ -100,8 +109,8 @@ export default function ToolsSection() {
         { text: "Web development utilities" }
       ],
       stats: [
-        { value: "20+", label: "Development Tools" },
-        { value: "4", label: "Categories" },
+        { value: `${getActualToolCount("development")}+`, label: "Development Tools" },
+        { value: `${getActualSubcategoryCount("development")}`, label: "Categories" },
         { value: "Developer", label: "Focused" }
       ],
       linkHref: "/development",
@@ -124,8 +133,8 @@ export default function ToolsSection() {
         { text: "Tax & retirement planning" }
       ],
       stats: [
-        { value: "50+", label: "Finance Tools" },
-        { value: "6", label: "Categories" },
+        { value: `${getActualToolCount("finance")}+`, label: "Finance Tools" },
+        { value: `${getActualSubcategoryCount("finance")}`, label: "Categories" },
         { value: "Professional", label: "Grade" }
       ],
       linkHref: "/finance",
@@ -148,8 +157,8 @@ export default function ToolsSection() {
         { text: "Medical monitoring tools" }
       ],
       stats: [
-        { value: "30+", label: "Health Tools" },
-        { value: "5", label: "Categories" },
+        { value: `${getActualToolCount("health")}+`, label: "Health Tools" },
+        { value: `${getActualSubcategoryCount("health")}`, label: "Categories" },
         { value: "Health", label: "Focused" }
       ],
       linkHref: "/health",
@@ -172,8 +181,8 @@ export default function ToolsSection() {
         { text: "Developer utilities" }
       ],
       stats: [
-        { value: "25+", label: "Network Tools" },
-        { value: "5", label: "Categories" },
+        { value: `${getActualToolCount("network")}+`, label: "Network Tools" },
+        { value: `${getActualSubcategoryCount("network")}`, label: "Categories" },
         { value: "Real-time", label: "Analysis" }
       ],
       linkHref: "/network",
@@ -196,8 +205,8 @@ export default function ToolsSection() {
         { text: "Modern physics tools" }
       ],
       stats: [
-        { value: "100+", label: "Physics Tools" },
-        { value: "12", label: "Categories" },
+        { value: `${getActualToolCount("physics")}+`, label: "Physics Tools" },
+        { value: `${getActualSubcategoryCount("physics")}`, label: "Categories" },
         { value: "Scientific", label: "Accuracy" }
       ],
       linkHref: "/physics",
@@ -220,8 +229,8 @@ export default function ToolsSection() {
         { text: "Project planning tools" }
       ],
       stats: [
-        { value: "15+", label: "Construction Tools" },
-        { value: "3", label: "Categories" },
+        { value: `${getActualToolCount("construction")}+`, label: "Construction Tools" },
+        { value: `${getActualSubcategoryCount("construction")}`, label: "Categories" },
         { value: "Professional", label: "Grade" }
       ],
       linkHref: "/construction",
@@ -244,8 +253,8 @@ export default function ToolsSection() {
         { text: "Conservation planning" }
       ],
       stats: [
-        { value: "20+", label: "Ecology Tools" },
-        { value: "10", label: "Categories" },
+        { value: `${getActualToolCount("ecology")}+`, label: "Ecology Tools" },
+        { value: `${getActualSubcategoryCount("ecology")}`, label: "Categories" },
         { value: "Environmental", label: "Focused" }
       ],
       linkHref: "/ecology",
@@ -268,8 +277,8 @@ export default function ToolsSection() {
         { text: "Physical chemistry" }
       ],
       stats: [
-        { value: "80+", label: "Chemistry Tools" },
-        { value: "10", label: "Categories" },
+        { value: `${getActualToolCount("chemistry")}+`, label: "Chemistry Tools" },
+        { value: `${getActualSubcategoryCount("chemistry")}`, label: "Categories" },
         { value: "Laboratory", label: "Grade" }
       ],
       linkHref: "/chemistry",
@@ -292,8 +301,8 @@ export default function ToolsSection() {
         { text: "Evolutionary biology" }
       ],
       stats: [
-        { value: "60+", label: "Biology Tools" },
-        { value: "9", label: "Categories" },
+        { value: `${getActualToolCount("biology")}+`, label: "Biology Tools" },
+        { value: `${getActualSubcategoryCount("biology")}`, label: "Categories" },
         { value: "Research", label: "Grade" }
       ],
       linkHref: "/biology",
@@ -316,8 +325,8 @@ export default function ToolsSection() {
         { text: "Content generators" }
       ],
       stats: [
-        { value: "25+", label: "Text Tools" },
-        { value: "4", label: "Categories" },
+        { value: `${getActualToolCount("text-tools")}+`, label: "Text Tools" },
+        { value: `${getActualSubcategoryCount("text-tools")}`, label: "Categories" },
         { value: "Content", label: "Focused" }
       ],
       linkHref: "/text-tools",
@@ -330,32 +339,8 @@ export default function ToolsSection() {
       statColor: "text-orange-600 dark:text-orange-400"
     },
     {
-      icon: "🧮",
-      title: "Math Tools Collection",
-      description: "Mathematical calculators, converters, and computational tools for students and professionals.",
-      features: [
-        { text: "Mathematical calculators" },
-        { text: "Number converters" },
-        { text: "Geometric calculations" },
-        { text: "Statistical tools" }
-      ],
-      stats: [
-        { value: "40+", label: "Math Tools" },
-        { value: "6", label: "Categories" },
-        { value: "Educational", label: "Focused" }
-      ],
-      linkHref: "/math-tools",
-      linkText: "Browse Math Tools",
-      linkButtonClass: "btn-primary",
-      gradientFrom: "from-blue-50 to-sky-50",
-      gradientTo: "dark:from-blue-900/20 dark:to-sky-900/20",
-      borderColor: "border-blue-200 dark:border-blue-800",
-      dotColor: "bg-blue-500",
-      statColor: "text-blue-600 dark:text-blue-400"
-    },
-    {
       icon: "🔄",
-      title: "Common Collection",
+      title: "Converter Collection",
       description: "General-purpose converters and utilities for everyday use including units, measurements, and formats.",
       features: [
         { text: "Unit converters" },
@@ -364,12 +349,12 @@ export default function ToolsSection() {
         { text: "Everyday utilities" }
       ],
       stats: [
-        { value: "50+", label: "Common Tools" },
-        { value: "6", label: "Categories" },
+        { value: `${getActualToolCount("converter")}+`, label: "Converter Tools" },
+        { value: `${getActualSubcategoryCount("converter")}`, label: "Categories" },
         { value: "Daily", label: "Use" }
       ],
-      linkHref: "/common",
-      linkText: "Browse Common Tools",
+      linkHref: "/converter",
+      linkText: "Browse Converter Tools",
       linkButtonClass: "btn-neutral",
       gradientFrom: "from-gray-50 to-slate-50",
       gradientTo: "dark:from-gray-900/20 dark:to-slate-900/20",
