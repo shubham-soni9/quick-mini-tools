@@ -22,7 +22,7 @@ import {
 import AmountInWords from '@/app/components/AmountInWords';
 import CurrencySelector from '@/app/components/CurrencySelector';
 import { getCurrencySymbol } from '@/app/components/utils/currencyUtils';
-import PersonalLoanAbout from './PersonalLoanAbout';
+import PersonalLoanAbout from './PersonalLoanCalculatorAbout';
 
 interface LoanDetails {
   principal: number;

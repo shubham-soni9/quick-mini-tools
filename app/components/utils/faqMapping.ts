@@ -45,7 +45,7 @@ import { emiAffordabilityCalculatorFAQs } from "@/tools/finance/EMI Affordabilit
 import { gstCalculatorFAQs } from "@/tools/finance/GST Calculator/gstCalculatorFAQs";
 import { investmentCalculatorFAQs } from "@/tools/finance/Investment Calculator/investmentCalculatorFAQs";
 import { mortgageCalculatorFAQs } from "@/tools/finance/Mortgage Calculator/mortgageCalculatorFAQs";
-import { personalLoanCalculatorFAQs } from "@/tools/finance/Personal Loan Calculator/personalLoanCalculatorFAQs";
+import { personalLoanCalculatorFAQs } from "@/app/(categories)/finance/components/Personal Loan Calculator/PersonalLoanCalcuatatorFaqs";
 import { studentLoanCalculatorFAQs } from "@/tools/finance/Student Loan Calculator/studentLoanCalculatorFAQs";
 import { tipCalculatorFAQs } from "@/tools/finance/Tip Calculator/tipCalculatorFAQs";
 import { alcoholUnitCalculatorFAQs } from "@/tools/Health/Alchohal Unit Calculator/alcoholUnitCalculatorFAQs";
