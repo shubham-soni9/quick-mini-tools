@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const category = categories.find((c: Category) => c.slug === toolObj.category);
   
   return {
-    title: `${toolObj.name} - Free Online Tool | Quick Mini Tools`,
+    title: `${toolObj.name}`,
     description: `${toolObj.description} Use our free ${toolObj.name.toLowerCase()} tool online. Fast, secure, and easy to use.`,
     keywords: [
       toolObj.name.toLowerCase(),
