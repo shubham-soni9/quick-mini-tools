@@ -72,12 +72,6 @@ export default function ToolPage({
         <div className="flex items-center justify-center space-x-2 text-sm text-base-content/50">
           <span>Category:</span>
           <span className="badge badge-outline">{toolData.category}</span>
-          {toolData.tags && (
-            <>
-              <span>•</span>
-              <span className="badge badge-outline">{toolData.tags}</span>
-            </>
-          )}
         </div>
       </div>
 
