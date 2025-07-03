@@ -227,6 +227,7 @@ export {
   getAllToolIds, 
   getToolsByCategory,
   getToolsByTags,
+  getToolsByCategoryAndTag,
   getTagsForCategory,
   getToolCount,
   developmentTools,

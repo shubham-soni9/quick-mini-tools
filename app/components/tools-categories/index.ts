@@ -56,10 +56,19 @@ export const getToolsByCategory = (category: string): Tool[] => {
   return tools.filter(tool => tool.category === category);
 };
 
-export const getToolsByTags = (tags: string[]): Tool[] => {
+export const getToolsByTags = (tags: string[] | string): Tool[] => {
+  const tagsArray = Array.isArray(tags) ? tags : [tags];
   return tools.filter(tool => {
     if (!tool.tags) return false;
-    return tags.some(tag => tool.tags?.includes(tag));
+    return tagsArray.some(tag => tool.tags?.includes(tag));
+  });
+};
+
+export const getToolsByCategoryAndTag = (category: string, tag: string): Tool[] => {
+  return tools.filter(tool => {
+    if (tool.category !== category) return false;
+    if (!tool.tags) return false;
+    return tool.tags.includes(tag);
   });
 };
 
@@ -80,4 +89,4 @@ export const getTagsForCategory = (category: string): string[] => {
 
 export const getToolCount = (): number => {
   return tools.length;
-}; 
+};

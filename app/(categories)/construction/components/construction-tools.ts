@@ -1,4 +1,4 @@
-import { Tool } from '../../components/constants';
+import { Tool } from '@/app/components/constants';
 
 export const constructionTools: Tool[] = [
   // Construction Tools - Area & Volume Calculators 📐

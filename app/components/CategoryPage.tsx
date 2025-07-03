@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { categories, getToolsByCategory, getTagsForCategory, getToolsByTags } from '@/app/components/constants';
+import { categories, getToolsByCategory, getTagsForCategory, getToolsByTags, getToolsByCategoryAndTag } from '@/app/components/constants';
 
 interface CategoryPageProps {
   categorySlug: string;
@@ -60,7 +60,7 @@ export default function CategoryPage({
           <h2 className="text-2xl font-bold text-base-content mb-6">Categories</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {categoryData.tags.map((tag) => {
-              const tagTools = getToolsByTags(categorySlug, tag.slug);
+              const tagTools = getToolsByCategoryAndTag(categorySlug, tag.slug);
               return (
                 <div 
                   key={tag.slug}
@@ -91,7 +91,7 @@ export default function CategoryPage({
 
       {/* Tools by Tags */}
       {tags.map((tag) => {
-        const tagTools = getToolsByTags(categorySlug, tag);
+        const tagTools = getToolsByCategoryAndTag(categorySlug, tag);
         const tagData = categoryData.tags?.find(t => t.slug === tag);
         
         return (

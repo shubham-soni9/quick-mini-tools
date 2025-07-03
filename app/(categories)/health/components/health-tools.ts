@@ -1,4 +1,4 @@
-import { Tool } from '../constants';
+import { Tool } from '@/app/components/constants';
 
 export const healthTools: Tool[] = [
   // Health Tools - Body & Fitness Calculators
