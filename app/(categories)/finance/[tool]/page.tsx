@@ -7,38 +7,38 @@ import { toolFaqData } from '@/app/components/utils/faqMapping';
 
 interface Props {
   params: Promise<{
-    toolId: string;
+    tool: string;
   }>;
 }
 
 // Generate static params for all tools (for SEO and performance)
 export async function generateStaticParams() {
   const toolIds = getAllToolIds();
-  return toolIds.map((toolId: string) => ({
-    toolId: toolId,
+  return toolIds.map((tool: string) => ({
+    tool: tool,
   }));
 }
 
 // Generate metadata for each tool page (for SEO)
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { toolId } = await params;
-  const tool = getToolById(toolId);
+  const { tool } = await params;
+  const toolObj = getToolById(tool);
   
-  if (!tool) {
+  if (!toolObj) {
     return {
       title: 'Tool Not Found - Quick Mini Tools',
       description: 'The requested tool could not be found.',
     };
   }
 
-  const category = categories.find((c: Category) => c.slug === tool.category);
+  const category = categories.find((c: Category) => c.slug === toolObj.category);
   
   return {
-    title: `${tool.name} - Free Online Tool | Quick Mini Tools`,
-    description: `${tool.description} Use our free ${tool.name.toLowerCase()} tool online. Fast, secure, and easy to use.`,
+    title: `${toolObj.name} - Free Online Tool | Quick Mini Tools`,
+    description: `${toolObj.description} Use our free ${toolObj.name.toLowerCase()} tool online. Fast, secure, and easy to use.`,
     keywords: [
-      tool.name.toLowerCase(),
-      tool.category,
+      toolObj.name.toLowerCase(),
+      toolObj.category,
       category?.name.toLowerCase() || '',
       'online tool',
       'free tool',
@@ -47,31 +47,31 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       'calculator'
     ],
     openGraph: {
-      title: `${tool.name} - Free Online Tool | Quick Mini Tools`,
-      description: tool.description,
-      url: `https://quickminitools.com/${tool.id}`,
+      title: `${toolObj.name} - Free Online Tool | Quick Mini Tools`,
+      description: toolObj.description,
+      url: `https://quickminitools.com/finance/${toolObj.id}`,
       siteName: 'Quick Mini Tools',
       type: 'website',
     },
     alternates: {
-      canonical: `/${tool.id}`,
+      canonical: `/finance/${toolObj.id}`,
     },
   };
 }
 
 export default async function ToolPage({ params }: Props) {
-  const { toolId } = await params;
-  const tool = getToolById(toolId);
+  const { tool } = await params;
+  const toolObj = getToolById(tool);
   
-  if (!tool) {
+  if (!toolObj) {
     notFound();
   }
 
-  const category = categories.find((c: Category) => c.slug === tool.category);
+  const category = categories.find((c: Category) => c.slug === toolObj.category);
 
   // Render the appropriate tool component
   const renderToolComponent = () => {
-    switch (tool.id) {
+    switch (toolObj.id) {
       case 'personal-loan-calculator-online':
         return <PersonalLoanCalculator />;
       default:
@@ -79,16 +79,16 @@ export default async function ToolPage({ params }: Props) {
         return (
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
             <div className="text-center space-y-4">
-              <div className="text-6xl">{tool.icon}</div>
+              <div className="text-6xl">{toolObj.icon}</div>
               <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
-                {tool.name} Tool
+                {toolObj.name} Tool
               </h2>
               <p className="text-gray-600 dark:text-gray-400">
-                {tool.description}
+                {toolObj.description}
               </p>
               <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
                 <p className="text-sm text-blue-800 dark:text-blue-200">
-                  🚀 This is a placeholder for the {tool.name} functionality.
+                  🚀 This is a placeholder for the {toolObj.name} functionality.
                   <br />
                   The actual tool implementation will be added here.
                 </p>
@@ -100,7 +100,7 @@ export default async function ToolPage({ params }: Props) {
   };
 
   return (
-    <ToolSkeleton tool={tool} category={category} faqData={toolFaqData[tool.id]}>
+    <ToolSkeleton tool={toolObj} category={category} faqData={toolFaqData[toolObj.id]}>
       {renderToolComponent()}
     </ToolSkeleton>
   );
