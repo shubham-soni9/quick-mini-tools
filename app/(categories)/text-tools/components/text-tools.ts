@@ -8,7 +8,8 @@ export const textTools: Tool[] = [
     description: "Compare and find differences between two text files or strings with highlighted changes.",
     icon: "📝",
     category: "text-tools",
-    subcategory: "text-processing"
+    subcategory: "text-processing",
+    ready: false
   },
   {
     id: "text-case-converter",
@@ -16,7 +17,8 @@ export const textTools: Tool[] = [
     description: "Convert text between different cases: UPPERCASE, lowercase, Title Case, and more.",
     icon: "🔄",
     category: "text-tools",
-    subcategory: "text-processing"
+    subcategory: "text-processing",
+    ready: false
   },
   {
     id: "text-counter-character-word-line",
@@ -24,7 +26,8 @@ export const textTools: Tool[] = [
     description: "Count characters, words, lines, and paragraphs in text with detailed statistics.",
     icon: "📊",
     category: "text-tools",
-    subcategory: "text-processing"
+    subcategory: "text-processing",
+    ready: false
   },
   {
     id: "text-reverser-online",
@@ -32,7 +35,8 @@ export const textTools: Tool[] = [
     description: "Reverse text characters, words, or lines for creative writing and analysis.",
     icon: "🔄",
     category: "text-tools",
-    subcategory: "text-processing"
+    subcategory: "text-processing",
+    ready: false
   },
 
   // Formatting Tools
@@ -42,7 +46,8 @@ export const textTools: Tool[] = [
     description: "Format, validate, and beautify JSON data with syntax highlighting and error detection.",
     icon: "📋",
     category: "text-tools",
-    subcategory: "formatting"
+    subcategory: "formatting",
+    ready: false
   },
   {
     id: "xml-formatter-validator",
@@ -50,7 +55,8 @@ export const textTools: Tool[] = [
     description: "Format and validate XML documents with proper indentation and syntax checking.",
     icon: "📄",
     category: "text-tools",
-    subcategory: "formatting"
+    subcategory: "formatting",
+    ready: false
   },
   {
     id: "sql-formatter-beautifier",
@@ -58,7 +64,8 @@ export const textTools: Tool[] = [
     description: "Format SQL queries with proper indentation, capitalization, and readability.",
     icon: "🗄️",
     category: "text-tools",
-    subcategory: "formatting"
+    subcategory: "formatting",
+    ready: false
   },
   {
     id: "css-formatter-beautifier",
@@ -66,7 +73,8 @@ export const textTools: Tool[] = [
     description: "Format CSS code with proper indentation and organization for better readability.",
     icon: "🎨",
     category: "text-tools",
-    subcategory: "formatting"
+    subcategory: "formatting",
+    ready: false
   },
 
   // Encryption & Security Tools
@@ -76,7 +84,8 @@ export const textTools: Tool[] = [
     description: "Encode and decode Base64 strings for data transmission and storage.",
     icon: "🔐",
     category: "text-tools",
-    subcategory: "encryption-security"
+    subcategory: "encryption-security",
+    ready: false
   },
   {
     id: "hash-generator-md5-sha1-sha256-online",
@@ -84,7 +93,8 @@ export const textTools: Tool[] = [
     description: "Generate cryptographic hashes (MD5, SHA-1, SHA-256, SHA-512) for data integrity.",
     icon: "🔒",
     category: "text-tools",
-    subcategory: "encryption-security"
+    subcategory: "encryption-security",
+    ready: false
   },
   {
     id: "url-encoder-decoder-online-tool",
@@ -92,7 +102,8 @@ export const textTools: Tool[] = [
     description: "Encode and decode URLs, handle special characters, and convert between URL-safe formats.",
     icon: "🔗",
     category: "text-tools",
-    subcategory: "encryption-security"
+    subcategory: "encryption-security",
+    ready: false
   },
   {
     id: "jwt-debugger-online",
@@ -100,7 +111,8 @@ export const textTools: Tool[] = [
     description: "Inspect and debug JWT tokens with header and payload analysis.",
     icon: "🔍",
     category: "text-tools",
-    subcategory: "encryption-security"
+    subcategory: "encryption-security",
+    ready: false
   },
 
   // Generators
@@ -110,7 +122,8 @@ export const textTools: Tool[] = [
     description: "Generate unique identifiers (UUIDs) in various formats for database records and APIs.",
     icon: "🆔",
     category: "text-tools",
-    subcategory: "generators"
+    subcategory: "generators",
+    ready: false
   },
   {
     id: "lorem-ipsum-generator",
@@ -118,7 +131,8 @@ export const textTools: Tool[] = [
     description: "Generate placeholder text in Lorem Ipsum format for design and development.",
     icon: "📄",
     category: "text-tools",
-    subcategory: "generators"
+    subcategory: "generators",
+    ready: false
   },
   {
     id: "password-generator-online",
@@ -126,7 +140,8 @@ export const textTools: Tool[] = [
     description: "Generate secure passwords with customizable length and character types.",
     icon: "🔑",
     category: "text-tools",
-    subcategory: "generators"
+    subcategory: "generators",
+    ready: false
   },
   {
     id: "random-text-generator",
@@ -134,6 +149,7 @@ export const textTools: Tool[] = [
     description: "Generate random text strings for testing and placeholder content.",
     icon: "🎲",
     category: "text-tools",
-    subcategory: "generators"
+    subcategory: "generators",
+    ready: false
   }
 ]; 

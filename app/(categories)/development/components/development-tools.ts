@@ -7,7 +7,8 @@ export const developmentTools: Tool[] = [
     description: "Encode and decode Base64 strings.",
     icon: "💻",
     category: "development",
-    subcategory: "code-tools"
+    subcategory: "code-tools",
+    ready: false
   },
   {
     id: "jwt-debugger-online",
@@ -15,7 +16,8 @@ export const developmentTools: Tool[] = [
     description: "Inspect and debug JWT tokens.",
     icon: "💻",
     category: "development",
-    subcategory: "web-development"
+    subcategory: "web-development",
+    ready: false
   },
   {
     id: "text-diff-checker-online-tool",
@@ -23,7 +25,8 @@ export const developmentTools: Tool[] = [
     description: "Compare and find differences between two text files or strings with highlighted changes.",
     icon: "📝",
     category: "development",
-    subcategory: "web-development"
+    subcategory: "web-development",
+    ready: false
   },
   {
     id: "uuid-generator-online-tool",
@@ -31,7 +34,8 @@ export const developmentTools: Tool[] = [
     description: "Generate unique identifiers (UUIDs) in various formats for database records and API endpoints.",
     icon: "🆔",
     category: "development",
-    subcategory: "code-tools"
+    subcategory: "code-tools",
+    ready: false
   },
   {
     id: "color-converter-hex-rgb-hsl-online",
@@ -39,7 +43,8 @@ export const developmentTools: Tool[] = [
     description: "Convert colors between HEX, RGB, and HSL formats with real-time preview and color picker.",
     icon: "🎨",
     category: "development",
-    subcategory: "code-tools"
+    subcategory: "code-tools",
+    ready: false
   },
   {
     id: "json-formatter-validator-online-tool",
@@ -47,7 +52,8 @@ export const developmentTools: Tool[] = [
     description: "Format, validate, and beautify JSON data with syntax highlighting and error detection.",
     icon: "📋",
     category: "development",
-    subcategory: "data-formats"
+    subcategory: "data-formats",
+    ready: false
   },
   {
     id: "url-encoder-decoder-online-tool",
@@ -55,7 +61,8 @@ export const developmentTools: Tool[] = [
     description: "Encode and decode URLs, handle special characters, and convert between URL-safe formats.",
     icon: "🔗",
     category: "development",
-    subcategory: "web-development"
+    subcategory: "web-development",
+    ready: false
   },
   {
     id: "hash-generator-md5-sha1-sha256-online",
@@ -63,6 +70,7 @@ export const developmentTools: Tool[] = [
     description: "Generate cryptographic hashes (MD5, SHA-1, SHA-256, SHA-512) for data integrity and security.",
     icon: "🔐",
     category: "development",
-    subcategory: "security"
+    subcategory: "security",
+    ready: false
   }
 ]; 

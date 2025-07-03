@@ -8,7 +8,8 @@ export const financeTools: Tool[] = [
     description: "Estimate EMIs, total interest, and repayment schedule for personal loans with detailed breakdown.",
     icon: "💳",
     category: "finance",
-    subcategory: "loans-debt"
+    subcategory: "loans-debt",
+    ready: false
   },
   {
     id: "auto-loan-calculator-online",
@@ -16,7 +17,8 @@ export const financeTools: Tool[] = [
     description: "Calculate monthly car loan payments, total interest, and complete amortization schedule.",
     icon: "🚗",
     category: "finance",
-    subcategory: "loans-debt"
+    subcategory: "loans-debt",
+    ready: false
   },
   {
     id: "student-loan-calculator-online",
@@ -24,7 +26,8 @@ export const financeTools: Tool[] = [
     description: "Plan repayment strategies and explore refinancing options for education loans.",
     icon: "🎓",
     category: "finance",
-    subcategory: "loans-debt"
+    subcategory: "loans-debt",
+    ready: false
   },
   {
     id: "debt-snowball-avalanche-calculator",
@@ -32,7 +35,8 @@ export const financeTools: Tool[] = [
     description: "Compare debt payoff strategies to find the most efficient way to eliminate debt.",
     icon: "📊",
     category: "finance",
-    subcategory: "loans-debt"
+    subcategory: "loans-debt",
+    ready: false
   },
   {
     id: "payday-loan-calculator-online",
@@ -40,7 +44,8 @@ export const financeTools: Tool[] = [
     description: "Determine the true cost and repayment schedule for high-interest payday loans.",
     icon: "⚠️",
     category: "finance",
-    subcategory: "loans-debt"
+    subcategory: "loans-debt",
+    ready: false
   },
   {
     id: "loan-comparison-calculator-online",
@@ -48,7 +53,8 @@ export const financeTools: Tool[] = [
     description: "Compare costs, interest rates, and terms between multiple loan options side by side.",
     icon: "⚖️",
     category: "finance",
-    subcategory: "loans-debt"
+    subcategory: "loans-debt",
+    ready: false
   },
   {
     id: "credit-card-payoff-calculator",
@@ -56,7 +62,8 @@ export const financeTools: Tool[] = [
     description: "Calculate how long it will take to repay credit card debt and find optimal payment strategies.",
     icon: "💳",
     category: "finance",
-    subcategory: "loans-debt"
+    subcategory: "loans-debt",
+    ready: false
   },
   {
     id: "business-loan-calculator-online",
@@ -64,7 +71,8 @@ export const financeTools: Tool[] = [
     description: "Compute repayment schedule and total interest for business loans and financing.",
     icon: "🏢",
     category: "finance",
-    subcategory: "loans-debt"
+    subcategory: "loans-debt",
+    ready: false
   },
   {
     id: "debt-to-income-ratio-calculator",
@@ -72,7 +80,8 @@ export const financeTools: Tool[] = [
     description: "Assess your financial health based on monthly income and debt payments.",
     icon: "📈",
     category: "finance",
-    subcategory: "loans-debt"
+    subcategory: "loans-debt",
+    ready: false
   },
 
   // Finance Tools - Mortgage & Real Estate
@@ -82,7 +91,8 @@ export const financeTools: Tool[] = [
     description: "Calculate monthly mortgage payments with principal, interest, taxes, and insurance (PITI).",
     icon: "🏠",
     category: "finance",
-    subcategory: "mortgage-real-estate"
+    subcategory: "mortgage-real-estate",
+    ready: false
   },
   {
     id: "home-affordability-calculator",
@@ -90,7 +100,8 @@ export const financeTools: Tool[] = [
     description: "Find out how much house you can afford based on your income, expenses, and down payment.",
     icon: "💰",
     category: "finance",
-    subcategory: "mortgage-real-estate"
+    subcategory: "mortgage-real-estate",
+    ready: false
   },
   {
     id: "rent-vs-buy-calculator-online",
@@ -98,7 +109,8 @@ export const financeTools: Tool[] = [
     description: "Compare the long-term cost of renting vs. buying a home with detailed financial analysis.",
     icon: "🏘️",
     category: "finance",
-    subcategory: "mortgage-real-estate"
+    subcategory: "mortgage-real-estate",
+    ready: false
   },
   {
     id: "refinance-calculator-online",
@@ -106,7 +118,8 @@ export const financeTools: Tool[] = [
     description: "Estimate your savings when refinancing a mortgage and calculate break-even point.",
     icon: "🔄",
     category: "finance",
-    subcategory: "mortgage-real-estate"
+    subcategory: "mortgage-real-estate",
+    ready: false
   },
   {
     id: "reverse-mortgage-calculator",
@@ -114,7 +127,8 @@ export const financeTools: Tool[] = [
     description: "Calculate how much money seniors can receive from a reverse mortgage.",
     icon: "👴",
     category: "finance",
-    subcategory: "mortgage-real-estate"
+    subcategory: "mortgage-real-estate",
+    ready: false
   },
   {
     id: "property-tax-calculator-online",
@@ -122,7 +136,8 @@ export const financeTools: Tool[] = [
     description: "Estimate annual property tax based on home value and local tax rates.",
     icon: "🏛️",
     category: "finance",
-    subcategory: "mortgage-real-estate"
+    subcategory: "mortgage-real-estate",
+    ready: false
   },
 
   // Finance Tools - Investments & Wealth
@@ -132,7 +147,8 @@ export const financeTools: Tool[] = [
     description: "Project future investment value based on returns, time period, and compound interest.",
     icon: "📈",
     category: "finance",
-    subcategory: "investments-wealth"
+    subcategory: "investments-wealth",
+    ready: false
   },
   {
     id: "sip-calculator-systematic-investment-plan",
@@ -140,7 +156,8 @@ export const financeTools: Tool[] = [
     description: "Calculate returns from periodic mutual fund investments with compound growth.",
     icon: "📊",
     category: "finance",
-    subcategory: "investments-wealth"
+    subcategory: "investments-wealth",
+    ready: false
   },
   {
     id: "fd-calculator-fixed-deposit-online",
@@ -148,7 +165,8 @@ export const financeTools: Tool[] = [
     description: "Determine maturity amount and interest earned on fixed deposits with different tenures.",
     icon: "🏦",
     category: "finance",
-    subcategory: "investments-wealth"
+    subcategory: "investments-wealth",
+    ready: false
   },
   {
     id: "rd-calculator-recurring-deposit",
@@ -156,7 +174,8 @@ export const financeTools: Tool[] = [
     description: "Compute returns on monthly recurring deposits with compound interest calculation.",
     icon: "💰",
     category: "finance",
-    subcategory: "investments-wealth"
+    subcategory: "investments-wealth",
+    ready: false
   },
   {
     id: "ppf-calculator-public-provident-fund",
@@ -164,7 +183,8 @@ export const financeTools: Tool[] = [
     description: "Estimate maturity amount and tax-free returns of PPF investment over 15 years.",
     icon: "🏛️",
     category: "finance",
-    subcategory: "investments-wealth"
+    subcategory: "investments-wealth",
+    ready: false
   },
   {
     id: "mutual-fund-calculator-online",
@@ -172,7 +192,8 @@ export const financeTools: Tool[] = [
     description: "Calculate fund value growth via lump sum or SIP investments with expense ratio.",
     icon: "📊",
     category: "finance",
-    subcategory: "investments-wealth"
+    subcategory: "investments-wealth",
+    ready: false
   },
   {
     id: "lumpsum-vs-sip-calculator",
@@ -180,7 +201,8 @@ export const financeTools: Tool[] = [
     description: "Compare investment growth between lump sum and systematic investment plan strategies.",
     icon: "⚖️",
     category: "finance",
-    subcategory: "investments-wealth"
+    subcategory: "investments-wealth",
+    ready: false
   },
   {
     id: "stock-return-calculator-online",
@@ -188,7 +210,8 @@ export const financeTools: Tool[] = [
     description: "Calculate growth of stock investments based on past or expected returns.",
     icon: "📈",
     category: "finance",
-    subcategory: "investments-wealth"
+    subcategory: "investments-wealth",
+    ready: false
   },
   {
     id: "cagr-calculator-compound-annual-growth-rate",
@@ -196,7 +219,8 @@ export const financeTools: Tool[] = [
     description: "Determine the annual growth rate of investments over a specific time period.",
     icon: "📊",
     category: "finance",
-    subcategory: "investments-wealth"
+    subcategory: "investments-wealth",
+    ready: false
   },
   {
     id: "dividend-reinvestment-calculator-drip",
@@ -204,7 +228,8 @@ export const financeTools: Tool[] = [
     description: "Estimate value of investments with reinvested dividends and compound growth.",
     icon: "🔄",
     category: "finance",
-    subcategory: "investments-wealth"
+    subcategory: "investments-wealth",
+    ready: false
   },
   {
     id: "irr-calculator-internal-rate-of-return",
@@ -212,7 +237,8 @@ export const financeTools: Tool[] = [
     description: "Calculate the internal rate of return for investment projects and cash flows.",
     icon: "📊",
     category: "finance",
-    subcategory: "investments-wealth"
+    subcategory: "investments-wealth",
+    ready: false
   },
   {
     id: "forex-trading-calculator",
@@ -220,7 +246,8 @@ export const financeTools: Tool[] = [
     description: "Calculate pip values, position sizes, and risk management for forex trading.",
     icon: "💱",
     category: "finance",
-    subcategory: "investments-wealth"
+    subcategory: "investments-wealth",
+    ready: false
   },
   {
     id: "crypto-profit-calculator",
@@ -228,7 +255,8 @@ export const financeTools: Tool[] = [
     description: "Calculate profits, losses, and returns from cryptocurrency investments and trading.",
     icon: "₿",
     category: "finance",
-    subcategory: "investments-wealth"
+    subcategory: "investments-wealth",
+    ready: false
   },
 
   // Finance Tools - Taxes & Accounting
@@ -238,7 +266,8 @@ export const financeTools: Tool[] = [
     description: "Calculate tax on capital gains from investments, property, and asset sales.",
     icon: "🧾",
     category: "finance",
-    subcategory: "taxes-accounting"
+    subcategory: "taxes-accounting",
+    ready: false
   },
   {
     id: "gst-calculator-tax-add-remove",
@@ -246,7 +275,8 @@ export const financeTools: Tool[] = [
     description: "Add or remove GST (Goods and Services Tax) from prices with different tax rates.",
     icon: "🧾",
     category: "finance",
-    subcategory: "taxes-accounting"
+    subcategory: "taxes-accounting",
+    ready: false
   },
   {
     id: "discount-calculator-percentage-off",
@@ -254,7 +284,8 @@ export const financeTools: Tool[] = [
     description: "Calculate discounts, final prices, and savings from original price and percentage off.",
     icon: "🏷️",
     category: "finance",
-    subcategory: "taxes-accounting"
+    subcategory: "taxes-accounting",
+    ready: false
   },
   {
     id: "currency-converter-online",
@@ -262,7 +293,8 @@ export const financeTools: Tool[] = [
     description: "Convert between global currencies using real-time or sample exchange rates.",
     icon: "💱",
     category: "finance",
-    subcategory: "taxes-accounting"
+    subcategory: "taxes-accounting",
+    ready: false
   },
   {
     id: "inflation-adjusted-return-calculator",
@@ -270,7 +302,8 @@ export const financeTools: Tool[] = [
     description: "Calculate real returns by adjusting for inflation and purchasing power changes.",
     icon: "📊",
     category: "finance",
-    subcategory: "taxes-accounting"
+    subcategory: "taxes-accounting",
+    ready: false
   },
 
   // Finance Tools - Retirement & Savings
@@ -280,7 +313,8 @@ export const financeTools: Tool[] = [
     description: "Plan your retirement savings and estimate required monthly contributions.",
     icon: "👴",
     category: "finance",
-    subcategory: "retirement-savings"
+    subcategory: "retirement-savings",
+    ready: false
   },
   {
     id: "emergency-fund-calculator",
@@ -288,7 +322,8 @@ export const financeTools: Tool[] = [
     description: "Calculate how much emergency savings you need based on monthly expenses.",
     icon: "🆘",
     category: "finance",
-    subcategory: "retirement-savings"
+    subcategory: "retirement-savings",
+    ready: false
   },
   {
     id: "pension-calculator-online",
@@ -296,7 +331,8 @@ export const financeTools: Tool[] = [
     description: "Estimate pension benefits and retirement income from various pension plans.",
     icon: "🏛️",
     category: "finance",
-    subcategory: "retirement-savings"
+    subcategory: "retirement-savings",
+    ready: false
   },
   {
     id: "gratuity-calculator-online",
@@ -304,7 +340,8 @@ export const financeTools: Tool[] = [
     description: "Calculate gratuity amount based on salary, years of service, and employment terms.",
     icon: "💰",
     category: "finance",
-    subcategory: "retirement-savings"
+    subcategory: "retirement-savings",
+    ready: false
   },
   {
     id: "depreciation-calculator-online",
@@ -312,7 +349,8 @@ export const financeTools: Tool[] = [
     description: "Calculate asset depreciation using different methods for accounting and tax purposes.",
     icon: "📉",
     category: "finance",
-    subcategory: "retirement-savings"
+    subcategory: "retirement-savings",
+    ready: false
   },
 
   // Finance Tools - Currency & Crypto
@@ -322,7 +360,8 @@ export const financeTools: Tool[] = [
     description: "Calculate savings from transferring credit card balances to lower interest cards.",
     icon: "💳",
     category: "finance",
-    subcategory: "currency-crypto"
+    subcategory: "currency-crypto",
+    ready: false
   },
   {
     id: "afr-calculator-applicable-federal-rate",
@@ -330,7 +369,8 @@ export const financeTools: Tool[] = [
     description: "Calculate applicable federal rates for loans and interest calculations.",
     icon: "🏛️",
     category: "finance",
-    subcategory: "currency-crypto"
+    subcategory: "currency-crypto",
+    ready: false
   },
   {
     id: "apy-calculator-annual-percentage-yield",
@@ -338,7 +378,8 @@ export const financeTools: Tool[] = [
     description: "Calculate annual percentage yield for savings accounts and investments.",
     icon: "📊",
     category: "finance",
-    subcategory: "currency-crypto"
+    subcategory: "currency-crypto",
+    ready: false
   },
   {
     id: "cd-calculator-certificate-of-deposit",
@@ -346,7 +387,8 @@ export const financeTools: Tool[] = [
     description: "Calculate returns on certificate of deposit investments with different terms.",
     icon: "🏦",
     category: "finance",
-    subcategory: "currency-crypto"
+    subcategory: "currency-crypto",
+    ready: false
   },
   {
     id: "credit-score-simulator",
@@ -354,6 +396,7 @@ export const financeTools: Tool[] = [
     description: "Simulate how different financial actions affect your credit score.",
     icon: "📊",
     category: "finance",
-    subcategory: "currency-crypto"
+    subcategory: "currency-crypto",
+    ready: false
   }
 ]; 

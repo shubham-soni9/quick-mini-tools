@@ -8,7 +8,7 @@ export const chemistryTools: Tool[] = [
     description: "Find the number of protons, neutrons, and electrons in an atom.",
     icon: "⚛️",
     category: "chemistry",
-    subcategory: "general-chemistry"
+    subcategory: "general-chemistry",    ready: false
   },
   {
     id: "atomic-mass-calculator",
@@ -16,7 +16,7 @@ export const chemistryTools: Tool[] = [
     description: "Calculate atomic mass in atomic mass units and kilograms from protons and neutrons.",
     icon: "⚖️",
     category: "chemistry",
-    subcategory: "general-chemistry"
+    subcategory: "general-chemistry",   ready: false
   },
   {
     id: "average-atomic-mass-calculator",
@@ -24,7 +24,7 @@ export const chemistryTools: Tool[] = [
     description: "Determine average atomic mass of elements based on isotopic mass and natural abundance.",
     icon: "📊",
     category: "chemistry",
-    subcategory: "general-chemistry"
+    subcategory: "general-chemistry",    ready: false
   },
   {
     id: "bond-order-calculator",
@@ -32,7 +32,8 @@ export const chemistryTools: Tool[] = [
     description: "Find bond order using Lewis structures or molecular orbital theory formulas.",
     icon: "🔗",
     category: "chemistry",
-    subcategory: "general-chemistry"
+    subcategory: "general-chemistry",
+    ready: false
   },
   {
     id: "chemical-name-calculator",
@@ -40,7 +41,8 @@ export const chemistryTools: Tool[] = [
     description: "Generate the name of ionic compounds from their chemical formulas.",
     icon: "🧪",
     category: "chemistry",
-    subcategory: "general-chemistry"
+    subcategory: "general-chemistry",
+    ready: false
   },
   {
     id: "effective-nuclear-charge-calculator",
@@ -48,7 +50,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate the effect of shielding on electrons in atoms.",
     icon: "⚡",
     category: "chemistry",
-    subcategory: "general-chemistry"
+    subcategory: "general-chemistry",
+    ready: false
   },
   {
     id: "electron-configuration-calculator",
@@ -56,7 +59,8 @@ export const chemistryTools: Tool[] = [
     description: "Find full electronic configuration and valence electrons of any periodic element.",
     icon: "🔋",
     category: "chemistry",
-    subcategory: "general-chemistry"
+    subcategory: "general-chemistry",
+    ready: false
   },
   {
     id: "electronegativity-calculator",
@@ -64,7 +68,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate bond type formed between two atoms based on their electronegativities.",
     icon: "🧲",
     category: "chemistry",
-    subcategory: "general-chemistry"
+    subcategory: "general-chemistry",
+    ready: false
   },
   {
     id: "molar-mass-calculator",
@@ -72,7 +77,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate grams contained in 1 mole of any element or chemical compound.",
     icon: "⚗️",
     category: "chemistry",
-    subcategory: "general-chemistry"
+    subcategory: "general-chemistry",
+    ready: false
   },
   {
     id: "percent-composition-calculator",
@@ -80,7 +86,8 @@ export const chemistryTools: Tool[] = [
     description: "Compute percentage of elements by weight in a given chemical compound.",
     icon: "📈",
     category: "chemistry",
-    subcategory: "general-chemistry"
+    subcategory: "general-chemistry",
+    ready: false
   },
   {
     id: "percent-ionic-character-calculator",
@@ -88,7 +95,8 @@ export const chemistryTools: Tool[] = [
     description: "Find behavior of chemical bonds between any two atoms.",
     icon: "🔬",
     category: "chemistry",
-    subcategory: "general-chemistry"
+    subcategory: "general-chemistry",
+    ready: false
   },
   {
     id: "pka-calculator",
@@ -96,7 +104,8 @@ export const chemistryTools: Tool[] = [
     description: "Find pKa from pH using Henderson-Hasselbalch equation or acid dissociation constants.",
     icon: "🧪",
     category: "chemistry",
-    subcategory: "general-chemistry"
+    subcategory: "general-chemistry",
+    ready: false
   },
 
   // Chemistry Tools - Stoichiometry
@@ -106,7 +115,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate the rate between mass of air and mass of fuel in complete combustion.",
     icon: "🔥",
     category: "chemistry",
-    subcategory: "stoichiometry"
+    subcategory: "stoichiometry",
+    ready: false
   },
   {
     id: "atom-economy-calculator",
@@ -114,7 +124,8 @@ export const chemistryTools: Tool[] = [
     description: "Estimate quantity of waste in chemical reactions.",
     icon: "♻️",
     category: "chemistry",
-    subcategory: "stoichiometry"
+    subcategory: "stoichiometry",
+    ready: false
   },
   {
     id: "avogadros-number-calculator",
@@ -122,7 +133,8 @@ export const chemistryTools: Tool[] = [
     description: "Find the number of molecules in a mole.",
     icon: "🔢",
     category: "chemistry",
-    subcategory: "stoichiometry"
+    subcategory: "stoichiometry",
+    ready: false
   },
   {
     id: "grams-to-moles-calculator",
@@ -130,7 +142,8 @@ export const chemistryTools: Tool[] = [
     description: "Convert between grams and moles of a substance with specific mass.",
     icon: "⚖️",
     category: "chemistry",
-    subcategory: "stoichiometry"
+    subcategory: "stoichiometry",
+    ready: false
   },
   {
     id: "hydrogen-ion-concentration-calculator",
@@ -138,7 +151,8 @@ export const chemistryTools: Tool[] = [
     description: "Determine hydrogen ion concentration from pH values.",
     icon: "🧪",
     category: "chemistry",
-    subcategory: "stoichiometry"
+    subcategory: "stoichiometry",
+    ready: false
   },
   {
     id: "molality-calculator",
@@ -146,7 +160,8 @@ export const chemistryTools: Tool[] = [
     description: "Find molal concentration given moles of solute and mass of solvent.",
     icon: "⚗️",
     category: "chemistry",
-    subcategory: "stoichiometry"
+    subcategory: "stoichiometry",
+    ready: false
   },
   {
     id: "molarity-calculator",
@@ -154,7 +169,8 @@ export const chemistryTools: Tool[] = [
     description: "Determine solution molarity and understand molar concentration.",
     icon: "🧬",
     category: "chemistry",
-    subcategory: "stoichiometry"
+    subcategory: "stoichiometry",
+    ready: false
   },
   {
     id: "molar-mass-of-gas-calculator",
@@ -162,7 +178,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate molar mass of a gas using the ideal gas law.",
     icon: "💨",
     category: "chemistry",
-    subcategory: "stoichiometry"
+    subcategory: "stoichiometry",
+    ready: false
   },
   {
     id: "mole-calculator",
@@ -170,7 +187,8 @@ export const chemistryTools: Tool[] = [
     description: "Convert between moles, molecular weight and mass.",
     icon: "🔢",
     category: "chemistry",
-    subcategory: "stoichiometry"
+    subcategory: "stoichiometry",
+    ready: false
   },
   {
     id: "molecular-weight-calculator",
@@ -178,7 +196,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate the mass of a given molecule.",
     icon: "⚖️",
     category: "chemistry",
-    subcategory: "stoichiometry"
+    subcategory: "stoichiometry",
+    ready: false
   },
   {
     id: "mole-fraction-calculator",
@@ -186,7 +205,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate mole fractions using two different methods.",
     icon: "📊",
     category: "chemistry",
-    subcategory: "stoichiometry"
+    subcategory: "stoichiometry",
+    ready: false
   },
   {
     id: "normality-calculator",
@@ -194,7 +214,8 @@ export const chemistryTools: Tool[] = [
     description: "Find number of equivalents present per liter of solution.",
     icon: "🧪",
     category: "chemistry",
-    subcategory: "stoichiometry"
+    subcategory: "stoichiometry",
+    ready: false
   },
   {
     id: "ppm-to-molarity-calculator",
@@ -202,7 +223,8 @@ export const chemistryTools: Tool[] = [
     description: "Convert ppm (parts per million) to molarity for solutions.",
     icon: "🔄",
     category: "chemistry",
-    subcategory: "stoichiometry"
+    subcategory: "stoichiometry",
+    ready: false
   },
 
   // Chemistry Tools - Mixtures and Solutions
@@ -212,7 +234,8 @@ export const chemistryTools: Tool[] = [
     description: "Determine ratio of chemical activity to molar concentration of a substance.",
     icon: "📊",
     category: "chemistry",
-    subcategory: "mixtures-solutions"
+    subcategory: "mixtures-solutions",
+    ready: false
   },
   {
     id: "alligation-calculator",
@@ -220,7 +243,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate alligation ratios of two solutions to produce intermediate concentration.",
     icon: "🧪",
     category: "chemistry",
-    subcategory: "mixtures-solutions"
+    subcategory: "mixtures-solutions",
+    ready: false
   },
   {
     id: "bleach-dilution-calculator",
@@ -228,7 +252,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate chlorine and water needed for desired bleach concentration.",
     icon: "🧴",
     category: "chemistry",
-    subcategory: "mixtures-solutions"
+    subcategory: "mixtures-solutions",
+    ready: false
   },
   {
     id: "buffer-capacity-calculator",
@@ -236,7 +261,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate resistance of a buffer to pH change.",
     icon: "🛡️",
     category: "chemistry",
-    subcategory: "mixtures-solutions"
+    subcategory: "mixtures-solutions",
+    ready: false
   },
   {
     id: "buffer-ph-calculator",
@@ -244,7 +270,8 @@ export const chemistryTools: Tool[] = [
     description: "Compute pH of a buffer based on acid or base components.",
     icon: "🧪",
     category: "chemistry",
-    subcategory: "mixtures-solutions"
+    subcategory: "mixtures-solutions",
+    ready: false
   },
   {
     id: "concentration-calculator",
@@ -252,7 +279,8 @@ export const chemistryTools: Tool[] = [
     description: "Recompute concentration (molarity and percentage concentration).",
     icon: "📊",
     category: "chemistry",
-    subcategory: "mixtures-solutions"
+    subcategory: "mixtures-solutions",
+    ready: false
   },
   {
     id: "dilution-factor-calculator",
@@ -260,7 +288,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate how much you are diluting a solution.",
     icon: "💧",
     category: "chemistry",
-    subcategory: "mixtures-solutions"
+    subcategory: "mixtures-solutions",
+    ready: false
   },
   {
     id: "henderson-hasselbalch-calculator",
@@ -268,7 +297,8 @@ export const chemistryTools: Tool[] = [
     description: "Assess pH of buffer solutions using biochemical calculations.",
     icon: "🧬",
     category: "chemistry",
-    subcategory: "mixtures-solutions"
+    subcategory: "mixtures-solutions",
+    ready: false
   },
   {
     id: "mass-percent-calculator",
@@ -276,7 +306,8 @@ export const chemistryTools: Tool[] = [
     description: "Find ratio between mass of mixture component and total mass.",
     icon: "⚖️",
     category: "chemistry",
-    subcategory: "mixtures-solutions"
+    subcategory: "mixtures-solutions",
+    ready: false
   },
   {
     id: "mixing-ratio-calculator",
@@ -284,7 +315,8 @@ export const chemistryTools: Tool[] = [
     description: "Compute percentages of substances in a mixture for desired ratios.",
     icon: "🧪",
     category: "chemistry",
-    subcategory: "mixtures-solutions"
+    subcategory: "mixtures-solutions",
+    ready: false
   },
   {
     id: "neutralization-calculator",
@@ -292,7 +324,8 @@ export const chemistryTools: Tool[] = [
     description: "Find normality of a solution through neutralization reactions.",
     icon: "⚖️",
     category: "chemistry",
-    subcategory: "mixtures-solutions"
+    subcategory: "mixtures-solutions",
+    ready: false
   },
   {
     id: "percentage-concentration-to-molarity-calculator",
@@ -300,7 +333,8 @@ export const chemistryTools: Tool[] = [
     description: "Convert percentage concentration to molarity easily.",
     icon: "🔄",
     category: "chemistry",
-    subcategory: "mixtures-solutions"
+    subcategory: "mixtures-solutions",
+    ready: false
   },
   {
     id: "percent-solution-calculator",
@@ -308,7 +342,8 @@ export const chemistryTools: Tool[] = [
     description: "Find mass by volume percentage, mass percentage, and volume percentage.",
     icon: "📊",
     category: "chemistry",
-    subcategory: "mixtures-solutions"
+    subcategory: "mixtures-solutions",
+    ready: false
   },
   {
     id: "ph-calculator",
@@ -316,7 +351,8 @@ export const chemistryTools: Tool[] = [
     description: "Determine pH from H⁺ molar concentration, Ka, and solution concentration.",
     icon: "🧪",
     category: "chemistry",
-    subcategory: "mixtures-solutions"
+    subcategory: "mixtures-solutions",
+    ready: false
   },
   {
     id: "raoults-law-calculator",
@@ -324,7 +360,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate vapor pressure of ideal solutions and pure solvents.",
     icon: "💨",
     category: "chemistry",
-    subcategory: "mixtures-solutions"
+    subcategory: "mixtures-solutions",
+    ready: false
   },
   {
     id: "reconstitution-calculator",
@@ -332,7 +369,8 @@ export const chemistryTools: Tool[] = [
     description: "Evaluate volume and mass required to reconstruct drugs from dry ingredients.",
     icon: "💊",
     category: "chemistry",
-    subcategory: "mixtures-solutions"
+    subcategory: "mixtures-solutions",
+    ready: false
   },
   {
     id: "saponification-value-calculator",
@@ -340,7 +378,8 @@ export const chemistryTools: Tool[] = [
     description: "Determine saponification number of fats based on molarity and weight.",
     icon: "🧼",
     category: "chemistry",
-    subcategory: "mixtures-solutions"
+    subcategory: "mixtures-solutions",
+    ready: false
   },
   {
     id: "serial-dilution-calculator",
@@ -348,7 +387,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate all necessary information for carrying out serial dilutions.",
     icon: "🧪",
     category: "chemistry",
-    subcategory: "mixtures-solutions"
+    subcategory: "mixtures-solutions",
+    ready: false
   },
   {
     id: "solution-dilution-calculator",
@@ -356,7 +396,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate how to dilute stock solutions of known concentration.",
     icon: "💧",
     category: "chemistry",
-    subcategory: "mixtures-solutions"
+    subcategory: "mixtures-solutions",
+    ready: false
   },
   {
     id: "tds-calculator",
@@ -364,7 +405,8 @@ export const chemistryTools: Tool[] = [
     description: "Determine water's total dissolved solids from chemistry analysis or conductivity.",
     icon: "💧",
     category: "chemistry",
-    subcategory: "mixtures-solutions"
+    subcategory: "mixtures-solutions",
+    ready: false
   },
   {
     id: "titration-calculator",
@@ -372,7 +414,8 @@ export const chemistryTools: Tool[] = [
     description: "Determine molarity of solutions through titration calculations.",
     icon: "🧪",
     category: "chemistry",
-    subcategory: "mixtures-solutions"
+    subcategory: "mixtures-solutions",
+    ready: false
   },
   {
     id: "water-hardness-calculator",
@@ -380,7 +423,8 @@ export const chemistryTools: Tool[] = [
     description: "Estimate water hardness based on calcium and magnesium concentration.",
     icon: "💧",
     category: "chemistry",
-    subcategory: "mixtures-solutions"
+    subcategory: "mixtures-solutions",
+    ready: false
   },
 
   // Chemistry Tools - Chemical Reactions
@@ -390,7 +434,8 @@ export const chemistryTools: Tool[] = [
     description: "Find energy required to start chemical reactions using Arrhenius equation.",
     icon: "⚡",
     category: "chemistry",
-    subcategory: "chemical-reactions"
+    subcategory: "chemical-reactions",
+    ready: false
   },
   {
     id: "actual-yield-calculator",
@@ -398,7 +443,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate how much product you will make in a chemical reaction.",
     icon: "📊",
     category: "chemistry",
-    subcategory: "chemical-reactions"
+    subcategory: "chemical-reactions",
+    ready: false
   },
   {
     id: "arrhenius-equation-calculator",
@@ -406,7 +452,8 @@ export const chemistryTools: Tool[] = [
     description: "Find number of successful collisions and rate constant in reactions.",
     icon: "🔬",
     category: "chemistry",
-    subcategory: "chemical-reactions"
+    subcategory: "chemical-reactions",
+    ready: false
   },
   {
     id: "equilibrium-constant-calculator",
@@ -414,7 +461,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate equilibrium constant of reversible chemical reactions.",
     icon: "⚖️",
     category: "chemistry",
-    subcategory: "chemical-reactions"
+    subcategory: "chemical-reactions",
+    ready: false
   },
   {
     id: "kp-calculator",
@@ -422,7 +470,8 @@ export const chemistryTools: Tool[] = [
     description: "Find relationship between equilibrium constants Kp and Kc.",
     icon: "📊",
     category: "chemistry",
-    subcategory: "chemical-reactions"
+    subcategory: "chemical-reactions",
+    ready: false
   },
   {
     id: "molar-ratio-calculator",
@@ -430,7 +479,8 @@ export const chemistryTools: Tool[] = [
     description: "Determine molar ratio between reactants and products in balanced reactions.",
     icon: "⚖️",
     category: "chemistry",
-    subcategory: "chemical-reactions"
+    subcategory: "chemical-reactions",
+    ready: false
   },
   {
     id: "percent-yield-calculator",
@@ -438,7 +488,8 @@ export const chemistryTools: Tool[] = [
     description: "Find reaction efficiency and percent yield of chemical reactions.",
     icon: "📈",
     category: "chemistry",
-    subcategory: "chemical-reactions"
+    subcategory: "chemical-reactions",
+    ready: false
   },
   {
     id: "rate-constant-calculator",
@@ -446,7 +497,8 @@ export const chemistryTools: Tool[] = [
     description: "Compute rate constant, reaction rate, or concentration using rate laws.",
     icon: "⚡",
     category: "chemistry",
-    subcategory: "chemical-reactions"
+    subcategory: "chemical-reactions",
+    ready: false
   },
   {
     id: "reaction-quotient-calculator",
@@ -454,7 +506,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate Q for reactions and master reaction quotient in chemistry.",
     icon: "🧪",
     category: "chemistry",
-    subcategory: "chemical-reactions"
+    subcategory: "chemical-reactions",
+    ready: false
   },
   {
     id: "theoretical-yield-calculator",
@@ -462,7 +515,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate maximum possible product yield in chemical reactions.",
     icon: "📊",
     category: "chemistry",
-    subcategory: "chemical-reactions"
+    subcategory: "chemical-reactions",
+    ready: false
   },
 
   // Chemistry Tools - Chemical Thermodynamics
@@ -472,7 +526,8 @@ export const chemistryTools: Tool[] = [
     description: "Find boiling points of common substances at given pressures.",
     icon: "🌡️",
     category: "chemistry",
-    subcategory: "chemical-thermodynamics"
+    subcategory: "chemical-thermodynamics",
+    ready: false
   },
   {
     id: "boiling-point-at-altitude-calculator",
@@ -480,7 +535,8 @@ export const chemistryTools: Tool[] = [
     description: "Find boiling point of water at different altitudes.",
     icon: "🏔️",
     category: "chemistry",
-    subcategory: "chemical-thermodynamics"
+    subcategory: "chemical-thermodynamics",
+    ready: false
   },
   {
     id: "boiling-point-elevation-calculator",
@@ -488,7 +544,8 @@ export const chemistryTools: Tool[] = [
     description: "Determine change in boiling point of solutions.",
     icon: "📈",
     category: "chemistry",
-    subcategory: "chemical-thermodynamics"
+    subcategory: "chemical-thermodynamics",
+    ready: false
   },
   {
     id: "entropy-calculator",
@@ -496,7 +553,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate entropy using Gibbs free energy and entropy change formulas.",
     icon: "📊",
     category: "chemistry",
-    subcategory: "chemical-thermodynamics"
+    subcategory: "chemical-thermodynamics",
+    ready: false
   },
   {
     id: "freezing-point-depression-calculator",
@@ -504,7 +562,8 @@ export const chemistryTools: Tool[] = [
     description: "Determine effect of nonvolatile solutes on freezing point temperature.",
     icon: "❄️",
     category: "chemistry",
-    subcategory: "chemical-thermodynamics"
+    subcategory: "chemical-thermodynamics",
+    ready: false
   },
   {
     id: "gibbs-free-energy-calculator",
@@ -512,7 +571,8 @@ export const chemistryTools: Tool[] = [
     description: "Determine whether reactions are spontaneous or non-spontaneous.",
     icon: "⚡",
     category: "chemistry",
-    subcategory: "chemical-thermodynamics"
+    subcategory: "chemical-thermodynamics",
+    ready: false
   },
   {
     id: "gibbs-phase-rule-calculator",
@@ -520,7 +580,8 @@ export const chemistryTools: Tool[] = [
     description: "Find degrees of freedom with known components and phases.",
     icon: "📐",
     category: "chemistry",
-    subcategory: "chemical-thermodynamics"
+    subcategory: "chemical-thermodynamics",
+    ready: false
   },
   {
     id: "heat-of-combustion-calculator",
@@ -528,7 +589,8 @@ export const chemistryTools: Tool[] = [
     description: "Determine heat released during combustion processes.",
     icon: "🔥",
     category: "chemistry",
-    subcategory: "chemical-thermodynamics"
+    subcategory: "chemical-thermodynamics",
+    ready: false
   },
   {
     id: "stp-calculator-standard-temperature-pressure",
@@ -536,7 +598,8 @@ export const chemistryTools: Tool[] = [
     description: "Compute volume and moles of substances in standard conditions.",
     icon: "🌡️",
     category: "chemistry",
-    subcategory: "chemical-thermodynamics"
+    subcategory: "chemical-thermodynamics",
+    ready: false
   },
   {
     id: "vapor-pressure-calculator",
@@ -544,7 +607,8 @@ export const chemistryTools: Tool[] = [
     description: "Learn about phase transition, latent heat, and Clausius-Clapeyron equation.",
     icon: "💨",
     category: "chemistry",
-    subcategory: "chemical-thermodynamics"
+    subcategory: "chemical-thermodynamics",
+    ready: false
   },
   {
     id: "vapor-pressure-of-water-calculator",
@@ -552,7 +616,8 @@ export const chemistryTools: Tool[] = [
     description: "Find vapor pressure at specific temperatures using multiple formulas.",
     icon: "💧",
     category: "chemistry",
-    subcategory: "chemical-thermodynamics"
+    subcategory: "chemical-thermodynamics",
+    ready: false
   },
 
   // Chemistry Tools - Electrochemistry
@@ -562,7 +627,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate electromotive force of electrochemical cells.",
     icon: "🔋",
     category: "chemistry",
-    subcategory: "electrochemistry"
+    subcategory: "electrochemistry",
+    ready: false
   },
   {
     id: "electrolysis-calculator",
@@ -570,7 +636,8 @@ export const chemistryTools: Tool[] = [
     description: "Learn principles of electrochemistry using Faraday's law of electrolysis.",
     icon: "⚡",
     category: "chemistry",
-    subcategory: "electrochemistry"
+    subcategory: "electrochemistry",
+    ready: false
   },
   {
     id: "ionic-strength-calculator",
@@ -578,7 +645,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate ionic strength of solutions based on ions present and their charge.",
     icon: "⚡",
     category: "chemistry",
-    subcategory: "electrochemistry"
+    subcategory: "electrochemistry",
+    ready: false
   },
   {
     id: "lattice-energy-calculator",
@@ -586,7 +654,8 @@ export const chemistryTools: Tool[] = [
     description: "Find amount of energy stored within large ionic compounds.",
     icon: "💎",
     category: "chemistry",
-    subcategory: "electrochemistry"
+    subcategory: "electrochemistry",
+    ready: false
   },
   {
     id: "nernst-equation-calculator",
@@ -594,7 +663,8 @@ export const chemistryTools: Tool[] = [
     description: "Apply fundamental electrochemistry equation to find reduction potential.",
     icon: "🧪",
     category: "chemistry",
-    subcategory: "electrochemistry"
+    subcategory: "electrochemistry",
+    ready: false
   },
 
   // Chemistry Tools - Physical Chemistry
@@ -604,7 +674,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate diffusion coefficient in Einstein-Smoluchowski diffusion processes.",
     icon: "🌊",
     category: "chemistry",
-    subcategory: "physical-chemistry"
+    subcategory: "physical-chemistry",
+    ready: false
   },
   {
     id: "rate-of-effusion-calculator",
@@ -612,7 +683,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate rate of diffusion or effusion of gases based on molar weights.",
     icon: "💨",
     category: "chemistry",
-    subcategory: "physical-chemistry"
+    subcategory: "physical-chemistry",
+    ready: false
   },
   {
     id: "half-life-calculator",
@@ -620,7 +692,8 @@ export const chemistryTools: Tool[] = [
     description: "Analyze radioactive decay and half-life calculations.",
     icon: "☢️",
     category: "chemistry",
-    subcategory: "physical-chemistry"
+    subcategory: "physical-chemistry",
+    ready: false
   },
   {
     id: "langmuir-isotherm-calculator",
@@ -628,7 +701,8 @@ export const chemistryTools: Tool[] = [
     description: "Compute fraction of adsorbent surface covered by adsorbate.",
     icon: "📊",
     category: "chemistry",
-    subcategory: "physical-chemistry"
+    subcategory: "physical-chemistry",
+    ready: false
   },
   {
     id: "osmotic-pressure-calculator",
@@ -636,7 +710,8 @@ export const chemistryTools: Tool[] = [
     description: "Find pressure required to completely stop osmosis process.",
     icon: "💧",
     category: "chemistry",
-    subcategory: "physical-chemistry"
+    subcategory: "physical-chemistry",
+    ready: false
   },
   {
     id: "partial-pressure-calculator",
@@ -644,7 +719,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate partial pressures using various formulas and gas laws.",
     icon: "💨",
     category: "chemistry",
-    subcategory: "physical-chemistry"
+    subcategory: "physical-chemistry",
+    ready: false
   },
   {
     id: "radioactive-decay-calculator",
@@ -652,7 +728,8 @@ export const chemistryTools: Tool[] = [
     description: "Understand radioactive decay and activity of substances.",
     icon: "☢️",
     category: "chemistry",
-    subcategory: "physical-chemistry"
+    subcategory: "physical-chemistry",
+    ready: false
   },
   {
     id: "two-photon-absorption-calculator",
@@ -660,7 +737,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate expected excitation rate in two-photon absorption processes.",
     icon: "🔬",
     category: "chemistry",
-    subcategory: "physical-chemistry"
+    subcategory: "physical-chemistry",
+    ready: false
   },
   {
     id: "young-laplace-equation-calculator",
@@ -668,7 +746,8 @@ export const chemistryTools: Tool[] = [
     description: "Determine liquid's capillary pressure and height in tubes.",
     icon: "💧",
     category: "chemistry",
-    subcategory: "physical-chemistry"
+    subcategory: "physical-chemistry",
+    ready: false
   },
 
   // Chemistry Tools - Organic Chemistry
@@ -678,7 +757,8 @@ export const chemistryTools: Tool[] = [
     description: "Determine oxygen needed to oxidize organic compounds in water.",
     icon: "💧",
     category: "chemistry",
-    subcategory: "organic-chemistry"
+    subcategory: "organic-chemistry",
+    ready: false
   },
   {
     id: "combustion-analysis-calculator",
@@ -686,7 +766,8 @@ export const chemistryTools: Tool[] = [
     description: "Determine empirical and molecular formulas of C, H, O compounds.",
     icon: "🔥",
     category: "chemistry",
-    subcategory: "organic-chemistry"
+    subcategory: "organic-chemistry",
+    ready: false
   },
   {
     id: "combustion-reaction-calculator",
@@ -694,7 +775,8 @@ export const chemistryTools: Tool[] = [
     description: "Generate balanced combustion reactions for hydrocarbons and organic compounds.",
     icon: "🔥",
     category: "chemistry",
-    subcategory: "organic-chemistry"
+    subcategory: "organic-chemistry",
+    ready: false
   },
   {
     id: "crude-protein-calculator",
@@ -702,7 +784,8 @@ export const chemistryTools: Tool[] = [
     description: "Estimate protein content using Kjeldahl method analysis.",
     icon: "🥩",
     category: "chemistry",
-    subcategory: "organic-chemistry"
+    subcategory: "organic-chemistry",
+    ready: false
   },
   {
     id: "degree-of-unsaturation-calculator",
@@ -710,7 +793,8 @@ export const chemistryTools: Tool[] = [
     description: "Determine number of rings and pi bonds using molecular formulas.",
     icon: "🔗",
     category: "chemistry",
-    subcategory: "organic-chemistry"
+    subcategory: "organic-chemistry",
+    ready: false
   },
   {
     id: "double-bond-equivalent-calculator",
@@ -718,7 +802,8 @@ export const chemistryTools: Tool[] = [
     description: "Find number of double bonds, triple bonds, or rings in organic molecules.",
     icon: "🔗",
     category: "chemistry",
-    subcategory: "organic-chemistry"
+    subcategory: "organic-chemistry",
+    ready: false
   },
   {
     id: "liquid-ethylene-density-calculator",
@@ -726,7 +811,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate and look up density of liquid ethylene at specific conditions.",
     icon: "💧",
     category: "chemistry",
-    subcategory: "organic-chemistry"
+    subcategory: "organic-chemistry",
+    ready: false
   },
   {
     id: "radiocarbon-dating-calculator-carbon-14",
@@ -734,7 +820,8 @@ export const chemistryTools: Tool[] = [
     description: "Determine age of prehistoric organic samples using carbon-14 dating.",
     icon: "⏰",
     category: "chemistry",
-    subcategory: "organic-chemistry"
+    subcategory: "organic-chemistry",
+    ready: false
   },
 
   // Chemistry Tools - Biochemistry
@@ -744,7 +831,8 @@ export const chemistryTools: Tool[] = [
     description: "Find concentration of unknown samples using calibration curves.",
     icon: "📊",
     category: "chemistry",
-    subcategory: "biochemistry"
+    subcategory: "biochemistry",
+    ready: false
   },
   {
     id: "enzyme-activity-calculator",
@@ -752,7 +840,8 @@ export const chemistryTools: Tool[] = [
     description: "Determine amount of enzymes needed for desired activity levels.",
     icon: "🧬",
     category: "chemistry",
-    subcategory: "biochemistry"
+    subcategory: "biochemistry",
+    ready: false
   },
   {
     id: "isoelectric-point-calculator",
@@ -760,7 +849,8 @@ export const chemistryTools: Tool[] = [
     description: "Determine pH value of molecules that carry no net charge.",
     icon: "⚖️",
     category: "chemistry",
-    subcategory: "biochemistry"
+    subcategory: "biochemistry",
+    ready: false
   },
   {
     id: "michaelis-menten-equation-calculator",
@@ -768,7 +858,8 @@ export const chemistryTools: Tool[] = [
     description: "Compute kinetics of one-substrate enzyme-catalyzed reactions.",
     icon: "🧬",
     category: "chemistry",
-    subcategory: "biochemistry"
+    subcategory: "biochemistry",
+    ready: false
   },
   {
     id: "protein-solubility-calculator",
@@ -776,7 +867,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate percentage concentration of proteins in saturated solutions.",
     icon: "🥚",
     category: "chemistry",
-    subcategory: "biochemistry"
+    subcategory: "biochemistry",
+    ready: false
   },
   {
     id: "resuspension-calculator",
@@ -784,7 +876,8 @@ export const chemistryTools: Tool[] = [
     description: "Create stock solutions for dissolving oligos and biomolecules.",
     icon: "🧪",
     category: "chemistry",
-    subcategory: "biochemistry"
+    subcategory: "biochemistry",
+    ready: false
   },
 
   // Chemistry Tools - Other Calculators
@@ -794,7 +887,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate absorbance of light as it passes through substances.",
     icon: "🔬",
     category: "chemistry",
-    subcategory: "other-calculators"
+    subcategory: "other-calculators",
+    ready: false
   },
   {
     id: "cubic-cell-calculator",
@@ -802,7 +896,8 @@ export const chemistryTools: Tool[] = [
     description: "Discover crystallography with cubic cell calculations.",
     icon: "💎",
     category: "chemistry",
-    subcategory: "other-calculators"
+    subcategory: "other-calculators",
+    ready: false
   },
   {
     id: "detention-time-calculator",
@@ -810,7 +905,8 @@ export const chemistryTools: Tool[] = [
     description: "Determine time fluid is kept inside tanks of given volume and flow rate.",
     icon: "⏱️",
     category: "chemistry",
-    subcategory: "other-calculators"
+    subcategory: "other-calculators",
+    ready: false
   },
   {
     id: "hydraulic-retention-time-calculator",
@@ -818,7 +914,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate length of time liquid remains in reactors or aeration tanks.",
     icon: "💧",
     category: "chemistry",
-    subcategory: "other-calculators"
+    subcategory: "other-calculators",
+    ready: false
   },
   {
     id: "miller-indices-calculator",
@@ -826,6 +923,7 @@ export const chemistryTools: Tool[] = [
     description: "Find interplanar distance for cubic crystal systems.",
     icon: "💎",
     category: "chemistry",
-    subcategory: "other-calculators"
+    subcategory: "other-calculators",
+    ready: false
   }
 ]; 

@@ -20,7 +20,7 @@ export interface Tool {
   icon: string;
   category: string;
   subcategory?: string; // New field for subcategories
-  ready?: boolean; // defaults to false - set to true to show on website and include in sitemap
+  ready: boolean; // defaults to false - set to true to show on website and include in sitemap
   createdAt?: Date; // When the tool was created
   updatedAt?: Date; // When the tool was last updated
 }

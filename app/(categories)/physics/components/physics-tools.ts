@@ -1,4 +1,4 @@
-import { Tool } from '../constants';
+import { Tool } from '@/app/components/constants';
 
 export const physicsTools: Tool[] = [
   // Kinematics calculators — How things move ⏱️
@@ -8,7 +8,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the real speed of an arrow for a bow with custom parameters',
     icon: '🏹',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'ballistic-coefficient-calculator',
@@ -16,7 +17,8 @@ export const physicsTools: Tool[] = [
     description: 'Determine the ballistic coefficient for projectiles',
     icon: '🎯',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'car-jump-distance-calculator',
@@ -24,7 +26,8 @@ export const physicsTools: Tool[] = [
     description: 'Simulate car jumping with air drag force and car rotation included',
     icon: '🚗',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'conservation-of-momentum-calculator',
@@ -32,7 +35,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate initial and final speed of two colliding objects',
     icon: '⚡',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'displacement-calculator',
@@ -40,7 +44,8 @@ export const physicsTools: Tool[] = [
     description: 'Find displacement using constant speed, acceleration, or different velocities',
     icon: '📏',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'free-fall-calculator',
@@ -48,7 +53,8 @@ export const physicsTools: Tool[] = [
     description: 'Find the velocity of a falling object and the height it drops from',
     icon: '⬇️',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'free-fall-with-air-resistance-calculator',
@@ -56,7 +62,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate time of fall, maximum and terminal velocity with air resistance',
     icon: '💨',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'friction-calculator',
@@ -64,7 +71,8 @@ export const physicsTools: Tool[] = [
     description: 'Find the force of friction between any object and the ground',
     icon: '🛑',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'ground-speed-calculator',
@@ -72,7 +80,8 @@ export const physicsTools: Tool[] = [
     description: 'Find wind correction angle, heading, and ground speed of an aircraft',
     icon: '✈️',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'horizontal-projectile-motion-calculator',
@@ -80,7 +89,8 @@ export const physicsTools: Tool[] = [
     description: 'Find trajectory, time of flight, and projectile range',
     icon: '🎯',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'impulse-and-momentum-calculator',
@@ -88,7 +98,8 @@ export const physicsTools: Tool[] = [
     description: 'Find the impulse of an object that changes its velocity',
     icon: '💥',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'inclined-plane-calculator',
@@ -96,7 +107,8 @@ export const physicsTools: Tool[] = [
     description: 'Solve exercises about objects sliding down an inclined plane with friction',
     icon: '📐',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'magnitude-of-acceleration-calculator',
@@ -104,7 +116,8 @@ export const physicsTools: Tool[] = [
     description: 'Estimate acceleration using mass and force, components, or velocity difference',
     icon: '📈',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'maximum-height-calculator',
@@ -112,7 +125,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the maximum vertical position of an object in projectile motion',
     icon: '⬆️',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'momentum-calculator',
@@ -120,7 +134,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the linear momentum of an object based on mass and velocity',
     icon: '⚡',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'muzzle-velocity-calculator',
@@ -128,7 +143,8 @@ export const physicsTools: Tool[] = [
     description: 'Find the speed of a bullet based on three different methods',
     icon: '🔫',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'polar-moment-of-inertia-calculator',
@@ -136,7 +152,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the polar moment of inertia of a solid or hollow circular section',
     icon: '⚙️',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'projectile-motion-calculator',
@@ -144,7 +161,8 @@ export const physicsTools: Tool[] = [
     description: 'Analyze a projectile in parabolic motion',
     icon: '🎯',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'projectile-range-calculator',
@@ -152,7 +170,8 @@ export const physicsTools: Tool[] = [
     description: 'Find out how far an object can fly',
     icon: '📏',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'quarter-mile-calculator',
@@ -160,7 +179,8 @@ export const physicsTools: Tool[] = [
     description: 'Estimate elapsed time and final speed over a 1/4-mile distance',
     icon: '🏁',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'resultant-velocity-calculator',
@@ -168,7 +188,8 @@ export const physicsTools: Tool[] = [
     description: 'Add up to five different velocity vectors and find resultant velocity',
     icon: '➡️',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'rolling-resistance-calculator',
@@ -176,7 +197,8 @@ export const physicsTools: Tool[] = [
     description: 'Estimate the rolling resistance of any vehicle',
     icon: '🚗',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'sled-ride-calculator',
@@ -184,7 +206,8 @@ export const physicsTools: Tool[] = [
     description: 'Find out if a slope is safe to sled on',
     icon: '🛷️',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'suvat-calculator',
@@ -192,7 +215,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate motion for objects with constant acceleration',
     icon: '📊',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'terminal-velocity-calculator',
@@ -200,7 +224,8 @@ export const physicsTools: Tool[] = [
     description: 'Determine the maximum velocity achievable by a falling object',
     icon: '⬇️',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'time-of-flight-calculator',
@@ -208,7 +233,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate how long a projectile remains in the air',
     icon: '⏱️',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'trajectory-calculator',
@@ -216,7 +242,8 @@ export const physicsTools: Tool[] = [
     description: 'Visualize the flight path of an object',
     icon: '📈',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
   {
     id: 'velocity-calculator',
@@ -224,7 +251,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate how fast an object moves given distance and time',
     icon: '🏃',
     category: 'physics',
-    subcategory: 'kinematics'
+    subcategory: 'kinematics',
+    ready: false
   },
 
   // Dynamics calculators — Why things move ➡️
@@ -234,7 +262,8 @@ export const physicsTools: Tool[] = [
     description: 'Estimate acceleration using velocity difference, distance over time, or force vs mass',
     icon: '📈',
     category: 'physics',
-    subcategory: 'dynamics'
+    subcategory: 'dynamics',
+    ready: false
   },
   {
     id: 'angle-of-banking-calculator',
@@ -242,7 +271,8 @@ export const physicsTools: Tool[] = [
     description: 'Design the perfect road with proper banking angles',
     icon: '🛣️',
     category: 'physics',
-    subcategory: 'dynamics'
+    subcategory: 'dynamics',
+    ready: false
   },
   {
     id: 'car-crash-calculator',
@@ -250,7 +280,8 @@ export const physicsTools: Tool[] = [
     description: 'Find out how dangerous car crashes are',
     icon: '💥',
     category: 'physics',
-    subcategory: 'dynamics'
+    subcategory: 'dynamics',
+    ready: false
   },
   {
     id: 'force-calculator',
@@ -258,7 +289,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate force from Newton\'s second law of motion',
     icon: '💪',
     category: 'physics',
-    subcategory: 'dynamics'
+    subcategory: 'dynamics',
+    ready: false
   },
   {
     id: 'gravitational-force-calculator',
@@ -266,7 +298,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the force between two masses',
     icon: '🌍',
     category: 'physics',
-    subcategory: 'dynamics'
+    subcategory: 'dynamics',
+    ready: false
   },
   {
     id: 'hookes-law-calculator',
@@ -274,7 +307,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the force in a spring',
     icon: '🔄',
     category: 'physics',
-    subcategory: 'dynamics'
+    subcategory: 'dynamics',
+    ready: false
   },
   {
     id: 'newtons-second-law-calculator',
@@ -282,7 +316,8 @@ export const physicsTools: Tool[] = [
     description: 'Explore the famous second law of motion',
     icon: '⚖️',
     category: 'physics',
-    subcategory: 'dynamics'
+    subcategory: 'dynamics',
+    ready: false
   },
   {
     id: 'newtons-third-law-calculator',
@@ -290,7 +325,8 @@ export const physicsTools: Tool[] = [
     description: 'Explore reaction forces and law of motion',
     icon: '⚡',
     category: 'physics',
-    subcategory: 'dynamics'
+    subcategory: 'dynamics',
+    ready: false
   },
   {
     id: 'normal-force-calculator',
@@ -298,7 +334,8 @@ export const physicsTools: Tool[] = [
     description: 'Find the normal force value on flat and inclined surfaces',
     icon: '📐',
     category: 'physics',
-    subcategory: 'dynamics'
+    subcategory: 'dynamics',
+    ready: false
   },
   {
     id: 'net-force-calculator',
@@ -306,7 +343,8 @@ export const physicsTools: Tool[] = [
     description: 'Find the resultant force on a body',
     icon: '⚡',
     category: 'physics',
-    subcategory: 'dynamics'
+    subcategory: 'dynamics',
+    ready: false
   },
   {
     id: 'stopping-distance-calculator',
@@ -314,7 +352,8 @@ export const physicsTools: Tool[] = [
     description: 'Find the distance your car travels before stopping',
     icon: '🛑',
     category: 'physics',
-    subcategory: 'dynamics'
+    subcategory: 'dynamics',
+    ready: false
   },
   {
     id: 'tension-calculator',
@@ -322,7 +361,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate tension in ropes and strings for various physics problems',
     icon: '🪢',
     category: 'physics',
-    subcategory: 'dynamics'
+    subcategory: 'dynamics',
+    ready: false
   },
 
   // Statics calculators — When things don't move ⚖️
@@ -332,7 +372,8 @@ export const physicsTools: Tool[] = [
     description: 'Find the exact position of the center of gravity of your car',
     icon: '🚗',
     category: 'physics',
-    subcategory: 'statics'
+    subcategory: 'statics',
+    ready: false
   },
   {
     id: 'pressure-calculator',
@@ -340,7 +381,8 @@ export const physicsTools: Tool[] = [
     description: 'Find the pressure exerted by a force on a specific area',
     icon: '📊',
     category: 'physics',
-    subcategory: 'statics'
+    subcategory: 'statics',
+    ready: false
   },
   {
     id: 'reduced-mass-calculator',
@@ -348,7 +390,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the reduced mass in a two-body problem',
     icon: '⚖️',
     category: 'physics',
-    subcategory: 'statics'
+    subcategory: 'statics',
+    ready: false
   },
   {
     id: 'weight-on-other-planets-calculator',
@@ -356,7 +399,8 @@ export const physicsTools: Tool[] = [
     description: 'Check how much you\'d weigh on other planets in our Solar system',
     icon: '🪐',
     category: 'physics',
-    subcategory: 'statics'
+    subcategory: 'statics',
+    ready: false
   },
 
   // Energy, work, and power calculators ⚡
@@ -366,7 +410,8 @@ export const physicsTools: Tool[] = [
     description: 'Find out how much energy a bullet fired from a weapon carries',
     icon: '🔫',
     category: 'physics',
-    subcategory: 'energy-work-power'
+    subcategory: 'energy-work-power',
+    ready: false
   },
   {
     id: 'eirp-calculator',
@@ -374,7 +419,8 @@ export const physicsTools: Tool[] = [
     description: 'Determine the effective isotropic radiated power from an antenna',
     icon: '📡',
     category: 'physics',
-    subcategory: 'energy-work-power'
+    subcategory: 'energy-work-power',
+    ready: false
   },
   {
     id: 'elastic-potential-energy-calculator',
@@ -382,7 +428,8 @@ export const physicsTools: Tool[] = [
     description: 'Determine the potential energy of a spring',
     icon: '🔄',
     category: 'physics',
-    subcategory: 'energy-work-power'
+    subcategory: 'energy-work-power',
+    ready: false
   },
   {
     id: 'impact-energy-calculator',
@@ -390,7 +437,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the force and energy involved with impact loads',
     icon: '💥',
     category: 'physics',
-    subcategory: 'energy-work-power'
+    subcategory: 'energy-work-power',
+    ready: false
   },
   {
     id: 'kinetic-energy-calculator',
@@ -398,7 +446,8 @@ export const physicsTools: Tool[] = [
     description: 'Find the energy of an object in movement from mass and velocity',
     icon: '🏃',
     category: 'physics',
-    subcategory: 'energy-work-power'
+    subcategory: 'energy-work-power',
+    ready: false
   },
   {
     id: 'potential-energy-calculator',
@@ -406,7 +455,8 @@ export const physicsTools: Tool[] = [
     description: 'Find how much energy is stored in an object raised off the ground',
     icon: '⬆️',
     category: 'physics',
-    subcategory: 'energy-work-power'
+    subcategory: 'energy-work-power',
+    ready: false
   },
   {
     id: 'power-to-weight-ratio-calculator',
@@ -414,7 +464,8 @@ export const physicsTools: Tool[] = [
     description: 'Compare the performance of different motor vehicles',
     icon: '🏎️',
     category: 'physics',
-    subcategory: 'energy-work-power'
+    subcategory: 'energy-work-power',
+    ready: false
   },
   {
     id: 'recoil-energy-calculator',
@@ -422,7 +473,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the recoil of firearms',
     icon: '🔫',
     category: 'physics',
-    subcategory: 'energy-work-power'
+    subcategory: 'energy-work-power',
+    ready: false
   },
   {
     id: 'signal-to-noise-ratio-calculator',
@@ -430,7 +482,8 @@ export const physicsTools: Tool[] = [
     description: 'Compute the ratio of desired signal to background noise level',
     icon: '📶',
     category: 'physics',
-    subcategory: 'energy-work-power'
+    subcategory: 'energy-work-power',
+    ready: false
   },
   {
     id: 'tnt-equivalent-calculator',
@@ -438,7 +491,8 @@ export const physicsTools: Tool[] = [
     description: 'Determine the TNT factor and compare different explosives',
     icon: '💣',
     category: 'physics',
-    subcategory: 'energy-work-power'
+    subcategory: 'energy-work-power',
+    ready: false
   },
   {
     id: 'watt-converter',
@@ -446,7 +500,8 @@ export const physicsTools: Tool[] = [
     description: 'Convert between watts and any other power unit',
     icon: '⚡',
     category: 'physics',
-    subcategory: 'energy-work-power'
+    subcategory: 'energy-work-power',
+    ready: false
   },
   {
     id: 'work-calculator',
@@ -454,7 +509,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate work (physics) with very little effort',
     icon: '💪',
     category: 'physics',
-    subcategory: 'energy-work-power'
+    subcategory: 'energy-work-power',
+    ready: false
   },
   {
     id: 'work-and-power-calculator',
@@ -462,7 +518,8 @@ export const physicsTools: Tool[] = [
     description: 'Determine how much energy you need to perform a given amount of work',
     icon: '⚡',
     category: 'physics',
-    subcategory: 'energy-work-power'
+    subcategory: 'energy-work-power',
+    ready: false
   },
 
   // Rotational and periodic motion calculators 🌎
@@ -472,7 +529,8 @@ export const physicsTools: Tool[] = [
     description: 'Compute angular acceleration of an object in circular motion',
     icon: '🔄',
     category: 'physics',
-    subcategory: 'rotational-periodic-motion'
+    subcategory: 'rotational-periodic-motion',
+    ready: false
   },
   {
     id: 'angular-displacement-calculator',
@@ -480,7 +538,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate angular displacement using three different formulas',
     icon: '📐',
     category: 'physics',
-    subcategory: 'rotational-periodic-motion'
+    subcategory: 'rotational-periodic-motion',
+    ready: false
   },
   {
     id: 'angular-frequency-calculator',
@@ -488,7 +547,8 @@ export const physicsTools: Tool[] = [
     description: 'Find the angular frequency of rotating and oscillating objects',
     icon: '🔄',
     category: 'physics',
-    subcategory: 'rotational-periodic-motion'
+    subcategory: 'rotational-periodic-motion',
+    ready: false
   },
   {
     id: 'angular-momentum-calculator',
@@ -496,7 +556,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the angular momentum of an object using moment of inertia',
     icon: '⚙️',
     category: 'physics',
-    subcategory: 'rotational-periodic-motion'
+    subcategory: 'rotational-periodic-motion',
+    ready: false
   },
   {
     id: 'centripetal-force-calculator',
@@ -504,7 +565,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the centripetal force acting on an object in circular motion',
     icon: '🔄',
     category: 'physics',
-    subcategory: 'rotational-periodic-motion'
+    subcategory: 'rotational-periodic-motion',
+    ready: false
   },
   {
     id: 'frequency-calculator',
@@ -512,7 +574,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate frequency from period, wavelength, or angular frequency',
     icon: '📊',
     category: 'physics',
-    subcategory: 'rotational-periodic-motion'
+    subcategory: 'rotational-periodic-motion',
+    ready: false
   },
   {
     id: 'moment-of-inertia-calculator',
@@ -520,7 +583,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the moment of inertia for various shapes',
     icon: '⚙️',
     category: 'physics',
-    subcategory: 'rotational-periodic-motion'
+    subcategory: 'rotational-periodic-motion',
+    ready: false
   },
   {
     id: 'period-calculator',
@@ -528,7 +592,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the period of oscillation or rotation',
     icon: '⏱️',
     category: 'physics',
-    subcategory: 'rotational-periodic-motion'
+    subcategory: 'rotational-periodic-motion',
+    ready: false
   },
   {
     id: 'tangential-velocity-calculator',
@@ -536,7 +601,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the tangential velocity of an object in circular motion',
     icon: '🔄',
     category: 'physics',
-    subcategory: 'rotational-periodic-motion'
+    subcategory: 'rotational-periodic-motion',
+    ready: false
   },
 
   // Wave and oscillation calculators 🌊
@@ -546,7 +612,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the amplitude of a wave or oscillation',
     icon: '🌊',
     category: 'physics',
-    subcategory: 'wave-oscillation'
+    subcategory: 'wave-oscillation',
+    ready: false
   },
   {
     id: 'doppler-effect-calculator',
@@ -554,7 +621,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the Doppler effect for sound and light waves',
     icon: '🚗',
     category: 'physics',
-    subcategory: 'wave-oscillation'
+    subcategory: 'wave-oscillation',
+    ready: false
   },
   {
     id: 'harmonic-oscillator-calculator',
@@ -562,7 +630,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate properties of simple harmonic motion',
     icon: '🔄',
     category: 'physics',
-    subcategory: 'wave-oscillation'
+    subcategory: 'wave-oscillation',
+    ready: false
   },
   {
     id: 'pendulum-calculator',
@@ -570,7 +639,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the period and frequency of a simple pendulum',
     icon: '⏰',
     category: 'physics',
-    subcategory: 'wave-oscillation'
+    subcategory: 'wave-oscillation',
+    ready: false
   },
   {
     id: 'wave-speed-calculator',
@@ -578,7 +648,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the speed of waves using frequency and wavelength',
     icon: '🌊',
     category: 'physics',
-    subcategory: 'wave-oscillation'
+    subcategory: 'wave-oscillation',
+    ready: false
   },
   {
     id: 'wavelength-calculator',
@@ -586,7 +657,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate wavelength from frequency and wave speed',
     icon: '📏',
     category: 'physics',
-    subcategory: 'wave-oscillation'
+    subcategory: 'wave-oscillation',
+    ready: false
   },
 
   // Thermodynamics calculators 🌡️
@@ -596,7 +668,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the heat capacity of materials',
     icon: '🌡️',
     category: 'physics',
-    subcategory: 'thermodynamics'
+    subcategory: 'thermodynamics',
+    ready: false
   },
   {
     id: 'ideal-gas-law-calculator',
@@ -604,7 +677,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate pressure, volume, temperature, and moles using the ideal gas law',
     icon: '💨',
     category: 'physics',
-    subcategory: 'thermodynamics'
+    subcategory: 'thermodynamics',
+    ready: false
   },
   {
     id: 'latent-heat-calculator',
@@ -612,7 +686,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the heat required for phase changes',
     icon: '🔥',
     category: 'physics',
-    subcategory: 'thermodynamics'
+    subcategory: 'thermodynamics',
+    ready: false
   },
   {
     id: 'thermal-expansion-calculator',
@@ -620,7 +695,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the expansion of materials due to temperature changes',
     icon: '📏',
     category: 'physics',
-    subcategory: 'thermodynamics'
+    subcategory: 'thermodynamics',
+    ready: false
   },
 
   // Electromagnetism calculators ⚡
@@ -630,7 +706,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the capacitance of capacitors',
     icon: '⚡',
     category: 'physics',
-    subcategory: 'electromagnetism'
+    subcategory: 'electromagnetism',
+    ready: false
   },
   {
     id: 'coulombs-law-calculator',
@@ -638,7 +715,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the electrostatic force between charged particles',
     icon: '⚡',
     category: 'physics',
-    subcategory: 'electromagnetism'
+    subcategory: 'electromagnetism',
+    ready: false
   },
   {
     id: 'electric-field-calculator',
@@ -646,7 +724,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the electric field strength',
     icon: '⚡',
     category: 'physics',
-    subcategory: 'electromagnetism'
+    subcategory: 'electromagnetism',
+    ready: false
   },
   {
     id: 'electric-potential-calculator',
@@ -654,7 +733,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the electric potential energy',
     icon: '⚡',
     category: 'physics',
-    subcategory: 'electromagnetism'
+    subcategory: 'electromagnetism',
+    ready: false
   },
   {
     id: 'magnetic-field-calculator',
@@ -662,7 +742,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate magnetic field strength and direction',
     icon: '🧲',
     category: 'physics',
-    subcategory: 'electromagnetism'
+    subcategory: 'electromagnetism',
+    ready: false
   },
   {
     id: 'ohms-law-calculator',
@@ -670,7 +751,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate voltage, current, and resistance using Ohm\'s law',
     icon: '⚡',
     category: 'physics',
-    subcategory: 'electromagnetism'
+    subcategory: 'electromagnetism',
+    ready: false
   },
   {
     id: 'power-calculator',
@@ -678,7 +760,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate electrical power from voltage and current',
     icon: '⚡',
     category: 'physics',
-    subcategory: 'electromagnetism'
+    subcategory: 'electromagnetism',
+    ready: false
   },
   {
     id: 'resistance-calculator',
@@ -686,7 +769,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate electrical resistance',
     icon: '⚡',
     category: 'physics',
-    subcategory: 'electromagnetism'
+    subcategory: 'electromagnetism',
+    ready: false
   },
 
   // Optics calculators 👁️
@@ -696,7 +780,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the focal length of lenses and mirrors',
     icon: '🔍',
     category: 'physics',
-    subcategory: 'optics'
+    subcategory: 'optics',
+    ready: false
   },
   {
     id: 'magnification-calculator',
@@ -704,7 +789,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the magnification of optical systems',
     icon: '🔍',
     category: 'physics',
-    subcategory: 'optics'
+    subcategory: 'optics',
+    ready: false
   },
   {
     id: 'refraction-calculator',
@@ -712,7 +798,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the angle of refraction using Snell\'s law',
     icon: '💎',
     category: 'physics',
-    subcategory: 'optics'
+    subcategory: 'optics',
+    ready: false
   },
   {
     id: 'thin-lens-calculator',
@@ -720,7 +807,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate image distance and magnification for thin lenses',
     icon: '🔍',
     category: 'physics',
-    subcategory: 'optics'
+    subcategory: 'optics',
+    ready: false
   },
 
   // Fluid mechanics calculators 💧
@@ -730,7 +818,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate fluid pressure, velocity, and height using Bernoulli\'s principle',
     icon: '💧',
     category: 'physics',
-    subcategory: 'fluid-mechanics'
+    subcategory: 'fluid-mechanics',
+    ready: false
   },
   {
     id: 'buoyancy-calculator',
@@ -738,7 +827,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the buoyant force on submerged objects',
     icon: '🏊',
     category: 'physics',
-    subcategory: 'fluid-mechanics'
+    subcategory: 'fluid-mechanics',
+    ready: false
   },
   {
     id: 'density-calculator',
@@ -746,7 +836,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the density of materials',
     icon: '⚖️',
     category: 'physics',
-    subcategory: 'fluid-mechanics'
+    subcategory: 'fluid-mechanics',
+    ready: false
   },
   {
     id: 'fluid-pressure-calculator',
@@ -754,7 +845,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate pressure in fluids at different depths',
     icon: '💧',
     category: 'physics',
-    subcategory: 'fluid-mechanics'
+    subcategory: 'fluid-mechanics',
+    ready: false
   },
   {
     id: 'viscosity-calculator',
@@ -762,7 +854,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the viscosity of fluids',
     icon: '🍯',
     category: 'physics',
-    subcategory: 'fluid-mechanics'
+    subcategory: 'fluid-mechanics',
+    ready: false
   },
 
   // Modern physics calculators ⚛️
@@ -772,7 +865,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the wavelength of matter waves',
     icon: '⚛️',
     category: 'physics',
-    subcategory: 'modern-physics'
+    subcategory: 'modern-physics',
+    ready: false
   },
   {
     id: 'einstein-mass-energy-calculator',
@@ -780,7 +874,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the energy equivalent of mass using E=mc²',
     icon: '⚛️',
     category: 'physics',
-    subcategory: 'modern-physics'
+    subcategory: 'modern-physics',
+    ready: false
   },
   {
     id: 'photon-energy-calculator',
@@ -788,7 +883,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the energy of photons from wavelength or frequency',
     icon: '💡',
     category: 'physics',
-    subcategory: 'modern-physics'
+    subcategory: 'modern-physics',
+    ready: false
   },
   {
     id: 'relativistic-kinetic-energy-calculator',
@@ -796,7 +892,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate kinetic energy at relativistic speeds',
     icon: '⚛️',
     category: 'physics',
-    subcategory: 'modern-physics'
+    subcategory: 'modern-physics',
+    ready: false
   },
   {
     id: 'time-dilation-calculator',
@@ -804,7 +901,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate time dilation effects in special relativity',
     icon: '⏰',
     category: 'physics',
-    subcategory: 'modern-physics'
+    subcategory: 'modern-physics',
+    ready: false
   },
 
   // Other physics calculators 🔬
@@ -814,7 +912,8 @@ export const physicsTools: Tool[] = [
     description: 'Measure decibel changes in voltage',
     icon: '📊',
     category: 'physics',
-    subcategory: 'other-physics'
+    subcategory: 'other-physics',
+    ready: false
   },
   {
     id: 'blast-radius-calculator',
@@ -822,7 +921,8 @@ export const physicsTools: Tool[] = [
     description: 'Estimate non-fragment flying distance for explosions',
     icon: '💥',
     category: 'physics',
-    subcategory: 'other-physics'
+    subcategory: 'other-physics',
+    ready: false
   },
   {
     id: 'g-force-calculator',
@@ -830,7 +930,8 @@ export const physicsTools: Tool[] = [
     description: 'Calculate the g force acting on an object in motion',
     icon: '🚀',
     category: 'physics',
-    subcategory: 'other-physics'
+    subcategory: 'other-physics',
+    ready: false
   },
   {
     id: 'reaction-time-calculator',
@@ -838,7 +939,8 @@ export const physicsTools: Tool[] = [
     description: 'Measure your reflexes with physics',
     icon: '⚡',
     category: 'physics',
-    subcategory: 'other-physics'
+    subcategory: 'other-physics',
+    ready: false
   },
   {
     id: 'surface-tension-calculator',
@@ -846,7 +948,8 @@ export const physicsTools: Tool[] = [
     description: 'Determine surface tension for liquids',
     icon: '💧',
     category: 'physics',
-    subcategory: 'other-physics'
+    subcategory: 'other-physics',
+    ready: false
   },
   {
     id: 'warp-speed-calculator',
@@ -854,6 +957,7 @@ export const physicsTools: Tool[] = [
     description: 'Find Star Trek ship velocity, distance, and time travel based on warp factor',
     icon: '🚀',
     category: 'physics',
-    subcategory: 'other-physics'
+    subcategory: 'other-physics',
+    ready: false
   }
 ]; 
