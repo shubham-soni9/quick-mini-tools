@@ -1,6 +1,6 @@
 import React from "react";
 
-const PersonalLoanAbout = () => {
+const PersonalLoanCalculatorAbout = () => {
   return (
     <div className="card bg-base-100 shadow-xs">
       <div className="card-body">
@@ -39,4 +39,4 @@ const PersonalLoanAbout = () => {
   );
 };
 
-export default PersonalLoanAbout; 
+export default PersonalLoanCalculatorAbout; 
