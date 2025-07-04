@@ -115,9 +115,7 @@ export default function ToolPage({
 
             {/* Tool Content */}
             <div className="space-y-3">
-              <div className="card shadow-sm bg-white dark:bg-gray-800 p-4">
                 <ToolComponent />
-              </div>
             </div>
 
             {/* About Section */}

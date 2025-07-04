@@ -371,7 +371,7 @@ export default function PersonalLoanCalculator() {
   };
 
   return (
-    <div className="space-y-3 mx-auto">
+    <div className="space-y-3">
       {/* Main Calculator Section */}
       <div className="flex flex-col lg:flex-row gap-2">
         {/* Input Section - Left Side */}
