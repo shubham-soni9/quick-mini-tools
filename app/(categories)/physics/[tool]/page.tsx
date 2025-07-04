@@ -10,7 +10,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { tool } = await params;
   return {
-    title: `Physics Tool - Quick Mini Tools`,
+    title: `Physics Tools - Quick Mini Tools`,
     description: 'Advanced physics calculators covering mechanics, thermodynamics, electromagnetism, and modern physics.',
   };
 }
@@ -26,7 +26,7 @@ export default async function PhysicsToolPage({ params }: PageProps) {
       toolSlug={tool}
       categoryTitle="Physics Tools"
       metadata={{
-        title: 'Physics Tool - Quick Mini Tools',
+        title: 'Physics Tools - Quick Mini Tools',
         description: 'Advanced physics calculators covering mechanics, thermodynamics, electromagnetism, and modern physics.',
       }}
       commonTools={[

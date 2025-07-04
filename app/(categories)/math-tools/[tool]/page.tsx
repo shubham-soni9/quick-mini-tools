@@ -10,7 +10,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { tool } = await params;
   return {
-    title: `Math Tool - Quick Mini Tools`,
+    title: `Math Tools - Quick Mini Tools`,
     description: 'Mathematical calculators and computational tools.',
   };
 }
@@ -24,7 +24,7 @@ export default async function MathToolPage({ params }: PageProps) {
       toolSlug={tool}
       categoryTitle="Math Tools"
       metadata={{
-        title: 'Math Tool - Quick Mini Tools',
+        title: 'Math Tools - Quick Mini Tools',
         description: 'Mathematical calculators and computational tools.',
       }}
       commonTools={[]}

@@ -10,7 +10,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { tool } = await params;
   return {
-    title: `Ecology Tool - Quick Mini Tools`,
+    title: `Ecology Tools - Quick Mini Tools`,
     description: 'Environmental and ecological calculators for population dynamics, ecosystem analysis, and conservation.',
   };
 }
@@ -26,7 +26,7 @@ export default async function EcologyToolPage({ params }: PageProps) {
       toolSlug={tool}
       categoryTitle="Ecology Tools"
       metadata={{
-        title: 'Ecology Tool - Quick Mini Tools',
+        title: 'Ecology Tools - Quick Mini Tools',
         description: 'Environmental and ecological calculators for population dynamics, ecosystem analysis, and conservation.',
       }}
       commonTools={[

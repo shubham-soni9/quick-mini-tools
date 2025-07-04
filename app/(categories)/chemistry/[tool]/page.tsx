@@ -10,7 +10,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { tool } = await params;
   return {
-    title: `Chemistry Tool - Quick Mini Tools`,
+    title: `Chemistry Tools - Quick Mini Tools`,
     description: 'Comprehensive chemistry calculators for molecular calculations, reactions, and chemical analysis.',
   };
 }
@@ -26,7 +26,7 @@ export default async function ChemistryToolPage({ params }: PageProps) {
       toolSlug={tool}
       categoryTitle="Chemistry Tools"
       metadata={{
-        title: 'Chemistry Tool - Quick Mini Tools',
+        title: 'Chemistry Tools - Quick Mini Tools',
         description: 'Comprehensive chemistry calculators for molecular calculations, reactions, and chemical analysis.',
       }}
       commonTools={[

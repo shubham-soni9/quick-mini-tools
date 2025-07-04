@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       'calculator'
     ],
     openGraph: {
-      title: `${toolObj.name} - Free Online Tool | Quick Mini Tools`,
+      title: `${toolObj.name} - Quick Mini Tools`,
       description: toolObj.description,
       url: `https://quickminitools.com/finance/${toolObj.id}`,
       siteName: 'Quick Mini Tools',
@@ -76,7 +76,7 @@ export default async function ToolPage({ params }: Props) {
             <div className="text-center space-y-4">
               <div className="text-6xl">{toolObj.icon}</div>
               <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
-                {toolObj.name} Tool
+                {toolObj.name}
               </h2>
               <p className="text-gray-600 dark:text-gray-400">
                 {toolObj.description}

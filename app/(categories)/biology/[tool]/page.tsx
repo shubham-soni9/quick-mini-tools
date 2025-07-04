@@ -10,7 +10,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { tool } = await params;
   return {
-    title: `Biology Tool - Quick Mini Tools`,
+    title: `Biology Tools - Quick Mini Tools`,
     description: 'Biological calculators for genetics, physiology, microbiology, and evolutionary biology.',
   };
 }
@@ -26,7 +26,7 @@ export default async function BiologyToolPage({ params }: PageProps) {
       toolSlug={tool}
       categoryTitle="Biology Tools"
       metadata={{
-        title: 'Biology Tool - Quick Mini Tools',
+        title: 'Biology Tools - Quick Mini Tools',
         description: 'Biological calculators for genetics, physiology, microbiology, and evolutionary biology.',
       }}
       commonTools={[
