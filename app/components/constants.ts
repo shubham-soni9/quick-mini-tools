@@ -1,6 +1,7 @@
 export interface Category {
   name: string;
   slug: string;
+  description: string;
   icon?: string;
   lightColor?: string; // Light background color for the category
   subcategories?: Subcategory[];
@@ -25,10 +26,10 @@ export interface Tool {
 }
 
 export const categories: Category[] = [
-  { name: "All", slug: "all", icon: "🧰", lightColor: "bg-gray-50 dark:bg-gray-800" },
   { 
-    name: "Development", 
+    name: "Development Tools", 
     slug: "development", 
+    description: "Professional development utilities including code formatters, encoders, hash generators, and web development tools. Perfect for programmers and developers.",
     icon: "💻", 
     lightColor: "bg-blue-50 dark:bg-blue-900/20",
     subcategories: [
@@ -39,8 +40,9 @@ export const categories: Category[] = [
     ]
   },
   { 
-    name: "Finance", 
+    name: "Finance Tools", 
     slug: "finance", 
+    description: "Comprehensive financial calculators for loans, mortgages, investments, taxes, and retirement planning. Make informed financial decisions with our accurate tools.",
     icon: "💰", 
     lightColor: "bg-green-50 dark:bg-green-900/20",
     subcategories: [
@@ -53,8 +55,9 @@ export const categories: Category[] = [
     ]
   },
   { 
-    name: "Network", 
+    name: "Network Tools", 
     slug: "network", 
+    description: "Network diagnostics, DNS lookup, domain tools, and web development utilities. Test connectivity and analyze network performance with our professional tools.",
     icon: "🌐", 
     lightColor: "bg-cyan-50 dark:bg-cyan-900/20",
     subcategories: [
@@ -66,8 +69,9 @@ export const categories: Category[] = [
     ]
   },
   { 
-    name: "Health", 
+    name: "Health Tools", 
     slug: "health", 
+    description: "Health and fitness calculators for body measurements, nutrition planning, mental health, pregnancy, and medical monitoring. Track your wellness journey with precision.",
     icon: "❤️", 
     lightColor: "bg-red-50 dark:bg-red-900/20",
     subcategories: [
@@ -79,8 +83,9 @@ export const categories: Category[] = [
     ]
   },
   { 
-    name: "Chemistry", 
+    name: "Chemistry Tools", 
     slug: "chemistry", 
+    description: "Comprehensive chemistry calculators for atomic calculations, stoichiometry, solutions, reactions, thermodynamics, and biochemistry. Essential tools for students and professionals.",
     icon: "🧪", 
     lightColor: "bg-purple-50 dark:bg-purple-900/20",
     subcategories: [
@@ -97,8 +102,9 @@ export const categories: Category[] = [
     ]
   },
   { 
-    name: "Physics", 
+    name: "Physics Tools", 
     slug: "physics", 
+    description: "Advanced physics calculators covering mechanics, thermodynamics, electromagnetism, optics, and modern physics. Solve complex physics problems with our scientific tools.",
     icon: "⚡", 
     lightColor: "bg-indigo-50 dark:bg-indigo-900/20",
     subcategories: [
@@ -117,22 +123,9 @@ export const categories: Category[] = [
     ]
   },
   { 
-    name: "Converter", 
-    slug: "converter", 
-    icon: "🔄", 
-    lightColor: "bg-purple-50 dark:bg-purple-900/20",
-    subcategories: [
-      { name: "Numerical & System", slug: "numerical-system", icon: "🔢", description: "Number system and mathematical converters" },
-      { name: "Science & Physics", slug: "science-physics", icon: "⚡", description: "Scientific and physics unit converters" },
-      { name: "Math & Geometry", slug: "math-geometry", icon: "📐", description: "Mathematical and geometric calculations" },
-      { name: "Weight & Mass", slug: "weight-mass", icon: "⚖️", description: "Weight and mass unit converters" },
-      { name: "Financial & Commercial", slug: "financial-commercial", icon: "💰", description: "Financial and commercial converters" },
-      { name: "Lifestyle & Miscellaneous", slug: "lifestyle-miscellaneous", icon: "👕", description: "Lifestyle and miscellaneous converters" }
-    ]
-  },
-  { 
     name: "Text Tools", 
     slug: "text-tools", 
+    description: "Text processing, formatting, encryption, and generation tools. Transform, analyze, and manipulate text with our comprehensive suite of text utilities.",
     icon: "📝", 
     lightColor: "bg-orange-50 dark:bg-orange-900/20",
     subcategories: [
@@ -145,6 +138,7 @@ export const categories: Category[] = [
   { 
     name: "Data Tools", 
     slug: "data-tools", 
+    description: "Data conversion, analysis, generation, and validation tools. Work with various data formats and perform data operations efficiently with our professional utilities.",
     icon: "📊", 
     lightColor: "bg-indigo-50 dark:bg-indigo-900/20",
     subcategories: [
@@ -157,6 +151,7 @@ export const categories: Category[] = [
   { 
     name: "Productivity Tools", 
     slug: "productivity-tools", 
+    description: "Time management, task tracking, goal setting, and habit building tools. Boost your productivity and achieve your goals with our comprehensive productivity suite.",
     icon: "⚡", 
     lightColor: "bg-yellow-50 dark:bg-yellow-900/20",
     subcategories: [
@@ -167,8 +162,9 @@ export const categories: Category[] = [
     ]
   },
   { 
-    name: "Biology", 
+    name: "Biology Tools", 
     slug: "biology", 
+    description: "Biological calculators for genetics, physiology, microbiology, and biochemistry. Essential tools for biology students, researchers, and healthcare professionals.",
     icon: "🧬", 
     lightColor: "bg-green-50 dark:bg-green-900/20",
     subcategories: [
@@ -184,8 +180,9 @@ export const categories: Category[] = [
     ]
   },
   { 
-    name: "Ecology", 
+    name: "Ecology Tools", 
     slug: "ecology", 
+    description: "Ecological analysis tools for population dynamics, ecosystem studies, environmental impact assessment, and conservation planning. Support environmental research and sustainability.",
     icon: "🌿", 
     lightColor: "bg-emerald-50 dark:bg-emerald-900/20",
     subcategories: [
@@ -202,8 +199,9 @@ export const categories: Category[] = [
     ]
   },
   { 
-    name: "Construction", 
+    name: "Construction Tools", 
     slug: "construction", 
+    description: "Construction calculators for area, volume, concrete, cost estimation, structural analysis, and material calculations. Professional tools for construction and engineering projects.",
     icon: "🏗️", 
     lightColor: "bg-orange-50 dark:bg-orange-900/20",
     subcategories: [
