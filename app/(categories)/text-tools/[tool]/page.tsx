@@ -16,11 +16,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export async function generateStaticParams() {
-  return textTools.map((tool) => ({
-    tool: tool.id,
-  }));
-}
+
 
 export default async function TextToolsToolPage({ params }: PageProps) {
   const { tool } = await params;
