@@ -20,7 +20,7 @@ export default function ToolPage({
   categoryTitle,
   commonTools = []
 }: ToolPageProps) {
-  const toolId = `${categorySlug}-${toolSlug}`;
+  const toolId = toolSlug;
   const toolData = getToolById(toolId);
 
   if (!toolData) {
