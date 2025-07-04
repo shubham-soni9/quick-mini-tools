@@ -3,7 +3,8 @@ import React from "react";
 const PersonalLoanCalculatorAbout = () => {
   return (
     <div className="card bg-base-100">
-        <div className="text-sm">
+      <div className="card-body">
+        <div className=" text-sm">
           <div className="prose prose-sm max-w-none">
             <h4 className="text-lg font-semibold mb-3">What is a Personal Loan?</h4>
             <p className="text-base-content/80 leading-relaxed mb-4">
@@ -256,6 +257,7 @@ const PersonalLoanCalculatorAbout = () => {
             </p>
           </div>
         </div>
+      </div>
     </div>
   );
 };
