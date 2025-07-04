@@ -1,4 +1,5 @@
 import { Tool } from '@/app/components/constants';
+import { tree } from 'next/dist/build/templates/app-page';
 
 export const networkTools: Tool[] = [
   // Network Tools - IP, DNS & Domain
@@ -9,7 +10,7 @@ export const networkTools: Tool[] = [
     icon: "🌍",
     category: "network",
     subcategory: "dns-domain",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -19,7 +20,7 @@ export const networkTools: Tool[] = [
     icon: "🏠",
     category: "network",
     subcategory: "network-diagnostics",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {

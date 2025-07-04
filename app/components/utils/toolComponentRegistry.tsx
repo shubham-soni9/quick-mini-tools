@@ -22,6 +22,12 @@ import { bmrCalculatorFAQs } from '../tools/Health/BMR Calculator/bmrCalculatorF
 import { bmiCalculatorFAQs } from '../tools/Health/BMI Calculator/bmiCalculatorFAQs';
 import BMRCalculatorAbout from '../tools/Health/BMR Calculator/BMRCalculatorAbout';
 import BMICalculatorAbout from '../tools/Health/BMI Calculator/BMICalculatorAbout';
+import WhatIsMyIP from '../tools/network/Who is IP/WhatIsMyIP';
+import LocalIPFinder from '../tools/network/Local IP Finder/LocalIPFinder';
+import { whatIsMyIPFAQs } from '../tools/network/Who is IP/whatIsMyIPFAQs';
+import WhatIsMyIPAbout from '../tools/network/Who is IP/WhatIsMyIPAbout';
+import LocalIPFinderAbout from '../tools/network/Local IP Finder/LocalIPFinderAbout';
+import { localIPFinderFAQs } from '../tools/network/Local IP Finder/localIPFinderFaqs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -32,6 +38,8 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "jwt-debugger-online": JwtDebuggerTool,
   "bmi-calculator-body-mass-index": BMICalculator,
   "bmr-calculator-basal-metabolic-rate": BMRCalculator,
+  "what-is-my-ip-address-checker": WhatIsMyIP,
+  "local-ip-finder-private-ip-detector": LocalIPFinder,
 };
 
 // Function to get component by tool ID
@@ -54,6 +62,8 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "jwt-debugger-online": JwtDebuggerAbout,
     "bmi-calculator-body-mass-index": BMICalculatorAbout,
     "bmr-calculator-basal-metabolic-rate": BMRCalculatorAbout,
+    "what-is-my-ip-address-checker": WhatIsMyIPAbout,
+    "local-ip-finder-private-ip-detector": LocalIPFinderAbout,
     };
   return aboutComponents[toolId] || null;
 };
@@ -68,6 +78,8 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "jwt-debugger-online": jwtDebuggerFAQs,
     "bmi-calculator-body-mass-index": bmiCalculatorFAQs,
     "bmr-calculator-basal-metabolic-rate": bmrCalculatorFAQs,
-  };
+    "what-is-my-ip-address-checker": whatIsMyIPFAQs,
+    "local-ip-finder-private-ip-detector": localIPFinderFAQs,
+    };
   return faqData[toolId] || null;
 }; 

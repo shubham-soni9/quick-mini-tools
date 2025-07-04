@@ -179,7 +179,7 @@ export default function WhatIsMyIP() {
   }
 
   return (
-    <div className="space-y-3 mx-auto">
+    <div className="space-y-3">
       <div className="flex flex-col lg:flex-row gap-2">
         {/* Public IP Information */}
         <div className="card bg-base-100 shadow-xs flex-1">
@@ -379,39 +379,6 @@ export default function WhatIsMyIP() {
           </div>
         </div>
       </div>
-
-      {/* About Section */}
-      <div className="card bg-base-100 shadow-xs">
-        <div className="card-body">
-          <h3 className="card-title text-base">About IP Address Detection</h3>
-          <div className="space-y-3 text-sm">
-            <p className="text-base-content/80 leading-relaxed">
-              This tool detects your public IP address and provides detailed information about your location and network. The public IP is your address on the internet, while the local IP is your address on your local network.
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <h4 className="font-medium mb-2">Public IP:</h4>
-                <ul className="space-y-1 text-xs">
-                  <li>• Assigned by your ISP</li>
-                  <li>• Visible to websites you visit</li>
-                  <li>• Can reveal general location</li>
-                  <li>• May change periodically</li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-medium mb-2">Local IP:</h4>
-                <ul className="space-y-1 text-xs">
-                  <li>• Assigned by your router</li>
-                  <li>• Only visible on local network</li>
-                  <li>• Usually starts with 192.168.x.x</li>
-                  <li>• Used for local communication</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
     </div>
   );
 } 
