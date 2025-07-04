@@ -6,6 +6,7 @@ import PersonalLoanCalculatorAbout from '@/app/components/tools/finance/Personal
 import { personalLoanCalculatorFAQs } from '@/app/components/tools/finance/Personal Loan Calculator/PersonalLoanCalcuatatorFaqs';
 import MortgageCalculator from '../tools/finance/Mortgage Calculator/MortgageCalculator';
 import { mortgageCalculatorFAQs } from '../tools/finance/Mortgage Calculator/mortgageCalculatorFAQs';
+import MortgageCalculatorAbout from '../tools/finance/Mortgage Calculator/MortgageCalculatorAbout';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -27,6 +28,7 @@ export const hasToolComponent = (toolId: string): boolean => {
 export const getToolAboutComponent = (toolId: string): React.ComponentType | null => {
   const aboutComponents: Record<string, React.ComponentType> = {
     "personal-loan-calculator-online": PersonalLoanCalculatorAbout,
+    "mortgage-calculator-online": MortgageCalculatorAbout,
   };
   return aboutComponents[toolId] || null;
 };
