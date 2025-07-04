@@ -4,10 +4,13 @@ import React from 'react';
 import PersonalLoanCalculator from '@/app/components/tools/finance/Personal Loan Calculator/PersonalLoanCalculator';
 import PersonalLoanCalculatorAbout from '@/app/components/tools/finance/Personal Loan Calculator/PersonalLoanCalculatorAbout';
 import { personalLoanCalculatorFAQs } from '@/app/components/tools/finance/Personal Loan Calculator/PersonalLoanCalcuatatorFaqs';
+import MortgageCalculator from '../tools/finance/Mortgage Calculator/MortgageCalculator';
+import { mortgageCalculatorFAQs } from '../tools/finance/Mortgage Calculator/mortgageCalculatorFAQs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
   "personal-loan-calculator-online": PersonalLoanCalculator,
+  "mortgage-calculator-online": MortgageCalculator,
 };
 
 // Function to get component by tool ID
@@ -32,6 +35,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
 export const getToolFaqData = (toolId: string): any[] | null => {
   const faqData: Record<string, any[]> = {
     "personal-loan-calculator-online": personalLoanCalculatorFAQs,
+    "mortgage-calculator-online": mortgageCalculatorFAQs,
   };
   return faqData[toolId] || null;
 }; 
