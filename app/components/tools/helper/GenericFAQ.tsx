@@ -15,7 +15,7 @@ export default function GenericFAQ({
   accordionName = "faq-accordion"
 }: GenericFAQProps) {
   return (
-    <div className="card bg-base-100 shadow-xs">
+    <div className="card bg-base-100">
       <div className="card-body">
         <h3 className="card-title text-base">{title}</h3>
         <div className="space-y-4">

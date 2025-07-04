@@ -2,7 +2,7 @@ import React from "react";
 
 const PersonalLoanCalculatorAbout = () => {
   return (
-    <div className="card bg-base-100 shadow-xs">
+    <div className="card bg-base-100">
       <div className="card-body">
         <h3 className="card-title text-base">
           About Personal Loans

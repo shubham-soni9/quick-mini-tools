@@ -3,7 +3,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getToolById } from '@/app/components/constants';
-import ToolSkeleton from '@/app/components/ToolSkeleton';
 import { getToolComponent, getToolAboutComponent, getToolFaqData } from '@/app/components/utils/toolComponentRegistry';
 import AdSlot from './AdSlot';
 import GenericFAQ from '@/app/components/tools/helper/GenericFAQ';
@@ -115,13 +114,15 @@ export default function ToolPage({
 
             {/* Tool Content */}
             <div className="space-y-3">
+              <div className="card bg-white dark:bg-gray-800 p-4">
                 <ToolComponent />
+              </div>
             </div>
 
             {/* About Section */}
             {AboutComponent && (
               <div className="mt-3">
-                <div className="card shadow-sm bg-white dark:bg-gray-800 p-4">
+                <div className="card bg-white dark:bg-gray-800 p-4">
                   <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">About {toolData.name}</h2>
                   <AboutComponent />
                 </div>
@@ -131,7 +132,7 @@ export default function ToolPage({
             {/* FAQ Section */}
             {faqData && faqData.length > 0 && (
               <div className="mt-3">
-                <div className="card shadow-sm bg-white dark:bg-gray-800 p-4">
+                <div className="card bg-white dark:bg-gray-800 p-4">
                   <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Frequently Asked Questions</h2>
                   <GenericFAQ 
                     faqs={faqData} 

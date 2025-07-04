@@ -375,7 +375,7 @@ export default function PersonalLoanCalculator() {
       {/* Main Calculator Section */}
       <div className="flex flex-col lg:flex-row gap-2">
         {/* Input Section - Left Side */}
-        <div className="card bg-base-100 shadow-xs h-fit">
+        <div className="card bg-base-100 h-fit">
           <div className="card-body space-y-4">
             {/* Loan Amount and Interest Rate - Side by side on larger screens */}
             <div className="flex flex-col lg:flex-row gap-4">
@@ -547,7 +547,7 @@ export default function PersonalLoanCalculator() {
         {/* Results Section - Right Side */}
         <div className="space-y-3">
           {/* Calculate Button */}
-          <div className="card bg-base-100 shadow-xs">
+          <div className="card bg-base-100">
             <div className="card-body">
               <button
                 onClick={calculateLoan}
