@@ -8,6 +8,7 @@ export const networkTools: Tool[] = [
     description: "Check your public IP address and location information using browser detection methods.",
     icon: "🌍",
     category: "network",
+    subcategory: "dns-domain",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -17,6 +18,7 @@ export const networkTools: Tool[] = [
     description: "Discover your local/private IP address using WebRTC technology for network diagnostics.",
     icon: "🏠",
     category: "network",
+    subcategory: "network-diagnostics",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -26,6 +28,7 @@ export const networkTools: Tool[] = [
     description: "Query DNS records including A, AAAA, MX, CNAME, TXT, and NS records for any domain.",
     icon: "🔍",
     category: "network",
+    subcategory: "dns-domain",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -35,6 +38,7 @@ export const networkTools: Tool[] = [
     description: "Get domain registration information, owner details, and registration dates for any domain.",
     icon: "📋",
     category: "network",
+    subcategory: "dns-domain",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -44,6 +48,7 @@ export const networkTools: Tool[] = [
     description: "Convert IP addresses to hostnames using PTR records for reverse DNS resolution.",
     icon: "🔄",
     category: "network",
+    subcategory: "dns-domain",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -53,6 +58,7 @@ export const networkTools: Tool[] = [
     description: "Verify email server configuration by checking MX records for proper email delivery setup.",
     icon: "📧",
     category: "network",
+    subcategory: "dns-domain",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -62,6 +68,7 @@ export const networkTools: Tool[] = [
     description: "Check name server configuration and domain delegation using NS record queries.",
     icon: "🏢",
     category: "network",
+    subcategory: "dns-domain",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -71,6 +78,7 @@ export const networkTools: Tool[] = [
     description: "Resolve canonical name records and trace CNAME chains for domain aliases.",
     icon: "🔗",
     category: "network",
+    subcategory: "dns-domain",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -80,6 +88,7 @@ export const networkTools: Tool[] = [
     description: "Convert IP addresses to hostnames and get reverse DNS information.",
     icon: "🖥️",
     category: "network",
+    subcategory: "dns-domain",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -89,6 +98,7 @@ export const networkTools: Tool[] = [
     description: "Find geographical location, country, city, and ISP information for any IP address.",
     icon: "📍",
     category: "network",
+    subcategory: "dns-domain",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -100,6 +110,7 @@ export const networkTools: Tool[] = [
     description: "Simulate network ping tests with response times and packet loss statistics.",
     icon: "📡",
     category: "network",
+    subcategory: "network-diagnostics",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -109,6 +120,7 @@ export const networkTools: Tool[] = [
     description: "Visualize network path and hop-by-hop routing between your location and target servers.",
     icon: "🛣️",
     category: "network",
+    subcategory: "network-diagnostics",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -118,6 +130,7 @@ export const networkTools: Tool[] = [
     description: "Check common ports and services on network devices with visual port status display.",
     icon: "🔌",
     category: "network",
+    subcategory: "network-diagnostics",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -127,6 +140,7 @@ export const networkTools: Tool[] = [
     description: "Measure your internet download and upload speeds with real-time performance metrics.",
     icon: "⚡",
     category: "network",
+    subcategory: "network-diagnostics",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -136,6 +150,7 @@ export const networkTools: Tool[] = [
     description: "Monitor packet loss rates and network stability with visual packet flow analysis.",
     icon: "📦",
     category: "network",
+    subcategory: "network-diagnostics",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -145,6 +160,7 @@ export const networkTools: Tool[] = [
     description: "Track network latency over time with real-time ping monitoring and charts.",
     icon: "⏱️",
     category: "network",
+    subcategory: "network-diagnostics",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -154,6 +170,7 @@ export const networkTools: Tool[] = [
     description: "Test WebSocket connections, measure latency, and verify real-time communication.",
     icon: "🔌",
     category: "network",
+    subcategory: "network-diagnostics",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -163,6 +180,7 @@ export const networkTools: Tool[] = [
     description: "Comprehensive network diagnostics including ping, DNS, speed, and connectivity tests.",
     icon: "🏥",
     category: "network",
+    subcategory: "network-diagnostics",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -172,6 +190,7 @@ export const networkTools: Tool[] = [
     description: "Detect your internet connection type (WiFi, 4G, 3G, Ethernet) and network capabilities.",
     icon: "📶",
     category: "network",
+    subcategory: "network-diagnostics",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -181,6 +200,7 @@ export const networkTools: Tool[] = [
     description: "Check if your network and browser support IPv6 addressing and connectivity.",
     icon: "🌐",
     category: "network",
+    subcategory: "network-diagnostics",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -192,6 +212,7 @@ export const networkTools: Tool[] = [
     description: "Parse and display detailed browser, operating system, and device information from User-Agent strings.",
     icon: "🔍",
     category: "network",
+    subcategory: "browser-http",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -201,6 +222,7 @@ export const networkTools: Tool[] = [
     description: "Check HTTP referrer information and track how users arrived at your website.",
     icon: "📤",
     category: "network",
+    subcategory: "browser-http",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -210,6 +232,7 @@ export const networkTools: Tool[] = [
     description: "View and analyze HTTP request and response headers for debugging and optimization.",
     icon: "📋",
     category: "network",
+    subcategory: "browser-http",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -219,6 +242,7 @@ export const networkTools: Tool[] = [
     description: "Check and validate MIME types and content-type headers for proper file handling.",
     icon: "📄",
     category: "network",
+    subcategory: "browser-http",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -228,6 +252,7 @@ export const networkTools: Tool[] = [
     description: "Test different HTTP methods (GET, POST, PUT, DELETE) and their request/response behavior.",
     icon: "🧪",
     category: "network",
+    subcategory: "browser-http",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -237,6 +262,7 @@ export const networkTools: Tool[] = [
     description: "Test cross-origin requests and CORS policies with detailed error analysis.",
     icon: "🌐",
     category: "network",
+    subcategory: "browser-http",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -246,6 +272,7 @@ export const networkTools: Tool[] = [
     description: "Learn about HTTP status codes and test different response codes with explanations.",
     icon: "📊",
     category: "network",
+    subcategory: "browser-http",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -255,6 +282,7 @@ export const networkTools: Tool[] = [
     description: "Check URL redirections and follow redirect chains to analyze website redirect behavior.",
     icon: "🔄",
     category: "network",
+    subcategory: "browser-http",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -264,6 +292,7 @@ export const networkTools: Tool[] = [
     description: "Verify SSL certificate validity, expiration dates, and security configuration for websites.",
     icon: "🔒",
     category: "network",
+    subcategory: "browser-http",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -273,6 +302,7 @@ export const networkTools: Tool[] = [
     description: "Test if websites use compression (gzip, deflate) to optimize loading speeds.",
     icon: "🗜️",
     category: "network",
+    subcategory: "browser-http",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -282,6 +312,7 @@ export const networkTools: Tool[] = [
     description: "Analyze cache control headers and browser caching behavior for web optimization.",
     icon: "💾",
     category: "network",
+    subcategory: "browser-http",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -293,6 +324,7 @@ export const networkTools: Tool[] = [
     description: "Calculate subnet masks, network addresses, and IP ranges for IPv4 and IPv6 networks.",
     icon: "🔢",
     category: "network",
+    subcategory: "network-utilities",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -302,6 +334,7 @@ export const networkTools: Tool[] = [
     description: "Calculate IP address ranges and CIDR notation for network planning and configuration.",
     icon: "📊",
     category: "network",
+    subcategory: "network-utilities",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -311,6 +344,7 @@ export const networkTools: Tool[] = [
     description: "Find vendor information and manufacturer details from MAC address prefixes.",
     icon: "🏷️",
     category: "network",
+    subcategory: "network-utilities",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -320,6 +354,7 @@ export const networkTools: Tool[] = [
     description: "Calculate bandwidth requirements, transfer times, and network capacity planning.",
     icon: "📈",
     category: "network",
+    subcategory: "network-utilities",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -329,6 +364,7 @@ export const networkTools: Tool[] = [
     description: "Calculate time required to transfer data based on file size and network speed.",
     icon: "⏱️",
     category: "network",
+    subcategory: "network-utilities",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -338,6 +374,7 @@ export const networkTools: Tool[] = [
     description: "Analyze network protocols and packet structures for educational and debugging purposes.",
     icon: "🔬",
     category: "network",
+    subcategory: "network-utilities",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -347,6 +384,7 @@ export const networkTools: Tool[] = [
     description: "Validate IP addresses and check if they are in correct format for IPv4 and IPv6.",
     icon: "✅",
     category: "network",
+    subcategory: "network-utilities",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -356,6 +394,7 @@ export const networkTools: Tool[] = [
     description: "Validate URL format, check accessibility, and verify URL structure and components.",
     icon: "🔗",
     category: "network",
+    subcategory: "network-utilities",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -365,6 +404,7 @@ export const networkTools: Tool[] = [
     description: "Validate email address format and check email syntax for proper structure.",
     icon: "📧",
     category: "network",
+    subcategory: "network-utilities",
     ready: false,
     updatedAt: new Date("2025-04-07")
   },
@@ -374,6 +414,7 @@ export const networkTools: Tool[] = [
     description: "Check domain name availability and registration status for website planning.",
     icon: "🌐",
     category: "network",
+    subcategory: "network-utilities",
     ready: false,
     updatedAt: new Date("2025-04-07")
   }
