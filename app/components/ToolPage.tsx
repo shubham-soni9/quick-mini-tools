@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getToolById } from '@/app/components/constants';
 import ToolSkeleton from '@/app/components/ToolSkeleton';
-import dynamic from 'next/dynamic';
+import { getToolComponent, getToolAboutComponent, getToolFaqData } from '@/app/components/utils/toolComponentRegistry';
+import GenericFAQ from '@/app/components/tools/helper/GenericFAQ';
 
 interface ToolPageProps {
   categorySlug: string;
@@ -26,14 +27,24 @@ export default function ToolPage({
     notFound();
   }
 
-  // Dynamic import of the tool component
-  const ToolComponent = dynamic(
-    () => import(`@/app/components/tools/${categorySlug}/${toolData.name}/${toolData.name.replace(/\s+/g, '')}`),
-    {
-      loading: () => <ToolSkeleton tool={toolData} children={<div>Loading...</div>} />,
-      ssr: false,
-    }
-  );
+  // Get the components from the registry
+  const ToolComponent = getToolComponent(toolId);
+  const AboutComponent = getToolAboutComponent(toolId);
+  const faqData = getToolFaqData(toolId);
+
+  // If component not found, show error
+  if (!ToolComponent) {
+    return (
+      <div className="container mx-auto px-4 py-8">
+        <div className="alert alert-error">
+          <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Tool component not found for ID: {toolId}. Please check if the component exists in the registry.</span>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -72,9 +83,26 @@ export default function ToolPage({
         </div>
       </div>
 
-      <div className="bg-base-100 rounded-lg shadow-xl p-6">
+      {/* Main Tool Component */}
+      <div className="bg-base-100 rounded-lg shadow-xl p-6 mb-8">
         <ToolComponent />
       </div>
+
+      {/* About Section */}
+      {AboutComponent && (
+        <div className="bg-base-100 rounded-lg shadow-xl p-6 mb-8">
+          <h2 className="text-2xl font-bold text-base-content mb-4">About {toolData.name}</h2>
+          <AboutComponent />
+        </div>
+      )}
+
+      {/* FAQ Section */}
+      {faqData && (
+        <div className="bg-base-100 rounded-lg shadow-xl p-6 mb-8">
+          <h2 className="text-2xl font-bold text-base-content mb-4">Frequently Asked Questions</h2>
+          <GenericFAQ faqs={faqData} />
+        </div>
+      )}
 
       {/* Navigation */}
       <div className="mt-8 flex justify-between items-center">

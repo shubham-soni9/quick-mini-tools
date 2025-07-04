@@ -9,7 +9,7 @@ export const financeTools: Tool[] = [
     icon: "💳",
     category: "finance",
     subcategory: "loans-debt",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
