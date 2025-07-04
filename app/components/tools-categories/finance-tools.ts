@@ -101,7 +101,7 @@ export const financeTools: Tool[] = [
     icon: "🏠",
     category: "finance",
     subcategory: "mortgage-real-estate",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {

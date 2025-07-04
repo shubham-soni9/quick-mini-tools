@@ -7,7 +7,7 @@ export interface ToolMetadataParams {
 }
 
 export function generateToolMetadata({ categorySlug, toolSlug }: ToolMetadataParams): Metadata {
-  const toolId = `${categorySlug}-${toolSlug}`;
+  const toolId = `${toolSlug}`;
   const toolData = getToolById(toolId);
   
   if (!toolData) {
