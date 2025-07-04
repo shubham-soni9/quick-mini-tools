@@ -112,11 +112,11 @@ export default function Base64Tool() {
   };
 
   return (
-    <div className="space-y-3 mx-auto">
+    <div className="space-y-3">
       {/* Main Base64 Tool Section */}
       <div className="flex flex-col md:flex-row gap-2">
         {/* Input Section - Left Side */}
-        <div className="card bg-base-100 shadow-xs h-fit">
+        <div className="card bg-base-100 h-fit">
           <div className="card-body space-y-4">
             {/* Header with title and buttons on same row */}
             <div className="flex justify-between items-start gap-4">
@@ -342,40 +342,6 @@ export default function Base64Tool() {
           </div>
         </div>
       </div>
-
-      {/* About Base64 Section */}
-      <div className="card bg-base-100 shadow-xs">
-        <div className="card-body">
-          <h3 className="card-title text-base">
-            About Base64 Encoding
-          </h3>
-          <div className="space-y-3 text-sm">
-            <p className="text-base-content/80 leading-relaxed">
-              Base64 is a binary-to-text encoding scheme that represents binary data in an ASCII string format.
-              It's commonly used when there is a need to encode binary data that needs to be stored and transferred over media designed to deal with text.
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-              <div className="flex items-center gap-2">
-                <kbd className="kbd kbd-sm">Common Uses</kbd>
-                <span>Email attachments, data URLs, API responses</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <kbd className="kbd kbd-sm">Character Set</kbd>
-                <span>A-Z, a-z, 0-9, +, /, = (padding)</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <kbd className="kbd kbd-sm">Size Increase</kbd>
-                <span>~33% larger than original binary data</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <kbd className="kbd kbd-sm">URL Safe</kbd>
-                <span>Uses - and _ instead of + and /</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* FAQ Section */}</div>
+</div>
   );
 }
