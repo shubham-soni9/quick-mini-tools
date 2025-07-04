@@ -81,7 +81,7 @@ export function generateToolMetadata({ categorySlug, toolSlug }: ToolMetadataPar
     },
     twitter: {
       card: 'summary',
-      title: `${toolData.name} - Quick Mini Tools`,
+      title: `${toolData.name}`,
       description: toolData.description,
       images: ['/home.svg'],
     },
