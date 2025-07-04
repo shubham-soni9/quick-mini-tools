@@ -7,6 +7,7 @@ export const biologyTools: Tool[] = [
     name: "Annealing Temperature Calculator",
     description: "Learn how to find the annealing temperature of a PCR thermal cycle with our primer annealing temperature calculator!",
     icon: "🔬",
+    category: "biology",
     subcategory: "bio-laboratory",
     ready: false,
     updatedAt: new Date("2025-04-07")
