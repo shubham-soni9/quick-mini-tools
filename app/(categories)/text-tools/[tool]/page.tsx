@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import ToolPage from '@/app/components/ToolPage';
+import { textTools } from '../components/text-tools';
 
 interface PageProps {
   params: Promise<{
@@ -16,18 +17,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export async function generateStaticParams() {
-  const commonTextTools = [
-    'text-formatter',
-    'text-encryptor',
-    'text-generator',
-    'text-analyzer',
-    'text-converter',
-    'text-compressor',
-    'text-diff-checker'
-  ];
-  
-  return commonTextTools.map((tool) => ({
-    tool: tool.replace('text-tools-', ''),
+  return textTools.map((tool) => ({
+    tool: tool.id,
   }));
 }
 
@@ -43,15 +34,7 @@ export default async function TextToolsToolPage({ params }: PageProps) {
         title: 'Text Tool - Tiny Tools',
         description: 'Text processing, formatting, encryption, and generation tools for content creators and developers.',
       }}
-      commonTools={[
-        'text-formatter',
-        'text-encryptor',
-        'text-generator',
-        'text-analyzer',
-        'text-converter',
-        'text-compressor',
-        'text-diff-checker'
-      ]}
+      commonTools={textTools.map(t => t.id)}
     />
   );
 } 

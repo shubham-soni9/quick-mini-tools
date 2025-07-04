@@ -15,21 +15,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export async function generateStaticParams() {
-  const commonPhysicsTools = [
-    'kinematics-calculator',
-    'force-calculator',
-    'energy-calculator',
-    'power-calculator',
-    'momentum-calculator',
-    'wave-calculator',
-    'optics-calculator'
-  ];
-  
-  return commonPhysicsTools.map((tool) => ({
-    tool: tool.replace('physics-', ''),
-  }));
-}
+
 
 export default async function PhysicsToolPage({ params }: PageProps) {
   const { tool } = await params;

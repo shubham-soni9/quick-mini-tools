@@ -15,21 +15,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export async function generateStaticParams() {
-  const commonConstructionTools = [
-    'concrete-calculator',
-    'steel-calculator',
-    'beam-calculator',
-    'column-calculator',
-    'foundation-calculator',
-    'roof-calculator',
-    'material-calculator'
-  ];
-  
-  return commonConstructionTools.map((tool) => ({
-    tool: tool.replace('construction-', ''),
-  }));
-}
+
 
 export default async function ConstructionToolPage({ params }: PageProps) {
   const { tool } = await params;

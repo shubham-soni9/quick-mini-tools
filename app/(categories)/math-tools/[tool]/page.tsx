@@ -10,54 +10,24 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { tool } = await params;
   return {
-    title: `Finance Tool - Tiny Tools`,
-    description: 'Comprehensive financial calculators and tools.',
+    title: `Math Tool - Tiny Tools`,
+    description: 'Mathematical calculators and computational tools.',
   };
 }
 
-export async function generateStaticParams() {
-  const commonFinanceTools = [
-    'personal-loan-calculator-online',
-    'auto-loan-calculator-online',
-    'mortgage-calculator-online',
-    'investment-calculator-online',
-    'sip-calculator-systematic-investment-plan',
-    'fd-calculator-fixed-deposit-online',
-    'credit-card-payoff-calculator',
-    'debt-to-income-ratio-calculator',
-    'home-affordability-calculator',
-    'rent-vs-buy-calculator-online'
-  ];
-  
-  return commonFinanceTools.map((tool) => ({
-    tool: tool.replace('finance-', ''),
-  }));
-}
-
-export default async function FinanceToolPage({ params }: PageProps) {
+export default async function MathToolPage({ params }: PageProps) {
   const { tool } = await params;
   
   return (
     <ToolPage
-      categorySlug="finance"
+      categorySlug="math-tools"
       toolSlug={tool}
-      categoryTitle="Finance Tools"
+      categoryTitle="Math Tools"
       metadata={{
-        title: 'Finance Tool - Tiny Tools',
-        description: 'Comprehensive financial calculators and tools.',
+        title: 'Math Tool - Tiny Tools',
+        description: 'Mathematical calculators and computational tools.',
       }}
-      commonTools={[
-        'personal-loan-calculator-online',
-        'auto-loan-calculator-online',
-        'mortgage-calculator-online',
-        'investment-calculator-online',
-        'sip-calculator-systematic-investment-plan',
-        'fd-calculator-fixed-deposit-online',
-        'credit-card-payoff-calculator',
-        'debt-to-income-ratio-calculator',
-        'home-affordability-calculator',
-        'rent-vs-buy-calculator-online'
-      ]}
+      commonTools={[]}
     />
   );
 } 

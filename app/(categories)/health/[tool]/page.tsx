@@ -10,54 +10,24 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { tool } = await params;
   return {
-    title: `Finance Tool - Tiny Tools`,
-    description: 'Comprehensive financial calculators and tools.',
+    title: `Health Tool - Tiny Tools`,
+    description: 'Health and medical calculators and tools.',
   };
 }
 
-export async function generateStaticParams() {
-  const commonFinanceTools = [
-    'personal-loan-calculator-online',
-    'auto-loan-calculator-online',
-    'mortgage-calculator-online',
-    'investment-calculator-online',
-    'sip-calculator-systematic-investment-plan',
-    'fd-calculator-fixed-deposit-online',
-    'credit-card-payoff-calculator',
-    'debt-to-income-ratio-calculator',
-    'home-affordability-calculator',
-    'rent-vs-buy-calculator-online'
-  ];
-  
-  return commonFinanceTools.map((tool) => ({
-    tool: tool.replace('finance-', ''),
-  }));
-}
-
-export default async function FinanceToolPage({ params }: PageProps) {
+export default async function HealthToolPage({ params }: PageProps) {
   const { tool } = await params;
   
   return (
     <ToolPage
-      categorySlug="finance"
+      categorySlug="health"
       toolSlug={tool}
-      categoryTitle="Finance Tools"
+      categoryTitle="Health Tools"
       metadata={{
-        title: 'Finance Tool - Tiny Tools',
-        description: 'Comprehensive financial calculators and tools.',
+        title: 'Health Tool - Tiny Tools',
+        description: 'Health and medical calculators and tools.',
       }}
-      commonTools={[
-        'personal-loan-calculator-online',
-        'auto-loan-calculator-online',
-        'mortgage-calculator-online',
-        'investment-calculator-online',
-        'sip-calculator-systematic-investment-plan',
-        'fd-calculator-fixed-deposit-online',
-        'credit-card-payoff-calculator',
-        'debt-to-income-ratio-calculator',
-        'home-affordability-calculator',
-        'rent-vs-buy-calculator-online'
-      ]}
+      commonTools={[]}
     />
   );
 } 

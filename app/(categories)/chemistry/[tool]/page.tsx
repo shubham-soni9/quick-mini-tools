@@ -15,21 +15,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export async function generateStaticParams() {
-  const commonChemistryTools = [
-    'molar-mass-calculator',
-    'mole-calculator',
-    'concentration-calculator',
-    'ph-calculator',
-    'equilibrium-calculator',
-    'reaction-calculator',
-    'stoichiometry-calculator'
-  ];
-  
-  return commonChemistryTools.map((tool) => ({
-    tool: tool.replace('chemistry-', ''),
-  }));
-}
+
 
 export default async function ChemistryToolPage({ params }: PageProps) {
   const { tool } = await params;

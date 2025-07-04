@@ -15,21 +15,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export async function generateStaticParams() {
-  const commonEcologyTools = [
-    'population-calculator',
-    'biodiversity-calculator',
-    'ecosystem-calculator',
-    'carbon-calculator',
-    'water-calculator',
-    'soil-calculator',
-    'energy-calculator'
-  ];
-  
-  return commonEcologyTools.map((tool) => ({
-    tool: tool.replace('ecology-', ''),
-  }));
-}
+
 
 export default async function EcologyToolPage({ params }: PageProps) {
   const { tool } = await params;

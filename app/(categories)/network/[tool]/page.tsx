@@ -15,21 +15,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export async function generateStaticParams() {
-  const commonNetworkTools = [
-    'dns-lookup',
-    'ip-lookup',
-    'port-scanner',
-    'ping-tool',
-    'traceroute',
-    'whois-lookup',
-    'subnet-calculator'
-  ];
-  
-  return commonNetworkTools.map((tool) => ({
-    tool: tool.replace('network-', ''),
-  }));
-}
+
 
 export default async function NetworkToolPage({ params }: PageProps) {
   const { tool } = await params;

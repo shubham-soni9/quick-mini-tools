@@ -15,21 +15,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export async function generateStaticParams() {
-  const commonDevelopmentTools = [
-    'base64-encoder',
-    'color-converter',
-    'hash-generator',
-    'json-formatter',
-    'jwt-debugger',
-    'url-encoder',
-    'uuid-generator'
-  ];
-  
-  return commonDevelopmentTools.map((tool) => ({
-    tool: tool.replace('development-', ''),
-  }));
-}
+
 
 export default async function DevelopmentToolPage({ params }: PageProps) {
   const { tool } = await params;

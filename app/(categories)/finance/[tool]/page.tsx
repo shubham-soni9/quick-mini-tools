@@ -12,13 +12,7 @@ interface Props {
   }>;
 }
 
-// Generate static params for all tools (for SEO and performance)
-export async function generateStaticParams() {
-  const toolIds = getAllToolIds();
-  return toolIds.map((tool: string) => ({
-    tool: tool,
-  }));
-}
+
 
 // Generate metadata for each tool page (for SEO)
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

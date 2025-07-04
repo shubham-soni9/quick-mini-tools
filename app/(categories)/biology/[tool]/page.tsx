@@ -15,21 +15,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export async function generateStaticParams() {
-  const commonBiologyTools = [
-    'genetic-calculator',
-    'cell-calculator',
-    'enzyme-calculator',
-    'population-calculator',
-    'metabolism-calculator',
-    'evolution-calculator',
-    'microbiology-calculator'
-  ];
-  
-  return commonBiologyTools.map((tool) => ({
-    tool: tool.replace('biology-', ''),
-  }));
-}
+
 
 export default async function BiologyToolPage({ params }: PageProps) {
   const { tool } = await params;
