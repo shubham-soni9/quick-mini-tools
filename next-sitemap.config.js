@@ -79,14 +79,14 @@ module.exports = {
       const tool = getToolById(toolId);
       if (tool && tool.ready !== false) {
         result.push({
-          loc: `/${toolId}`,
+          loc: `/${tool.category}/${toolId}`,
           lastmod: tool.updatedAt || new Date().toISOString(),
           changefreq: 'monthly',
           priority: 0.8,
           // Add image sitemap data for tools that might have images
           alternateRefs: [
             {
-              href: `https://quickminitools.com/${toolId}`,
+              href: `https://quickminitools.com/${tool.category}/${toolId}`,
               hreflang: 'en',
             },
           ],
@@ -151,32 +151,36 @@ module.exports = {
   transform: async (config, path) => {
     // Add custom metadata for tool pages
     if (path !== '/' && !path.startsWith('/api') && !path.startsWith('/_next')) {
-      const toolId = path.substring(1); // Remove leading slash
-      
-      try {
-        const allTools = require('./public/tools.json');
-        const tool = allTools.find(t => t.id === toolId && t.ready !== false);
+      // Check if this is a tool page: /[category]/[toolId]
+      const pathParts = path.split('/').filter(Boolean);
+      if (pathParts.length === 2) {
+        const [category, toolId] = pathParts;
         
-        if (tool) {
-          return {
-            loc: path,
-            lastmod: tool.updatedAt || new Date().toISOString(),
-            changefreq: 'monthly',
-            priority: 0.8,
-            // Add image sitemap data if tool has images
-            ...(tool.icon && {
-              images: [
-                {
-                  loc: tool.icon,
-                  title: tool.name,
-                  caption: tool.description,
-                },
-              ],
-            }),
-          };
+        try {
+          const allTools = require('./public/tools.json');
+          const tool = allTools.find(t => t.id === toolId && t.category === category && t.ready !== false);
+          
+          if (tool) {
+            return {
+              loc: path,
+              lastmod: tool.updatedAt || new Date().toISOString(),
+              changefreq: 'monthly',
+              priority: 0.8,
+              // Add image sitemap data if tool has images
+              ...(tool.icon && {
+                images: [
+                  {
+                    loc: tool.icon,
+                    title: tool.name,
+                    caption: tool.description,
+                  },
+                ],
+              }),
+            };
+          }
+        } catch (error) {
+          console.log('Error getting tool info:', error);
         }
-      } catch (error) {
-        console.log('Error getting tool info:', error);
       }
     }
     
