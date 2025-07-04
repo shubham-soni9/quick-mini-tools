@@ -9,7 +9,8 @@ export const physicsTools: Tool[] = [
     icon: '🏹',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'ballistic-coefficient-calculator',
@@ -18,7 +19,8 @@ export const physicsTools: Tool[] = [
     icon: '🎯',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'car-jump-distance-calculator',
@@ -27,7 +29,8 @@ export const physicsTools: Tool[] = [
     icon: '🚗',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'conservation-of-momentum-calculator',
@@ -36,7 +39,8 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'displacement-calculator',
@@ -45,7 +49,8 @@ export const physicsTools: Tool[] = [
     icon: '📏',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'free-fall-calculator',
@@ -54,7 +59,8 @@ export const physicsTools: Tool[] = [
     icon: '⬇️',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'free-fall-with-air-resistance-calculator',
@@ -63,7 +69,8 @@ export const physicsTools: Tool[] = [
     icon: '💨',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'friction-calculator',
@@ -72,7 +79,8 @@ export const physicsTools: Tool[] = [
     icon: '🛑',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'ground-speed-calculator',
@@ -81,7 +89,8 @@ export const physicsTools: Tool[] = [
     icon: '✈️',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'horizontal-projectile-motion-calculator',
@@ -90,7 +99,8 @@ export const physicsTools: Tool[] = [
     icon: '🎯',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'impulse-and-momentum-calculator',
@@ -99,7 +109,8 @@ export const physicsTools: Tool[] = [
     icon: '💥',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'inclined-plane-calculator',
@@ -108,7 +119,8 @@ export const physicsTools: Tool[] = [
     icon: '📐',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'magnitude-of-acceleration-calculator',
@@ -117,7 +129,8 @@ export const physicsTools: Tool[] = [
     icon: '📈',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'maximum-height-calculator',
@@ -126,7 +139,8 @@ export const physicsTools: Tool[] = [
     icon: '⬆️',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'momentum-calculator',
@@ -135,7 +149,8 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'muzzle-velocity-calculator',
@@ -144,7 +159,8 @@ export const physicsTools: Tool[] = [
     icon: '🔫',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'polar-moment-of-inertia-calculator',
@@ -153,7 +169,8 @@ export const physicsTools: Tool[] = [
     icon: '⚙️',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'projectile-motion-calculator',
@@ -162,7 +179,8 @@ export const physicsTools: Tool[] = [
     icon: '🎯',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'projectile-range-calculator',
@@ -171,7 +189,8 @@ export const physicsTools: Tool[] = [
     icon: '📏',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'quarter-mile-calculator',
@@ -180,7 +199,8 @@ export const physicsTools: Tool[] = [
     icon: '🏁',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'resultant-velocity-calculator',
@@ -189,7 +209,8 @@ export const physicsTools: Tool[] = [
     icon: '➡️',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'rolling-resistance-calculator',
@@ -198,7 +219,8 @@ export const physicsTools: Tool[] = [
     icon: '🚗',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'sled-ride-calculator',
@@ -207,7 +229,8 @@ export const physicsTools: Tool[] = [
     icon: '🛷️',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'suvat-calculator',
@@ -216,7 +239,8 @@ export const physicsTools: Tool[] = [
     icon: '📊',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'terminal-velocity-calculator',
@@ -225,7 +249,8 @@ export const physicsTools: Tool[] = [
     icon: '⬇️',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'time-of-flight-calculator',
@@ -234,7 +259,8 @@ export const physicsTools: Tool[] = [
     icon: '⏱️',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'trajectory-calculator',
@@ -243,7 +269,8 @@ export const physicsTools: Tool[] = [
     icon: '📈',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'velocity-calculator',
@@ -252,7 +279,8 @@ export const physicsTools: Tool[] = [
     icon: '🏃',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Dynamics calculators — Why things move ➡️
@@ -263,7 +291,8 @@ export const physicsTools: Tool[] = [
     icon: '📈',
     category: 'physics',
     subcategory: 'dynamics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'angle-of-banking-calculator',
@@ -272,7 +301,8 @@ export const physicsTools: Tool[] = [
     icon: '🛣️',
     category: 'physics',
     subcategory: 'dynamics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'car-crash-calculator',
@@ -281,7 +311,8 @@ export const physicsTools: Tool[] = [
     icon: '💥',
     category: 'physics',
     subcategory: 'dynamics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'force-calculator',
@@ -290,7 +321,8 @@ export const physicsTools: Tool[] = [
     icon: '💪',
     category: 'physics',
     subcategory: 'dynamics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'gravitational-force-calculator',
@@ -299,7 +331,8 @@ export const physicsTools: Tool[] = [
     icon: '🌍',
     category: 'physics',
     subcategory: 'dynamics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'hookes-law-calculator',
@@ -308,7 +341,8 @@ export const physicsTools: Tool[] = [
     icon: '🔄',
     category: 'physics',
     subcategory: 'dynamics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'newtons-second-law-calculator',
@@ -317,7 +351,8 @@ export const physicsTools: Tool[] = [
     icon: '⚖️',
     category: 'physics',
     subcategory: 'dynamics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'newtons-third-law-calculator',
@@ -326,7 +361,8 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'dynamics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'normal-force-calculator',
@@ -335,7 +371,8 @@ export const physicsTools: Tool[] = [
     icon: '📐',
     category: 'physics',
     subcategory: 'dynamics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'net-force-calculator',
@@ -344,7 +381,8 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'dynamics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'stopping-distance-calculator',
@@ -353,7 +391,8 @@ export const physicsTools: Tool[] = [
     icon: '🛑',
     category: 'physics',
     subcategory: 'dynamics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'tension-calculator',
@@ -362,7 +401,8 @@ export const physicsTools: Tool[] = [
     icon: '🪢',
     category: 'physics',
     subcategory: 'dynamics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Statics calculators — When things don't move ⚖️
@@ -373,7 +413,8 @@ export const physicsTools: Tool[] = [
     icon: '🚗',
     category: 'physics',
     subcategory: 'statics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'pressure-calculator',
@@ -382,7 +423,8 @@ export const physicsTools: Tool[] = [
     icon: '📊',
     category: 'physics',
     subcategory: 'statics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'reduced-mass-calculator',
@@ -391,7 +433,8 @@ export const physicsTools: Tool[] = [
     icon: '⚖️',
     category: 'physics',
     subcategory: 'statics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'weight-on-other-planets-calculator',
@@ -400,7 +443,8 @@ export const physicsTools: Tool[] = [
     icon: '🪐',
     category: 'physics',
     subcategory: 'statics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Energy, work, and power calculators ⚡
@@ -411,7 +455,8 @@ export const physicsTools: Tool[] = [
     icon: '🔫',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'eirp-calculator',
@@ -420,7 +465,8 @@ export const physicsTools: Tool[] = [
     icon: '📡',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'elastic-potential-energy-calculator',
@@ -429,7 +475,8 @@ export const physicsTools: Tool[] = [
     icon: '🔄',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'impact-energy-calculator',
@@ -438,7 +485,8 @@ export const physicsTools: Tool[] = [
     icon: '💥',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'kinetic-energy-calculator',
@@ -447,7 +495,8 @@ export const physicsTools: Tool[] = [
     icon: '🏃',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'potential-energy-calculator',
@@ -456,7 +505,8 @@ export const physicsTools: Tool[] = [
     icon: '⬆️',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'power-to-weight-ratio-calculator',
@@ -465,7 +515,8 @@ export const physicsTools: Tool[] = [
     icon: '🏎️',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'recoil-energy-calculator',
@@ -474,7 +525,8 @@ export const physicsTools: Tool[] = [
     icon: '🔫',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'signal-to-noise-ratio-calculator',
@@ -483,7 +535,8 @@ export const physicsTools: Tool[] = [
     icon: '📶',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'tnt-equivalent-calculator',
@@ -492,7 +545,8 @@ export const physicsTools: Tool[] = [
     icon: '💣',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'watt-converter',
@@ -501,7 +555,8 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'work-calculator',
@@ -510,7 +565,8 @@ export const physicsTools: Tool[] = [
     icon: '💪',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'work-and-power-calculator',
@@ -519,7 +575,8 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Rotational and periodic motion calculators 🌎
@@ -530,7 +587,8 @@ export const physicsTools: Tool[] = [
     icon: '🔄',
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'angular-displacement-calculator',
@@ -539,7 +597,8 @@ export const physicsTools: Tool[] = [
     icon: '📐',
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'angular-frequency-calculator',
@@ -548,7 +607,8 @@ export const physicsTools: Tool[] = [
     icon: '🔄',
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'angular-momentum-calculator',
@@ -557,7 +617,8 @@ export const physicsTools: Tool[] = [
     icon: '⚙️',
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'centripetal-force-calculator',
@@ -566,7 +627,8 @@ export const physicsTools: Tool[] = [
     icon: '🔄',
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'frequency-calculator',
@@ -575,7 +637,8 @@ export const physicsTools: Tool[] = [
     icon: '📊',
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'moment-of-inertia-calculator',
@@ -584,7 +647,8 @@ export const physicsTools: Tool[] = [
     icon: '⚙️',
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'period-calculator',
@@ -593,7 +657,8 @@ export const physicsTools: Tool[] = [
     icon: '⏱️',
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'tangential-velocity-calculator',
@@ -602,7 +667,8 @@ export const physicsTools: Tool[] = [
     icon: '🔄',
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Wave and oscillation calculators 🌊
@@ -613,7 +679,8 @@ export const physicsTools: Tool[] = [
     icon: '🌊',
     category: 'physics',
     subcategory: 'wave-oscillation',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'doppler-effect-calculator',
@@ -622,7 +689,8 @@ export const physicsTools: Tool[] = [
     icon: '🚗',
     category: 'physics',
     subcategory: 'wave-oscillation',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'harmonic-oscillator-calculator',
@@ -631,7 +699,8 @@ export const physicsTools: Tool[] = [
     icon: '🔄',
     category: 'physics',
     subcategory: 'wave-oscillation',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'pendulum-calculator',
@@ -640,7 +709,8 @@ export const physicsTools: Tool[] = [
     icon: '⏰',
     category: 'physics',
     subcategory: 'wave-oscillation',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'wave-speed-calculator',
@@ -649,7 +719,8 @@ export const physicsTools: Tool[] = [
     icon: '🌊',
     category: 'physics',
     subcategory: 'wave-oscillation',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'wavelength-calculator',
@@ -658,7 +729,8 @@ export const physicsTools: Tool[] = [
     icon: '📏',
     category: 'physics',
     subcategory: 'wave-oscillation',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Thermodynamics calculators 🌡️
@@ -669,7 +741,8 @@ export const physicsTools: Tool[] = [
     icon: '🌡️',
     category: 'physics',
     subcategory: 'thermodynamics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'ideal-gas-law-calculator',
@@ -678,7 +751,8 @@ export const physicsTools: Tool[] = [
     icon: '💨',
     category: 'physics',
     subcategory: 'thermodynamics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'latent-heat-calculator',
@@ -687,7 +761,8 @@ export const physicsTools: Tool[] = [
     icon: '🔥',
     category: 'physics',
     subcategory: 'thermodynamics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'thermal-expansion-calculator',
@@ -696,7 +771,8 @@ export const physicsTools: Tool[] = [
     icon: '📏',
     category: 'physics',
     subcategory: 'thermodynamics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Electromagnetism calculators ⚡
@@ -707,7 +783,8 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'electromagnetism',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'coulombs-law-calculator',
@@ -716,7 +793,8 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'electromagnetism',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'electric-field-calculator',
@@ -725,7 +803,8 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'electromagnetism',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'electric-potential-calculator',
@@ -734,7 +813,8 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'electromagnetism',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'magnetic-field-calculator',
@@ -743,7 +823,8 @@ export const physicsTools: Tool[] = [
     icon: '🧲',
     category: 'physics',
     subcategory: 'electromagnetism',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'ohms-law-calculator',
@@ -752,7 +833,8 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'electromagnetism',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'power-calculator',
@@ -761,7 +843,8 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'electromagnetism',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'resistance-calculator',
@@ -770,7 +853,8 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'electromagnetism',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Optics calculators 👁️
@@ -781,7 +865,8 @@ export const physicsTools: Tool[] = [
     icon: '🔍',
     category: 'physics',
     subcategory: 'optics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'magnification-calculator',
@@ -790,7 +875,8 @@ export const physicsTools: Tool[] = [
     icon: '🔍',
     category: 'physics',
     subcategory: 'optics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'refraction-calculator',
@@ -799,7 +885,8 @@ export const physicsTools: Tool[] = [
     icon: '💎',
     category: 'physics',
     subcategory: 'optics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'thin-lens-calculator',
@@ -808,7 +895,8 @@ export const physicsTools: Tool[] = [
     icon: '🔍',
     category: 'physics',
     subcategory: 'optics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Fluid mechanics calculators 💧
@@ -819,7 +907,8 @@ export const physicsTools: Tool[] = [
     icon: '💧',
     category: 'physics',
     subcategory: 'fluid-mechanics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'buoyancy-calculator',
@@ -828,7 +917,8 @@ export const physicsTools: Tool[] = [
     icon: '🏊',
     category: 'physics',
     subcategory: 'fluid-mechanics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'density-calculator',
@@ -837,7 +927,8 @@ export const physicsTools: Tool[] = [
     icon: '⚖️',
     category: 'physics',
     subcategory: 'fluid-mechanics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'fluid-pressure-calculator',
@@ -846,7 +937,8 @@ export const physicsTools: Tool[] = [
     icon: '💧',
     category: 'physics',
     subcategory: 'fluid-mechanics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'viscosity-calculator',
@@ -855,7 +947,8 @@ export const physicsTools: Tool[] = [
     icon: '🍯',
     category: 'physics',
     subcategory: 'fluid-mechanics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Modern physics calculators ⚛️
@@ -866,7 +959,8 @@ export const physicsTools: Tool[] = [
     icon: '⚛️',
     category: 'physics',
     subcategory: 'modern-physics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'einstein-mass-energy-calculator',
@@ -875,7 +969,8 @@ export const physicsTools: Tool[] = [
     icon: '⚛️',
     category: 'physics',
     subcategory: 'modern-physics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'photon-energy-calculator',
@@ -884,7 +979,8 @@ export const physicsTools: Tool[] = [
     icon: '💡',
     category: 'physics',
     subcategory: 'modern-physics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'relativistic-kinetic-energy-calculator',
@@ -893,7 +989,8 @@ export const physicsTools: Tool[] = [
     icon: '⚛️',
     category: 'physics',
     subcategory: 'modern-physics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'time-dilation-calculator',
@@ -902,7 +999,8 @@ export const physicsTools: Tool[] = [
     icon: '⏰',
     category: 'physics',
     subcategory: 'modern-physics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Other physics calculators 🔬
@@ -913,7 +1011,8 @@ export const physicsTools: Tool[] = [
     icon: '📊',
     category: 'physics',
     subcategory: 'other-physics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'blast-radius-calculator',
@@ -922,7 +1021,8 @@ export const physicsTools: Tool[] = [
     icon: '💥',
     category: 'physics',
     subcategory: 'other-physics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'g-force-calculator',
@@ -931,7 +1031,8 @@ export const physicsTools: Tool[] = [
     icon: '🚀',
     category: 'physics',
     subcategory: 'other-physics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'reaction-time-calculator',
@@ -940,7 +1041,8 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'other-physics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'surface-tension-calculator',
@@ -949,7 +1051,8 @@ export const physicsTools: Tool[] = [
     icon: '💧',
     category: 'physics',
     subcategory: 'other-physics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: 'warp-speed-calculator',
@@ -958,6 +1061,7 @@ export const physicsTools: Tool[] = [
     icon: '🚀',
     category: 'physics',
     subcategory: 'other-physics',
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   }
 ]; 

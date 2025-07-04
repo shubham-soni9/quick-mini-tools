@@ -9,7 +9,8 @@ export const converterTools: Tool[] = [
     icon: "🔢",
     category: "converter",
     subcategory: "numerical-system",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "hex-decimal-converter",
@@ -18,7 +19,8 @@ export const converterTools: Tool[] = [
     icon: "🔢",
     category: "converter",
     subcategory: "numerical-system",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "octal-converter",
@@ -27,7 +29,8 @@ export const converterTools: Tool[] = [
     icon: "🔢",
     category: "converter",
     subcategory: "numerical-system",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "number-base-converter",
@@ -36,7 +39,8 @@ export const converterTools: Tool[] = [
     icon: "🔢",
     category: "converter",
     subcategory: "numerical-system",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "roman-numeral-converter",
@@ -45,7 +49,8 @@ export const converterTools: Tool[] = [
     icon: "📜",
     category: "converter",
     subcategory: "numerical-system",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "fraction-to-decimal-converter",
@@ -54,7 +59,8 @@ export const converterTools: Tool[] = [
     icon: "📊",
     category: "converter",
     subcategory: "numerical-system",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "percentage-calculator",
@@ -63,7 +69,8 @@ export const converterTools: Tool[] = [
     icon: "📊",
     category: "converter",
     subcategory: "numerical-system",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "ratio-simplifier-converter",
@@ -72,7 +79,8 @@ export const converterTools: Tool[] = [
     icon: "📊",
     category: "converter",
     subcategory: "numerical-system",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Converter Tools - Science & Physics Converters
@@ -83,7 +91,8 @@ export const converterTools: Tool[] = [
     icon: "🌡️",
     category: "converter",
     subcategory: "science-physics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "speed-converter-kmh-mph-ms-knots",
@@ -92,7 +101,8 @@ export const converterTools: Tool[] = [
     icon: "🏃",
     category: "converter",
     subcategory: "science-physics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "pressure-converter-pa-atm-psi-bar",
@@ -101,7 +111,8 @@ export const converterTools: Tool[] = [
     icon: "⚖️",
     category: "converter",
     subcategory: "science-physics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "force-converter-newtons-dynes-pound-force",
@@ -110,7 +121,8 @@ export const converterTools: Tool[] = [
     icon: "💪",
     category: "converter",
     subcategory: "science-physics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "energy-converter-joules-calories-btu-kwh",
@@ -119,7 +131,8 @@ export const converterTools: Tool[] = [
     icon: "⚡",
     category: "converter",
     subcategory: "science-physics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "power-converter-watts-horsepower-btu-hr",
@@ -128,7 +141,8 @@ export const converterTools: Tool[] = [
     icon: "🔋",
     category: "converter",
     subcategory: "science-physics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "frequency-converter-hz-khz-mhz-ghz",
@@ -137,7 +151,8 @@ export const converterTools: Tool[] = [
     icon: "📡",
     category: "converter",
     subcategory: "science-physics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "torque-converter-nm-ft-lb-in-lb",
@@ -146,7 +161,8 @@ export const converterTools: Tool[] = [
     icon: "🔧",
     category: "converter",
     subcategory: "science-physics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "voltage-converter-volts-millivolts-kilovolts",
@@ -155,7 +171,8 @@ export const converterTools: Tool[] = [
     icon: "⚡",
     category: "converter",
     subcategory: "science-physics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Converter Tools - Math & Geometry Tools
@@ -166,7 +183,8 @@ export const converterTools: Tool[] = [
     icon: "📐",
     category: "converter",
     subcategory: "math-geometry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "area-converter-sqm-sqft-acre-hectare",
@@ -175,7 +193,8 @@ export const converterTools: Tool[] = [
     icon: "📏",
     category: "converter",
     subcategory: "math-geometry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "volume-converter-liters-ml-gallons-m3",
@@ -184,7 +203,8 @@ export const converterTools: Tool[] = [
     icon: "📦",
     category: "converter",
     subcategory: "math-geometry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "length-distance-converter-m-cm-inch-feet-km-miles",
@@ -193,7 +213,8 @@ export const converterTools: Tool[] = [
     icon: "📏",
     category: "converter",
     subcategory: "math-geometry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "perimeter-calculator-rectangles-circles",
@@ -202,7 +223,8 @@ export const converterTools: Tool[] = [
     icon: "📐",
     category: "converter",
     subcategory: "math-geometry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "surface-area-converter",
@@ -211,7 +233,8 @@ export const converterTools: Tool[] = [
     icon: "📐",
     category: "converter",
     subcategory: "math-geometry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "cube-cubic-unit-converter",
@@ -220,7 +243,8 @@ export const converterTools: Tool[] = [
     icon: "📦",
     category: "converter",
     subcategory: "math-geometry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Converter Tools - Weight & Mass Converters
@@ -231,7 +255,8 @@ export const converterTools: Tool[] = [
     icon: "⚖️",
     category: "converter",
     subcategory: "weight-mass",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "gram-to-ounce-converter",
@@ -240,7 +265,8 @@ export const converterTools: Tool[] = [
     icon: "⚖️",
     category: "converter",
     subcategory: "weight-mass",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "metric-ton-us-ton-converter",
@@ -249,7 +275,8 @@ export const converterTools: Tool[] = [
     icon: "⚖️",
     category: "converter",
     subcategory: "weight-mass",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "stone-pound-converter",
@@ -258,7 +285,8 @@ export const converterTools: Tool[] = [
     icon: "⚖️",
     category: "converter",
     subcategory: "weight-mass",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "carat-converter-jewelry",
@@ -267,7 +295,8 @@ export const converterTools: Tool[] = [
     icon: "💎",
     category: "converter",
     subcategory: "weight-mass",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Converter Tools - Financial & Commercial Converters
@@ -278,7 +307,8 @@ export const converterTools: Tool[] = [
     icon: "💱",
     category: "converter",
     subcategory: "financial-commercial",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "interest-rate-converter-nominal-effective",
@@ -287,7 +317,8 @@ export const converterTools: Tool[] = [
     icon: "📊",
     category: "converter",
     subcategory: "financial-commercial",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "unit-price-calculator",
@@ -296,7 +327,8 @@ export const converterTools: Tool[] = [
     icon: "💰",
     category: "converter",
     subcategory: "financial-commercial",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "discount-calculator-percentage-off",
@@ -305,7 +337,8 @@ export const converterTools: Tool[] = [
     icon: "🏷️",
     category: "converter",
     subcategory: "financial-commercial",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "gst-calculator-tax-add-remove",
@@ -314,7 +347,8 @@ export const converterTools: Tool[] = [
     icon: "🧾",
     category: "converter",
     subcategory: "financial-commercial",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "tip-calculator-split-bill",
@@ -323,7 +357,8 @@ export const converterTools: Tool[] = [
     icon: "💳",
     category: "converter",
     subcategory: "financial-commercial",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "emi-affordability-calculator",
@@ -332,7 +367,8 @@ export const converterTools: Tool[] = [
     icon: "🏦",
     category: "converter",
     subcategory: "financial-commercial",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Converter Tools - Lifestyle & Miscellaneous Tools
@@ -343,7 +379,8 @@ export const converterTools: Tool[] = [
     icon: "👨‍🍳",
     category: "converter",
     subcategory: "lifestyle-miscellaneous",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "shoe-size-converter-us-uk-eu-cm",
@@ -352,7 +389,8 @@ export const converterTools: Tool[] = [
     icon: "👟",
     category: "converter",
     subcategory: "lifestyle-miscellaneous",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "ring-size-converter-us-uk-eu",
@@ -361,7 +399,8 @@ export const converterTools: Tool[] = [
     icon: "💍",
     category: "converter",
     subcategory: "lifestyle-miscellaneous",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "clothing-size-converter",
@@ -370,7 +409,8 @@ export const converterTools: Tool[] = [
     icon: "👕",
     category: "converter",
     subcategory: "lifestyle-miscellaneous",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "body-measurement-converter-inches-cm",
@@ -379,7 +419,8 @@ export const converterTools: Tool[] = [
     icon: "📏",
     category: "converter",
     subcategory: "lifestyle-miscellaneous",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "fuel-efficiency-converter-kml-mpg-l100km",
@@ -388,7 +429,8 @@ export const converterTools: Tool[] = [
     icon: "⛽",
     category: "converter",
     subcategory: "lifestyle-miscellaneous",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "time-converter-hours-minutes-seconds",
@@ -397,7 +439,8 @@ export const converterTools: Tool[] = [
     icon: "⏰",
     category: "converter",
     subcategory: "lifestyle-miscellaneous",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "age-in-days-seconds-calculator",
@@ -406,7 +449,8 @@ export const converterTools: Tool[] = [
     icon: "📅",
     category: "converter",
     subcategory: "lifestyle-miscellaneous",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "date-duration-calculator",
@@ -415,7 +459,8 @@ export const converterTools: Tool[] = [
     icon: "📅",
     category: "converter",
     subcategory: "lifestyle-miscellaneous",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "calendar-week-converter",
@@ -424,7 +469,8 @@ export const converterTools: Tool[] = [
     icon: "📅",
     category: "converter",
     subcategory: "lifestyle-miscellaneous",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "timezone-offset-converter-utc-ist-est",
@@ -433,6 +479,7 @@ export const converterTools: Tool[] = [
     icon: "🌍",
     category: "converter",
     subcategory: "lifestyle-miscellaneous",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   }
 ]; 

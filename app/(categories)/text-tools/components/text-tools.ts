@@ -9,7 +9,8 @@ export const textTools: Tool[] = [
     icon: "📝",
     category: "text-tools",
     subcategory: "text-processing",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "text-case-converter",
@@ -18,7 +19,8 @@ export const textTools: Tool[] = [
     icon: "🔄",
     category: "text-tools",
     subcategory: "text-processing",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "text-counter-character-word-line",
@@ -27,7 +29,8 @@ export const textTools: Tool[] = [
     icon: "📊",
     category: "text-tools",
     subcategory: "text-processing",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "text-reverser-online",
@@ -36,7 +39,8 @@ export const textTools: Tool[] = [
     icon: "🔄",
     category: "text-tools",
     subcategory: "text-processing",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Formatting Tools
@@ -47,7 +51,8 @@ export const textTools: Tool[] = [
     icon: "📋",
     category: "text-tools",
     subcategory: "formatting",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "xml-formatter-validator",
@@ -56,7 +61,8 @@ export const textTools: Tool[] = [
     icon: "📄",
     category: "text-tools",
     subcategory: "formatting",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "sql-formatter-beautifier",
@@ -65,7 +71,8 @@ export const textTools: Tool[] = [
     icon: "🗄️",
     category: "text-tools",
     subcategory: "formatting",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "css-formatter-beautifier",
@@ -74,7 +81,8 @@ export const textTools: Tool[] = [
     icon: "🎨",
     category: "text-tools",
     subcategory: "formatting",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Encryption & Security Tools
@@ -85,7 +93,8 @@ export const textTools: Tool[] = [
     icon: "🔐",
     category: "text-tools",
     subcategory: "encryption-security",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "hash-generator-md5-sha1-sha256-online",
@@ -94,7 +103,8 @@ export const textTools: Tool[] = [
     icon: "🔒",
     category: "text-tools",
     subcategory: "encryption-security",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "url-encoder-decoder-online-tool",
@@ -103,7 +113,8 @@ export const textTools: Tool[] = [
     icon: "🔗",
     category: "text-tools",
     subcategory: "encryption-security",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "jwt-debugger-online",
@@ -112,7 +123,8 @@ export const textTools: Tool[] = [
     icon: "🔍",
     category: "text-tools",
     subcategory: "encryption-security",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Generators
@@ -123,7 +135,8 @@ export const textTools: Tool[] = [
     icon: "🆔",
     category: "text-tools",
     subcategory: "generators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "lorem-ipsum-generator",
@@ -132,7 +145,8 @@ export const textTools: Tool[] = [
     icon: "📄",
     category: "text-tools",
     subcategory: "generators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "password-generator-online",
@@ -141,7 +155,8 @@ export const textTools: Tool[] = [
     icon: "🔑",
     category: "text-tools",
     subcategory: "generators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "random-text-generator",
@@ -150,6 +165,7 @@ export const textTools: Tool[] = [
     icon: "🎲",
     category: "text-tools",
     subcategory: "generators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   }
 ]; 

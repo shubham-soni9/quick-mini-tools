@@ -9,7 +9,8 @@ export const biologyTools: Tool[] = [
     icon: "🔬",
     category: "biology",
     subcategory: "bio-laboratory",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "generation-time-calculator",
@@ -18,7 +19,8 @@ export const biologyTools: Tool[] = [
     icon: "🦠",
     category: "biology",
     subcategory: "bio-laboratory",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "cell-dilution-calculator",
@@ -27,7 +29,8 @@ export const biologyTools: Tool[] = [
     icon: "🧬",
     category: "biology",
     subcategory: "bio-laboratory",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "cell-doubling-time-calculator",
@@ -36,7 +39,8 @@ export const biologyTools: Tool[] = [
     icon: "⏱️",
     category: "biology",
     subcategory: "bio-laboratory",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "dna-concentration-calculator",
@@ -45,7 +49,8 @@ export const biologyTools: Tool[] = [
     icon: "🧬",
     category: "biology",
     subcategory: "bio-laboratory",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "ligation-calculator",
@@ -54,7 +59,8 @@ export const biologyTools: Tool[] = [
     icon: "🔗",
     category: "biology",
     subcategory: "bio-laboratory",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "log-reduction-calculator",
@@ -63,7 +69,8 @@ export const biologyTools: Tool[] = [
     icon: "📊",
     category: "biology",
     subcategory: "bio-laboratory",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "protein-concentration-calculator",
@@ -72,7 +79,8 @@ export const biologyTools: Tool[] = [
     icon: "🥚",
     category: "biology",
     subcategory: "bio-laboratory",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Biology Tools - Genetics Calculators 🧬
@@ -83,7 +91,8 @@ export const biologyTools: Tool[] = [
     icon: "🧬",
     category: "biology",
     subcategory: "genetics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "dihybrid-cross-calculator-punnett-square",
@@ -92,7 +101,8 @@ export const biologyTools: Tool[] = [
     icon: "🔲",
     category: "biology",
     subcategory: "genetics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "dna-copy-number-calculator",
@@ -101,7 +111,8 @@ export const biologyTools: Tool[] = [
     icon: "🔢",
     category: "biology",
     subcategory: "genetics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "punnett-square-calculator",
@@ -110,7 +121,8 @@ export const biologyTools: Tool[] = [
     icon: "🔲",
     category: "biology",
     subcategory: "genetics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "qpcr-efficiency-calculator",
@@ -119,7 +131,8 @@ export const biologyTools: Tool[] = [
     icon: "📈",
     category: "biology",
     subcategory: "genetics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "trihybrid-cross-calculator-punnett-square",
@@ -128,7 +141,8 @@ export const biologyTools: Tool[] = [
     icon: "🔲",
     category: "biology",
     subcategory: "genetics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Biology Tools - Animal Pregnancy Calculators 🐎🐐
@@ -139,7 +153,8 @@ export const biologyTools: Tool[] = [
     icon: "🐱",
     category: "biology",
     subcategory: "animal-pregnancy",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "cow-gestation-calculator",
@@ -148,7 +163,8 @@ export const biologyTools: Tool[] = [
     icon: "🐄",
     category: "biology",
     subcategory: "animal-pregnancy",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "dog-pregnancy-calculator",
@@ -157,7 +173,8 @@ export const biologyTools: Tool[] = [
     icon: "🐕",
     category: "biology",
     subcategory: "animal-pregnancy",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "goat-gestation-calculator",
@@ -166,7 +183,8 @@ export const biologyTools: Tool[] = [
     icon: "🐐",
     category: "biology",
     subcategory: "animal-pregnancy",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "guinea-pig-pregnancy-calculator",
@@ -175,7 +193,8 @@ export const biologyTools: Tool[] = [
     icon: "🐹",
     category: "biology",
     subcategory: "animal-pregnancy",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "mare-gestation-calculator-horse-gestation",
@@ -184,7 +203,8 @@ export const biologyTools: Tool[] = [
     icon: "🐎",
     category: "biology",
     subcategory: "animal-pregnancy",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "llama-calculator",
@@ -193,7 +213,8 @@ export const biologyTools: Tool[] = [
     icon: "🦙",
     category: "biology",
     subcategory: "animal-pregnancy",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "rabbit-gestation-calculator",
@@ -202,7 +223,8 @@ export const biologyTools: Tool[] = [
     icon: "🐰",
     category: "biology",
     subcategory: "animal-pregnancy",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "sheep-gestation-calculator",
@@ -211,7 +233,8 @@ export const biologyTools: Tool[] = [
     icon: "🐑",
     category: "biology",
     subcategory: "animal-pregnancy",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "swine-gestation-calculator",
@@ -220,7 +243,8 @@ export const biologyTools: Tool[] = [
     icon: "🐷",
     category: "biology",
     subcategory: "animal-pregnancy",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Biology Tools - Dog Calculators 🐕
@@ -231,7 +255,8 @@ export const biologyTools: Tool[] = [
     icon: "💊",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "cephalexin-for-dogs-dosage-calculator",
@@ -240,7 +265,8 @@ export const biologyTools: Tool[] = [
     icon: "💊",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "cost-of-owning-a-dog-calculator",
@@ -249,7 +275,8 @@ export const biologyTools: Tool[] = [
     icon: "💰",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "dog-age-calculator",
@@ -258,7 +285,8 @@ export const biologyTools: Tool[] = [
     icon: "📅",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "dog-bmi-calculator",
@@ -267,7 +295,8 @@ export const biologyTools: Tool[] = [
     icon: "⚖️",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "dog-nutrition-calculator",
@@ -276,7 +305,8 @@ export const biologyTools: Tool[] = [
     icon: "🍖",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "dog-chocolate-toxicity-calculator",
@@ -285,7 +315,8 @@ export const biologyTools: Tool[] = [
     icon: "🍫",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "dog-crate-size-calculator",
@@ -294,7 +325,8 @@ export const biologyTools: Tool[] = [
     icon: "🏠",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "dog-food-calculator",
@@ -303,7 +335,8 @@ export const biologyTools: Tool[] = [
     icon: "🍽️",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "dog-harness-size-calculator",
@@ -312,7 +345,8 @@ export const biologyTools: Tool[] = [
     icon: "🦮",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "dog-heat-cycle-calculator",
@@ -321,7 +355,8 @@ export const biologyTools: Tool[] = [
     icon: "🔄",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "dog-life-expectancy-calculator",
@@ -330,7 +365,8 @@ export const biologyTools: Tool[] = [
     icon: "⏰",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "metacam-dosage-calculator-for-dogs",
@@ -339,7 +375,8 @@ export const biologyTools: Tool[] = [
     icon: "💊",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "dog-onion-toxicity-calculator",
@@ -348,7 +385,8 @@ export const biologyTools: Tool[] = [
     icon: "🧅",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "dog-quality-of-life-calculator",
@@ -357,7 +395,8 @@ export const biologyTools: Tool[] = [
     icon: "❤️",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "dog-raisin-toxicity-calculator",
@@ -366,7 +405,8 @@ export const biologyTools: Tool[] = [
     icon: "🍇",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "dog-size-calculator",
@@ -375,7 +415,8 @@ export const biologyTools: Tool[] = [
     icon: "📏",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "dog-water-intake-calculator",
@@ -384,7 +425,8 @@ export const biologyTools: Tool[] = [
     icon: "💧",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "omega-3-for-dogs-calculator",
@@ -393,7 +435,8 @@ export const biologyTools: Tool[] = [
     icon: "🐟",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "raw-dog-food-calculator",
@@ -402,7 +445,8 @@ export const biologyTools: Tool[] = [
     icon: "🥩",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "tramadol-for-dogs-calculator",
@@ -411,7 +455,8 @@ export const biologyTools: Tool[] = [
     icon: "💊",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Biology Tools - Cat Calculators 🐈
@@ -422,7 +467,8 @@ export const biologyTools: Tool[] = [
     icon: "🐱",
     category: "biology",
     subcategory: "cat-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "cat-benadryl-dosage-calculator",
@@ -431,7 +477,8 @@ export const biologyTools: Tool[] = [
     icon: "💊",
     category: "biology",
     subcategory: "cat-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "cat-bmi-calculator",
@@ -440,7 +487,8 @@ export const biologyTools: Tool[] = [
     icon: "⚖️",
     category: "biology",
     subcategory: "cat-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "cat-calorie-calculator",
@@ -449,7 +497,8 @@ export const biologyTools: Tool[] = [
     icon: "🍽️",
     category: "biology",
     subcategory: "cat-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "cat-chocolate-toxicity-calculator",
@@ -458,7 +507,8 @@ export const biologyTools: Tool[] = [
     icon: "🍫",
     category: "biology",
     subcategory: "cat-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "catculator",
@@ -467,7 +517,8 @@ export const biologyTools: Tool[] = [
     icon: "🐾",
     category: "biology",
     subcategory: "cat-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "cat-quality-of-life-calculator",
@@ -476,7 +527,8 @@ export const biologyTools: Tool[] = [
     icon: "❤️",
     category: "biology",
     subcategory: "cat-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "cephalexin-for-cats-dosage-calculator",
@@ -485,7 +537,8 @@ export const biologyTools: Tool[] = [
     icon: "💊",
     category: "biology",
     subcategory: "cat-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "fish-oil-dosage-calculator-for-cats",
@@ -494,7 +547,8 @@ export const biologyTools: Tool[] = [
     icon: "🐟",
     category: "biology",
     subcategory: "cat-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "how-big-will-my-cat-get-calculator",
@@ -503,7 +557,8 @@ export const biologyTools: Tool[] = [
     icon: "📏",
     category: "biology",
     subcategory: "cat-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "metacam-dosage-calculator-for-cats",
@@ -512,7 +567,8 @@ export const biologyTools: Tool[] = [
     icon: "💊",
     category: "biology",
     subcategory: "cat-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Biology Tools - Other Animals Calculators 🐢
@@ -523,7 +579,8 @@ export const biologyTools: Tool[] = [
     icon: "🐦",
     category: "biology",
     subcategory: "other-animals",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "crickets-chirping-thermometer",
@@ -532,7 +589,8 @@ export const biologyTools: Tool[] = [
     icon: "🦗",
     category: "biology",
     subcategory: "other-animals",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "dry-matter-calculator",
@@ -541,7 +599,8 @@ export const biologyTools: Tool[] = [
     icon: "🍽️",
     category: "biology",
     subcategory: "other-animals",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "guinea-pig-years-to-human-years-calculator",
@@ -550,7 +609,8 @@ export const biologyTools: Tool[] = [
     icon: "🐹",
     category: "biology",
     subcategory: "other-animals",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "hamster-age-calculator",
@@ -559,7 +619,8 @@ export const biologyTools: Tool[] = [
     icon: "🐹",
     category: "biology",
     subcategory: "other-animals",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "horse-weight-calculator",
@@ -568,7 +629,8 @@ export const biologyTools: Tool[] = [
     icon: "🐎",
     category: "biology",
     subcategory: "other-animals",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "rabbit-cage-size-calculator",
@@ -577,7 +639,8 @@ export const biologyTools: Tool[] = [
     icon: "🏠",
     category: "biology",
     subcategory: "other-animals",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "rabbit-color-calculator",
@@ -586,7 +649,8 @@ export const biologyTools: Tool[] = [
     icon: "🎨",
     category: "biology",
     subcategory: "other-animals",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "rat-cage-calculator",
@@ -595,7 +659,8 @@ export const biologyTools: Tool[] = [
     icon: "🏠",
     category: "biology",
     subcategory: "other-animals",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "turtle-tank-size-calculator",
@@ -604,7 +669,8 @@ export const biologyTools: Tool[] = [
     icon: "🐢",
     category: "biology",
     subcategory: "other-animals",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Biology Tools - Livestock Calculators 🐄
@@ -615,7 +681,8 @@ export const biologyTools: Tool[] = [
     icon: "📊",
     category: "biology",
     subcategory: "livestock",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "cattle-per-acre-calculator",
@@ -624,7 +691,8 @@ export const biologyTools: Tool[] = [
     icon: "🐄",
     category: "biology",
     subcategory: "livestock",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "feed-conversion-ratio-calculator",
@@ -633,7 +701,8 @@ export const biologyTools: Tool[] = [
     icon: "🍽️",
     category: "biology",
     subcategory: "livestock",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "grain-bin-calculator",
@@ -642,7 +711,8 @@ export const biologyTools: Tool[] = [
     icon: "🌾",
     category: "biology",
     subcategory: "livestock",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "livestock-fence-cost-calculator",
@@ -651,7 +721,8 @@ export const biologyTools: Tool[] = [
     icon: "🏗️",
     category: "biology",
     subcategory: "livestock",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Biology Tools - Gardening and Crops Calculators 🌼🌾
@@ -662,7 +733,8 @@ export const biologyTools: Tool[] = [
     icon: "🚜",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "bulb-spacing-calculator",
@@ -671,7 +743,8 @@ export const biologyTools: Tool[] = [
     icon: "🌷",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "co2-grow-room-calculator",
@@ -680,7 +753,8 @@ export const biologyTools: Tool[] = [
     icon: "🌱",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "compost-calculator",
@@ -689,7 +763,8 @@ export const biologyTools: Tool[] = [
     icon: "🍂",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "corn-yield-calculator",
@@ -698,7 +773,8 @@ export const biologyTools: Tool[] = [
     icon: "🌽",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "daily-light-integral-calculator",
@@ -707,7 +783,8 @@ export const biologyTools: Tool[] = [
     icon: "☀️",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "fertilizer-calculator",
@@ -716,7 +793,8 @@ export const biologyTools: Tool[] = [
     icon: "🌿",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "gdu-calculator-growing-degree-units",
@@ -725,7 +803,8 @@ export const biologyTools: Tool[] = [
     icon: "🌡️",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "grain-conversion-calculator",
@@ -734,7 +813,8 @@ export const biologyTools: Tool[] = [
     icon: "🌾",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "grass-seed-calculator",
@@ -743,7 +823,8 @@ export const biologyTools: Tool[] = [
     icon: "🌱",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "lawn-mowing-cost-calculator",
@@ -752,7 +833,8 @@ export const biologyTools: Tool[] = [
     icon: "💰",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "mulch-calculator",
@@ -761,7 +843,8 @@ export const biologyTools: Tool[] = [
     icon: "🍂",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "plant-population-calculator",
@@ -770,7 +853,8 @@ export const biologyTools: Tool[] = [
     icon: "🌱",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "plant-spacing-calculator",
@@ -779,7 +863,8 @@ export const biologyTools: Tool[] = [
     icon: "📏",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "potting-soil-calculator",
@@ -788,7 +873,8 @@ export const biologyTools: Tool[] = [
     icon: "🪴",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "sod-calculator",
@@ -797,7 +883,8 @@ export const biologyTools: Tool[] = [
     icon: "🌿",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "soil-calculator",
@@ -806,7 +893,8 @@ export const biologyTools: Tool[] = [
     icon: "🌍",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "vpd-calculator-chart-vapor-pressure-deficit",
@@ -815,7 +903,8 @@ export const biologyTools: Tool[] = [
     icon: "📊",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "vegetable-seed-calculator",
@@ -824,7 +913,8 @@ export const biologyTools: Tool[] = [
     icon: "🥕",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "vegetable-yield-calculator",
@@ -833,7 +923,8 @@ export const biologyTools: Tool[] = [
     icon: "🥬",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "water-potential-calculator",
@@ -842,7 +933,8 @@ export const biologyTools: Tool[] = [
     icon: "💧",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "water-soluble-fertilizer-calculator",
@@ -851,7 +943,8 @@ export const biologyTools: Tool[] = [
     icon: "🌿",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Biology Tools - Trees & Forestry Calculators 🌳
@@ -862,7 +955,8 @@ export const biologyTools: Tool[] = [
     icon: "🌳",
     category: "biology",
     subcategory: "trees-forestry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "tree-leaves-calculator",
@@ -871,7 +965,8 @@ export const biologyTools: Tool[] = [
     icon: "🍂",
     category: "biology",
     subcategory: "trees-forestry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "tree-age-calculator",
@@ -880,7 +975,8 @@ export const biologyTools: Tool[] = [
     icon: "📅",
     category: "biology",
     subcategory: "trees-forestry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "tree-diameter-calculator",
@@ -889,7 +985,8 @@ export const biologyTools: Tool[] = [
     icon: "📏",
     category: "biology",
     subcategory: "trees-forestry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "tree-height-calculator",
@@ -898,7 +995,8 @@ export const biologyTools: Tool[] = [
     icon: "📐",
     category: "biology",
     subcategory: "trees-forestry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "tree-spacing-calculator",
@@ -907,7 +1005,8 @@ export const biologyTools: Tool[] = [
     icon: "🌲",
     category: "biology",
     subcategory: "trees-forestry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "tree-value-calculator",
@@ -916,7 +1015,8 @@ export const biologyTools: Tool[] = [
     icon: "💰",
     category: "biology",
     subcategory: "trees-forestry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Biology Tools - Other Calculators
@@ -927,7 +1027,8 @@ export const biologyTools: Tool[] = [
     icon: "🧪",
     category: "biology",
     subcategory: "other-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "pet-sitter-rates-calculator",
@@ -936,7 +1037,8 @@ export const biologyTools: Tool[] = [
     icon: "💰",
     category: "biology",
     subcategory: "other-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "protein-molecular-weight-calculator",
@@ -945,7 +1047,8 @@ export const biologyTools: Tool[] = [
     icon: "🧬",
     category: "biology",
     subcategory: "other-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "wastewater-calculator",
@@ -954,6 +1057,7 @@ export const biologyTools: Tool[] = [
     icon: "💧",
     category: "biology",
     subcategory: "other-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   }
 ]; 

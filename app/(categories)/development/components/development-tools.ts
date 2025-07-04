@@ -8,7 +8,8 @@ export const developmentTools: Tool[] = [
     icon: "💻",
     category: "development",
     subcategory: "code-tools",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "jwt-debugger-online",
@@ -17,7 +18,8 @@ export const developmentTools: Tool[] = [
     icon: "💻",
     category: "development",
     subcategory: "web-development",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "text-diff-checker-online-tool",
@@ -26,7 +28,8 @@ export const developmentTools: Tool[] = [
     icon: "📝",
     category: "development",
     subcategory: "web-development",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "uuid-generator-online-tool",
@@ -35,7 +38,8 @@ export const developmentTools: Tool[] = [
     icon: "🆔",
     category: "development",
     subcategory: "code-tools",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "color-converter-hex-rgb-hsl-online",
@@ -44,7 +48,8 @@ export const developmentTools: Tool[] = [
     icon: "🎨",
     category: "development",
     subcategory: "code-tools",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "json-formatter-validator-online-tool",
@@ -53,7 +58,8 @@ export const developmentTools: Tool[] = [
     icon: "📋",
     category: "development",
     subcategory: "data-formats",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "url-encoder-decoder-online-tool",
@@ -62,7 +68,8 @@ export const developmentTools: Tool[] = [
     icon: "🔗",
     category: "development",
     subcategory: "web-development",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "hash-generator-md5-sha1-sha256-online",
@@ -71,6 +78,7 @@ export const developmentTools: Tool[] = [
     icon: "🔐",
     category: "development",
     subcategory: "security",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   }
 ]; 

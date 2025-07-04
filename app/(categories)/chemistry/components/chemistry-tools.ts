@@ -8,7 +8,8 @@ export const chemistryTools: Tool[] = [
     description: "Find the number of protons, neutrons, and electrons in an atom.",
     icon: "⚛️",
     category: "chemistry",
-    subcategory: "general-chemistry",    ready: false
+    subcategory: "general-chemistry",    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "atomic-mass-calculator",
@@ -16,7 +17,8 @@ export const chemistryTools: Tool[] = [
     description: "Calculate atomic mass in atomic mass units and kilograms from protons and neutrons.",
     icon: "⚖️",
     category: "chemistry",
-    subcategory: "general-chemistry",   ready: false
+    subcategory: "general-chemistry",   ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "average-atomic-mass-calculator",
@@ -24,7 +26,8 @@ export const chemistryTools: Tool[] = [
     description: "Determine average atomic mass of elements based on isotopic mass and natural abundance.",
     icon: "📊",
     category: "chemistry",
-    subcategory: "general-chemistry",    ready: false
+    subcategory: "general-chemistry",    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "bond-order-calculator",
@@ -33,7 +36,8 @@ export const chemistryTools: Tool[] = [
     icon: "🔗",
     category: "chemistry",
     subcategory: "general-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "chemical-name-calculator",
@@ -42,7 +46,8 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "general-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "effective-nuclear-charge-calculator",
@@ -51,7 +56,8 @@ export const chemistryTools: Tool[] = [
     icon: "⚡",
     category: "chemistry",
     subcategory: "general-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "electron-configuration-calculator",
@@ -60,7 +66,8 @@ export const chemistryTools: Tool[] = [
     icon: "🔋",
     category: "chemistry",
     subcategory: "general-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "electronegativity-calculator",
@@ -69,7 +76,8 @@ export const chemistryTools: Tool[] = [
     icon: "🧲",
     category: "chemistry",
     subcategory: "general-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "molar-mass-calculator",
@@ -78,7 +86,8 @@ export const chemistryTools: Tool[] = [
     icon: "⚗️",
     category: "chemistry",
     subcategory: "general-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "percent-composition-calculator",
@@ -87,7 +96,8 @@ export const chemistryTools: Tool[] = [
     icon: "📈",
     category: "chemistry",
     subcategory: "general-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "percent-ionic-character-calculator",
@@ -96,7 +106,8 @@ export const chemistryTools: Tool[] = [
     icon: "🔬",
     category: "chemistry",
     subcategory: "general-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "pka-calculator",
@@ -105,7 +116,8 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "general-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Chemistry Tools - Stoichiometry
@@ -116,7 +128,8 @@ export const chemistryTools: Tool[] = [
     icon: "🔥",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "atom-economy-calculator",
@@ -125,7 +138,8 @@ export const chemistryTools: Tool[] = [
     icon: "♻️",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "avogadros-number-calculator",
@@ -134,7 +148,8 @@ export const chemistryTools: Tool[] = [
     icon: "🔢",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "grams-to-moles-calculator",
@@ -143,7 +158,8 @@ export const chemistryTools: Tool[] = [
     icon: "⚖️",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "hydrogen-ion-concentration-calculator",
@@ -152,7 +168,8 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "molality-calculator",
@@ -161,7 +178,8 @@ export const chemistryTools: Tool[] = [
     icon: "⚗️",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "molarity-calculator",
@@ -170,7 +188,8 @@ export const chemistryTools: Tool[] = [
     icon: "🧬",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "molar-mass-of-gas-calculator",
@@ -179,7 +198,8 @@ export const chemistryTools: Tool[] = [
     icon: "💨",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "mole-calculator",
@@ -188,7 +208,8 @@ export const chemistryTools: Tool[] = [
     icon: "🔢",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "molecular-weight-calculator",
@@ -197,7 +218,8 @@ export const chemistryTools: Tool[] = [
     icon: "⚖️",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "mole-fraction-calculator",
@@ -206,7 +228,8 @@ export const chemistryTools: Tool[] = [
     icon: "📊",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "normality-calculator",
@@ -215,7 +238,8 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "ppm-to-molarity-calculator",
@@ -224,7 +248,8 @@ export const chemistryTools: Tool[] = [
     icon: "🔄",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Chemistry Tools - Mixtures and Solutions
@@ -235,7 +260,8 @@ export const chemistryTools: Tool[] = [
     icon: "📊",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "alligation-calculator",
@@ -244,7 +270,8 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "bleach-dilution-calculator",
@@ -253,7 +280,8 @@ export const chemistryTools: Tool[] = [
     icon: "🧴",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "buffer-capacity-calculator",
@@ -262,7 +290,8 @@ export const chemistryTools: Tool[] = [
     icon: "🛡️",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "buffer-ph-calculator",
@@ -271,7 +300,8 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "concentration-calculator",
@@ -280,7 +310,8 @@ export const chemistryTools: Tool[] = [
     icon: "📊",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "dilution-factor-calculator",
@@ -289,7 +320,8 @@ export const chemistryTools: Tool[] = [
     icon: "💧",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "henderson-hasselbalch-calculator",
@@ -298,7 +330,8 @@ export const chemistryTools: Tool[] = [
     icon: "🧬",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "mass-percent-calculator",
@@ -307,7 +340,8 @@ export const chemistryTools: Tool[] = [
     icon: "⚖️",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "mixing-ratio-calculator",
@@ -316,7 +350,8 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "neutralization-calculator",
@@ -325,7 +360,8 @@ export const chemistryTools: Tool[] = [
     icon: "⚖️",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "percentage-concentration-to-molarity-calculator",
@@ -334,7 +370,8 @@ export const chemistryTools: Tool[] = [
     icon: "🔄",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "percent-solution-calculator",
@@ -343,7 +380,8 @@ export const chemistryTools: Tool[] = [
     icon: "📊",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "ph-calculator",
@@ -352,7 +390,8 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "raoults-law-calculator",
@@ -361,7 +400,8 @@ export const chemistryTools: Tool[] = [
     icon: "💨",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "reconstitution-calculator",
@@ -370,7 +410,8 @@ export const chemistryTools: Tool[] = [
     icon: "💊",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "saponification-value-calculator",
@@ -379,7 +420,8 @@ export const chemistryTools: Tool[] = [
     icon: "🧼",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "serial-dilution-calculator",
@@ -388,7 +430,8 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "solution-dilution-calculator",
@@ -397,7 +440,8 @@ export const chemistryTools: Tool[] = [
     icon: "💧",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "tds-calculator",
@@ -406,7 +450,8 @@ export const chemistryTools: Tool[] = [
     icon: "💧",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "titration-calculator",
@@ -415,7 +460,8 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "water-hardness-calculator",
@@ -424,7 +470,8 @@ export const chemistryTools: Tool[] = [
     icon: "💧",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Chemistry Tools - Chemical Reactions
@@ -435,7 +482,8 @@ export const chemistryTools: Tool[] = [
     icon: "⚡",
     category: "chemistry",
     subcategory: "chemical-reactions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "actual-yield-calculator",
@@ -444,7 +492,8 @@ export const chemistryTools: Tool[] = [
     icon: "📊",
     category: "chemistry",
     subcategory: "chemical-reactions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "arrhenius-equation-calculator",
@@ -453,7 +502,8 @@ export const chemistryTools: Tool[] = [
     icon: "🔬",
     category: "chemistry",
     subcategory: "chemical-reactions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "equilibrium-constant-calculator",
@@ -462,7 +512,8 @@ export const chemistryTools: Tool[] = [
     icon: "⚖️",
     category: "chemistry",
     subcategory: "chemical-reactions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "kp-calculator",
@@ -471,7 +522,8 @@ export const chemistryTools: Tool[] = [
     icon: "📊",
     category: "chemistry",
     subcategory: "chemical-reactions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "molar-ratio-calculator",
@@ -480,7 +532,8 @@ export const chemistryTools: Tool[] = [
     icon: "⚖️",
     category: "chemistry",
     subcategory: "chemical-reactions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "percent-yield-calculator",
@@ -489,7 +542,8 @@ export const chemistryTools: Tool[] = [
     icon: "📈",
     category: "chemistry",
     subcategory: "chemical-reactions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "rate-constant-calculator",
@@ -498,7 +552,8 @@ export const chemistryTools: Tool[] = [
     icon: "⚡",
     category: "chemistry",
     subcategory: "chemical-reactions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "reaction-quotient-calculator",
@@ -507,7 +562,8 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "chemical-reactions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "theoretical-yield-calculator",
@@ -516,7 +572,8 @@ export const chemistryTools: Tool[] = [
     icon: "📊",
     category: "chemistry",
     subcategory: "chemical-reactions",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Chemistry Tools - Chemical Thermodynamics
@@ -527,7 +584,8 @@ export const chemistryTools: Tool[] = [
     icon: "🌡️",
     category: "chemistry",
     subcategory: "chemical-thermodynamics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "boiling-point-at-altitude-calculator",
@@ -536,7 +594,8 @@ export const chemistryTools: Tool[] = [
     icon: "🏔️",
     category: "chemistry",
     subcategory: "chemical-thermodynamics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "boiling-point-elevation-calculator",
@@ -545,7 +604,8 @@ export const chemistryTools: Tool[] = [
     icon: "📈",
     category: "chemistry",
     subcategory: "chemical-thermodynamics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "entropy-calculator",
@@ -554,7 +614,8 @@ export const chemistryTools: Tool[] = [
     icon: "📊",
     category: "chemistry",
     subcategory: "chemical-thermodynamics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "freezing-point-depression-calculator",
@@ -563,7 +624,8 @@ export const chemistryTools: Tool[] = [
     icon: "❄️",
     category: "chemistry",
     subcategory: "chemical-thermodynamics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "gibbs-free-energy-calculator",
@@ -572,7 +634,8 @@ export const chemistryTools: Tool[] = [
     icon: "⚡",
     category: "chemistry",
     subcategory: "chemical-thermodynamics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "gibbs-phase-rule-calculator",
@@ -581,7 +644,8 @@ export const chemistryTools: Tool[] = [
     icon: "📐",
     category: "chemistry",
     subcategory: "chemical-thermodynamics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "heat-of-combustion-calculator",
@@ -590,7 +654,8 @@ export const chemistryTools: Tool[] = [
     icon: "🔥",
     category: "chemistry",
     subcategory: "chemical-thermodynamics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "stp-calculator-standard-temperature-pressure",
@@ -599,7 +664,8 @@ export const chemistryTools: Tool[] = [
     icon: "🌡️",
     category: "chemistry",
     subcategory: "chemical-thermodynamics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "vapor-pressure-calculator",
@@ -608,7 +674,8 @@ export const chemistryTools: Tool[] = [
     icon: "💨",
     category: "chemistry",
     subcategory: "chemical-thermodynamics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "vapor-pressure-of-water-calculator",
@@ -617,7 +684,8 @@ export const chemistryTools: Tool[] = [
     icon: "💧",
     category: "chemistry",
     subcategory: "chemical-thermodynamics",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Chemistry Tools - Electrochemistry
@@ -628,7 +696,8 @@ export const chemistryTools: Tool[] = [
     icon: "🔋",
     category: "chemistry",
     subcategory: "electrochemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "electrolysis-calculator",
@@ -637,7 +706,8 @@ export const chemistryTools: Tool[] = [
     icon: "⚡",
     category: "chemistry",
     subcategory: "electrochemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "ionic-strength-calculator",
@@ -646,7 +716,8 @@ export const chemistryTools: Tool[] = [
     icon: "⚡",
     category: "chemistry",
     subcategory: "electrochemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "lattice-energy-calculator",
@@ -655,7 +726,8 @@ export const chemistryTools: Tool[] = [
     icon: "💎",
     category: "chemistry",
     subcategory: "electrochemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "nernst-equation-calculator",
@@ -664,7 +736,8 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "electrochemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Chemistry Tools - Physical Chemistry
@@ -675,7 +748,8 @@ export const chemistryTools: Tool[] = [
     icon: "🌊",
     category: "chemistry",
     subcategory: "physical-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "rate-of-effusion-calculator",
@@ -684,7 +758,8 @@ export const chemistryTools: Tool[] = [
     icon: "💨",
     category: "chemistry",
     subcategory: "physical-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "half-life-calculator",
@@ -693,7 +768,8 @@ export const chemistryTools: Tool[] = [
     icon: "☢️",
     category: "chemistry",
     subcategory: "physical-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "langmuir-isotherm-calculator",
@@ -702,7 +778,8 @@ export const chemistryTools: Tool[] = [
     icon: "📊",
     category: "chemistry",
     subcategory: "physical-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "osmotic-pressure-calculator",
@@ -711,7 +788,8 @@ export const chemistryTools: Tool[] = [
     icon: "💧",
     category: "chemistry",
     subcategory: "physical-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "partial-pressure-calculator",
@@ -720,7 +798,8 @@ export const chemistryTools: Tool[] = [
     icon: "💨",
     category: "chemistry",
     subcategory: "physical-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "radioactive-decay-calculator",
@@ -729,7 +808,8 @@ export const chemistryTools: Tool[] = [
     icon: "☢️",
     category: "chemistry",
     subcategory: "physical-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "two-photon-absorption-calculator",
@@ -738,7 +818,8 @@ export const chemistryTools: Tool[] = [
     icon: "🔬",
     category: "chemistry",
     subcategory: "physical-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "young-laplace-equation-calculator",
@@ -747,7 +828,8 @@ export const chemistryTools: Tool[] = [
     icon: "💧",
     category: "chemistry",
     subcategory: "physical-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Chemistry Tools - Organic Chemistry
@@ -758,7 +840,8 @@ export const chemistryTools: Tool[] = [
     icon: "💧",
     category: "chemistry",
     subcategory: "organic-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "combustion-analysis-calculator",
@@ -767,7 +850,8 @@ export const chemistryTools: Tool[] = [
     icon: "🔥",
     category: "chemistry",
     subcategory: "organic-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "combustion-reaction-calculator",
@@ -776,7 +860,8 @@ export const chemistryTools: Tool[] = [
     icon: "🔥",
     category: "chemistry",
     subcategory: "organic-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "crude-protein-calculator",
@@ -785,7 +870,8 @@ export const chemistryTools: Tool[] = [
     icon: "🥩",
     category: "chemistry",
     subcategory: "organic-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "degree-of-unsaturation-calculator",
@@ -794,7 +880,8 @@ export const chemistryTools: Tool[] = [
     icon: "🔗",
     category: "chemistry",
     subcategory: "organic-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "double-bond-equivalent-calculator",
@@ -803,7 +890,8 @@ export const chemistryTools: Tool[] = [
     icon: "🔗",
     category: "chemistry",
     subcategory: "organic-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "liquid-ethylene-density-calculator",
@@ -812,7 +900,8 @@ export const chemistryTools: Tool[] = [
     icon: "💧",
     category: "chemistry",
     subcategory: "organic-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "radiocarbon-dating-calculator-carbon-14",
@@ -821,7 +910,8 @@ export const chemistryTools: Tool[] = [
     icon: "⏰",
     category: "chemistry",
     subcategory: "organic-chemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Chemistry Tools - Biochemistry
@@ -832,7 +922,8 @@ export const chemistryTools: Tool[] = [
     icon: "📊",
     category: "chemistry",
     subcategory: "biochemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "enzyme-activity-calculator",
@@ -841,7 +932,8 @@ export const chemistryTools: Tool[] = [
     icon: "🧬",
     category: "chemistry",
     subcategory: "biochemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "isoelectric-point-calculator",
@@ -850,7 +942,8 @@ export const chemistryTools: Tool[] = [
     icon: "⚖️",
     category: "chemistry",
     subcategory: "biochemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "michaelis-menten-equation-calculator",
@@ -859,7 +952,8 @@ export const chemistryTools: Tool[] = [
     icon: "🧬",
     category: "chemistry",
     subcategory: "biochemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "protein-solubility-calculator",
@@ -868,7 +962,8 @@ export const chemistryTools: Tool[] = [
     icon: "🥚",
     category: "chemistry",
     subcategory: "biochemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "resuspension-calculator",
@@ -877,7 +972,8 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "biochemistry",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Chemistry Tools - Other Calculators
@@ -888,7 +984,8 @@ export const chemistryTools: Tool[] = [
     icon: "🔬",
     category: "chemistry",
     subcategory: "other-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "cubic-cell-calculator",
@@ -897,7 +994,8 @@ export const chemistryTools: Tool[] = [
     icon: "💎",
     category: "chemistry",
     subcategory: "other-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "detention-time-calculator",
@@ -906,7 +1004,8 @@ export const chemistryTools: Tool[] = [
     icon: "⏱️",
     category: "chemistry",
     subcategory: "other-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "hydraulic-retention-time-calculator",
@@ -915,7 +1014,8 @@ export const chemistryTools: Tool[] = [
     icon: "💧",
     category: "chemistry",
     subcategory: "other-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "miller-indices-calculator",
@@ -924,6 +1024,7 @@ export const chemistryTools: Tool[] = [
     icon: "💎",
     category: "chemistry",
     subcategory: "other-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   }
 ]; 

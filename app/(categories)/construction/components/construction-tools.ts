@@ -9,7 +9,8 @@ export const constructionTools: Tool[] = [
     icon: "📐",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "circle-calculator",
@@ -18,7 +19,8 @@ export const constructionTools: Tool[] = [
     icon: "⭕",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "cylinder-calculator",
@@ -27,7 +29,8 @@ export const constructionTools: Tool[] = [
     icon: "🥫",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "ellipse-calculator",
@@ -36,7 +39,8 @@ export const constructionTools: Tool[] = [
     icon: "🥚",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "hexagon-calculator",
@@ -45,7 +49,8 @@ export const constructionTools: Tool[] = [
     icon: "⬡",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "octagon-calculator",
@@ -54,7 +59,8 @@ export const constructionTools: Tool[] = [
     icon: "⬢",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "parallelogram-calculator",
@@ -63,7 +69,8 @@ export const constructionTools: Tool[] = [
     icon: "▱",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "pentagon-calculator",
@@ -72,7 +79,8 @@ export const constructionTools: Tool[] = [
     icon: "⬟",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "rectangle-calculator",
@@ -81,7 +89,8 @@ export const constructionTools: Tool[] = [
     icon: "▭",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "rhombus-calculator",
@@ -90,7 +99,8 @@ export const constructionTools: Tool[] = [
     icon: "◊",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "sphere-calculator",
@@ -99,7 +109,8 @@ export const constructionTools: Tool[] = [
     icon: "⚽",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "square-calculator",
@@ -108,7 +119,8 @@ export const constructionTools: Tool[] = [
     icon: "⬜",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "trapezoid-calculator",
@@ -117,7 +129,8 @@ export const constructionTools: Tool[] = [
     icon: "⏢",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "triangle-calculator",
@@ -126,7 +139,8 @@ export const constructionTools: Tool[] = [
     icon: "△",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "volume-calculator",
@@ -135,7 +149,8 @@ export const constructionTools: Tool[] = [
     icon: "📦",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Construction Tools - Concrete Calculators 🏗️
@@ -146,7 +161,8 @@ export const constructionTools: Tool[] = [
     icon: "🏗️",
     category: "construction",
     subcategory: "concrete-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "concrete-block-calculator",
@@ -155,7 +171,8 @@ export const constructionTools: Tool[] = [
     icon: "🧱",
     category: "construction",
     subcategory: "concrete-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "concrete-column-calculator",
@@ -164,7 +181,8 @@ export const constructionTools: Tool[] = [
     icon: "🏛️",
     category: "construction",
     subcategory: "concrete-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "concrete-footing-calculator",
@@ -173,7 +191,8 @@ export const constructionTools: Tool[] = [
     icon: "🏠",
     category: "construction",
     subcategory: "concrete-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "concrete-pier-calculator",
@@ -182,7 +201,8 @@ export const constructionTools: Tool[] = [
     icon: "🌉",
     category: "construction",
     subcategory: "concrete-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "concrete-slab-calculator",
@@ -191,7 +211,8 @@ export const constructionTools: Tool[] = [
     icon: "🏢",
     category: "construction",
     subcategory: "concrete-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "concrete-stairs-calculator",
@@ -200,7 +221,8 @@ export const constructionTools: Tool[] = [
     icon: "🪜",
     category: "construction",
     subcategory: "concrete-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "concrete-wall-calculator",
@@ -209,7 +231,8 @@ export const constructionTools: Tool[] = [
     icon: "🧱",
     category: "construction",
     subcategory: "concrete-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "ready-mix-concrete-calculator",
@@ -218,7 +241,8 @@ export const constructionTools: Tool[] = [
     icon: "🚛",
     category: "construction",
     subcategory: "concrete-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Construction Tools - Flooring Calculators 🏠
@@ -229,7 +253,8 @@ export const constructionTools: Tool[] = [
     icon: "🟫",
     category: "construction",
     subcategory: "flooring-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "ceramic-tile-calculator",
@@ -238,7 +263,8 @@ export const constructionTools: Tool[] = [
     icon: "🧱",
     category: "construction",
     subcategory: "flooring-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "flooring-calculator",
@@ -247,7 +273,8 @@ export const constructionTools: Tool[] = [
     icon: "🏠",
     category: "construction",
     subcategory: "flooring-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "hardwood-flooring-calculator",
@@ -256,7 +283,8 @@ export const constructionTools: Tool[] = [
     icon: "🪵",
     category: "construction",
     subcategory: "flooring-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "laminate-flooring-calculator",
@@ -265,7 +293,8 @@ export const constructionTools: Tool[] = [
     icon: "📦",
     category: "construction",
     subcategory: "flooring-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "marble-tile-calculator",
@@ -274,7 +303,8 @@ export const constructionTools: Tool[] = [
     icon: "🗿",
     category: "construction",
     subcategory: "flooring-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "mosaic-tile-calculator",
@@ -283,7 +313,8 @@ export const constructionTools: Tool[] = [
     icon: "🎨",
     category: "construction",
     subcategory: "flooring-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "porcelain-tile-calculator",
@@ -292,7 +323,8 @@ export const constructionTools: Tool[] = [
     icon: "🏺",
     category: "construction",
     subcategory: "flooring-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "stone-tile-calculator",
@@ -301,7 +333,8 @@ export const constructionTools: Tool[] = [
     icon: "🪨",
     category: "construction",
     subcategory: "flooring-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "vinyl-flooring-calculator",
@@ -310,7 +343,8 @@ export const constructionTools: Tool[] = [
     icon: "🎯",
     category: "construction",
     subcategory: "flooring-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Construction Tools - Roofing Calculators 🏠
@@ -321,7 +355,8 @@ export const constructionTools: Tool[] = [
     icon: "🏠",
     category: "construction",
     subcategory: "roofing-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "metal-roofing-calculator",
@@ -330,7 +365,8 @@ export const constructionTools: Tool[] = [
     icon: "🏭",
     category: "construction",
     subcategory: "roofing-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "roof-pitch-calculator",
@@ -339,7 +375,8 @@ export const constructionTools: Tool[] = [
     icon: "📐",
     category: "construction",
     subcategory: "roofing-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "roofing-calculator",
@@ -348,7 +385,8 @@ export const constructionTools: Tool[] = [
     icon: "🏠",
     category: "construction",
     subcategory: "roofing-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "shingle-calculator",
@@ -357,7 +395,8 @@ export const constructionTools: Tool[] = [
     icon: "🏠",
     category: "construction",
     subcategory: "roofing-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "slate-roofing-calculator",
@@ -366,7 +405,8 @@ export const constructionTools: Tool[] = [
     icon: "🪨",
     category: "construction",
     subcategory: "roofing-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "tile-roofing-calculator",
@@ -375,7 +415,8 @@ export const constructionTools: Tool[] = [
     icon: "🏺",
     category: "construction",
     subcategory: "roofing-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Construction Tools - Structural Calculators 🏗️
@@ -386,7 +427,8 @@ export const constructionTools: Tool[] = [
     icon: "🏗️",
     category: "construction",
     subcategory: "structural-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "column-calculator",
@@ -395,7 +437,8 @@ export const constructionTools: Tool[] = [
     icon: "🏛️",
     category: "construction",
     subcategory: "structural-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "foundation-calculator",
@@ -404,7 +447,8 @@ export const constructionTools: Tool[] = [
     icon: "🏠",
     category: "construction",
     subcategory: "structural-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "joist-calculator",
@@ -413,7 +457,8 @@ export const constructionTools: Tool[] = [
     icon: "🪜",
     category: "construction",
     subcategory: "structural-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "load-calculator",
@@ -422,7 +467,8 @@ export const constructionTools: Tool[] = [
     icon: "⚖️",
     category: "construction",
     subcategory: "structural-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "retaining-wall-calculator",
@@ -431,7 +477,8 @@ export const constructionTools: Tool[] = [
     icon: "🧱",
     category: "construction",
     subcategory: "structural-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "steel-beam-calculator",
@@ -440,7 +487,8 @@ export const constructionTools: Tool[] = [
     icon: "🏭",
     category: "construction",
     subcategory: "structural-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "truss-calculator",
@@ -449,7 +497,8 @@ export const constructionTools: Tool[] = [
     icon: "🏗️",
     category: "construction",
     subcategory: "structural-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "wall-calculator",
@@ -458,7 +507,8 @@ export const constructionTools: Tool[] = [
     icon: "🧱",
     category: "construction",
     subcategory: "structural-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Construction Tools - Electrical Calculators ⚡
@@ -469,7 +519,8 @@ export const constructionTools: Tool[] = [
     icon: "⚡",
     category: "construction",
     subcategory: "electrical-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "electrical-wire-calculator",
@@ -478,7 +529,8 @@ export const constructionTools: Tool[] = [
     icon: "🔌",
     category: "construction",
     subcategory: "electrical-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "outlet-calculator",
@@ -487,7 +539,8 @@ export const constructionTools: Tool[] = [
     icon: "🔌",
     category: "construction",
     subcategory: "electrical-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "panel-board-calculator",
@@ -496,7 +549,8 @@ export const constructionTools: Tool[] = [
     icon: "⚡",
     category: "construction",
     subcategory: "electrical-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "voltage-drop-calculator",
@@ -505,7 +559,8 @@ export const constructionTools: Tool[] = [
     icon: "📉",
     category: "construction",
     subcategory: "electrical-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Construction Tools - Plumbing Calculators 🚰
@@ -516,7 +571,8 @@ export const constructionTools: Tool[] = [
     icon: "🚰",
     category: "construction",
     subcategory: "plumbing-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "pipe-calculator",
@@ -525,7 +581,8 @@ export const constructionTools: Tool[] = [
     icon: "🔧",
     category: "construction",
     subcategory: "plumbing-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "plumbing-fixture-calculator",
@@ -534,7 +591,8 @@ export const constructionTools: Tool[] = [
     icon: "🚽",
     category: "construction",
     subcategory: "plumbing-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "septic-tank-calculator",
@@ -543,7 +601,8 @@ export const constructionTools: Tool[] = [
     icon: "🏠",
     category: "construction",
     subcategory: "plumbing-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "water-heater-calculator",
@@ -552,7 +611,8 @@ export const constructionTools: Tool[] = [
     icon: "🔥",
     category: "construction",
     subcategory: "plumbing-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "water-supply-calculator",
@@ -561,7 +621,8 @@ export const constructionTools: Tool[] = [
     icon: "💧",
     category: "construction",
     subcategory: "plumbing-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Construction Tools - HVAC Calculators ❄️
@@ -572,7 +633,8 @@ export const constructionTools: Tool[] = [
     icon: "❄️",
     category: "construction",
     subcategory: "hvac-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "duct-calculator",
@@ -581,7 +643,8 @@ export const constructionTools: Tool[] = [
     icon: "💨",
     category: "construction",
     subcategory: "hvac-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "heating-calculator",
@@ -590,7 +653,8 @@ export const constructionTools: Tool[] = [
     icon: "🔥",
     category: "construction",
     subcategory: "hvac-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "hvac-load-calculator",
@@ -599,7 +663,8 @@ export const constructionTools: Tool[] = [
     icon: "🏠",
     category: "construction",
     subcategory: "hvac-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "ventilation-calculator",
@@ -608,7 +673,8 @@ export const constructionTools: Tool[] = [
     icon: "💨",
     category: "construction",
     subcategory: "hvac-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Construction Tools - Landscaping Calculators ��
@@ -619,7 +685,8 @@ export const constructionTools: Tool[] = [
     icon: "🏠",
     category: "construction",
     subcategory: "landscaping-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "driveway-calculator",
@@ -628,7 +695,8 @@ export const constructionTools: Tool[] = [
     icon: "🛣️",
     category: "construction",
     subcategory: "landscaping-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "fence-calculator",
@@ -637,7 +705,8 @@ export const constructionTools: Tool[] = [
     icon: "🚧",
     category: "construction",
     subcategory: "landscaping-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "garden-calculator",
@@ -646,7 +715,8 @@ export const constructionTools: Tool[] = [
     icon: "🌱",
     category: "construction",
     subcategory: "landscaping-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "patio-calculator",
@@ -655,7 +725,8 @@ export const constructionTools: Tool[] = [
     icon: "🏠",
     category: "construction",
     subcategory: "landscaping-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "paving-calculator",
@@ -664,7 +735,8 @@ export const constructionTools: Tool[] = [
     icon: "🛣️",
     category: "construction",
     subcategory: "landscaping-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "pool-calculator",
@@ -673,7 +745,8 @@ export const constructionTools: Tool[] = [
     icon: "🏊",
     category: "construction",
     subcategory: "landscaping-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "sprinkler-calculator",
@@ -682,7 +755,8 @@ export const constructionTools: Tool[] = [
     icon: "💧",
     category: "construction",
     subcategory: "landscaping-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "walkway-calculator",
@@ -691,7 +765,8 @@ export const constructionTools: Tool[] = [
     icon: "🚶",
     category: "construction",
     subcategory: "landscaping-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Construction Tools - Cost Calculators 💰
@@ -702,7 +777,8 @@ export const constructionTools: Tool[] = [
     icon: "💰",
     category: "construction",
     subcategory: "cost-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "labor-cost-calculator",
@@ -711,7 +787,8 @@ export const constructionTools: Tool[] = [
     icon: "👷",
     category: "construction",
     subcategory: "cost-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "material-cost-calculator",
@@ -720,7 +797,8 @@ export const constructionTools: Tool[] = [
     icon: "🧱",
     category: "construction",
     subcategory: "cost-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "project-cost-calculator",
@@ -729,7 +807,8 @@ export const constructionTools: Tool[] = [
     icon: "📊",
     category: "construction",
     subcategory: "cost-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "square-footage-calculator",
@@ -738,7 +817,8 @@ export const constructionTools: Tool[] = [
     icon: "📐",
     category: "construction",
     subcategory: "cost-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Construction Tools - Other Calculators 🛠️
@@ -749,7 +829,8 @@ export const constructionTools: Tool[] = [
     icon: "📐",
     category: "construction",
     subcategory: "other-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "gradient-calculator",
@@ -758,7 +839,8 @@ export const constructionTools: Tool[] = [
     icon: "📈",
     category: "construction",
     subcategory: "other-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "insulation-calculator",
@@ -767,7 +849,8 @@ export const constructionTools: Tool[] = [
     icon: "🧱",
     category: "construction",
     subcategory: "other-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "paint-calculator",
@@ -776,7 +859,8 @@ export const constructionTools: Tool[] = [
     icon: "🎨",
     category: "construction",
     subcategory: "other-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "siding-calculator",
@@ -785,7 +869,8 @@ export const constructionTools: Tool[] = [
     icon: "🏠",
     category: "construction",
     subcategory: "other-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "stair-calculator",
@@ -794,7 +879,8 @@ export const constructionTools: Tool[] = [
     icon: "🪜",
     category: "construction",
     subcategory: "other-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "window-calculator",
@@ -803,6 +889,7 @@ export const constructionTools: Tool[] = [
     icon: "🪟",
     category: "construction",
     subcategory: "other-calculators",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   }
 ]; 

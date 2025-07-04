@@ -9,7 +9,8 @@ export const financeTools: Tool[] = [
     icon: "💳",
     category: "finance",
     subcategory: "loans-debt",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "auto-loan-calculator-online",
@@ -18,7 +19,8 @@ export const financeTools: Tool[] = [
     icon: "🚗",
     category: "finance",
     subcategory: "loans-debt",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "student-loan-calculator-online",
@@ -27,7 +29,8 @@ export const financeTools: Tool[] = [
     icon: "🎓",
     category: "finance",
     subcategory: "loans-debt",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "debt-snowball-avalanche-calculator",
@@ -36,7 +39,8 @@ export const financeTools: Tool[] = [
     icon: "📊",
     category: "finance",
     subcategory: "loans-debt",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "payday-loan-calculator-online",
@@ -45,7 +49,8 @@ export const financeTools: Tool[] = [
     icon: "⚠️",
     category: "finance",
     subcategory: "loans-debt",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "loan-comparison-calculator-online",
@@ -54,7 +59,8 @@ export const financeTools: Tool[] = [
     icon: "⚖️",
     category: "finance",
     subcategory: "loans-debt",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "credit-card-payoff-calculator",
@@ -63,7 +69,8 @@ export const financeTools: Tool[] = [
     icon: "💳",
     category: "finance",
     subcategory: "loans-debt",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "business-loan-calculator-online",
@@ -72,7 +79,8 @@ export const financeTools: Tool[] = [
     icon: "🏢",
     category: "finance",
     subcategory: "loans-debt",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "debt-to-income-ratio-calculator",
@@ -81,7 +89,8 @@ export const financeTools: Tool[] = [
     icon: "📈",
     category: "finance",
     subcategory: "loans-debt",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Finance Tools - Mortgage & Real Estate
@@ -92,7 +101,8 @@ export const financeTools: Tool[] = [
     icon: "🏠",
     category: "finance",
     subcategory: "mortgage-real-estate",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "home-affordability-calculator",
@@ -101,7 +111,8 @@ export const financeTools: Tool[] = [
     icon: "💰",
     category: "finance",
     subcategory: "mortgage-real-estate",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "rent-vs-buy-calculator-online",
@@ -110,7 +121,8 @@ export const financeTools: Tool[] = [
     icon: "🏘️",
     category: "finance",
     subcategory: "mortgage-real-estate",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "refinance-calculator-online",
@@ -119,7 +131,8 @@ export const financeTools: Tool[] = [
     icon: "🔄",
     category: "finance",
     subcategory: "mortgage-real-estate",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "reverse-mortgage-calculator",
@@ -128,7 +141,8 @@ export const financeTools: Tool[] = [
     icon: "👴",
     category: "finance",
     subcategory: "mortgage-real-estate",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "property-tax-calculator-online",
@@ -137,7 +151,8 @@ export const financeTools: Tool[] = [
     icon: "🏛️",
     category: "finance",
     subcategory: "mortgage-real-estate",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Finance Tools - Investments & Wealth
@@ -148,7 +163,8 @@ export const financeTools: Tool[] = [
     icon: "📈",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "sip-calculator-systematic-investment-plan",
@@ -157,7 +173,8 @@ export const financeTools: Tool[] = [
     icon: "📊",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "fd-calculator-fixed-deposit-online",
@@ -166,7 +183,8 @@ export const financeTools: Tool[] = [
     icon: "🏦",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "rd-calculator-recurring-deposit",
@@ -175,7 +193,8 @@ export const financeTools: Tool[] = [
     icon: "💰",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "ppf-calculator-public-provident-fund",
@@ -184,7 +203,8 @@ export const financeTools: Tool[] = [
     icon: "🏛️",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "mutual-fund-calculator-online",
@@ -193,7 +213,8 @@ export const financeTools: Tool[] = [
     icon: "📊",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "lumpsum-vs-sip-calculator",
@@ -202,7 +223,8 @@ export const financeTools: Tool[] = [
     icon: "⚖️",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "stock-return-calculator-online",
@@ -211,7 +233,8 @@ export const financeTools: Tool[] = [
     icon: "📈",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "cagr-calculator-compound-annual-growth-rate",
@@ -220,7 +243,8 @@ export const financeTools: Tool[] = [
     icon: "📊",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "dividend-reinvestment-calculator-drip",
@@ -229,7 +253,8 @@ export const financeTools: Tool[] = [
     icon: "🔄",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "irr-calculator-internal-rate-of-return",
@@ -238,7 +263,8 @@ export const financeTools: Tool[] = [
     icon: "📊",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "forex-trading-calculator",
@@ -247,7 +273,8 @@ export const financeTools: Tool[] = [
     icon: "💱",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "crypto-profit-calculator",
@@ -256,7 +283,8 @@ export const financeTools: Tool[] = [
     icon: "₿",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Finance Tools - Taxes & Accounting
@@ -267,7 +295,8 @@ export const financeTools: Tool[] = [
     icon: "🧾",
     category: "finance",
     subcategory: "taxes-accounting",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "gst-calculator-tax-add-remove",
@@ -276,7 +305,8 @@ export const financeTools: Tool[] = [
     icon: "🧾",
     category: "finance",
     subcategory: "taxes-accounting",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "discount-calculator-percentage-off",
@@ -285,7 +315,8 @@ export const financeTools: Tool[] = [
     icon: "🏷️",
     category: "finance",
     subcategory: "taxes-accounting",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "currency-converter-online",
@@ -294,7 +325,8 @@ export const financeTools: Tool[] = [
     icon: "💱",
     category: "finance",
     subcategory: "taxes-accounting",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "inflation-adjusted-return-calculator",
@@ -303,7 +335,8 @@ export const financeTools: Tool[] = [
     icon: "📊",
     category: "finance",
     subcategory: "taxes-accounting",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Finance Tools - Retirement & Savings
@@ -314,7 +347,8 @@ export const financeTools: Tool[] = [
     icon: "👴",
     category: "finance",
     subcategory: "retirement-savings",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "emergency-fund-calculator",
@@ -323,7 +357,8 @@ export const financeTools: Tool[] = [
     icon: "🆘",
     category: "finance",
     subcategory: "retirement-savings",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "pension-calculator-online",
@@ -332,7 +367,8 @@ export const financeTools: Tool[] = [
     icon: "🏛️",
     category: "finance",
     subcategory: "retirement-savings",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "gratuity-calculator-online",
@@ -341,7 +377,8 @@ export const financeTools: Tool[] = [
     icon: "💰",
     category: "finance",
     subcategory: "retirement-savings",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "depreciation-calculator-online",
@@ -350,7 +387,8 @@ export const financeTools: Tool[] = [
     icon: "📉",
     category: "finance",
     subcategory: "retirement-savings",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
 
   // Finance Tools - Currency & Crypto
@@ -361,7 +399,8 @@ export const financeTools: Tool[] = [
     icon: "💳",
     category: "finance",
     subcategory: "currency-crypto",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "afr-calculator-applicable-federal-rate",
@@ -370,7 +409,8 @@ export const financeTools: Tool[] = [
     icon: "🏛️",
     category: "finance",
     subcategory: "currency-crypto",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "apy-calculator-annual-percentage-yield",
@@ -379,7 +419,8 @@ export const financeTools: Tool[] = [
     icon: "📊",
     category: "finance",
     subcategory: "currency-crypto",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "cd-calculator-certificate-of-deposit",
@@ -388,7 +429,8 @@ export const financeTools: Tool[] = [
     icon: "🏦",
     category: "finance",
     subcategory: "currency-crypto",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   },
   {
     id: "credit-score-simulator",
@@ -397,6 +439,7 @@ export const financeTools: Tool[] = [
     icon: "📊",
     category: "finance",
     subcategory: "currency-crypto",
-    ready: false
+    ready: false,
+    updatedAt: new Date("2025-04-07")
   }
 ]; 
