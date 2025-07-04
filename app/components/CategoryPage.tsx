@@ -1,4 +1,3 @@
-import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { categories, getToolsByCategory, getSubcategoriesForCategory, getToolsByCategoryAndSubcategory } from '@/app/components/constants';
@@ -8,14 +7,12 @@ interface CategoryPageProps {
   categorySlug: string;
   title: string;
   description: string;
-  metadata: Metadata;
 }
 
 export default function CategoryPage({ 
   categorySlug, 
   title, 
-  description, 
-  metadata 
+  description
 }: CategoryPageProps) {
   const categoryData = categories.find(cat => cat.slug === categorySlug);
   const tools = getToolsByCategory(categorySlug);

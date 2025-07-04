@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import ToolPage from '@/app/components/ToolPage';
+import { generateToolMetadata } from '@/app/components/utils/metadataUtils';
 
 interface PageProps {
   params: Promise<{
@@ -9,13 +10,11 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { tool } = await params;
-  return {
-    title: `Physics Tools - Quick Mini Tools`,
-    description: 'Advanced physics calculators covering mechanics, thermodynamics, electromagnetism, and modern physics.',
-  };
+  return generateToolMetadata({
+    categorySlug: 'physics',
+    toolSlug: tool
+  });
 }
-
-
 
 export default async function PhysicsToolPage({ params }: PageProps) {
   const { tool } = await params;
@@ -25,19 +24,6 @@ export default async function PhysicsToolPage({ params }: PageProps) {
       categorySlug="physics"
       toolSlug={tool}
       categoryTitle="Physics Tools"
-      metadata={{
-        title: 'Physics Tools - Quick Mini Tools',
-        description: 'Advanced physics calculators covering mechanics, thermodynamics, electromagnetism, and modern physics.',
-      }}
-      commonTools={[
-        'kinematics-calculator',
-        'force-calculator',
-        'energy-calculator',
-        'power-calculator',
-        'momentum-calculator',
-        'wave-calculator',
-        'optics-calculator'
-      ]}
     />
   );
 } 

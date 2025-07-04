@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import ToolPage from '@/app/components/ToolPage';
+import { generateToolMetadata } from '@/app/components/utils/metadataUtils';
 
 interface PageProps {
   params: Promise<{
@@ -9,13 +10,13 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { tool } = await params;
-  return {
-    title: `Math Tools - Quick Mini Tools`,
-    description: 'Mathematical calculators and computational tools.',
-  };
+  return generateToolMetadata({
+    categorySlug: 'math-tools',
+    toolSlug: tool
+  });
 }
 
-export default async function MathToolPage({ params }: PageProps) {
+export default async function MathToolsPage({ params }: PageProps) {
   const { tool } = await params;
   
   return (
@@ -23,11 +24,6 @@ export default async function MathToolPage({ params }: PageProps) {
       categorySlug="math-tools"
       toolSlug={tool}
       categoryTitle="Math Tools"
-      metadata={{
-        title: 'Math Tools - Quick Mini Tools',
-        description: 'Mathematical calculators and computational tools.',
-      }}
-      commonTools={[]}
     />
   );
 } 

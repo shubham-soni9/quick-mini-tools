@@ -1,6 +1,5 @@
 "use client";
 
-import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getToolById } from '@/app/components/constants';
@@ -11,7 +10,6 @@ interface ToolPageProps {
   categorySlug: string;
   toolSlug: string;
   categoryTitle: string;
-  metadata: Metadata;
   commonTools?: string[];
 }
 
@@ -19,7 +17,6 @@ export default function ToolPage({
   categorySlug, 
   toolSlug, 
   categoryTitle,
-  metadata,
   commonTools = []
 }: ToolPageProps) {
   const toolId = `${categorySlug}-${toolSlug}`;

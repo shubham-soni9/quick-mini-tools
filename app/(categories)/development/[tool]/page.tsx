@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import ToolPage from '@/app/components/ToolPage';
+import { generateToolMetadata } from '@/app/components/utils/metadataUtils';
 
 interface PageProps {
   params: Promise<{
@@ -9,13 +10,11 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { tool } = await params;
-  return {
-    title: `Development Tools - Quick Mini Tools`,
-    description: 'Essential tools for developers including code generators, formatters, encoders, and debugging utilities.',
-  };
+  return generateToolMetadata({
+    categorySlug: 'development',
+    toolSlug: tool
+  });
 }
-
-
 
 export default async function DevelopmentToolPage({ params }: PageProps) {
   const { tool } = await params;
@@ -25,10 +24,6 @@ export default async function DevelopmentToolPage({ params }: PageProps) {
       categorySlug="development"
       toolSlug={tool}
       categoryTitle="Development Tools"
-      metadata={{
-        title: 'Development Tools - Quick Mini Tools',
-        description: 'Essential tools for developers including code generators, formatters, encoders, and debugging utilities.',
-      }}
       commonTools={[
         'base64-encoder',
         'color-converter',

@@ -1,10 +1,12 @@
 import { Metadata } from 'next';
 import CategoryPage from '@/app/components/CategoryPage';
+import { generateCategoryMetadata } from '@/app/components/utils/metadataUtils';
 
-export const metadata: Metadata = {
-  title: 'Construction Tools - Quick Mini Tools',
-  description: 'Construction and engineering calculators for building projects, materials, and structural analysis.',
-};
+export const metadata: Metadata = generateCategoryMetadata(
+  'construction',
+  'Construction Tools',
+  'Construction and engineering calculators for building projects, materials, and structural analysis.'
+);
 
 export default function ConstructionPage() {
   return (
@@ -12,7 +14,6 @@ export default function ConstructionPage() {
       categorySlug="construction"
       title="Construction Tools"
       description="Construction and engineering calculators for building projects, materials, and structural analysis."
-      metadata={metadata}
     />
   );
 } 

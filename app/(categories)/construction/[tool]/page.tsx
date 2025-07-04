@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import ToolPage from '@/app/components/ToolPage';
+import { generateToolMetadata } from '@/app/components/utils/metadataUtils';
 
 interface PageProps {
   params: Promise<{
@@ -9,13 +10,11 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { tool } = await params;
-  return {
-    title: `Construction Tools - Quick Mini Tools`,
-    description: 'Construction and engineering calculators for building projects, materials, and structural analysis.',
-  };
+  return generateToolMetadata({
+    categorySlug: 'construction',
+    toolSlug: tool
+  });
 }
-
-
 
 export default async function ConstructionToolPage({ params }: PageProps) {
   const { tool } = await params;
@@ -25,19 +24,6 @@ export default async function ConstructionToolPage({ params }: PageProps) {
       categorySlug="construction"
       toolSlug={tool}
       categoryTitle="Construction Tools"
-      metadata={{
-        title: 'Construction Tools - Quick Mini Tools',
-        description: 'Construction and engineering calculators for building projects, materials, and structural analysis.',
-      }}
-      commonTools={[
-        'concrete-calculator',
-        'steel-calculator',
-        'beam-calculator',
-        'column-calculator',
-        'foundation-calculator',
-        'roof-calculator',
-        'material-calculator'
-      ]}
     />
   );
 } 

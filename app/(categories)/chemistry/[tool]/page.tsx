@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import ToolPage from '@/app/components/ToolPage';
+import { generateToolMetadata } from '@/app/components/utils/metadataUtils';
 
 interface PageProps {
   params: Promise<{
@@ -9,13 +10,11 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { tool } = await params;
-  return {
-    title: `Chemistry Tools - Quick Mini Tools`,
-    description: 'Comprehensive chemistry calculators for molecular calculations, reactions, and chemical analysis.',
-  };
+  return generateToolMetadata({
+    categorySlug: 'chemistry',
+    toolSlug: tool
+  });
 }
-
-
 
 export default async function ChemistryToolPage({ params }: PageProps) {
   const { tool } = await params;
@@ -25,19 +24,6 @@ export default async function ChemistryToolPage({ params }: PageProps) {
       categorySlug="chemistry"
       toolSlug={tool}
       categoryTitle="Chemistry Tools"
-      metadata={{
-        title: 'Chemistry Tools - Quick Mini Tools',
-        description: 'Comprehensive chemistry calculators for molecular calculations, reactions, and chemical analysis.',
-      }}
-      commonTools={[
-        'molar-mass-calculator',
-        'mole-calculator',
-        'concentration-calculator',
-        'ph-calculator',
-        'equilibrium-calculator',
-        'reaction-calculator',
-        'stoichiometry-calculator'
-      ]}
     />
   );
 } 

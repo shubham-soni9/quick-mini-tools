@@ -1,10 +1,12 @@
 import { Metadata } from 'next';
 import CategoryPage from '@/app/components/CategoryPage';
+import { generateCategoryMetadata } from '@/app/components/utils/metadataUtils';
 
-export const metadata: Metadata = {
-  title: 'Physics Tools - Quick Mini Tools',
-  description: 'Advanced physics calculators covering mechanics, thermodynamics, electromagnetism, and modern physics.',
-};
+export const metadata: Metadata = generateCategoryMetadata(
+  'physics',
+  'Physics Tools',
+  'Advanced physics calculators covering mechanics, thermodynamics, electromagnetism, and modern physics.'
+);
 
 export default function PhysicsPage() {
   return (
@@ -12,7 +14,6 @@ export default function PhysicsPage() {
       categorySlug="physics"
       title="Physics Tools"
       description="Advanced physics calculators covering mechanics, thermodynamics, electromagnetism, and modern physics."
-      metadata={metadata}
     />
   );
 } 

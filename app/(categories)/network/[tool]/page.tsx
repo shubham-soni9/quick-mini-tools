@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import ToolPage from '@/app/components/ToolPage';
+import { generateToolMetadata } from '@/app/components/utils/metadataUtils';
 
 interface PageProps {
   params: Promise<{
@@ -9,13 +10,11 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { tool } = await params;
-  return {
-    title: `Network Tools - Quick Mini Tools`,
-    description: 'Network utilities for DNS lookup, diagnostics, browser analysis, and developer tools.',
-  };
+  return generateToolMetadata({
+    categorySlug: 'network',
+    toolSlug: tool
+  });
 }
-
-
 
 export default async function NetworkToolPage({ params }: PageProps) {
   const { tool } = await params;
@@ -25,19 +24,6 @@ export default async function NetworkToolPage({ params }: PageProps) {
       categorySlug="network"
       toolSlug={tool}
       categoryTitle="Network Tools"
-      metadata={{
-        title: 'Network Tools - Quick Mini Tools',
-        description: 'Network utilities for DNS lookup, diagnostics, browser analysis, and developer tools.',
-      }}
-      commonTools={[
-        'dns-lookup',
-        'ip-lookup',
-        'port-scanner',
-        'ping-tool',
-        'traceroute',
-        'whois-lookup',
-        'subnet-calculator'
-      ]}
     />
   );
 } 

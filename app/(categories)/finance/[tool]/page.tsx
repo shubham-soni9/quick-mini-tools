@@ -1,10 +1,11 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getToolById, getAllToolIds, categories, Category } from '@/app/components/constants';
+import { getToolById, categories, Category } from '@/app/components/constants';
 import ToolSkeleton from '@/app/components/ToolSkeleton';
 import PersonalLoanCalculator from '../components/Personal Loan Calculator/PersonalLoanCalculator';
 import PersonalLoanCalculatorAbout from '../components/Personal Loan Calculator/PersonalLoanCalculatorAbout';
 import { toolFaqData } from '@/app/components/utils/faqMapping';
+import { generateToolMetadata } from '@/app/components/utils/metadataUtils';
 
 interface Props {
   params: Promise<{
@@ -12,49 +13,15 @@ interface Props {
   }>;
 }
 
-
-
-// Generate metadata for each tool page (for SEO)
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { tool } = await params;
-  const toolObj = getToolById(tool);
-  
-  if (!toolObj) {
-    return {
-      title: 'Tool Not Found - Quick Mini Tools',
-      description: 'The requested tool could not be found.',
-    };
-  }
-
-  const category = categories.find((c: Category) => c.slug === toolObj.category);
-  
-  return {
-    title: `${toolObj.name}`,
-    description: `${toolObj.description} Use our free ${toolObj.name.toLowerCase()} tool online. Fast, secure, and easy to use.`,
-    keywords: [
-      toolObj.name.toLowerCase(),
-      toolObj.category,
-      category?.name.toLowerCase() || '',
-      'online tool',
-      'free tool',
-      'converter',
-      'generator',
-      'calculator'
-    ],
-    openGraph: {
-      title: `${toolObj.name} - Quick Mini Tools`,
-      description: toolObj.description,
-      url: `https://quickminitools.com/finance/${toolObj.id}`,
-      siteName: 'Quick Mini Tools',
-      type: 'website',
-    },
-    alternates: {
-      canonical: `/finance/${toolObj.id}`,
-    },
-  };
+  return generateToolMetadata({
+    categorySlug: 'finance',
+    toolSlug: tool
+  });
 }
 
-export default async function ToolPage({ params }: Props) {
+export default async function FinanceToolPage({ params }: Props) {
   const { tool } = await params;
   const toolObj = getToolById(tool);
   
