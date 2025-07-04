@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import CategoryPage from '@/app/components/CategoryPage';
 
 export const metadata: Metadata = {
-  title: 'Ecology Tools - Tiny Tools',
+  title: 'Ecology Tools - Quick Mini Tools',
   description: 'Environmental and ecological calculators for population dynamics, ecosystem analysis, and conservation.',
 };
 

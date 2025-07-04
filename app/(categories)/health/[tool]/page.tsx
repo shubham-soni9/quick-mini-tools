@@ -10,7 +10,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { tool } = await params;
   return {
-    title: `Health Tool - Tiny Tools`,
+    title: `Health Tool - Quick Mini Tools`,
     description: 'Health and medical calculators and tools.',
   };
 }
@@ -24,7 +24,7 @@ export default async function HealthToolPage({ params }: PageProps) {
       toolSlug={tool}
       categoryTitle="Health Tools"
       metadata={{
-        title: 'Health Tool - Tiny Tools',
+        title: 'Health Tool - Quick Mini Tools',
         description: 'Health and medical calculators and tools.',
       }}
       commonTools={[]}

@@ -10,7 +10,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { tool } = await params;
   return {
-    title: `Development Tool - Tiny Tools`,
+    title: `Development Tool - Quick Mini Tools`,
     description: 'Essential tools for developers including code generators, formatters, encoders, and debugging utilities.',
   };
 }
@@ -26,7 +26,7 @@ export default async function DevelopmentToolPage({ params }: PageProps) {
       toolSlug={tool}
       categoryTitle="Development Tools"
       metadata={{
-        title: 'Development Tool - Tiny Tools',
+        title: 'Development Tool - Quick Mini Tools',
         description: 'Essential tools for developers including code generators, formatters, encoders, and debugging utilities.',
       }}
       commonTools={[

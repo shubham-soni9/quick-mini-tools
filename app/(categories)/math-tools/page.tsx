@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import CategoryPage from '@/app/components/CategoryPage';
 
 export const metadata: Metadata = {
-  title: 'Math Tools - Tiny Tools',
+  title: 'Math Tools - Quick Mini Tools',
   description: 'Mathematical calculators, converters, and computational tools for students and professionals.',
 };
 

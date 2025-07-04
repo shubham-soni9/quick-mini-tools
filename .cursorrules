@@ -1,4 +1,4 @@
-# 🎯 Cursor Rules for Tiny Tools Project
+# 🎯 Cursor Rules for Quick Mini Tools Project
 
 ## Core Requirements
 
@@ -39,7 +39,7 @@
 - Ensure complete satisfaction of all requirements
 
 ## Project Overview
-This is a Next.js 14+ project called "Tiny Tools" that provides various utility tools and calculators. The project uses TypeScript, DaisyUI, Recharts, and follows modern React patterns.
+This is a Next.js 14+ project called "Quick Mini Tools" that provides various utility tools and calculators. The project uses TypeScript, DaisyUI, Recharts, and follows modern React patterns.
 
 ## Project Structure
 - `/app` - Next.js app directory with pages and components

@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import CategoryPage from '@/app/components/CategoryPage';
 
 export const metadata: Metadata = {
-  title: 'Construction Tools - Tiny Tools',
+  title: 'Construction Tools - Quick Mini Tools',
   description: 'Construction and engineering calculators for building projects, materials, and structural analysis.',
 };
 

@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import CategoryPage from '@/app/components/CategoryPage';
 
 export const metadata: Metadata = {
-  title: 'Text Tools - Tiny Tools',
+  title: 'Text Tools - Quick Mini Tools',
   description: 'Text processing, formatting, encryption, and generation tools for content creators and developers.',
 };
 

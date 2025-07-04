@@ -8,7 +8,7 @@ export default function Header() {
              <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-gray-200 group-hover:bg-gray-300 transition-colors">
               <img 
                 src="/home.svg" 
-                alt="Tiny Tools Logo" 
+                alt="Quick Mini Tools Logo" 
                 className="w-6 h-6" 
               />
             </div>

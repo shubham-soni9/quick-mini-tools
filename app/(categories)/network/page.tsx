@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import CategoryPage from '@/app/components/CategoryPage';
 
 export const metadata: Metadata = {
-  title: 'Network Tools - Tiny Tools',
+  title: 'Network Tools - Quick Mini Tools',
   description: 'Network utilities for DNS lookup, diagnostics, browser analysis, and developer tools.',
 };
 

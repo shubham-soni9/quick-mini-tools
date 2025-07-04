@@ -10,7 +10,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { tool } = await params;
   return {
-    title: `Network Tool - Tiny Tools`,
+    title: `Network Tool - Quick Mini Tools`,
     description: 'Network utilities for DNS lookup, diagnostics, browser analysis, and developer tools.',
   };
 }
@@ -26,7 +26,7 @@ export default async function NetworkToolPage({ params }: PageProps) {
       toolSlug={tool}
       categoryTitle="Network Tools"
       metadata={{
-        title: 'Network Tool - Tiny Tools',
+        title: 'Network Tool - Quick Mini Tools',
         description: 'Network utilities for DNS lookup, diagnostics, browser analysis, and developer tools.',
       }}
       commonTools={[

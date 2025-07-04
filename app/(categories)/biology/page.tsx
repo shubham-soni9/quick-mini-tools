@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import CategoryPage from '@/app/components/CategoryPage';
 
 export const metadata: Metadata = {
-  title: 'Biology Tools - Tiny Tools',
+  title: 'Biology Tools - Quick Mini Tools',
   description: 'Biological calculators for genetics, physiology, microbiology, and evolutionary biology.',
 };
 

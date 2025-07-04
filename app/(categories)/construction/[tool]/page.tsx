@@ -10,7 +10,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { tool } = await params;
   return {
-    title: `Construction Tool - Tiny Tools`,
+    title: `Construction Tool - Quick Mini Tools`,
     description: 'Construction and engineering calculators for building projects, materials, and structural analysis.',
   };
 }
@@ -26,7 +26,7 @@ export default async function ConstructionToolPage({ params }: PageProps) {
       toolSlug={tool}
       categoryTitle="Construction Tools"
       metadata={{
-        title: 'Construction Tool - Tiny Tools',
+        title: 'Construction Tool - Quick Mini Tools',
         description: 'Construction and engineering calculators for building projects, materials, and structural analysis.',
       }}
       commonTools={[
