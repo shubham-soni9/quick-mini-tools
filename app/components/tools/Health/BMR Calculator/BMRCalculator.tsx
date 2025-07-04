@@ -368,39 +368,6 @@ export default function BMRCalculator() {
           </div>
         </div>
       </div>
-      
-      {/* About Section */}
-      <div className="card bg-base-100 shadow-xs">
-        <div className="card-body">
-          <h3 className="card-title text-base">About Basal Metabolic Rate (BMR)</h3>
-          <div className="space-y-3 text-sm">
-            <p className="text-base-content/80 leading-relaxed">
-              Your Basal Metabolic Rate (BMR) is the number of calories your body needs to maintain basic physiological functions at rest, such as breathing, circulation, and cell production. It accounts for about 60-75% of your total daily calorie expenditure.
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <h4 className="font-medium mb-2">Key Factors Affecting BMR:</h4>
-                <ul className="space-y-1 text-xs">
-                  <li>• Body size and composition (more muscle = higher BMR)</li>
-                  <li>• Age (BMR decreases with age)</li>
-                  <li>• Gender (men typically have higher BMR)</li>
-                  <li>• Genetics (some people naturally burn more calories)</li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-medium mb-2">How to Use BMR:</h4>
-                <ul className="space-y-1 text-xs">
-                  <li>• Weight loss: Consume fewer calories than your maintenance level</li>
-                  <li>• Weight gain: Consume more calories than your maintenance level</li>
-                  <li>• Maintenance: Match calorie intake to your maintenance level</li>
-                  <li>• Adjust for activity level to get total daily energy expenditure</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      
     </div>
   );
 }

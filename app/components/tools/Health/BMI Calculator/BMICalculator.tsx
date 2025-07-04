@@ -365,39 +365,6 @@ export default function BMICalculator() {
           </div>
         </div>
       </div>
-      
-      {/* About Section */}
-      <div className="card bg-base-100 shadow-xs">
-        <div className="card-body">
-          <h3 className="card-title text-base">About BMI (Body Mass Index)</h3>
-          <div className="space-y-3 text-sm">
-            <p className="text-base-content/80 leading-relaxed">
-              Body Mass Index (BMI) is a simple index of weight-for-height that is commonly used to classify underweight, overweight and obesity in adults. It is defined as a person's weight in kilograms divided by the square of his height in meters (kg/m²).
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <h4 className="font-medium mb-2">BMI Interpretation:</h4>
-                <ul className="space-y-1 text-xs">
-                  <li>• BMI &lt; 18.5: Underweight</li>
-                  <li>• BMI 18.5-24.9: Normal weight</li>
-                  <li>• BMI 25-29.9: Overweight</li>
-                  <li>• BMI ≥ 30: Obese</li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-medium mb-2">Important Notes:</h4>
-                <ul className="space-y-1 text-xs">
-                  <li>• BMI is not diagnostic - consult a healthcare provider</li>
-                  <li>• BMI may overestimate body fat in athletes</li>
-                  <li>• BMI may underestimate body fat in older persons</li>
-                  <li>• BMI doesn't account for muscle mass or fat distribution</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
-      
-      {/* FAQ Section */}</div>
   );
 }

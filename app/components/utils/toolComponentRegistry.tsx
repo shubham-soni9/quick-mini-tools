@@ -16,6 +16,12 @@ import { uuidGeneratorFAQs } from '../tools/development/UUID Generator/uuidGener
 import JwtDebuggerTool from '../tools/development/JWT Debugger/JwtDebugger';
 import { jwtDebuggerFAQs } from '../tools/development/JWT Debugger/jwtDebuggerFAQs';
 import JwtDebuggerAbout from '../tools/development/JWT Debugger/JwtDebuggerAbout';
+import BMICalculator from '../tools/Health/BMI Calculator/BMICalculator';
+import BMRCalculator from '../tools/Health/BMR Calculator/BMRCalculator';
+import { bmrCalculatorFAQs } from '../tools/Health/BMR Calculator/bmrCalculatorFAQs';
+import { bmiCalculatorFAQs } from '../tools/Health/BMI Calculator/bmiCalculatorFAQs';
+import BMRCalculatorAbout from '../tools/Health/BMR Calculator/BMRCalculatorAbout';
+import BMICalculatorAbout from '../tools/Health/BMI Calculator/BMICalculatorAbout';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -24,6 +30,8 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "base64-encoder-decoder-online": Base64Tool,
   "uuid-generator-online-tool": UuidGeneratorTool,
   "jwt-debugger-online": JwtDebuggerTool,
+  "bmi-calculator-body-mass-index": BMICalculator,
+  "bmr-calculator-basal-metabolic-rate": BMRCalculator,
 };
 
 // Function to get component by tool ID
@@ -44,6 +52,8 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "base64-encoder-decoder-online": Base64EncoderAbout,
     "uuid-generator-online-tool": UUIDGeneratorAbout,
     "jwt-debugger-online": JwtDebuggerAbout,
+    "bmi-calculator-body-mass-index": BMICalculatorAbout,
+    "bmr-calculator-basal-metabolic-rate": BMRCalculatorAbout,
     };
   return aboutComponents[toolId] || null;
 };
@@ -56,6 +66,8 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "base64-encoder-decoder-online": base64ToolFAQs,
     "uuid-generator-online-tool": uuidGeneratorFAQs,
     "jwt-debugger-online": jwtDebuggerFAQs,
+    "bmi-calculator-body-mass-index": bmiCalculatorFAQs,
+    "bmr-calculator-basal-metabolic-rate": bmrCalculatorFAQs,
   };
   return faqData[toolId] || null;
 }; 
