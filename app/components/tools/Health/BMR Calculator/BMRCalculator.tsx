@@ -137,7 +137,7 @@ export default function BMRCalculator() {
   const tool = getToolById("bmr-calculator-basal-metabolic-rate");
 
   return (
-    <div className="space-y-3 mx-auto">
+    <div className="space-y-3">
       <div className="flex flex-col lg:flex-row gap-2">
         {/* Input Section */}
         <div className="card bg-base-100 shadow-xs h-fit">
