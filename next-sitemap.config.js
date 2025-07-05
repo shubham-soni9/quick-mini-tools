@@ -2,7 +2,7 @@
 module.exports = {
   siteUrl: 'https://quickminitools.com',
   generateRobotsTxt: true,
-  generateIndexSitemap: true,
+  generateIndexSitemap: false,
   exclude: [
     '/api/*',
     '/_next/*',
@@ -191,8 +191,8 @@ module.exports = {
       priority: 1.0,
     };
   },
-  // Sitemap size configuration
-  sitemapSize: 7000,
+  // Sitemap size configuration - set to a high number to avoid splitting
+  sitemapSize: 50000,
   // Compression
   compress: true,
   // Custom headers

@@ -2,13 +2,23 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ToolPage from '@/app/components/ToolPage';
 import { generateToolMetadata } from '@/app/components/utils/metadataUtils';
-import { categories } from '@/app/components/constants';
+import { categories, tools } from '@/app/components/constants';
 
 interface PageProps {
   params: Promise<{
     category: string;
     tool: string;
   }>;
+}
+
+// Generate static params for all ready tools
+export async function generateStaticParams() {
+  const readyTools = tools.filter(tool => tool.ready !== false);
+  
+  return readyTools.map((tool) => ({
+    category: tool.category,
+    tool: tool.id,
+  }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

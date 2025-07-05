@@ -10,6 +10,13 @@ interface PageProps {
   }>;
 }
 
+// Generate static params for all categories
+export async function generateStaticParams() {
+  return categories.map((category) => ({
+    category: category.slug,
+  }));
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { category } = await params;
   const categoryData = categories.find(cat => cat.slug === category);
