@@ -43,6 +43,24 @@ export default function Header() {
                 Finance
               </a>
             </div>
+
+            <div className="hidden lg:flex items-center gap-0.5">
+              <a
+                href="/health"
+                className="px-2 py-1 rounded text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors font-medium text-xs lg:text-sm"
+              >
+                Health
+              </a>
+            </div>
+
+            <div className="hidden lg:flex items-center gap-0.5">
+              <a
+                href="/network"
+                className="px-2 py-1 rounded text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors font-medium text-xs lg:text-sm"
+              >
+                Network
+              </a>
+            </div>
           </nav>
         </div>
       </header>
