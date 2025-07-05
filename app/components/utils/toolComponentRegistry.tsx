@@ -61,6 +61,9 @@ import { colorConverterFAQs } from '../tools/development/Color Converter/ColorCo
 import JsonFormatter from '../tools/development/Json Formatter/JsonFormatter';
 import JsonFormatterAbout from '../tools/development/Json Formatter/JsonFormatterAbout';
 import { jsonFormatterFAQs } from '../tools/development/Json Formatter/JsonFormatterFaqs';
+import UrlEncoder from '../tools/development/URL Encoder/UrlEncoder';
+import UrlEncoderAbout from '../tools/development/URL Encoder/UrlEncoderAbout';
+import { urlEncoderFAQs } from '../tools/development/URL Encoder/urlEncoderFaqs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -84,6 +87,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "text-diff-checker-online-tool": TextDiffChecker,
   "color-converter-hex-rgb-hsl-online": ColorConverterTool,
   "json-formatter-validator-online-tool": JsonFormatter,
+  "url-encoder-decoder-online-tool": UrlEncoder,
 };
 
 // Function to get component by tool ID
@@ -119,6 +123,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "text-diff-checker-online-tool": TextDiffCheckerAbout,
     "color-converter-hex-rgb-hsl-online": ColorConverterAbout,
     "json-formatter-validator-online-tool": JsonFormatterAbout,
+    "url-encoder-decoder-online-tool": UrlEncoderAbout,
   };
   return aboutComponents[toolId] || null;
 };
@@ -146,6 +151,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "text-diff-checker-online-tool": textDiffCheckerFAQs,
     "color-converter-hex-rgb-hsl-online": colorConverterFAQs,
     "json-formatter-validator-online-tool": jsonFormatterFAQs,
+    "url-encoder-decoder-online-tool": urlEncoderFAQs,
   };
   return faqData[toolId] || null;
 }; 

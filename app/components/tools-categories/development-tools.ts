@@ -28,7 +28,7 @@ export const developmentTools: Tool[] = [
     icon: "📝",
     category: "development",
     subcategory: "web-development",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -48,7 +48,7 @@ export const developmentTools: Tool[] = [
     icon: "🎨",
     category: "development",
     subcategory: "code-tools",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -58,7 +58,7 @@ export const developmentTools: Tool[] = [
     icon: "📋",
     category: "development",
     subcategory: "data-formats",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -68,7 +68,7 @@ export const developmentTools: Tool[] = [
     icon: "🔗",
     category: "development",
     subcategory: "web-development",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -78,7 +78,7 @@ export const developmentTools: Tool[] = [
     icon: "🔐",
     category: "development",
     subcategory: "security",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   }
 ]; 
