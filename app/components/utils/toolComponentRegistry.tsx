@@ -43,6 +43,9 @@ import { populationGrowthFAQs } from '../tools/ecology/Population Growth Calcula
 import PHCalculator from '../tools/chemistry/PH Calculator/PHCalculator';
 import PHCalculatorAbout from '../tools/chemistry/PH Calculator/PHCalculatorAbout';
 import { phCalculatorFAQs } from '../tools/chemistry/PH Calculator/phCalculatorFaq';
+import TextCaseConverter from '../tools/text-tools/Text Case Converter/TextCaseConverter';
+import TextCaseConverterAbout from '../tools/text-tools/Text Case Converter/TextCaseConverterAbout';
+import { textCaseConverterFAQs } from '../tools/text-tools/Text Case Converter/textCaseConverterFaq';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -60,6 +63,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "area-calculator": AreaCalculator,
   "population-growth-calculator": PopulationGrowthCalculator,
   "ph-calculator": PHCalculator,
+  "text-case-converter": TextCaseConverter,
 };
 
 // Function to get component by tool ID
@@ -89,6 +93,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "area-calculator": AreaCalculatorAbout,
     "population-growth-calculator": PopulationGrowthAbout,
     "ph-calculator": PHCalculatorAbout,
+    "text-case-converter": TextCaseConverterAbout,
     };
   return aboutComponents[toolId] || null;
 };
@@ -110,6 +115,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "area-calculator": areaCalculatorFAQs,
     "population-growth-calculator": populationGrowthFAQs,
     "ph-calculator": phCalculatorFAQs,
+    "text-case-converter": textCaseConverterFAQs,
     };
   return faqData[toolId] || null;
 }; 

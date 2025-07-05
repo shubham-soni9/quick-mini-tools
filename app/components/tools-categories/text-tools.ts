@@ -19,7 +19,7 @@ export const textTools: Tool[] = [
     icon: "🔄",
     category: "text-tools",
     subcategory: "text-processing",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {

@@ -310,7 +310,7 @@ export default function PHCalculator() {
             {/* Calculation Type Selector */}
             <div className="form-control">
               <label className="label">
-                <span className="label-text font-medium text-base-content">Calculation Type</span>
+                <span className="label-text font-medium text-base-content mb-2">Calculation Type</span>
               </label>
               <div className="flex gap-2">
                 <button
@@ -339,7 +339,7 @@ export default function PHCalculator() {
               <>
                 <div className="form-control">
                   <label className="label">
-                    <span className="label-text font-medium text-base-content mr-3">Solution Type</span>
+                    <span className="label-text font-medium text-base-content mr-2">Solution Type</span>
                   </label>
                   <select
                     value={phCalculation.acidType}
@@ -401,7 +401,7 @@ export default function PHCalculator() {
               <>
                 <div className="form-control">
                   <label className="label">
-                    <span className="label-text font-medium text-base-content">Weak Acid Concentration (M)</span>
+                    <span className="label-text font-medium text-base-content mr-2">Weak Acid Concentration (M)</span>
                   </label>
                   <input
                     type="number"
@@ -416,7 +416,7 @@ export default function PHCalculator() {
 
                 <div className="form-control">
                   <label className="label">
-                    <span className="label-text font-medium text-base-content">Conjugate Base Concentration (M)</span>
+                    <span className="label-text font-medium text-base-content mr-2">Conjugate Base Concentration (M)</span>
                   </label>
                   <input
                     type="number"
@@ -431,7 +431,7 @@ export default function PHCalculator() {
 
                 <div className="form-control">
                   <label className="label">
-                    <span className="label-text font-medium text-base-content">Ka Value</span>
+                    <span className="label-text font-medium text-base-content mr-2">Ka Value</span>
                   </label>
                   <input
                     type="number"
@@ -451,7 +451,7 @@ export default function PHCalculator() {
               <>
                 <div className="form-control">
                   <label className="label">
-                    <span className="label-text font-medium text-base-content">Titration Type</span>
+                    <span className="label-text font-medium text-base-content mr-2">Titration Type</span>
                   </label>
                   <select
                     value={titrationType}
