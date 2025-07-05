@@ -52,6 +52,15 @@ import { annealingTemperatureFAQs } from '../tools/biology/Annealing Temperature
 import HashGenerator from '../tools/development/Hash Generator/HashGenerator';
 import HashGeneratorAbout from '../tools/development/Hash Generator/HashGeneratorAbout';
 import { hashGeneratorFAQs } from '../tools/development/Hash Generator/HashGeneratorFaq';
+import TextDiffChecker from '../tools/development/Text Diff Checker/TextDiffChecker';
+import TextDiffCheckerAbout from '../tools/development/Text Diff Checker/TextDiffCheckerAbout';
+import { textDiffCheckerFAQs } from '../tools/development/Text Diff Checker/textDiffCheckerFaqs';
+import ColorConverterTool from '../tools/development/Color Converter/ColorConverterTool';
+import ColorConverterAbout from '../tools/development/Color Converter/ColorConverterAbout';
+import { colorConverterFAQs } from '../tools/development/Color Converter/ColorConverterFAQs';
+import JsonFormatter from '../tools/development/Json Formatter/JsonFormatter';
+import JsonFormatterAbout from '../tools/development/Json Formatter/JsonFormatterAbout';
+import { jsonFormatterFAQs } from '../tools/development/Json Formatter/JsonFormatterFaqs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -72,6 +81,9 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "text-case-converter": TextCaseConverter,
   "annealing-temperature-calculator": AnnealingTemperatureCalculator,
   "hash-generator-md5-sha1-sha256-online": HashGenerator,
+  "text-diff-checker-online-tool": TextDiffChecker,
+  "color-converter-hex-rgb-hsl-online": ColorConverterTool,
+  "json-formatter-validator-online-tool": JsonFormatter,
 };
 
 // Function to get component by tool ID
@@ -104,7 +116,10 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "text-case-converter": TextCaseConverterAbout,
     "annealing-temperature-calculator": AnnealingTemperatureAbout,
     "hash-generator-md5-sha1-sha256-online": HashGeneratorAbout,
-    };
+    "text-diff-checker-online-tool": TextDiffCheckerAbout,
+    "color-converter-hex-rgb-hsl-online": ColorConverterAbout,
+    "json-formatter-validator-online-tool": JsonFormatterAbout,
+  };
   return aboutComponents[toolId] || null;
 };
 
@@ -128,6 +143,9 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "text-case-converter": textCaseConverterFAQs,
     "annealing-temperature-calculator": annealingTemperatureFAQs,
     "hash-generator-md5-sha1-sha256-online": hashGeneratorFAQs,
-    };
+    "text-diff-checker-online-tool": textDiffCheckerFAQs,
+    "color-converter-hex-rgb-hsl-online": colorConverterFAQs,
+    "json-formatter-validator-online-tool": jsonFormatterFAQs,
+  };
   return faqData[toolId] || null;
 }; 
