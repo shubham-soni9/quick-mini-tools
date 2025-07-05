@@ -49,6 +49,9 @@ import { textCaseConverterFAQs } from '../tools/text-tools/Text Case Converter/t
 import AnnealingTemperatureCalculator from '../tools/biology/Annealing Temperature Calculator/AnnealingTemperatureCalculator';
 import AnnealingTemperatureAbout from '../tools/biology/Annealing Temperature Calculator/AnnealingTemperatureAbout';
 import { annealingTemperatureFAQs } from '../tools/biology/Annealing Temperature Calculator/annealingTemperatureFaq';
+import HashGenerator from '../tools/development/Hash Generator/HashGenerator';
+import HashGeneratorAbout from '../tools/development/Hash Generator/HashGeneratorAbout';
+import { hashGeneratorFAQs } from '../tools/development/Hash Generator/HashGeneratorFaq';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -68,6 +71,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "ph-calculator": PHCalculator,
   "text-case-converter": TextCaseConverter,
   "annealing-temperature-calculator": AnnealingTemperatureCalculator,
+  "hash-generator-md5-sha1-sha256-online": HashGenerator,
 };
 
 // Function to get component by tool ID
@@ -99,6 +103,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "ph-calculator": PHCalculatorAbout,
     "text-case-converter": TextCaseConverterAbout,
     "annealing-temperature-calculator": AnnealingTemperatureAbout,
+    "hash-generator-md5-sha1-sha256-online": HashGeneratorAbout,
     };
   return aboutComponents[toolId] || null;
 };
@@ -122,6 +127,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "ph-calculator": phCalculatorFAQs,
     "text-case-converter": textCaseConverterFAQs,
     "annealing-temperature-calculator": annealingTemperatureFAQs,
+    "hash-generator-md5-sha1-sha256-online": hashGeneratorFAQs,
     };
   return faqData[toolId] || null;
 }; 
