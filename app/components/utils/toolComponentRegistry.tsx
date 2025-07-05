@@ -28,6 +28,15 @@ import { whatIsMyIPFAQs } from '../tools/network/Who is IP/whatIsMyIPFAQs';
 import WhatIsMyIPAbout from '../tools/network/Who is IP/WhatIsMyIPAbout';
 import LocalIPFinderAbout from '../tools/network/Local IP Finder/LocalIPFinderAbout';
 import { localIPFinderFAQs } from '../tools/network/Local IP Finder/localIPFinderFaqs';
+import ArrowSpeedCalculatorAbout from '../tools/physics/Arrow Speed Calculator/ArrowSpeedCalculatorAbout';
+import ArrowSpeedCalculator from '../tools/physics/Arrow Speed Calculator/ArrowSpeedCalculator';
+import { arrowSpeedCalculatorFAQs } from '../tools/physics/Arrow Speed Calculator/arrowSpeedCalculatorFaq';
+import ForceCalculator from '../tools/physics/Force Calculator/ForceCalculator';
+import ForceCalculatorAbout from '../tools/physics/Force Calculator/ForceCalculatorAbout';
+import { forceCalculatorFAQs } from '../tools/physics/Force Calculator/forceCalculatorFaqs';
+import AreaCalculator from '../tools/construction/Area Calculator/AreaCalculator';
+import AreaCalculatorAbout from '../tools/construction/Area Calculator/AreaCalculatorAbout';
+import { areaCalculatorFAQs } from '../tools/construction/Area Calculator/areaCalculatorFaqs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -40,6 +49,9 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "bmr-calculator-basal-metabolic-rate": BMRCalculator,
   "what-is-my-ip-address-checker": WhatIsMyIP,
   "local-ip-finder-private-ip-detector": LocalIPFinder,
+  "arrow-speed-calculator": ArrowSpeedCalculator,
+  "force-calculator": ForceCalculator,
+  "area-calculator": AreaCalculator,
 };
 
 // Function to get component by tool ID
@@ -64,6 +76,9 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "bmr-calculator-basal-metabolic-rate": BMRCalculatorAbout,
     "what-is-my-ip-address-checker": WhatIsMyIPAbout,
     "local-ip-finder-private-ip-detector": LocalIPFinderAbout,
+    "arrow-speed-calculator": ArrowSpeedCalculatorAbout,
+    "force-calculator": ForceCalculatorAbout,
+    "area-calculator": AreaCalculatorAbout,
     };
   return aboutComponents[toolId] || null;
 };
@@ -80,6 +95,9 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "bmr-calculator-basal-metabolic-rate": bmrCalculatorFAQs,
     "what-is-my-ip-address-checker": whatIsMyIPFAQs,
     "local-ip-finder-private-ip-detector": localIPFinderFAQs,
+    "arrow-speed-calculator": arrowSpeedCalculatorFAQs,
+    "force-calculator": forceCalculatorFAQs,
+    "area-calculator": areaCalculatorFAQs,
     };
   return faqData[toolId] || null;
 }; 
