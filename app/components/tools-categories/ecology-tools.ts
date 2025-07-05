@@ -9,7 +9,7 @@ export const ecologyTools: Tool[] = [
     icon: '📈',
     category: 'ecology',
     subcategory: 'population-ecology',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
