@@ -331,7 +331,7 @@ export default function ForceCalculator() {
             {/* Force Unit */}
             <div className="form-control">
               <label className="label">
-                <span className="label-text font-medium text-base-content">Force Unit</span>
+                <span className="label-text font-medium text-base-content mr-3">Force Unit</span>
               </label>
               <select
                 value={forceCalc.unit}
@@ -394,7 +394,7 @@ export default function ForceCalculator() {
                 {/* Gravity */}
                 <div className="form-control">
                   <label className="label">
-                    <span className="label-text font-medium text-base-content">Gravity (m/s²)</span>
+                    <span className="label-text font-medium text-base-content mr-3">Gravity (m/s²)</span>
                   </label>
                   <input
                     type="number"
