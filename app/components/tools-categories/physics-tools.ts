@@ -9,7 +9,7 @@ export const physicsTools: Tool[] = [
     icon: '🏹',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -321,7 +321,7 @@ export const physicsTools: Tool[] = [
     icon: '💪',
     category: 'physics',
     subcategory: 'dynamics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
