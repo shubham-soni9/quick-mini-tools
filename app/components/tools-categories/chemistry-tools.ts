@@ -390,7 +390,7 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {

@@ -9,7 +9,7 @@ export const biologyTools: Tool[] = [
     icon: "🔬",
     category: "biology",
     subcategory: "bio-laboratory",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {

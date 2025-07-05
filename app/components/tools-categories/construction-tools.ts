@@ -9,7 +9,7 @@ export const constructionTools: Tool[] = [
     icon: "📐",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {

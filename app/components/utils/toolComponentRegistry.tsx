@@ -46,6 +46,9 @@ import { phCalculatorFAQs } from '../tools/chemistry/PH Calculator/phCalculatorF
 import TextCaseConverter from '../tools/text-tools/Text Case Converter/TextCaseConverter';
 import TextCaseConverterAbout from '../tools/text-tools/Text Case Converter/TextCaseConverterAbout';
 import { textCaseConverterFAQs } from '../tools/text-tools/Text Case Converter/textCaseConverterFaq';
+import AnnealingTemperatureCalculator from '../tools/biology/Annealing Temperature Calculator/AnnealingTemperatureCalculator';
+import AnnealingTemperatureAbout from '../tools/biology/Annealing Temperature Calculator/AnnealingTemperatureAbout';
+import { annealingTemperatureFAQs } from '../tools/biology/Annealing Temperature Calculator/annealingTemperatureFaq';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -64,6 +67,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "population-growth-calculator": PopulationGrowthCalculator,
   "ph-calculator": PHCalculator,
   "text-case-converter": TextCaseConverter,
+  "annealing-temperature-calculator": AnnealingTemperatureCalculator,
 };
 
 // Function to get component by tool ID
@@ -94,6 +98,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "population-growth-calculator": PopulationGrowthAbout,
     "ph-calculator": PHCalculatorAbout,
     "text-case-converter": TextCaseConverterAbout,
+    "annealing-temperature-calculator": AnnealingTemperatureAbout,
     };
   return aboutComponents[toolId] || null;
 };
@@ -116,6 +121,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "population-growth-calculator": populationGrowthFAQs,
     "ph-calculator": phCalculatorFAQs,
     "text-case-converter": textCaseConverterFAQs,
+    "annealing-temperature-calculator": annealingTemperatureFAQs,
     };
   return faqData[toolId] || null;
 }; 
