@@ -19,7 +19,7 @@ export const financeTools: Tool[] = [
     icon: "🚗",
     category: "finance",
     subcategory: "loans-debt",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -29,7 +29,7 @@ export const financeTools: Tool[] = [
     icon: "🎓",
     category: "finance",
     subcategory: "loans-debt",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -39,7 +39,7 @@ export const financeTools: Tool[] = [
     icon: "📊",
     category: "finance",
     subcategory: "loans-debt",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -49,7 +49,7 @@ export const financeTools: Tool[] = [
     icon: "⚠️",
     category: "finance",
     subcategory: "loans-debt",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -59,7 +59,7 @@ export const financeTools: Tool[] = [
     icon: "⚖️",
     category: "finance",
     subcategory: "loans-debt",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -69,7 +69,7 @@ export const financeTools: Tool[] = [
     icon: "💳",
     category: "finance",
     subcategory: "loans-debt",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -79,7 +79,7 @@ export const financeTools: Tool[] = [
     icon: "🏢",
     category: "finance",
     subcategory: "loans-debt",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -89,7 +89,7 @@ export const financeTools: Tool[] = [
     icon: "📈",
     category: "finance",
     subcategory: "loans-debt",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -111,7 +111,7 @@ export const financeTools: Tool[] = [
     icon: "💰",
     category: "finance",
     subcategory: "mortgage-real-estate",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -121,7 +121,7 @@ export const financeTools: Tool[] = [
     icon: "🏘️",
     category: "finance",
     subcategory: "mortgage-real-estate",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -131,7 +131,7 @@ export const financeTools: Tool[] = [
     icon: "🔄",
     category: "finance",
     subcategory: "mortgage-real-estate",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -141,7 +141,7 @@ export const financeTools: Tool[] = [
     icon: "👴",
     category: "finance",
     subcategory: "mortgage-real-estate",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -151,7 +151,7 @@ export const financeTools: Tool[] = [
     icon: "🏛️",
     category: "finance",
     subcategory: "mortgage-real-estate",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -163,7 +163,7 @@ export const financeTools: Tool[] = [
     icon: "📈",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -173,17 +173,17 @@ export const financeTools: Tool[] = [
     icon: "📊",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
-  {
+  { 
     id: "fd-calculator-fixed-deposit-online",
     name: "FD Calculator (Fixed Deposit)",
     description: "Determine maturity amount and interest earned on fixed deposits with different tenures.",
     icon: "🏦",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -193,7 +193,7 @@ export const financeTools: Tool[] = [
     icon: "💰",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -203,7 +203,7 @@ export const financeTools: Tool[] = [
     icon: "🏛️",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {

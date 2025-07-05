@@ -64,6 +64,9 @@ import { jsonFormatterFAQs } from '../tools/development/Json Formatter/JsonForma
 import UrlEncoder from '../tools/development/URL Encoder/UrlEncoder';
 import UrlEncoderAbout from '../tools/development/URL Encoder/UrlEncoderAbout';
 import { urlEncoderFAQs } from '../tools/development/URL Encoder/urlEncoderFaqs';
+import AutoLoanCalculator from '../tools/finance/Auto Loan Calculator/AutoLoanCalculator';
+import AutoLoanCalculatorAbout from '../tools/finance/Auto Loan Calculator/AutoLoanCalculatorAbout';
+import { autoLoanCalculatorFAQs } from '../tools/finance/Auto Loan Calculator/autoLoanCalculatorFAQs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -88,6 +91,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "color-converter-hex-rgb-hsl-online": ColorConverterTool,
   "json-formatter-validator-online-tool": JsonFormatter,
   "url-encoder-decoder-online-tool": UrlEncoder,
+  "auto-loan-calculator-online": AutoLoanCalculator,
 };
 
 // Function to get component by tool ID
@@ -124,6 +128,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "color-converter-hex-rgb-hsl-online": ColorConverterAbout,
     "json-formatter-validator-online-tool": JsonFormatterAbout,
     "url-encoder-decoder-online-tool": UrlEncoderAbout,
+    "auto-loan-calculator-online": AutoLoanCalculatorAbout,
   };
   return aboutComponents[toolId] || null;
 };
@@ -152,6 +157,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "color-converter-hex-rgb-hsl-online": colorConverterFAQs,
     "json-formatter-validator-online-tool": jsonFormatterFAQs,
     "url-encoder-decoder-online-tool": urlEncoderFAQs,
+    "auto-loan-calculator-online": autoLoanCalculatorFAQs,
   };
   return faqData[toolId] || null;
 }; 
