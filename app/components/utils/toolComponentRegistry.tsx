@@ -76,6 +76,9 @@ import { debtSnowballCalculatorFAQs } from '../tools/finance/Debt Snowball Avala
 import PaydayLoanCalculator from '../tools/finance/Payday Loan Calculator/PaydayLoanCalculator';
 import PaydayLoanCalculatorAbout from '../tools/finance/Payday Loan Calculator/PaydayLoanCalculatorAbout';
 import { paydayLoanCalculatorFAQs } from '../tools/finance/Payday Loan Calculator/paydayLoanCalculatorFaqs';
+import LoanComparisonCalculator from '../tools/finance/Loan Comparison Calculator/LoanComparisonCalculator';
+import LoanComparisonCalculatorAbout from '../tools/finance/Loan Comparison Calculator/LoanComparisonCalculatorAbout';
+import { loanComparisonCalculatorFAQs } from '../tools/finance/Loan Comparison Calculator/LoanComparisonCalculatorFaq';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -104,6 +107,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "student-loan-calculator-online": StudentLoanCalculator,
   "debt-snowball-avalanche-calculator": DebtSnowballCalculator,
   "payday-loan-calculator-online": PaydayLoanCalculator,
+  "loan-comparison-calculator-online": LoanComparisonCalculator,
 };
 
 // Function to get component by tool ID
@@ -144,6 +148,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "student-loan-calculator-online": StudentLoanCalculatorAbout,
     "debt-snowball-avalanche-calculator": DebtSnowballCalculatorAbout,
     "payday-loan-calculator-online": PaydayLoanCalculatorAbout,
+    "loan-comparison-calculator-online": LoanComparisonCalculatorAbout,
   };
   return aboutComponents[toolId] || null;
 };
@@ -176,6 +181,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "student-loan-calculator-online": studentLoanCalculatorFAQs,
     "debt-snowball-avalanche-calculator": debtSnowballCalculatorFAQs,
     "payday-loan-calculator-online": paydayLoanCalculatorFAQs,
+    "loan-comparison-calculator-online": loanComparisonCalculatorFAQs,
   };
   return faqData[toolId] || null;
 }; 
