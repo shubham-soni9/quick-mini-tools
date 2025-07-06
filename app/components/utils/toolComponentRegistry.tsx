@@ -103,6 +103,9 @@ import { propertyTaxCalculatorFAQs } from '../tools/finance/Property Tax Calcula
 import InvestmentCalculator from '../tools/finance/Investment Calculator/InvestmentCalculator';
 import InvestmentCalculatorAbout from '../tools/finance/Investment Calculator/InvestmentCalculatorAbout';
 import { investmentCalculatorFAQs } from '../tools/finance/Investment Calculator/investmentCalculatorFAQs';
+import SIPCalculator from '../tools/finance/SIP Calculator/SIPCalculator';
+import SIPCalculatorAbout from '../tools/finance/SIP Calculator/SIPCalculatorAbout';
+import { sipCalculatorFAQs } from '../tools/finance/SIP Calculator/SIPCalculatorFaq';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -140,6 +143,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "reverse-mortgage-calculator": ReverseMortgageCalculator,
   "property-tax-calculator": PropertyTaxCalculator,
   "investment-calculator": InvestmentCalculator,
+  "sip-calculator": SIPCalculator,
 };
 
 // Function to get component by tool ID
@@ -189,6 +193,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "reverse-mortgage-calculator": ReverseMortgageCalculatorAbout,
     "property-tax-calculator": PropertyTaxCalculatorAbout,
     "investment-calculator": InvestmentCalculatorAbout,
+    "sip-calculator": SIPCalculatorAbout,
   };
   return aboutComponents[toolId] || null;
 };
@@ -230,6 +235,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "reverse-mortgage-calculator": reverseMortgageCalculatorFAQs,
     "property-tax-calculator": propertyTaxCalculatorFAQs,
     "investment-calculator": investmentCalculatorFAQs,
+    "sip-calculator": sipCalculatorFAQs,
   };
   return faqData[toolId] || null;
 }; 
