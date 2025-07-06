@@ -147,7 +147,7 @@ const WaistToHipRatioCalculator: React.FC = () => {
   };
 
   // Process WHR calculation
-  const calculateWHR = () => {
+  const processWHRCalculation = () => {
     if (whrDetails.waist > 0 && whrDetails.hip > 0) {
       const result = calculateWHRDetails();
       setWhrDetails(result);
@@ -452,7 +452,7 @@ const WaistToHipRatioCalculator: React.FC = () => {
           <div className="card bg-base-100">
             <div className="card-body">
               <button
-                onClick={calculateWHR}
+                onClick={processWHRCalculation}
                 className="btn btn-primary w-full btn-lg"
                 disabled={whrDetails.waist <= 0 || whrDetails.hip <= 0 || whrDetails.age <= 0}
               >
