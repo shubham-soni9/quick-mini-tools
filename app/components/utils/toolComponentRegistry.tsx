@@ -88,6 +88,9 @@ import { businessLoanCalculatorFAQs } from '../tools/finance/Business Loan Calcu
 import DebtToIncomeCalculator from '../tools/finance/Debt To Income Calculator/DebtToIncomeCalculator';
 import DebtToIncomeCalculatorAbout from '../tools/finance/Debt To Income Calculator/DebtToIncomeCalculatorAbout';
 import { debtToIncomeCalculatorFAQs } from '../tools/finance/Debt To Income Calculator/debtToIncomeCalculatorFAQs';
+import HomeAffordabilityCalculator from '../tools/finance/Home Affordability Calculator/HomeAffordabilityCalculator';
+import HomeAffordabilityCalculatorAbout from '../tools/finance/Home Affordability Calculator/HomeAffordabilityCalculatorAbout';
+import { homeAffordabilityCalculatorFAQs } from '../tools/finance/Home Affordability Calculator/HomeAffordabilityCalculatorFaq';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -120,6 +123,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "credit-card-payoff-calculator-online": CreditCardPayoffCalculator,
   "business-loan-calculator-online": BusinessLoanCalculator,
   "debt-to-income-calculator-online": DebtToIncomeCalculator,
+  "home-affordability-calculator": HomeAffordabilityCalculator,
 };
 
 // Function to get component by tool ID
@@ -164,6 +168,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "credit-card-payoff-calculator-online": CreditCardPayoffCalculatorAbout,
     "business-loan-calculator-online": BusinessLoanCalculatorAbout,
     "debt-to-income-calculator-online": DebtToIncomeCalculatorAbout,
+    "home-affordability-calculator": HomeAffordabilityCalculatorAbout,
   };
   return aboutComponents[toolId] || null;
 };
@@ -200,6 +205,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "credit-card-payoff-calculator-online": creditCardPayoffCalculatorFAQs,
     "business-loan-calculator-online": businessLoanCalculatorFAQs,
     "debt-to-income-calculator-online": debtToIncomeCalculatorFAQs,
+    "home-affordability-calculator": homeAffordabilityCalculatorFAQs,
   };
   return faqData[toolId] || null;
 }; 
