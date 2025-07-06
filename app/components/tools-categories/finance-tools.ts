@@ -187,7 +187,7 @@ export const financeTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "rd-calculator-recurring-deposit",
+    id: "rd-calculator",
     name: "RD Calculator (Recurring Deposit)",
     description: "Compute returns on monthly recurring deposits with compound interest calculation.",
     icon: "💰",
@@ -197,7 +197,7 @@ export const financeTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "ppf-calculator-public-provident-fund",
+    id: "ppf-calculator",
     name: "PPF Calculator (Public Provident Fund)",
     description: "Estimate maturity amount and tax-free returns of PPF investment over 15 years.",
     icon: "🏛️",
