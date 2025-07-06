@@ -177,7 +177,7 @@ export const financeTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   { 
-    id: "fd-calculator-fixed-deposit",
+    id: "fd-calculator",
     name: "FD Calculator (Fixed Deposit)",
     description: "Determine maturity amount and interest earned on fixed deposits with different tenures.",
     icon: "🏦",
