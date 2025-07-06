@@ -121,6 +121,9 @@ import { bodyFatPercentageCalculatorFAQs } from '../tools/Health/Body Fat Percen
 import IdealBodyWeightCalculator from '../tools/Health/Ideal Body Weight Calculator/IdealBodyWeightCalculator';
 import IdealBodyWeightCalculatorAbout from '../tools/Health/Ideal Body Weight Calculator/IdealBodyWeightCalculatorAbout';
 import { idealBodyWeightCalculatorFAQs } from '../tools/Health/Ideal Body Weight Calculator/idealBodyWeightCalculatorFAQs';
+import WaistToHipRatioCalculator from '../tools/Health/Waist To Hip Ration Calculator/WaistToHipRatioCalculator';
+import WaistToHipRatioCalculatorAbout from '../tools/Health/Waist To Hip Ration Calculator/WaistToHipRatioCalculatorAbout';
+import { waistToHipRatioCalculatorFAQs } from '../tools/Health/Waist To Hip Ration Calculator/waistToHipRatioCalculatorFaqs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -164,6 +167,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "ppf-calculator": PPFCalculator,
   "body-fat-percentage-calculator": BodyFatPercentageCalculator,
   "ideal-body-weight-calculator": IdealBodyWeightCalculator,
+  "waist-to-hip-ratio-calculator": WaistToHipRatioCalculator,
 };
 
 // Function to get component by tool ID
@@ -219,6 +223,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
   "ppf-calculator": PPFCalculatorAbout,
   "body-fat-percentage-calculator": BodyFatPercentageCalculatorAbout,
   "ideal-body-weight-calculator": IdealBodyWeightCalculatorAbout,
+  "waist-to-hip-ratio-calculator": WaistToHipRatioCalculatorAbout,
 };
   return aboutComponents[toolId] || null;
 };
@@ -266,6 +271,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
   "ppf-calculator": ppfCalculatorFAQs,
   "body-fat-percentage-calculator": bodyFatPercentageCalculatorFAQs,
   "ideal-body-weight-calculator": idealBodyWeightCalculatorFAQs,
+  "waist-to-hip-ratio-calculator": waistToHipRatioCalculatorFAQs,
 };
   return faqData[toolId] || null;
 }; 
