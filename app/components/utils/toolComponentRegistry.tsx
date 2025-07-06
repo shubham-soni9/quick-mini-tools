@@ -112,6 +112,9 @@ import { fdCalculatorFAQs } from '../tools/finance/FD Calculator/FDCalculatorFaq
 import RDCalculator from '../tools/finance/RD Calculator/RDCalculator';
 import RDCalculatorAbout from '../tools/finance/RD Calculator/RDCalculatorAbout';
 import { rdCalculatorFAQs } from '../tools/finance/RD Calculator/RDCalculatorFaqs';
+import PPFCalculator from '../tools/finance/PPF Calculator/PPFCalculator';
+import PPFCalculatorAbout from '../tools/finance/PPF Calculator/PPFCalculatorAbout';
+import { ppfCalculatorFAQs } from '../tools/finance/PPF Calculator/PPFCalculatorFaqs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -152,6 +155,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "sip-calculator": SIPCalculator,
   "fd-calculator": FDCalculator,
   "rd-calculator": RDCalculator,
+  "ppf-calculator": PPFCalculator,
 };
 
 // Function to get component by tool ID
@@ -204,6 +208,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "sip-calculator": SIPCalculatorAbout,
       "fd-calculator": FDCalculatorAbout,
   "rd-calculator": RDCalculatorAbout,
+  "ppf-calculator": PPFCalculatorAbout,
 };
   return aboutComponents[toolId] || null;
 };
@@ -248,6 +253,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "sip-calculator": sipCalculatorFAQs,
       "fd-calculator": fdCalculatorFAQs,
   "rd-calculator": rdCalculatorFAQs,
+  "ppf-calculator": ppfCalculatorFAQs,
 };
   return faqData[toolId] || null;
 }; 
