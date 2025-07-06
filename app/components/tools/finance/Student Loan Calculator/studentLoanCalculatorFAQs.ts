@@ -78,5 +78,169 @@ export const studentLoanCalculatorFAQs = [
   {
     question: "How do I plan for student loan repayment?",
     answer: "Plan by: understanding your total debt, calculating monthly payments, exploring repayment options, budgeting for payments, considering refinancing, and exploring forgiveness programs. Use calculators to model different scenarios."
+  },
+  {
+    question: "What is a grace period on student loans?",
+    answer: "A grace period is a set time after graduation, leaving school, or dropping below half-time enrollment when you are not required to make payments. Federal loans typically offer a 6-month grace period."
+  },
+  {
+    question: "Can I pay off my student loans early?",
+    answer: "Yes, you can pay off student loans early without prepayment penalties for federal loans and most private loans. Early repayment reduces total interest paid."
+  },
+  {
+    question: "How do I apply for a student loan?",
+    answer: "For federal loans, complete the FAFSA form. For private loans, apply directly with the lender, providing credit and income information."
+  },
+  {
+    question: "What is loan capitalization?",
+    answer: "Capitalization is when unpaid interest is added to the principal balance, increasing the total amount owed and future interest costs."
+  },
+  {
+    question: "What happens if I miss a student loan payment?",
+    answer: "Missing a payment can result in late fees, credit score damage, and eventual default. Contact your servicer immediately to discuss options."
+  },
+  {
+    question: "Are student loans dischargeable in bankruptcy?",
+    answer: "Student loans are rarely discharged in bankruptcy. You must prove undue hardship in court, which is difficult to demonstrate."
+  },
+  {
+    question: "What is loan rehabilitation?",
+    answer: "Loan rehabilitation is a process to bring a defaulted federal loan back into good standing by making a series of agreed-upon payments."
+  },
+  {
+    question: "How do I find my student loan servicer?",
+    answer: "For federal loans, log in to the Federal Student Aid website. For private loans, check your credit report or contact your lender."
+  },
+  {
+    question: "What is the difference between deferment and forbearance?",
+    answer: "Deferment may pause both payments and interest accrual (for subsidized loans), while forbearance pauses payments but interest continues to accrue on all loans."
+  },
+  {
+    question: "Can I consolidate private and federal student loans together?",
+    answer: "No, federal consolidation only applies to federal loans. Some private lenders offer refinancing that can combine both, but you lose federal protections."
+  },
+  {
+    question: "What is Public Service Loan Forgiveness (PSLF)?",
+    answer: "PSLF forgives the remaining balance on Direct Loans after 120 qualifying monthly payments under a qualifying repayment plan while working full-time for a qualifying employer."
+  },
+  {
+    question: "How do I qualify for Teacher Loan Forgiveness?",
+    answer: "Teach full-time for five consecutive years in a low-income school and meet other requirements to qualify for up to $17,500 in forgiveness."
+  },
+  {
+    question: "What is the difference between subsidized and unsubsidized federal loans?",
+    answer: "Subsidized loans do not accrue interest while in school or during deferment; unsubsidized loans accrue interest at all times."
+  },
+  {
+    question: "How do I avoid student loan scams?",
+    answer: "Be wary of companies promising instant forgiveness or charging fees for free services. Always work directly with your loan servicer or the Department of Education."
+  },
+  {
+    question: "What is the maximum amount I can borrow in student loans?",
+    answer: "Federal loan limits depend on your year in school and dependency status. Private loan limits depend on the cost of attendance and your creditworthiness."
+  },
+  {
+    question: "Can international students get student loans?",
+    answer: "International students are generally not eligible for federal loans but may qualify for private loans with a creditworthy U.S. cosigner."
+  },
+  {
+    question: "What is a Master Promissory Note (MPN)?",
+    answer: "An MPN is a legal document in which you promise to repay your federal student loans and any accrued interest and fees."
+  },
+  {
+    question: "How do I check my student loan balance?",
+    answer: "Log in to your loan servicer's website or the Federal Student Aid website for federal loans. For private loans, contact your lender."
+  },
+  {
+    question: "What is interest capitalization?",
+    answer: "Interest capitalization occurs when unpaid interest is added to the principal, increasing the total amount owed."
+  },
+  {
+    question: "How do I change my repayment plan?",
+    answer: "Contact your loan servicer to discuss and apply for a different repayment plan. Federal loans offer several options."
+  },
+  {
+    question: "What is a student loan servicer?",
+    answer: "A student loan servicer is a company that manages your loan payments, billing, and customer service on behalf of the lender."
+  },
+  {
+    question: "Can I get a student loan with bad credit?",
+    answer: "Federal loans do not require a credit check (except PLUS loans). Private loans require good credit or a cosigner."
+  },
+  {
+    question: "What is a cosigner release?",
+    answer: "Some private lenders allow cosigners to be released from the loan after a certain number of on-time payments and credit checks."
+  },
+  {
+    question: "How do I apply for deferment or forbearance?",
+    answer: "Contact your loan servicer and provide documentation of your eligibility for deferment or forbearance."
+  },
+  {
+    question: "What happens if I die or become disabled?",
+    answer: "Federal loans are discharged upon death or total and permanent disability. Private loan policies vary; check with your lender."
+  },
+  {
+    question: "Can I use student loans for living expenses?",
+    answer: "Yes, after tuition and fees are paid, remaining loan funds can be used for approved education-related living expenses."
+  },
+  {
+    question: "What is the difference between loan forgiveness and discharge?",
+    answer: "Forgiveness is for working in certain professions or making qualifying payments; discharge is for circumstances like death, disability, or school closure."
+  },
+  {
+    question: "How do I avoid defaulting on my student loans?",
+    answer: "Stay in contact with your servicer, make payments on time, and explore deferment, forbearance, or income-driven repayment if you have trouble paying."
+  },
+  {
+    question: "What is the difference between federal and private loan interest rates?",
+    answer: "Federal loan rates are set by Congress and are fixed. Private loan rates are set by lenders and may be fixed or variable, depending on your credit."
+  },
+  {
+    question: "How do I get my loans out of default?",
+    answer: "Options include loan rehabilitation, consolidation, or paying the balance in full. Contact your servicer for help."
+  },
+  {
+    question: "Can I transfer my student loans to another person?",
+    answer: "No, student loans cannot be transferred to another person. You are responsible for repayment."
+  },
+  {
+    question: "What is a PLUS loan?",
+    answer: "A PLUS loan is a federal loan for graduate students or parents of undergraduates to help pay for education expenses not covered by other aid."
+  },
+  {
+    question: "How do I know if my school is eligible for federal student aid?",
+    answer: "Check the Federal Student Aid website or ask your school's financial aid office."
+  },
+  {
+    question: "What is a loan servicer change?",
+    answer: "Sometimes your loan is transferred to a new servicer. You will be notified and must make payments to the new company."
+  },
+  {
+    question: "Can I get student loan forgiveness for working in healthcare?",
+    answer: "Some federal and state programs offer forgiveness for healthcare professionals working in underserved areas."
+  },
+  {
+    question: "What is the difference between consolidation and refinancing?",
+    answer: "Consolidation combines federal loans into one; refinancing replaces loans with a new private loan, possibly at a lower rate."
+  },
+  {
+    question: "How do I report a problem with my student loan servicer?",
+    answer: "Contact the Federal Student Aid Ombudsman Group or the Consumer Financial Protection Bureau for help."
+  },
+  {
+    question: "What is the cost of attendance (COA)?",
+    answer: "COA is the total estimated cost of attending a school, including tuition, fees, room, board, books, and supplies."
+  },
+  {
+    question: "How do I budget for student loan repayment?",
+    answer: "Calculate your monthly payment, track your expenses, and prioritize loan payments in your budget."
+  },
+  {
+    question: "What is the difference between a fixed and variable interest rate?",
+    answer: "A fixed rate stays the same for the life of the loan; a variable rate can change over time based on market conditions."
+  },
+  {
+    question: "How do I contact my loan servicer?",
+    answer: "Find contact information on your billing statement, the servicer's website, or the Federal Student Aid website."
   }
 ]; 
