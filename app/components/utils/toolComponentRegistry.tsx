@@ -82,6 +82,9 @@ import { loanComparisonCalculatorFAQs } from '../tools/finance/Loan Comparison C
 import CreditCardPayoffCalculator from '../tools/finance/Credit Card Payoff Calculator/CreditCardPayoffCalculator';
 import CreditCardPayoffCalculatorAbout from '../tools/finance/Credit Card Payoff Calculator/CreditCardPayoffCalculatorAbout';
 import { creditCardPayoffCalculatorFAQs } from '../tools/finance/Credit Card Payoff Calculator/CreditCardPayoffCalculatorFaqs';
+import BusinessLoanCalculator from '../tools/finance/Business Loan Calculator/BusinessLoanCalculator';
+import BusinessLoanCalculatorAbout from '../tools/finance/Business Loan Calculator/BusinessLoanCalculatorAbout';
+import { businessLoanCalculatorFAQs } from '../tools/finance/Business Loan Calculator/BusinessLoanCalculatorFaqs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -112,6 +115,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "payday-loan-calculator-online": PaydayLoanCalculator,
   "loan-comparison-calculator-online": LoanComparisonCalculator,
   "credit-card-payoff-calculator-online": CreditCardPayoffCalculator,
+  "business-loan-calculator-online": BusinessLoanCalculator,
 };
 
 // Function to get component by tool ID
@@ -154,6 +158,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "payday-loan-calculator-online": PaydayLoanCalculatorAbout,
     "loan-comparison-calculator-online": LoanComparisonCalculatorAbout,
     "credit-card-payoff-calculator-online": CreditCardPayoffCalculatorAbout,
+    "business-loan-calculator-online": BusinessLoanCalculatorAbout,
   };
   return aboutComponents[toolId] || null;
 };
@@ -188,6 +193,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "payday-loan-calculator-online": paydayLoanCalculatorFAQs,
     "loan-comparison-calculator-online": loanComparisonCalculatorFAQs,
     "credit-card-payoff-calculator-online": creditCardPayoffCalculatorFAQs,
+    "business-loan-calculator-online": businessLoanCalculatorFAQs,
   };
   return faqData[toolId] || null;
 }; 
