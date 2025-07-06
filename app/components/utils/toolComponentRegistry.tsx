@@ -91,6 +91,9 @@ import { debtToIncomeCalculatorFAQs } from '../tools/finance/Debt To Income Calc
 import HomeAffordabilityCalculator from '../tools/finance/Home Affordability Calculator/HomeAffordabilityCalculator';
 import HomeAffordabilityCalculatorAbout from '../tools/finance/Home Affordability Calculator/HomeAffordabilityCalculatorAbout';
 import { homeAffordabilityCalculatorFAQs } from '../tools/finance/Home Affordability Calculator/HomeAffordabilityCalculatorFaq';
+import RentVsBuyCalculator from '../tools/finance/Rent VS Buy Calculator/RentVsBuyCalculator';
+import RentVsBuyCalculatorAbout from '../tools/finance/Rent VS Buy Calculator/RentVsBuyCalculatorAbout';
+import { rentVsBuyCalculatorFAQs } from '../tools/finance/Rent VS Buy Calculator/RentVsBuyCalculatorFaq';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -124,6 +127,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "business-loan-calculator-online": BusinessLoanCalculator,
   "debt-to-income-calculator-online": DebtToIncomeCalculator,
   "home-affordability-calculator": HomeAffordabilityCalculator,
+  "rent-vs-buy-calculator-online": RentVsBuyCalculator,
 };
 
 // Function to get component by tool ID
@@ -169,6 +173,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "business-loan-calculator-online": BusinessLoanCalculatorAbout,
     "debt-to-income-calculator-online": DebtToIncomeCalculatorAbout,
     "home-affordability-calculator": HomeAffordabilityCalculatorAbout,
+    "rent-vs-buy-calculator-online": RentVsBuyCalculatorAbout,
   };
   return aboutComponents[toolId] || null;
 };
@@ -206,6 +211,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "business-loan-calculator-online": businessLoanCalculatorFAQs,
     "debt-to-income-calculator-online": debtToIncomeCalculatorFAQs,
     "home-affordability-calculator": homeAffordabilityCalculatorFAQs,
+    "rent-vs-buy-calculator-online": rentVsBuyCalculatorFAQs,
   };
   return faqData[toolId] || null;
 }; 
