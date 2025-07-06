@@ -706,48 +706,6 @@ const IdealBodyWeightCalculator: React.FC = () => {
           )}
         </div>
       </div>
-
-      {/* About Section */}
-      <div className="card bg-base-100 shadow-xs">
-        <div className="card-body">
-          <h3 className="card-title text-base">About Ideal Body Weight</h3>
-          <div className="space-y-3 text-sm">
-            <p className="text-base-content/80 leading-relaxed">
-              Ideal body weight (IBW) is an estimate of the optimal weight for a person based on their height, gender, and body frame size. 
-              It's used as a reference point for health assessments and weight management goals.
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <h4 className="font-medium mb-2">Calculation Methods:</h4>
-                <ul className="space-y-1 text-xs">
-                  <li>• <strong>Devine Formula:</strong> Most commonly used in medical settings</li>
-                  <li>• <strong>Robinson Formula:</strong> Modified version of Devine formula</li>
-                  <li>• <strong>Miller Formula:</strong> Alternative calculation method</li>
-                  <li>• <strong>Hamwi Formula:</strong> Another variation for ideal weight</li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-medium mb-2">Frame Size Considerations:</h4>
-                <ul className="space-y-1 text-xs">
-                  <li>• <strong>Small Frame:</strong> 10% reduction from base calculation</li>
-                  <li>• <strong>Medium Frame:</strong> Standard calculation (no adjustment)</li>
-                  <li>• <strong>Large Frame:</strong> 10% increase from base calculation</li>
-                  <li>• <strong>Range:</strong> ±10% from recommended weight</li>
-                </ul>
-              </div>
-            </div>
-            <div className="bg-base-200 p-3 rounded-lg">
-              <h4 className="font-medium mb-2">Important Notes:</h4>
-              <ul className="space-y-1 text-xs">
-                <li>• These calculations provide estimates and may not apply to all individuals</li>
-                <li>• Factors like muscle mass, age, and health conditions can affect ideal weight</li>
-                <li>• Consult healthcare professionals for personalized weight recommendations</li>
-                <li>• Focus on overall health and body composition rather than just weight</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   );
 };
