@@ -115,6 +115,9 @@ import { rdCalculatorFAQs } from '../tools/finance/RD Calculator/RDCalculatorFaq
 import PPFCalculator from '../tools/finance/PPF Calculator/PPFCalculator';
 import PPFCalculatorAbout from '../tools/finance/PPF Calculator/PPFCalculatorAbout';
 import { ppfCalculatorFAQs } from '../tools/finance/PPF Calculator/PPFCalculatorFaqs';
+import BodyFatPercentageCalculator from '../tools/Health/Body Fat Percentage Calculator/BodyFatPercentageCalculator';
+import BodyFatPercentageCalculatorAbout from '../tools/Health/Body Fat Percentage Calculator/BodyFatPercentageCalculatorAbout';
+import { bodyFatPercentageCalculatorFAQs } from '../tools/Health/Body Fat Percentage Calculator/bodyFatPercentageCalculatorFAQs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -156,6 +159,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "fd-calculator": FDCalculator,
   "rd-calculator": RDCalculator,
   "ppf-calculator": PPFCalculator,
+  "body-fat-percentage-calculator": BodyFatPercentageCalculator,
 };
 
 // Function to get component by tool ID
@@ -209,6 +213,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
       "fd-calculator": FDCalculatorAbout,
   "rd-calculator": RDCalculatorAbout,
   "ppf-calculator": PPFCalculatorAbout,
+  "body-fat-percentage-calculator": BodyFatPercentageCalculatorAbout,
 };
   return aboutComponents[toolId] || null;
 };
@@ -254,6 +259,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
       "fd-calculator": fdCalculatorFAQs,
   "rd-calculator": rdCalculatorFAQs,
   "ppf-calculator": ppfCalculatorFAQs,
+  "body-fat-percentage-calculator": bodyFatPercentageCalculatorFAQs,
 };
   return faqData[toolId] || null;
 }; 
