@@ -85,6 +85,9 @@ import { creditCardPayoffCalculatorFAQs } from '../tools/finance/Credit Card Pay
 import BusinessLoanCalculator from '../tools/finance/Business Loan Calculator/BusinessLoanCalculator';
 import BusinessLoanCalculatorAbout from '../tools/finance/Business Loan Calculator/BusinessLoanCalculatorAbout';
 import { businessLoanCalculatorFAQs } from '../tools/finance/Business Loan Calculator/BusinessLoanCalculatorFaqs';
+import DebtToIncomeCalculator from '../tools/finance/Debt To Income Calculator/DebtToIncomeCalculator';
+import DebtToIncomeCalculatorAbout from '../tools/finance/Debt To Income Calculator/DebtToIncomeCalculatorAbout';
+import { debtToIncomeCalculatorFAQs } from '../tools/finance/Debt To Income Calculator/debtToIncomeCalculatorFAQs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -116,6 +119,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "loan-comparison-calculator-online": LoanComparisonCalculator,
   "credit-card-payoff-calculator-online": CreditCardPayoffCalculator,
   "business-loan-calculator-online": BusinessLoanCalculator,
+  "debt-to-income-calculator-online": DebtToIncomeCalculator,
 };
 
 // Function to get component by tool ID
@@ -159,6 +163,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "loan-comparison-calculator-online": LoanComparisonCalculatorAbout,
     "credit-card-payoff-calculator-online": CreditCardPayoffCalculatorAbout,
     "business-loan-calculator-online": BusinessLoanCalculatorAbout,
+    "debt-to-income-calculator-online": DebtToIncomeCalculatorAbout,
   };
   return aboutComponents[toolId] || null;
 };
@@ -194,6 +199,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "loan-comparison-calculator-online": loanComparisonCalculatorFAQs,
     "credit-card-payoff-calculator-online": creditCardPayoffCalculatorFAQs,
     "business-loan-calculator-online": businessLoanCalculatorFAQs,
+    "debt-to-income-calculator-online": debtToIncomeCalculatorFAQs,
   };
   return faqData[toolId] || null;
 }; 

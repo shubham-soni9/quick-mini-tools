@@ -83,7 +83,7 @@ export const financeTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "debt-to-income-ratio-calculator",
+    id: "debt-to-income-calculator-online",
     name: "Debt-to-Income Ratio Calculator",
     description: "Assess your financial health based on monthly income and debt payments.",
     icon: "📈",
