@@ -94,6 +94,9 @@ import { homeAffordabilityCalculatorFAQs } from '../tools/finance/Home Affordabi
 import RentVsBuyCalculator from '../tools/finance/Rent VS Buy Calculator/RentVsBuyCalculator';
 import RentVsBuyCalculatorAbout from '../tools/finance/Rent VS Buy Calculator/RentVsBuyCalculatorAbout';
 import { rentVsBuyCalculatorFAQs } from '../tools/finance/Rent VS Buy Calculator/RentVsBuyCalculatorFaq';
+import ReverseMortgageCalculator from '../tools/finance/Reverse Mortgage Calculator/ReverseMortgageCalculator';
+import ReverseMortgageCalculatorAbout from '../tools/finance/Reverse Mortgage Calculator/ReverseMortgageCalculatorAbout';
+import { reverseMortgageCalculatorFAQs } from '../tools/finance/Reverse Mortgage Calculator/ReverseMortgageCalculatorFaqs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -128,6 +131,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "debt-to-income-calculator-online": DebtToIncomeCalculator,
   "home-affordability-calculator": HomeAffordabilityCalculator,
   "rent-vs-buy-calculator-online": RentVsBuyCalculator,
+  "reverse-mortgage-calculator": ReverseMortgageCalculator,
 };
 
 // Function to get component by tool ID
@@ -174,6 +178,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "debt-to-income-calculator-online": DebtToIncomeCalculatorAbout,
     "home-affordability-calculator": HomeAffordabilityCalculatorAbout,
     "rent-vs-buy-calculator-online": RentVsBuyCalculatorAbout,
+    "reverse-mortgage-calculator": ReverseMortgageCalculatorAbout,
   };
   return aboutComponents[toolId] || null;
 };
@@ -212,6 +217,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "debt-to-income-calculator-online": debtToIncomeCalculatorFAQs,
     "home-affordability-calculator": homeAffordabilityCalculatorFAQs,
     "rent-vs-buy-calculator-online": rentVsBuyCalculatorFAQs,
+    "reverse-mortgage-calculator": reverseMortgageCalculatorFAQs,
   };
   return faqData[toolId] || null;
 }; 
