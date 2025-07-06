@@ -301,7 +301,7 @@ export const converterTools: Tool[] = [
 
   // Converter Tools - Financial & Commercial Converters
   {
-    id: "currency-converter-online",
+    id: "currency-converter",
     name: "Currency Converter",
     description: "Convert between global currencies using real-time or sample exchange rates.",
     icon: "💱",

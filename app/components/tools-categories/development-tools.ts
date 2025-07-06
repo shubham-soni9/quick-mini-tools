@@ -2,7 +2,7 @@ import { Tool } from '@/app/components/constants';
 
 export const developmentTools: Tool[] = [
   {
-    id: "base64-encoder-decoder-online",
+    id: "base64-encoder-decoder",
     name: "Base64 Encoder/Decoder",
     description: "Encode and decode Base64 strings.",
     icon: "💻",
@@ -12,7 +12,7 @@ export const developmentTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "jwt-debugger-online",
+    id: "jwt-debugger",
     name: "JWT Debugger",
     description: "Inspect and debug JWT tokens.",
     icon: "💻",
@@ -22,7 +22,7 @@ export const developmentTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "text-diff-checker-online-tool",
+    id: "text-diff-checker",
     name: "Text Diff Checker",
     description: "Compare and find differences between two text files or strings with highlighted changes.",
     icon: "📝",
@@ -32,7 +32,7 @@ export const developmentTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "uuid-generator-online-tool",
+    id: "uuid-generator",
     name: "UUID Generator",
     description: "Generate unique identifiers (UUIDs) in various formats for database records and API endpoints.",
     icon: "🆔",
@@ -42,7 +42,7 @@ export const developmentTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "color-converter-hex-rgb-hsl-online",
+    id: "color-converter-hex-rgb-hsl",
     name: "Color Converter",
     description: "Convert colors between HEX, RGB, and HSL formats with real-time preview and color picker.",
     icon: "🎨",
@@ -52,7 +52,7 @@ export const developmentTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "json-formatter-validator-online-tool",
+    id: "json-formatter-validator",
     name: "JSON Formatter & Validator",
     description: "Format, validate, and beautify JSON data with syntax highlighting and error detection.",
     icon: "📋",
@@ -62,7 +62,7 @@ export const developmentTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "url-encoder-decoder-online-tool",
+    id: "url-encoder-decoder",
     name: "URL Encoder/Decoder",
     description: "Encode and decode URLs, handle special characters, and convert between URL-safe formats.",
     icon: "🔗",
@@ -72,7 +72,7 @@ export const developmentTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "hash-generator-md5-sha1-sha256-online",
+    id: "hash-generator-md5-sha1-sha256",
     name: "Hash Generator",
     description: "Generate cryptographic hashes (MD5, SHA-1, SHA-256, SHA-512) for data integrity and security.",
     icon: "🔐",

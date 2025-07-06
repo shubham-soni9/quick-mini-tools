@@ -24,7 +24,7 @@ export const networkTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "dns-lookup-tool-online",
+    id: "dns-lookup-tool",
     name: "DNS Lookup",
     description: "Query DNS records including A, AAAA, MX, CNAME, TXT, and NS records for any domain.",
     icon: "🔍",
@@ -106,7 +106,7 @@ export const networkTools: Tool[] = [
 
   // Network Tools - Connectivity
   {
-    id: "ping-simulator-online-tool",
+    id: "ping-simulator",
     name: "Ping Simulator",
     description: "Simulate network ping tests with response times and packet loss statistics.",
     icon: "📡",
@@ -136,7 +136,7 @@ export const networkTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "bandwidth-speed-test-online",
+    id: "bandwidth-speed-test",
     name: "Bandwidth Speed Test",
     description: "Measure your internet download and upload speeds with real-time performance metrics.",
     icon: "⚡",
@@ -166,7 +166,7 @@ export const networkTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "websocket-test-tool-online",
+    id: "websocket-test-tool",
     name: "WebSocket Test Tool",
     description: "Test WebSocket connections, measure latency, and verify real-time communication.",
     icon: "🔌",
@@ -196,7 +196,7 @@ export const networkTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "ipv6-support-checker-online",
+    id: "ipv6-support-checker",
     name: "IPv6 Support Checker",
     description: "Check if your network and browser support IPv6 addressing and connectivity.",
     icon: "🌐",
@@ -228,7 +228,7 @@ export const networkTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "http-header-viewer-online",
+    id: "http-header-viewer",
     name: "HTTP Header Viewer",
     description: "View and analyze HTTP request and response headers for debugging and optimization.",
     icon: "📋",
@@ -268,7 +268,7 @@ export const networkTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "http-status-code-tester-online",
+    id: "http-status-code-tester",
     name: "HTTP Status Code Tester",
     description: "Learn about HTTP status codes and test different response codes with explanations.",
     icon: "📊",
@@ -288,7 +288,7 @@ export const networkTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "ssl-certificate-checker-online",
+    id: "ssl-certificate-checker",
     name: "SSL Certificate Checker",
     description: "Verify SSL certificate validity, expiration dates, and security configuration for websites.",
     icon: "🔒",
@@ -390,7 +390,7 @@ export const networkTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "url-validator-online-tool",
+    id: "url-validator",
     name: "URL Validator",
     description: "Validate URL format, check accessibility, and verify URL structure and components.",
     icon: "🔗",

@@ -3,7 +3,7 @@ import { Tool } from '@/app/components/constants';
 export const financeTools: Tool[] = [
   // Finance Tools - Loans & Debt
   {
-    id: "personal-loan-calculator-online",
+    id: "personal-loan-calculator",
     name: "Personal Loan Calculator",
     description: "Estimate EMIs, total interest, and repayment schedule for personal loans with detailed breakdown.",
     icon: "💳",
@@ -13,7 +13,7 @@ export const financeTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "auto-loan-calculator-online",
+    id: "auto-loan-calculator",
     name: "Auto Loan Calculator",
     description: "Calculate monthly car loan payments, total interest, and complete amortization schedule.",
     icon: "🚗",
@@ -23,7 +23,7 @@ export const financeTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "student-loan-calculator-online",
+    id: "student-loan-calculator",
     name: "Student Loan Calculator",
     description: "Plan repayment strategies and explore refinancing options for education loans.",
     icon: "🎓",
@@ -43,7 +43,7 @@ export const financeTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "payday-loan-calculator-online",
+    id: "payday-loan-calculator",
     name: "Payday Loan Calculator",
     description: "Determine the true cost and repayment schedule for high-interest payday loans.",
     icon: "⚠️",
@@ -53,7 +53,7 @@ export const financeTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "loan-comparison-calculator-online",
+    id: "loan-comparison-calculator",
     name: "Loan Comparison Calculator",
     description: "Compare costs, interest rates, and terms between multiple loan options side by side.",
     icon: "⚖️",
@@ -63,7 +63,7 @@ export const financeTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "credit-card-payoff-calculator-online",
+    id: "credit-card-payoff-calculator",
     name: "Credit Card Payoff Calculator",
     description: "Calculate how long it will take to repay credit card debt and find optimal payment strategies.",
     icon: "💳",
@@ -73,7 +73,7 @@ export const financeTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "business-loan-calculator-online",
+    id: "business-loan-calculator",
     name: "Business Loan Calculator",
     description: "Compute repayment schedule and total interest for business loans and financing.",
     icon: "🏢",
@@ -83,7 +83,7 @@ export const financeTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "debt-to-income-calculator-online",
+    id: "debt-to-income-calculator",
     name: "Debt-to-Income Ratio Calculator",
     description: "Assess your financial health based on monthly income and debt payments.",
     icon: "📈",
@@ -95,7 +95,7 @@ export const financeTools: Tool[] = [
 
   // Finance Tools - Mortgage & Real Estate
   {
-    id: "mortgage-calculator-online",
+    id: "mortgage-calculator",
     name: "Mortgage Calculator",
     description: "Calculate monthly mortgage payments with principal, interest, taxes, and insurance (PITI).",
     icon: "🏠",
@@ -115,7 +115,7 @@ export const financeTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "rent-vs-buy-calculator-online",
+    id: "rent-vs-buy-calculator",
     name: "Rent vs. Buy Calculator",
     description: "Compare the long-term cost of renting vs. buying a home with detailed financial analysis.",
     icon: "🏘️",
@@ -125,7 +125,7 @@ export const financeTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "refinance-calculator-online",
+    id: "refinance-calculator",
     name: "Refinance Calculator",
     description: "Estimate your savings when refinancing a mortgage and calculate break-even point.",
     icon: "🔄",
@@ -145,7 +145,7 @@ export const financeTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "property-tax-calculator-online",
+    id: "property-tax-calculator",
     name: "Property Tax Calculator",
     description: "Estimate annual property tax based on home value and local tax rates.",
     icon: "🏛️",
@@ -157,7 +157,7 @@ export const financeTools: Tool[] = [
 
   // Finance Tools - Investments & Wealth
   {
-    id: "investment-calculator-online",
+    id: "investment-calculator",
     name: "Investment Calculator",
     description: "Project future investment value based on returns, time period, and compound interest.",
     icon: "📈",
@@ -167,7 +167,7 @@ export const financeTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "sip-calculator-systematic-investment-plan",
+    id: "sip-calculator",
     name: "SIP Calculator (Systematic Investment Plan)",
     description: "Calculate returns from periodic mutual fund investments with compound growth.",
     icon: "📊",
@@ -177,7 +177,7 @@ export const financeTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   { 
-    id: "fd-calculator-fixed-deposit-online",
+    id: "fd-calculator-fixed-deposit",
     name: "FD Calculator (Fixed Deposit)",
     description: "Determine maturity amount and interest earned on fixed deposits with different tenures.",
     icon: "🏦",
@@ -207,7 +207,7 @@ export const financeTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "mutual-fund-calculator-online",
+    id: "mutual-fund-calculator",
     name: "Mutual Fund Calculator",
     description: "Calculate fund value growth via lump sum or SIP investments with expense ratio.",
     icon: "📊",
@@ -227,7 +227,7 @@ export const financeTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "stock-return-calculator-online",
+    id: "stock-return-calculator",
     name: "Stock Return Calculator",
     description: "Calculate growth of stock investments based on past or expected returns.",
     icon: "📈",
@@ -319,10 +319,10 @@ export const financeTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "currency-converter-online",
+    id: "currency-converter",
     name: "Currency Converter",
     description: "Convert between global currencies using real-time or sample exchange rates.",
-    icon: "💱",
+    icon: "💱",   
     category: "finance",
     subcategory: "taxes-accounting",
     ready: false,
@@ -341,7 +341,7 @@ export const financeTools: Tool[] = [
 
   // Finance Tools - Retirement & Savings
   {
-    id: "retirement-calculator-online",
+    id: "retirement-calculator",
     name: "Retirement Calculator",
     description: "Plan your retirement savings and estimate required monthly contributions.",
     icon: "👴",
@@ -361,7 +361,7 @@ export const financeTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "pension-calculator-online",
+    id: "pension-calculator",
     name: "Pension Calculator",
     description: "Estimate pension benefits and retirement income from various pension plans.",
     icon: "🏛️",
@@ -371,7 +371,7 @@ export const financeTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "gratuity-calculator-online",
+    id: "gratuity-calculator",
     name: "Gratuity Calculator",
     description: "Calculate gratuity amount based on salary, years of service, and employment terms.",
     icon: "💰",
@@ -381,7 +381,7 @@ export const financeTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "depreciation-calculator-online",
+    id: "depreciation-calculator",
     name: "Depreciation Calculator",
     description: "Calculate asset depreciation using different methods for accounting and tax purposes.",
     icon: "📉",
