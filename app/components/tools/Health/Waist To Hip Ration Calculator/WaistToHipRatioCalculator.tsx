@@ -644,48 +644,6 @@ const WaistToHipRatioCalculator: React.FC = () => {
           )}
         </div>
       </div>
-
-      {/* About Section */}
-      <div className="card bg-base-100 shadow-xs">
-        <div className="card-body">
-          <h3 className="card-title text-base">About Waist-to-Hip Ratio</h3>
-          <div className="space-y-3 text-sm">
-            <p className="text-base-content/80 leading-relaxed">
-              Waist-to-Hip Ratio (WHR) measures the proportion of fat stored around your waist compared to your hips. 
-              It's a key indicator of body fat distribution and cardiovascular health risk.
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <h4 className="font-medium mb-2">Body Shape Types:</h4>
-                <ul className="space-y-1 text-xs">
-                  <li>• <strong>Apple Shape:</strong> Fat stored around waist (higher WHR)</li>
-                  <li>• <strong>Pear Shape:</strong> Fat stored around hips (lower WHR)</li>
-                  <li>• <strong>Health Risk:</strong> Apple shape associated with higher risk</li>
-                  <li>• <strong>Metabolic Health:</strong> WHR predicts metabolic syndrome</li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-medium mb-2">Measurement Guidelines:</h4>
-                <ul className="space-y-1 text-xs">
-                  <li>• <strong>Waist:</strong> Measure at narrowest point or navel level</li>
-                  <li>• <strong>Hip:</strong> Measure at widest point of buttocks</li>
-                  <li>• <strong>Healthy Limits:</strong> Men &lt; 0.9, Women &lt; 0.8</li>
-                  <li>• <strong>Accuracy:</strong> More reliable than BMI for health risk</li>
-                </ul>
-              </div>
-            </div>
-            <div className="bg-base-200 p-3 rounded-lg">
-              <h4 className="font-medium mb-2">Health Implications:</h4>
-              <ul className="space-y-1 text-xs">
-                <li>• Higher WHR linked to increased cardiovascular disease risk</li>
-                <li>• Associated with type 2 diabetes and metabolic syndrome</li>
-                <li>• Better predictor of health outcomes than total body weight</li>
-                <li>• Used in clinical settings for health risk assessment</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   );
 };
