@@ -79,6 +79,9 @@ import { paydayLoanCalculatorFAQs } from '../tools/finance/Payday Loan Calculato
 import LoanComparisonCalculator from '../tools/finance/Loan Comparison Calculator/LoanComparisonCalculator';
 import LoanComparisonCalculatorAbout from '../tools/finance/Loan Comparison Calculator/LoanComparisonCalculatorAbout';
 import { loanComparisonCalculatorFAQs } from '../tools/finance/Loan Comparison Calculator/LoanComparisonCalculatorFaq';
+import CreditCardPayoffCalculator from '../tools/finance/Credit Card Payoff Calculator/CreditCardPayoffCalculator';
+import CreditCardPayoffCalculatorAbout from '../tools/finance/Credit Card Payoff Calculator/CreditCardPayoffCalculatorAbout';
+import { creditCardPayoffCalculatorFAQs } from '../tools/finance/Credit Card Payoff Calculator/CreditCardPayoffCalculatorFaqs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -108,6 +111,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "debt-snowball-avalanche-calculator": DebtSnowballCalculator,
   "payday-loan-calculator-online": PaydayLoanCalculator,
   "loan-comparison-calculator-online": LoanComparisonCalculator,
+  "credit-card-payoff-calculator-online": CreditCardPayoffCalculator,
 };
 
 // Function to get component by tool ID
@@ -149,6 +153,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "debt-snowball-avalanche-calculator": DebtSnowballCalculatorAbout,
     "payday-loan-calculator-online": PaydayLoanCalculatorAbout,
     "loan-comparison-calculator-online": LoanComparisonCalculatorAbout,
+    "credit-card-payoff-calculator-online": CreditCardPayoffCalculatorAbout,
   };
   return aboutComponents[toolId] || null;
 };
@@ -182,6 +187,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "debt-snowball-avalanche-calculator": debtSnowballCalculatorFAQs,
     "payday-loan-calculator-online": paydayLoanCalculatorFAQs,
     "loan-comparison-calculator-online": loanComparisonCalculatorFAQs,
+    "credit-card-payoff-calculator-online": creditCardPayoffCalculatorFAQs,
   };
   return faqData[toolId] || null;
 }; 

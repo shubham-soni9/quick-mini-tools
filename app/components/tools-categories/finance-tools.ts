@@ -63,7 +63,7 @@ export const financeTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "credit-card-payoff-calculator",
+    id: "credit-card-payoff-calculator-online",
     name: "Credit Card Payoff Calculator",
     description: "Calculate how long it will take to repay credit card debt and find optimal payment strategies.",
     icon: "💳",
