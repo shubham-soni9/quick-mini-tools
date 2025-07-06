@@ -73,6 +73,9 @@ import { studentLoanCalculatorFAQs } from '../tools/finance/Student Loan Calcula
 import DebtSnowballCalculator from '../tools/finance/Debt Snowball Avalanche Calculator/DebtSnowballCalculator';
 import DebtSnowballCalculatorAbout from '../tools/finance/Debt Snowball Avalanche Calculator/DebtSnowballCalculatorAbout';
 import { debtSnowballCalculatorFAQs } from '../tools/finance/Debt Snowball Avalanche Calculator/debtSnowballCalculatorFaqs';
+import PaydayLoanCalculator from '../tools/finance/Payday Loan Calculator/PaydayLoanCalculator';
+import PaydayLoanCalculatorAbout from '../tools/finance/Payday Loan Calculator/PaydayLoanCalculatorAbout';
+import { paydayLoanCalculatorFAQs } from '../tools/finance/Payday Loan Calculator/paydayLoanCalculatorFaqs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -100,6 +103,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "auto-loan-calculator-online": AutoLoanCalculator,
   "student-loan-calculator-online": StudentLoanCalculator,
   "debt-snowball-avalanche-calculator": DebtSnowballCalculator,
+  "payday-loan-calculator-online": PaydayLoanCalculator,
 };
 
 // Function to get component by tool ID
@@ -139,6 +143,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "auto-loan-calculator-online": AutoLoanCalculatorAbout,
     "student-loan-calculator-online": StudentLoanCalculatorAbout,
     "debt-snowball-avalanche-calculator": DebtSnowballCalculatorAbout,
+    "payday-loan-calculator-online": PaydayLoanCalculatorAbout,
   };
   return aboutComponents[toolId] || null;
 };
@@ -170,6 +175,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "auto-loan-calculator-online": autoLoanCalculatorFAQs,
     "student-loan-calculator-online": studentLoanCalculatorFAQs,
     "debt-snowball-avalanche-calculator": debtSnowballCalculatorFAQs,
+    "payday-loan-calculator-online": paydayLoanCalculatorFAQs,
   };
   return faqData[toolId] || null;
 }; 

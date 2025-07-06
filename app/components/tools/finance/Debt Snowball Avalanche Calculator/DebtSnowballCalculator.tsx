@@ -398,7 +398,7 @@ Avalanche Method:
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       <div className="form-control">
                         <label className="label">
-                          <span className="label-text text-sm">Debt Name</span>
+                          <span className="label-text text-sm mr-2 ">Debt Name</span>
                         </label>
                         <input
                           type="text"
@@ -411,7 +411,7 @@ Avalanche Method:
 
                       <div className="form-control">
                         <label className="label">
-                          <span className="label-text text-sm">Type</span>
+                          <span className="label-text text-sm mr-2">Type</span>
                         </label>
                         <select
                           value={debt.type}
@@ -428,7 +428,7 @@ Avalanche Method:
 
                       <div className="form-control">
                         <label className="label">
-                          <span className="label-text text-sm">Balance</span>
+                          <span className="label-text text-sm mr-2">Balance</span>
                         </label>
                         <input
                           type="number"
@@ -443,7 +443,7 @@ Avalanche Method:
 
                       <div className="form-control">
                         <label className="label">
-                          <span className="label-text text-sm">Interest Rate (%)</span>
+                          <span className="label-text text-sm mr-2">Interest Rate (%)</span>
                         </label>
                         <input
                           type="number"
@@ -459,7 +459,7 @@ Avalanche Method:
 
                       <div className="form-control">
                         <label className="label">
-                          <span className="label-text text-sm">Minimum Payment</span>
+                          <span className="label-text text-sm mr-2">Minimum Payment</span>
                         </label>
                         <input
                           type="number"
