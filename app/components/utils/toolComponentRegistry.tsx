@@ -97,6 +97,9 @@ import { rentVsBuyCalculatorFAQs } from '../tools/finance/Rent VS Buy Calculator
 import ReverseMortgageCalculator from '../tools/finance/Reverse Mortgage Calculator/ReverseMortgageCalculator';
 import ReverseMortgageCalculatorAbout from '../tools/finance/Reverse Mortgage Calculator/ReverseMortgageCalculatorAbout';
 import { reverseMortgageCalculatorFAQs } from '../tools/finance/Reverse Mortgage Calculator/ReverseMortgageCalculatorFaqs';
+import PropertyTaxCalculator from '../tools/finance/Property Tax Calculator/PropertyTaxCalculator';
+import PropertyTaxCalculatorAbout from '../tools/finance/Property Tax Calculator/PropertyTaxCalculatorAbout';
+import { propertyTaxCalculatorFAQs } from '../tools/finance/Property Tax Calculator/PropertyTaxCalculatorFaqs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -132,6 +135,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "home-affordability-calculator": HomeAffordabilityCalculator,
   "rent-vs-buy-calculator": RentVsBuyCalculator,
   "reverse-mortgage-calculator": ReverseMortgageCalculator,
+  "property-tax-calculator": PropertyTaxCalculator,
 };
 
 // Function to get component by tool ID
@@ -179,6 +183,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "home-affordability-calculator": HomeAffordabilityCalculatorAbout,
     "rent-vs-buy-calculator": RentVsBuyCalculatorAbout,
     "reverse-mortgage-calculator": ReverseMortgageCalculatorAbout,
+    "property-tax-calculator": PropertyTaxCalculatorAbout,
   };
   return aboutComponents[toolId] || null;
 };
@@ -218,6 +223,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "home-affordability-calculator": homeAffordabilityCalculatorFAQs,
     "rent-vs-buy-calculator": rentVsBuyCalculatorFAQs,
     "reverse-mortgage-calculator": reverseMortgageCalculatorFAQs,
+    "property-tax-calculator": propertyTaxCalculatorFAQs,
   };
   return faqData[toolId] || null;
 }; 
