@@ -42,6 +42,15 @@ export default function MXRecordChecker() {
   const [history, setHistory] = useState<MXResult[]>([]);
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [customNameserver, setCustomNameserver] = useState<string>('');
+  const [autoLookup, setAutoLookup] = useState(false);
+
+  // Effect to handle auto-lookup when domain is set from quick examples
+  useEffect(() => {
+    if (autoLookup && domain.trim()) {
+      setAutoLookup(false);
+      performMXLookup();
+    }
+  }, [domain, autoLookup]);
 
   const validateDomain = (domain: string): boolean => {
     const domainRegex = /^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
@@ -261,7 +270,7 @@ export default function MXRecordChecker() {
                     key={exampleDomain}
                     onClick={() => {
                       setDomain(exampleDomain);
-                      performMXLookup();
+                      setAutoLookup(true);
                     }}
                     className="btn btn-outline btn-xs"
                   >
@@ -499,6 +508,7 @@ export default function MXRecordChecker() {
                     onClick={() => {
                       setDomain(result.domain);
                       setResults(result);
+                      setAutoLookup(true);
                     }}
                   >
                     <div>

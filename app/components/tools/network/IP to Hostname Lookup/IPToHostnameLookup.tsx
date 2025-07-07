@@ -43,6 +43,15 @@ export default function IPToHostnameLookup() {
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [customNameserver, setCustomNameserver] = useState<string>('');
   const [timeout, setTimeout] = useState<number>(5000);
+  const [autoLookup, setAutoLookup] = useState(false);
+
+  // Effect to handle auto-lookup when IP is set from quick examples
+  useEffect(() => {
+    if (autoLookup && ipAddress.trim()) {
+      setAutoLookup(false);
+      performIPToHostnameLookup();
+    }
+  }, [ipAddress, autoLookup]);
 
   const validateIP = (ip: string): IPInfo => {
     const ipv4Regex = /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
@@ -394,7 +403,7 @@ ${results.hostnames.map(record =>
                   key={ip}
                   onClick={() => {
                     setIpAddress(ip);
-                    performIPToHostnameLookup();
+                    setAutoLookup(true);
                   }}
                   className="px-3 py-1 text-sm bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-md hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
                 >

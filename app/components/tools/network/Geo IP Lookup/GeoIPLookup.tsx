@@ -45,6 +45,15 @@ export default function GeoIPLookup() {
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [includeSecurity, setIncludeSecurity] = useState<boolean>(true);
   const [includeISP, setIncludeISP] = useState<boolean>(true);
+  const [autoLookup, setAutoLookup] = useState(false);
+
+  // Effect to handle auto-lookup when IP is set from quick examples
+  useEffect(() => {
+    if (autoLookup && ipAddress.trim()) {
+      setAutoLookup(false);
+      performGeoIPLookup();
+    }
+  }, [ipAddress, autoLookup]);
 
   const validateIP = (ip: string): IPInfo => {
     const ipv4Regex = /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
@@ -198,7 +207,7 @@ export default function GeoIPLookup() {
           isp: 'Cisco Systems, Inc.',
           organization: 'OpenDNS',
           asn: 'AS36692',
-          asnName: 'OpenDNS, LLC',
+          asnName: 'Cisco Systems, Inc.',
           isProxy: false,
           isHosting: true,
           isMobile: false,
@@ -206,54 +215,35 @@ export default function GeoIPLookup() {
           timestamp: new Date().toISOString()
         };
       } else {
-        // Generate random but realistic mock data
-        const countries = [
-          { name: 'United States', code: 'US', regions: ['California', 'New York', 'Texas', 'Florida'] },
-          { name: 'United Kingdom', code: 'GB', regions: ['England', 'Scotland', 'Wales'] },
-          { name: 'Germany', code: 'DE', regions: ['Bavaria', 'Berlin', 'Hamburg'] },
-          { name: 'Japan', code: 'JP', regions: ['Tokyo', 'Osaka', 'Kyoto'] },
-          { name: 'Canada', code: 'CA', regions: ['Ontario', 'Quebec', 'British Columbia'] }
-        ];
+        // Generic mock data for other IPs
+        const octets = ipInfo.ip.split('.');
+        const lastOctet = parseInt(octets[3]);
         
-        const isps = [
-          'Comcast Corporation',
-          'Verizon Communications',
-          'AT&T Inc.',
-          'Charter Communications',
-          'Cox Communications'
-        ];
-
-        const randomCountry = countries[Math.floor(Math.random() * countries.length)];
-        const randomRegion = randomCountry.regions[Math.floor(Math.random() * randomCountry.regions.length)];
-        const randomISP = isps[Math.floor(Math.random() * isps.length)];
-
         mockResult = {
           ip: ipInfo.ip,
-          country: randomCountry.name,
-          countryCode: randomCountry.code,
-          region: randomRegion,
-          regionCode: randomRegion.substring(0, 2).toUpperCase(),
-          city: `City-${Math.floor(Math.random() * 1000)}`,
-          zipCode: `${Math.floor(Math.random() * 90000) + 10000}`,
-          latitude: (Math.random() * 180) - 90,
-          longitude: (Math.random() * 360) - 180,
-          timezone: 'UTC',
-          isp: randomISP,
-          organization: randomISP,
-          asn: `AS${Math.floor(Math.random() * 90000) + 10000}`,
-          asnName: randomISP,
-          isProxy: Math.random() > 0.8,
-          isHosting: Math.random() > 0.7,
-          isMobile: Math.random() > 0.6,
-          isTor: Math.random() > 0.95,
+          country: 'United States',
+          countryCode: 'US',
+          region: 'New York',
+          regionCode: 'NY',
+          city: 'New York',
+          zipCode: '10001',
+          latitude: 40.7128 + (lastOctet * 0.01),
+          longitude: -74.0060 + (lastOctet * 0.01),
+          timezone: 'America/New_York',
+          isp: 'Example ISP',
+          organization: 'Example Organization',
+          asn: 'AS12345',
+          asnName: 'Example ASN',
+          isProxy: lastOctet % 3 === 0,
+          isHosting: lastOctet % 2 === 0,
+          isMobile: lastOctet % 5 === 0,
+          isTor: lastOctet % 7 === 0,
           timestamp: new Date().toISOString()
         };
       }
 
       setResults(mockResult);
-      
-      // Add to history
-      setHistory(prev => [mockResult, ...prev.slice(0, 9)]); // Keep last 10 results
+      setHistory(prev => [mockResult, ...prev.slice(0, 9)]);
 
     } catch (err) {
       setError('Failed to perform GeoIP lookup. Please try again.');
@@ -266,14 +256,14 @@ export default function GeoIPLookup() {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(type);
-      window.setTimeout(() => setCopied(null), 2000);
+      setTimeout(() => setCopied(null), 1000);
     } catch (err) {
       console.error('Failed to copy to clipboard:', err);
     }
   };
 
   const getSecurityStatusColor = (isThreat: boolean): string => {
-    return isThreat ? 'text-red-600' : 'text-green-600';
+    return isThreat ? 'badge-error' : 'badge-success';
   };
 
   const getSecurityStatusIcon = (isThreat: boolean): string => {
@@ -282,16 +272,14 @@ export default function GeoIPLookup() {
 
   const generateSummary = (): string => {
     if (!results) return '';
-    
-    return `GeoIP Lookup Results for ${results.ip}
-Location: ${results.city}, ${results.region}, ${results.country} (${results.countryCode})
-Coordinates: ${results.latitude.toFixed(4)}, ${results.longitude.toFixed(4)}
-Timezone: ${results.timezone}
+    return `GeoIP Lookup for ${results.ip}
+Location: ${results.city}, ${results.region}, ${results.country}
+Coordinates: ${results.latitude}, ${results.longitude}
 ISP: ${results.isp}
 Organization: ${results.organization}
 ASN: ${results.asn} (${results.asnName})
-Security: ${results.isProxy ? 'Proxy detected' : 'No proxy'} | ${results.isHosting ? 'Hosting provider' : 'Not hosting'} | ${results.isMobile ? 'Mobile network' : 'Fixed line'} | ${results.isTor ? 'Tor exit node' : 'Not Tor'}
-Timestamp: ${new Date(results.timestamp).toLocaleString()}`;
+Timezone: ${results.timezone}
+Security: ${results.isProxy ? 'Proxy' : 'Clean'} | ${results.isHosting ? 'Hosting' : 'Residential'} | ${results.isMobile ? 'Mobile' : 'Fixed'} | ${results.isTor ? 'Tor' : 'Regular'}`;
   };
 
   const generateJSON = (): string => {
@@ -305,6 +293,8 @@ Timestamp: ${new Date(results.timestamp).toLocaleString()}`;
     }
   };
 
+  const tool = getToolById('geo-ip-lookup-location-finder');
+
   const quickIPs = [
     '8.8.8.8',      // Google DNS
     '1.1.1.1',      // Cloudflare DNS
@@ -315,387 +305,346 @@ Timestamp: ${new Date(results.timestamp).toLocaleString()}`;
   ];
 
   return (
-    <div className="space-y-6">
-      {/* Input Section */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-          GeoIP Lookup Tool
-        </h2>
-        
-        <div className="space-y-4">
-          <div>
-            <label htmlFor="ipAddress" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              IP Address
-            </label>
-            <div className="flex gap-2">
-              <input
-                type="text"
-                id="ipAddress"
-                value={ipAddress}
-                onChange={(e) => setIpAddress(e.target.value)}
-                onKeyPress={handleKeyPress}
-                placeholder="Enter IP address (e.g., 8.8.8.8)"
-                className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-              />
+    <div className="space-y-3 mx-auto">
+      <div className="flex flex-col lg:flex-row gap-2">
+        {/* Input Section */}
+        <div className="card bg-base-100 shadow-xs h-fit">
+          <div className="card-body space-y-4">
+            <div className="flex justify-between items-start gap-4">
+              <h2 className="card-title text-md md:text-xl font-bold text-base-content">
+                GeoIP Lookup
+              </h2>
               <button
-                onClick={performGeoIPLookup}
-                disabled={loading}
-                className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                onClick={() => copyToClipboard(generateSummary(), 'summary')}
+                className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
               >
-                {loading ? 'Looking up...' : 'Lookup'}
+                {copied === "summary" ? "Copied!" : "Copy Summary"}
               </button>
             </div>
-          </div>
-
-          {/* Quick IP Buttons */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Quick Lookups
-            </label>
-            <div className="flex flex-wrap gap-2">
-              {quickIPs.map((ip) => (
-                <button
-                  key={ip}
-                  onClick={() => {
-                    setIpAddress(ip);
-                    performGeoIPLookup();
-                  }}
-                  className="px-3 py-1 text-sm bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-md hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
-                >
-                  {ip}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Advanced Options */}
-          <div>
-            <button
-              onClick={() => setShowAdvanced(!showAdvanced)}
-              className="text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
-            >
-              {showAdvanced ? 'Hide' : 'Show'} Advanced Options
-            </button>
+            <p className="text-sm text-base-content/70">
+              Find geographic location and network information for any public IP address
+            </p>
             
+            {/* IP Address Input */}
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium text-base-content">IP Address</span>
+              </label>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={ipAddress}
+                  onChange={(e) => setIpAddress(e.target.value)}
+                  placeholder="8.8.8.8"
+                  className="input input-bordered flex-1"
+                  onKeyPress={handleKeyPress}
+                />
+                <button
+                  onClick={performGeoIPLookup}
+                  disabled={loading}
+                  className="btn btn-primary"
+                >
+                  {loading ? (
+                    <div className="loading loading-spinner loading-sm"></div>
+                  ) : (
+                    'Lookup'
+                  )}
+                </button>
+              </div>
+              <div className="mt-1 text-xs text-base-content/60">
+                Enter a public IPv4 or IPv6 address
+              </div>
+            </div>
+
+            {/* Quick Examples */}
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium text-base-content">Quick Examples</span>
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {quickIPs.map((ip) => (
+                  <button
+                    key={ip}
+                    onClick={() => {
+                      setIpAddress(ip);
+                      setAutoLookup(true);
+                    }}
+                    className="btn btn-outline btn-xs"
+                  >
+                    {ip}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Advanced Options */}
+            <div className="form-control">
+              <button
+                onClick={() => setShowAdvanced(!showAdvanced)}
+                className="btn btn-ghost btn-sm justify-start"
+              >
+                Advanced Options
+              </button>
+            </div>
+
             {showAdvanced && (
-              <div className="mt-3 space-y-3 p-4 bg-gray-50 dark:bg-gray-700 rounded-md">
-                <div className="flex items-center">
-                  <input
-                    type="checkbox"
-                    id="includeSecurity"
-                    checked={includeSecurity}
-                    onChange={(e) => setIncludeSecurity(e.target.checked)}
-                    className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
-                  />
-                  <label htmlFor="includeSecurity" className="ml-2 text-sm text-gray-700 dark:text-gray-300">
-                    Include security information (proxy, hosting, etc.)
+              <div className="space-y-4 p-4 bg-base-200/50 rounded-lg">
+                <div className="form-control">
+                  <label className="label cursor-pointer">
+                    <span className="label-text font-medium text-base-content">Include Security Info</span>
+                    <input
+                      type="checkbox"
+                      checked={includeSecurity}
+                      onChange={(e) => setIncludeSecurity(e.target.checked)}
+                      className="checkbox checkbox-sm"
+                    />
                   </label>
                 </div>
-                
-                <div className="flex items-center">
-                  <input
-                    type="checkbox"
-                    id="includeISP"
-                    checked={includeISP}
-                    onChange={(e) => setIncludeISP(e.target.checked)}
-                    className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
-                  />
-                  <label htmlFor="includeISP" className="ml-2 text-sm text-gray-700 dark:text-gray-300">
-                    Include ISP and organization details
+                <div className="form-control">
+                  <label className="label cursor-pointer">
+                    <span className="label-text font-medium text-base-content">Include ISP Details</span>
+                    <input
+                      type="checkbox"
+                      checked={includeISP}
+                      onChange={(e) => setIncludeISP(e.target.checked)}
+                      className="checkbox checkbox-sm"
+                    />
                   </label>
                 </div>
               </div>
             )}
           </div>
-
+        </div>
+        
+        {/* Results Section */}
+        <div className="space-y-3 flex-1">
           {error && (
-            <div className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md">
-              <p className="text-red-800 dark:text-red-200 text-sm">{error}</p>
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <div className="alert alert-error">
+                  <div className="text-error text-4xl">⚠️</div>
+                  <div>
+                    <h3 className="font-bold">Error</h3>
+                    <div className="text-sm">{error}</div>
+                  </div>
+                </div>
+              </div>
             </div>
+          )}
+
+          {results && (
+            <>
+              {/* Location Summary */}
+              <div className="card bg-base-100 shadow-xs">
+                <div className="card-body">
+                  <h3 className="card-title text-base">Location Information</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>Country:</span>
+                        <span className="font-mono">{results.country} ({results.countryCode})</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Region:</span>
+                        <span className="font-mono">{results.region} ({results.regionCode})</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>City:</span>
+                        <span className="font-mono">{results.city}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>ZIP Code:</span>
+                        <span className="font-mono">{results.zipCode}</span>
+                      </div>
+                    </div>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>Latitude:</span>
+                        <span className="font-mono">{results.latitude.toFixed(4)}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Longitude:</span>
+                        <span className="font-mono">{results.longitude.toFixed(4)}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Timezone:</span>
+                        <span className="font-mono">{results.timezone}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Timestamp:</span>
+                        <span className="font-mono text-xs">{new Date(results.timestamp).toLocaleString()}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Network Information */}
+              {includeISP && (
+                <div className="card bg-base-100 shadow-xs">
+                  <div className="card-body">
+                    <h3 className="card-title text-base">Network Information</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span>ISP:</span>
+                          <span className="font-mono">{results.isp}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Organization:</span>
+                          <span className="font-mono">{results.organization}</span>
+                        </div>
+                      </div>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span>ASN:</span>
+                          <span className="font-mono">{results.asn}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>ASN Name:</span>
+                          <span className="font-mono">{results.asnName}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Security Information */}
+              {includeSecurity && (
+                <div className="card bg-base-100 shadow-xs">
+                  <div className="card-body">
+                    <div className="flex justify-between items-center mb-4">
+                      <h3 className="card-title text-base">Security Information</h3>
+                      <button
+                        onClick={() => copyToClipboard(generateJSON(), 'json')}
+                        className="btn btn-outline btn-sm"
+                      >
+                        {copied === "json" ? "Copied!" : "Copy JSON"}
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                      <div className="text-center">
+                        <div className={`badge badge-lg ${getSecurityStatusColor(results.isProxy)}`}>
+                          {getSecurityStatusIcon(results.isProxy)} Proxy
+                        </div>
+                        <div className="text-xs mt-1">{results.isProxy ? 'Detected' : 'Clean'}</div>
+                      </div>
+                      <div className="text-center">
+                        <div className={`badge badge-lg ${getSecurityStatusColor(results.isHosting)}`}>
+                          {getSecurityStatusIcon(results.isHosting)} Hosting
+                        </div>
+                        <div className="text-xs mt-1">{results.isHosting ? 'Hosting' : 'Residential'}</div>
+                      </div>
+                      <div className="text-center">
+                        <div className={`badge badge-lg ${getSecurityStatusColor(results.isMobile)}`}>
+                          {getSecurityStatusIcon(results.isMobile)} Mobile
+                        </div>
+                        <div className="text-xs mt-1">{results.isMobile ? 'Mobile' : 'Fixed'}</div>
+                      </div>
+                      <div className="text-center">
+                        <div className={`badge badge-lg ${getSecurityStatusColor(results.isTor)}`}>
+                          {getSecurityStatusIcon(results.isTor)} Tor
+                        </div>
+                        <div className="text-xs mt-1">{results.isTor ? 'Tor Exit' : 'Regular'}</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Map Coordinates */}
+              <div className="card bg-base-100 shadow-xs">
+                <div className="card-body">
+                  <h3 className="card-title text-base">Map Coordinates</h3>
+                  <div className="bg-base-200 p-4 rounded-lg text-center">
+                    <div className="text-2xl mb-2">🗺️</div>
+                    <div className="font-mono text-sm">
+                      {results.latitude.toFixed(6)}, {results.longitude.toFixed(6)}
+                    </div>
+                    <div className="text-xs text-base-content/60 mt-1">
+                      Click to copy coordinates
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </>
           )}
         </div>
       </div>
 
-      {/* Results Section */}
-      {results && (
-        <div className="space-y-6">
-          {/* Summary Card */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                GeoIP Lookup Results
-              </h3>
-              <button
-                onClick={() => copyToClipboard(generateSummary(), 'summary')}
-                className="text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
-              >
-                {copied === 'summary' ? 'Copied!' : 'Copy Summary'}
-              </button>
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
-              <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
-                <div className="text-sm text-gray-600 dark:text-gray-400">IP Address</div>
-                <div className="text-lg font-semibold text-gray-900 dark:text-white">{results.ip}</div>
-              </div>
-              <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
-                <div className="text-sm text-gray-600 dark:text-gray-400">Location</div>
-                <div className="text-lg font-semibold text-gray-900 dark:text-white">
-                  {results.city}, {results.region}
-                </div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">{results.country}</div>
-              </div>
-              <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
-                <div className="text-sm text-gray-600 dark:text-gray-400">Coordinates</div>
-                <div className="text-lg font-semibold text-gray-900 dark:text-white">
-                  {results.latitude.toFixed(4)}, {results.longitude.toFixed(4)}
-                </div>
-              </div>
-              <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
-                <div className="text-sm text-gray-600 dark:text-gray-400">Timezone</div>
-                <div className="text-lg font-semibold text-gray-900 dark:text-white">{results.timezone}</div>
-              </div>
-            </div>
-            
-            <div className="text-sm text-gray-600 dark:text-gray-400">
-              Lookup performed at: {new Date(results.timestamp).toLocaleString()}
-            </div>
-          </div>
-
-          {/* Location Details */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-              Location Information
-            </h3>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="space-y-3">
-                <div className="flex justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                  <span className="text-gray-700 dark:text-gray-300">Country</span>
-                  <span className="font-medium text-gray-900 dark:text-white">
-                    {results.country} ({results.countryCode})
-                  </span>
-                </div>
-                
-                <div className="flex justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                  <span className="text-gray-700 dark:text-gray-300">Region/State</span>
-                  <span className="font-medium text-gray-900 dark:text-white">
-                    {results.region} ({results.regionCode})
-                  </span>
-                </div>
-                
-                <div className="flex justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                  <span className="text-gray-700 dark:text-gray-300">City</span>
-                  <span className="font-medium text-gray-900 dark:text-white">{results.city}</span>
-                </div>
-                
-                <div className="flex justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                  <span className="text-gray-700 dark:text-gray-300">ZIP Code</span>
-                  <span className="font-medium text-gray-900 dark:text-white">{results.zipCode}</span>
-                </div>
-              </div>
-              
-              <div className="space-y-3">
-                <div className="flex justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                  <span className="text-gray-700 dark:text-gray-300">Latitude</span>
-                  <span className="font-medium text-gray-900 dark:text-white">{results.latitude.toFixed(6)}</span>
-                </div>
-                
-                <div className="flex justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                  <span className="text-gray-700 dark:text-gray-300">Longitude</span>
-                  <span className="font-medium text-gray-900 dark:text-white">{results.longitude.toFixed(6)}</span>
-                </div>
-                
-                <div className="flex justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                  <span className="text-gray-700 dark:text-gray-300">Timezone</span>
-                  <span className="font-medium text-gray-900 dark:text-white">{results.timezone}</span>
-                </div>
-                
-                <div className="flex justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                  <span className="text-gray-700 dark:text-gray-300">Coordinates</span>
-                  <span className="font-medium text-gray-900 dark:text-white text-sm">
-                    {results.latitude.toFixed(4)}, {results.longitude.toFixed(4)}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Network Information */}
-          {includeISP && (
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-                Network Information
-              </h3>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-3">
-                  <div className="flex justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                    <span className="text-gray-700 dark:text-gray-300">ISP</span>
-                    <span className="font-medium text-gray-900 dark:text-white">{results.isp}</span>
-                  </div>
-                  
-                  <div className="flex justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                    <span className="text-gray-700 dark:text-gray-300">Organization</span>
-                    <span className="font-medium text-gray-900 dark:text-white">{results.organization}</span>
-                  </div>
-                </div>
-                
-                <div className="space-y-3">
-                  <div className="flex justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                    <span className="text-gray-700 dark:text-gray-300">ASN</span>
-                    <span className="font-medium text-gray-900 dark:text-white">{results.asn}</span>
-                  </div>
-                  
-                  <div className="flex justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                    <span className="text-gray-700 dark:text-gray-300">ASN Name</span>
-                    <span className="font-medium text-gray-900 dark:text-white">{results.asnName}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Security Information */}
-          {includeSecurity && (
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-                Security Analysis
-              </h3>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-3">
-                  <div className="flex justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                    <span className="text-gray-700 dark:text-gray-300">Proxy/VPN</span>
-                    <span className={`font-medium ${getSecurityStatusColor(results.isProxy)}`}>
-                      {getSecurityStatusIcon(results.isProxy)} {results.isProxy ? 'Detected' : 'Not detected'}
-                    </span>
-                  </div>
-                  
-                  <div className="flex justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                    <span className="text-gray-700 dark:text-gray-300">Hosting Provider</span>
-                    <span className={`font-medium ${getSecurityStatusColor(results.isHosting)}`}>
-                      {getSecurityStatusIcon(results.isHosting)} {results.isHosting ? 'Yes' : 'No'}
-                    </span>
-                  </div>
-                </div>
-                
-                <div className="space-y-3">
-                  <div className="flex justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                    <span className="text-gray-700 dark:text-gray-300">Mobile Network</span>
-                    <span className={`font-medium ${getSecurityStatusColor(results.isMobile)}`}>
-                      {getSecurityStatusIcon(results.isMobile)} {results.isMobile ? 'Yes' : 'No'}
-                    </span>
-                  </div>
-                  
-                  <div className="flex justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                    <span className="text-gray-700 dark:text-gray-300">Tor Exit Node</span>
-                    <span className={`font-medium ${getSecurityStatusColor(results.isTor)}`}>
-                      {getSecurityStatusIcon(results.isTor)} {results.isTor ? 'Yes' : 'No'}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* JSON Export */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                JSON Export
-              </h3>
-              <button
-                onClick={() => copyToClipboard(generateJSON(), 'json')}
-                className="text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
-              >
-                {copied === 'json' ? 'Copied!' : 'Copy JSON'}
-              </button>
-            </div>
-            
-            <pre className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg text-sm overflow-x-auto">
-              <code className="text-gray-800 dark:text-gray-200">
-                {generateJSON()}
-              </code>
-            </pre>
-          </div>
-        </div>
-      )}
-
       {/* History Section */}
       {history.length > 0 && (
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-            Recent Lookups
-          </h3>
-          
-          <div className="space-y-2">
-            {history.map((result, index) => (
-              <div
-                key={index}
-                onClick={() => {
-                  setIpAddress(result.ip);
-                  setResults(result);
-                }}
-                className="p-3 bg-gray-50 dark:bg-gray-700 rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors"
-              >
-                <div className="flex items-center justify-between">
+        <div className="card bg-base-100 shadow-xs">
+          <div className="card-body">
+            <h3 className="card-title text-base">Recent Lookups</h3>
+            <div className="space-y-2">
+              {history.map((result, index) => (
+                <div 
+                  key={index} 
+                  className="flex justify-between items-center p-2 bg-base-200 rounded cursor-pointer hover:bg-base-300"
+                  onClick={() => {
+                    setIpAddress(result.ip);
+                    setResults(result);
+                    setAutoLookup(true);
+                  }}
+                >
                   <div>
-                    <div className="font-medium text-gray-900 dark:text-white">{result.ip}</div>
-                    <div className="text-sm text-gray-600 dark:text-gray-400">
-                      {result.city}, {result.region}, {result.country}
+                    <div className="font-medium">{result.ip}</div>
+                    <div className="text-xs text-base-content/60">
+                      {result.city}, {result.country} • {new Date(result.timestamp).toLocaleString()}
                     </div>
                   </div>
-                  <div className="text-sm text-gray-500 dark:text-gray-400">
-                    {new Date(result.timestamp).toLocaleTimeString()}
+                  <div className="flex items-center gap-2">
+                    <span className="badge badge-xs badge-primary">
+                      {result.countryCode}
+                    </span>
+                    <span className={`badge badge-xs ${getSecurityStatusColor(result.isProxy)}`}>
+                      {result.isProxy ? 'Proxy' : 'Clean'}
+                    </span>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       )}
 
       {/* About Section */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-          About GeoIP Lookup
-        </h3>
-        
-        <div className="prose dark:prose-invert max-w-none">
-          <p className="text-gray-600 dark:text-gray-400 mb-4">
-            GeoIP lookup provides geographical location information for IP addresses, including country, city, 
-            coordinates, timezone, and network details. This information is useful for various applications 
-            including content localization, security analysis, and network diagnostics.
-          </p>
-          
-          <h4 className="text-md font-semibold text-gray-900 dark:text-white mb-2">How It Works:</h4>
-          <ul className="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-1 mb-4">
-            <li>Queries GeoIP databases with the provided IP address</li>
-            <li>Retrieves location data including country, region, and city</li>
-            <li>Obtains network information like ISP and ASN details</li>
-            <li>Analyzes security indicators such as proxy detection</li>
-          </ul>
-          
-          <h4 className="text-md font-semibold text-gray-900 dark:text-white mb-2">Common Uses:</h4>
-          <ul className="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-1 mb-4">
-            <li>Content localization and regional targeting</li>
-            <li>Fraud detection and security analysis</li>
-            <li>Network troubleshooting and diagnostics</li>
-            <li>Compliance and regulatory requirements</li>
-            <li>Analytics and user behavior analysis</li>
-          </ul>
-          
-          <h4 className="text-md font-semibold text-gray-900 dark:text-white mb-2">Important Notes:</h4>
-          <ul className="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-1">
-            <li>Private IP addresses cannot be geolocated</li>
-            <li>Accuracy varies by region and data source</li>
-            <li>VPN and proxy services may affect location accuracy</li>
-            <li>Mobile networks may show different locations than physical location</li>
-            <li>Some IP addresses may have limited or no location data</li>
-          </ul>
+      <div className="card bg-base-100 shadow-xs">
+        <div className="card-body">
+          <h3 className="card-title text-base">About GeoIP Lookup</h3>
+          <div className="space-y-3 text-sm">
+            <p className="text-base-content/80 leading-relaxed">
+              GeoIP lookup determines the geographic location and network information of an IP address. This tool provides detailed information including country, city, ISP, and security indicators for any public IP address.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <h4 className="font-medium mb-2">What You Can Find:</h4>
+                <ul className="space-y-1 text-xs">
+                  <li>• Geographic location (country, region, city)</li>
+                  <li>• Precise coordinates (latitude/longitude)</li>
+                  <li>• ISP and organization information</li>
+                  <li>• ASN (Autonomous System Number)</li>
+                  <li>• Security indicators (proxy, hosting, etc.)</li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-medium mb-2">Limitations:</h4>
+                <ul className="space-y-1 text-xs">
+                  <li>• Only works with public IP addresses</li>
+                  <li>• Private IPs cannot be geolocated</li>
+                  <li>• Accuracy varies by location and ISP</li>
+                  <li>• VPNs and proxies may show different locations</li>
+                  <li>• Mobile IPs may show carrier location</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+      
+      {/* FAQ Section */}
     </div>
   );
 }

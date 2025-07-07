@@ -30,6 +30,15 @@ export default function NSLookup() {
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState<null | 'summary' | 'details'>(null);
   const [history, setHistory] = useState<NSResult[]>([]);
+  const [autoLookup, setAutoLookup] = useState(false);
+
+  // Effect to handle auto-lookup when domain is set from quick examples
+  useEffect(() => {
+    if (autoLookup && domain.trim()) {
+      setAutoLookup(false);
+      performNSLookup();
+    }
+  }, [domain, autoLookup]);
 
   const validateDomain = (domain: string): boolean => {
     const domainRegex = /^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
@@ -198,7 +207,7 @@ export default function NSLookup() {
                     key={exampleDomain}
                     onClick={() => {
                       setDomain(exampleDomain);
-                      performNSLookup();
+                      setAutoLookup(true);
                     }}
                     className="btn btn-outline btn-xs"
                   >
@@ -360,6 +369,7 @@ export default function NSLookup() {
                     onClick={() => {
                       setDomain(result.domain);
                       setResults(result);
+                      setAutoLookup(true);
                     }}
                   >
                     <div>
