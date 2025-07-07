@@ -105,7 +105,7 @@ export const healthTools: Tool[] = [
 
   // Health Tools - Diet & Nutrition
   {
-    id: "macro-calculator-protein-carbs-fat",
+    id: "macro-calculator",
     name: "Macro Calculator",
     description: "Calculate daily protein, carbohydrate, and fat intake based on your fitness goals.",
     icon: "🥗",

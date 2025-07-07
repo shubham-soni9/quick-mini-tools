@@ -139,6 +139,9 @@ import { targetHeartRateCalculatorFAQs } from '../tools/Health/Target Heart Rate
 import MaxHeartRateCalculator from '../tools/Health/Max Heart Rate Calculator/MaxHeartRateCalculator';
 import MaxHeartRateCalculatorAbout from '../tools/Health/Max Heart Rate Calculator/MaxHeartRateCalculatorAbout';
 import { maxHeartRateCalculatorFAQs } from '../tools/Health/Max Heart Rate Calculator/maxHeartRateCalculatorFaqs';
+import MacroCalculator from '../tools/Health/Macro Calculator/MacroCalculator';
+import MacroCalculatorAbout from '../tools/Health/Macro Calculator/MacroCalculatorAbout';
+import { macroCalculatorFAQs } from '../tools/Health/Macro Calculator/MacroCalculatorFaqs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -188,6 +191,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "daily-calorie-needs-calculator": DailyCalorieNeedsCalculator,
   "target-heart-rate-calculator": TargetHeartRateCalculator,
   "max-heart-rate-calculator": MaxHeartRateCalculator,
+  "macro-calculator": MacroCalculator,
 };
 
 // Function to get component by tool ID
@@ -238,18 +242,19 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "property-tax-calculator": PropertyTaxCalculatorAbout,
     "investment-calculator": InvestmentCalculatorAbout,
     "sip-calculator": SIPCalculatorAbout,
-      "fd-calculator": FDCalculatorAbout,
-  "rd-calculator": RDCalculatorAbout,
-  "ppf-calculator": PPFCalculatorAbout,
-  "body-fat-percentage-calculator": BodyFatPercentageCalculatorAbout,
-  "ideal-body-weight-calculator": IdealBodyWeightCalculatorAbout,
-  "waist-to-hip-ratio-calculator": WaistToHipRatioCalculatorAbout,
-  "waist-to-height-ratio-calculator": WaistToHeightRatioCalculatorAbout,
-  "calories-burned-calculator": CalorieBurnedCalculatorAbout,
-  "daily-calorie-needs-calculator": DailyCalorieNeedsCalculatorAbout,
-  "target-heart-rate-calculator": TargetHeartRateCalculatorAbout,
-  "max-heart-rate-calculator": MaxHeartRateCalculatorAbout,
-};
+    "fd-calculator": FDCalculatorAbout,
+    "rd-calculator": RDCalculatorAbout,
+    "ppf-calculator": PPFCalculatorAbout,
+    "body-fat-percentage-calculator": BodyFatPercentageCalculatorAbout,
+    "ideal-body-weight-calculator": IdealBodyWeightCalculatorAbout,
+    "waist-to-hip-ratio-calculator": WaistToHipRatioCalculatorAbout,
+    "waist-to-height-ratio-calculator": WaistToHeightRatioCalculatorAbout,
+    "calories-burned-calculator": CalorieBurnedCalculatorAbout,
+    "daily-calorie-needs-calculator": DailyCalorieNeedsCalculatorAbout,
+    "target-heart-rate-calculator": TargetHeartRateCalculatorAbout,
+    "max-heart-rate-calculator": MaxHeartRateCalculatorAbout,
+    "macro-calculator": MacroCalculatorAbout,
+  };
   return aboutComponents[toolId] || null;
 };
 
@@ -291,17 +296,18 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "property-tax-calculator": propertyTaxCalculatorFAQs,
     "investment-calculator": investmentCalculatorFAQs,
     "sip-calculator": sipCalculatorFAQs,
-      "fd-calculator": fdCalculatorFAQs,
-  "rd-calculator": rdCalculatorFAQs,
-  "ppf-calculator": ppfCalculatorFAQs,
-  "body-fat-percentage-calculator": bodyFatPercentageCalculatorFAQs,
-  "ideal-body-weight-calculator": idealBodyWeightCalculatorFAQs,
-  "waist-to-hip-ratio-calculator": waistToHipRatioCalculatorFAQs,
-  "waist-to-height-ratio-calculator": waistToHeightRatioCalculatorFAQs,
-  "calories-burned-calculator": calorieBurnedCalculatorFAQs,
-  "daily-calorie-needs-calculator": dailyCalorieNeedsCalculatorFAQs,
-  "target-heart-rate-calculator": targetHeartRateCalculatorFAQs,
-  "max-heart-rate-calculator": maxHeartRateCalculatorFAQs,
-};
+    "fd-calculator": fdCalculatorFAQs,
+    "rd-calculator": rdCalculatorFAQs,
+    "ppf-calculator": ppfCalculatorFAQs,
+    "body-fat-percentage-calculator": bodyFatPercentageCalculatorFAQs,
+    "ideal-body-weight-calculator": idealBodyWeightCalculatorFAQs,
+    "waist-to-hip-ratio-calculator": waistToHipRatioCalculatorFAQs,
+    "waist-to-height-ratio-calculator": waistToHeightRatioCalculatorFAQs,
+    "calories-burned-calculator": calorieBurnedCalculatorFAQs,
+    "daily-calorie-needs-calculator": dailyCalorieNeedsCalculatorFAQs,
+    "target-heart-rate-calculator": targetHeartRateCalculatorFAQs,
+    "max-heart-rate-calculator": maxHeartRateCalculatorFAQs,
+    "macro-calculator": macroCalculatorFAQs,
+  };
   return faqData[toolId] || null;
 }; 
