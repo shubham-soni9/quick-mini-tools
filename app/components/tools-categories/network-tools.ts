@@ -44,8 +44,8 @@ export const networkTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "reverse-dns-lookup-ptr-records",
-    name: "Reverse DNS Lookup",
+    id: "reverse-dns-lookup",
+    name: "Reverse DNS Lookup", 
     description: "Convert IP addresses to hostnames using PTR records for reverse DNS resolution.",
     icon: "🔄",
     category: "network",

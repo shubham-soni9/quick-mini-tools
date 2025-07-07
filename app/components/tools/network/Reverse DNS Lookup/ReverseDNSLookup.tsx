@@ -36,6 +36,15 @@ export default function ReverseDNSLookup() {
   const [history, setHistory] = useState<ReverseDNSResult[]>([]);
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [customNameserver, setCustomNameserver] = useState<string>('');
+  const [autoLookup, setAutoLookup] = useState(false);
+
+  // Effect to handle auto-lookup when IP is set from quick examples
+  useEffect(() => {
+    if (autoLookup && ipAddress.trim()) {
+      setAutoLookup(false);
+      performReverseDNSLookup();
+    }
+  }, [ipAddress, autoLookup]);
 
   const validateIP = (ip: string): IPInfo => {
     const ipv4Regex = /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
@@ -247,7 +256,7 @@ export default function ReverseDNSLookup() {
                     key={ip}
                     onClick={() => {
                       setIpAddress(ip);
-                      performReverseDNSLookup();
+                      setAutoLookup(true);
                     }}
                     className="btn btn-outline btn-xs"
                   >
@@ -444,6 +453,7 @@ export default function ReverseDNSLookup() {
                   onClick={() => {
                     setIpAddress(result.ip);
                     setResults(result);
+                    setAutoLookup(true);
                   }}
                 >
                   <div>
