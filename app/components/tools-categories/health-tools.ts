@@ -161,7 +161,7 @@ export const healthTools: Tool[] = [
     icon: "🍎",
     category: "health",
     subcategory: "diet-nutrition",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -171,7 +171,7 @@ export const healthTools: Tool[] = [
     icon: "👁️",
     category: "health",
     subcategory: "diet-nutrition",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -203,7 +203,7 @@ export const healthTools: Tool[] = [
     icon: "😴",
     category: "health",
     subcategory: "mental-lifestyle",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -213,7 +213,7 @@ export const healthTools: Tool[] = [
     icon: "😰",
     category: "health",
     subcategory: "mental-lifestyle",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -223,7 +223,7 @@ export const healthTools: Tool[] = [
     icon: "☕",
     category: "health",
     subcategory: "mental-lifestyle",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -233,7 +233,7 @@ export const healthTools: Tool[] = [
     icon: "🚬",
     category: "health",
     subcategory: "mental-lifestyle",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -243,7 +243,7 @@ export const healthTools: Tool[] = [
     icon: "🍷",
     category: "health",
     subcategory: "mental-lifestyle",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -255,7 +255,7 @@ export const healthTools: Tool[] = [
     icon: "👶",
     category: "health",
     subcategory: "pregnancy-womens-health",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -265,7 +265,7 @@ export const healthTools: Tool[] = [
     icon: "📅",
     category: "health",
     subcategory: "pregnancy-womens-health",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -275,7 +275,7 @@ export const healthTools: Tool[] = [
     icon: "🌙",
     category: "health",
     subcategory: "pregnancy-womens-health",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -285,7 +285,7 @@ export const healthTools: Tool[] = [
     icon: "📊",
     category: "health",
     subcategory: "pregnancy-womens-health",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -295,7 +295,7 @@ export const healthTools: Tool[] = [
     icon: "📈",
     category: "health",
     subcategory: "pregnancy-womens-health",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -307,7 +307,7 @@ export const healthTools: Tool[] = [
     icon: "🩺",
     category: "health",
     subcategory: "medical-health-monitoring",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -317,7 +317,7 @@ export const healthTools: Tool[] = [
     icon: "🩸",
     category: "health",
     subcategory: "medical-health-monitoring",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   }
 ]; 

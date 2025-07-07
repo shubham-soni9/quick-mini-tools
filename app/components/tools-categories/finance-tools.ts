@@ -213,7 +213,7 @@ export const financeTools: Tool[] = [
     icon: "📊",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -223,7 +223,7 @@ export const financeTools: Tool[] = [
     icon: "⚖️",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -233,7 +233,7 @@ export const financeTools: Tool[] = [
     icon: "📈",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -243,7 +243,7 @@ export const financeTools: Tool[] = [
     icon: "📊",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -253,7 +253,7 @@ export const financeTools: Tool[] = [
     icon: "🔄",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -263,7 +263,7 @@ export const financeTools: Tool[] = [
     icon: "📊",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -283,7 +283,7 @@ export const financeTools: Tool[] = [
     icon: "💱",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -293,7 +293,7 @@ export const financeTools: Tool[] = [
     icon: "₿",
     category: "finance",
     subcategory: "investments-wealth",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -305,7 +305,7 @@ export const financeTools: Tool[] = [
     icon: "🧾",
     category: "finance",
     subcategory: "taxes-accounting",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -315,7 +315,7 @@ export const financeTools: Tool[] = [
     icon: "🧾",
     category: "finance",
     subcategory: "taxes-accounting",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -325,7 +325,7 @@ export const financeTools: Tool[] = [
     icon: "🏷️",
     category: "finance",
     subcategory: "taxes-accounting",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -335,7 +335,7 @@ export const financeTools: Tool[] = [
     icon: "💱",   
     category: "finance",
     subcategory: "taxes-accounting",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -345,7 +345,7 @@ export const financeTools: Tool[] = [
     icon: "📊",
     category: "finance",
     subcategory: "taxes-accounting",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -357,7 +357,7 @@ export const financeTools: Tool[] = [
     icon: "👴",
     category: "finance",
     subcategory: "retirement-savings",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -367,7 +367,7 @@ export const financeTools: Tool[] = [
     icon: "🆘",
     category: "finance",
     subcategory: "retirement-savings",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -377,7 +377,7 @@ export const financeTools: Tool[] = [
     icon: "🏛️",
     category: "finance",
     subcategory: "retirement-savings",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -387,7 +387,7 @@ export const financeTools: Tool[] = [
     icon: "💰",
     category: "finance",
     subcategory: "retirement-savings",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -397,7 +397,7 @@ export const financeTools: Tool[] = [
     icon: "📉",
     category: "finance",
     subcategory: "retirement-savings",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -409,7 +409,7 @@ export const financeTools: Tool[] = [
     icon: "💳",
     category: "finance",
     subcategory: "currency-crypto",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -419,7 +419,7 @@ export const financeTools: Tool[] = [
     icon: "🏛️",
     category: "finance",
     subcategory: "currency-crypto",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -429,7 +429,7 @@ export const financeTools: Tool[] = [
     icon: "📊",
     category: "finance",
     subcategory: "currency-crypto",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -439,7 +439,7 @@ export const financeTools: Tool[] = [
     icon: "🏦",
     category: "finance",
     subcategory: "currency-crypto",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -449,7 +449,7 @@ export const financeTools: Tool[] = [
     icon: "📊",
     category: "finance",
     subcategory: "currency-crypto",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   }
 ]; 

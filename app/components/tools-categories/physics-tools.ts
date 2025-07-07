@@ -19,7 +19,7 @@ export const physicsTools: Tool[] = [
     icon: '🎯',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -29,7 +29,7 @@ export const physicsTools: Tool[] = [
     icon: '🚗',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -39,7 +39,7 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -49,7 +49,7 @@ export const physicsTools: Tool[] = [
     icon: '📏',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -59,7 +59,7 @@ export const physicsTools: Tool[] = [
     icon: '⬇️',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -69,7 +69,7 @@ export const physicsTools: Tool[] = [
     icon: '💨',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -79,7 +79,7 @@ export const physicsTools: Tool[] = [
     icon: '🛑',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -89,7 +89,7 @@ export const physicsTools: Tool[] = [
     icon: '✈️',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -99,7 +99,7 @@ export const physicsTools: Tool[] = [
     icon: '🎯',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -109,7 +109,7 @@ export const physicsTools: Tool[] = [
     icon: '💥',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -119,7 +119,7 @@ export const physicsTools: Tool[] = [
     icon: '📐',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -129,7 +129,7 @@ export const physicsTools: Tool[] = [
     icon: '📈',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -139,7 +139,7 @@ export const physicsTools: Tool[] = [
     icon: '⬆️',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -149,7 +149,7 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -159,7 +159,7 @@ export const physicsTools: Tool[] = [
     icon: '🔫',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -169,7 +169,7 @@ export const physicsTools: Tool[] = [
     icon: '⚙️',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -179,7 +179,7 @@ export const physicsTools: Tool[] = [
     icon: '🎯',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -189,7 +189,7 @@ export const physicsTools: Tool[] = [
     icon: '📏',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -199,7 +199,7 @@ export const physicsTools: Tool[] = [
     icon: '🏁',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -209,7 +209,7 @@ export const physicsTools: Tool[] = [
     icon: '➡️',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -219,7 +219,7 @@ export const physicsTools: Tool[] = [
     icon: '🚗',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -229,7 +229,7 @@ export const physicsTools: Tool[] = [
     icon: '🛷️',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -239,7 +239,7 @@ export const physicsTools: Tool[] = [
     icon: '📊',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -249,7 +249,7 @@ export const physicsTools: Tool[] = [
     icon: '⬇️',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -259,7 +259,7 @@ export const physicsTools: Tool[] = [
     icon: '⏱️',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -269,7 +269,7 @@ export const physicsTools: Tool[] = [
     icon: '📈',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -279,7 +279,7 @@ export const physicsTools: Tool[] = [
     icon: '🏃',
     category: 'physics',
     subcategory: 'kinematics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -291,7 +291,7 @@ export const physicsTools: Tool[] = [
     icon: '📈',
     category: 'physics',
     subcategory: 'dynamics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -301,7 +301,7 @@ export const physicsTools: Tool[] = [
     icon: '🛣️',
     category: 'physics',
     subcategory: 'dynamics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -311,7 +311,7 @@ export const physicsTools: Tool[] = [
     icon: '💥',
     category: 'physics',
     subcategory: 'dynamics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -331,7 +331,7 @@ export const physicsTools: Tool[] = [
     icon: '🌍',
     category: 'physics',
     subcategory: 'dynamics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -341,7 +341,7 @@ export const physicsTools: Tool[] = [
     icon: '🔄',
     category: 'physics',
     subcategory: 'dynamics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -351,7 +351,7 @@ export const physicsTools: Tool[] = [
     icon: '⚖️',
     category: 'physics',
     subcategory: 'dynamics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -361,7 +361,7 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'dynamics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -371,7 +371,7 @@ export const physicsTools: Tool[] = [
     icon: '📐',
     category: 'physics',
     subcategory: 'dynamics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -381,7 +381,7 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'dynamics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -391,7 +391,7 @@ export const physicsTools: Tool[] = [
     icon: '🛑',
     category: 'physics',
     subcategory: 'dynamics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -401,7 +401,7 @@ export const physicsTools: Tool[] = [
     icon: '🪢',
     category: 'physics',
     subcategory: 'dynamics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -413,7 +413,7 @@ export const physicsTools: Tool[] = [
     icon: '🚗',
     category: 'physics',
     subcategory: 'statics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -423,7 +423,7 @@ export const physicsTools: Tool[] = [
     icon: '📊',
     category: 'physics',
     subcategory: 'statics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -433,7 +433,7 @@ export const physicsTools: Tool[] = [
     icon: '⚖️',
     category: 'physics',
     subcategory: 'statics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -443,7 +443,7 @@ export const physicsTools: Tool[] = [
     icon: '🪐',
     category: 'physics',
     subcategory: 'statics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -455,7 +455,7 @@ export const physicsTools: Tool[] = [
     icon: '🔫',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -465,7 +465,7 @@ export const physicsTools: Tool[] = [
     icon: '📡',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -475,7 +475,7 @@ export const physicsTools: Tool[] = [
     icon: '🔄',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -485,7 +485,7 @@ export const physicsTools: Tool[] = [
     icon: '💥',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -495,7 +495,7 @@ export const physicsTools: Tool[] = [
     icon: '🏃',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -505,7 +505,7 @@ export const physicsTools: Tool[] = [
     icon: '⬆️',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -515,7 +515,7 @@ export const physicsTools: Tool[] = [
     icon: '🏎️',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -525,7 +525,7 @@ export const physicsTools: Tool[] = [
     icon: '🔫',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -535,7 +535,7 @@ export const physicsTools: Tool[] = [
     icon: '📶',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -545,7 +545,7 @@ export const physicsTools: Tool[] = [
     icon: '💣',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -555,7 +555,7 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -565,7 +565,7 @@ export const physicsTools: Tool[] = [
     icon: '💪',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -575,7 +575,7 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'energy-work-power',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -587,7 +587,7 @@ export const physicsTools: Tool[] = [
     icon: '🔄',
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -597,7 +597,7 @@ export const physicsTools: Tool[] = [
     icon: '📐',
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -607,7 +607,7 @@ export const physicsTools: Tool[] = [
     icon: '🔄',
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -617,7 +617,7 @@ export const physicsTools: Tool[] = [
     icon: '⚙️',
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -627,7 +627,7 @@ export const physicsTools: Tool[] = [
     icon: '🔄',
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -637,7 +637,7 @@ export const physicsTools: Tool[] = [
     icon: '📊',
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -647,7 +647,7 @@ export const physicsTools: Tool[] = [
     icon: '⚙️',
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -657,7 +657,7 @@ export const physicsTools: Tool[] = [
     icon: '⏱️',
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -667,7 +667,7 @@ export const physicsTools: Tool[] = [
     icon: '🔄',
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -679,7 +679,7 @@ export const physicsTools: Tool[] = [
     icon: '🌊',
     category: 'physics',
     subcategory: 'wave-oscillation',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -689,7 +689,7 @@ export const physicsTools: Tool[] = [
     icon: '🚗',
     category: 'physics',
     subcategory: 'wave-oscillation',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -699,7 +699,7 @@ export const physicsTools: Tool[] = [
     icon: '🔄',
     category: 'physics',
     subcategory: 'wave-oscillation',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -709,7 +709,7 @@ export const physicsTools: Tool[] = [
     icon: '⏰',
     category: 'physics',
     subcategory: 'wave-oscillation',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -719,7 +719,7 @@ export const physicsTools: Tool[] = [
     icon: '🌊',
     category: 'physics',
     subcategory: 'wave-oscillation',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -729,7 +729,7 @@ export const physicsTools: Tool[] = [
     icon: '📏',
     category: 'physics',
     subcategory: 'wave-oscillation',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -741,7 +741,7 @@ export const physicsTools: Tool[] = [
     icon: '🌡️',
     category: 'physics',
     subcategory: 'thermodynamics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -751,7 +751,7 @@ export const physicsTools: Tool[] = [
     icon: '💨',
     category: 'physics',
     subcategory: 'thermodynamics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -761,7 +761,7 @@ export const physicsTools: Tool[] = [
     icon: '🔥',
     category: 'physics',
     subcategory: 'thermodynamics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -771,7 +771,7 @@ export const physicsTools: Tool[] = [
     icon: '📏',
     category: 'physics',
     subcategory: 'thermodynamics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -783,7 +783,7 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'electromagnetism',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -793,7 +793,7 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'electromagnetism',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -803,7 +803,7 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'electromagnetism',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -813,7 +813,7 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'electromagnetism',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -823,7 +823,7 @@ export const physicsTools: Tool[] = [
     icon: '🧲',
     category: 'physics',
     subcategory: 'electromagnetism',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -833,7 +833,7 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'electromagnetism',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -843,7 +843,7 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'electromagnetism',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -853,7 +853,7 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'electromagnetism',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -865,7 +865,7 @@ export const physicsTools: Tool[] = [
     icon: '🔍',
     category: 'physics',
     subcategory: 'optics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -875,7 +875,7 @@ export const physicsTools: Tool[] = [
     icon: '🔍',
     category: 'physics',
     subcategory: 'optics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -885,7 +885,7 @@ export const physicsTools: Tool[] = [
     icon: '💎',
     category: 'physics',
     subcategory: 'optics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -895,7 +895,7 @@ export const physicsTools: Tool[] = [
     icon: '🔍',
     category: 'physics',
     subcategory: 'optics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -907,7 +907,7 @@ export const physicsTools: Tool[] = [
     icon: '💧',
     category: 'physics',
     subcategory: 'fluid-mechanics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -917,7 +917,7 @@ export const physicsTools: Tool[] = [
     icon: '🏊',
     category: 'physics',
     subcategory: 'fluid-mechanics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -927,7 +927,7 @@ export const physicsTools: Tool[] = [
     icon: '⚖️',
     category: 'physics',
     subcategory: 'fluid-mechanics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -937,7 +937,7 @@ export const physicsTools: Tool[] = [
     icon: '💧',
     category: 'physics',
     subcategory: 'fluid-mechanics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -947,7 +947,7 @@ export const physicsTools: Tool[] = [
     icon: '🍯',
     category: 'physics',
     subcategory: 'fluid-mechanics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -959,7 +959,7 @@ export const physicsTools: Tool[] = [
     icon: '⚛️',
     category: 'physics',
     subcategory: 'modern-physics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -969,7 +969,7 @@ export const physicsTools: Tool[] = [
     icon: '⚛️',
     category: 'physics',
     subcategory: 'modern-physics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -979,7 +979,7 @@ export const physicsTools: Tool[] = [
     icon: '💡',
     category: 'physics',
     subcategory: 'modern-physics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -989,7 +989,7 @@ export const physicsTools: Tool[] = [
     icon: '⚛️',
     category: 'physics',
     subcategory: 'modern-physics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -999,7 +999,7 @@ export const physicsTools: Tool[] = [
     icon: '⏰',
     category: 'physics',
     subcategory: 'modern-physics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -1011,7 +1011,7 @@ export const physicsTools: Tool[] = [
     icon: '📊',
     category: 'physics',
     subcategory: 'other-physics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -1021,7 +1021,7 @@ export const physicsTools: Tool[] = [
     icon: '💥',
     category: 'physics',
     subcategory: 'other-physics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -1031,7 +1031,7 @@ export const physicsTools: Tool[] = [
     icon: '🚀',
     category: 'physics',
     subcategory: 'other-physics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -1041,7 +1041,7 @@ export const physicsTools: Tool[] = [
     icon: '⚡',
     category: 'physics',
     subcategory: 'other-physics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -1051,7 +1051,7 @@ export const physicsTools: Tool[] = [
     icon: '💧',
     category: 'physics',
     subcategory: 'other-physics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -1061,7 +1061,7 @@ export const physicsTools: Tool[] = [
     icon: '🚀',
     category: 'physics',
     subcategory: 'other-physics',
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   }
 ]; 

@@ -19,7 +19,7 @@ export const constructionTools: Tool[] = [
     icon: "⭕",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -29,7 +29,7 @@ export const constructionTools: Tool[] = [
     icon: "🥫",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -39,7 +39,7 @@ export const constructionTools: Tool[] = [
     icon: "🥚",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -49,7 +49,7 @@ export const constructionTools: Tool[] = [
     icon: "⬡",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -59,7 +59,7 @@ export const constructionTools: Tool[] = [
     icon: "⬢",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -69,7 +69,7 @@ export const constructionTools: Tool[] = [
     icon: "▱",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -79,7 +79,7 @@ export const constructionTools: Tool[] = [
     icon: "⬟",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -89,7 +89,7 @@ export const constructionTools: Tool[] = [
     icon: "▭",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -99,7 +99,7 @@ export const constructionTools: Tool[] = [
     icon: "◊",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -109,7 +109,7 @@ export const constructionTools: Tool[] = [
     icon: "⚽",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -119,7 +119,7 @@ export const constructionTools: Tool[] = [
     icon: "⬜",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -129,7 +129,7 @@ export const constructionTools: Tool[] = [
     icon: "⏢",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -139,7 +139,7 @@ export const constructionTools: Tool[] = [
     icon: "△",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -149,7 +149,7 @@ export const constructionTools: Tool[] = [
     icon: "📦",
     category: "construction",
     subcategory: "area-volume-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -161,7 +161,7 @@ export const constructionTools: Tool[] = [
     icon: "🏗️",
     category: "construction",
     subcategory: "concrete-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -171,7 +171,7 @@ export const constructionTools: Tool[] = [
     icon: "🧱",
     category: "construction",
     subcategory: "concrete-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -181,7 +181,7 @@ export const constructionTools: Tool[] = [
     icon: "🏛️",
     category: "construction",
     subcategory: "concrete-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -191,7 +191,7 @@ export const constructionTools: Tool[] = [
     icon: "🏠",
     category: "construction",
     subcategory: "concrete-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -201,7 +201,7 @@ export const constructionTools: Tool[] = [
     icon: "🌉",
     category: "construction",
     subcategory: "concrete-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -211,7 +211,7 @@ export const constructionTools: Tool[] = [
     icon: "🏢",
     category: "construction",
     subcategory: "concrete-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -221,7 +221,7 @@ export const constructionTools: Tool[] = [
     icon: "🪜",
     category: "construction",
     subcategory: "concrete-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -231,7 +231,7 @@ export const constructionTools: Tool[] = [
     icon: "🧱",
     category: "construction",
     subcategory: "concrete-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -241,7 +241,7 @@ export const constructionTools: Tool[] = [
     icon: "🚛",
     category: "construction",
     subcategory: "concrete-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -253,7 +253,7 @@ export const constructionTools: Tool[] = [
     icon: "🟫",
     category: "construction",
     subcategory: "flooring-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -263,7 +263,7 @@ export const constructionTools: Tool[] = [
     icon: "🧱",
     category: "construction",
     subcategory: "flooring-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -273,7 +273,7 @@ export const constructionTools: Tool[] = [
     icon: "🏠",
     category: "construction",
     subcategory: "flooring-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -283,7 +283,7 @@ export const constructionTools: Tool[] = [
     icon: "🪵",
     category: "construction",
     subcategory: "flooring-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -293,7 +293,7 @@ export const constructionTools: Tool[] = [
     icon: "📦",
     category: "construction",
     subcategory: "flooring-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -303,7 +303,7 @@ export const constructionTools: Tool[] = [
     icon: "🗿",
     category: "construction",
     subcategory: "flooring-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -313,7 +313,7 @@ export const constructionTools: Tool[] = [
     icon: "🎨",
     category: "construction",
     subcategory: "flooring-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -323,7 +323,7 @@ export const constructionTools: Tool[] = [
     icon: "🏺",
     category: "construction",
     subcategory: "flooring-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -333,7 +333,7 @@ export const constructionTools: Tool[] = [
     icon: "🪨",
     category: "construction",
     subcategory: "flooring-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -343,7 +343,7 @@ export const constructionTools: Tool[] = [
     icon: "🎯",
     category: "construction",
     subcategory: "flooring-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -355,7 +355,7 @@ export const constructionTools: Tool[] = [
     icon: "🏠",
     category: "construction",
     subcategory: "roofing-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -365,7 +365,7 @@ export const constructionTools: Tool[] = [
     icon: "🏭",
     category: "construction",
     subcategory: "roofing-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -375,7 +375,7 @@ export const constructionTools: Tool[] = [
     icon: "📐",
     category: "construction",
     subcategory: "roofing-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -385,7 +385,7 @@ export const constructionTools: Tool[] = [
     icon: "🏠",
     category: "construction",
     subcategory: "roofing-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -395,7 +395,7 @@ export const constructionTools: Tool[] = [
     icon: "🏠",
     category: "construction",
     subcategory: "roofing-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -405,7 +405,7 @@ export const constructionTools: Tool[] = [
     icon: "🪨",
     category: "construction",
     subcategory: "roofing-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -415,7 +415,7 @@ export const constructionTools: Tool[] = [
     icon: "🏺",
     category: "construction",
     subcategory: "roofing-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -427,7 +427,7 @@ export const constructionTools: Tool[] = [
     icon: "🏗️",
     category: "construction",
     subcategory: "structural-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -437,7 +437,7 @@ export const constructionTools: Tool[] = [
     icon: "🏛️",
     category: "construction",
     subcategory: "structural-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -447,7 +447,7 @@ export const constructionTools: Tool[] = [
     icon: "🏠",
     category: "construction",
     subcategory: "structural-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -457,7 +457,7 @@ export const constructionTools: Tool[] = [
     icon: "🪜",
     category: "construction",
     subcategory: "structural-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -467,7 +467,7 @@ export const constructionTools: Tool[] = [
     icon: "⚖️",
     category: "construction",
     subcategory: "structural-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -477,7 +477,7 @@ export const constructionTools: Tool[] = [
     icon: "🧱",
     category: "construction",
     subcategory: "structural-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -487,7 +487,7 @@ export const constructionTools: Tool[] = [
     icon: "🏭",
     category: "construction",
     subcategory: "structural-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -497,7 +497,7 @@ export const constructionTools: Tool[] = [
     icon: "🏗️",
     category: "construction",
     subcategory: "structural-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -507,7 +507,7 @@ export const constructionTools: Tool[] = [
     icon: "🧱",
     category: "construction",
     subcategory: "structural-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -519,7 +519,7 @@ export const constructionTools: Tool[] = [
     icon: "⚡",
     category: "construction",
     subcategory: "electrical-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -529,7 +529,7 @@ export const constructionTools: Tool[] = [
     icon: "🔌",
     category: "construction",
     subcategory: "electrical-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -539,7 +539,7 @@ export const constructionTools: Tool[] = [
     icon: "🔌",
     category: "construction",
     subcategory: "electrical-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -549,7 +549,7 @@ export const constructionTools: Tool[] = [
     icon: "⚡",
     category: "construction",
     subcategory: "electrical-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -559,7 +559,7 @@ export const constructionTools: Tool[] = [
     icon: "📉",
     category: "construction",
     subcategory: "electrical-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -571,7 +571,7 @@ export const constructionTools: Tool[] = [
     icon: "🚰",
     category: "construction",
     subcategory: "plumbing-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -581,7 +581,7 @@ export const constructionTools: Tool[] = [
     icon: "🔧",
     category: "construction",
     subcategory: "plumbing-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -591,7 +591,7 @@ export const constructionTools: Tool[] = [
     icon: "🚽",
     category: "construction",
     subcategory: "plumbing-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -601,7 +601,7 @@ export const constructionTools: Tool[] = [
     icon: "🏠",
     category: "construction",
     subcategory: "plumbing-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -611,7 +611,7 @@ export const constructionTools: Tool[] = [
     icon: "🔥",
     category: "construction",
     subcategory: "plumbing-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -621,7 +621,7 @@ export const constructionTools: Tool[] = [
     icon: "💧",
     category: "construction",
     subcategory: "plumbing-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -633,7 +633,7 @@ export const constructionTools: Tool[] = [
     icon: "❄️",
     category: "construction",
     subcategory: "hvac-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -643,7 +643,7 @@ export const constructionTools: Tool[] = [
     icon: "💨",
     category: "construction",
     subcategory: "hvac-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -653,7 +653,7 @@ export const constructionTools: Tool[] = [
     icon: "🔥",
     category: "construction",
     subcategory: "hvac-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -663,7 +663,7 @@ export const constructionTools: Tool[] = [
     icon: "🏠",
     category: "construction",
     subcategory: "hvac-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -673,7 +673,7 @@ export const constructionTools: Tool[] = [
     icon: "💨",
     category: "construction",
     subcategory: "hvac-calculators",
-    ready: false,
+      ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -685,7 +685,7 @@ export const constructionTools: Tool[] = [
     icon: "🏠",
     category: "construction",
     subcategory: "landscaping-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -695,7 +695,7 @@ export const constructionTools: Tool[] = [
     icon: "🛣️",
     category: "construction",
     subcategory: "landscaping-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -705,7 +705,7 @@ export const constructionTools: Tool[] = [
     icon: "🚧",
     category: "construction",
     subcategory: "landscaping-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -715,7 +715,7 @@ export const constructionTools: Tool[] = [
     icon: "🌱",
     category: "construction",
     subcategory: "landscaping-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -725,7 +725,7 @@ export const constructionTools: Tool[] = [
     icon: "🏠",
     category: "construction",
     subcategory: "landscaping-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -735,7 +735,7 @@ export const constructionTools: Tool[] = [
     icon: "🛣️",
     category: "construction",
     subcategory: "landscaping-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -745,7 +745,7 @@ export const constructionTools: Tool[] = [
     icon: "🏊",
     category: "construction",
     subcategory: "landscaping-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -755,7 +755,7 @@ export const constructionTools: Tool[] = [
     icon: "💧",
     category: "construction",
     subcategory: "landscaping-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -765,7 +765,7 @@ export const constructionTools: Tool[] = [
     icon: "🚶",
     category: "construction",
     subcategory: "landscaping-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -777,7 +777,7 @@ export const constructionTools: Tool[] = [
     icon: "💰",
     category: "construction",
     subcategory: "cost-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -787,7 +787,7 @@ export const constructionTools: Tool[] = [
     icon: "👷",
     category: "construction",
     subcategory: "cost-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -797,7 +797,7 @@ export const constructionTools: Tool[] = [
     icon: "🧱",
     category: "construction",
     subcategory: "cost-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -807,7 +807,7 @@ export const constructionTools: Tool[] = [
     icon: "📊",
     category: "construction",
     subcategory: "cost-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -817,7 +817,7 @@ export const constructionTools: Tool[] = [
     icon: "📐",
     category: "construction",
     subcategory: "cost-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -829,7 +829,7 @@ export const constructionTools: Tool[] = [
     icon: "📐",
     category: "construction",
     subcategory: "other-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -839,7 +839,7 @@ export const constructionTools: Tool[] = [
     icon: "📈",
     category: "construction",
     subcategory: "other-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -849,7 +849,7 @@ export const constructionTools: Tool[] = [
     icon: "🧱",
     category: "construction",
     subcategory: "other-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -859,7 +859,7 @@ export const constructionTools: Tool[] = [
     icon: "🎨",
     category: "construction",
     subcategory: "other-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -869,7 +869,7 @@ export const constructionTools: Tool[] = [
     icon: "🏠",
     category: "construction",
     subcategory: "other-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -879,7 +879,7 @@ export const constructionTools: Tool[] = [
     icon: "🪜",
     category: "construction",
     subcategory: "other-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -889,7 +889,7 @@ export const constructionTools: Tool[] = [
     icon: "🪟",
     category: "construction",
     subcategory: "other-calculators",
-    ready: false,
+    ready: true,
     updatedAt: new Date("2025-04-07")
   }
 ]; 
