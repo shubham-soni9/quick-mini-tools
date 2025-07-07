@@ -151,6 +151,9 @@ import { breastFeedingCalorieCalculatorFAQs } from '../tools/Health/Breast Feedi
 import SugerIntakeCalculator from '../tools/Health/Suger Intake Calculator/SugerIntakeCalculator';
 import SugerIntakeCalculatorAbout from '../tools/Health/Suger Intake Calculator/SugerIntakeCalculatorAbout';
 import { sugerIntakeCalculatorFAQs } from '../tools/Health/Suger Intake Calculator/sugerIntakeCalculatorFaqs';
+import PregnancyCalorieCalculator from '../tools/Health/Pregnancy Calorie Calculator/PregnancyCalorieCalculator';
+import PregnancyCalorieCalculatorAbout from '../tools/Health/Pregnancy Calorie Calculator/PregnancyCalorieCalculatorAbout';
+import { pregnancyCalorieCalculatorFAQs } from '../tools/Health/Pregnancy Calorie Calculator/pregnancyCalorieCalculatorFaqs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -204,6 +207,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "keto-macro-calculator": KetoMacroCalculator,
   "breastfeeding-calorie-calculator": BreastFeedingCalorieCalculator,
   "sugar-intake-calculator": SugerIntakeCalculator,
+  "pregnancy-calorie-calculator": PregnancyCalorieCalculator,
 };
 
 // Function to get component by tool ID
@@ -269,6 +273,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "keto-macro-calculator": KetoMacroCalculatorAbout,
     "breastfeeding-calorie-calculator": BreastFeedingCalorieCalculatorAbout,
     "sugar-intake-calculator": SugerIntakeCalculatorAbout,
+    "pregnancy-calorie-calculator": PregnancyCalorieCalculatorAbout,
   };
   return aboutComponents[toolId] || null;
 };
@@ -326,6 +331,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "keto-macro-calculator": ketoMacroCalculatorFAQs,
     "breastfeeding-calorie-calculator": breastFeedingCalorieCalculatorFAQs,
     "sugar-intake-calculator": sugerIntakeCalculatorFAQs,
+    "pregnancy-calorie-calculator": pregnancyCalorieCalculatorFAQs,
   };
   return faqData[toolId] || null;
 }; 
