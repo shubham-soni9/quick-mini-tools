@@ -321,13 +321,6 @@ This plan outlines the completion of About files and FAQ files for all network c
   - `DataStorageCalculatorAbout.tsx` ✅
   - `dataStorageCalculatorFAQs.ts` ❌
 
-#### 44. NPV Calculator ⚠️ (Partially Complete)
-- **Status**: Component implemented, missing About and FAQ
-- **Files**:
-  - `NPVCalculator.tsx` ✅
-  - `NPVCalculatorAbout.tsx` ❌
-  - `npvCalculatorFAQs.ts` ❌
-
 #### 45. Grams To Moles Calculator ⚠️ (Partially Complete)
 - **Status**: Component implemented, missing About and FAQ
 - **Files**:
