@@ -274,7 +274,7 @@ ${openPorts.map(p => `${p.port}/tcp\t${p.service}\t${p.description}`).join('\n')
         {/* Input Section - Left Side */}
         <div className="card bg-base-100 shadow-xs h-fit">
           <div className="card-body space-y-4">
-            {/* Target Input */}
+          {/* Target Input */}
             <div className="form-control">
               <label className="label">
                 <span className="label-text font-medium text-base-content">Target IP/Domain</span>
@@ -362,7 +362,7 @@ ${openPorts.map(p => `${p.port}/tcp\t${p.service}\t${p.description}`).join('\n')
                 ))}
               </div>
             </div>
-
+            
             {/* Action buttons */}
             <div className="flex justify-end gap-2">
               <button
@@ -400,7 +400,7 @@ ${openPorts.map(p => `${p.port}/tcp\t${p.service}\t${p.description}`).join('\n')
                 </svg>
                 Advanced Options
               </button>
-            </div>
+          </div>
 
             {showAdvanced && (
               <div className="space-y-4 p-4 bg-base-200/50 rounded-lg">
@@ -408,110 +408,110 @@ ${openPorts.map(p => `${p.port}/tcp\t${p.service}\t${p.description}`).join('\n')
                   <div className="form-control">
                     <label className="label">
                       <span className="label-text font-medium text-base-content">Start Port</span>
-                    </label>
-                    <input
-                      type="number"
-                      value={config.startPort}
-                      onChange={(e) => setConfig(prev => ({ ...prev, startPort: parseInt(e.target.value) || 1 }))}
+              </label>
+              <input
+                type="number"
+                value={config.startPort}
+                onChange={(e) => setConfig(prev => ({ ...prev, startPort: parseInt(e.target.value) || 1 }))}
                       className="input input-bordered w-full"
-                      min="1"
-                      max="65535"
-                    />
-                  </div>
-                  
+                min="1"
+                max="65535"
+              />
+            </div>
+            
                   <div className="form-control">
                     <label className="label">
                       <span className="label-text font-medium text-base-content">End Port</span>
-                    </label>
-                    <input
-                      type="number"
-                      value={config.endPort}
-                      onChange={(e) => setConfig(prev => ({ ...prev, endPort: parseInt(e.target.value) || 1024 }))}
+              </label>
+              <input
+                type="number"
+                value={config.endPort}
+                onChange={(e) => setConfig(prev => ({ ...prev, endPort: parseInt(e.target.value) || 1024 }))}
                       className="input input-bordered w-full"
-                      min="1"
-                      max="65535"
-                    />
-                  </div>
-                  
+                min="1"
+                max="65535"
+              />
+            </div>
+            
                   <div className="form-control">
                     <label className="label">
                       <span className="label-text font-medium text-base-content">Protocol</span>
-                    </label>
-                    <select
-                      value={config.protocol}
-                      onChange={(e) => setConfig(prev => ({ ...prev, protocol: e.target.value as 'TCP' | 'UDP' | 'Both' }))}
+              </label>
+              <select
+                value={config.protocol}
+                onChange={(e) => setConfig(prev => ({ ...prev, protocol: e.target.value as 'TCP' | 'UDP' | 'Both' }))}
                       className="select select-bordered w-full"
-                    >
-                      <option value="TCP">TCP</option>
-                      <option value="UDP">UDP</option>
-                      <option value="Both">Both</option>
-                    </select>
-                  </div>
-                  
+              >
+                <option value="TCP">TCP</option>
+                <option value="UDP">UDP</option>
+                <option value="Both">Both</option>
+              </select>
+            </div>
+            
                   <div className="form-control">
                     <label className="label">
                       <span className="label-text font-medium text-base-content">Timeout (ms)</span>
-                    </label>
-                    <input
-                      type="number"
-                      value={config.timeout}
-                      onChange={(e) => setConfig(prev => ({ ...prev, timeout: parseInt(e.target.value) || 1000 }))}
+              </label>
+              <input
+                type="number"
+                value={config.timeout}
+                onChange={(e) => setConfig(prev => ({ ...prev, timeout: parseInt(e.target.value) || 1000 }))}
                       className="input input-bordered w-full"
-                      min="100"
-                      max="10000"
-                    />
-                  </div>
-                </div>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                min="100"
+                max="10000"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="form-control">
                     <label className="label cursor-pointer">
                       <span className="label-text font-medium text-base-content">Scan common ports</span>
-                      <input
-                        type="checkbox"
-                        checked={config.commonPorts}
-                        onChange={(e) => setConfig(prev => ({ ...prev, commonPorts: e.target.checked }))}
+              <input
+                type="checkbox"
+                checked={config.commonPorts}
+                onChange={(e) => setConfig(prev => ({ ...prev, commonPorts: e.target.checked }))}
                         className="checkbox checkbox-primary"
-                      />
+              />
                     </label>
                     <div className="mt-2 text-sm text-base-content/50">
                       <span className="block sm:inline">
-                        Scan common ports (21, 22, 80, 443, etc.)
+                Scan common ports (21, 22, 80, 443, etc.)
                       </span>
                     </div>
-                  </div>
-                  
+            </div>
+            
                   <div className="form-control">
                     <label className="label">
                       <span className="label-text font-medium text-base-content">Custom Ports</span>
-                    </label>
-                    <input
-                      type="text"
-                      value={config.customPorts}
-                      onChange={(e) => setConfig(prev => ({ ...prev, customPorts: e.target.value }))}
-                      placeholder="8080, 9000, 3306"
+              </label>
+              <input
+                type="text"
+                value={config.customPorts}
+                onChange={(e) => setConfig(prev => ({ ...prev, customPorts: e.target.value }))}
+                placeholder="8080, 9000, 3306"
                       className="input input-bordered w-full"
-                    />
+              />
                     <div className="mt-2 text-sm text-base-content/50">
                       <span className="block sm:inline">
                         Comma-separated list of custom ports
                       </span>
                     </div>
-                  </div>
-                </div>
-              </div>
+            </div>
+          </div>
+          </div>
             )}
 
-            {error && (
+          {error && (
               <div className="alert alert-error">
                 <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <span>{error}</span>
-              </div>
-            )}
-          </div>
+            </div>
+          )}
         </div>
+      </div>
 
         {/* Results Section - Right Side */}
         <div className="space-y-3">
@@ -542,9 +542,9 @@ ${openPorts.map(p => `${p.port}/tcp\t${p.service}\t${p.description}`).join('\n')
                   Enter a target and click Start Scan to begin
                 </p>
               )}
-            </div>
-          </div>
-
+                </div>
+              </div>
+              
           {/* Results Summary - Only show when calculated */}
           {isCalculated && results && (
             <div className="card bg-base-100 shadow-xs">
@@ -566,11 +566,11 @@ ${openPorts.map(p => `${p.port}/tcp\t${p.service}\t${p.description}`).join('\n')
                   <div className="flex justify-between items-center">
                     <span className="text-base-content/70">Total Scanned:</span>
                     <span className="font-semibold">{results.ports.length}</span>
-                  </div>
+                </div>
                   <div className="divider"></div>
                   <div className="text-sm text-base-content/60">
                     Scan completed at: {new Date(results.timestamp).toLocaleString()}
-                  </div>
+              </div>
                 </div>
               </div>
             </div>
@@ -597,52 +597,52 @@ ${openPorts.map(p => `${p.port}/tcp\t${p.service}\t${p.description}`).join('\n')
               </div>
             </div>
           )}
-        </div>
-      </div>
+            </div>
+          </div>
 
-      {/* Status Distribution Chart */}
+          {/* Status Distribution Chart */}
       {isCalculated && statusChartData.length > 0 && (
         <div className="card bg-base-100 shadow-xs">
           <div className="card-body">
             <h3 className="card-title text-base">Port Status Distribution</h3>
-            
-            <div className="h-64">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={statusChartData}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="status" />
-                  <YAxis />
-                  <Tooltip />
-                  <Bar dataKey="count" fill="#8884d8" />
-                </BarChart>
-              </ResponsiveContainer>
+              
+              <div className="h-64">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={statusChartData}>
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis dataKey="status" />
+                    <YAxis />
+                    <Tooltip />
+                    <Bar dataKey="count" fill="#8884d8" />
+                  </BarChart>
+                </ResponsiveContainer>
             </div>
-          </div>
-        </div>
-      )}
+              </div>
+            </div>
+          )}
 
-      {/* Response Time Chart */}
+          {/* Response Time Chart */}
       {isCalculated && responseTimeData.length > 0 && (
         <div className="card bg-base-100 shadow-xs">
           <div className="card-body">
             <h3 className="card-title text-base">Response Times (Top 10 Open Ports)</h3>
-            
-            <div className="h-64">
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={responseTimeData}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="port" />
-                  <YAxis />
-                  <Tooltip />
-                  <Line type="monotone" dataKey="responseTime" stroke="#8884d8" strokeWidth={2} />
-                </LineChart>
-              </ResponsiveContainer>
+              
+              <div className="h-64">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={responseTimeData}>
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis dataKey="port" />
+                    <YAxis />
+                    <Tooltip />
+                    <Line type="monotone" dataKey="responseTime" stroke="#8884d8" strokeWidth={2} />
+                  </LineChart>
+                </ResponsiveContainer>
             </div>
-          </div>
-        </div>
-      )}
+              </div>
+            </div>
+          )}
 
-      {/* Port Details */}
+          {/* Port Details */}
       {isCalculated && results && results.ports.length > 0 && (
         <div className="card bg-base-100 shadow-xs">
           <div className="card-body">
@@ -709,7 +709,7 @@ ${openPorts.map(p => `${p.port}/tcp\t${p.service}\t${p.description}`).join('\n')
               A port scanner is a network security tool used to identify open ports and services available on a networked device. This helps in network diagnostics, security auditing, and service verification.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
+                <div>
                 <h4 className="font-medium mb-2">Common Port Statuses:</h4>
                 <ul className="space-y-1 text-xs">
                   <li>• <strong>Open:</strong> Port is accepting connections</li>
@@ -717,7 +717,7 @@ ${openPorts.map(p => `${p.port}/tcp\t${p.service}\t${p.description}`).join('\n')
                   <li>• <strong>Filtered:</strong> Port is blocked by firewall</li>
                   <li>• <strong>Error:</strong> Unable to determine port status</li>
                 </ul>
-              </div>
+                  </div>
               <div>
                 <h4 className="font-medium mb-2">Common Ports:</h4>
                 <ul className="space-y-1 text-xs">
