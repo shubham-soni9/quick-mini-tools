@@ -10,6 +10,9 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
+  BarChart,
+  Bar,
+  Cell,
 } from "recharts";
 import AmountInWords from "@/app/components/AmountInWords";
 
@@ -129,6 +132,30 @@ export default function CalorieBurnedCalculator() {
     setIsCalculated(false);
     setError(null);
   };
+
+  // Prepare comprehensive activity comparison chart data (4 hours)
+  const activityComparisonData = [
+    { activity: 'Sitting', calories: Math.round(((1.0 * 3.5 * weight) / 200) * 240) },
+    { activity: 'Standing', calories: Math.round(((1.3 * 3.5 * weight) / 200) * 240) },
+    { activity: 'Walking (2 mph)', calories: Math.round(((2.0 * 3.5 * weight) / 200) * 240) },
+    { activity: 'Walking (3 mph)', calories: Math.round(((3.5 * 3.5 * weight) / 200) * 240) },
+    { activity: 'Walking (4 mph)', calories: Math.round(((5.0 * 3.5 * weight) / 200) * 240) },
+    { activity: 'Cycling (leisure)', calories: Math.round(((4.0 * 3.5 * weight) / 200) * 240) },
+    { activity: 'Cycling (moderate)', calories: Math.round(((8.0 * 3.5 * weight) / 200) * 240) },
+    { activity: 'Swimming (moderate)', calories: Math.round(((6.0 * 3.5 * weight) / 200) * 240) },
+    { activity: 'Running (5 mph)', calories: Math.round(((8.0 * 3.5 * weight) / 200) * 240) },
+    { activity: 'Running (6 mph)', calories: Math.round(((9.8 * 3.5 * weight) / 200) * 240) },
+    { activity: 'Running (8 mph)', calories: Math.round(((11.8 * 3.5 * weight) / 200) * 240) },
+    { activity: 'Jump Rope', calories: Math.round(((12.3 * 3.5 * weight) / 200) * 240) },
+    { activity: 'Dancing', calories: Math.round(((5.0 * 3.5 * weight) / 200) * 240) },
+    { activity: 'Weightlifting', calories: Math.round(((6.0 * 3.5 * weight) / 200) * 240) },
+    { activity: 'Aerobics', calories: Math.round(((7.3 * 3.5 * weight) / 200) * 240) },
+    { activity: 'Hiking', calories: Math.round(((6.0 * 3.5 * weight) / 200) * 240) },
+    { activity: 'Tennis', calories: Math.round(((7.0 * 3.5 * weight) / 200) * 240) },
+    { activity: 'Basketball', calories: Math.round(((8.0 * 3.5 * weight) / 200) * 240) },
+    { activity: 'Soccer', calories: Math.round(((9.0 * 3.5 * weight) / 200) * 240) },
+    { activity: 'CrossFit', calories: Math.round(((12.0 * 3.5 * weight) / 200) * 240) }
+  ].sort((a, b) => b.calories - a.calories); // Sort by calories burned (highest first)
 
   return (
     <div className="space-y-3">
@@ -279,10 +306,80 @@ export default function CalorieBurnedCalculator() {
               </div>
             </div>
           )}
+          {/* Activity Comparison Chart - Always visible */}
+          <div className="card bg-base-100 shadow-xs">
+            <div className="card-body">
+              <h3 className="card-title text-base">Activity Comparison (4 Hours)</h3>
+              <p className="text-sm text-base-content/60 mb-4">
+                Calories burned for different activities over 4 hours at your current weight ({weight} kg)
+              </p>
+              <div className="h-80">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart 
+                    data={activityComparisonData}
+                    margin={{
+                      top: 20,
+                      right: 30,
+                      left: 20,
+                      bottom: 100,
+                    }}
+                  >
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis 
+                      dataKey="activity" 
+                      angle={-45}
+                      textAnchor="end"
+                      height={100}
+                      interval={0}
+                      tick={{ fontSize: 12 }}
+                    />
+                    <YAxis 
+                      tickFormatter={(v) => `${v} kcal`}
+                      label={{ value: 'Calories Burned', angle: -90, position: 'insideLeft' }}
+                    />
+                    <Tooltip 
+                      formatter={(value: number) => [`${value.toLocaleString()} kcal`, 'Calories']}
+                      labelFormatter={(label) => `${label} (4 hours)`}
+                    />
+                    <Bar 
+                      dataKey="calories" 
+                      fill="#0088FE"
+                      radius={[4, 4, 0, 0]}
+                    >
+                      {activityComparisonData.map((entry, index) => (
+                        <Cell 
+                          key={`cell-${index}`} 
+                          fill={index < 5 ? '#FF6B6B' : index < 10 ? '#4ECDC4' : '#45B7D1'} 
+                        />
+                      ))}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+              <div className="mt-4 text-sm text-base-content/60">
+                <div className="flex flex-wrap gap-4 justify-center">
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 bg-red-400 rounded"></div>
+                    <span>High Intensity (Top 5)</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 bg-teal-400 rounded"></div>
+                    <span>Moderate Intensity (6-10)</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 bg-blue-400 rounded"></div>
+                    <span>Low Intensity (11+)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Your Activities Chart - Only show when calculated */}
           {isCalculated && result && (
             <div className="card bg-base-100 shadow-xs">
               <div className="card-body">
-                <h3 className="card-title text-base">Calories Burned Over Activities</h3>
+                <h3 className="card-title text-base">Your Activities Summary</h3>
                 <div className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={result.chartData}>
