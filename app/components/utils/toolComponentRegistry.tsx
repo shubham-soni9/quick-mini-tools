@@ -124,6 +124,9 @@ import { idealBodyWeightCalculatorFAQs } from '../tools/Health/Ideal Body Weight
 import WaistToHipRatioCalculator from '../tools/Health/Waist To Hip Ration Calculator/WaistToHipRatioCalculator';
 import WaistToHipRatioCalculatorAbout from '../tools/Health/Waist To Hip Ration Calculator/WaistToHipRatioCalculatorAbout';
 import { waistToHipRatioCalculatorFAQs } from '../tools/Health/Waist To Hip Ration Calculator/waistToHipRatioCalculatorFaqs';
+import WaistToHeightRatioCalculator from '../tools/Health/Waist To Height Ratio Calculator/WaistToHeightRatioCalculator';
+import WaistToHeightRatioCalculatorAbout from '../tools/Health/Waist To Height Ratio Calculator/WaistToHeightRatioCalculatorAbout';
+import { waistToHeightRatioCalculatorFAQs } from '../tools/Health/Waist To Height Ratio Calculator/waistToHeightRatioCalculatorFAQs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -168,6 +171,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "body-fat-percentage-calculator": BodyFatPercentageCalculator,
   "ideal-body-weight-calculator": IdealBodyWeightCalculator,
   "waist-to-hip-ratio-calculator": WaistToHipRatioCalculator,
+  "waist-to-height-ratio-calculator": WaistToHeightRatioCalculator,
 };
 
 // Function to get component by tool ID
@@ -224,6 +228,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
   "body-fat-percentage-calculator": BodyFatPercentageCalculatorAbout,
   "ideal-body-weight-calculator": IdealBodyWeightCalculatorAbout,
   "waist-to-hip-ratio-calculator": WaistToHipRatioCalculatorAbout,
+  "waist-to-height-ratio-calculator": WaistToHeightRatioCalculatorAbout,
 };
   return aboutComponents[toolId] || null;
 };
@@ -272,6 +277,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
   "body-fat-percentage-calculator": bodyFatPercentageCalculatorFAQs,
   "ideal-body-weight-calculator": idealBodyWeightCalculatorFAQs,
   "waist-to-hip-ratio-calculator": waistToHipRatioCalculatorFAQs,
+  "waist-to-height-ratio-calculator": waistToHeightRatioCalculatorFAQs,
 };
   return faqData[toolId] || null;
 }; 
