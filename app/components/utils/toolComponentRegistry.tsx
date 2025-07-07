@@ -166,6 +166,15 @@ import { dnsLookupFAQs } from '../tools/network/DNS Lookup/dnsLookupFaqs';
 import WHOISLookup from '../tools/network/Who is Lookup/WHOISLookup';
 import WHOISLookupAbout from '../tools/network/Who is Lookup/WHOISLookupAbout';
 import { whoisLookupFAQs } from '../tools/network/Who is Lookup/whoisLookupFAQs';
+import TracerouteVisualizer from '../tools/network/Trace Route Visualizer/TracerouteVisualizer';
+import TracerouteVisualizerAbout from '../tools/network/Trace Route Visualizer/TracerouteVisualizerAbout';
+import { tracerouteVisualizerFAQs } from '../tools/network/Trace Route Visualizer/tracerouteVisualizerFAQs';
+import MXRecordChecker from '../tools/network/MX Record Checker/MXRecordChecker';
+import MXRecordCheckerAbout from '../tools/network/MX Record Checker/MXRecordCheckerAbout';
+import { mxRecordCheckerFAQs } from '../tools/network/MX Record Checker/mxRecordCheckerFAQs';
+import ReverseDNSLookup from '../tools/network/Reverse DNS Lookup/ReverseDNSLookup';
+import ReverseDNSLookupAbout from '../tools/network/Reverse DNS Lookup/ReverseDNSLookupAbout';
+import { reverseDNSLookupFAQs } from '../tools/network/Reverse DNS Lookup/reverseDNSLookupFAQs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -224,6 +233,9 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "fiber-intake-calculator": FiberIntakeCalculator,
   "dns-lookup-tool": DNSLookup,
   "whois-lookup-domain-information": WHOISLookup,
+  "traceroute-visualizer-network-path": TracerouteVisualizer,
+  "mx-record-checker-email-dns": MXRecordChecker,
+  "reverse-dns-lookup-ptr-records": ReverseDNSLookup,
 };
 
 // Function to get component by tool ID
@@ -294,6 +306,9 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "fiber-intake-calculator": FiberIntakeCalculatorAbout,
     "dns-lookup-tool": DNSLookupAbout,
     "whois-lookup-domain-information": WHOISLookupAbout,
+    "traceroute-visualizer-network-path": TracerouteVisualizerAbout,
+    "mx-record-checker-email-dns": MXRecordCheckerAbout,
+    "reverse-dns-lookup-ptr-records": ReverseDNSLookupAbout,
   };
   return aboutComponents[toolId] || null;
 };
@@ -356,6 +371,9 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "fiber-intake-calculator": fiberIntakeCalculatorFAQs,
     "dns-lookup-tool": dnsLookupFAQs,
     "whois-lookup-domain-information": whoisLookupFAQs,
+    "traceroute-visualizer-network-path": tracerouteVisualizerFAQs,
+    "mx-record-checker-email-dns": mxRecordCheckerFAQs,
+    "reverse-dns-lookup-ptr-records": reverseDNSLookupFAQs,
   };
   return faqData[toolId] || null;
 }; 
