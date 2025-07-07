@@ -127,6 +127,9 @@ import { waistToHipRatioCalculatorFAQs } from '../tools/Health/Waist To Hip Rati
 import WaistToHeightRatioCalculator from '../tools/Health/Waist To Height Ratio Calculator/WaistToHeightRatioCalculator';
 import WaistToHeightRatioCalculatorAbout from '../tools/Health/Waist To Height Ratio Calculator/WaistToHeightRatioCalculatorAbout';
 import { waistToHeightRatioCalculatorFAQs } from '../tools/Health/Waist To Height Ratio Calculator/waistToHeightRatioCalculatorFAQs';
+import CalorieBurnedCalculator from '../tools/Health/Calorie Burned Calculator/CalorieBurnedCalculator';
+import CalorieBurnedCalculatorAbout from '../tools/Health/Calorie Burned Calculator/CalorieBurnedCalculatorAbout';
+import { calorieBurnedCalculatorFAQs } from '../tools/Health/Calorie Burned Calculator/calorieBurnedCalculatorFaqs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -172,6 +175,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "ideal-body-weight-calculator": IdealBodyWeightCalculator,
   "waist-to-hip-ratio-calculator": WaistToHipRatioCalculator,
   "waist-to-height-ratio-calculator": WaistToHeightRatioCalculator,
+  "calories-burned-calculator": CalorieBurnedCalculator,
 };
 
 // Function to get component by tool ID
@@ -229,6 +233,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
   "ideal-body-weight-calculator": IdealBodyWeightCalculatorAbout,
   "waist-to-hip-ratio-calculator": WaistToHipRatioCalculatorAbout,
   "waist-to-height-ratio-calculator": WaistToHeightRatioCalculatorAbout,
+  "calories-burned-calculator": CalorieBurnedCalculatorAbout,
 };
   return aboutComponents[toolId] || null;
 };
@@ -278,6 +283,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
   "ideal-body-weight-calculator": idealBodyWeightCalculatorFAQs,
   "waist-to-hip-ratio-calculator": waistToHipRatioCalculatorFAQs,
   "waist-to-height-ratio-calculator": waistToHeightRatioCalculatorFAQs,
+  "calories-burned-calculator": calorieBurnedCalculatorFAQs,
 };
   return faqData[toolId] || null;
 }; 
