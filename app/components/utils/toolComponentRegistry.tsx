@@ -136,6 +136,9 @@ import { dailyCalorieNeedsCalculatorFAQs } from '../tools/Health/Daily Calorie N
 import TargetHeartRateCalculator from '../tools/Health/Target Heart Rate Calculator/TargetHeartRateCalculator';
 import TargetHeartRateCalculatorAbout from '../tools/Health/Target Heart Rate Calculator/TargetHeartRateCalculatorAbout';
 import { targetHeartRateCalculatorFAQs } from '../tools/Health/Target Heart Rate Calculator/targetHeartRateCalculatorFaqs';
+import MaxHeartRateCalculator from '../tools/Health/Max Heart Rate Calculator/MaxHeartRateCalculator';
+import MaxHeartRateCalculatorAbout from '../tools/Health/Max Heart Rate Calculator/MaxHeartRateCalculatorAbout';
+import { maxHeartRateCalculatorFAQs } from '../tools/Health/Max Heart Rate Calculator/maxHeartRateCalculatorFaqs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -184,6 +187,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "calories-burned-calculator": CalorieBurnedCalculator,
   "daily-calorie-needs-calculator": DailyCalorieNeedsCalculator,
   "target-heart-rate-calculator": TargetHeartRateCalculator,
+  "max-heart-rate-calculator": MaxHeartRateCalculator,
 };
 
 // Function to get component by tool ID
@@ -244,6 +248,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
   "calories-burned-calculator": CalorieBurnedCalculatorAbout,
   "daily-calorie-needs-calculator": DailyCalorieNeedsCalculatorAbout,
   "target-heart-rate-calculator": TargetHeartRateCalculatorAbout,
+  "max-heart-rate-calculator": MaxHeartRateCalculatorAbout,
 };
   return aboutComponents[toolId] || null;
 };
@@ -296,6 +301,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
   "calories-burned-calculator": calorieBurnedCalculatorFAQs,
   "daily-calorie-needs-calculator": dailyCalorieNeedsCalculatorFAQs,
   "target-heart-rate-calculator": targetHeartRateCalculatorFAQs,
+  "max-heart-rate-calculator": maxHeartRateCalculatorFAQs,
 };
   return faqData[toolId] || null;
 }; 
