@@ -175,6 +175,24 @@ import { mxRecordCheckerFAQs } from '../tools/network/MX Record Checker/mxRecord
 import ReverseDNSLookup from '../tools/network/Reverse DNS Lookup/ReverseDNSLookup';
 import ReverseDNSLookupAbout from '../tools/network/Reverse DNS Lookup/ReverseDNSLookupAbout';
 import { reverseDNSLookupFAQs } from '../tools/network/Reverse DNS Lookup/reverseDNSLookupFAQs';
+import NSLookup from '../tools/network/NS Lookup/NSLookup';
+import NSLookupAbout from '../tools/network/NS Lookup/NSLookupAbout';
+import { nsLookupFAQs } from '../tools/network/NS Lookup/nsLookupFAQs';
+import CNAMELookup from '../tools/network/CNAME Lookup/CNAMELookup';
+import CNAMELookupAbout from '../tools/network/CNAME Lookup/CNAMELookupAbout';
+import { cnameLookupFAQs } from '../tools/network/CNAME Lookup/cnameLookupFAQs';
+import IPToHostnameLookup from '../tools/network/IP to Hostname Lookup/IPToHostnameLookup';
+import IPToHostnameLookupAbout from '../tools/network/IP to Hostname Lookup/IPToHostnameLookupAbout';
+import { ipToHostnameLookupFAQs } from '../tools/network/IP to Hostname Lookup/ipToHostnameLookupFAQs';
+import GeoIPLookup from '../tools/network/Geo IP Lookup/GeoIPLookup';
+import GeoIPLookupAbout from '../tools/network/Geo IP Lookup/GeoIPLookupAbout';
+import { geoIPLookupFAQs } from '../tools/network/Geo IP Lookup/geoIPLookupFAQs';
+import PingSimulator from '../tools/network/Ping Simulator/PingSimulator';
+import PingSimulatorAbout from '../tools/network/Ping Simulator/PingSimulatorAbout';
+import { pingSimulatorFAQs } from '../tools/network/Ping Simulator/pingSimulatorFAQs';
+import BandwidthSpeedTest from '../tools/network/Bandwidth Speed Test/BandwidthSpeedTest';
+import BandwidthSpeedTestAbout from '../tools/network/Bandwidth Speed Test/BandwidthSpeedTestAbout';
+import { bandwidthSpeedTestFAQs } from '../tools/network/Bandwidth Speed Test/bandwidthSpeedTestFAQs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -236,6 +254,12 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "traceroute-visualizer-network-path": TracerouteVisualizer,
   "mx-record-checker-email-dns": MXRecordChecker,
   "reverse-dns-lookup-ptr-records": ReverseDNSLookup,
+  "ns-lookup-name-server-checker": NSLookup,
+  "cname-lookup-canonical-name": CNAMELookup,
+  "ip-to-hostname-lookup-reverse": IPToHostnameLookup,
+  "geo-ip-lookup-location-finder": GeoIPLookup,
+  "ping-simulator": PingSimulator,
+  "bandwidth-speed-test": BandwidthSpeedTest,
 };
 
 // Function to get component by tool ID
@@ -309,6 +333,12 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "traceroute-visualizer-network-path": TracerouteVisualizerAbout,
     "mx-record-checker-email-dns": MXRecordCheckerAbout,
     "reverse-dns-lookup-ptr-records": ReverseDNSLookupAbout,
+    "ns-lookup-name-server-checker": NSLookupAbout,
+    "cname-lookup-canonical-name": CNAMELookupAbout,
+    "ip-to-hostname-lookup-reverse": IPToHostnameLookupAbout,
+    "geo-ip-lookup-location-finder": GeoIPLookupAbout,
+    "ping-simulator": PingSimulatorAbout,
+    "bandwidth-speed-test": BandwidthSpeedTestAbout,
   };
   return aboutComponents[toolId] || null;
 };
@@ -374,6 +404,12 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "traceroute-visualizer-network-path": tracerouteVisualizerFAQs,
     "mx-record-checker-email-dns": mxRecordCheckerFAQs,
     "reverse-dns-lookup-ptr-records": reverseDNSLookupFAQs,
+    "ns-lookup-name-server-checker": nsLookupFAQs,
+    "cname-lookup-canonical-name": cnameLookupFAQs,
+    "ip-to-hostname-lookup-reverse": ipToHostnameLookupFAQs,
+    "geo-ip-lookup-location-finder": geoIPLookupFAQs,
+    "ping-simulator": pingSimulatorFAQs,
+    "bandwidth-speed-test": bandwidthSpeedTestFAQs,
   };
   return faqData[toolId] || null;
 }; 
