@@ -430,7 +430,7 @@ export default function BreastFeedingCalorieCalculator() {
                   <span className="label-text font-medium text-base-content">Breastfeeding Type</span>
                 </label>
                 <div className="space-y-2">
-                  <label className="label cursor-pointer justify-start gap-3">
+                  <label className="label cursor-pointer justify-start gap-3 mr-4">
                     <input
                       type="checkbox"
                       checked={breastfeedingDetails.exclusiveBreastfeeding}

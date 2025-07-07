@@ -115,7 +115,7 @@ export const healthTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "water-intake-calculator-daily",
+    id: "water-intake-calculator",
     name: "Water Intake Calculator",
     description: "Calculate daily water needs based on body weight, activity level, and climate.",
     icon: "💧",
@@ -161,7 +161,7 @@ export const healthTools: Tool[] = [
     icon: "🍎",
     category: "health",
     subcategory: "diet-nutrition",
-    ready: true,
+    ready: false,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -171,7 +171,7 @@ export const healthTools: Tool[] = [
     icon: "👁️",
     category: "health",
     subcategory: "diet-nutrition",
-    ready: true,
+    ready: false,
     updatedAt: new Date("2025-04-07")
   },
   {

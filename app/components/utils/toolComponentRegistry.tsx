@@ -148,6 +148,9 @@ import { ketoMacroCalculatorFAQs } from '../tools/Health/Keto Macro Calculator/k
 import BreastFeedingCalorieCalculator from '../tools/Health/Breast Feeding Calorie Calculator/BreastFeedingCalorieCalculator';
 import BreastFeedingCalorieCalculatorAbout from '../tools/Health/Breast Feeding Calorie Calculator/BreastFeedingCalorieCalculatorAbout';
 import { breastFeedingCalorieCalculatorFAQs } from '../tools/Health/Breast Feeding Calorie Calculator/breastFeedingCalorieCalculatorFaqs';
+import SugerIntakeCalculator from '../tools/Health/Suger Intake Calculator/SugerIntakeCalculator';
+import SugerIntakeCalculatorAbout from '../tools/Health/Suger Intake Calculator/SugerIntakeCalculatorAbout';
+import { sugerIntakeCalculatorFAQs } from '../tools/Health/Suger Intake Calculator/sugerIntakeCalculatorFaqs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -200,6 +203,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "macro-calculator": MacroCalculator,
   "keto-macro-calculator": KetoMacroCalculator,
   "breastfeeding-calorie-calculator": BreastFeedingCalorieCalculator,
+  "sugar-intake-calculator": SugerIntakeCalculator,
 };
 
 // Function to get component by tool ID
@@ -264,6 +268,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "macro-calculator": MacroCalculatorAbout,
     "keto-macro-calculator": KetoMacroCalculatorAbout,
     "breastfeeding-calorie-calculator": BreastFeedingCalorieCalculatorAbout,
+    "sugar-intake-calculator": SugerIntakeCalculatorAbout,
   };
   return aboutComponents[toolId] || null;
 };
@@ -320,6 +325,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "macro-calculator": macroCalculatorFAQs,
     "keto-macro-calculator": ketoMacroCalculatorFAQs,
     "breastfeeding-calorie-calculator": breastFeedingCalorieCalculatorFAQs,
+    "sugar-intake-calculator": sugerIntakeCalculatorFAQs,
   };
   return faqData[toolId] || null;
 }; 
