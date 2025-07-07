@@ -154,6 +154,9 @@ import { sugerIntakeCalculatorFAQs } from '../tools/Health/Suger Intake Calculat
 import PregnancyCalorieCalculator from '../tools/Health/Pregnancy Calorie Calculator/PregnancyCalorieCalculator';
 import PregnancyCalorieCalculatorAbout from '../tools/Health/Pregnancy Calorie Calculator/PregnancyCalorieCalculatorAbout';
 import { pregnancyCalorieCalculatorFAQs } from '../tools/Health/Pregnancy Calorie Calculator/pregnancyCalorieCalculatorFaqs';
+import WaterIntakeCalculator from '../tools/Health/Water Intake Calculator/WaterIntakeCalculator';
+import WaterIntakeCalculatorAbout from '../tools/Health/Water Intake Calculator/WaterIntakeCalculatorAbout';
+import { waterIntakeCalculatorFAQs } from '../tools/Health/Water Intake Calculator/waterIntakeCalculatorFaqs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -208,6 +211,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "breastfeeding-calorie-calculator": BreastFeedingCalorieCalculator,
   "sugar-intake-calculator": SugerIntakeCalculator,
   "pregnancy-calorie-calculator": PregnancyCalorieCalculator,
+  "water-intake-calculator": WaterIntakeCalculator,
 };
 
 // Function to get component by tool ID
@@ -274,6 +278,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "breastfeeding-calorie-calculator": BreastFeedingCalorieCalculatorAbout,
     "sugar-intake-calculator": SugerIntakeCalculatorAbout,
     "pregnancy-calorie-calculator": PregnancyCalorieCalculatorAbout,
+    "water-intake-calculator": WaterIntakeCalculatorAbout,
   };
   return aboutComponents[toolId] || null;
 };
@@ -332,6 +337,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "breastfeeding-calorie-calculator": breastFeedingCalorieCalculatorFAQs,
     "sugar-intake-calculator": sugerIntakeCalculatorFAQs,
     "pregnancy-calorie-calculator": pregnancyCalorieCalculatorFAQs,
+    "water-intake-calculator": waterIntakeCalculatorFAQs,
   };
   return faqData[toolId] || null;
 }; 
