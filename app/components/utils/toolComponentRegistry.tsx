@@ -157,6 +157,9 @@ import { pregnancyCalorieCalculatorFAQs } from '../tools/Health/Pregnancy Calori
 import WaterIntakeCalculator from '../tools/Health/Water Intake Calculator/WaterIntakeCalculator';
 import WaterIntakeCalculatorAbout from '../tools/Health/Water Intake Calculator/WaterIntakeCalculatorAbout';
 import { waterIntakeCalculatorFAQs } from '../tools/Health/Water Intake Calculator/waterIntakeCalculatorFaqs';
+import FiberIntakeCalculator from '../tools/Health/Fiber Intake Calculator/FiberIntakeCalculator';
+import FiberIntakeCalculatorAbout from '../tools/Health/Fiber Intake Calculator/FiberIntakeCalculatorAbout';
+import { fiberIntakeCalculatorFAQs } from '../tools/Health/Fiber Intake Calculator/FiberIntakeCalculatorFaqs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -212,6 +215,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "sugar-intake-calculator": SugerIntakeCalculator,
   "pregnancy-calorie-calculator": PregnancyCalorieCalculator,
   "water-intake-calculator": WaterIntakeCalculator,
+  "fiber-intake-calculator": FiberIntakeCalculator,
 };
 
 // Function to get component by tool ID
@@ -279,6 +283,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "sugar-intake-calculator": SugerIntakeCalculatorAbout,
     "pregnancy-calorie-calculator": PregnancyCalorieCalculatorAbout,
     "water-intake-calculator": WaterIntakeCalculatorAbout,
+    "fiber-intake-calculator": FiberIntakeCalculatorAbout,
   };
   return aboutComponents[toolId] || null;
 };
@@ -338,6 +343,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "sugar-intake-calculator": sugerIntakeCalculatorFAQs,
     "pregnancy-calorie-calculator": pregnancyCalorieCalculatorFAQs,
     "water-intake-calculator": waterIntakeCalculatorFAQs,
+    "fiber-intake-calculator": fiberIntakeCalculatorFAQs,
   };
   return faqData[toolId] || null;
 }; 
