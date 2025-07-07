@@ -193,6 +193,12 @@ import { pingSimulatorFAQs } from '../tools/network/Ping Simulator/pingSimulator
 import BandwidthSpeedTest from '../tools/network/Bandwidth Speed Test/BandwidthSpeedTest';
 import BandwidthSpeedTestAbout from '../tools/network/Bandwidth Speed Test/BandwidthSpeedTestAbout';
 import { bandwidthSpeedTestFAQs } from '../tools/network/Bandwidth Speed Test/bandwidthSpeedTestFAQs';
+import PortScanner from '../tools/network/Port Scanner/PortScanner';
+import PortScannerAbout from '../tools/network/Port Scanner/PortScannerAbout';
+import { portScannerFAQs } from '../tools/network/Port Scanner/portScannerFAQs';
+import PacketLossTest from '../tools/network/Packet Loss Test/PacketLossTest';
+import PacketLossTestAbout from '../tools/network/Packet Loss Test/PacketLossTestAbout';
+import { packetLossTestFAQs } from '../tools/network/Packet Loss Test/packetLossTestFAQs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -260,6 +266,8 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "geo-ip-lookup-location-finder": GeoIPLookup,
   "ping-simulator": PingSimulator,
   "bandwidth-speed-test": BandwidthSpeedTest,
+  "port-scanner-visual-network-tool": PortScanner,
+  "packet-loss-test-network-diagnostics": PacketLossTest,
 };
 
 // Function to get component by tool ID
@@ -339,6 +347,8 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "geo-ip-lookup-location-finder": GeoIPLookupAbout,
     "ping-simulator": PingSimulatorAbout,
     "bandwidth-speed-test": BandwidthSpeedTestAbout,
+    "port-scanner-visual-network-tool": PortScannerAbout,
+    "packet-loss-test-network-diagnostics": PacketLossTestAbout,
   };
   return aboutComponents[toolId] || null;
 };
@@ -410,6 +420,8 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "geo-ip-lookup-location-finder": geoIPLookupFAQs,
     "ping-simulator": pingSimulatorFAQs,
     "bandwidth-speed-test": bandwidthSpeedTestFAQs,
+    "port-scanner-visual-network-tool": portScannerFAQs,
+    "packet-loss-test-network-diagnostics": packetLossTestFAQs,
   };
   return faqData[toolId] || null;
 }; 
