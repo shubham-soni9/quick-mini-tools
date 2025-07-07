@@ -147,7 +147,7 @@ export const healthTools: Tool[] = [
   {
     id: "breastfeeding-calorie-calculator",
     name: "Breastfeeding Calorie Calculator",
-    description: "Estimate additional caloric needs while nursing and breastfeeding.",
+    description: "Calculate personalized daily caloric and nutritional needs for breastfeeding mothers based on personal characteristics, activity level, and breastfeeding patterns.",
     icon: "🍼",
     category: "health",
     subcategory: "diet-nutrition",

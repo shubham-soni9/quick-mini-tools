@@ -142,6 +142,12 @@ import { maxHeartRateCalculatorFAQs } from '../tools/Health/Max Heart Rate Calcu
 import MacroCalculator from '../tools/Health/Macro Calculator/MacroCalculator';
 import MacroCalculatorAbout from '../tools/Health/Macro Calculator/MacroCalculatorAbout';
 import { macroCalculatorFAQs } from '../tools/Health/Macro Calculator/MacroCalculatorFaqs';
+import KetoMacroCalculator from '../tools/Health/Keto Macro Calculator/KetoMacroCalculator';
+import KetoMacroCalculatorAbout from '../tools/Health/Keto Macro Calculator/KetoMacroCalculatorAbout';
+import { ketoMacroCalculatorFAQs } from '../tools/Health/Keto Macro Calculator/ketoMacroCalculatorFaqs';
+import BreastFeedingCalorieCalculator from '../tools/Health/Breast Feeding Calorie Calculator/BreastFeedingCalorieCalculator';
+import BreastFeedingCalorieCalculatorAbout from '../tools/Health/Breast Feeding Calorie Calculator/BreastFeedingCalorieCalculatorAbout';
+import { breastFeedingCalorieCalculatorFAQs } from '../tools/Health/Breast Feeding Calorie Calculator/breastFeedingCalorieCalculatorFaqs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -192,6 +198,8 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "target-heart-rate-calculator": TargetHeartRateCalculator,
   "max-heart-rate-calculator": MaxHeartRateCalculator,
   "macro-calculator": MacroCalculator,
+  "keto-macro-calculator": KetoMacroCalculator,
+  "breastfeeding-calorie-calculator": BreastFeedingCalorieCalculator,
 };
 
 // Function to get component by tool ID
@@ -254,6 +262,8 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "target-heart-rate-calculator": TargetHeartRateCalculatorAbout,
     "max-heart-rate-calculator": MaxHeartRateCalculatorAbout,
     "macro-calculator": MacroCalculatorAbout,
+    "keto-macro-calculator": KetoMacroCalculatorAbout,
+    "breastfeeding-calorie-calculator": BreastFeedingCalorieCalculatorAbout,
   };
   return aboutComponents[toolId] || null;
 };
@@ -308,6 +318,8 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "target-heart-rate-calculator": targetHeartRateCalculatorFAQs,
     "max-heart-rate-calculator": maxHeartRateCalculatorFAQs,
     "macro-calculator": macroCalculatorFAQs,
+    "keto-macro-calculator": ketoMacroCalculatorFAQs,
+    "breastfeeding-calorie-calculator": breastFeedingCalorieCalculatorFAQs,
   };
   return faqData[toolId] || null;
 }; 
