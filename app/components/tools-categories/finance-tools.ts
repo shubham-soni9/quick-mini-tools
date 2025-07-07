@@ -267,6 +267,16 @@ export const financeTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
+    id: "npv-calculator",
+    name: "NPV Calculator (Net Present Value)",
+    description: "Calculate the net present value of investment projects with detailed cash flow analysis and financial metrics.",
+    icon: "💰",
+    category: "finance",
+    subcategory: "investments-wealth",
+    ready: true,
+    updatedAt: new Date("2025-04-07")
+  },
+  {
     id: "forex-trading-calculator",
     name: "Forex Trading Calculator",
     description: "Calculate pip values, position sizes, and risk management for forex trading.",

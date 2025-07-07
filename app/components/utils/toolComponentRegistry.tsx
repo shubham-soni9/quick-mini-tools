@@ -199,6 +199,9 @@ import { portScannerFAQs } from '../tools/network/Port Scanner/portScannerFAQs';
 import PacketLossTest from '../tools/network/Packet Loss Test/PacketLossTest';
 import PacketLossTestAbout from '../tools/network/Packet Loss Test/PacketLossTestAbout';
 import { packetLossTestFAQs } from '../tools/network/Packet Loss Test/packetLossTestFAQs';
+import NPVCalculator from '../tools/finance/NPV Calculator/NPVCalculator';
+import NPVCalculatorAbout from '../tools/finance/NPV Calculator/NPVCalculatorAbout';
+import { npvCalculatorFAQs } from '../tools/finance/NPV Calculator/npvCalculatorFAQs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -268,6 +271,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "bandwidth-speed-test": BandwidthSpeedTest,
   "port-scanner-visual-network-tool": PortScanner,
   "packet-loss-test-network-diagnostics": PacketLossTest,
+  "npv-calculator": NPVCalculator,
 };
 
 // Function to get component by tool ID
@@ -349,6 +353,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "bandwidth-speed-test": BandwidthSpeedTestAbout,
     "port-scanner-visual-network-tool": PortScannerAbout,
     "packet-loss-test-network-diagnostics": PacketLossTestAbout,
+    "npv-calculator": NPVCalculatorAbout,
   };
   return aboutComponents[toolId] || null;
 };
@@ -422,6 +427,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "bandwidth-speed-test": bandwidthSpeedTestFAQs,
     "port-scanner-visual-network-tool": portScannerFAQs,
     "packet-loss-test-network-diagnostics": packetLossTestFAQs,
+    "npv-calculator": npvCalculatorFAQs,
   };
   return faqData[toolId] || null;
 }; 
