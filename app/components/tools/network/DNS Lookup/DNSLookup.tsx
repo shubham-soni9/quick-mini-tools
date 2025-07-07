@@ -2,8 +2,7 @@
 
 import { useState, useEffect } from 'react';
 
-import { getToolById } from "@/tools-categories";
-import dns from 'dns';
+import { getToolById } from "@/app/components/tools-categories";
 
 interface DNSRecord {
   type: string;
@@ -511,6 +510,6 @@ export default function DNSLookup() {
         </div>
       </div>
       
-      {/* FAQ Section */}</div>
+    </div>
   );
-} 
+}
