@@ -156,7 +156,7 @@ export const networkTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "latency-monitor-ping-chart",
+    id: "latency-monitor",
     name: "Latency Monitor",
     description: "Track network latency over time with real-time ping monitoring and charts.",
     icon: "⏱️",
