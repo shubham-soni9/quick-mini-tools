@@ -146,7 +146,7 @@ export const networkTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "packet-loss-test-network-diagnostics",
+    id: "packet-loss-test",
     name: "Packet Loss Test (Visual)",
     description: "Monitor packet loss rates and network stability with visual packet flow analysis.",
     icon: "📦",

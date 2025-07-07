@@ -270,7 +270,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "ping-simulator": PingSimulator,
   "bandwidth-speed-test": BandwidthSpeedTest,
   "port-scanner": PortScanner,
-  "packet-loss-test-network-diagnostics": PacketLossTest,
+  "packet-loss-test": PacketLossTest,
   "npv-calculator": NPVCalculator,
 };
 
@@ -352,7 +352,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "ping-simulator": PingSimulatorAbout,
     "bandwidth-speed-test": BandwidthSpeedTestAbout,
     "port-scanner": PortScannerAbout,
-    "packet-loss-test-network-diagnostics": PacketLossTestAbout,
+    "packet-loss-test": PacketLossTestAbout,
     "npv-calculator": NPVCalculatorAbout,
   };
   return aboutComponents[toolId] || null;
@@ -426,8 +426,8 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "ping-simulator": pingSimulatorFAQs,
     "bandwidth-speed-test": bandwidthSpeedTestFAQs,
     "port-scanner": portScannerFAQs,
-    "packet-loss-test-network-diagnostics": packetLossTestFAQs,
+    "packet-loss-test": packetLossTestFAQs,
     "npv-calculator": npvCalculatorFAQs,
   };
   return faqData[toolId] || null;
-}; 
+};  
