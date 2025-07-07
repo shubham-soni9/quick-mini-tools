@@ -203,7 +203,7 @@ export const healthTools: Tool[] = [
     icon: "😴",
     category: "health",
     subcategory: "mental-lifestyle",
-    ready: true,
+    ready: false,
     updatedAt: new Date("2025-04-07")
   },
   {

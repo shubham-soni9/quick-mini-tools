@@ -130,6 +130,9 @@ import { waistToHeightRatioCalculatorFAQs } from '../tools/Health/Waist To Heigh
 import CalorieBurnedCalculator from '../tools/Health/Calorie Burned Calculator/CalorieBurnedCalculator';
 import CalorieBurnedCalculatorAbout from '../tools/Health/Calorie Burned Calculator/CalorieBurnedCalculatorAbout';
 import { calorieBurnedCalculatorFAQs } from '../tools/Health/Calorie Burned Calculator/calorieBurnedCalculatorFaqs';
+import DailyCalorieNeedsCalculator from '../tools/Health/Daily Calorie Needs Calculator/DailyCalorieNeedsCalculator';
+import DailyCalorieNeedsCalculatorAbout from '../tools/Health/Daily Calorie Needs Calculator/DailyCalorieNeedsCalculatorAbout';
+import { dailyCalorieNeedsCalculatorFAQs } from '../tools/Health/Daily Calorie Needs Calculator/dailyCalorieNeedsCalculatorFaqs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -176,6 +179,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "waist-to-hip-ratio-calculator": WaistToHipRatioCalculator,
   "waist-to-height-ratio-calculator": WaistToHeightRatioCalculator,
   "calories-burned-calculator": CalorieBurnedCalculator,
+  "daily-calorie-needs-calculator": DailyCalorieNeedsCalculator,
 };
 
 // Function to get component by tool ID
@@ -234,6 +238,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
   "waist-to-hip-ratio-calculator": WaistToHipRatioCalculatorAbout,
   "waist-to-height-ratio-calculator": WaistToHeightRatioCalculatorAbout,
   "calories-burned-calculator": CalorieBurnedCalculatorAbout,
+  "daily-calorie-needs-calculator": DailyCalorieNeedsCalculatorAbout,
 };
   return aboutComponents[toolId] || null;
 };
@@ -284,6 +289,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
   "waist-to-hip-ratio-calculator": waistToHipRatioCalculatorFAQs,
   "waist-to-height-ratio-calculator": waistToHeightRatioCalculatorFAQs,
   "calories-burned-calculator": calorieBurnedCalculatorFAQs,
+  "daily-calorie-needs-calculator": dailyCalorieNeedsCalculatorFAQs,
 };
   return faqData[toolId] || null;
 }; 
