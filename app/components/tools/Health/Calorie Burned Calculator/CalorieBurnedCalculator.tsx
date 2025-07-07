@@ -309,66 +309,162 @@ export default function CalorieBurnedCalculator() {
           {/* Activity Comparison Chart - Always visible */}
           <div className="card bg-base-100 shadow-xs">
             <div className="card-body">
-              <h3 className="card-title text-base">Activity Comparison (4 Hours)</h3>
-              <p className="text-sm text-base-content/60 mb-4">
-                Calories burned for different activities over 4 hours at your current weight ({weight} kg)
-              </p>
-              <div className="h-80">
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <h3 className="card-title text-base">🔥 Activity Comparison (4 Hours)</h3>
+                  <p className="text-sm text-base-content/60">
+                    Calories burned for different activities over 4 hours at your current weight ({weight} kg)
+                  </p>
+                </div>
+                <div className="badge badge-primary badge-lg">
+                  {activityComparisonData[0]?.calories.toLocaleString()} kcal max
+                </div>
+              </div>
+              
+              <div className="h-96">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart 
                     data={activityComparisonData}
                     margin={{
-                      top: 20,
-                      right: 30,
-                      left: 20,
-                      bottom: 100,
+                      top: 30,
+                      right: 40,
+                      left: 30,
+                      bottom: 120,
                     }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" />
+                    <defs>
+                      <linearGradient id="highIntensity" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#FF6B6B" stopOpacity={0.8}/>
+                        <stop offset="100%" stopColor="#FF4757" stopOpacity={1}/>
+                      </linearGradient>
+                      <linearGradient id="moderateIntensity" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#4ECDC4" stopOpacity={0.8}/>
+                        <stop offset="100%" stopColor="#26D0CE" stopOpacity={1}/>
+                      </linearGradient>
+                      <linearGradient id="lowIntensity" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#45B7D1" stopOpacity={0.8}/>
+                        <stop offset="100%" stopColor="#2E86AB" stopOpacity={1}/>
+                      </linearGradient>
+                    </defs>
+                    
+                    <CartesianGrid 
+                      strokeDasharray="3 3" 
+                      stroke="#f0f0f0" 
+                      opacity={0.3}
+                    />
+                    
                     <XAxis 
                       dataKey="activity" 
                       angle={-45}
                       textAnchor="end"
-                      height={100}
+                      height={120}
                       interval={0}
-                      tick={{ fontSize: 12 }}
+                      tick={{ 
+                        fontSize: 11, 
+                        fill: '#666',
+                        fontWeight: 500
+                      }}
+                      axisLine={{ stroke: '#ddd' }}
+                      tickLine={{ stroke: '#ddd' }}
                     />
+                    
                     <YAxis 
-                      tickFormatter={(v) => `${v} kcal`}
-                      label={{ value: 'Calories Burned', angle: -90, position: 'insideLeft' }}
+                      tickFormatter={(v) => `${(v/1000).toFixed(1)}k`}
+                      label={{ 
+                        value: 'Calories Burned (kcal)', 
+                        angle: -90, 
+                        position: 'insideLeft',
+                        style: { textAnchor: 'middle', fontSize: 12, fontWeight: 600 }
+                      }}
+                      tick={{ fontSize: 11, fill: '#666' }}
+                      axisLine={{ stroke: '#ddd' }}
+                      tickLine={{ stroke: '#ddd' }}
                     />
+                    
                     <Tooltip 
-                      formatter={(value: number) => [`${value.toLocaleString()} kcal`, 'Calories']}
-                      labelFormatter={(label) => `${label} (4 hours)`}
+                      contentStyle={{
+                        backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                        border: '1px solid #ddd',
+                        borderRadius: '8px',
+                        boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
+                      }}
+                      formatter={(value: number) => [
+                        <span style={{ color: '#2E86AB', fontWeight: 'bold' }}>
+                          {value.toLocaleString()} kcal
+                        </span>, 
+                        'Calories'
+                      ]}
+                      labelFormatter={(label) => (
+                        <span style={{ fontWeight: 'bold', color: '#333' }}>
+                          {label} (4 hours)
+                        </span>
+                      )}
                     />
+                    
                     <Bar 
                       dataKey="calories" 
-                      fill="#0088FE"
-                      radius={[4, 4, 0, 0]}
+                      radius={[6, 6, 0, 0]}
+                      barSize={28}
                     >
                       {activityComparisonData.map((entry, index) => (
                         <Cell 
                           key={`cell-${index}`} 
-                          fill={index < 5 ? '#FF6B6B' : index < 10 ? '#4ECDC4' : '#45B7D1'} 
+                          fill={index < 5 ? 'url(#highIntensity)' : index < 10 ? 'url(#moderateIntensity)' : 'url(#lowIntensity)'}
+                          stroke={index < 5 ? '#FF4757' : index < 10 ? '#26D0CE' : '#2E86AB'}
+                          strokeWidth={1}
                         />
                       ))}
                     </Bar>
                   </BarChart>
                 </ResponsiveContainer>
               </div>
-              <div className="mt-4 text-sm text-base-content/60">
-                <div className="flex flex-wrap gap-4 justify-center">
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 bg-red-400 rounded"></div>
-                    <span>High Intensity (Top 5)</span>
+              
+              <div className="mt-6 p-4 bg-gradient-to-r from-base-200 to-base-100 rounded-lg">
+                <h4 className="font-semibold text-base mb-3 text-center">Intensity Levels</h4>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="flex items-center gap-3 p-3 bg-red-50 rounded-lg border border-red-200">
+                    <div className="w-4 h-4 rounded-full bg-gradient-to-br from-red-400 to-red-600 shadow-sm"></div>
+                    <div>
+                      <div className="font-medium text-red-800">High Intensity</div>
+                      <div className="text-xs text-red-600">Top 5 activities</div>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 bg-teal-400 rounded"></div>
-                    <span>Moderate Intensity (6-10)</span>
+                  <div className="flex items-center gap-3 p-3 bg-teal-50 rounded-lg border border-teal-200">
+                    <div className="w-4 h-4 rounded-full bg-gradient-to-br from-teal-400 to-teal-600 shadow-sm"></div>
+                    <div>
+                      <div className="font-medium text-teal-800">Moderate Intensity</div>
+                      <div className="text-xs text-teal-600">Activities 6-10</div>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 bg-blue-400 rounded"></div>
-                    <span>Low Intensity (11+)</span>
+                  <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="w-4 h-4 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 shadow-sm"></div>
+                    <div>
+                      <div className="font-medium text-blue-800">Low Intensity</div>
+                      <div className="text-xs text-blue-600">Activities 11+</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="mt-4 text-center">
+                <div className="stats stats-horizontal shadow-sm">
+                  <div className="stat">
+                    <div className="stat-title text-xs">Highest Burn</div>
+                    <div className="stat-value text-lg text-red-600">
+                      {activityComparisonData[0]?.activity}
+                    </div>
+                    <div className="stat-desc text-xs">
+                      {activityComparisonData[0]?.calories.toLocaleString()} kcal
+                    </div>
+                  </div>
+                  <div className="stat">
+                    <div className="stat-title text-xs">Lowest Burn</div>
+                    <div className="stat-value text-lg text-blue-600">
+                      {activityComparisonData[activityComparisonData.length - 1]?.activity}
+                    </div>
+                    <div className="stat-desc text-xs">
+                      {activityComparisonData[activityComparisonData.length - 1]?.calories.toLocaleString()} kcal
+                    </div>
                   </div>
                 </div>
               </div>
