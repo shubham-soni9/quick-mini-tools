@@ -68,7 +68,8 @@ export default function PortScanner() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState<null | 'summary' | 'details'>(null);
-  const [history, setHistory] = useState<ScanResult[]>([]);
+  const [showAdvanced, setShowAdvanced] = useState(false);
+  const [isCalculated, setIsCalculated] = useState(false);
   const [config, setConfig] = useState<ScanConfig>({
     startPort: 1,
     endPort: 1024,
@@ -147,6 +148,7 @@ export default function PortScanner() {
     try {
       setLoading(true);
       setError(null);
+      setIsCalculated(false);
       const startTime = Date.now();
 
       const ports = await simulatePortScan();
@@ -167,7 +169,7 @@ export default function PortScanner() {
       };
 
       setResults(result);
-      setHistory(prev => [result, ...prev.slice(0, 9)]); // Keep last 10 results
+      setIsCalculated(true);
 
     } catch (err) {
       setError('Failed to complete port scan. Please try again.');
@@ -188,11 +190,11 @@ export default function PortScanner() {
 
   const getStatusColor = (status: string): string => {
     switch (status) {
-      case 'open': return 'text-green-600';
-      case 'closed': return 'text-red-600';
-      case 'filtered': return 'text-yellow-600';
-      case 'error': return 'text-gray-600';
-      default: return 'text-gray-600';
+      case 'open': return 'text-success';
+      case 'closed': return 'text-error';
+      case 'filtered': return 'text-warning';
+      case 'error': return 'text-base-content/60';
+      default: return 'text-base-content/60';
     }
   };
 
@@ -235,7 +237,7 @@ ${openPorts.map(p => `${p.port}/tcp\t${p.service}\t${p.description}`).join('\n')
     setTarget('');
     setResults(null);
     setError(null);
-    setHistory([]);
+    setIsCalculated(false);
   };
 
   // Chart data for port status distribution
@@ -256,294 +258,435 @@ ${openPorts.map(p => `${p.port}/tcp\t${p.service}\t${p.description}`).join('\n')
     .sort((a, b) => b.responseTime - a.responseTime)
     .slice(0, 10) : [];
 
-  const tool = getToolById('port-scanner-visual-network-tool');
+  const quickTargets = [
+    'localhost',
+    '127.0.0.1',
+    '192.168.1.1',
+    '8.8.8.8',
+    'google.com',
+    'github.com'
+  ];
 
   return (
-    <div className="space-y-6">
-      {/* Input Section */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-          Port Scanner (Visual)
-        </h2>
-        
-        <div className="space-y-4">
-          {/* Target Input */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                Target IP/Domain
+    <div className="space-y-3 mx-auto">
+      {/* Main Calculator Section */}
+      <div className="flex flex-col lg:flex-row gap-2">
+        {/* Input Section - Left Side */}
+        <div className="card bg-base-100 shadow-xs h-fit">
+          <div className="card-body space-y-4">
+            {/* Target Input */}
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium text-base-content">Target IP/Domain</span>
+                <span className="label-text-alt text-base-content/60">Required</span>
               </label>
               <input
                 type="text"
                 value={target}
                 onChange={(e) => setTarget(e.target.value)}
                 placeholder="192.168.1.1 or example.com"
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                className="input input-bordered w-full"
                 onKeyPress={handleKeyPress}
-              />
-            </div>
-            
-            <div className="flex items-end">
-              <button
-                onClick={startScan}
                 disabled={loading}
-                className="w-full px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              />
+              <div className="mt-2 text-sm text-base-content/50">
+                <span className="block sm:inline">
+                  Enter an IP address or domain name to scan
+                </span>
+              </div>
+            </div>
+
+            {/* Quick Target Buttons */}
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium text-base-content">Quick Targets</span>
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {quickTargets.map((quickTarget) => (
+                  <button
+                    key={quickTarget}
+                    onClick={() => {
+                      setTarget(quickTarget);
+                      // Start scan immediately when clicking on quick target
+                      setTimeout(() => {
+                        if (!loading) {
+                          // Use the quickTarget value directly instead of relying on state
+                          const performQuickScan = async () => {
+                            if (!validateTarget(quickTarget)) {
+                              setError('Invalid target selected');
+                              return;
+                            }
+
+                            try {
+                              setLoading(true);
+                              setError(null);
+                              setIsCalculated(false);
+                              const startTime = Date.now();
+
+                              const ports = await simulatePortScan();
+                              const scanDuration = Date.now() - startTime;
+
+                              const openPorts = ports.filter(p => p.status === 'open').length;
+                              const closedPorts = ports.filter(p => p.status === 'closed').length;
+                              const filteredPorts = ports.filter(p => p.status === 'filtered').length;
+
+                              const result: ScanResult = {
+                                target: quickTarget,
+                                ports,
+                                timestamp: new Date().toISOString(),
+                                scanDuration,
+                                openPorts,
+                                closedPorts,
+                                filteredPorts
+                              };
+
+                              setResults(result);
+                              setIsCalculated(true);
+
+                            } catch (err) {
+                              setError('Failed to complete port scan. Please try again.');
+                            } finally {
+                              setLoading(false);
+                            }
+                          };
+
+                          performQuickScan();
+                        }
+                      }, 100);
+                    }}
+                    disabled={loading}
+                    className="btn btn-outline btn-xs"
+                  >
+                    {quickTarget}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Action buttons */}
+            <div className="flex justify-end gap-2">
+              <button
+                onClick={() => copyToClipboard(
+                  `Target: ${results?.target}\nOpen Ports: ${results?.openPorts}\nScan Duration: ${results?.scanDuration}ms`,
+                  'summary'
+                )}
+                disabled={!results}
+                className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
               >
-                {loading ? 'Scanning...' : 'Start Scan'}
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy Summary</span>
+              </button>
+              <button
+                onClick={clearAll}
+                className="btn btn-outline btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <span className="hidden sm:inline">Clear</span>
               </button>
             </div>
-          </div>
 
-          {/* Scan Configuration */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                Start Port
-              </label>
-              <input
-                type="number"
-                value={config.startPort}
-                onChange={(e) => setConfig(prev => ({ ...prev, startPort: parseInt(e.target.value) || 1 }))}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-                min="1"
-                max="65535"
-              />
-            </div>
-            
-            <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                End Port
-              </label>
-              <input
-                type="number"
-                value={config.endPort}
-                onChange={(e) => setConfig(prev => ({ ...prev, endPort: parseInt(e.target.value) || 1024 }))}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-                min="1"
-                max="65535"
-              />
-            </div>
-            
-            <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                Protocol
-              </label>
-              <select
-                value={config.protocol}
-                onChange={(e) => setConfig(prev => ({ ...prev, protocol: e.target.value as 'TCP' | 'UDP' | 'Both' }))}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+            {/* Advanced Options */}
+            <div className="form-control">
+              <button
+                onClick={() => setShowAdvanced(!showAdvanced)}
+                className="btn btn-ghost btn-sm justify-start"
               >
-                <option value="TCP">TCP</option>
-                <option value="UDP">UDP</option>
-                <option value="Both">Both</option>
-              </select>
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+                Advanced Options
+              </button>
             </div>
-            
-            <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                Timeout (ms)
-              </label>
-              <input
-                type="number"
-                value={config.timeout}
-                onChange={(e) => setConfig(prev => ({ ...prev, timeout: parseInt(e.target.value) || 1000 }))}
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-                min="100"
-                max="10000"
-              />
+
+            {showAdvanced && (
+              <div className="space-y-4 p-4 bg-base-200/50 rounded-lg">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="form-control">
+                    <label className="label">
+                      <span className="label-text font-medium text-base-content">Start Port</span>
+                    </label>
+                    <input
+                      type="number"
+                      value={config.startPort}
+                      onChange={(e) => setConfig(prev => ({ ...prev, startPort: parseInt(e.target.value) || 1 }))}
+                      className="input input-bordered w-full"
+                      min="1"
+                      max="65535"
+                    />
+                  </div>
+                  
+                  <div className="form-control">
+                    <label className="label">
+                      <span className="label-text font-medium text-base-content">End Port</span>
+                    </label>
+                    <input
+                      type="number"
+                      value={config.endPort}
+                      onChange={(e) => setConfig(prev => ({ ...prev, endPort: parseInt(e.target.value) || 1024 }))}
+                      className="input input-bordered w-full"
+                      min="1"
+                      max="65535"
+                    />
+                  </div>
+                  
+                  <div className="form-control">
+                    <label className="label">
+                      <span className="label-text font-medium text-base-content">Protocol</span>
+                    </label>
+                    <select
+                      value={config.protocol}
+                      onChange={(e) => setConfig(prev => ({ ...prev, protocol: e.target.value as 'TCP' | 'UDP' | 'Both' }))}
+                      className="select select-bordered w-full"
+                    >
+                      <option value="TCP">TCP</option>
+                      <option value="UDP">UDP</option>
+                      <option value="Both">Both</option>
+                    </select>
+                  </div>
+                  
+                  <div className="form-control">
+                    <label className="label">
+                      <span className="label-text font-medium text-base-content">Timeout (ms)</span>
+                    </label>
+                    <input
+                      type="number"
+                      value={config.timeout}
+                      onChange={(e) => setConfig(prev => ({ ...prev, timeout: parseInt(e.target.value) || 1000 }))}
+                      className="input input-bordered w-full"
+                      min="100"
+                      max="10000"
+                    />
+                  </div>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="form-control">
+                    <label className="label cursor-pointer">
+                      <span className="label-text font-medium text-base-content">Scan common ports</span>
+                      <input
+                        type="checkbox"
+                        checked={config.commonPorts}
+                        onChange={(e) => setConfig(prev => ({ ...prev, commonPorts: e.target.checked }))}
+                        className="checkbox checkbox-primary"
+                      />
+                    </label>
+                    <div className="mt-2 text-sm text-base-content/50">
+                      <span className="block sm:inline">
+                        Scan common ports (21, 22, 80, 443, etc.)
+                      </span>
+                    </div>
+                  </div>
+                  
+                  <div className="form-control">
+                    <label className="label">
+                      <span className="label-text font-medium text-base-content">Custom Ports</span>
+                    </label>
+                    <input
+                      type="text"
+                      value={config.customPorts}
+                      onChange={(e) => setConfig(prev => ({ ...prev, customPorts: e.target.value }))}
+                      placeholder="8080, 9000, 3306"
+                      className="input input-bordered w-full"
+                    />
+                    <div className="mt-2 text-sm text-base-content/50">
+                      <span className="block sm:inline">
+                        Comma-separated list of custom ports
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {error && (
+              <div className="alert alert-error">
+                <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>{error}</span>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Results Section - Right Side */}
+        <div className="space-y-3">
+          {/* Scan Button */}
+          <div className="card bg-base-100 shadow-xs">
+            <div className="card-body">
+              <button
+                onClick={startScan}
+                className="btn btn-primary w-full btn-lg"
+                disabled={!target.trim() || loading}
+              >
+                {loading ? (
+                  <>
+                    <span className="loading loading-spinner loading-sm"></span>
+                    Scanning...
+                  </>
+                ) : (
+                  <>
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Start Scan
+                  </>
+                )}
+              </button>
+              {!isCalculated && (
+                <p className="text-sm text-base-content/60 text-center mt-2">
+                  Enter a target and click Start Scan to begin
+                </p>
+              )}
             </div>
           </div>
 
-          {/* Scan Options */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="flex items-center">
-              <input
-                type="checkbox"
-                id="commonPorts"
-                checked={config.commonPorts}
-                onChange={(e) => setConfig(prev => ({ ...prev, commonPorts: e.target.checked }))}
-                className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
-              />
-              <label htmlFor="commonPorts" className="ml-2 text-sm text-gray-700 dark:text-gray-300">
-                Scan common ports (21, 22, 80, 443, etc.)
-              </label>
+          {/* Results Summary - Only show when calculated */}
+          {isCalculated && results && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Scan Results</h3>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Target:</span>
+                    <span className="font-bold text-lg text-primary">{results.target}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Open Ports:</span>
+                    <span className="font-semibold text-success">{results.openPorts}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Scan Duration:</span>
+                    <span className="font-semibold">{results.scanDuration}ms</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Total Scanned:</span>
+                    <span className="font-semibold">{results.ports.length}</span>
+                  </div>
+                  <div className="divider"></div>
+                  <div className="text-sm text-base-content/60">
+                    Scan completed at: {new Date(results.timestamp).toLocaleString()}
+                  </div>
+                </div>
+              </div>
             </div>
-            
-            <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                Custom Ports (comma-separated)
-              </label>
-              <input
-                type="text"
-                value={config.customPorts}
-                onChange={(e) => setConfig(prev => ({ ...prev, customPorts: e.target.value }))}
-                placeholder="8080, 9000, 3306"
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
-              />
-            </div>
-          </div>
+          )}
 
-          {/* Action Buttons */}
-          <div className="flex gap-2">
-            <button
-              onClick={clearAll}
-              className="px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-md hover:bg-gray-50 dark:hover:bg-gray-700"
-            >
-              Clear All
-            </button>
-          </div>
-
-          {error && (
-            <div className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md">
-              <p className="text-red-800 dark:text-red-200 text-sm">{error}</p>
+          {/* Quick Actions - Only show when calculated */}
+          {isCalculated && results && results.ports.length > 0 && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Quick Actions</h3>
+                <div className="space-y-2">
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      onClick={() => copyToClipboard(generateDetails(), 'details')}
+                      className="btn btn-outline btn-sm"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                      </svg>
+                      Copy Details
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
           )}
         </div>
       </div>
 
-      {/* Results Section */}
-      {results && (
-        <div className="space-y-6">
-          {/* Summary Card */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                Scan Results
-              </h3>
-              <button
-                onClick={() => copyToClipboard(generateSummary(), 'summary')}
-                className="text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
-              >
-                {copied === 'summary' ? 'Copied!' : 'Copy Summary'}
-              </button>
-            </div>
+      {/* Status Distribution Chart */}
+      {isCalculated && statusChartData.length > 0 && (
+        <div className="card bg-base-100 shadow-xs">
+          <div className="card-body">
+            <h3 className="card-title text-base">Port Status Distribution</h3>
             
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
-              <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
-                <div className="text-sm text-gray-600 dark:text-gray-400">Target</div>
-                <div className="text-lg font-semibold text-gray-900 dark:text-white">
-                  {results.target}
-                </div>
-              </div>
-              
-              <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
-                <div className="text-sm text-gray-600 dark:text-gray-400">Open Ports</div>
-                <div className="text-lg font-semibold text-green-600">
-                  {results.openPorts}
-                </div>
-              </div>
-              
-              <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
-                <div className="text-sm text-gray-600 dark:text-gray-400">Scan Duration</div>
-                <div className="text-lg font-semibold text-gray-900 dark:text-white">
-                  {results.scanDuration}ms
-                </div>
-              </div>
-              
-              <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
-                <div className="text-sm text-gray-600 dark:text-gray-400">Total Scanned</div>
-                <div className="text-lg font-semibold text-gray-900 dark:text-white">
-                  {results.ports.length}
-                </div>
-              </div>
+            <div className="h-64">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={statusChartData}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="status" />
+                  <YAxis />
+                  <Tooltip />
+                  <Bar dataKey="count" fill="#8884d8" />
+                </BarChart>
+              </ResponsiveContainer>
             </div>
           </div>
+        </div>
+      )}
 
-          {/* Status Distribution Chart */}
-          {statusChartData.length > 0 && (
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-                Port Status Distribution
-              </h3>
-              
-              <div className="h-64">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={statusChartData}>
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="status" />
-                    <YAxis />
-                    <Tooltip />
-                    <Bar dataKey="count" fill="#8884d8" />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
+      {/* Response Time Chart */}
+      {isCalculated && responseTimeData.length > 0 && (
+        <div className="card bg-base-100 shadow-xs">
+          <div className="card-body">
+            <h3 className="card-title text-base">Response Times (Top 10 Open Ports)</h3>
+            
+            <div className="h-64">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={responseTimeData}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="port" />
+                  <YAxis />
+                  <Tooltip />
+                  <Line type="monotone" dataKey="responseTime" stroke="#8884d8" strokeWidth={2} />
+                </LineChart>
+              </ResponsiveContainer>
             </div>
-          )}
+          </div>
+        </div>
+      )}
 
-          {/* Response Time Chart */}
-          {responseTimeData.length > 0 && (
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-                Response Times (Top 10 Open Ports)
-              </h3>
-              
-              <div className="h-64">
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={responseTimeData}>
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="port" />
-                    <YAxis />
-                    <Tooltip />
-                    <Line type="monotone" dataKey="responseTime" stroke="#8884d8" strokeWidth={2} />
-                  </LineChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-          )}
-
-          {/* Port Details */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                Port Details
-              </h3>
-              <button
-                onClick={() => copyToClipboard(generateDetails(), 'details')}
-                className="text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
-              >
-                {copied === 'details' ? 'Copied!' : 'Copy Details'}
-              </button>
-            </div>
+      {/* Port Details */}
+      {isCalculated && results && results.ports.length > 0 && (
+        <div className="card bg-base-100 shadow-xs">
+          <div className="card-body">
+            <h3 className="card-title text-base">Port Details</h3>
             
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-                <thead className="bg-gray-50 dark:bg-gray-700">
+              <table className="table table-zebra w-full">
+                <thead>
                   <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                    <th className="text-xs font-medium text-base-content/60 uppercase tracking-wider">
                       Port
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                    <th className="text-xs font-medium text-base-content/60 uppercase tracking-wider">
                       Service
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                    <th className="text-xs font-medium text-base-content/60 uppercase tracking-wider">
                       Status
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                    <th className="text-xs font-medium text-base-content/60 uppercase tracking-wider">
                       Response Time
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                    <th className="text-xs font-medium text-base-content/60 uppercase tracking-wider">
                       Description
                     </th>
                   </tr>
                 </thead>
-                <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                <tbody>
                   {results.ports.map((port, index) => (
-                    <tr key={index} className="hover:bg-gray-50 dark:hover:bg-gray-700">
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-mono text-gray-900 dark:text-white">
+                    <tr key={index} className="hover:bg-base-200/50">
+                      <td className="font-mono text-base-content">
                         {port.port}/{port.protocol}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">
+                      <td className="text-base-content">
                         {port.service}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(port.status)}`}>
+                      <td>
+                        <div className={`badge gap-1 ${getStatusColor(port.status)}`}>
                           {getStatusIcon(port.status)} {port.status}
-                        </span>
+                        </div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">
+                      <td className="text-base-content">
                         {port.responseTime > 0 ? `${port.responseTime}ms` : 'N/A'}
                       </td>
-                      <td className="px-6 py-4 text-sm text-gray-500 dark:text-gray-400">
+                      <td className="text-base-content/60">
                         {port.description}
                       </td>
                     </tr>
@@ -555,70 +698,45 @@ ${openPorts.map(p => `${p.port}/tcp\t${p.service}\t${p.description}`).join('\n')
         </div>
       )}
 
-      {/* History Section */}
-      {history.length > 0 && (
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-            Recent Scans
-          </h3>
-          
-          <div className="space-y-2">
-            {history.map((result, index) => (
-              <div
-                key={index}
-                onClick={() => setResults(result)}
-                className="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-700 rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors"
-              >
-                <div>
-                  <div className="font-medium text-gray-900 dark:text-white">
-                    {result.target}
-                  </div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">
-                    {result.openPorts} open ports • {new Date(result.timestamp).toLocaleString()}
-                  </div>
-                </div>
-                <div className="text-sm text-gray-500 dark:text-gray-400">
-                  {result.scanDuration}ms
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
       {/* About Section */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-          About Port Scanner
-        </h3>
-        
-        <div className="prose dark:prose-invert max-w-none">
-          <p className="text-gray-600 dark:text-gray-400 mb-4">
-            A port scanner is a network security tool used to identify open ports and services available on a networked device. This helps in network diagnostics, security auditing, and service verification.
-          </p>
-          
-          <h4 className="text-md font-semibold text-gray-900 dark:text-white mb-2">Common Port Statuses:</h4>
-          <ul className="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-1 mb-4">
-            <li><strong>Open:</strong> Port is accepting connections</li>
-            <li><strong>Closed:</strong> Port is not accepting connections</li>
-            <li><strong>Filtered:</strong> Port is blocked by firewall</li>
-            <li><strong>Error:</strong> Unable to determine port status</li>
-          </ul>
-          
-          <h4 className="text-md font-semibold text-gray-900 dark:text-white mb-2">Common Ports:</h4>
-          <ul className="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-1 mb-4">
-            <li><strong>21:</strong> FTP (File Transfer Protocol)</li>
-            <li><strong>22:</strong> SSH (Secure Shell)</li>
-            <li><strong>80:</strong> HTTP (Web Server)</li>
-            <li><strong>443:</strong> HTTPS (Secure Web Server)</li>
-            <li><strong>3306:</strong> MySQL Database</li>
-            <li><strong>5432:</strong> PostgreSQL Database</li>
-          </ul>
-          
-          <h4 className="text-md font-semibold text-gray-900 dark:text-white mb-2">Security Note:</h4>
-          <p className="text-gray-600 dark:text-gray-400">
-            Only scan networks and systems you own or have explicit permission to test. Unauthorized port scanning may be illegal in some jurisdictions.
-          </p>
+      <div className="card bg-base-100 shadow-xs">
+        <div className="card-body">
+          <h3 className="card-title text-base">
+            About Port Scanner
+          </h3>
+          <div className="space-y-3 text-sm">
+            <p className="text-base-content/80 leading-relaxed">
+              A port scanner is a network security tool used to identify open ports and services available on a networked device. This helps in network diagnostics, security auditing, and service verification.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <h4 className="font-medium mb-2">Common Port Statuses:</h4>
+                <ul className="space-y-1 text-xs">
+                  <li>• <strong>Open:</strong> Port is accepting connections</li>
+                  <li>• <strong>Closed:</strong> Port is not accepting connections</li>
+                  <li>• <strong>Filtered:</strong> Port is blocked by firewall</li>
+                  <li>• <strong>Error:</strong> Unable to determine port status</li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-medium mb-2">Common Ports:</h4>
+                <ul className="space-y-1 text-xs">
+                  <li>• <strong>21:</strong> FTP (File Transfer Protocol)</li>
+                  <li>• <strong>22:</strong> SSH (Secure Shell)</li>
+                  <li>• <strong>80:</strong> HTTP (Web Server)</li>
+                  <li>• <strong>443:</strong> HTTPS (Secure Web Server)</li>
+                  <li>• <strong>3306:</strong> MySQL Database</li>
+                  <li>• <strong>5432:</strong> PostgreSQL Database</li>
+                </ul>
+              </div>
+            </div>
+            <div className="alert alert-warning">
+              <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 w-6 h-6" fill="none" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
+              </svg>
+              <span>Only scan networks and systems you own or have explicit permission to test. Unauthorized port scanning may be illegal in some jurisdictions.</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>

@@ -116,7 +116,7 @@ export const networkTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "traceroute-visualizer-network-path",
+    id: "traceroute-visualizer",
     name: "Traceroute Visualizer",
     description: "Visualize network path and hop-by-hop routing between your location and target servers.",
     icon: "🛣️",
@@ -126,7 +126,7 @@ export const networkTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "port-scanner-visual-network-tool",
+    id: "port-scanner",
     name: "Port Scanner (Visual)",
     description: "Check common ports and services on network devices with visual port status display.",
     icon: "🔌",

@@ -54,6 +54,7 @@ export default function PingSimulator() {
   });
   const [showChart, setShowChart] = useState(true);
   const [autoScroll, setAutoScroll] = useState(true);
+  const [isCalculated, setIsCalculated] = useState(false);
   
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const resultsEndRef = useRef<HTMLDivElement>(null);
@@ -131,6 +132,7 @@ export default function PingSimulator() {
       setError(null);
       setResults([]);
       setStats(null);
+      setIsCalculated(false);
 
       const startTime = new Date();
       const pingResults: PingResult[] = [];
@@ -177,6 +179,7 @@ export default function PingSimulator() {
       };
 
       setStats(pingStats);
+      setIsCalculated(true);
       
       // Add to history
       setHistory(prev => [pingStats, ...prev.slice(0, 9)]); // Keep last 10 results
@@ -204,10 +207,10 @@ export default function PingSimulator() {
 
   const getStatusColor = (status: string): string => {
     switch (status) {
-      case 'success': return 'text-green-600';
-      case 'timeout': return 'text-yellow-600';
-      case 'error': return 'text-red-600';
-      default: return 'text-gray-600';
+      case 'success': return 'text-success';
+      case 'timeout': return 'text-warning';
+      case 'error': return 'text-error';
+      default: return 'text-base-content/60';
     }
   };
 
@@ -252,6 +255,14 @@ End: ${new Date(stats.endTime).toLocaleString()}`;
     }
   };
 
+  const clearAll = () => {
+    setTarget('');
+    setResults([]);
+    setStats(null);
+    setError(null);
+    setIsCalculated(false);
+  };
+
   const quickTargets = [
     '8.8.8.8',      // Google DNS
     '1.1.1.1',      // Cloudflare DNS
@@ -269,81 +280,106 @@ End: ${new Date(stats.endTime).toLocaleString()}`;
   }));
 
   return (
-    <div className="space-y-6">
-      {/* Input Section */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-          Ping Simulator Tool
-        </h2>
-        
-        <div className="space-y-4">
-          <div>
-            <label htmlFor="target" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Target Hostname or IP Address
-            </label>
-            <div className="flex gap-2">
+    <div className="space-y-3 mx-auto">
+      {/* Main Calculator Section */}
+      <div className="flex flex-col lg:flex-row gap-2">
+        {/* Input Section - Left Side */}
+        <div className="card bg-base-100 shadow-xs h-fit">
+          <div className="card-body space-y-4">
+            {/* Target Input */}
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium text-base-content">Target Hostname or IP Address</span>
+                <span className="label-text-alt text-base-content/60">Required</span>
+              </label>
               <input
                 type="text"
-                id="target"
                 value={target}
                 onChange={(e) => setTarget(e.target.value)}
                 onKeyPress={handleKeyPress}
                 placeholder="Enter target (e.g., google.com or 8.8.8.8)"
-                className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                className="input input-bordered w-full"
                 disabled={isRunning}
               />
+              <div className="mt-2 text-sm text-base-content/50">
+                <span className="block sm:inline">
+                  Enter a hostname or IP address to ping
+                </span>
+              </div>
+            </div>
+
+            {/* Quick Target Buttons */}
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium text-base-content">Quick Targets</span>
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {quickTargets.map((quickTarget) => (
+                  <button
+                    key={quickTarget}
+                    onClick={() => {
+                      setTarget(quickTarget);
+                      // Start ping immediately when clicking on quick target
+                      setTimeout(() => {
+                        if (!isRunning) {
+                          startPing();
+                        }
+                      }, 100);
+                    }}
+                    disabled={isRunning}
+                    className="btn btn-outline btn-xs"
+                  >
+                    {quickTarget}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Action buttons */}
+            <div className="flex justify-end gap-2">
               <button
-                onClick={isRunning ? stopPing : startPing}
-                className={`px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 ${
-                  isRunning 
-                    ? 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500' 
-                    : 'bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500'
-                }`}
+                onClick={() => copyToClipboard(
+                  `Target: ${stats?.target}\nPackets: ${stats?.successfulPings}/${stats?.totalPings} (${stats?.packetLoss}% loss)\nAvg: ${stats?.avgResponseTime}ms`,
+                  'summary'
+                )}
+                disabled={!stats}
+                className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
               >
-                {isRunning ? 'Stop' : 'Start Ping'}
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy Summary</span>
+              </button>
+              <button
+                onClick={clearAll}
+                className="btn btn-outline btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <span className="hidden sm:inline">Clear</span>
               </button>
             </div>
-          </div>
 
-          {/* Quick Target Buttons */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Quick Targets
-            </label>
-            <div className="flex flex-wrap gap-2">
-              {quickTargets.map((quickTarget) => (
-                <button
-                  key={quickTarget}
-                  onClick={() => {
-                    setTarget(quickTarget);
-                    if (!isRunning) {
-                      startPing();
-                    }
-                  }}
-                  disabled={isRunning}
-                  className="px-3 py-1 text-sm bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-md hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors disabled:opacity-50"
-                >
-                  {quickTarget}
-                </button>
-              ))}
+            {/* Advanced Options */}
+            <div className="form-control">
+              <button
+                onClick={() => setShowAdvanced(!showAdvanced)}
+                className="btn btn-ghost btn-sm justify-start"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+                Advanced Options
+              </button>
             </div>
-          </div>
 
-          {/* Advanced Options */}
-          <div>
-            <button
-              onClick={() => setShowAdvanced(!showAdvanced)}
-              className="text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
-            >
-              {showAdvanced ? 'Hide' : 'Show'} Advanced Options
-            </button>
-            
             {showAdvanced && (
-              <div className="mt-3 space-y-3 p-4 bg-gray-50 dark:bg-gray-700 rounded-md">
+              <div className="space-y-4 p-4 bg-base-200/50 rounded-lg">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm text-gray-700 dark:text-gray-300 mb-1">
-                      Number of Pings
+                  <div className="form-control">
+                    <label className="label">
+                      <span className="label-text font-medium text-base-content">Number of Pings</span>
                     </label>
                     <input
                       type="number"
@@ -351,13 +387,13 @@ End: ${new Date(stats.endTime).toLocaleString()}`;
                       max="100"
                       value={config.count}
                       onChange={(e) => setConfig(prev => ({ ...prev, count: Number(e.target.value) }))}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm dark:bg-gray-600 dark:text-white"
+                      className="input input-bordered w-full"
                     />
                   </div>
                   
-                  <div>
-                    <label className="block text-sm text-gray-700 dark:text-gray-300 mb-1">
-                      Interval (ms)
+                  <div className="form-control">
+                    <label className="label">
+                      <span className="label-text font-medium text-base-content">Interval (ms)</span>
                     </label>
                     <input
                       type="number"
@@ -366,13 +402,13 @@ End: ${new Date(stats.endTime).toLocaleString()}`;
                       step="100"
                       value={config.interval}
                       onChange={(e) => setConfig(prev => ({ ...prev, interval: Number(e.target.value) }))}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm dark:bg-gray-600 dark:text-white"
+                      className="input input-bordered w-full"
                     />
                   </div>
                   
-                  <div>
-                    <label className="block text-sm text-gray-700 dark:text-gray-300 mb-1">
-                      Timeout (ms)
+                  <div className="form-control">
+                    <label className="label">
+                      <span className="label-text font-medium text-base-content">Timeout (ms)</span>
                     </label>
                     <input
                       type="number"
@@ -381,13 +417,13 @@ End: ${new Date(stats.endTime).toLocaleString()}`;
                       step="1000"
                       value={config.timeout}
                       onChange={(e) => setConfig(prev => ({ ...prev, timeout: Number(e.target.value) }))}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm dark:bg-gray-600 dark:text-white"
+                      className="input input-bordered w-full"
                     />
                   </div>
                   
-                  <div>
-                    <label className="block text-sm text-gray-700 dark:text-gray-300 mb-1">
-                      Packet Size (bytes)
+                  <div className="form-control">
+                    <label className="label">
+                      <span className="label-text font-medium text-base-content">Packet Size (bytes)</span>
                     </label>
                     <input
                       type="number"
@@ -396,197 +432,247 @@ End: ${new Date(stats.endTime).toLocaleString()}`;
                       step="1"
                       value={config.packetSize}
                       onChange={(e) => setConfig(prev => ({ ...prev, packetSize: Number(e.target.value) }))}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm dark:bg-gray-600 dark:text-white"
+                      className="input input-bordered w-full"
                     />
                   </div>
                 </div>
                 
                 <div className="flex items-center space-x-4">
-                  <div className="flex items-center">
-                    <input
-                      type="checkbox"
-                      id="showChart"
-                      checked={showChart}
-                      onChange={(e) => setShowChart(e.target.checked)}
-                      className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
-                    />
-                    <label htmlFor="showChart" className="ml-2 text-sm text-gray-700 dark:text-gray-300">
-                      Show response time chart
+                  <div className="form-control">
+                    <label className="label cursor-pointer">
+                      <span className="label-text font-medium text-base-content">Show response time chart</span>
+                      <input
+                        type="checkbox"
+                        checked={showChart}
+                        onChange={(e) => setShowChart(e.target.checked)}
+                        className="checkbox checkbox-primary"
+                      />
                     </label>
                   </div>
                   
-                  <div className="flex items-center">
-                    <input
-                      type="checkbox"
-                      id="autoScroll"
-                      checked={autoScroll}
-                      onChange={(e) => setAutoScroll(e.target.checked)}
-                      className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
-                    />
-                    <label htmlFor="autoScroll" className="ml-2 text-sm text-gray-700 dark:text-gray-300">
-                      Auto-scroll results
+                  <div className="form-control">
+                    <label className="label cursor-pointer">
+                      <span className="label-text font-medium text-base-content">Auto-scroll results</span>
+                      <input
+                        type="checkbox"
+                        checked={autoScroll}
+                        onChange={(e) => setAutoScroll(e.target.checked)}
+                        className="checkbox checkbox-primary"
+                      />
                     </label>
                   </div>
                 </div>
               </div>
             )}
+
+            {error && (
+              <div className="alert alert-error">
+                <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>{error}</span>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Results Section - Right Side */}
+        <div className="space-y-3">
+          {/* Ping Button */}
+          <div className="card bg-base-100 shadow-xs">
+            <div className="card-body">
+              <button
+                onClick={isRunning ? stopPing : startPing}
+                className={`btn w-full btn-lg ${
+                  isRunning 
+                    ? 'btn-error' 
+                    : 'btn-primary'
+                }`}
+                disabled={!target.trim()}
+              >
+                {isRunning ? (
+                  <>
+                    <span className="loading loading-spinner loading-sm"></span>
+                    Stop Ping
+                  </>
+                ) : (
+                  <>
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    Start Ping
+                  </>
+                )}
+              </button>
+              {!isCalculated && (
+                <p className="text-sm text-base-content/60 text-center mt-2">
+                  Enter a target and click Start Ping to begin
+                </p>
+              )}
+            </div>
           </div>
 
-          {error && (
-            <div className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md">
-              <p className="text-red-800 dark:text-red-200 text-sm">{error}</p>
+          {/* Results Summary - Only show when calculated */}
+          {isCalculated && stats && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Ping Statistics</h3>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Target:</span>
+                    <span className="font-bold text-lg text-primary">{stats.target}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Packets:</span>
+                    <span className="font-semibold">{stats.successfulPings}/{stats.totalPings} ({stats.packetLoss}% loss)</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Avg Response:</span>
+                    <span className="font-semibold">{stats.avgResponseTime}ms</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Duration:</span>
+                    <span className="font-semibold">{Math.round(stats.duration / 1000)}s</span>
+                  </div>
+                  <div className="divider"></div>
+                  <div className="text-sm text-base-content/60">
+                    Test completed at: {new Date(stats.endTime).toLocaleString()}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Quick Actions - Only show when calculated */}
+          {isCalculated && results.length > 0 && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Quick Actions</h3>
+                <div className="space-y-2">
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      onClick={() => copyToClipboard(generateResults(), 'results')}
+                      className="btn btn-outline btn-sm"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                      </svg>
+                      Copy Results
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
           )}
         </div>
       </div>
 
-      {/* Results Section */}
-      {results.length > 0 && (
-        <div className="space-y-6">
-          {/* Statistics Card */}
-          {stats && (
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                  Ping Statistics
-                </h3>
-                <button
-                  onClick={() => copyToClipboard(generateSummary(), 'summary')}
-                  className="text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
-                >
-                  {copied === 'summary' ? 'Copied!' : 'Copy Summary'}
-                </button>
+      {/* Statistics Details */}
+      {isCalculated && stats && (
+        <div className="card bg-base-100 shadow-xs">
+          <div className="card-body">
+            <h3 className="card-title text-base">Detailed Statistics</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="flex justify-between p-3 bg-base-200/50 rounded-lg">
+                <span className="text-base-content/70">Min Response Time</span>
+                <span className="font-medium text-base-content">{stats.minResponseTime}ms</span>
               </div>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
-                <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
-                  <div className="text-sm text-gray-600 dark:text-gray-400">Target</div>
-                  <div className="text-lg font-semibold text-gray-900 dark:text-white">{stats.target}</div>
-                </div>
-                <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
-                  <div className="text-sm text-gray-600 dark:text-gray-400">Packets</div>
-                  <div className="text-lg font-semibold text-gray-900 dark:text-white">
-                    {stats.successfulPings}/{stats.totalPings} ({stats.packetLoss}% loss)
-                  </div>
-                </div>
-                <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
-                  <div className="text-sm text-gray-600 dark:text-gray-400">Avg Response</div>
-                  <div className="text-lg font-semibold text-gray-900 dark:text-white">{stats.avgResponseTime}ms</div>
-                </div>
-                <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
-                  <div className="text-sm text-gray-600 dark:text-gray-400">Duration</div>
-                  <div className="text-lg font-semibold text-gray-900 dark:text-white">{Math.round(stats.duration / 1000)}s</div>
-                </div>
+              <div className="flex justify-between p-3 bg-base-200/50 rounded-lg">
+                <span className="text-base-content/70">Max Response Time</span>
+                <span className="font-medium text-base-content">{stats.maxResponseTime}ms</span>
               </div>
-              
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="flex justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                  <span className="text-gray-700 dark:text-gray-300">Min Response Time</span>
-                  <span className="font-medium text-gray-900 dark:text-white">{stats.minResponseTime}ms</span>
-                </div>
-                <div className="flex justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                  <span className="text-gray-700 dark:text-gray-300">Max Response Time</span>
-                  <span className="font-medium text-gray-900 dark:text-white">{stats.maxResponseTime}ms</span>
-                </div>
-                <div className="flex justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                  <span className="text-gray-700 dark:text-gray-300">Packet Loss</span>
-                  <span className="font-medium text-gray-900 dark:text-white">{stats.packetLoss}%</span>
-                </div>
+              <div className="flex justify-between p-3 bg-base-200/50 rounded-lg">
+                <span className="text-base-content/70">Packet Loss</span>
+                <span className="font-medium text-base-content">{stats.packetLoss}%</span>
               </div>
             </div>
-          )}
+          </div>
+        </div>
+      )}
 
-          {/* Response Time Chart */}
-          {showChart && chartData.length > 0 && (
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-                Response Time Chart
-              </h3>
-              
-              <div className="h-64 bg-gray-50 dark:bg-gray-700 rounded-lg p-4 overflow-x-auto">
-                <div className="flex items-end h-full space-x-1 min-w-max">
-                  {chartData.map((data, index) => {
-                    const maxResponseTime = Math.max(...chartData.map(d => d.responseTime));
-                    const height = maxResponseTime > 0 ? (data.responseTime / maxResponseTime) * 100 : 0;
-                    
-                    return (
-                      <div key={index} className="flex flex-col items-center">
-                        <div 
-                          className={`w-8 rounded-t ${
-                            data.status === 'success' 
-                              ? 'bg-green-500' 
-                              : data.status === 'timeout' 
-                                ? 'bg-yellow-500' 
-                                : 'bg-red-500'
-                          }`}
-                          style={{ height: `${Math.max(height, 4)}%` }}
-                        />
-                        <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-                          {data.sequence}
-                        </div>
+      {/* Response Time Chart */}
+      {isCalculated && showChart && chartData.length > 0 && (
+        <div className="card bg-base-100 shadow-xs">
+          <div className="card-body">
+            <h3 className="card-title text-base">Response Time Chart</h3>
+            
+            <div className="h-64 bg-base-200/50 rounded-lg p-4 overflow-x-auto">
+              <div className="flex items-end h-full space-x-1 min-w-max">
+                {chartData.map((data, index) => {
+                  const maxResponseTime = Math.max(...chartData.map(d => d.responseTime));
+                  const height = maxResponseTime > 0 ? (data.responseTime / maxResponseTime) * 100 : 0;
+                  
+                  return (
+                    <div key={index} className="flex flex-col items-center">
+                      <div 
+                        className={`w-8 rounded-t ${
+                          data.status === 'success' 
+                            ? 'bg-success' 
+                            : data.status === 'timeout' 
+                              ? 'bg-warning' 
+                              : 'bg-error'
+                        }`}
+                        style={{ height: `${Math.max(height, 4)}%` }}
+                      />
+                      <div className="text-xs text-base-content/60 mt-1">
+                        {data.sequence}
                       </div>
-                    );
-                  })}
-                </div>
+                    </div>
+                  );
+                })}
               </div>
-              
-              <div className="flex justify-center space-x-6 mt-4 text-sm text-gray-600 dark:text-gray-400">
-                <div className="flex items-center">
-                  <div className="w-3 h-3 bg-green-500 rounded mr-2"></div>
-                  Success
-                </div>
-                <div className="flex items-center">
-                  <div className="w-3 h-3 bg-yellow-500 rounded mr-2"></div>
-                  Timeout
-                </div>
-                <div className="flex items-center">
-                  <div className="w-3 h-3 bg-red-500 rounded mr-2"></div>
-                  Failed
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Ping Results */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                Ping Results
-              </h3>
-              <button
-                onClick={() => copyToClipboard(generateResults(), 'results')}
-                className="text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
-              >
-                {copied === 'results' ? 'Copied!' : 'Copy Results'}
-              </button>
             </div>
             
-            <div className="max-h-96 overflow-y-auto bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+            <div className="flex justify-center space-x-6 mt-4 text-sm text-base-content/60">
+              <div className="flex items-center">
+                <div className="w-3 h-3 bg-success rounded mr-2"></div>
+                Success
+              </div>
+              <div className="flex items-center">
+                <div className="w-3 h-3 bg-warning rounded mr-2"></div>
+                Timeout
+              </div>
+              <div className="flex items-center">
+                <div className="w-3 h-3 bg-error rounded mr-2"></div>
+                Failed
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Ping Results */}
+      {isCalculated && results.length > 0 && (
+        <div className="card bg-base-100 shadow-xs">
+          <div className="card-body">
+            <h3 className="card-title text-base">Ping Results</h3>
+            
+            <div className="max-h-96 overflow-y-auto bg-base-200/50 rounded-lg p-4">
               <div className="space-y-2">
                 {results.map((result, index) => (
-                  <div key={index} className="flex items-center justify-between p-2 bg-white dark:bg-gray-800 rounded">
+                  <div key={index} className="flex items-center justify-between p-2 bg-base-100 rounded">
                     <div className="flex items-center space-x-3">
                       <span className={`text-sm font-medium ${getStatusColor(result.status)}`}>
                         {getStatusIcon(result.status)}
                       </span>
-                      <span className="text-sm text-gray-900 dark:text-white">
+                      <span className="text-sm text-base-content">
                         #{result.sequence}
                       </span>
-                      <span className="text-sm text-gray-600 dark:text-gray-400">
+                      <span className="text-sm text-base-content/60">
                         {result.target}
                       </span>
                     </div>
                     
-                    <div className="text-sm text-gray-600 dark:text-gray-400">
+                    <div className="text-sm text-base-content/60">
                       {result.status === 'success' ? (
                         <>
-                          <span className="text-green-600">{result.responseTime}ms</span>
+                          <span className="text-success">{result.responseTime}ms</span>
                           <span className="ml-2">TTL={result.ttl}</span>
                         </>
                       ) : result.status === 'timeout' ? (
-                        <span className="text-yellow-600">Request timed out</span>
+                        <span className="text-warning">Request timed out</span>
                       ) : (
-                        <span className="text-red-600">Request failed</span>
+                        <span className="text-error">Request failed</span>
                       )}
                     </div>
                   </div>
@@ -600,78 +686,82 @@ End: ${new Date(stats.endTime).toLocaleString()}`;
 
       {/* History Section */}
       {history.length > 0 && (
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-            Recent Ping Tests
-          </h3>
-          
-          <div className="space-y-2">
-            {history.map((pingStat, index) => (
-              <div
-                key={index}
-                onClick={() => {
-                  setTarget(pingStat.target);
-                  if (!isRunning) {
-                    startPing();
-                  }
-                }}
-                className="p-3 bg-gray-50 dark:bg-gray-700 rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors"
-              >
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="font-medium text-gray-900 dark:text-white">{pingStat.target}</div>
-                    <div className="text-sm text-gray-600 dark:text-gray-400">
-                      {pingStat.successfulPings}/{pingStat.totalPings} packets ({pingStat.packetLoss}% loss) - Avg: {pingStat.avgResponseTime}ms
+        <div className="card bg-base-100 shadow-xs">
+          <div className="card-body">
+            <h3 className="card-title text-base">Recent Ping Tests</h3>
+            <div className="space-y-2">
+              {history.map((pingStat, index) => (
+                <div
+                  key={index}
+                  onClick={() => {
+                    setTarget(pingStat.target);
+                    // Start ping immediately when clicking on history item
+                    setTimeout(() => {
+                      if (!isRunning) {
+                        startPing();
+                      }
+                    }, 100);
+                  }}
+                  className="p-3 bg-base-200/50 rounded-lg cursor-pointer hover:bg-base-300 transition-colors"
+                >
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="font-medium text-base-content">{pingStat.target}</div>
+                      <div className="text-sm text-base-content/60">
+                        {pingStat.successfulPings}/{pingStat.totalPings} packets ({pingStat.packetLoss}% loss) - Avg: {pingStat.avgResponseTime}ms
+                      </div>
+                    </div>
+                    <div className="text-sm text-base-content/40">
+                      {new Date(pingStat.startTime).toLocaleTimeString()}
                     </div>
                   </div>
-                  <div className="text-sm text-gray-500 dark:text-gray-400">
-                    {new Date(pingStat.startTime).toLocaleTimeString()}
-                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       )}
 
       {/* About Section */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-          About Ping Simulator
-        </h3>
-        
-        <div className="prose dark:prose-invert max-w-none">
-          <p className="text-gray-600 dark:text-gray-400 mb-4">
-            Ping simulator tests network connectivity by sending ICMP echo request packets to a target host 
-            and measuring the response times. This tool helps diagnose network issues, measure latency, 
-            and assess network performance.
-          </p>
-          
-          <h4 className="text-md font-semibold text-gray-900 dark:text-white mb-2">How It Works:</h4>
-          <ul className="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-1 mb-4">
-            <li>Sends ICMP echo request packets to the target host</li>
-            <li>Measures round-trip time for each packet</li>
-            <li>Calculates packet loss percentage</li>
-            <li>Provides statistical analysis of response times</li>
-          </ul>
-          
-          <h4 className="text-md font-semibold text-gray-900 dark:text-white mb-2">Common Uses:</h4>
-          <ul className="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-1 mb-4">
-            <li>Network connectivity testing and troubleshooting</li>
-            <li>Measuring network latency and performance</li>
-            <li>Detecting network congestion and packet loss</li>
-            <li>Monitoring network stability over time</li>
-            <li>Testing DNS resolution and routing</li>
-          </ul>
-          
-          <h4 className="text-md font-semibold text-gray-900 dark:text-white mb-2">Important Notes:</h4>
-          <ul className="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-1">
-            <li>This is a simulation - real ping requires system-level access</li>
-            <li>Some networks may block ICMP packets</li>
-            <li>Response times may vary based on network conditions</li>
-            <li>Packet loss can indicate network congestion or issues</li>
-            <li>High latency may indicate network problems or distance</li>
-          </ul>
+      <div className="card bg-base-100 shadow-xs">
+        <div className="card-body">
+          <h3 className="card-title text-base">
+            About Ping Simulator
+          </h3>
+          <div className="space-y-3 text-sm">
+            <p className="text-base-content/80 leading-relaxed">
+              Ping simulator tests network connectivity by sending ICMP echo request packets to a target host 
+              and measuring the response times. This tool helps diagnose network issues, measure latency, 
+              and assess network performance.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <h4 className="font-medium mb-2">How It Works:</h4>
+                <ul className="space-y-1 text-xs">
+                  <li>• Sends ICMP echo request packets to the target host</li>
+                  <li>• Measures round-trip time for each packet</li>
+                  <li>• Calculates packet loss percentage</li>
+                  <li>• Provides statistical analysis of response times</li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-medium mb-2">Common Uses:</h4>
+                <ul className="space-y-1 text-xs">
+                  <li>• Network connectivity testing and troubleshooting</li>
+                  <li>• Measuring network latency and performance</li>
+                  <li>• Detecting network congestion and packet loss</li>
+                  <li>• Monitoring network stability over time</li>
+                  <li>• Testing DNS resolution and routing</li>
+                </ul>
+              </div>
+            </div>
+            <div className="alert alert-info">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" className="stroke-current shrink-0 w-6 h-6">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span>This is a simulation - real ping requires system-level access. Some networks may block ICMP packets.</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
