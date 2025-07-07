@@ -163,6 +163,9 @@ import { fiberIntakeCalculatorFAQs } from '../tools/Health/Fiber Intake Calculat
 import DNSLookup from '../tools/network/DNS Lookup/DNSLookup';
 import DNSLookupAbout from '../tools/network/DNS Lookup/DNSLookupAbout';
 import { dnsLookupFAQs } from '../tools/network/DNS Lookup/dnsLookupFaqs';
+import WHOISLookup from '../tools/network/Who is Lookup/WHOISLookup';
+import WHOISLookupAbout from '../tools/network/Who is Lookup/WHOISLookupAbout';
+import { whoisLookupFAQs } from '../tools/network/Who is Lookup/whoisLookupFAQs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -220,6 +223,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "water-intake-calculator": WaterIntakeCalculator,
   "fiber-intake-calculator": FiberIntakeCalculator,
   "dns-lookup-tool": DNSLookup,
+  "whois-lookup-domain-information": WHOISLookup,
 };
 
 // Function to get component by tool ID
@@ -289,6 +293,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "water-intake-calculator": WaterIntakeCalculatorAbout,
     "fiber-intake-calculator": FiberIntakeCalculatorAbout,
     "dns-lookup-tool": DNSLookupAbout,
+    "whois-lookup-domain-information": WHOISLookupAbout,
   };
   return aboutComponents[toolId] || null;
 };
@@ -350,6 +355,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "water-intake-calculator": waterIntakeCalculatorFAQs,
     "fiber-intake-calculator": fiberIntakeCalculatorFAQs,
     "dns-lookup-tool": dnsLookupFAQs,
+    "whois-lookup-domain-information": whoisLookupFAQs,
   };
   return faqData[toolId] || null;
 }; 
