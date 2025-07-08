@@ -240,7 +240,14 @@ export default function TargetHeartRateCalculator() {
   }
 
   // Method comparison data
-  const methodComparisonData = [];
+  const methodComparisonData: {
+    method: string;
+    maxHR: number;
+    moderateMin: number;
+    moderateMax: number;
+    vigorousMin: number;
+    vigorousMax: number;
+  }[] = [];
   const methods = [
     { name: 'Fox', key: 'fox' },
     { name: 'Haskell', key: 'haskell' },

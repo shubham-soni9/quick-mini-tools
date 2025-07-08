@@ -103,16 +103,50 @@ export default function PPFCalculator() {
       maturityAmount: Math.round(balance),
       totalContribution,
       totalInterest: Math.round(totalInterest),
-      effectiveRate: Math.round(effectiveRate * 100) / 100,
-      yearlyData
+      effectiveRate: Math.round(effectiveRate * 100) / 100
     };
   };
 
   // Process PPF calculation
   const calculatePPFInvestment = () => {
-    const result = calculatePPF(ppfDetails.monthlyContribution, ppfDetails.tenure, ppfDetails.interestRate);
-    setPpfDetails(result);
-    setYearlyBreakdown(result.yearlyData || []);
+    const annualContribution = ppfDetails.monthlyContribution * 12;
+    const monthlyRate = ppfDetails.interestRate / 12 / 100;
+    const totalMonths = ppfDetails.tenure * 12;
+    let balance = 0;
+    const yearlyData: YearlyBreakdown[] = [];
+    for (let year = 1; year <= ppfDetails.tenure; year++) {
+      const openingBalance = balance;
+      let yearContribution = 0;
+      let yearInterest = 0;
+      for (let month = 1; month <= 12; month++) {
+        balance += ppfDetails.monthlyContribution;
+        yearContribution += ppfDetails.monthlyContribution;
+        const monthlyInterest = balance * monthlyRate;
+        balance += monthlyInterest;
+        yearInterest += monthlyInterest;
+      }
+      yearlyData.push({
+        year,
+        openingBalance: Math.round(openingBalance),
+        contribution: yearContribution,
+        interest: Math.round(yearInterest),
+        closingBalance: Math.round(balance)
+      });
+    }
+    const totalContribution = annualContribution * ppfDetails.tenure;
+    const totalInterest = balance - totalContribution;
+    const effectiveRate = ((balance / totalContribution) ** (1 / ppfDetails.tenure) - 1) * 100;
+    setPpfDetails({
+      monthlyContribution: ppfDetails.monthlyContribution,
+      annualContribution,
+      tenure: ppfDetails.tenure,
+      interestRate: ppfDetails.interestRate,
+      maturityAmount: Math.round(balance),
+      totalContribution,
+      totalInterest: Math.round(totalInterest),
+      effectiveRate: Math.round(effectiveRate * 100) / 100
+    });
+    setYearlyBreakdown(yearlyData);
     setIsCalculated(true);
   };
 

@@ -245,7 +245,7 @@ export default function LoanComparisonCalculator() {
   const downloadCSV = () => {
     const headers = ['Month', ...loanOptions.flatMap(opt => [`${opt.name} EMI`, `${opt.name} Principal`, `${opt.name} Interest`, `${opt.name} Balance`])].join(',') + '\n';
     const csvContent = headers + amortizationSchedules.map(row => {
-      const values = [row.month];
+      const values = [String(row.month)];
       loanOptions.forEach(option => {
         values.push(
           String((row[`${option.id}_emi`] as number) || ''),
