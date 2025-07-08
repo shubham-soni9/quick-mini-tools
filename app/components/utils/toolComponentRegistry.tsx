@@ -486,6 +486,19 @@ import { carJumpDistanceCalculatorFAQs } from '../tools/physics/Car Jump Distanc
 import { conservationOfMomentumCalculatorFAQs } from '../tools/physics/Conservation of Momentum Calculator/conservationofmomentumcalculatorFaqs';
 import { displacementCalculatorFAQs } from '../tools/physics/Displacement Calculator/displacementcalculatorFaqs';
 import { freeFallCalculatorFAQs } from '../tools/physics/Free Fall Calculator/freefallcalculatorFaqs';
+import { frictionCalculatorFAQs } from '../tools/physics/Friction Calculator/frictioncalculatorFaqs';
+import { groundSpeedCalculatorFAQs } from '../tools/physics/Ground Speed Calculator/groundspeedcalculatorFaqs';
+import { impulseAndMomentumCalculatorFAQs } from '../tools/physics/Impulse and Momentum Calculator/impulseandmomentumcalculatorFaqs';
+import { inclinedPlaneCalculatorFAQs } from '../tools/physics/Inclined Plane Calculator/inclinedplanecalculatorFaqs';
+import { momentumCalculatorFAQs } from '../tools/physics/Momentum Calculator/momentumcalculatorFaqs';
+import { muzzleVelocityCalculatorFAQs } from '../tools/physics/Muzzle Velocity Calculator/muzzlevelocitycalculatorFaqs';
+import { polarMomentOfInertiaCalculatorFAQs } from '../tools/physics/Polar Moment of Inertia Calculator/polarmomentofinertiacalculatorFaqs';
+import { projectileMotionCalculatorFAQs } from '../tools/physics/Projectile Motion Calculator/projectilemotioncalculatorFaqs';
+import { projectileRangeCalculatorFAQs } from '../tools/physics/Projectile Range Calculator/projectilerangecalculatorFaqs';
+import { quarterMileCalculatorFAQs } from '../tools/physics/Quarter Mile Calculator/quartermilecalculatorFaqs';
+import { resultantVelocityCalculatorFAQs } from '../tools/physics/Resultant Velocity Calculator/resultantvelocitycalculatorFaqs';
+import { rollingResistanceCalculatorFAQs } from '../tools/physics/Rolling Resistance Calculator/rollingresistancecalculatorFaqs';
+import { freeFallWithAirResistanceFAQs } from '../tools/physics/Free Fall with Air Resistance Calculator/freefallwithairresistancecalculatorFaqs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -922,22 +935,22 @@ export const getToolFaqData = (toolId: string): Array<{ question: string; answer
     "conservation-of-momentum-calculator": conservationOfMomentumCalculatorFAQs,
     "displacement-calculator": displacementCalculatorFAQs,
     "free-fall-calculator": freeFallCalculatorFAQs,
-    "free-fall-with-air-resistance-calculator": freeFallWithAirResistanceCalculatorFAQs,
+    "free-fall-with-air-resistance-calculator": freeFallWithAirResistanceFAQs,
     "friction-calculator": frictionCalculatorFAQs,
     "ground-speed-calculator": groundSpeedCalculatorFAQs,
     "horizontal-projectile-motion-calculator": horizontalprojectilemotioncalculatorFAQs,
-    "impulse-and-momentum-calculator": impulseandmomentumcalculatorFAQs,
-    "inclined-plane-calculator": inclinedplanecalculatorFAQs,
+    "impulse-and-momentum-calculator": impulseAndMomentumCalculatorFAQs,
+    "inclined-plane-calculator": inclinedPlaneCalculatorFAQs,
     "magnitude-of-acceleration-calculator": magnitudeofaccelerationcalculatorFAQs,
     "maximum-height-calculator": maximumheightcalculatorFAQs,
-    "momentum-calculator": momentumcalculatorFAQs,
-    "muzzle-velocity-calculator": muzzlevelocitycalculatorFAQs,
-    "polar-moment-of-inertia-calculator": polarmomentofinertiacalculatorFAQs,
-    "projectile-motion-calculator": projectilemotioncalculatorFAQs,
-    "projectile-range-calculator": projectilerangecalculatorFAQs,
-    "quarter-mile-calculator": quartermilecalculatorFAQs,
-    "resultant-velocity-calculator": resultantvelocitycalculatorFAQs,
-    "rolling-resistance-calculator": rollingresistancecalculatorFAQs,
+    "momentum-calculator": momentumCalculatorFAQs,
+    "muzzle-velocity-calculator": muzzleVelocityCalculatorFAQs,
+    "polar-moment-of-inertia-calculator": polarMomentOfInertiaCalculatorFAQs,
+    "projectile-motion-calculator": projectileMotionCalculatorFAQs,
+    "projectile-range-calculator": projectileRangeCalculatorFAQs,
+    "quarter-mile-calculator": quarterMileCalculatorFAQs,
+    "resultant-velocity-calculator": resultantVelocityCalculatorFAQs,
+    "rolling-resistance-calculator": rollingResistanceCalculatorFAQs,
     "sled-ride-calculator": sledridecalculatorFAQs,
     "suvat-calculator": suvatcalculatorFAQs,
     "terminal-velocity-calculator": terminalvelocitycalculatorFAQs,
@@ -996,7 +1009,7 @@ export const getToolFaqData = (toolId: string): Array<{ question: string; answer
     "power-calculator": powercalculatorFAQs,
     "resistance-calculator": resistancecalculatorFAQs,
     "focal-length-calculator": focallengthcalculatorFAQs,
-    "magnification-calculator": magnificationcalculatorFAQs,
+    "magnification-calculator": magneticfieldcalculatorFAQs,
     "refraction-calculator": refractioncalculatorFAQs,
     "thin-lens-calculator": thinlenscalculatorFAQs,
     "bernoulli-equation-calculator": bernoulliequationcalculatorFAQs,
