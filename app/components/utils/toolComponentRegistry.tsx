@@ -211,37 +211,27 @@ import { webSocketToolFAQs } from '../tools/network/Websocket Test Tool/WebSocke
 import InternetHealthCheck from '../tools/network/Internet Health Check/InternetHealthCheck';
 import BallisticCoefficientCalculator from '../tools/physics/Ballistic Coefficient Calculator/BallisticCoefficientCalculator';
 import BallisticCoefficientCalculatorAbout from '../tools/physics/Ballistic Coefficient Calculator/BallisticCoefficientCalculatorAbout';
-import { ballisticcoefficientcalculatorFAQs } from '../tools/physics/Ballistic Coefficient Calculator/ballisticcoefficientcalculatorFaqs';
 import CarJumpDistanceCalculator from '../tools/physics/Car Jump Distance Calculator/CarJumpDistanceCalculator';
 import CarJumpDistanceCalculatorAbout from '../tools/physics/Car Jump Distance Calculator/CarJumpDistanceCalculatorAbout';
-import { carjumpdistancecalculatorFAQs } from '../tools/physics/Car Jump Distance Calculator/carjumpdistancecalculatorFaqs';
 import ConservationOfMomentumCalculator from '../tools/physics/Conservation of Momentum Calculator/ConservationOfMomentumCalculator';
 import ConservationOfMomentumCalculatorAbout from '../tools/physics/Conservation of Momentum Calculator/ConservationOfMomentumCalculatorAbout';
-import { conservationofmomentumcalculatorFAQs } from '../tools/physics/Conservation of Momentum Calculator/conservationofmomentumcalculatorFaqs';
 import DisplacementCalculator from '../tools/physics/Displacement Calculator/DisplacementCalculator';
 import DisplacementCalculatorAbout from '../tools/physics/Displacement Calculator/DisplacementCalculatorAbout';
-import { displacementcalculatorFAQs } from '../tools/physics/Displacement Calculator/displacementcalculatorFaqs';
 import FreeFallCalculator from '../tools/physics/Free Fall Calculator/FreeFallCalculator';
 import FreeFallCalculatorAbout from '../tools/physics/Free Fall Calculator/FreeFallCalculatorAbout';
-import { freefallcalculatorFAQs } from '../tools/physics/Free Fall Calculator/freefallcalculatorFaqs';
 import FreeFallWithAirResistanceCalculator from '../tools/physics/Free Fall with Air Resistance Calculator/FreeFallWithAirResistanceCalculator';
 import FreeFallWithAirResistanceCalculatorAbout from '../tools/physics/Free Fall with Air Resistance Calculator/FreeFallWithAirResistanceCalculatorAbout';
-import { freefallwithairresistancecalculatorFAQs } from '../tools/physics/Free Fall with Air Resistance Calculator/freefallwithairresistancecalculatorFaqs';
 import FrictionCalculator from '../tools/physics/Friction Calculator/FrictionCalculator';
 import FrictionCalculatorAbout from '../tools/physics/Friction Calculator/FrictionCalculatorAbout';
-import { frictioncalculatorFAQs } from '../tools/physics/Friction Calculator/frictioncalculatorFaqs';
 import GroundSpeedCalculator from '../tools/physics/Ground Speed Calculator/GroundSpeedCalculator';
 import GroundSpeedCalculatorAbout from '../tools/physics/Ground Speed Calculator/GroundSpeedCalculatorAbout';
-import { groundspeedcalculatorFAQs } from '../tools/physics/Ground Speed Calculator/groundspeedcalculatorFaqs';
 import HorizontalProjectileMotionCalculator from '../tools/physics/Horizontal Projectile Motion Calculator/HorizontalProjectileMotionCalculator';
 import HorizontalProjectileMotionCalculatorAbout from '../tools/physics/Horizontal Projectile Motion Calculator/HorizontalProjectileMotionCalculatorAbout';
 import { horizontalprojectilemotioncalculatorFAQs } from '../tools/physics/Horizontal Projectile Motion Calculator/horizontalprojectilemotioncalculatorFaqs';
 import ImpulseAndMomentumCalculator from '../tools/physics/Impulse and Momentum Calculator/ImpulseAndMomentumCalculator';
 import ImpulseAndMomentumCalculatorAbout from '../tools/physics/Impulse and Momentum Calculator/ImpulseAndMomentumCalculatorAbout';
-import { impulseandmomentumcalculatorFAQs } from '../tools/physics/Impulse and Momentum Calculator/impulseandmomentumcalculatorFaqs';
 import InclinedPlaneCalculator from '../tools/physics/Inclined Plane Calculator/InclinedPlaneCalculator';
 import InclinedPlaneCalculatorAbout from '../tools/physics/Inclined Plane Calculator/InclinedPlaneCalculatorAbout';
-import { inclinedplanecalculatorFAQs } from '../tools/physics/Inclined Plane Calculator/inclinedplanecalculatorFaqs';
 import MagnitudeOfAccelerationCalculator from '../tools/physics/Magnitude of Acceleration Calculator/MagnitudeOfAccelerationCalculator';
 import MagnitudeOfAccelerationCalculatorAbout from '../tools/physics/Magnitude of Acceleration Calculator/MagnitudeOfAccelerationCalculatorAbout';
 import { magnitudeofaccelerationcalculatorFAQs } from '../tools/physics/Magnitude of Acceleration Calculator/magnitudeofaccelerationcalculatorFaqs';
@@ -250,28 +240,20 @@ import MaximumHeightCalculatorAbout from '../tools/physics/Maximum Height Calcul
 import { maximumheightcalculatorFAQs } from '../tools/physics/Maximum Height Calculator – Projectile Motion/maximumheightcalculatorFaqs';
 import MomentumCalculator from '../tools/physics/Momentum Calculator/MomentumCalculator';
 import MomentumCalculatorAbout from '../tools/physics/Momentum Calculator/MomentumCalculatorAbout';
-import { momentumcalculatorFAQs } from '../tools/physics/Momentum Calculator/momentumcalculatorFaqs';
 import MuzzleVelocityCalculator from '../tools/physics/Muzzle Velocity Calculator/MuzzleVelocityCalculator';
 import MuzzleVelocityCalculatorAbout from '../tools/physics/Muzzle Velocity Calculator/MuzzleVelocityCalculatorAbout';
-import { muzzlevelocitycalculatorFAQs } from '../tools/physics/Muzzle Velocity Calculator/muzzlevelocitycalculatorFaqs';
 import PolarMomentOfInertiaCalculator from '../tools/physics/Polar Moment of Inertia Calculator/PolarMomentOfInertiaCalculator';
 import PolarMomentOfInertiaCalculatorAbout from '../tools/physics/Polar Moment of Inertia Calculator/PolarMomentOfInertiaCalculatorAbout';
-import { polarmomentofinertiacalculatorFAQs } from '../tools/physics/Polar Moment of Inertia Calculator/polarmomentofinertiacalculatorFaqs';
 import ProjectileMotionCalculator from '../tools/physics/Projectile Motion Calculator/ProjectileMotionCalculator';
 import ProjectileMotionCalculatorAbout from '../tools/physics/Projectile Motion Calculator/ProjectileMotionCalculatorAbout';
-import { projectilemotioncalculatorFAQs } from '../tools/physics/Projectile Motion Calculator/projectilemotioncalculatorFaqs';
 import ProjectileRangeCalculator from '../tools/physics/Projectile Range Calculator/ProjectileRangeCalculator';
 import ProjectileRangeCalculatorAbout from '../tools/physics/Projectile Range Calculator/ProjectileRangeCalculatorAbout';
-import { projectilerangecalculatorFAQs } from '../tools/physics/Projectile Range Calculator/projectilerangecalculatorFaqs';
 import QuarterMileCalculator from '../tools/physics/Quarter Mile Calculator/QuarterMileCalculator';
 import QuarterMileCalculatorAbout from '../tools/physics/Quarter Mile Calculator/QuarterMileCalculatorAbout';
-import { quartermilecalculatorFAQs } from '../tools/physics/Quarter Mile Calculator/quartermilecalculatorFaqs';
 import ResultantVelocityCalculator from '../tools/physics/Resultant Velocity Calculator/ResultantVelocityCalculator';
 import ResultantVelocityCalculatorAbout from '../tools/physics/Resultant Velocity Calculator/ResultantVelocityCalculatorAbout';
-import { resultantvelocitycalculatorFAQs } from '../tools/physics/Resultant Velocity Calculator/resultantvelocitycalculatorFaqs';
 import RollingResistanceCalculator from '../tools/physics/Rolling Resistance Calculator/RollingResistanceCalculator';
 import RollingResistanceCalculatorAbout from '../tools/physics/Rolling Resistance Calculator/RollingResistanceCalculatorAbout';
-import { rollingresistancecalculatorFAQs } from '../tools/physics/Rolling Resistance Calculator/rollingresistancecalculatorFaqs';
 import SledRideCalculator from '../tools/physics/Sled Ride Calculator/SledRideCalculator';
 import SledRideCalculatorAbout from '../tools/physics/Sled Ride Calculator/SledRideCalculatorAbout';
 import { sledridecalculatorFAQs } from '../tools/physics/Sled Ride Calculator/sledridecalculatorFaqs';
@@ -445,7 +427,6 @@ import FocalLengthCalculatorAbout from '../tools/physics/Focal Length Calculator
 import { focallengthcalculatorFAQs } from '../tools/physics/Focal Length Calculator/focallengthcalculatorFaqs';
 import MagnificationCalculator from '../tools/physics/Magnification Calculator/MagnificationCalculator';
 import MagnificationCalculatorAbout from '../tools/physics/Magnification Calculator/MagnificationCalculatorAbout';
-import { magnificationcalculatorFAQs } from '../tools/physics/Magnification Calculator/magnificationcalculatorFaqs';
 import RefractionCalculator from '../tools/physics/Refraction Calculator/RefractionCalculator';
 import RefractionCalculatorAbout from '../tools/physics/Refraction Calculator/RefractionCalculatorAbout';
 import { refractioncalculatorFAQs } from '../tools/physics/Refraction Calculator/refractioncalculatorFaqs';
@@ -500,6 +481,11 @@ import { surfacetensioncalculatorFAQs } from '../tools/physics/Surface Tension C
 import WarpSpeedCalculator from '../tools/physics/Warp Speed Calculator/WarpSpeedCalculator';
 import WarpSpeedCalculatorAbout from '../tools/physics/Warp Speed Calculator/WarpSpeedCalculatorAbout';
 import { warpspeedcalculatorFAQs } from '../tools/physics/Warp Speed Calculator/warpspeedcalculatorFaqs';
+import { ballisticCoefficientCalculatorFAQs } from '../tools/physics/Ballistic Coefficient Calculator/ballisticcoefficientcalculatorFaqs';
+import { carJumpDistanceCalculatorFAQs } from '../tools/physics/Car Jump Distance Calculator/carjumpdistancecalculatorFaqs';
+import { conservationOfMomentumCalculatorFAQs } from '../tools/physics/Conservation of Momentum Calculator/conservationofmomentumcalculatorFaqs';
+import { displacementCalculatorFAQs } from '../tools/physics/Displacement Calculator/displacementcalculatorFaqs';
+import { freeFallCalculatorFAQs } from '../tools/physics/Free Fall Calculator/freefallcalculatorFaqs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -931,15 +917,14 @@ export const getToolFaqData = (toolId: string): Array<{ question: string; answer
     "npv-calculator": npvCalculatorFAQs,
     "latency-monitor": latencyMonitorFAQs,
     "websocket-test-tool": webSocketToolFAQs,
-     "arrow-speed-calculator": arrowSpeedCalculatorFAQs,
-    "ballistic-coefficient-calculator": ballisticcoefficientcalculatorFAQs,
-    "car-jump-distance-calculator": carjumpdistancecalculatorFAQs,
-    "conservation-of-momentum-calculator": conservationofmomentumcalculatorFAQs,
-    "displacement-calculator": displacementcalculatorFAQs,
-    "free-fall-calculator": freefallcalculatorFAQs,
-    "free-fall-with-air-resistance-calculator": freefallwithairresistancecalculatorFAQs,
-    "friction-calculator": frictioncalculatorFAQs,
-    "ground-speed-calculator": groundspeedcalculatorFAQs,
+    "ballistic-coefficient-calculator": ballisticCoefficientCalculatorFAQs,
+    "car-jump-distance-calculator": carJumpDistanceCalculatorFAQs,
+    "conservation-of-momentum-calculator": conservationOfMomentumCalculatorFAQs,
+    "displacement-calculator": displacementCalculatorFAQs,
+    "free-fall-calculator": freeFallCalculatorFAQs,
+    "free-fall-with-air-resistance-calculator": freeFallWithAirResistanceCalculatorFAQs,
+    "friction-calculator": frictionCalculatorFAQs,
+    "ground-speed-calculator": groundSpeedCalculatorFAQs,
     "horizontal-projectile-motion-calculator": horizontalprojectilemotioncalculatorFAQs,
     "impulse-and-momentum-calculator": impulseandmomentumcalculatorFAQs,
     "inclined-plane-calculator": inclinedplanecalculatorFAQs,
