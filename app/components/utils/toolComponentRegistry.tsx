@@ -205,6 +205,9 @@ import { npvCalculatorFAQs } from '../tools/finance/NPV Calculator/npvCalculator
 import LatencyMonitor from '../tools/network/Latency Monitor/LatencyMonitor';
 import LatencyMonitorAbout from '../tools/network/Latency Monitor/LatencyMonitorAbout';
 import { latencyMonitorFAQs } from '../tools/network/Latency Monitor/latencyMonitorFAQs';
+import WebSocketTool from '../tools/network/Websocket Test Tool/WebSocketTool';
+import WebsocketToolAbout from '../tools/network/Websocket Test Tool/WebSocketToolAbout';
+import { webSocketToolFAQs } from '../tools/network/Websocket Test Tool/WebSocketToolFaqs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -276,6 +279,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "packet-loss-test": PacketLossTest,
   "latency-monitor": LatencyMonitor,
   "npv-calculator": NPVCalculator,
+  "websocket-test-tool": WebSocketTool,
 };
 
 // Function to get component by tool ID
@@ -359,6 +363,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "packet-loss-test": PacketLossTestAbout,
     "npv-calculator": NPVCalculatorAbout,
     "latency-monitor": LatencyMonitorAbout,
+    "websocket-test-tool": WebsocketToolAbout,
   };
   return aboutComponents[toolId] || null;
 };
@@ -434,6 +439,7 @@ export const getToolFaqData = (toolId: string): any[] | null => {
     "packet-loss-test": packetLossTestFAQs,
     "npv-calculator": npvCalculatorFAQs,
     "latency-monitor": latencyMonitorFAQs,
+    "websocket-test-tool": webSocketToolFAQs,
   };
   return faqData[toolId] || null;
 };  
