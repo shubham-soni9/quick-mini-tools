@@ -176,7 +176,7 @@ export const networkTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "internet-health-check-dashboard",
+    id: "internet-health-check",
     name: "Internet Health Check",
     description: "Comprehensive network diagnostics including ping, DNS, speed, and connectivity tests.",
     icon: "🏥",

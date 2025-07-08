@@ -208,6 +208,7 @@ import { latencyMonitorFAQs } from '../tools/network/Latency Monitor/latencyMoni
 import WebSocketTool from '../tools/network/Websocket Test Tool/WebSocketTool';
 import WebsocketToolAbout from '../tools/network/Websocket Test Tool/WebSocketToolAbout';
 import { webSocketToolFAQs } from '../tools/network/Websocket Test Tool/WebSocketToolFaqs';
+import InternetHealthCheck from '../tools/network/Internet Health Check/InternetHealthCheck';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -280,6 +281,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "latency-monitor": LatencyMonitor,
   "npv-calculator": NPVCalculator,
   "websocket-test-tool": WebSocketTool,
+  "internet-health-check": InternetHealthCheck,
 };
 
 // Function to get component by tool ID
