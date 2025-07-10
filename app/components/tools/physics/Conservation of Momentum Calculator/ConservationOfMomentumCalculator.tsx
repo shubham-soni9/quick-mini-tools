@@ -49,6 +49,7 @@ export default function MomentumCalculator() {
 
   const [isCalculated, setIsCalculated] = useState(false);
   const [results, setResults] = useState<CalculationResult | null>(null);
+  const [copied, setCopied] = useState<null | 'summary' | 'table'>(null);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -142,6 +143,30 @@ export default function MomentumCalculator() {
     setResults(null);
   };
 
+  const copyToClipboard = (content: string, type: 'summary' | 'table') => {
+    navigator.clipboard.writeText(content);
+    setCopied(type);
+    setTimeout(() => setCopied(null), 1000);
+  };
+
+  const downloadCSV = () => {
+    if (!results || results.errorMessage) return;
+    
+    const headers = 'Object,Mass (kg),Initial Velocity (m/s),Final Velocity (m/s),Initial Momentum (kg·m/s),Final Momentum (kg·m/s)\n';
+    const csvContent = headers + 
+      `Object 1,${system.mass1},${system.initialVelocity1},${system.finalVelocity1},${results.initialMomentum1.toFixed(2)},${results.finalMomentum1.toFixed(2)}\n` +
+      `Object 2,${system.mass2},${system.initialVelocity2},${system.finalVelocity2},${results.initialMomentum2.toFixed(2)},${results.finalMomentum2.toFixed(2)}\n` +
+      `Total,,,${results.totalInitialMomentum.toFixed(2)},${results.totalFinalMomentum.toFixed(2)}\n`;
+    
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `momentum_calculation_${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   // Memoize chart data to prevent recalculation on every render
   const chartData = useMemo(() => {
     if (!results || results.errorMessage) return { conservationData: [], distributionData: [] };
@@ -167,204 +192,270 @@ export default function MomentumCalculator() {
   };
 
   return (
-    <div className="w-full mx-auto p-2 md:p-4 bg-base-200/30 rounded-lg">
-        {/* Calculator Title and Explanation */}
-        <div className="text-center mb-6">
-            <h1 className="text-3xl md:text-4xl font-bold text-primary">Conservation of Momentum Calculator</h1>
-            <p className="mt-2 text-base-content/80 max-w-3xl mx-auto">
-                This tool calculates an unknown variable in a two-object collision based on the principle of conservation of momentum.
-                Provide five of the six variables, select the one to solve for, and hit Calculate.
-            </p>
+    <div className="space-y-3">
+      {/* Main Calculator Section */}
+      <div className="flex flex-col lg:flex-row gap-2">
+        {/* Input Section - Left Side */}
+        <div className="card bg-base-100 h-fit">
+          <div className="card-body space-y-4">
+            <h2 className="card-title text-xl">System Configuration</h2>
+
+            {/* Variable to Solve Selector */}
+            <div className="form-control w-full">
+              <label className="label">
+                <span className="label-text font-medium text-base-content">Variable to Solve For</span>
+                <span className="label-text-alt text-base-content/60">Required</span>
+              </label>
+              <select
+                name="variableToSolve"
+                value={system.variableToSolve}
+                onChange={handleInputChange}
+                className="select select-primary w-full"
+              >
+                <option value="finalVelocity1">Final Velocity 1 (v₁)</option>
+                <option value="finalVelocity2">Final Velocity 2 (v₂)</option>
+                <option value="initialVelocity1">Initial Velocity 1 (u₁)</option>
+                <option value="initialVelocity2">Initial Velocity 2 (u₂)</option>
+                <option value="mass1">Mass 1 (m₁)</option>
+                <option value="mass2">Mass 2 (m₂)</option>
+              </select>
+              <div className="mt-2 text-sm text-base-content/50">
+                Select which variable you want to calculate
+              </div>
+            </div>
+
+            {/* Input Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+              {(Object.keys(system) as Array<keyof MomentumState>)
+                .filter(key => key !== 'variableToSolve')
+                .map(key => (
+                  <div key={key} className="form-control">
+                    <label className="label">
+                      <span className="label-text font-medium text-base-content">{variableLabels[key]}</span>
+                      {system.variableToSolve === key && (
+                        <span className="label-text-alt text-primary">To Solve</span>
+                      )}
+                    </label>
+                    <input
+                      type="number"
+                      name={key}
+                      value={system[key]}
+                      onChange={handleInputChange}
+                      placeholder="Enter value"
+                      className="input input-bordered w-full"
+                      disabled={system.variableToSolve === key}
+                      step="0.01"
+                    />
+                  </div>
+                ))}
+            </div>
+
+            {/* Action buttons */}
+            <div className="flex justify-end gap-2 pt-4">
+              <button 
+                onClick={() => copyToClipboard(
+                  `Variable to solve: ${variableLabels[system.variableToSolve]}\nMass 1: ${system.mass1} kg\nInitial Velocity 1: ${system.initialVelocity1} m/s\nMass 2: ${system.mass2} kg\nInitial Velocity 2: ${system.initialVelocity2} m/s\nFinal Velocity 1: ${system.finalVelocity1} m/s\nFinal Velocity 2: ${system.finalVelocity2} m/s`,
+                  'summary'
+                )}
+                disabled={!isCalculated}
+                className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy Summary</span>
+              </button>
+              <button 
+                onClick={clearAll}
+                className="btn btn-outline btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <span className="hidden sm:inline">Clear</span>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-4">
-            {/* Left Side: Inputs and Controls */}
-            <div className="w-full lg:w-1/2 xl:w-2/5">
-                <div className="card bg-base-100 shadow-md">
-                    <div className="card-body">
-                        <h2 className="card-title text-xl">System Configuration</h2>
+        {/* Results Section - Right Side */}
+        <div className="space-y-3">
+          {/* Calculate Button */}
+          <div className="card bg-base-100">
+            <div className="card-body">
+              <button
+                onClick={calculateMomentum}
+                className="btn btn-primary w-full btn-lg"
+                disabled={Object.values(system).filter((val, key) => key !== 'variableToSolve' && system.variableToSolve !== Object.keys(system)[key]).some(val => !val || val === '')}
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+                Calculate Momentum
+              </button>
+              {!isCalculated && (
+                <p className="text-sm text-base-content/60 text-center mt-2">
+                  Fill in 5 variables and select one to solve for
+                </p>
+              )}
+            </div>
+          </div>
 
-                        {/* Variable to Solve Selector */}
-                        <div className="form-control w-full">
-                            <label className="label">
-                                <span className="label-text font-semibold">Variable to Solve For</span>
-                            </label>
-                            <select
-                                name="variableToSolve"
-                                value={system.variableToSolve}
-                                onChange={handleInputChange}
-                                className="select select-primary w-full"
-                            >
-                                <option value="finalVelocity1">Final Velocity 1 (v₁)</option>
-                                <option value="finalVelocity2">Final Velocity 2 (v₂)</option>
-                                <option value="initialVelocity1">Initial Velocity 1 (u₁)</option>
-                                <option value="initialVelocity2">Initial Velocity 2 (u₂)</option>
-                                <option value="mass1">Mass 1 (m₁)</option>
-                                <option value="mass2">Mass 2 (m₂)</option>
-                            </select>
-                        </div>
-
-                        {/* Input Grid */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-                            {(Object.keys(system) as Array<keyof MomentumState>)
-                                .filter(key => key !== 'variableToSolve')
-                                .map(key => (
-                                    <div key={key} className="form-control">
-                                        <label className="label">
-                                            <span className="label-text">{variableLabels[key]}</span>
-                                        </label>
-                                        <input
-                                            type="number"
-                                            name={key}
-                                            value={system[key]}
-                                            onChange={handleInputChange}
-                                            placeholder="Enter value"
-                                            className="input input-bordered w-full"
-                                            disabled={system.variableToSolve === key}
-                                        />
-                                    </div>
-                                ))}
-                        </div>
-
-                        {/* Action Buttons */}
-                        <div className="card-actions justify-end mt-6 gap-2">
-                            <button onClick={clearAll} className="btn btn-ghost">
-                                Clear All
-                            </button>
-                            <button onClick={calculateMomentum} className="btn btn-primary">
-                                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 5.555a.5.5 0 01.445-.445L15.445 9.555a.5.5 0 010 .89l-5.445 4.445a.5.5 0 01-.89-.445V10.5H5.5a.5.5 0 010-1h4.055V5.555z" clipRule="evenodd" />
-                                </svg>
-                                Calculate
-                            </button>
-                        </div>
+          {/* Results - Only show when calculated */}
+          {!isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body text-center items-center justify-center h-64">
+                <p className="text-lg font-semibold text-base-content/70">Your results will appear here.</p>
+                <p className="text-base-content/50">Fill in the inputs and click "Calculate".</p>
+              </div>
+            </div>
+          )}
+          
+          {isCalculated && results && (
+            <>
+              {/* Result Card */}
+              <div className="card bg-base-100 shadow-xs">
+                <div className="card-body">
+                  <h3 className="card-title text-base">Calculation Result</h3>
+                  {results.errorMessage ? (
+                    <div className="alert alert-error">
+                      <div>
+                        <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current flex-shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>{results.errorMessage}</span>
+                      </div>
                     </div>
+                  ) : (
+                    <div className="text-center my-4">
+                      <p className="text-base-content/80 text-lg">
+                        {variableLabels[results.solvedVariable as keyof typeof variableLabels]}
+                      </p>
+                      <p className="text-5xl font-bold text-primary my-2">
+                        {typeof results.solvedValue === 'number' ? results.solvedValue.toFixed(4) : results.solvedValue}
+                      </p>
+                    </div>
+                  )}
                 </div>
-            </div>
-
-            {/* Right Side: Results and Visuals */}
-            <div className="w-full lg:w-1/2 xl:w-3/5 space-y-4">
-                {!isCalculated && (
-                    <div className="card bg-base-100 shadow-md h-full">
-                        <div className="card-body flex items-center justify-center text-center">
-                            <div className="text-base-content/60">
-                                <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1}>
-                                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                                </svg>
-                                <p className="mt-4 text-lg">Your results will appear here.</p>
-                                <p>Fill in the inputs and click "Calculate".</p>
-                            </div>
-                        </div>
+              </div>
+              
+              {/* Breakdown Card */}
+              {!results.errorMessage && (
+                <div className="card bg-base-100 shadow-xs">
+                  <div className="card-body">
+                    <h3 className="card-title text-base">Momentum Breakdown (p = mv)</h3>
+                    <div className="overflow-x-auto">
+                      <table className="table w-full">
+                        <thead>
+                          <tr>
+                            <th></th>
+                            <th className="text-center">Object 1</th>
+                            <th className="text-center">Object 2</th>
+                            <th className="text-center font-bold">Total</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {/* Initial State */}
+                          <tr>
+                            <th className="font-semibold">Initial (pᵢ)</th>
+                            <td className="text-center font-mono">{results.initialMomentum1.toFixed(2)}</td>
+                            <td className="text-center font-mono">{results.initialMomentum2.toFixed(2)}</td>
+                            <td className="text-center font-bold font-mono">{results.totalInitialMomentum.toFixed(2)}</td>
+                          </tr>
+                          {/* Final State */}
+                          <tr>
+                            <th className="font-semibold">Final (pբ)</th>
+                            <td className="text-center font-mono">{results.finalMomentum1.toFixed(2)}</td>
+                            <td className="text-center font-mono">{results.finalMomentum2.toFixed(2)}</td>
+                            <td className="text-center font-bold font-mono text-primary">{results.totalFinalMomentum.toFixed(2)}</td>
+                          </tr>
+                        </tbody>
+                      </table>
                     </div>
-                )}
-                
-                {isCalculated && results && (
-                    <>
-                        {/* Result Card */}
-                        <div className="card bg-base-100 shadow-md">
-                            <div className="card-body">
-                                <h3 className="card-title text-xl">Calculation Result</h3>
-                                {results.errorMessage ? (
-                                    <div className="alert alert-error">
-                                      <div>
-                                        <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current flex-shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                                        <span>{results.errorMessage}</span>
-                                      </div>
-                                    </div>
-                                ) : (
-                                    <div className="text-center my-4">
-                                        <p className="text-base-content/80 text-lg">
-                                            {variableLabels[results.solvedVariable as keyof typeof variableLabels]}
-                                        </p>
-                                        <p className="text-5xl font-bold text-primary my-2">
-                                            {typeof results.solvedValue === 'number' ? results.solvedValue.toFixed(4) : results.solvedValue}
-                                        </p>
-                                    </div>
-                                )}
-                            </div>
-                        </div>
-                        
-                        {/* Breakdown Card */}
-                        {!results.errorMessage && (
-                        <div className="card bg-base-100 shadow-md">
-                            <div className="card-body">
-                               <h3 className="card-title text-xl">Momentum Breakdown (p = mv)</h3>
-                               <div className="overflow-x-auto">
-                                   <table className="table w-full">
-                                       <thead>
-                                           <tr>
-                                               <th></th>
-                                               <th className="text-center">Object 1</th>
-                                               <th className="text-center">Object 2</th>
-                                               <th className="text-center font-bold">Total</th>
-                                           </tr>
-                                       </thead>
-                                       <tbody>
-                                           {/* Initial State */}
-                                           <tr>
-                                               <th className="font-semibold">Initial (pᵢ)</th>
-                                               <td className="text-center font-mono">{results.initialMomentum1.toFixed(2)}</td>
-                                               <td className="text-center font-mono">{results.initialMomentum2.toFixed(2)}</td>
-                                               <td className="text-center font-bold font-mono">{results.totalInitialMomentum.toFixed(2)}</td>
-                                           </tr>
-                                           {/* Final State */}
-                                           <tr>
-                                               <th className="font-semibold">Final (pբ)</th>
-                                               <td className="text-center font-mono">{results.finalMomentum1.toFixed(2)}</td>
-                                               <td className="text-center font-mono">{results.finalMomentum2.toFixed(2)}</td>
-                                               <td className="text-center font-bold font-mono text-primary">{results.totalFinalMomentum.toFixed(2)}</td>
-                                           </tr>
-                                       </tbody>
-                                   </table>
-                               </div>
-                            </div>
-                        </div>
-                        )}
-                        
-                        {/* Charts Card */}
-                        {!results.errorMessage && (
-                        <div className="card bg-base-100 shadow-md">
-                           <div className="card-body">
-                               <h3 className="card-title text-xl">Visual Analysis</h3>
-                               <div className="h-96 w-full mt-4 space-y-8">
-                                   {/* Conservation Chart */}
-                                   <div>
-                                       <p className="text-center font-semibold mb-2">Total Momentum Conservation</p>
-                                       <ResponsiveContainer width="100%" height={120}>
-                                           <BarChart data={chartData.conservationData} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                                               <CartesianGrid strokeDasharray="3 3" />
-                                               <XAxis type="number" />
-                                               <YAxis type="category" dataKey="name" hide />
-                                               <Tooltip formatter={(value:number) => `${value.toFixed(2)} kg·m/s`} />
-                                               <Legend />
-                                               <Bar dataKey="Initial" fill="#8884d8" />
-                                               <Bar dataKey="Final" fill="#82ca9d" />
-                                           </BarChart>
-                                       </ResponsiveContainer>
-                                   </div>
-                                   {/* Distribution Chart */}
-                                    <div>
-                                       <p className="text-center font-semibold mb-2">Momentum Distribution by Object</p>
-                                       <ResponsiveContainer width="100%" height={120}>
-                                           <BarChart data={chartData.distributionData} layout="vertical" margin={{ top: 5, right: 30, left: 30, bottom: 5 }}>
-                                               <CartesianGrid strokeDasharray="3 3" />
-                                               <XAxis type="number" />
-                                               <YAxis type="category" dataKey="name" width={50} />
-                                               <Tooltip formatter={(value:number) => `${value.toFixed(2)} kg·m/s`} />
-                                               <Legend />
-                                               <Bar dataKey="Object 1" stackId="a" fill="#0088FE" />
-                                               <Bar dataKey="Object 2" stackId="a" fill="#FF8042" />
-                                           </BarChart>
-                                       </ResponsiveContainer>
-                                   </div>
-                               </div>
-                           </div>
-                        </div>
-                        )}
-                    </>
-                )}
-            </div>
+                  </div>
+                </div>
+              )}
+              
+              {/* Charts Card */}
+              {!results.errorMessage && (
+                <div className="card bg-base-100 shadow-xs">
+                  <div className="card-body">
+                    <h3 className="card-title text-base">Visual Analysis</h3>
+                    <div className="h-96 w-full mt-4 space-y-8">
+                      {/* Conservation Chart */}
+                      <div>
+                        <p className="text-center font-semibold mb-2">Total Momentum Conservation</p>
+                        <ResponsiveContainer width="100%" height={120}>
+                          <BarChart data={chartData.conservationData} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis type="number" />
+                            <YAxis type="category" dataKey="name" hide />
+                            <Tooltip formatter={(value:number) => `${value.toFixed(2)} kg·m/s`} />
+                            <Legend />
+                            <Bar dataKey="Initial" fill="#8884d8" />
+                            <Bar dataKey="Final" fill="#82ca9d" />
+                          </BarChart>
+                        </ResponsiveContainer>
+                      </div>
+                      {/* Distribution Chart */}
+                      <div>
+                        <p className="text-center font-semibold mb-2">Momentum Distribution by Object</p>
+                        <ResponsiveContainer width="100%" height={120}>
+                          <BarChart data={chartData.distributionData} layout="vertical" margin={{ top: 5, right: 30, left: 30, bottom: 5 }}>
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis type="number" />
+                            <YAxis type="category" dataKey="name" width={50} />
+                            <Tooltip formatter={(value:number) => `${value.toFixed(2)} kg·m/s`} />
+                            <Legend />
+                            <Bar dataKey="Object 1" stackId="a" fill="#0088FE" />
+                            <Bar dataKey="Object 2" stackId="a" fill="#FF8042" />
+                          </BarChart>
+                        </ResponsiveContainer>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Quick Actions - Only show when calculated */}
+              {!results.errorMessage && (
+                <div className="card bg-base-100 shadow-xs">
+                  <div className="card-body">
+                    <h3 className="card-title text-base">Quick Actions</h3>
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          onClick={downloadCSV}
+                          disabled={!results || results.errorMessage}
+                          className="btn btn-outline btn-sm"
+                        >
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                          </svg>
+                          Download CSV
+                        </button>
+                        <button
+                          onClick={() => copyToClipboard(
+                            `Object 1: Mass ${system.mass1}kg, Initial Velocity ${system.initialVelocity1}m/s, Final Velocity ${system.finalVelocity1}m/s\nObject 2: Mass ${system.mass2}kg, Initial Velocity ${system.initialVelocity2}m/s, Final Velocity ${system.finalVelocity2}m/s\nTotal Initial Momentum: ${results?.totalInitialMomentum.toFixed(2)} kg·m/s\nTotal Final Momentum: ${results?.totalFinalMomentum.toFixed(2)} kg·m/s`,
+                            'table'
+                          )}
+                          disabled={!results || results.errorMessage}
+                          className="btn btn-outline btn-sm"
+                        >
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                          </svg>
+                          Copy Results
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </>
+          )}
         </div>
+      </div>
     </div>
   );
 }

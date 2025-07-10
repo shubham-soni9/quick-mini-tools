@@ -56,6 +56,7 @@ export default function DisplacementCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'displacement' | 'velocity'>('displacement');
   const [displayedRows, setDisplayedRows] = useState(10);
+  const [copied, setCopied] = useState<null | 'summary' | 'table'>(null);
 
   // --- Core Calculation Logic ---
   const calculateMotion = () => {
@@ -112,16 +113,41 @@ export default function DisplacementCalculator() {
     setTimeSeriesData([]);
     setIsCalculated(false);
   };
+
+  const copyToClipboard = (content: string, type: 'summary' | 'table') => {
+    navigator.clipboard.writeText(content);
+    setCopied(type);
+    setTimeout(() => setCopied(null), 1000);
+  };
+
+  const downloadCSV = () => {
+    const headers = `Time (${units.time}),Velocity (${units.distance}/${units.time}),Displacement (${units.distance})\n`;
+    const csvContent = headers + timeSeriesData.map(point => 
+      `${point.time},${point.velocity},${point.displacement}`
+    ).join('\n');
+    
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `motion_data_${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
   
   // --- Custom Chart Tooltips for better UX ---
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload;
       return (
-        <div className="p-3 bg-base-100/90 backdrop-blur-sm shadow-lg rounded-lg border border-base-300">
-          <p className="font-bold text-base-content">{`Time: ${label} ${units.time}`}</p>
-          <p className="text-info">{`Displacement: ${data.displacement} ${units.distance}`}</p>
-          <p className="text-success">{`Velocity: ${data.velocity} ${units.distance}/${units.time}`}</p>
+        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
+          <p className="font-semibold">{`Time: ${label} ${units.time}`}</p>
+          <p className="text-sm">
+            {`Displacement: ${data.displacement} ${units.distance}`}
+          </p>
+          <p className="text-sm">
+            {`Velocity: ${data.velocity} ${units.distance}/${units.time}`}
+          </p>
         </div>
       );
     }
@@ -130,68 +156,80 @@ export default function DisplacementCalculator() {
   
   // --- JSX Rendering ---
   return (
-    <div className="w-full space-y-4">
+    <div className="space-y-3">
       {/* Main Layout: Inputs on Left, Results on Right (on desktop) */}
-      <div className="flex flex-col lg:flex-row gap-4">
+      <div className="flex flex-col lg:flex-row gap-2">
 
         {/* --- Input Section (Left) --- */}
-        <div className="card bg-base-100 shadow-md w-full lg:w-1/3 h-fit">
+        <div className="card bg-base-100 h-fit">
           <div className="card-body space-y-4">
             <h2 className="card-title text-xl">Input Variables</h2>
             
             {/* Initial Velocity */}
             <div className="form-control">
               <label className="label">
-                <span className="label-text font-medium">Initial Velocity (u)</span>
+                <span className="label-text font-medium text-base-content">Initial Velocity (u)</span>
+                <span className="label-text-alt text-base-content/60">Required</span>
               </label>
-              <label className="input-group">
+              <div className="join w-full">
                 <input
                   type="number"
-                  placeholder="e.g., 0"
-                  className="input input-bordered w-full"
+                  placeholder="Enter initial velocity"
+                  className="input input-bordered join-item w-full"
                   value={motionState.initialVelocity}
                   onChange={(e) => setMotionState({ ...motionState, initialVelocity: Number(e.target.value) })}
+                  step="0.1"
                 />
-                <span className='bg-base-200'>{`${units.distance}/${units.time}`}</span>
-              </label>
-              <p className="text-xs text-base-content/60 mt-1">The starting speed of the object.</p>
+                <span className='bg-base-200 px-3 flex items-center'>{`${units.distance}/${units.time}`}</span>
+              </div>
+              <div className="mt-2 text-sm text-base-content/50">
+                The starting speed of the object
+              </div>
             </div>
 
             {/* Acceleration */}
             <div className="form-control">
               <label className="label">
-                <span className="label-text font-medium">Acceleration (a)</span>
+                <span className="label-text font-medium text-base-content">Acceleration (a)</span>
+                <span className="label-text-alt text-base-content/60">Required</span>
               </label>
-              <label className="input-group">
+              <div className="join w-full">
                 <input
                   type="number"
-                  placeholder="e.g., 9.8"
-                  className="input input-bordered w-full"
+                  placeholder="Enter acceleration"
+                  className="input input-bordered join-item w-full"
                   value={motionState.acceleration}
                   onChange={(e) => setMotionState({ ...motionState, acceleration: Number(e.target.value) })}
+                  step="0.1"
                 />
-                <span className='bg-base-200'>{`${units.distance}/${units.time}²`}</span>
-              </label>
-              <p className="text-xs text-base-content/60 mt-1">Rate of change in velocity. Use negative for deceleration.</p>
+                <span className='bg-base-200 px-3 flex items-center'>{`${units.distance}/${units.time}²`}</span>
+              </div>
+              <div className="mt-2 text-sm text-base-content/50">
+                Rate of change in velocity. Use negative for deceleration
+              </div>
             </div>
             
             {/* Time */}
             <div className="form-control">
               <label className="label">
-                <span className="label-text font-medium">Time (t)</span>
+                <span className="label-text font-medium text-base-content">Time (t)</span>
+                <span className="label-text-alt text-base-content/60">Required</span>
               </label>
-              <label className="input-group">
-                 <input
+              <div className="join w-full">
+                <input
                   type="number"
-                  placeholder="e.g., 10"
-                  className="input input-bordered w-full"
+                  placeholder="Enter time duration"
+                  className="input input-bordered join-item w-full"
                   value={motionState.time}
                   min="0"
+                  step="0.1"
                   onChange={(e) => setMotionState({ ...motionState, time: Math.max(0, Number(e.target.value)) })}
                 />
-                <span className='bg-base-200'>{units.time}</span>
-              </label>
-              <p className="text-xs text-base-content/60 mt-1">The duration of the motion.</p>
+                <span className='bg-base-200 px-3 flex items-center'>{units.time}</span>
+              </div>
+              <div className="mt-2 text-sm text-base-content/50">
+                The duration of the motion
+              </div>
             </div>
             
             <div className="divider text-sm">Units</div>
@@ -199,7 +237,9 @@ export default function DisplacementCalculator() {
             {/* Unit Selection */}
             <div className="flex gap-4">
                <div className="form-control w-1/2">
-                  <label className="label"><span className="label-text">Distance</span></label>
+                  <label className="label">
+                    <span className="label-text font-medium text-base-content">Distance</span>
+                  </label>
                   <select 
                     className="select select-bordered"
                     value={units.distance}
@@ -211,7 +251,9 @@ export default function DisplacementCalculator() {
                   </select>
                </div>
                <div className="form-control w-1/2">
-                  <label className="label"><span className="label-text">Time</span></label>
+                  <label className="label">
+                    <span className="label-text font-medium text-base-content">Time</span>
+                  </label>
                   <select 
                     className="select select-bordered"
                     value={units.time}
@@ -224,33 +266,61 @@ export default function DisplacementCalculator() {
                </div>
             </div>
 
+            {/* Action buttons */}
+            <div className="flex justify-end gap-2 pt-4">
+              <button 
+                onClick={() => copyToClipboard(
+                  `Initial Velocity: ${motionState.initialVelocity} ${units.distance}/${units.time}\nAcceleration: ${motionState.acceleration} ${units.distance}/${units.time}²\nTime: ${motionState.time} ${units.time}`,
+                  'summary'
+                )}
+                disabled={!isCalculated}
+                className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy Summary</span>
+              </button>
+              <button 
+                onClick={handleClear}
+                className="btn btn-outline btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <span className="hidden sm:inline">Clear</span>
+              </button>
+            </div>
           </div>
         </div>
 
         {/* --- Results Section (Right) --- */}
-        <div className="w-full lg:w-2/3 space-y-4">
+        <div className="space-y-3">
           
           {/* Action Buttons */}
-          <div className="card bg-base-100 shadow-md">
-            <div className="card-body flex-row justify-between items-center p-4">
-              <p className="text-sm text-base-content/70">Ready to see the motion?</p>
-              <div className="card-actions">
-                <button onClick={handleClear} className="btn btn-ghost">Clear</button>
-                <button 
-                  onClick={calculateMotion} 
-                  className="btn btn-primary btn-wide"
-                  disabled={motionState.time <= 0}
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 1.414L10.586 9H7a1 1 0 100 2h3.586l-1.293 1.293a1 1 0 101.414 1.414l3-3a1 1 0 000-1.414z" clipRule="evenodd" /></svg>
-                  Calculate
-                </button>
-              </div>
+          <div className="card bg-base-100">
+            <div className="card-body">
+              <button 
+                onClick={calculateMotion} 
+                className="btn btn-primary w-full btn-lg"
+                disabled={motionState.time <= 0}
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+                Calculate Motion
+              </button>
+              {!isCalculated && (
+                <p className="text-sm text-base-content/60 text-center mt-2">
+                  Enter motion parameters and click Calculate to see results
+                </p>
+              )}
             </div>
           </div>
           
           {/* Conditional Rendering for Results */}
           {!isCalculated ? (
-            <div className="card bg-base-100 shadow-md">
+            <div className="card bg-base-100 shadow-xs">
               <div className="card-body text-center items-center justify-center h-64">
                 <p className="text-lg font-semibold text-base-content/70">Your results will appear here.</p>
                 <p className="text-base-content/50">Enter your values and click "Calculate".</p>
@@ -259,9 +329,9 @@ export default function DisplacementCalculator() {
           ) : (
             <>
               {/* Summary Card */}
-              <div className="card bg-base-100 shadow-md">
+              <div className="card bg-base-100 shadow-xs">
                 <div className="card-body">
-                  <h3 className="card-title">Summary of Motion</h3>
+                  <h3 className="card-title text-base">Summary of Motion</h3>
                   <div className="space-y-3 mt-2">
                     <div className="flex justify-between items-baseline">
                       <span className="text-base-content/70">Total Displacement (s)</span>
@@ -286,19 +356,29 @@ export default function DisplacementCalculator() {
               </div>
 
               {/* Charts Card */}
-              <div className="card bg-base-100 shadow-md">
+              <div className="card bg-base-100 shadow-xs">
                 <div className="card-body">
                    <div className="flex justify-between items-center mb-4">
-                    <h3 className="card-title">Visual Analysis</h3>
-                    <div className="tabs tabs-boxed">
-                      <a className={`tab ${activeChart === 'displacement' ? 'tab-active' : ''}`} onClick={() => setActiveChart('displacement')}>Displacement</a> 
-                      <a className={`tab ${activeChart === 'velocity' ? 'tab-active' : ''}`} onClick={() => setActiveChart('velocity')}>Velocity</a> 
+                    <h3 className="card-title text-base">Visual Analysis</h3>
+                    <div className="flex gap-1">
+                      <button
+                        onClick={() => setActiveChart('displacement')}
+                        className={`btn btn-xs ${activeChart === 'displacement' ? 'btn-primary' : 'btn-ghost'}`}
+                      >
+                        Displacement
+                      </button>
+                      <button
+                        onClick={() => setActiveChart('velocity')}
+                        className={`btn btn-xs ${activeChart === 'velocity' ? 'btn-primary' : 'btn-ghost'}`}
+                      >
+                        Velocity
+                      </button>
                     </div>
                    </div>
                   <div className="h-64">
                     <ResponsiveContainer width="100%" height="100%">
                       {activeChart === 'displacement' ? (
-                        <AreaChart data={timeSeriesData}>
+                        <AreaChart data={timeSeriesData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                           <CartesianGrid strokeDasharray="3 3" />
                           <XAxis dataKey="time" unit={` ${units.time}`} />
                           <YAxis unit={` ${units.distance}`} />
@@ -307,7 +387,7 @@ export default function DisplacementCalculator() {
                           <Area type="monotone" dataKey="displacement" stroke="#3b82f6" fill="#3b82f6" fillOpacity={0.2} name={`Displacement (${units.distance})`} />
                         </AreaChart>
                       ) : (
-                        <LineChart data={timeSeriesData}>
+                        <LineChart data={timeSeriesData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                           <CartesianGrid strokeDasharray="3 3" />
                           <XAxis dataKey="time" unit={` ${units.time}`} />
                           <YAxis unit={` ${units.distance}/${units.time}`} domain={['auto', 'auto']} />
@@ -320,6 +400,44 @@ export default function DisplacementCalculator() {
                   </div>
                 </div>
               </div>
+
+              {/* Quick Actions - Only show when calculated */}
+              {isCalculated && timeSeriesData.length > 0 && (
+                <div className="card bg-base-100 shadow-xs">
+                  <div className="card-body">
+                    <h3 className="card-title text-base">Quick Actions</h3>
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          onClick={downloadCSV}
+                          disabled={timeSeriesData.length === 0}
+                          className="btn btn-outline btn-sm"
+                        >
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                          </svg>
+                          Download CSV
+                        </button>
+                        <button
+                          onClick={() => copyToClipboard(
+                            timeSeriesData.map(point => 
+                              `Time: ${point.time}${units.time}, Velocity: ${point.velocity}${units.distance}/${units.time}, Displacement: ${point.displacement}${units.distance}`
+                            ).join('\n'),
+                            'table'
+                          )}
+                          disabled={timeSeriesData.length === 0}
+                          className="btn btn-outline btn-sm"
+                        >
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                          </svg>
+                          Copy Data
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
             </>
           )}
         </div>
@@ -327,9 +445,9 @@ export default function DisplacementCalculator() {
 
       {/* --- Data Table Section --- */}
       {isCalculated && timeSeriesData.length > 0 && (
-        <div className="card bg-base-100 shadow-md">
+        <div className="card bg-base-100 shadow-xs">
           <div className="card-body">
-            <h3 className="card-title">Motion Data Over Time</h3>
+            <h3 className="card-title text-base">Motion Data Over Time</h3>
             <div className="overflow-x-auto mt-2">
               <table className="table table-zebra w-full">
                 <thead>

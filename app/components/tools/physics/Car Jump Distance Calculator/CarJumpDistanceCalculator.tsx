@@ -51,6 +51,8 @@ export default function CarJumpCalculator() {
   const [results, setResults] = useState<JumpResults | null>(null);
   const [trajectory, setTrajectory] = useState<TrajectoryPoint[]>([]);
   const [showAdvanced, setShowAdvanced] = useState(false);
+  const [isCalculated, setIsCalculated] = useState(false);
+  const [copied, setCopied] = useState<null | 'summary' | 'table'>(null);
 
   // --- PHYSICS & CALCULATION LOGIC ---
 
@@ -109,6 +111,7 @@ export default function CarJumpCalculator() {
     // Ensure the final point is exactly on the ground
     trajectoryData.push({ x: finalResults.distance, y: 0 });
     setTrajectory(trajectoryData);
+    setIsCalculated(true);
   };
   
   // --- UTILITY & HELPER FUNCTIONS ---
@@ -124,16 +127,42 @@ export default function CarJumpCalculator() {
     });
     setResults(null);
     setTrajectory([]);
+    setIsCalculated(false);
+  };
+
+  const copyToClipboard = (content: string, type: 'summary' | 'table') => {
+    navigator.clipboard.writeText(content);
+    setCopied(type);
+    setTimeout(() => setCopied(null), 1000);
+  };
+
+  const downloadCSV = () => {
+    const headers = `Distance (${params.heightUnit}),Height (${params.heightUnit})\n`;
+    const csvContent = headers + trajectory.map(point => 
+      `${point.x.toFixed(2)},${point.y.toFixed(2)}`
+    ).join('\n');
+    
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `jump_trajectory_${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
       const heightUnit = params.heightUnit === 'm' ? 'm' : 'ft';
       return (
-        <div className="p-3 bg-base-100/80 backdrop-blur-sm shadow-lg rounded-md border border-base-300">
-          <p className="font-bold text-base-content">Flight Path</p>
-          <p className="text-sm text-base-content/80">{`Distance: ${payload[0].payload.x.toFixed(1)} ${heightUnit}`}</p>
-          <p className="text-sm text-base-content/80">{`Height: ${payload[0].value.toFixed(1)} ${heightUnit}`}</p>
+        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
+          <p className="font-semibold">Flight Path</p>
+          <p className="text-sm">
+            {`Distance: ${payload[0].payload.x.toFixed(1)} ${heightUnit}`}
+          </p>
+          <p className="text-sm">
+            {`Height: ${payload[0].value.toFixed(1)} ${heightUnit}`}
+          </p>
         </div>
       );
     }
@@ -143,32 +172,29 @@ export default function CarJumpCalculator() {
   // --- RENDER ---
   
   return (
-    <div className="w-full bg-base-200 p-4 rounded-xl space-y-4">
-      {/* --- HEADER --- */}
-      <div className="text-center">
-        <h1 className="text-2xl md:text-4xl font-bold">Car Jump Distance Calculator</h1>
-        <p className="text-base-content/70 mt-1">
-          Calculate the trajectory of a projectile based on initial conditions.
-        </p>
-      </div>
-
-      {/* --- MAIN LAYOUT (INPUTS & RESULTS) --- */}
-      <div className="flex flex-col lg:flex-row gap-4">
-        {/* LEFT SIDE - INPUTS */}
-        <div className="card bg-base-100 shadow-md w-full lg:w-1/3">
-          <div className="card-body">
-            <h2 className="card-title">Input Parameters</h2>
-
-            {/* Velocity Input */}
+    <div className="space-y-3">
+      {/* Main Calculator Section */}
+      <div className="flex flex-col lg:flex-row gap-2">
+        {/* Input Section - Left Side */}
+        <div className="card bg-base-100 h-fit">
+          <div className="card-body space-y-4">
+            <h2 className="card-title text-xl">Input Parameters</h2>
+            
+            {/* Initial Speed */}
             <div className="form-control">
-              <label className="label"><span className="label-text">Initial Speed</span></label>
-              <div className="join">
+              <label className="label">
+                <span className="label-text font-medium text-base-content">Initial Speed</span>
+                <span className="label-text-alt text-base-content/60">Required</span>
+              </label>
+              <div className="join w-full">
                 <input
                   type="number"
                   value={params.velocity}
                   onChange={(e) => setParams({ ...params, velocity: Number(e.target.value) })}
                   className="input input-bordered join-item w-full"
-                  placeholder="e.g., 100"
+                  placeholder="Enter initial speed"
+                  min="0"
+                  step="1"
                 />
                 <select
                   value={params.velocityUnit}
@@ -179,13 +205,19 @@ export default function CarJumpCalculator() {
                   <option value="mph">mph</option>
                 </select>
               </div>
+              <div className="mt-2 text-sm text-base-content/50">
+                The speed of the vehicle as it leaves the ramp
+              </div>
             </div>
 
-            {/* Angle Input with Slider */}
+            {/* Ramp Angle */}
             <div className="form-control">
-              <label className="label"><span className="label-text">Ramp Angle</span></label>
+              <label className="label">
+                <span className="label-text font-medium text-base-content">Ramp Angle</span>
+                <span className="label-text-alt text-base-content/60">Required</span>
+              </label>
               <div className="flex items-center gap-4">
-                 <input
+                <input
                   type="range"
                   min="0"
                   max="90"
@@ -199,21 +231,31 @@ export default function CarJumpCalculator() {
                   onChange={(e) => setParams({ ...params, angle: Number(e.target.value) })}
                   className="input input-bordered w-24 text-center"
                   placeholder="deg"
+                  min="0"
+                  max="90"
                 />
-                 <span className="font-mono text-lg">°</span>
+                <span className="font-mono text-lg">°</span>
+              </div>
+              <div className="mt-2 text-sm text-base-content/50">
+                Launch angle of the ramp (0-90 degrees)
               </div>
             </div>
             
-            {/* Height Input */}
+            {/* Ramp/Cliff Height */}
             <div className="form-control">
-              <label className="label"><span className="label-text">Ramp/Cliff Height</span></label>
-              <div className="join">
+              <label className="label">
+                <span className="label-text font-medium text-base-content">Ramp/Cliff Height</span>
+                <span className="label-text-alt text-base-content/60">Required</span>
+              </label>
+              <div className="join w-full">
                 <input
                   type="number"
                   value={params.height}
                   onChange={(e) => setParams({ ...params, height: Number(e.target.value) })}
                   className="input input-bordered join-item w-full"
-                  placeholder="e.g., 10"
+                  placeholder="Enter height"
+                  min="0"
+                  step="0.1"
                 />
                 <select
                   value={params.heightUnit}
@@ -224,70 +266,147 @@ export default function CarJumpCalculator() {
                   <option value="ft">feet</option>
                 </select>
               </div>
+              <div className="mt-2 text-sm text-base-content/50">
+                Height of the ramp or cliff above the landing area
+              </div>
             </div>
             
             {/* Advanced Options */}
-            <div className="collapse bg-base-200/50">
-                <input type="checkbox" checked={showAdvanced} onChange={() => setShowAdvanced(!showAdvanced)} /> 
-                <div className="collapse-title text-sm font-medium">
-                    Advanced Options
-                </div>
-                <div className="collapse-content"> 
-                    <div className="form-control">
-                        <label className="label"><span className="label-text">Gravity (m/s²)</span></label>
-                        <input
-                            type="number"
-                            value={params.gravity}
-                            onChange={(e) => setParams({ ...params, gravity: Number(e.target.value) })}
-                            className="input input-bordered w-full"
-                            placeholder="e.g., 9.81"
-                        />
-                        <label className="label">
-                            <span className="label-text-alt">Earth: 9.81, Moon: 1.62, Mars: 3.72</span>
-                        </label>
-                    </div>
-                </div>
+            <div className="form-control">
+              <button
+                onClick={() => setShowAdvanced(!showAdvanced)}
+                className="btn btn-ghost btn-sm justify-start"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+                Advanced Options
+              </button>
             </div>
 
-            {/* Action Buttons */}
-            <div className="card-actions justify-end mt-4">
-              <button onClick={handleClear} className="btn btn-ghost">Clear</button>
-              <button onClick={calculateJump} className="btn btn-primary">Calculate Jump</button>
+            {showAdvanced && (
+              <div className="space-y-4 p-4 bg-base-200/50 rounded-lg">
+                <div className="form-control">
+                  <label className="label">
+                    <span className="label-text font-medium text-base-content">Gravity</span>
+                  </label>
+                  <input
+                    type="number"
+                    value={params.gravity}
+                    onChange={(e) => setParams({ ...params, gravity: Number(e.target.value) })}
+                    className="input input-bordered w-full"
+                    placeholder="Enter gravity value"
+                    min="0"
+                    step="0.01"
+                  />
+                  <div className="mt-2 text-sm text-base-content/50">
+                    Earth: 9.81 m/s², Moon: 1.62 m/s², Mars: 3.72 m/s²
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Action buttons */}
+            <div className="flex justify-end gap-2 pt-4">
+              <button 
+                onClick={() => copyToClipboard(
+                  `Initial Speed: ${params.velocity} ${params.velocityUnit}\nRamp Angle: ${params.angle}°\nHeight: ${params.height} ${params.heightUnit}\nGravity: ${params.gravity} m/s²`,
+                  'summary'
+                )}
+                disabled={!isCalculated}
+                className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy Summary</span>
+              </button>
+              <button 
+                onClick={handleClear}
+                className="btn btn-outline btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <span className="hidden sm:inline">Clear</span>
+              </button>
             </div>
           </div>
         </div>
 
-        {/* RIGHT SIDE - RESULTS & CHART */}
-        <div className="card bg-base-100 shadow-md w-full lg:w-2/3">
-          <div className="card-body">
-            {results ? (
-              <div className="space-y-4">
-                {/* Results Stats */}
-                <h2 className="card-title">Jump Results</h2>
-                <div className="stats stats-vertical lg:stats-horizontal shadow w-full">
-                  <div className="stat">
-                    <div className="stat-title">Jump Distance</div>
-                    <div className="stat-value text-primary">{results.distance.toFixed(2)}</div>
-                    <div className="stat-desc">{params.heightUnit === 'm' ? 'meters' : 'feet'}</div>
+        {/* Results Section - Right Side */}
+        <div className="space-y-3">
+          {/* Calculate Button */}
+          <div className="card bg-base-100">
+            <div className="card-body">
+              <button
+                onClick={calculateJump}
+                className="btn btn-primary w-full btn-lg"
+                disabled={params.velocity <= 0 || params.height <= 0 || params.gravity <= 0}
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+                Calculate Jump
+              </button>
+              {!isCalculated && (
+                <p className="text-sm text-base-content/60 text-center mt-2">
+                  Enter jump parameters and click Calculate to see results
+                </p>
+              )}
+            </div>
+          </div>
+
+          {/* Jump Summary - Only show when calculated */}
+          {isCalculated && results && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Jump Summary</h3>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Jump Distance:</span>
+                    <span className="font-bold text-lg text-primary">{results.distance.toFixed(2)} {params.heightUnit}</span>
                   </div>
-                  <div className="stat">
-                    <div className="stat-title">Time in Air</div>
-                    <div className="stat-value text-secondary">{results.timeOfFlight.toFixed(2)}</div>
-                    <div className="stat-desc">seconds</div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Time in Air:</span>
+                    <span className="font-semibold">{results.timeOfFlight.toFixed(2)} seconds</span>
                   </div>
-                  <div className="stat">
-                    <div className="stat-title">Maximum Height</div>
-                    <div className="stat-value">{results.maxHeight.toFixed(2)}</div>
-                    <div className="stat-desc">from ground</div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Maximum Height:</span>
+                    <span className="font-semibold">{results.maxHeight.toFixed(2)} {params.heightUnit}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Landing Velocity:</span>
+                    <span className="font-semibold">{results.landingVelocity.toFixed(1)} {params.velocityUnit}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Landing Angle:</span>
+                    <span className="font-semibold">{results.landingAngle.toFixed(1)}°</span>
+                  </div>
+                  <div className="divider"></div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Initial Speed:</span>
+                    <span className="font-semibold">{params.velocity} {params.velocityUnit}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Ramp Angle:</span>
+                    <span className="font-semibold">{params.angle}°</span>
                   </div>
                 </div>
+              </div>
+            </div>
+          )}
 
-                {/* Trajectory Chart */}
-                <div className="w-full h-64 md:h-80 mt-4">
+          {/* Trajectory Chart - Only show when calculated */}
+          {isCalculated && trajectory.length > 0 && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Trajectory Visualization</h3>
+                <div className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart
                       data={trajectory}
-                      margin={{ top: 5, right: 30, left: 0, bottom: 20 }}
+                      margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
                     >
                       <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
                       <XAxis
@@ -321,17 +440,46 @@ export default function CarJumpCalculator() {
                   </ResponsiveContainer>
                 </div>
               </div>
-            ) : (
-              // Placeholder when no results are calculated
-              <div className="flex flex-col items-center justify-center h-full text-center">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 text-base-content/20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-                <h2 className="text-xl font-bold mt-4">Awaiting Calculation</h2>
-                <p className="text-base-content/60">
-                  Enter your parameters and click "Calculate Jump" to see the results and trajectory plot.
-                </p>
+            </div>
+          )}
+
+          {/* Quick Actions - Only show when calculated */}
+          {isCalculated && trajectory.length > 0 && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Quick Actions</h3>
+                <div className="space-y-2">
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      onClick={downloadCSV}
+                      disabled={trajectory.length === 0}
+                      className="btn btn-outline btn-sm"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                      </svg>
+                      Download CSV
+                    </button>
+                    <button
+                      onClick={() => copyToClipboard(
+                        trajectory.map(point => 
+                          `Distance: ${point.x.toFixed(2)}${params.heightUnit}, Height: ${point.y.toFixed(2)}${params.heightUnit}`
+                        ).join('\n'),
+                        'table'
+                      )}
+                      disabled={trajectory.length === 0}
+                      className="btn btn-outline btn-sm"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                      </svg>
+                      Copy Trajectory
+                    </button>
+                  </div>
+                </div>
               </div>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
