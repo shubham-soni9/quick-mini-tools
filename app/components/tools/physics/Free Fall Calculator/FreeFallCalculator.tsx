@@ -45,6 +45,7 @@ export default function FreeFallCalculator() {
   const [timeSeriesData, setTimeSeriesData] = useState<TimeDataPoint[]>([]);
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'height' | 'velocity'>('height');
+  const [copied, setCopied] = useState<null | 'summary' | 'data'>(null);
 
   // --- Core Physics Calculation ---
   const calculateFreeFall = () => {
@@ -136,6 +137,13 @@ export default function FreeFallCalculator() {
     setIsCalculated(false);
   };
 
+  // Copy to clipboard
+  const copyToClipboard = (content: string, type: 'summary' | 'data') => {
+    navigator.clipboard.writeText(content);
+    setCopied(type);
+    setTimeout(() => setCopied(null), 1000);
+  };
+
   // --- Custom Tooltips for Charts ---
   const CustomTooltip = ({ active, payload, label, unit, name }: any) => {
     if (active && payload && payload.length) {
@@ -157,29 +165,31 @@ export default function FreeFallCalculator() {
 
   // --- JSX Render ---
   return (
-    <div className="container mx-auto p-2 sm:p-4">
-      <div className="flex flex-col lg:flex-row gap-4">
-
-        {/* --- LEFT COLUMN: INPUTS --- */}
-        <div className="card bg-base-100 shadow-xl w-full lg:w-1/3 h-fit">
-          <div className="card-body">
-            <h2 className="card-title text-2xl">Free Fall Parameters</h2>
+    <div className="space-y-3">
+      {/* Main Calculator Section */}
+      <div className="flex flex-col lg:flex-row gap-2">
+        {/* Input Section - Left Side */}
+        <div className="card bg-base-100 h-fit">
+          <div className="card-body space-y-4">
+            <h2 className="card-title text-xl">Free Fall Parameters</h2>
             <p className="text-sm text-base-content/70 -mt-2 mb-4">Set the initial conditions for the object.</p>
 
             {/* Initial Height */}
             <div className="form-control">
               <label className="label">
-                <span className="label-text font-medium">Initial Height (meters)</span>
+                <span className="label-text font-medium text-base-content">Initial Height</span>
+                <span className="label-text-alt text-base-content/60">Required</span>
               </label>
               <input
                 type="number"
                 value={fallDetails.initialHeight}
                 onChange={(e) => setFallDetails({ ...fallDetails, initialHeight: Number(e.target.value) })}
+                placeholder="Enter initial height"
                 className="input input-bordered w-full"
                 min="0"
                 step="10"
               />
-               <input 
+              <input 
                 type="range" 
                 min="0" 
                 max="1000" 
@@ -187,156 +197,246 @@ export default function FreeFallCalculator() {
                 onChange={(e) => setFallDetails({ ...fallDetails, initialHeight: Number(e.target.value) })}
                 className="range range-primary mt-3" 
               />
+              <div className="mt-2 text-sm text-base-content/50">
+                <span className="block sm:inline">
+                  Starting height of the object in meters
+                </span>
+              </div>
             </div>
 
             {/* Initial Velocity */}
             <div className="form-control">
               <label className="label">
-                <span className="label-text font-medium">Initial Velocity (m/s)</span>
+                <span className="label-text font-medium text-base-content">Initial Velocity</span>
+                <span className="label-text-alt text-base-content/60">Required</span>
               </label>
               <input
                 type="number"
                 value={fallDetails.initialVelocity}
                 onChange={(e) => setFallDetails({ ...fallDetails, initialVelocity: Number(e.target.value) })}
+                placeholder="Enter initial velocity"
                 className="input input-bordered w-full"
                 step="1"
               />
-              <div className="label">
-                <span className="label-text-alt text-base-content/60">Positive for up, negative for down.</span>
+              <div className="mt-2 text-sm text-base-content/50">
+                <span className="block sm:inline">
+                  Initial velocity in m/s (positive for up, negative for down)
+                </span>
               </div>
             </div>
 
             {/* Gravity */}
             <div className="form-control">
               <label className="label">
-                <span className="label-text font-medium">Gravitational Acceleration (m/s²)</span>
+                <span className="label-text font-medium text-base-content">Gravitational Acceleration</span>
+                <span className="label-text-alt text-base-content/60">Required</span>
               </label>
-               <div className="join w-full">
+              <div className="join w-full">
                 <input
-                    type="number"
-                    value={fallDetails.gravity}
-                    onChange={(e) => setFallDetails({ ...fallDetails, gravity: Number(e.target.value) })}
-                    className="input input-bordered join-item w-full"
-                    min="0"
-                    step="0.1"
+                  type="number"
+                  value={fallDetails.gravity}
+                  onChange={(e) => setFallDetails({ ...fallDetails, gravity: Number(e.target.value) })}
+                  placeholder="Enter gravity"
+                  className="input input-bordered join-item w-full"
+                  min="0"
+                  step="0.1"
                 />
                 <div className="dropdown dropdown-end">
-                    <label tabIndex={0} className="btn join-item">Presets</label>
-                    <ul tabIndex={0} className="dropdown-content z-[1] menu p-2 shadow bg-base-200 rounded-box w-52">
-                        <li><a onClick={() => handleGravityPreset(9.81)}>Earth (9.81)</a></li>
-                        <li><a onClick={() => handleGravityPreset(1.62)}>Moon (1.62)</a></li>
-                        <li><a onClick={() => handleGravityPreset(3.72)}>Mars (3.72)</a></li>
-                        <li><a onClick={() => handleGravityPreset(24.79)}>Jupiter (24.79)</a></li>
-                    </ul>
+                  <label tabIndex={0} className="btn join-item">Presets</label>
+                  <ul tabIndex={0} className="dropdown-content z-[1] menu p-2 shadow bg-base-200 rounded-box w-52">
+                    <li><a onClick={() => handleGravityPreset(9.81)}>Earth (9.81)</a></li>
+                    <li><a onClick={() => handleGravityPreset(1.62)}>Moon (1.62)</a></li>
+                    <li><a onClick={() => handleGravityPreset(3.72)}>Mars (3.72)</a></li>
+                    <li><a onClick={() => handleGravityPreset(24.79)}>Jupiter (24.79)</a></li>
+                  </ul>
                 </div>
-               </div>
+              </div>
+              <div className="mt-2 text-sm text-base-content/50">
+                <span className="block sm:inline">
+                  Gravitational acceleration in m/s²
+                </span>
+              </div>
             </div>
 
-            {/* Action Buttons */}
-            <div className="card-actions justify-between items-center mt-6">
-                <button onClick={clearAll} className="btn btn-ghost">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-                    Clear
-                </button>
-                <button
-                    onClick={calculateFreeFall}
-                    className="btn btn-primary btn-lg"
-                    disabled={fallDetails.initialHeight <= 0}
-                >
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                    </svg>
-                    Calculate
-                </button>
+            {/* Action buttons */}
+            <div className="flex justify-end gap-2">
+              <button
+                onClick={() => copyToClipboard(
+                  `Initial Height: ${fallDetails.initialHeight}m\nInitial Velocity: ${fallDetails.initialVelocity}m/s\nGravity: ${fallDetails.gravity}m/s²\nTime to Ground: ${fallDetails.timeToGround.toFixed(2)}s\nImpact Velocity: ${Math.abs(fallDetails.impactVelocity).toFixed(2)}m/s`,
+                  'summary'
+                )}
+                disabled={!isCalculated}
+                className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy Summary</span>
+              </button>
+              <button
+                onClick={clearAll}
+                className="btn btn-outline btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <span className="hidden sm:inline">Clear</span>
+              </button>
             </div>
           </div>
         </div>
 
-        {/* --- RIGHT COLUMN: RESULTS --- */}
-        <div className="flex-1 space-y-4">
-          {!isCalculated ? (
-            <div className="card bg-base-100 shadow-xl h-full">
-                <div className="card-body items-center justify-center text-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 text-base-content/30" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                    </svg>
-                    <h2 className="card-title text-xl mt-4">Results will be shown here</h2>
-                    <p className="text-base-content/60">Enter your parameters and click "Calculate".</p>
-                </div>
+        {/* Results Section - Right Side */}
+        <div className="space-y-3">
+          {/* Calculate Button */}
+          <div className="card bg-base-100">
+            <div className="card-body">
+              <button
+                onClick={calculateFreeFall}
+                className="btn btn-primary w-full btn-lg"
+                disabled={fallDetails.initialHeight <= 0}
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                Calculate Free Fall
+              </button>
+              {!isCalculated && (
+                <p className="text-sm text-base-content/60 text-center mt-2">
+                  Enter parameters and click Calculate to see results
+                </p>
+              )}
             </div>
-          ) : (
-            <>
-              {/* Summary Results */}
-              <div className="card bg-base-100 shadow-xl">
-                <div className="card-body">
-                  <h3 className="card-title">Summary</h3>
-                  <div className="stats stats-vertical lg:stats-horizontal shadow-inner bg-base-200">
-                    <div className="stat">
-                      <div className="stat-title">Time to Ground</div>
-                      <div className="stat-value text-primary">{fallDetails.timeToGround.toFixed(2)} s</div>
-                      <div className="stat-desc">Total duration of the fall</div>
-                    </div>
-                    <div className="stat">
-                      <div className="stat-title">Impact Velocity</div>
-                      <div className="stat-value text-secondary">{Math.abs(fallDetails.impactVelocity).toFixed(2)} m/s</div>
-                      <div className="stat-desc">Speed upon hitting the ground</div>
-                    </div>
-                    {fallDetails.initialVelocity > 0 && (
-                      <div className="stat">
-                        <div className="stat-title">Max Height Reached</div>
-                        <div className="stat-value">{fallDetails.maxHeight.toFixed(2)} m</div>
-                        <div className="stat-desc">Peak altitude at {fallDetails.timeToPeak.toFixed(2)}s</div>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
+          </div>
 
-              {/* Charts */}
-              <div className="card bg-base-100 shadow-xl">
-                <div className="card-body">
-                   <div className="flex justify-between items-center mb-4">
-                     <h3 className="card-title">Analysis</h3>
-                     <div className="tabs tabs-boxed">
-                        <a className={`tab ${activeChart === 'height' ? 'tab-active' : ''}`} onClick={() => setActiveChart('height')}>Height</a> 
-                        <a className={`tab ${activeChart === 'velocity' ? 'tab-active' : ''}`} onClick={() => setActiveChart('velocity')}>Velocity</a>
-                    </div>
-                   </div>
-                  <div className="h-64 sm:h-80 w-full">
-                    <ResponsiveContainer width="100%" height="100%">
-                      {activeChart === 'height' ? (
-                        <LineChart data={timeSeriesData}>
-                          <CartesianGrid strokeDasharray="3 3" />
-                          <XAxis dataKey="time" unit="s" label={{ value: 'Time (s)', position: 'insideBottom', offset: -5 }} />
-                          <YAxis unit="m" label={{ value: 'Height (m)', angle: -90, position: 'insideLeft' }} />
-                          <Tooltip content={<CustomTooltip unit="m" name="Height" />} />
-                          <Legend />
-                          <Line type="monotone" dataKey="height" stroke="#36d399" strokeWidth={3} dot={false} />
-                        </LineChart>
-                      ) : (
-                        <LineChart data={timeSeriesData}>
-                          <CartesianGrid strokeDasharray="3 3" />
-                          <XAxis dataKey="time" unit="s" label={{ value: 'Time (s)', position: 'insideBottom', offset: -5 }} />
-                          <YAxis unit="m/s" label={{ value: 'Velocity (m/s)', angle: -90, position: 'insideLeft' }} allowDataOverflow domain={['auto', 'auto']} />
-                          <Tooltip content={<CustomTooltip unit="m/s" name="Velocity" />} />
-                          <Legend />
-                          <Line type="monotone" dataKey="velocity" stroke="#f87272" strokeWidth={3} dot={false} />
-                        </LineChart>
-                      )}
-                    </ResponsiveContainer>
+          {/* Summary Results - Only show when calculated */}
+          {isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Fall Summary</h3>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Time to Ground:</span>
+                    <span className="font-bold text-lg text-primary">{fallDetails.timeToGround.toFixed(2)} s</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Impact Velocity:</span>
+                    <span className="font-semibold text-secondary">{Math.abs(fallDetails.impactVelocity).toFixed(2)} m/s</span>
+                  </div>
+                  {fallDetails.initialVelocity > 0 && (
+                    <>
+                      <div className="flex justify-between items-center">
+                        <span className="text-base-content/70">Max Height Reached:</span>
+                        <span className="font-semibold">{fallDetails.maxHeight.toFixed(2)} m</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-base-content/70">Time to Peak:</span>
+                        <span className="font-semibold">{fallDetails.timeToPeak.toFixed(2)} s</span>
+                      </div>
+                    </>
+                  )}
+                  <div className="divider"></div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Initial Height:</span>
+                    <span className="font-semibold">{fallDetails.initialHeight} m</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Initial Velocity:</span>
+                    <span className="font-semibold">{fallDetails.initialVelocity} m/s</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Gravity:</span>
+                    <span className="font-semibold">{fallDetails.gravity} m/s²</span>
                   </div>
                 </div>
               </div>
-            </>
+            </div>
+          )}
+
+          {/* Charts Section - Only show when calculated */}
+          {isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <div className="flex justify-between items-center mb-4">
+                  <h3 className="card-title text-base">Visual Analysis</h3>
+                  <div className="flex gap-1">
+                    <button
+                      onClick={() => setActiveChart('height')}
+                      className={`btn btn-xs ${activeChart === 'height' ? 'btn-primary' : 'btn-ghost'}`}
+                    >
+                      Height
+                    </button>
+                    <button
+                      onClick={() => setActiveChart('velocity')}
+                      className={`btn btn-xs ${activeChart === 'velocity' ? 'btn-primary' : 'btn-ghost'}`}
+                    >
+                      Velocity
+                    </button>
+                  </div>
+                </div>
+                
+                <div className="h-64">
+                  <ResponsiveContainer width="100%" height="100%">
+                    {activeChart === 'height' ? (
+                      <LineChart data={timeSeriesData}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="time" unit="s" label={{ value: 'Time (s)', position: 'insideBottom', offset: -5 }} />
+                        <YAxis unit="m" label={{ value: 'Height (m)', angle: -90, position: 'insideLeft' }} />
+                        <Tooltip content={<CustomTooltip unit="m" name="Height" />} />
+                        <Legend />
+                        <Line type="monotone" dataKey="height" stroke="#36d399" strokeWidth={3} dot={false} />
+                      </LineChart>
+                    ) : (
+                      <LineChart data={timeSeriesData}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="time" unit="s" label={{ value: 'Time (s)', position: 'insideBottom', offset: -5 }} />
+                        <YAxis unit="m/s" label={{ value: 'Velocity (m/s)', angle: -90, position: 'insideLeft' }} allowDataOverflow domain={['auto', 'auto']} />
+                        <Tooltip content={<CustomTooltip unit="m/s" name="Velocity" />} />
+                        <Legend />
+                        <Line type="monotone" dataKey="velocity" stroke="#f87272" strokeWidth={3} dot={false} />
+                      </LineChart>
+                    )}
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Quick Actions - Only show when calculated */}
+          {isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Quick Actions</h3>
+                <div className="space-y-2">
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      onClick={() => copyToClipboard(
+                        timeSeriesData.map(row => 
+                          `Time: ${row.time}s, Height: ${row.height}m, Velocity: ${row.velocity}m/s`
+                        ).join('\n'),
+                        'data'
+                      )}
+                      disabled={timeSeriesData.length === 0}
+                      className="btn btn-outline btn-sm"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                      </svg>
+                      Copy Data
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
           )}
         </div>
       </div>
 
-      {/* --- Detailed Data Table (Full Width Bottom) --- */}
+      {/* Detailed Data Table - Full Width Bottom */}
       {isCalculated && timeSeriesData.length > 0 && (
-        <div className="card bg-base-100 shadow-xl mt-4">
+        <div className="card bg-base-100 shadow-xs">
           <div className="card-body">
-            <h3 className="card-title">Detailed Time Series Data</h3>
+            <h3 className="card-title text-base">Detailed Time Series Data</h3>
             <div className="overflow-x-auto h-96">
               <table className="table table-zebra table-pin-rows">
                 <thead>
@@ -361,10 +461,10 @@ export default function FreeFallCalculator() {
         </div>
       )}
 
-      {/* --- Quick About Section --- */}
-      <div className="card bg-base-100 shadow-xl mt-4">
+      {/* About Section */}
+      <div className="card bg-base-100 shadow-xs">
         <div className="card-body">
-          <h3 className="card-title">About Free Fall Motion</h3>
+          <h3 className="card-title text-base">About Free Fall Motion</h3>
           <div className="space-y-3 text-sm">
             <div className="alert alert-info">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" className="stroke-current shrink-0 w-6 h-6">
