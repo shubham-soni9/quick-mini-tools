@@ -34,6 +34,18 @@ import { arrowSpeedCalculatorFAQs } from '../tools/physics/Arrow Speed Calculato
 import ForceCalculator from '../tools/physics/Force Calculator/ForceCalculator';
 import ForceCalculatorAbout from '../tools/physics/Force Calculator/ForceCalculatorAbout';
 import { forcecalculatorFAQs } from '../tools/physics/Force Calculator/forceCalculatorFaqs';
+import NewtonsSecondLawCalculator from '../tools/physics/Newton\'s Second Law Calculator/NewtonsSecondLawCalculator';
+import NewtonsSecondLawCalculatorAbout from '../tools/physics/Newton\'s Second Law Calculator/NewtonsSecondLawCalculatorAbout';
+import { newtonsSecondLawCalculatorFAQs } from '../tools/physics/Newton\'s Second Law Calculator/newtonsSecondLawCalculatorFaqs';
+import NewtonsThirdLawCalculator from '../tools/physics/Newton\'s Third Law Calculator/NewtonsThirdLawCalculator';
+import NewtonsThirdLawCalculatorAbout from '../tools/physics/Newton\'s Third Law Calculator/NewtonsThirdLawCalculatorAbout';
+import { newtonsThirdLawCalculatorFAQs } from '../tools/physics/Newton\'s Third Law Calculator/newtonsThirdLawCalculatorFaqs';
+import CoulombsLawCalculator from '../tools/physics/Coulomb\'s Law Calculator/CoulombsLawCalculator';
+import CoulombsLawCalculatorAbout from '../tools/physics/Coulomb\'s Law Calculator/CoulombsLawCalculatorAbout';
+import { coulombsLawCalculatorFAQs } from '../tools/physics/Coulomb\'s Law Calculator/coulombsLawCalculatorFaqs';
+import OhmsLawCalculator from '../tools/physics/Ohm\'s Law Calculator/OhmsLawCalculator';
+import OhmsLawCalculatorAbout from '../tools/physics/Ohm\'s Law Calculator/OhmsLawCalculatorAbout';
+import { ohmsLawCalculatorFAQs } from '../tools/physics/Ohm\'s Law Calculator/ohmsLawCalculatorFaqs';
 import AreaCalculator from '../tools/construction/Area Calculator/AreaCalculator';
 import AreaCalculatorAbout from '../tools/construction/Area Calculator/AreaCalculatorAbout';
 import { areaCalculatorFAQs } from '../tools/construction/Area Calculator/areaCalculatorFaqs';
@@ -512,6 +524,10 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "local-ip-finder-private-ip-detector": LocalIPFinder,
   "arrow-speed-calculator": ArrowSpeedCalculator,
   "force-calculator": ForceCalculator,
+  "newtons-second-law-calculator": NewtonsSecondLawCalculator,
+  "newtons-third-law-calculator": NewtonsThirdLawCalculator,
+  "coulombs-law-calculator": CoulombsLawCalculator,
+  "ohms-law-calculator": OhmsLawCalculator,
   "area-calculator": AreaCalculator,
   "population-growth-calculator": PopulationGrowthCalculator,
   "ph-calculator": PHCalculator,
@@ -694,6 +710,10 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "local-ip-finder-private-ip-detector": LocalIPFinderAbout,
     "arrow-speed-calculator": ArrowSpeedCalculatorAbout,
     "force-calculator": ForceCalculatorAbout,
+    "newtons-second-law-calculator": NewtonsSecondLawCalculatorAbout,
+    "newtons-third-law-calculator": NewtonsThirdLawCalculatorAbout,
+    "coulombs-law-calculator": CoulombsLawCalculatorAbout,
+    "ohms-law-calculator": OhmsLawCalculatorAbout,
     "area-calculator": AreaCalculatorAbout,
     "population-growth-calculator": PopulationGrowthAbout,
     "ph-calculator": PHCalculatorAbout,
@@ -868,6 +888,10 @@ export const getToolFaqData = (toolId: string): Array<{ question: string; answer
     "local-ip-finder-private-ip-detector": localIPFinderFAQs,
     "arrow-speed-calculator": arrowSpeedCalculatorFAQs,
     "force-calculator": forcecalculatorFAQs,
+    "newtons-second-law-calculator": newtonsSecondLawCalculatorFAQs,
+    "newtons-third-law-calculator": newtonsThirdLawCalculatorFAQs,
+    "coulombs-law-calculator": coulombsLawCalculatorFAQs,
+    "ohms-law-calculator": ohmsLawCalculatorFAQs,
     "area-calculator": areaCalculatorFAQs,
     "population-growth-calculator": populationGrowthFAQs,
     "ph-calculator": phCalculatorFAQs,
