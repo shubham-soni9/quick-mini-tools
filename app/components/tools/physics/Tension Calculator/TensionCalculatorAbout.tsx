@@ -112,7 +112,7 @@ const TensionCalculatorAbout = () => {
                 <ul className="space-y-1 text-sm text-base-content/80 mb-3">
                     <li>• <strong>Inputs:</strong> m = 25 kg, θ₁ = 20°, θ₂ = 20°.</li>
                     <li>• <strong>Method:</strong> Since the system is symmetrical, T₁ = T₂ = T. We only need the vertical forces equation: `T*sin(20°) + T*sin(20°) - mg = 0`.</li>
-                    <li>• <strong>Calculation:</strong> `2 * T * sin(20°) = 25 * 9.81` => `2 * T * 0.342 = 245.25` => `0.684 * T = 245.25` => `T ≈ 358.5 N`.</li>
+                    <li>• <strong>Calculation:</strong> `2 * T * sin(20°) = 25 * 9.81` → `2 * T * 0.342 = 245.25` → `0.684 * T = 245.25` → `T ≈ 358.5 N`.</li>
                     <li>• <strong>Result:</strong> The tension in each cable is approximately 358.5 N. Notice how this is much larger than half the weight of the light (which is ~122.6 N). This demonstrates the high tension required by shallow angles.</li>
                 </ul>
             </div>

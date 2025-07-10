@@ -1,5 +1,4 @@
 import { Tool } from '@/app/components/constants';
-import { tree } from 'next/dist/build/templates/app-page';
 
 export const networkTools: Tool[] = [
   // Network Tools - IP, DNS & Domain

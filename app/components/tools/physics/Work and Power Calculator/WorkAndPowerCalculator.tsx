@@ -1,18 +1,6 @@
 "use client";
 
 import { useState } from 'react';
-import {
-  LineChart,
-  Line,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer
-} from 'recharts';
 
 export default function WorkAndPowerCalculator() {
   const [result, setResult] = useState(0);

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -40,6 +40,17 @@ interface MotionData {
   position: number;
   velocity: number;
   acceleration: number;
+}
+
+interface TooltipProps {
+  active?: boolean;
+  payload?: Array<{
+    value: number;
+    name: string;
+    color: string;
+    dataKey: string;
+  }>;
+  label?: number;
 }
 
 export default function SuvatCalculator() {
@@ -100,7 +111,7 @@ export default function SuvatCalculator() {
       return;
     }
 
-    let result: SuvatVariables = { ...variables };
+    const result: SuvatVariables = { ...variables };
 
     // Try to calculate missing variables using SUVAT equations
     try {
@@ -157,7 +168,7 @@ export default function SuvatCalculator() {
       } else {
         alert('Unable to calculate all variables. Please check your inputs.');
       }
-    } catch (error) {
+    } catch {
       alert('Error in calculation. Please check your inputs.');
     }
   };
@@ -204,12 +215,12 @@ export default function SuvatCalculator() {
   };
 
   // Custom tooltip for charts
-  const CustomTooltip = ({ active, payload, label }: any) => {
+  const CustomTooltip = ({ active, payload, label }: TooltipProps) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
-          <p className="font-semibold">Time: {label.toFixed(2)}s</p>
-          {payload.map((entry: any, index: number) => (
+          <p className="font-semibold">Time: {label?.toFixed(2)}s</p>
+          {payload.map((entry, index: number) => (
             <p key={index} className="text-sm" style={{ color: entry.color }}>
               {entry.name}: {entry.value.toFixed(2)} {entry.dataKey === 'position' ? 'm' : entry.dataKey === 'velocity' ? 'm/s' : 'm/s²'}
             </p>

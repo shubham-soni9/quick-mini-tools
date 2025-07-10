@@ -4,8 +4,6 @@ import { useState, useEffect } from 'react';
 import {
   LineChart,
   Line,
-  BarChart,
-  Bar,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -57,7 +55,7 @@ export default function TimeOfFlightCalculator() {
   const calculateProjectileMotion = () => {
     const { 
       initialVelocity, launchAngle, initialHeight, gravity, 
-      airResistance, windSpeed, windDirection, temperature, altitude 
+      windSpeed, windDirection, temperature, altitude 
     } = inputs;
 
     // Convert angles to radians
@@ -67,9 +65,9 @@ export default function TimeOfFlightCalculator() {
     // Adjust gravity for altitude
     const adjustedGravity = gravity * Math.pow(6371000 / (6371000 + altitude), 2);
 
-    // Air density adjustment for temperature and altitude
-    const airDensity = 1.225 * Math.exp(-altitude / 8000) * 
-                      (1 - (temperature - 15) * 0.003);
+    // Air density adjustment for temperature and altitude (not used in current calculation)
+    // const airDensity = 1.225 * Math.exp(-altitude / 8000) * 
+    //                   (1 - (temperature - 15) * 0.003);
 
     // Initial velocity components
     const v0x = initialVelocity * Math.cos(angleRad);

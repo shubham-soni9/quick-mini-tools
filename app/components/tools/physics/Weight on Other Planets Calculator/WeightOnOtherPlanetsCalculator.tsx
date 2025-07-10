@@ -1,18 +1,6 @@
 "use client";
 
 import { useState } from 'react';
-import {
-  LineChart,
-  Line,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer
-} from 'recharts';
 
 export default function WeightOnOtherPlanetsCalculator() {
   const [result, setResult] = useState(0);
@@ -27,7 +15,7 @@ export default function WeightOnOtherPlanetsCalculator() {
       <div className="card bg-base-100">
         <div className="card-body">
           <h3 className="card-title">Weight on Other Planets Calculator</h3>
-          <p className="text-base-content/70">Check how much you\</p>
+          <p className="text-base-content/70">Check how much you would weigh on different planets</p>
           <button onClick={calculate} className="btn btn-primary">
             Calculate
           </button>

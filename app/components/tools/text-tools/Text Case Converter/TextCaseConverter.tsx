@@ -4,8 +4,6 @@ import { useState, useEffect } from 'react';
 import {
   BarChart,
   Bar,
-  LineChart,
-  Line,
   PieChart,
   Pie,
   Cell,
@@ -14,9 +12,7 @@ import {
   CartesianGrid,
   Tooltip,
   Legend,
-  ResponsiveContainer,
-  AreaChart,
-  Area
+  ResponsiveContainer
 } from 'recharts';
 
 interface TextStats {
@@ -214,7 +210,7 @@ export default function TextCaseConverter() {
     { name: 'Lowercase', value: textStats.lowercaseCount, color: '#00C49F' }
   ].filter(item => item.value > 0);
 
-  const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884D8'];
+
 
   // Conversion types
   const conversionTypes = [

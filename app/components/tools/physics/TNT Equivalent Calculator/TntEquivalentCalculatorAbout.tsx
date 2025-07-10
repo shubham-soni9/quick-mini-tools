@@ -113,20 +113,20 @@ const TntEquivalentCalculatorAbout = () => {
             <div className="border border-base-300 p-4 rounded-lg mb-6">
                 <h3 className="text-xl font-semibold mb-2">Terrestrial and Man-Made Events</h3>
                 <ul className="space-y-1 text-sm text-base-content/80 mb-3">
-                    <li>• <strong>1 Stick of Dynamite:</strong> ~1 megajoule (MJ) -> <strong>~0.24 kg of TNT</strong></li>
-                    <li>• <strong>Tomahawk Cruise Missile Warhead:</strong> ~1 gigajoule (GJ) -> <strong>~240 kg of TNT</strong></li>
-                    <li>• <strong>GBU-43/B MOAB ("Mother of All Bombs"):</strong> ~46 gigajoules (GJ) -> <strong>~11 tons of TNT</strong></li>
-                    <li>• <strong>"Little Boy" (Hiroshima Nuclear Bomb):</strong> ~63 terajoules (TJ) -> <strong>~15 kilotons of TNT</strong></li>
-                    <li>• <strong>Tsar Bomba (Largest Nuclear Test):</strong> ~210 petajoules (PJ) -> <strong>~50 megatons of TNT</strong></li>
-                    <li>• <strong>Average Lightning Bolt:</strong> ~1 gigajoule (GJ) -> <strong>~240 kg of TNT</strong></li>
+                    <li>• <strong>1 Stick of Dynamite:</strong> ~1 megajoule (MJ) → <strong>~0.24 kg of TNT</strong></li>
+                    <li>• <strong>Tomahawk Cruise Missile Warhead:</strong> ~1 gigajoule (GJ) → <strong>~240 kg of TNT</strong></li>
+                    <li>• <strong>GBU-43/B MOAB ("Mother of All Bombs"):</strong> ~46 gigajoules (GJ) → <strong>~11 tons of TNT</strong></li>
+                    <li>• <strong>"Little Boy" (Hiroshima Nuclear Bomb):</strong> ~63 terajoules (TJ) → <strong>~15 kilotons of TNT</strong></li>
+                    <li>• <strong>Tsar Bomba (Largest Nuclear Test):</strong> ~210 petajoules (PJ) → <strong>~50 megatons of TNT</strong></li>
+                    <li>• <strong>Average Lightning Bolt:</strong> ~1 gigajoule (GJ) → <strong>~240 kg of TNT</strong></li>
                 </ul>
             </div>
              <div className="border border-base-300 p-4 rounded-lg mb-6">
                 <h3 className="text-xl font-semibold mb-2">Geological and Astronomical Events</h3>
                 <ul className="space-y-1 text-sm text-base-content/80 mb-3">
-                    <li>• <strong>Tunguska Event (1908 Siberian Impact):</strong> ~50 petajoules (PJ) -> <strong>~12 megatons of TNT</strong></li>
-                    <li>• <strong>Mount St. Helens Eruption (1980):</strong> ~100 petajoules (PJ) -> <strong>~24 megatons of TNT</strong></li>
-                    <li>• <strong>Krakatoa Eruption (1883):</strong> ~840 petajoules (PJ) -> <strong>~200 megatons of TNT</strong></li>
+                    <li>• <strong>Tunguska Event (1908 Siberian Impact):</strong> ~50 petajoules (PJ) → <strong>~12 megatons of TNT</strong></li>
+                    <li>• <strong>Mount St. Helens Eruption (1980):</strong> ~100 petajoules (PJ) → <strong>~24 megatons of TNT</strong></li>
+                    <li>• <strong>Krakatoa Eruption (1883):</strong> ~840 petajoules (PJ) → <strong>~200 megatons of TNT</strong></li>
                     <li>• <strong>Chicxulub Impactor (K-Pg Extinction Event):</strong> ~4.2 x 10²³ Joules → <strong>~100 million megatons (100 teratons) of TNT</strong></li>
                 </ul>
             </div>

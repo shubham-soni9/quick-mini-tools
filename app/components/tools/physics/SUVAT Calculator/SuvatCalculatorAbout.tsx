@@ -149,7 +149,7 @@ const SuvatCalculatorAbout = () => {
                     <li>• <strong>Input into Calculator:</strong> Enter U=0, A=9.81, S=50.</li>
                     <li>• <strong>Result:</strong> The calculator uses `v² = u² + 2as` to find V, and then `v = u + at` to find t.
                         <ul className="list-disc list-inside mt-2 bg-base-200 p-2 rounded">
-                            <li>v² = 0² + 2 * 9.81 * 50 => v = √981 ≈ 31.32 m/s</li>
+                            <li>v² = 0² + 2 * 9.81 * 50 → v = √981 ≈ 31.32 m/s</li>
                             <li>31.32 = 0 + 9.81 * t => t ≈ 3.19 s</li>
                         </ul>
                     </li>

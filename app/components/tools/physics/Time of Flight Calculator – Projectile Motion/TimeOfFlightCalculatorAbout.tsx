@@ -135,7 +135,7 @@ const TimeOfFlightCalculatorAbout = () => {
                 <ul className="space-y-1 text-sm text-base-content/80 mb-3">
                     <li>• <strong>Inputs:</strong> v₀ = 25 m/s, θ = 40°, Initial Height = 0, Final Height = 0, g = 9.81 m/s².</li>
                     <li>• <strong>Method:</strong> The calculator uses `T = (2 * v₀ * sin(θ)) / g`.</li>
-                    <li>• <strong>Calculation:</strong> `T = (2 * 25 * sin(40°)) / 9.81` => `T = (50 * 0.643) / 9.81` => `T ≈ 3.28` seconds.</li>
+                    <li>• <strong>Calculation:</strong> `T = (2 * 25 * sin(40°)) / 9.81` → `T = (50 * 0.643) / 9.81` → `T ≈ 3.28` seconds.</li>
                     <li>• <strong>Result:</strong> The ball remains airborne for approximately 3.28 seconds.</li>
                 </ul>
             </div>
