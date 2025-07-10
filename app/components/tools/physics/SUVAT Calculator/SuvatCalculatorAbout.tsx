@@ -67,9 +67,9 @@ const SuvatCalculatorAbout = () => {
               </div>
               <div>
                 <h3 className="text-xl font-medium mb-2">V: Final Velocity</h3>
-                <p className="text-sm text-base-content/70 mb-3">
-                  This is the velocity of the object at the end of the time interval you are considering (at time 't'). It's crucial to understand this is the *instantaneous* velocity at that final moment, not an average. Standard unit: meters per second (m/s).
-                </p>
+                                  <p className="text-sm text-base-content/70 mb-3">
+                    This is the velocity of the object at the end of the time interval you are considering (at time &apos;t&apos;). It&apos;s crucial to understand this is the *instantaneous* velocity at that final moment, not an average. Standard unit: meters per second (m/s).
+                  </p>
               </div>
               <div>
                 <h3 className="text-xl font-medium mb-2">A: Constant Acceleration</h3>

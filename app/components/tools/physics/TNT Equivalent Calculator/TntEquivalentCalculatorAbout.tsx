@@ -127,7 +127,7 @@ const TntEquivalentCalculatorAbout = () => {
                     <li>• <strong>Tunguska Event (1908 Siberian Impact):</strong> ~50 petajoules (PJ) -> <strong>~12 megatons of TNT</strong></li>
                     <li>• <strong>Mount St. Helens Eruption (1980):</strong> ~100 petajoules (PJ) -> <strong>~24 megatons of TNT</strong></li>
                     <li>• <strong>Krakatoa Eruption (1883):</strong> ~840 petajoules (PJ) -> <strong>~200 megatons of TNT</strong></li>
-                    <li>• <strong>Chicxulub Impactor (K-Pg Extinction Event):</strong> ~4.2 x 10²³ Joules -> <strong>~100 million megatons (100 teratons) of TNT</strong></li>
+                    <li>• <strong>Chicxulub Impactor (K-Pg Extinction Event):</strong> ~4.2 x 10²³ Joules → <strong>~100 million megatons (100 teratons) of TNT</strong></li>
                 </ul>
             </div>
 
