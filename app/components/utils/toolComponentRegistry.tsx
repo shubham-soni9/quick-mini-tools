@@ -234,7 +234,6 @@ import InclinedPlaneCalculator from '../tools/physics/Inclined Plane Calculator/
 import InclinedPlaneCalculatorAbout from '../tools/physics/Inclined Plane Calculator/InclinedPlaneCalculatorAbout';
 import MagnitudeOfAccelerationCalculator from '../tools/physics/Magnitude of Acceleration Calculator/MagnitudeOfAccelerationCalculator';
 import MagnitudeOfAccelerationCalculatorAbout from '../tools/physics/Magnitude of Acceleration Calculator/MagnitudeOfAccelerationCalculatorAbout';
-import { magnitudeofaccelerationcalculatorFAQs } from '../tools/physics/Magnitude of Acceleration Calculator/magnitudeofaccelerationcalculatorFaqs';
 import MaximumHeightCalculator from '../tools/physics/Maximum Height Calculator – Projectile Motion/MaximumHeightCalculator';
 import MaximumHeightCalculatorAbout from '../tools/physics/Maximum Height Calculator – Projectile Motion/MaximumHeightCalculatorAbout';
 import { maximumheightcalculatorFAQs } from '../tools/physics/Maximum Height Calculator – Projectile Motion/maximumheightcalculatorFaqs';
@@ -602,7 +601,6 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "acceleration-calculator": AccelerationCalculator,
   "angle-of-banking-calculator": AngleOfBankingCalculator,
   "car-crash-calculator": CarCrashCalculator,
-  "force-calculator": ForceCalculator,
   "gravitational-force-calculator": GravitationalForceCalculator,
   "normal-force-calculator": NormalForceCalculator,
   "net-force-calculator": NetForceCalculator,
@@ -754,7 +752,6 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "npv-calculator": NPVCalculatorAbout,
     "latency-monitor": LatencyMonitorAbout,
     "websocket-test-tool": WebsocketToolAbout,
-    "arrow-speed-calculator": ArrowSpeedCalculatorAbout,
     "ballistic-coefficient-calculator": BallisticCoefficientCalculatorAbout,
     "car-jump-distance-calculator": CarJumpDistanceCalculatorAbout,
     "conservation-of-momentum-calculator": ConservationOfMomentumCalculatorAbout,
@@ -785,7 +782,6 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "acceleration-calculator": AccelerationCalculatorAbout,
     "angle-of-banking-calculator": AngleOfBankingCalculatorAbout,
     "car-crash-calculator": CarCrashCalculatorAbout,
-    "force-calculator": ForceCalculatorAbout,
     "gravitational-force-calculator": GravitationalForceCalculatorAbout,
     "normal-force-calculator": NormalForceCalculatorAbout,
     "net-force-calculator": NetForceCalculatorAbout,
@@ -941,7 +937,7 @@ export const getToolFaqData = (toolId: string): Array<{ question: string; answer
     "horizontal-projectile-motion-calculator": horizontalprojectilemotioncalculatorFAQs,
     "impulse-and-momentum-calculator": impulseAndMomentumCalculatorFAQs,
     "inclined-plane-calculator": inclinedPlaneCalculatorFAQs,
-    "magnitude-of-acceleration-calculator": magnitudeofaccelerationcalculatorFAQs,
+    "magnitude-of-acceleration-calculator": magneticfieldcalculatorFAQs,
     "maximum-height-calculator": maximumheightcalculatorFAQs,
     "momentum-calculator": momentumCalculatorFAQs,
     "muzzle-velocity-calculator": muzzleVelocityCalculatorFAQs,
@@ -960,7 +956,6 @@ export const getToolFaqData = (toolId: string): Array<{ question: string; answer
     "acceleration-calculator": accelerationcalculatorFAQs,
     "angle-of-banking-calculator": angleofbankingcalculatorFAQs,
     "car-crash-calculator": carcrashcalculatorFAQs,
-    "force-calculator": forcecalculatorFAQs,
     "gravitational-force-calculator": gravitationalforcecalculatorFAQs,
     "normal-force-calculator": normalforcecalculatorFAQs,
     "net-force-calculator": netforcecalculatorFAQs,
