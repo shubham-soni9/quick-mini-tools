@@ -46,23 +46,25 @@ interface CalculationResult {
 
 export default function AccelerationCalculator() {
   const [params, setParams] = useState<MotionParams>({
-    initialVelocity: '',
-    finalVelocity: '',
+    initialVelocity: '0', // Starting from rest
+    finalVelocity: '50', // Target velocity
     acceleration: '9.8', // Default to Earth's gravity
-    time: '10',
-    displacement: '',
+    time: '5.1', // Calculated time for this example
+    displacement: '127.5', // Calculated displacement for this example
   });
 
   const [result, setResult] = useState<CalculationResult | null>(null);
   const [timeStepData, setTimeStepData] = useState<TimeStep[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [activeChart, setActiveChart] = useState<'velocity' | 'displacement' | 'summary'>('velocity');
+  const [isCalculated, setIsCalculated] = useState(false);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setParams(prev => ({ ...prev, [name]: value }));
     setResult(null); // Clear results on new input
     setError(null);
+    setIsCalculated(false);
   };
 
   const calculateMotion = () => {
@@ -76,6 +78,7 @@ export default function AccelerationCalculator() {
     if (knowns < 3) {
       setError('Please provide at least 3 values to calculate the others.');
       setResult(null);
+      setIsCalculated(false);
       return;
     }
 
@@ -173,18 +176,27 @@ export default function AccelerationCalculator() {
 
       setTimeStepData(steps);
       setError(null);
+      setIsCalculated(true);
 
     } catch (e: any) {
         setError(e.message || "An error occurred during calculation. Check your inputs.");
         setResult(null);
+        setIsCalculated(false);
     }
   };
 
   const clearAll = () => {
-    setParams({ initialVelocity: '', finalVelocity: '', acceleration: '', time: '', displacement: '' });
+    setParams({ 
+      initialVelocity: '0', 
+      finalVelocity: '50', 
+      acceleration: '9.8', 
+      time: '5.1', 
+      displacement: '127.5' 
+    });
     setResult(null);
     setError(null);
     setTimeStepData([]);
+    setIsCalculated(false);
   };
 
   const chartSummaryData = result ? [
@@ -195,164 +207,250 @@ export default function AccelerationCalculator() {
     { name: 'Displacement', value: result.params.displacement, unit: 'm' },
   ] : [];
 
-
   return (
-    <div className="w-full space-y-4">
-      {/* Main Layout: Inputs on Left, Results on Right for large screens */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-
-        {/* --- INPUTS SECTION (LEFT) --- */}
-        <div className="card bg-base-100 shadow-lg">
-          <div className="card-body">
-            <h2 className="card-title text-xl mb-4">Enter Known Values</h2>
+    <div className="space-y-3">
+      {/* Main Calculator Section */}
+      <div className="flex flex-col lg:flex-row gap-2">
+        {/* Input Section - Left Side */}
+        <div className="card bg-base-100 h-fit">
+          <div className="card-body space-y-4">
+            <h2 className="card-title text-xl mb-4">Motion Parameters</h2>
             <p className="text-sm text-base-content/70 mb-4">
-              Provide at least 3 values. Leave the fields you want to calculate blank.
+              Provide at least 3 values. Leave the fields you want to calculate blank. All fields have example values pre-filled.
             </p>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Initial Velocity */}
                 <div className="form-control">
-                    <label className="label"><span className="label-text">Initial Velocity (u)</span></label>
-                    <div className="join">
-                        <input type="number" name="initialVelocity" value={params.initialVelocity} onChange={handleInputChange} placeholder="e.g., 0" className="join-item input input-bordered w-full" />
-                        <span className="join-item btn btn-disabled">m/s</span>
-                    </div>
+                    <label className="label">
+                        <span className="label-text font-medium text-base-content">Initial Velocity (u)</span>
+                        <span className="label-text-alt text-base-content/60">m/s</span>
+                    </label>
+                    <input 
+                        type="number" 
+                        name="initialVelocity" 
+                        value={params.initialVelocity} 
+                        onChange={handleInputChange} 
+                        placeholder="Starting velocity" 
+                        className="input input-bordered w-full" 
+                    />
                 </div>
 
                 {/* Final Velocity */}
                 <div className="form-control">
-                    <label className="label"><span className="label-text">Final Velocity (v)</span></label>
-                     <div className="join">
-                        <input type="number" name="finalVelocity" value={params.finalVelocity} onChange={handleInputChange} placeholder="Leave blank to find" className="join-item input input-bordered w-full" />
-                        <span className="join-item btn btn-disabled">m/s</span>
-                    </div>
+                    <label className="label">
+                        <span className="label-text font-medium text-base-content">Final Velocity (v)</span>
+                        <span className="label-text-alt text-base-content/60">m/s</span>
+                    </label>
+                    <input 
+                        type="number" 
+                        name="finalVelocity" 
+                        value={params.finalVelocity} 
+                        onChange={handleInputChange} 
+                        placeholder="Final velocity" 
+                        className="input input-bordered w-full" 
+                    />
                 </div>
 
                 {/* Acceleration */}
                 <div className="form-control">
-                    <label className="label"><span className="label-text">Acceleration (a)</span></label>
-                    <div className="join">
-                        <input type="number" name="acceleration" value={params.acceleration} onChange={handleInputChange} placeholder="e.g., 9.8" className="join-item input input-bordered w-full" />
-                        <span className="join-item btn btn-disabled">m/s²</span>
-                    </div>
+                    <label className="label">
+                        <span className="label-text font-medium text-base-content">Acceleration (a)</span>
+                        <span className="label-text-alt text-base-content/60">m/s²</span>
+                    </label>
+                    <input 
+                        type="number" 
+                        name="acceleration" 
+                        value={params.acceleration} 
+                        onChange={handleInputChange} 
+                        placeholder="Acceleration rate" 
+                        className="input input-bordered w-full" 
+                    />
                 </div>
 
                 {/* Time */}
                 <div className="form-control">
-                    <label className="label"><span className="label-text">Time (t)</span></label>
-                     <div className="join">
-                        <input type="number" name="time" value={params.time} onChange={handleInputChange} placeholder="e.g., 10" className="join-item input input-bordered w-full" min="0"/>
-                        <span className="join-item btn btn-disabled">s</span>
-                    </div>
+                    <label className="label">
+                        <span className="label-text font-medium text-base-content">Time (t)</span>
+                        <span className="label-text-alt text-base-content/60">s</span>
+                    </label>
+                    <input 
+                        type="number" 
+                        name="time" 
+                        value={params.time} 
+                        onChange={handleInputChange} 
+                        placeholder="Time duration" 
+                        className="input input-bordered w-full" 
+                        min="0"
+                    />
                 </div>
 
                 {/* Displacement */}
                  <div className="form-control md:col-span-2">
-                    <label className="label"><span className="label-text">Displacement (s)</span></label>
-                    <div className="join">
-                        <input type="number" name="displacement" value={params.displacement} onChange={handleInputChange} placeholder="Leave blank to find" className="join-item input input-bordered w-full" />
-                        <span className="join-item btn btn-disabled">m</span>
-                    </div>
+                    <label className="label">
+                        <span className="label-text font-medium text-base-content">Displacement (s)</span>
+                        <span className="label-text-alt text-base-content/60">m</span>
+                    </label>
+                    <input 
+                        type="number" 
+                        name="displacement" 
+                        value={params.displacement} 
+                        onChange={handleInputChange} 
+                        placeholder="Distance traveled" 
+                        className="input input-bordered w-full" 
+                    />
                 </div>
             </div>
 
-            <div className="card-actions justify-end mt-6">
-                <button onClick={clearAll} className="btn btn-ghost">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" /></svg>
-                    Clear All
+            {/* Action buttons */}
+            <div className="flex justify-end gap-2">
+                <button
+                    onClick={clearAll}
+                    className="btn btn-outline btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                    <span className="hidden sm:inline">Clear</span>
                 </button>
             </div>
           </div>
         </div>
 
-        {/* --- RESULTS SECTION (RIGHT) --- */}
-        <div className="space-y-4">
-            <div className="card bg-base-100 shadow-lg">
-                <div className="card-body">
-                    <button onClick={calculateMotion} className="btn btn-primary btn-lg w-full">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
-                        Calculate
-                    </button>
-                    {error && <div className="alert alert-error mt-4"><p>{error}</p></div>}
-                </div>
+        {/* Results Section - Right Side */}
+        <div className="space-y-3">
+          {/* Calculate Button */}
+          <div className="card bg-base-100">
+            <div className="card-body">
+              <button
+                onClick={calculateMotion}
+                className="btn btn-primary w-full btn-lg"
+                disabled={false}
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+                Calculate Motion
+              </button>
+              {!isCalculated && (
+                <p className="text-sm text-base-content/60 text-center mt-2">
+                  Enter motion parameters and click Calculate to see results
+                </p>
+              )}
+              {error && <div className="alert alert-error mt-4"><p>{error}</p></div>}
             </div>
-            
-            {result && (
-                <>
-                {/* Summary Card */}
-                <div className="card bg-base-100 shadow-md animate-fade-in">
-                    <div className="card-body">
-                        <h3 className="card-title">Results</h3>
-                        <div className="alert alert-info bg-info/10 text-info-content mt-2">
-                            <span>{result.explanation}</span>
-                        </div>
-                        <ul className="space-y-2 mt-4 text-lg">
-                            <li className="flex justify-between"><span>Initial Velocity (u):</span> <span className="font-mono font-bold">{result.params.initialVelocity.toFixed(2)} m/s</span></li>
-                            <li className="flex justify-between"><span>Final Velocity (v):</span> <span className="font-mono font-bold">{result.params.finalVelocity.toFixed(2)} m/s</span></li>
-                            <li className="flex justify-between"><span>Acceleration (a):</span> <span className="font-mono font-bold">{result.params.acceleration.toFixed(2)} m/s²</span></li>
-                            <li className="flex justify-between"><span>Time (t):</span> <span className="font-mono font-bold">{result.params.time.toFixed(2)} s</span></li>
-                            <li className="flex justify-between"><span>Displacement (s):</span> <span className="font-mono font-bold">{result.params.displacement.toFixed(2)} m</span></li>
-                        </ul>
-                    </div>
+          </div>
+          
+          {/* Results Summary - Only show when calculated */}
+          {isCalculated && result && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Motion Results</h3>
+                <div className="alert alert-info bg-info/10 text-info-content mt-2">
+                  <span>{result.explanation}</span>
                 </div>
-
-                {/* Charts Card */}
-                <div className="card bg-base-100 shadow-md animate-fade-in">
-                    <div className="card-body">
-                        <div className="flex justify-between items-center mb-4">
-                            <h3 className="card-title">Visual Analysis</h3>
-                            <div className="tabs tabs-boxed">
-                                <a onClick={() => setActiveChart('velocity')} className={`tab ${activeChart === 'velocity' ? 'tab-active' : ''}`}>Velocity</a>
-                                <a onClick={() => setActiveChart('displacement')} className={`tab ${activeChart === 'displacement' ? 'tab-active' : ''}`}>Displacement</a>
-                                <a onClick={() => setActiveChart('summary')} className={`tab ${activeChart === 'summary' ? 'tab-active' : ''}`}>Summary</a>
-                            </div>
-                        </div>
-
-                        <div className="h-64 w-full">
-                            <ResponsiveContainer>
-                                {activeChart === 'velocity' && (
-                                    <LineChart data={timeStepData} margin={{ top: 5, right: 20, left: 10, bottom: 5 }}>
-                                        <CartesianGrid strokeDasharray="3 3" />
-                                        <XAxis dataKey="time" type="number" domain={['dataMin', 'dataMax']} label={{ value: "Time (s)", position: 'insideBottom', offset: -5 }} />
-                                        <YAxis label={{ value: 'Velocity (m/s)', angle: -90, position: 'insideLeft' }} />
-                                        <Tooltip formatter={(value: number) => `${value.toFixed(2)} m/s`} labelFormatter={(label) => `Time: ${label} s`} />
-                                        <Legend />
-                                        <Line type="monotone" dataKey="velocity" stroke="#8884d8" strokeWidth={2} dot={false} />
-                                    </LineChart>
-                                )}
-                                {activeChart === 'displacement' && (
-                                    <AreaChart data={timeStepData} margin={{ top: 5, right: 20, left: 10, bottom: 5 }}>
-                                        <CartesianGrid strokeDasharray="3 3" />
-                                        <XAxis dataKey="time" type="number" domain={['dataMin', 'dataMax']} label={{ value: "Time (s)", position: 'insideBottom', offset: -5 }} />
-                                        <YAxis label={{ value: 'Displacement (m)', angle: -90, position: 'insideLeft' }} />
-                                        <Tooltip formatter={(value: number) => `${value.toFixed(2)} m`} labelFormatter={(label) => `Time: ${label} s`} />
-                                        <Legend />
-                                        <Area type="monotone" dataKey="displacement" stroke="#82ca9d" fill="#82ca9d" fillOpacity={0.6} />
-                                    </AreaChart>
-                                )}
-                                {activeChart === 'summary' && (
-                                    <BarChart data={chartSummaryData} layout="vertical" margin={{ top: 5, right: 30, left: 80, bottom: 5 }}>
-                                        <CartesianGrid strokeDasharray="3 3" />
-                                        <XAxis type="number" />
-                                        <YAxis type="category" dataKey="name" width={100} />
-                                        <Tooltip formatter={(value: number, name, props) => `${value.toFixed(2)} ${props.payload.unit}`} />
-                                        <Bar dataKey="value" fill="#22d3ee" />
-                                    </BarChart>
-                                )}
-                            </ResponsiveContainer>
-                        </div>
-                    </div>
+                <div className="space-y-3 mt-4">
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Initial Velocity (u):</span>
+                    <span className="font-bold text-lg text-primary">{result.params.initialVelocity.toFixed(2)} m/s</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Final Velocity (v):</span>
+                    <span className="font-semibold">{result.params.finalVelocity.toFixed(2)} m/s</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Acceleration (a):</span>
+                    <span className="font-semibold">{result.params.acceleration.toFixed(2)} m/s²</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Time (t):</span>
+                    <span className="font-semibold">{result.params.time.toFixed(2)} s</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Displacement (s):</span>
+                    <span className="font-semibold">{result.params.displacement.toFixed(2)} m</span>
+                  </div>
                 </div>
-                </>
-            )}
+              </div>
+            </div>
+          )}
+
+          {/* Charts Section - Only show when calculated */}
+          {isCalculated && result && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <div className="flex justify-between items-center mb-4">
+                  <h3 className="card-title text-base">Visual Analysis</h3>
+                  <div className="flex gap-1">
+                    <button
+                      onClick={() => setActiveChart('velocity')}
+                      className={`btn btn-xs ${activeChart === 'velocity' ? 'btn-primary' : 'btn-ghost'}`}
+                    >
+                      Velocity
+                    </button>
+                    <button
+                      onClick={() => setActiveChart('displacement')}
+                      className={`btn btn-xs ${activeChart === 'displacement' ? 'btn-primary' : 'btn-ghost'}`}
+                    >
+                      Displacement
+                    </button>
+                    <button
+                      onClick={() => setActiveChart('summary')}
+                      className={`btn btn-xs ${activeChart === 'summary' ? 'btn-primary' : 'btn-ghost'}`}
+                    >
+                      Summary
+                    </button>
+                  </div>
+                </div>
+                
+                <div className="h-64">
+                  {activeChart === 'velocity' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={timeStepData} margin={{ top: 5, right: 20, left: 10, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="time" type="number" domain={['dataMin', 'dataMax']} label={{ value: "Time (s)", position: 'insideBottom', offset: -5 }} />
+                        <YAxis label={{ value: 'Velocity (m/s)', angle: -90, position: 'insideLeft' }} />
+                        <Tooltip formatter={(value: number) => `${value.toFixed(2)} m/s`} labelFormatter={(label) => `Time: ${label} s`} />
+                        <Legend />
+                        <Line type="monotone" dataKey="velocity" stroke="#8884d8" strokeWidth={2} dot={false} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  )}
+                  {activeChart === 'displacement' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <AreaChart data={timeStepData} margin={{ top: 5, right: 20, left: 10, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="time" type="number" domain={['dataMin', 'dataMax']} label={{ value: "Time (s)", position: 'insideBottom', offset: -5 }} />
+                        <YAxis label={{ value: 'Displacement (m)', angle: -90, position: 'insideLeft' }} />
+                        <Tooltip formatter={(value: number) => `${value.toFixed(2)} m`} labelFormatter={(label) => `Time: ${label} s`} />
+                        <Legend />
+                        <Area type="monotone" dataKey="displacement" stroke="#82ca9d" fill="#82ca9d" fillOpacity={0.6} />
+                      </AreaChart>
+                    </ResponsiveContainer>
+                  )}
+                  {activeChart === 'summary' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={chartSummaryData} layout="vertical" margin={{ top: 5, right: 30, left: 80, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis type="number" />
+                        <YAxis type="category" dataKey="name" width={100} />
+                        <Tooltip formatter={(value: number, name, props) => `${value.toFixed(2)} ${props.payload.unit}`} />
+                        <Bar dataKey="value" fill="#22d3ee" />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
-      {/* --- TIME-STEP TABLE (FULL WIDTH) --- */}
-      {result && timeStepData.length > 0 && (
-        <div className="card bg-base-100 shadow-md animate-fade-in">
+      {/* Time-step Table - Full Width */}
+      {isCalculated && result && timeStepData.length > 0 && (
+        <div className="card bg-base-100 shadow-xs">
           <div className="card-body">
-            <h3 className="card-title">Second-by-Second Breakdown</h3>
+            <h3 className="card-title text-base">Time-Step Breakdown</h3>
             <div className="overflow-x-auto max-h-96">
               <table className="table table-zebra table-pin-rows w-full">
                 <thead>
