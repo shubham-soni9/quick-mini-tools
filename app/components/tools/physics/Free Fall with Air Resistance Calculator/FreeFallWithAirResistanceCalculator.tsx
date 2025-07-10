@@ -330,6 +330,44 @@ export default function FreeFallCalculator() {
                   </div>
                 </div>
               </div>
+
+              {/* Quick About Section */}
+              <div className="card bg-base-100 border border-base-300/50">
+                <div className="card-body p-6">
+                  <h3 className="card-title text-xl mb-4">About Free Fall with Air Resistance</h3>
+                  <div className="space-y-3 text-sm">
+                    <div className="alert alert-info">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" className="stroke-current shrink-0 w-6 h-6">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                      </svg>
+                      <div>
+                        <h4 className="font-bold">Realistic Physics</h4>
+                        <div className="text-xs">This simulation includes air resistance (drag force), which becomes significant at higher speeds and for objects with large surface areas.</div>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="bg-base-200 p-3 rounded-lg">
+                        <h4 className="font-semibold text-primary">Key Concepts</h4>
+                        <ul className="text-xs space-y-1 mt-2">
+                          <li>• Drag Force: F = ½ρAv²Cd</li>
+                          <li>• Terminal Velocity: v = √(2mg/ρACd)</li>
+                          <li>• Net Force: F = mg - ½ρAv²Cd</li>
+                          <li>• Acceleration: a = g - (ρAv²Cd)/(2m)</li>
+                        </ul>
+                      </div>
+                      <div className="bg-base-200 p-3 rounded-lg">
+                        <h4 className="font-semibold text-secondary">Factors Affecting Fall</h4>
+                        <ul className="text-xs space-y-1 mt-2">
+                          <li>• Object mass & shape</li>
+                          <li>• Cross-sectional area</li>
+                          <li>• Drag coefficient</li>
+                          <li>• Air density</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </>
           )}
         </div>
