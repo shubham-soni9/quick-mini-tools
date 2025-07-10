@@ -1,120 +1,275 @@
-'use client';
+"use client";
 
-import React, { useState, useMemo } from 'react';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, BarChart, Bar, ScatterChart, Scatter } from 'recharts';
+import { useState, useEffect } from 'react';
+import {
+  LineChart,
+  Line,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
+  AreaChart,
+  Area
+} from 'recharts';
 
-interface ChargePair {
+interface CoulombsLawDetails {
   charge1: number;
   charge2: number;
   distance: number;
-  description: string;
-}
-
-interface CalculationResult {
   force: number;
-  charge1: number;
-  charge2: number;
-  distance: number;
   electricField: number;
   potentialEnergy: number;
+  calculationType: 'force' | 'field' | 'energy';
+  medium: 'vacuum' | 'air' | 'water' | 'oil';
+  dielectricConstant: number;
 }
 
-const CoulombsLawCalculator: React.FC = () => {
-  const [charge1, setCharge1] = useState<number>(1e-6);
-  const [charge2, setCharge2] = useState<number>(-1e-6);
-  const [distance, setDistance] = useState<number>(0.1);
-  const [calculationType, setCalculationType] = useState<'force' | 'field' | 'energy'>('force');
+interface CalculationHistory {
+  id: number;
+  charge1: number;
+  charge2: number;
+  distance: number;
+  force: number;
+  electricField: number;
+  timestamp: Date;
+}
+
+export default function CoulombsLawCalculator() {
+  const [coulombsLawDetails, setCoulombsLawDetails] = useState<CoulombsLawDetails>({
+    charge1: 1e-6, // 1 μC
+    charge2: -1e-6, // -1 μC
+    distance: 0.1, // 10 cm
+    force: 0,
+    electricField: 0,
+    potentialEnergy: 0,
+    calculationType: 'force',
+    medium: 'vacuum',
+    dielectricConstant: 1
+  });
+
+  const [calculationHistory, setCalculationHistory] = useState<CalculationHistory[]>([]);
+  const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
+  const [activeChart, setActiveChart] = useState<'breakdown' | 'force' | 'field' | 'comparison'>('breakdown');
+  const [showAdvanced, setShowAdvanced] = useState(false);
+  const [isCalculated, setIsCalculated] = useState(false);
 
   // Coulomb's constant
   const k = 8.99e9; // N⋅m²/C²
 
-  const calculateResult = useMemo((): CalculationResult => {
-    const force = k * Math.abs(charge1 * charge2) / (distance * distance);
-    const electricField = k * Math.abs(charge1) / (distance * distance);
-    const potentialEnergy = k * charge1 * charge2 / distance;
+  // Dielectric constants for different media
+  const dielectricConstants = {
+    vacuum: 1,
+    air: 1.0006,
+    water: 80,
+    oil: 2.2
+  };
 
-    return {
+  // Calculate electrostatic force: F = k|q₁q₂|/r²
+  const calculateForce = (charge1: number, charge2: number, distance: number, dielectricConstant: number): number => {
+    return (k * Math.abs(charge1 * charge2)) / (distance * distance * dielectricConstant);
+  };
+
+  // Calculate electric field: E = k|q|/r²
+  const calculateElectricField = (charge: number, distance: number, dielectricConstant: number): number => {
+    return (k * Math.abs(charge)) / (distance * distance * dielectricConstant);
+  };
+
+  // Calculate potential energy: U = kq₁q₂/r
+  const calculatePotentialEnergy = (charge1: number, charge2: number, distance: number, dielectricConstant: number): number => {
+    return (k * charge1 * charge2) / (distance * dielectricConstant);
+  };
+
+  // Process Coulomb's law calculation
+  const calculateCoulombsLawResult = () => {
+    const force = calculateForce(
+      coulombsLawDetails.charge1,
+      coulombsLawDetails.charge2,
+      coulombsLawDetails.distance,
+      coulombsLawDetails.dielectricConstant
+    );
+    
+    const electricField = calculateElectricField(
+      coulombsLawDetails.charge1,
+      coulombsLawDetails.distance,
+      coulombsLawDetails.dielectricConstant
+    );
+    
+    const potentialEnergy = calculatePotentialEnergy(
+      coulombsLawDetails.charge1,
+      coulombsLawDetails.charge2,
+      coulombsLawDetails.distance,
+      coulombsLawDetails.dielectricConstant
+    );
+    
+    const newCalculation: CalculationHistory = {
+      id: Date.now(),
+      charge1: coulombsLawDetails.charge1,
+      charge2: coulombsLawDetails.charge2,
+      distance: coulombsLawDetails.distance,
       force,
-      charge1,
-      charge2,
-      distance,
+      electricField,
+      timestamp: new Date()
+    };
+    
+    setCoulombsLawDetails(prev => ({
+      ...prev,
+      force,
       electricField,
       potentialEnergy
-    };
-  }, [charge1, charge2, distance]);
-
-  const generateForceData = () => {
-    const data = [];
-    for (let d = 0.01; d <= 1; d += 0.01) {
-      const force = k * Math.abs(charge1 * charge2) / (d * d);
-      data.push({
-        distance: d,
-        force: force,
-        logForce: Math.log10(force)
-      });
-    }
-    return data;
+    }));
+    
+    setCalculationHistory(prev => [newCalculation, ...prev.slice(0, 9)]);
+    setIsCalculated(true);
   };
 
-  const generateChargeData = () => {
-    const data = [];
-    for (let q = -5e-6; q <= 5e-6; q += 1e-7) {
-      const force = k * Math.abs(charge1 * q) / (distance * distance);
-      data.push({
-        charge: q * 1e6, // Convert to μC for display
-        force: force,
-        sign: q >= 0 ? 'Positive' : 'Negative'
-      });
-    }
-    return data;
+  // Copy to clipboard
+  const copyToClipboard = (content: string, type: 'summary' | 'history') => {
+    navigator.clipboard.writeText(content);
+    setCopied(type);
+    setTimeout(() => setCopied(null), 1000);
   };
 
-  const generateFieldData = () => {
-    const data = [];
-    for (let d = 0.01; d <= 1; d += 0.01) {
-      const field = k * Math.abs(charge1) / (d * d);
-      data.push({
-        distance: d,
-        field: field
-      });
-    }
-    return data;
+  // Clear all
+  const clearAll = () => {
+    setCoulombsLawDetails({
+      charge1: 0,
+      charge2: 0,
+      distance: 0,
+      force: 0,
+      electricField: 0,
+      potentialEnergy: 0,
+      calculationType: 'force',
+      medium: 'vacuum',
+      dielectricConstant: 1
+    });
+    setIsCalculated(false);
   };
 
-  const forceData = useMemo(() => generateForceData(), [charge1, charge2]);
-  const chargeData = useMemo(() => generateChargeData(), [charge1, distance]);
-  const fieldData = useMemo(() => generateFieldData(), [charge1]);
+  // Update dielectric constant when medium changes
+  useEffect(() => {
+    setCoulombsLawDetails(prev => ({
+      ...prev,
+      dielectricConstant: dielectricConstants[prev.medium]
+    }));
+  }, [coulombsLawDetails.medium]);
 
-  const commonChargePairs: ChargePair[] = [
-    { charge1: 1e-6, charge2: -1e-6, distance: 0.1, description: "Two 1μC charges, 10cm apart" },
-    { charge1: 2e-6, charge2: 2e-6, distance: 0.05, description: "Two 2μC charges, 5cm apart" },
-    { charge1: 5e-6, charge2: -3e-6, distance: 0.2, description: "5μC and -3μC, 20cm apart" },
-    { charge1: 1e-9, charge2: 1e-9, distance: 0.01, description: "Two 1nC charges, 1cm apart" },
-    { charge1: 1e-3, charge2: -1e-3, distance: 1, description: "Two 1mC charges, 1m apart" }
+  // Prepare data for charts
+  const breakdownData = [
+    { name: 'Force', value: coulombsLawDetails.force },
+    { name: 'Electric Field', value: coulombsLawDetails.electricField },
+    { name: 'Potential Energy', value: Math.abs(coulombsLawDetails.potentialEnergy) }
   ];
 
-  const handleInputChange = (value: number, type: 'charge1' | 'charge2' | 'distance') => {
-    if (type === 'distance' && value <= 0) return;
-    
-    switch (type) {
-      case 'charge1':
-        setCharge1(value);
-        break;
-      case 'charge2':
-        setCharge2(value);
-        break;
-      case 'distance':
-        setDistance(value);
-        break;
+  const COLORS = ['#0088FE', '#FF8042', '#FFBB28'];
+
+  // Generate force vs distance data
+  const forceData = [];
+  for (let d = 0.01; d <= 1; d += 0.01) {
+    const force = calculateForce(
+      coulombsLawDetails.charge1,
+      coulombsLawDetails.charge2,
+      d,
+      coulombsLawDetails.dielectricConstant
+    );
+    const field = calculateElectricField(
+      coulombsLawDetails.charge1,
+      d,
+      coulombsLawDetails.dielectricConstant
+    );
+    forceData.push({
+      distance: d,
+      force: force,
+      field: field
+    });
+  }
+
+  // Generate force vs charge data
+  const chargeData = [];
+  for (let q = -5e-6; q <= 5e-6; q += 1e-7) {
+    const force = calculateForce(
+      coulombsLawDetails.charge1,
+      q,
+      coulombsLawDetails.distance,
+      coulombsLawDetails.dielectricConstant
+    );
+    chargeData.push({
+      charge: q * 1e6, // Convert to μC for display
+      force: force,
+      sign: q >= 0 ? 'Positive' : 'Negative'
+    });
+  }
+
+  // Generate comparison data for different media
+  const mediaData = [
+    { name: 'Vacuum', constant: 1, force: calculateForce(coulombsLawDetails.charge1, coulombsLawDetails.charge2, coulombsLawDetails.distance, 1) },
+    { name: 'Air', constant: 1.0006, force: calculateForce(coulombsLawDetails.charge1, coulombsLawDetails.charge2, coulombsLawDetails.distance, 1.0006) },
+    { name: 'Water', constant: 80, force: calculateForce(coulombsLawDetails.charge1, coulombsLawDetails.charge2, coulombsLawDetails.distance, 80) },
+    { name: 'Oil', constant: 2.2, force: calculateForce(coulombsLawDetails.charge1, coulombsLawDetails.charge2, coulombsLawDetails.distance, 2.2) }
+  ];
+
+  // Custom tooltip for force chart
+  const ForceTooltip = ({ active, payload, label }: any) => {
+    if (active && payload && payload.length) {
+      return (
+        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
+          <p className="font-semibold">Distance: {label}m</p>
+          <p className="text-sm">
+            Force: <span className="font-medium">{(payload[0].value * 1e6).toFixed(3)} μN</span>
+          </p>
+          <p className="text-sm">
+            Field: <span className="font-medium">{(payload[1].value).toFixed(3)} N/C</span>
+          </p>
+        </div>
+      );
     }
+    return null;
   };
 
+  // Custom tooltip for charge chart
+  const ChargeTooltip = ({ active, payload, label }: any) => {
+    if (active && payload && payload.length) {
+      return (
+        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
+          <p className="font-semibold">Charge: {label}μC</p>
+          <p className="text-sm">
+            Force: <span className="font-medium">{(payload[0].value * 1e6).toFixed(3)} μN</span>
+          </p>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  // Custom tooltip for media comparison
+  const MediaTooltip = ({ active, payload, label }: any) => {
+    if (active && payload && payload.length) {
+      return (
+        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
+          <p className="font-semibold">{label}</p>
+          <p className="text-sm">
+            Force: <span className="font-medium">{(payload[0].value * 1e6).toFixed(3)} μN</span>
+          </p>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  // Get force direction
   const getForceDirection = () => {
-    if (charge1 * charge2 > 0) return 'Repulsive';
-    if (charge1 * charge2 < 0) return 'Attractive';
+    if (coulombsLawDetails.charge1 * coulombsLawDetails.charge2 > 0) return 'Repulsive';
+    if (coulombsLawDetails.charge1 * coulombsLawDetails.charge2 < 0) return 'Attractive';
     return 'No force';
   };
 
+  // Format charge for display
   const formatCharge = (charge: number) => {
     if (Math.abs(charge) >= 1e-3) return `${(charge * 1e3).toFixed(3)} mC`;
     if (Math.abs(charge) >= 1e-6) return `${(charge * 1e6).toFixed(3)} μC`;
@@ -123,300 +278,418 @@ const CoulombsLawCalculator: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-yellow-50 to-orange-100 p-4">
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-gray-800 mb-4">Coulomb's Law Calculator</h1>
-          <p className="text-lg text-gray-600">
-            Calculate electrostatic forces between charged particles
-          </p>
-        </div>
-
-        <div className="grid lg:grid-cols-2 gap-8">
-          {/* Input Section */}
-          <div className="space-y-6">
-            <div className="card bg-white shadow-xl">
-              <div className="card-body">
-                <h2 className="card-title text-2xl text-yellow-600 mb-4">
-                  <span className="text-3xl">⚡</span> Charge Parameters
-                </h2>
-
-                {/* Calculation Type Selector */}
+    <div className="space-y-3">
+      {/* Main Calculator Section */}
+      <div className="flex flex-col lg:flex-row gap-2">
+        {/* Input Section - Left Side */}
+        <div className="card bg-base-100 h-fit">
+          <div className="card-body space-y-4">
+            {/* Charges and Distance */}
+            <div className="flex flex-col lg:flex-row gap-4">
+              {/* Charge 1 */}
+              <div className="w-full lg:w-1/3">
                 <div className="form-control">
                   <label className="label">
-                    <span className="label-text font-semibold">Analysis Type</span>
+                    <span className="label-text font-medium text-base-content">Charge 1 (C)</span>
+                    <span className="label-text-alt text-base-content/60">Required</span>
                   </label>
-                  <select 
+                  <input
+                    type="number"
+                    value={coulombsLawDetails.charge1}
+                    onChange={(e) => setCoulombsLawDetails({ ...coulombsLawDetails, charge1: Number(e.target.value) })}
+                    placeholder="Enter charge 1"
+                    className="input input-bordered w-full"
+                    step="1e-9"
+                  />
+                  <div className="mt-2 text-sm text-base-content/50">
+                    {formatCharge(coulombsLawDetails.charge1)}
+                  </div>
+                </div>
+              </div>
+
+              {/* Charge 2 */}
+              <div className="w-full lg:w-1/3">
+                <div className="form-control">
+                  <label className="label">
+                    <span className="label-text font-medium text-base-content">Charge 2 (C)</span>
+                    <span className="label-text-alt text-base-content/60">Required</span>
+                  </label>
+                  <input
+                    type="number"
+                    value={coulombsLawDetails.charge2}
+                    onChange={(e) => setCoulombsLawDetails({ ...coulombsLawDetails, charge2: Number(e.target.value) })}
+                    placeholder="Enter charge 2"
+                    className="input input-bordered w-full"
+                    step="1e-9"
+                  />
+                  <div className="mt-2 text-sm text-base-content/50">
+                    {formatCharge(coulombsLawDetails.charge2)}
+                  </div>
+                </div>
+              </div>
+
+              {/* Distance */}
+              <div className="w-full lg:w-1/3">
+                <div className="form-control">
+                  <label className="label">
+                    <span className="label-text font-medium text-base-content">Distance (m)</span>
+                    <span className="label-text-alt text-base-content/60">Required</span>
+                  </label>
+                  <input
+                    type="number"
+                    value={coulombsLawDetails.distance}
+                    onChange={(e) => setCoulombsLawDetails({ ...coulombsLawDetails, distance: Number(e.target.value) })}
+                    placeholder="Enter distance"
+                    className="input input-bordered w-full"
+                    min="0.001"
+                    step="0.001"
+                  />
+                  <div className="mt-2 text-sm text-base-content/50">
+                    {(coulombsLawDetails.distance * 100).toFixed(1)} cm
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Medium Selection */}
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium text-base-content">Medium</span>
+              </label>
+              <select
+                value={coulombsLawDetails.medium}
+                onChange={(e) => setCoulombsLawDetails({ ...coulombsLawDetails, medium: e.target.value as 'vacuum' | 'air' | 'water' | 'oil' })}
+                className="select select-bordered w-full"
+              >
+                <option value="vacuum">Vacuum</option>
+                <option value="air">Air</option>
+                <option value="water">Water</option>
+                <option value="oil">Oil</option>
+              </select>
+              <div className="mt-2 text-sm text-base-content/50">
+                Dielectric constant: {coulombsLawDetails.dielectricConstant}
+              </div>
+            </div>
+
+            {/* Action buttons */}
+            <div className="flex justify-end gap-2">
+              <button
+                onClick={() => copyToClipboard(
+                  `Charge 1: ${formatCharge(coulombsLawDetails.charge1)}\nCharge 2: ${formatCharge(coulombsLawDetails.charge2)}\nDistance: ${coulombsLawDetails.distance}m\nForce: ${(coulombsLawDetails.force * 1e6).toFixed(3)} μN\nDirection: ${getForceDirection()}`,
+                  'summary'
+                )}
+                disabled={coulombsLawDetails.force === 0}
+                className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy Summary</span>
+              </button>
+              <button
+                onClick={clearAll}
+                className="btn btn-outline btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <span className="hidden sm:inline">Clear</span>
+              </button>
+            </div>
+
+            {/* Advanced Options */}
+            <div className="form-control">
+              <button
+                onClick={() => setShowAdvanced(!showAdvanced)}
+                className="btn btn-ghost btn-sm justify-start"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+                Advanced Options
+              </button>
+            </div>
+
+            {showAdvanced && (
+              <div className="space-y-4 p-4 bg-base-200/50 rounded-lg">
+                {/* Calculation Type */}
+                <div className="form-control">
+                  <label className="label">
+                    <span className="label-text font-medium text-base-content">Calculation Type</span>
+                  </label>
+                  <select
+                    value={coulombsLawDetails.calculationType}
+                    onChange={(e) => setCoulombsLawDetails({ ...coulombsLawDetails, calculationType: e.target.value as 'force' | 'field' | 'energy' })}
                     className="select select-bordered w-full"
-                    value={calculationType}
-                    onChange={(e) => setCalculationType(e.target.value as 'force' | 'field' | 'energy')}
                   >
                     <option value="force">Force Analysis</option>
                     <option value="field">Electric Field</option>
                     <option value="energy">Potential Energy</option>
                   </select>
                 </div>
-
-                {/* Input Fields */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="form-control">
-                    <label className="label">
-                      <span className="label-text font-semibold">Charge 1 (C)</span>
-                    </label>
-                    <input
-                      type="number"
-                      className="input input-bordered"
-                      value={charge1}
-                      onChange={(e) => handleInputChange(parseFloat(e.target.value) || 0, 'charge1')}
-                      step="1e-9"
-                    />
-                    <div className="text-xs text-gray-500 mt-1">
-                      {formatCharge(charge1)}
-                    </div>
-                  </div>
-
-                  <div className="form-control">
-                    <label className="label">
-                      <span className="label-text font-semibold">Charge 2 (C)</span>
-                    </label>
-                    <input
-                      type="number"
-                      className="input input-bordered"
-                      value={charge2}
-                      onChange={(e) => handleInputChange(parseFloat(e.target.value) || 0, 'charge2')}
-                      step="1e-9"
-                    />
-                    <div className="text-xs text-gray-500 mt-1">
-                      {formatCharge(charge2)}
-                    </div>
-                  </div>
-
-                  <div className="form-control">
-                    <label className="label">
-                      <span className="label-text font-semibold">Distance (m)</span>
-                    </label>
-                    <input
-                      type="number"
-                      className="input input-bordered"
-                      value={distance}
-                      onChange={(e) => handleInputChange(parseFloat(e.target.value) || 0, 'distance')}
-                      min="0.001"
-                      step="0.001"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Results */}
-            <div className="card bg-white shadow-xl">
-              <div className="card-body">
-                <h2 className="card-title text-2xl text-green-600 mb-4">
-                  <span className="text-3xl">📊</span> Results
-                </h2>
-
-                <div className="stats stats-vertical lg:stats-horizontal shadow">
-                  <div className="stat">
-                    <div className="stat-title">Electrostatic Force</div>
-                    <div className="stat-value text-blue-600">{(calculateResult.force).toExponential(2)} N</div>
-                    <div className="stat-desc">{getForceDirection()}</div>
-                  </div>
-
-                  <div className="stat">
-                    <div className="stat-title">Electric Field</div>
-                    <div className="stat-value text-green-600">{(calculateResult.electricField).toExponential(2)} N/C</div>
-                    <div className="stat-desc">At charge 2</div>
-                  </div>
-
-                  <div className="stat">
-                    <div className="stat-title">Potential Energy</div>
-                    <div className="stat-value text-purple-600">{(calculateResult.potentialEnergy).toExponential(2)} J</div>
-                    <div className="stat-desc">System energy</div>
-                  </div>
-                </div>
-
-                <div className="alert alert-info mt-4">
-                  <div>
-                    <span className="font-semibold">Coulomb's Law:</span> F = k|q₁q₂|/r²
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Common Examples */}
-            <div className="card bg-white shadow-xl">
-              <div className="card-body">
-                <h2 className="card-title text-2xl text-orange-600 mb-4">
-                  <span className="text-3xl">💡</span> Common Examples
-                </h2>
-
-                <div className="space-y-3">
-                  {commonChargePairs.map((pair, index) => (
-                    <div 
-                      key={index}
-                      className="flex justify-between items-center p-3 bg-orange-50 rounded-lg cursor-pointer hover:bg-orange-100"
-                      onClick={() => {
-                        setCharge1(pair.charge1);
-                        setCharge2(pair.charge2);
-                        setDistance(pair.distance);
-                      }}
-                    >
-                      <div>
-                        <p className="font-semibold text-orange-800">{pair.description}</p>
-                        <p className="text-sm text-orange-600">
-                          Force: {(k * Math.abs(pair.charge1 * pair.charge2) / (pair.distance * pair.distance)).toExponential(2)} N
-                        </p>
-                      </div>
-                      <div className="text-orange-600">→</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Charts Section */}
-          <div className="space-y-6">
-            {/* Force vs Distance Chart */}
-            <div className="card bg-white shadow-xl">
-              <div className="card-body">
-                <h3 className="card-title text-xl text-blue-600 mb-4">
-                  <span className="text-2xl">📈</span> Force vs Distance
-                </h3>
-                <ResponsiveContainer width="100%" height={300}>
-                  <LineChart data={forceData}>
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="distance" label={{ value: 'Distance (m)', position: 'insideBottom', offset: -5 }} />
-                    <YAxis label={{ value: 'Force (N)', angle: -90, position: 'insideLeft' }} />
-                    <Tooltip formatter={(value, name) => [`${value} ${name === 'force' ? 'N' : ''}`, name === 'force' ? 'Force' : 'Log Force']} />
-                    <Legend />
-                    <Line type="monotone" dataKey="force" stroke="#3b82f6" strokeWidth={3} name="Force" />
-                  </LineChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-
-            {/* Force vs Charge Chart */}
-            <div className="card bg-white shadow-xl">
-              <div className="card-body">
-                <h3 className="card-title text-xl text-green-600 mb-4">
-                  <span className="text-2xl">📊</span> Force vs Charge 2
-                </h3>
-                <ResponsiveContainer width="100%" height={300}>
-                  <BarChart data={chargeData}>
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="charge" label={{ value: 'Charge 2 (μC)', position: 'insideBottom', offset: -5 }} />
-                    <YAxis label={{ value: 'Force (N)', angle: -90, position: 'insideLeft' }} />
-                    <Tooltip formatter={(value, name) => [`${value} ${name === 'force' ? 'N' : ''}`, name === 'force' ? 'Force' : 'Sign']} />
-                    <Legend />
-                    <Bar dataKey="force" fill="#10b981" name="Force" />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-
-            {/* Electric Field Chart */}
-            {calculationType === 'field' && (
-              <div className="card bg-white shadow-xl">
-                <div className="card-body">
-                  <h3 className="card-title text-xl text-purple-600 mb-4">
-                    <span className="text-2xl">⚡</span> Electric Field vs Distance
-                  </h3>
-                  <ResponsiveContainer width="100%" height={300}>
-                    <LineChart data={fieldData}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="distance" label={{ value: 'Distance (m)', position: 'insideBottom', offset: -5 }} />
-                      <YAxis label={{ value: 'Electric Field (N/C)', angle: -90, position: 'insideLeft' }} />
-                      <Tooltip formatter={(value, name) => [`${value} N/C`, 'Electric Field']} />
-                      <Legend />
-                      <Line type="monotone" dataKey="field" stroke="#8b5cf6" strokeWidth={3} name="Electric Field" />
-                    </LineChart>
-                  </ResponsiveContainer>
-                </div>
               </div>
             )}
           </div>
         </div>
 
-        {/* Physics Explanation */}
-        <div className="card bg-white shadow-xl mt-8">
-          <div className="card-body">
-            <h2 className="card-title text-2xl text-yellow-600 mb-4">
-              <span className="text-3xl">🔬</span> Physics Explanation
-            </h2>
-            
-            <div className="prose max-w-none">
-              <h3 className="text-xl font-semibold text-gray-800 mb-3">Coulomb's Law</h3>
-              
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <h4 className="text-lg font-semibold text-blue-600 mb-2">The Law</h4>
-                  <p className="text-gray-700 mb-4">
-                    Coulomb's Law describes the electrostatic force between two charged particles. 
-                    The force is directly proportional to the product of the charges and inversely 
-                    proportional to the square of the distance between them.
-                  </p>
-                  
-                  <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
-                    <p className="text-lg font-mono text-blue-800">
-                      F = k|q₁q₂|/r²
-                    </p>
-                    <p className="text-sm text-blue-600 mt-2">
-                      Where: k = 8.99×10⁹ N⋅m²/C², q = charge, r = distance
-                    </p>
-                  </div>
-                </div>
+        {/* Results Section - Right Side */}
+        <div className="space-y-3">
+          {/* Calculate Button */}
+          <div className="card bg-base-100">
+            <div className="card-body">
+              <button
+                onClick={calculateCoulombsLawResult}
+                className="btn btn-primary w-full btn-lg"
+                disabled={coulombsLawDetails.charge1 === 0 || coulombsLawDetails.charge2 === 0 || coulombsLawDetails.distance <= 0}
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+                Calculate Force
+              </button>
+              {!isCalculated && (
+                <p className="text-sm text-base-content/60 text-center mt-2">
+                  Enter charge values and distance to calculate electrostatic force
+                </p>
+              )}
+            </div>
+          </div>
 
-                <div>
-                  <h4 className="text-lg font-semibold text-green-600 mb-2">Key Concepts</h4>
-                  <ul className="list-disc list-inside space-y-2 text-gray-700">
-                    <li><strong>Like Charges Repel:</strong> Positive-positive or negative-negative</li>
-                    <li><strong>Unlike Charges Attract:</strong> Positive-negative</li>
-                    <li><strong>Inverse Square Law:</strong> Force decreases with distance squared</li>
-                    <li><strong>Superposition:</strong> Multiple charges add vectorially</li>
-                    <li><strong>Conservative Force:</strong> Work done is path-independent</li>
-                  </ul>
-                </div>
-              </div>
-
-              <div className="mt-6">
-                <h4 className="text-lg font-semibold text-purple-600 mb-2">Force Characteristics</h4>
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div className="bg-purple-50 p-4 rounded-lg">
-                    <h5 className="font-semibold text-purple-800">Attractive Forces</h5>
-                    <p className="text-sm text-purple-700">Opposite charges attract each other with a force that increases as they get closer.</p>
+          {/* Results Summary - Only show when calculated */}
+          {isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Force Summary</h3>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Electrostatic Force:</span>
+                    <span className="font-bold text-lg text-primary">{(coulombsLawDetails.force * 1e6).toFixed(3)} μN</span>
                   </div>
-                  <div className="bg-purple-50 p-4 rounded-lg">
-                    <h5 className="font-semibold text-purple-800">Repulsive Forces</h5>
-                    <p className="text-sm text-purple-700">Like charges repel each other, pushing them apart with increasing force at closer distances.</p>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Force Direction:</span>
+                    <span className="font-semibold text-warning">{getForceDirection()}</span>
                   </div>
-                </div>
-              </div>
-
-              <div className="mt-6">
-                <h4 className="text-lg font-semibold text-purple-600 mb-2">Applications</h4>
-                <div className="grid md:grid-cols-3 gap-4">
-                  <div className="bg-purple-50 p-4 rounded-lg">
-                    <h5 className="font-semibold text-purple-800">⚡ Electronics</h5>
-                    <p className="text-sm text-purple-700">Understanding charge interactions in circuits and devices</p>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Electric Field:</span>
+                    <span className="font-semibold">{coulombsLawDetails.electricField.toFixed(3)} N/C</span>
                   </div>
-                  <div className="bg-purple-50 p-4 rounded-lg">
-                    <h5 className="font-semibold text-purple-800">🧲 Electromagnetism</h5>
-                    <p className="text-sm text-purple-700">Foundation for understanding electric fields and magnetism</p>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Potential Energy:</span>
+                    <span className="font-semibold">{(coulombsLawDetails.potentialEnergy * 1e6).toFixed(3)} μJ</span>
                   </div>
-                  <div className="bg-purple-50 p-4 rounded-lg">
-                    <h5 className="font-semibold text-purple-800">🔬 Atomic Physics</h5>
-                    <p className="text-sm text-purple-700">Explains electron-proton interactions in atoms</p>
+                  <div className="divider"></div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Medium:</span>
+                    <span className="font-semibold capitalize">{coulombsLawDetails.medium}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Distance:</span>
+                    <span className="font-semibold">{coulombsLawDetails.distance}m ({(coulombsLawDetails.distance * 100).toFixed(1)} cm)</span>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
+          )}
+
+          {/* Charts Section - Only show when calculated */}
+          {isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <div className="flex justify-between items-center mb-4">
+                  <h3 className="card-title text-base">Visual Analysis</h3>
+                  <div className="flex gap-1">
+                    <button
+                      onClick={() => setActiveChart('breakdown')}
+                      className={`btn btn-xs ${activeChart === 'breakdown' ? 'btn-primary' : 'btn-ghost'}`}
+                    >
+                      Breakdown
+                    </button>
+                    <button
+                      onClick={() => setActiveChart('force')}
+                      className={`btn btn-xs ${activeChart === 'force' ? 'btn-primary' : 'btn-ghost'}`}
+                    >
+                      Force
+                    </button>
+                    <button
+                      onClick={() => setActiveChart('field')}
+                      className={`btn btn-xs ${activeChart === 'field' ? 'btn-primary' : 'btn-ghost'}`}
+                    >
+                      Field
+                    </button>
+                    <button
+                      onClick={() => setActiveChart('comparison')}
+                      className={`btn btn-xs ${activeChart === 'comparison' ? 'btn-primary' : 'btn-ghost'}`}
+                    >
+                      Media
+                    </button>
+                  </div>
+                </div>
+                
+                <div className="h-64">
+                  {activeChart === 'breakdown' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart>
+                        <Pie
+                          data={breakdownData}
+                          cx="50%"
+                          cy="50%"
+                          labelLine={false}
+                          outerRadius={80}
+                          fill="#8884d8"
+                          dataKey="value"
+                          label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(1)}%`}
+                        >
+                          {breakdownData.map((entry, index) => (
+                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                          ))}
+                        </Pie>
+                        <Tooltip 
+                          formatter={(value) => [typeof value === 'number' ? value.toFixed(3) : value, '']}
+                        />
+                        <Legend />
+                      </PieChart>
+                    </ResponsiveContainer>
+                  )}
+                  
+                  {activeChart === 'force' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <AreaChart
+                        data={forceData}
+                        margin={{
+                          top: 10,
+                          right: 30,
+                          left: 0,
+                          bottom: 0,
+                        }}
+                      >
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="distance" />
+                        <YAxis 
+                          tickFormatter={(value) => `${(value * 1e6).toFixed(0)}μN`}
+                        />
+                        <Tooltip content={<ForceTooltip />} />
+                        <Area type="monotone" dataKey="force" stackId="1" stroke="#0088FE" fill="#0088FE" />
+                        <Area type="monotone" dataKey="field" stackId="2" stroke="#FF8042" fill="#FF8042" />
+                        <Legend />
+                      </AreaChart>
+                    </ResponsiveContainer>
+                  )}
+                  
+                  {activeChart === 'field' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart
+                        data={chargeData}
+                        margin={{
+                          top: 10,
+                          right: 30,
+                          left: 0,
+                          bottom: 0,
+                        }}
+                      >
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="charge" />
+                        <YAxis 
+                          tickFormatter={(value) => `${(value * 1e6).toFixed(0)}μN`}
+                        />
+                        <Tooltip content={<ChargeTooltip />} />
+                        <Line type="monotone" dataKey="force" stroke="#8884d8" strokeWidth={2} dot={false} />
+                        <Legend />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  )}
+                  
+                  {activeChart === 'comparison' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart
+                        data={mediaData}
+                        margin={{
+                          top: 10,
+                          right: 30,
+                          left: 0,
+                          bottom: 0,
+                        }}
+                      >
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="name" />
+                        <YAxis 
+                          tickFormatter={(value) => `${(value * 1e6).toFixed(0)}μN`}
+                        />
+                        <Tooltip content={<MediaTooltip />} />
+                        <Legend />
+                        <Bar dataKey="force" fill="#0088FE" name="Force" />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Quick Actions - Only show when calculated */}
+          {isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Quick Actions</h3>
+                <div className="space-y-2">
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      onClick={() => copyToClipboard(
+                        calculationHistory.map(row => 
+                          `Charge 1: ${formatCharge(row.charge1)}, Charge 2: ${formatCharge(row.charge2)}, Distance: ${row.distance}m, Force: ${(row.force * 1e6).toFixed(3)} μN`
+                        ).join('\n'),
+                        'history'
+                      )}
+                      disabled={calculationHistory.length === 0}
+                      className="btn btn-outline btn-sm"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                      </svg>
+                      Copy History
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
+
+      {/* Calculation History */}
+      {isCalculated && calculationHistory.length > 0 && (
+        <div className="card bg-base-100 shadow-xs">
+          <div className="card-body">
+            <h3 className="card-title text-base">Calculation History</h3>
+            <div className="overflow-x-auto">
+              <table className="table table-zebra w-full">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Charge 1</th>
+                    <th>Charge 2</th>
+                    <th>Distance</th>
+                    <th>Force (μN)</th>
+                    <th>Field (N/C)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {calculationHistory.map((row) => (
+                    <tr key={row.id}>
+                      <td className="font-mono">{row.timestamp.toLocaleTimeString()}</td>
+                      <td className="font-mono">{formatCharge(row.charge1)}</td>
+                      <td className="font-mono">{formatCharge(row.charge2)}</td>
+                      <td className="font-mono">{row.distance}m</td>
+                      <td className="font-mono">{(row.force * 1e6).toFixed(3)}</td>
+                      <td className="font-mono">{row.electricField.toFixed(3)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
     </div>
   );
-};
-
-export default CoulombsLawCalculator; 
+} 
