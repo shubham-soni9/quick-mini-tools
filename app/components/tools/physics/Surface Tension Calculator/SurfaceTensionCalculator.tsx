@@ -50,7 +50,6 @@ export default function SurfaceTensionCalculator() {
   // Capillary Rise Calculation
   function calculateCapillary(inputs: CapillaryInputs): number {
     const { density, height, radius, contactAngle, gravity } = inputs;
-    // γ = (ρghr) / (2cosθ)
     const thetaRad = (contactAngle * Math.PI) / 180;
     const cosTheta = Math.cos(thetaRad);
     if (cosTheta === 0) throw new Error("Contact angle leads to division by zero");
@@ -70,7 +69,6 @@ export default function SurfaceTensionCalculator() {
     try {
       let value = 0;
       if (method === "capillary") {
-        // Validate inputs
         if (
           capillary.density <= 0 ||
           capillary.height <= 0 ||
@@ -110,9 +108,9 @@ export default function SurfaceTensionCalculator() {
     const h = 0.005 + i * 0.005; // 0.005m to 0.105m
     try {
       const gamma = calculateCapillary({ ...capillary, height: h });
-      return { height: h, gamma: gamma * 1000 }; // mN/m
+      return { height: Number(h.toFixed(2)), gamma: Number((gamma * 1000).toFixed(2)) }; // mN/m
     } catch {
-      return { height: h, gamma: 0 };
+      return { height: Number(h.toFixed(2)), gamma: 0 };
     }
   });
 
@@ -121,16 +119,16 @@ export default function SurfaceTensionCalculator() {
     const F = 0.001 + i * 0.005; // 0.001N to 0.101N
     try {
       const gamma = calculateDuNouy({ ...duNouy, force: F });
-      return { force: F, gamma: gamma * 1000 }; // mN/m
+      return { force: Number(F.toFixed(2)), gamma: Number((gamma * 1000).toFixed(2)) }; // mN/m
     } catch {
-      return { force: F, gamma: 0 };
+      return { force: Number(F.toFixed(2)), gamma: 0 };
     }
   });
 
   // Copy result
   function handleCopy() {
     if (result !== null) {
-      navigator.clipboard.writeText(result.toFixed(6));
+      navigator.clipboard.writeText(result.toFixed(2));
       setCopied(true);
       setTimeout(() => setCopied(false), 1000);
     }
@@ -159,71 +157,91 @@ export default function SurfaceTensionCalculator() {
           {/* Inputs for Capillary Rise */}
           {method === "capillary" && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* Density */}
               <div className="form-control">
-                <label className="label">
-                  <span className="label-text">Density (kg/m³)</span>
+                <label className="label justify-between">
+                  <span className="label-text font-medium">Density</span>
+                  <span className="label-text-alt">kg/m³</span>
                 </label>
-                <input
-                  type="number"
-                  className="input input-bordered"
-                  value={capillary.density}
-                  min={0}
-                  step={1}
-                  onChange={e => setCapillary({ ...capillary, density: Number(e.target.value) })}
-                />
+                <div className="input-group">
+                  <input
+                    type="number"
+                    className="input input-bordered w-full"
+                    value={capillary.density}
+                    min={0}
+                    step={1}
+                    onChange={e => setCapillary({ ...capillary, density: Number(e.target.value) })}
+                  />
+                </div>
               </div>
+              {/* Height */}
               <div className="form-control">
-                <label className="label">
-                  <span className="label-text">Height (m)</span>
+                <label className="label justify-between">
+                  <span className="label-text font-medium">Height</span>
+                  <span className="label-text-alt">m</span>
                 </label>
-                <input
-                  type="number"
-                  className="input input-bordered"
-                  value={capillary.height}
-                  min={0}
-                  step={0.0001}
-                  onChange={e => setCapillary({ ...capillary, height: Number(e.target.value) })}
-                />
+                <div className="input-group">
+                  <input
+                    type="number"
+                    className="input input-bordered w-full"
+                    value={capillary.height}
+                    min={0}
+                    step={0.0001}
+                    onChange={e => setCapillary({ ...capillary, height: Number(e.target.value) })}
+                  />
+                </div>
               </div>
+              {/* Radius */}
               <div className="form-control">
-                <label className="label">
-                  <span className="label-text">Radius (m)</span>
+                <label className="label justify-between">
+                  <span className="label-text font-medium">Radius</span>
+                  <span className="label-text-alt">m</span>
                 </label>
-                <input
-                  type="number"
-                  className="input input-bordered"
-                  value={capillary.radius}
-                  min={0}
-                  step={0.00001}
-                  onChange={e => setCapillary({ ...capillary, radius: Number(e.target.value) })}
-                />
+                <div className="input-group">
+                  <input
+                    type="number"
+                    className="input input-bordered w-full"
+                    value={capillary.radius}
+                    min={0}
+                    step={0.00001}
+                    onChange={e => setCapillary({ ...capillary, radius: Number(e.target.value) })}
+                  />
+                </div>
               </div>
+              {/* Contact Angle */}
               <div className="form-control">
-                <label className="label">
-                  <span className="label-text">Contact Angle (°)</span>
+                <label className="label justify-between">
+                  <span className="label-text font-medium">Contact Angle</span>
+                  <span className="label-text-alt">°</span>
                 </label>
-                <input
-                  type="number"
-                  className="input input-bordered"
-                  value={capillary.contactAngle}
-                  min={0}
-                  max={180}
-                  step={0.1}
-                  onChange={e => setCapillary({ ...capillary, contactAngle: Number(e.target.value) })}
-                />
+                <div className="input-group">
+                  <input
+                    type="number"
+                    className="input input-bordered w-full"
+                    value={capillary.contactAngle}
+                    min={0}
+                    max={180}
+                    step={0.1}
+                    onChange={e => setCapillary({ ...capillary, contactAngle: Number(e.target.value) })}
+                  />
+                </div>
               </div>
+              {/* Gravity */}
               <div className="form-control">
-                <label className="label">
-                  <span className="label-text">Gravity (m/s²)</span>
+                <label className="label justify-between">
+                  <span className="label-text font-medium">Gravity</span>
+                  <span className="label-text-alt">m/s²</span>
                 </label>
-                <input
-                  type="number"
-                  className="input input-bordered"
-                  value={capillary.gravity}
-                  min={0}
-                  step={0.01}
-                  onChange={e => setCapillary({ ...capillary, gravity: Number(e.target.value) })}
-                />
+                <div className="input-group">
+                  <input
+                    type="number"
+                    className="input input-bordered w-full"
+                    value={capillary.gravity}
+                    min={0}
+                    step={0.01}
+                    onChange={e => setCapillary({ ...capillary, gravity: Number(e.target.value) })}
+                  />
+                </div>
               </div>
             </div>
           )}
@@ -231,45 +249,56 @@ export default function SurfaceTensionCalculator() {
           {/* Inputs for Du Noüy Ring */}
           {method === "ring" && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* Force */}
               <div className="form-control">
-                <label className="label">
-                  <span className="label-text">Force (N)</span>
+                <label className="label justify-between">
+                  <span className="label-text font-medium">Force</span>
+                  <span className="label-text-alt">N</span>
                 </label>
-                <input
-                  type="number"
-                  className="input input-bordered"
-                  value={duNouy.force}
-                  min={0}
-                  step={0.00001}
-                  onChange={e => setDuNouy({ ...duNouy, force: Number(e.target.value) })}
-                />
+                <div className="input-group">
+                  <input
+                    type="number"
+                    className="input input-bordered w-full"
+                    value={duNouy.force}
+                    min={0}
+                    step={0.00001}
+                    onChange={e => setDuNouy({ ...duNouy, force: Number(e.target.value) })}
+                  />
+                </div>
               </div>
+              {/* Ring Radius */}
               <div className="form-control">
-                <label className="label">
-                  <span className="label-text">Ring Radius (m)</span>
+                <label className="label justify-between">
+                  <span className="label-text font-medium">Ring Radius</span>
+                  <span className="label-text-alt">m</span>
                 </label>
-                <input
-                  type="number"
-                  className="input input-bordered"
-                  value={duNouy.ringRadius}
-                  min={0}
-                  step={0.00001}
-                  onChange={e => setDuNouy({ ...duNouy, ringRadius: Number(e.target.value) })}
-                />
+                <div className="input-group">
+                  <input
+                    type="number"
+                    className="input input-bordered w-full"
+                    value={duNouy.ringRadius}
+                    min={0}
+                    step={0.00001}
+                    onChange={e => setDuNouy({ ...duNouy, ringRadius: Number(e.target.value) })}
+                  />
+                </div>
               </div>
+              {/* Correction Factor */}
               <div className="form-control">
-                <label className="label">
-                  <span className="label-text">Correction Factor (f)</span>
-                  <span className="label-text-alt">(optional, default 1)</span>
+                <label className="label justify-between">
+                  <span className="label-text font-medium">Correction Factor</span>
+                  <span className="label-text-alt">(f, default 1)</span>
                 </label>
-                <input
-                  type="number"
-                  className="input input-bordered"
-                  value={duNouy.correctionFactor}
-                  min={0.0001}
-                  step={0.0001}
-                  onChange={e => setDuNouy({ ...duNouy, correctionFactor: Number(e.target.value) })}
-                />
+                <div className="input-group">
+                  <input
+                    type="number"
+                    className="input input-bordered w-full"
+                    value={duNouy.correctionFactor}
+                    min={0.0001}
+                    step={0.0001}
+                    onChange={e => setDuNouy({ ...duNouy, correctionFactor: Number(e.target.value) })}
+                  />
+                </div>
               </div>
             </div>
           )}
@@ -292,7 +321,7 @@ export default function SurfaceTensionCalculator() {
           {result !== null && !error && (
             <div className="mt-4">
               <div className="text-lg font-bold">
-                Surface Tension: {result.toFixed(6)} N/m
+                Surface Tension: {result.toFixed(2)} N/m
                 <span className="ml-2 text-base-content/60">({(result * 1000).toFixed(2)} mN/m)</span>
               </div>
             </div>
@@ -348,9 +377,9 @@ export default function SurfaceTensionCalculator() {
                   {history.map((item, idx) => (
                     <tr key={idx}>
                       <td>{item.method}</td>
-                      <td>{item.value.toFixed(6)}</td>
+                      <td>{item.value.toFixed(2)}</td>
                       <td>
-                        <pre className="text-xs whitespace-pre-wrap break-all">{JSON.stringify(item.params, null, 2)}</pre>
+                        <pre className="text-xs whitespace-pre-wrap break-all">{JSON.stringify(item.params, (k, v) => typeof v === "number" ? Number(v.toFixed(2)) : v, 2)}</pre>
                       </td>
                     </tr>
                   ))}

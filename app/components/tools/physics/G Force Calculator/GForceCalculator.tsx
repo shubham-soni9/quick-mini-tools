@@ -257,7 +257,7 @@ export default function GForceCalculator() {
     }
     return null;
   };
-
+  
   return (
     <div className="space-y-3">
       {/* Main Calculator Section */}
@@ -521,8 +521,8 @@ export default function GForceCalculator() {
         {/* Results Section - Right Side */}
         <div className="space-y-3">
           {/* Calculate Button */}
-          <div className="card bg-base-100">
-            <div className="card-body">
+      <div className="card bg-base-100">
+        <div className="card-body">
               <button
                 onClick={calculateGForce}
                 className="btn btn-primary w-full btn-lg"
@@ -776,7 +776,7 @@ export default function GForceCalculator() {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                       </svg>
                       Copy Time Analysis
-                    </button>
+          </button>
                   </div>
                 </div>
               </div>
