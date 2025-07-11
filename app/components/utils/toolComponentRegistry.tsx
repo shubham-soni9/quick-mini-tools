@@ -55,10 +55,7 @@ import { populationGrowthFAQs } from '../tools/ecology/Population Growth Calcula
 import PHCalculator from '../tools/chemistry/PH Calculator/PHCalculator';
 import PHCalculatorAbout from '../tools/chemistry/PH Calculator/PHCalculatorAbout';
 import { phCalculatorFAQs } from '../tools/chemistry/PH Calculator/phCalculatorFaq';
-import TextCaseConverter from '../tools/text-tools/Text Case Converter/TextCaseConverter';
-import TextCaseConverterAbout from '../tools/text-tools/Text Case Converter/TextCaseConverterAbout';
 import { textCaseConverterFAQs } from '../tools/text-tools/Text Case Converter/textCaseConverterFaq';
-import AnnealingTemperatureCalculator from '../tools/biology/Annealing Temperature Calculator/AnnealingTemperatureCalculator';
 import AnnealingTemperatureAbout from '../tools/biology/Annealing Temperature Calculator/AnnealingTemperatureAbout';
 import { annealingTemperatureFAQs } from '../tools/biology/Annealing Temperature Calculator/annealingTemperatureFaq';
 import HashGenerator from '../tools/development/Hash Generator/HashGenerator';
@@ -804,9 +801,9 @@ import { percentcompositioncalculatorFAQs } from '../tools/chemistry/Percent Com
 import PercentIonicCharacterCalculator from '../tools/chemistry/Percent Ionic Character Calculator/PercentIonicCharacterCalculator';
 import PercentIonicCharacterCalculatorAbout from '../tools/chemistry/Percent Ionic Character Calculator/PercentIonicCharacterCalculatorAbout';
 import { percentioniccharactercalculatorFAQs } from '../tools/chemistry/Percent Ionic Character Calculator/percentioniccharactercalculatorFaqs';
-import PkaCalculator from '../tools/chemistry/PKa Calculator/PkaCalculator';
-import PkaCalculatorAbout from '../tools/chemistry/PKa Calculator/PkaCalculatorAbout';
-import { pkacalculatorFAQs } from '../tools/chemistry/PKa Calculator/pkacalculatorFaqs';
+import PkaCalculator from '../tools/chemistry/PKA Calculator/PKACalculator';
+import PkaCalculatorAbout from '../tools/chemistry/PKA Calculator/PkaCalculatorAbout';
+import { pkacalculatorFAQs } from '../tools/chemistry/PKA Calculator/pkacalculatorFaqs';
 import AfrCalculatorAirFuelRatio from '../tools/chemistry/AFR Calculator (Air Fuel Ratio)/AfrCalculatorAirFuelRatio';
 import AfrCalculatorAirFuelRatioAbout from '../tools/chemistry/AFR Calculator (Air Fuel Ratio)/AfrCalculatorAirFuelRatioAbout';
 import { afrcalculatorairfuelratioFAQs } from '../tools/chemistry/AFR Calculator (Air Fuel Ratio)/afrcalculatorairfuelratioFaqs';
@@ -882,9 +879,7 @@ import { percentageconcentrationtomolaritycalculatorFAQs } from '../tools/chemis
 import PercentSolutionCalculator from '../tools/chemistry/Percent Solution Calculator/PercentSolutionCalculator';
 import PercentSolutionCalculatorAbout from '../tools/chemistry/Percent Solution Calculator/PercentSolutionCalculatorAbout';
 import { percentsolutioncalculatorFAQs } from '../tools/chemistry/Percent Solution Calculator/percentsolutioncalculatorFaqs';
-import PhCalculator from '../tools/chemistry/PH Calculator/PhCalculator';
-import PhCalculatorAbout from '../tools/chemistry/PH Calculator/PhCalculatorAbout';
-import { phcalculatorFAQs } from '../tools/chemistry/PH Calculator/phcalculatorFaqs';
+
 import RaoultsLawCalculator from '../tools/chemistry/Raoults Law Calculator/RaoultsLawCalculator';
 import RaoultsLawCalculatorAbout from '../tools/chemistry/Raoults Law Calculator/RaoultsLawCalculatorAbout';
 import { raoultslawcalculatorFAQs } from '../tools/chemistry/Raoults Law Calculator/raoultslawcalculatorFaqs';
@@ -1071,9 +1066,6 @@ import { hydraulicretentiontimecalculatorFAQs } from '../tools/chemistry/Hydraul
 import MillerIndicesCalculator from '../tools/chemistry/Miller Indices Calculator/MillerIndicesCalculator';
 import MillerIndicesCalculatorAbout from '../tools/chemistry/Miller Indices Calculator/MillerIndicesCalculatorAbout';
 import { millerindicescalculatorFAQs } from '../tools/chemistry/Miller Indices Calculator/millerindicescalculatorFaqs';
-import PopulationGrowthCalculator from '../tools/ecology/Population Growth Calculator/PopulationGrowthCalculator';
-import PopulationGrowthCalculatorAbout from '../tools/ecology/Population Growth Calculator/PopulationGrowthCalculatorAbout';
-import { populationgrowthcalculatorFAQs } from '../tools/ecology/Population Growth Calculator/populationgrowthcalculatorFaqs';
 import LogisticGrowthCalculator from '../tools/ecology/Logistic Growth Calculator/LogisticGrowthCalculator';
 import LogisticGrowthCalculatorAbout from '../tools/ecology/Logistic Growth Calculator/LogisticGrowthCalculatorAbout';
 import { logisticgrowthcalculatorFAQs } from '../tools/ecology/Logistic Growth Calculator/logisticgrowthcalculatorFaqs';
@@ -1281,9 +1273,6 @@ import { soilhealthindexcalculatorFAQs } from '../tools/ecology/Soil Health Inde
 import SoilOrganicMatterCalculator from '../tools/ecology/Soil Organic Matter Calculator/SoilOrganicMatterCalculator';
 import SoilOrganicMatterCalculatorAbout from '../tools/ecology/Soil Organic Matter Calculator/SoilOrganicMatterCalculatorAbout';
 import { soilorganicmattercalculatorFAQs } from '../tools/ecology/Soil Organic Matter Calculator/soilorganicmattercalculatorFaqs';
-import NutrientCyclingCalculator from '../tools/ecology/Nutrient Cycling Calculator/NutrientCyclingCalculator';
-import NutrientCyclingCalculatorAbout from '../tools/ecology/Nutrient Cycling Calculator/NutrientCyclingCalculatorAbout';
-import { nutrientcyclingcalculatorFAQs } from '../tools/ecology/Nutrient Cycling Calculator/nutrientcyclingcalculatorFaqs';
 import SoilErosionCalculator from '../tools/ecology/Soil Erosion Calculator/SoilErosionCalculator';
 import SoilErosionCalculatorAbout from '../tools/ecology/Soil Erosion Calculator/SoilErosionCalculatorAbout';
 import { soilerosioncalculatorFAQs } from '../tools/ecology/Soil Erosion Calculator/soilerosioncalculatorFaqs';
@@ -1725,6 +1714,7 @@ import { passwordgeneratoronlineFAQs } from '../tools/text-tools/Password Genera
 import RandomTextGenerator from '../tools/text-tools/Random Text Generator/RandomTextGenerator';
 import RandomTextGeneratorAbout from '../tools/text-tools/Random Text Generator/RandomTextGeneratorAbout';
 import { randomtextgeneratorFAQs } from '../tools/text-tools/Random Text Generator/randomtextgeneratorFaqs';
+import PhCalculator from '../tools/chemistry/PH Calculator/PHCalculator';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -1901,7 +1891,6 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "warp-speed-calculator": WarpSpeedCalculator,
   "hookes-law-calculator": HookesLawCalculator,
   "text-diff-checker-online-tool": TextDiffCheckerOnlineTool,
-  "text-case-converter": TextCaseConverter,
   "text-counter-character-word-line": TextCounterCharacterWordLine,
   "text-reverser-online": TextReverserOnline,
   "json-formatter-validator-online-tool": JsonFormatterValidatorOnlineTool,
@@ -1916,7 +1905,6 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "lorem-ipsum-generator": LoremIpsumGenerator,
   "password-generator-online": PasswordGeneratorOnline,
   "random-text-generator": RandomTextGenerator,
-  "annealing-temperature-calculator": AnnealingTemperatureCalculator,
   "generation-time-calculator": GenerationTimeCalculator,
   "cell-dilution-calculator": CellDilutionCalculator,
   "cell-doubling-time-calculator": CellDoublingTimeCalculator,
@@ -2020,7 +2008,6 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "pet-sitter-rates-calculator": PetSitterRatesCalculator,
   "protein-molecular-weight-calculator": ProteinMolecularWeightCalculator,
   "wastewater-calculator": WastewaterCalculator,
-  "population-growth-calculator": PopulationGrowthCalculator,
   "logistic-growth-calculator": LogisticGrowthCalculator,
   "exponential-growth-calculator": ExponentialGrowthCalculator,
   "population-density-calculator": PopulationDensityCalculator,
@@ -2090,7 +2077,6 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "water-stress-calculator": WaterStressCalculator,
   "soil-health-index-calculator": SoilHealthIndexCalculator,
   "soil-organic-matter-calculator": SoilOrganicMatterCalculator,
-  "nutrient-cycling-calculator": NutrientCyclingCalculator,
   "soil-erosion-calculator": SoilErosionCalculator,
   "soil-compaction-calculator": SoilCompactionCalculator,
   "soil-moisture-calculator": SoilMoistureCalculator,
@@ -2132,7 +2118,6 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "pka-calculator": PkaCalculator,
   "afr-calculator-air-fuel-ratio": AfrCalculatorAirFuelRatio,
   "atom-economy-calculator": AtomEconomyCalculator,
-  "avogadros-number-calculator": AvogadrosNumberCalculator,
   "grams-to-moles-calculator": GramsToMolesCalculator,
   "hydrogen-ion-concentration-calculator": HydrogenIonConcentrationCalculator,
   "molality-calculator": MolalityCalculator,
@@ -2156,7 +2141,6 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "neutralization-calculator": NeutralizationCalculator,
   "percentage-concentration-to-molarity-calculator": PercentageConcentrationToMolarityCalculator,
   "percent-solution-calculator": PercentSolutionCalculator,
-  "ph-calculator": PhCalculator,
   "raoults-law-calculator": RaoultsLawCalculator,
   "reconstitution-calculator": ReconstitutionCalculator,
   "saponification-value-calculator": SaponificationValueCalculator,
@@ -2305,7 +2289,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "siding-calculator": SidingCalculator,
   "stair-calculator": StairCalculator,
   "window-calculator": WindowCalculator,
-
+};
 
 // Function to get About component by tool ID
 export const getToolAboutComponent = (toolId: string): React.ComponentType | null => {
@@ -2482,7 +2466,6 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "warp-speed-calculator": WarpSpeedCalculatorAbout,
     "hookes-law-calculator": HookesLawCalculatorAbout,
     "text-diff-checker-online-tool": TextDiffCheckerOnlineToolAbout,
-    "text-case-converter": TextCaseConverterAbout,
     "text-counter-character-word-line": TextCounterCharacterWordLineAbout,
     "text-reverser-online": TextReverserOnlineAbout,
     "json-formatter-validator-online-tool": JsonFormatterValidatorOnlineToolAbout,
@@ -2497,7 +2480,6 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "lorem-ipsum-generator": LoremIpsumGeneratorAbout,
     "password-generator-online": PasswordGeneratorOnlineAbout,
     "random-text-generator": RandomTextGeneratorAbout,
-    "annealing-temperature-calculator": AnnealingTemperatureCalculatorAbout,
     "generation-time-calculator": GenerationTimeCalculatorAbout,
     "cell-dilution-calculator": CellDilutionCalculatorAbout,
     "cell-doubling-time-calculator": CellDoublingTimeCalculatorAbout,
@@ -2601,7 +2583,6 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "pet-sitter-rates-calculator": PetSitterRatesCalculatorAbout,
     "protein-molecular-weight-calculator": ProteinMolecularWeightCalculatorAbout,
     "wastewater-calculator": WastewaterCalculatorAbout,
-    "population-growth-calculator": PopulationGrowthCalculatorAbout,
     "logistic-growth-calculator": LogisticGrowthCalculatorAbout,
     "exponential-growth-calculator": ExponentialGrowthCalculatorAbout,
     "population-density-calculator": PopulationDensityCalculatorAbout,
@@ -2671,7 +2652,6 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "water-stress-calculator": WaterStressCalculatorAbout,
     "soil-health-index-calculator": SoilHealthIndexCalculatorAbout,
     "soil-organic-matter-calculator": SoilOrganicMatterCalculatorAbout,
-    "nutrient-cycling-calculator": NutrientCyclingCalculatorAbout,
     "soil-erosion-calculator": SoilErosionCalculatorAbout,
     "soil-compaction-calculator": SoilCompactionCalculatorAbout,
     "soil-moisture-calculator": SoilMoistureCalculatorAbout,
@@ -2713,7 +2693,6 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "pka-calculator": PkaCalculatorAbout,
     "afr-calculator-air-fuel-ratio": AfrCalculatorAirFuelRatioAbout,
     "atom-economy-calculator": AtomEconomyCalculatorAbout,
-    "avogadros-number-calculator": AvogadrosNumberCalculatorAbout,
     "grams-to-moles-calculator": GramsToMolesCalculatorAbout,
     "hydrogen-ion-concentration-calculator": HydrogenIonConcentrationCalculatorAbout,
     "molality-calculator": MolalityCalculatorAbout,
@@ -2737,7 +2716,6 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "neutralization-calculator": NeutralizationCalculatorAbout,
     "percentage-concentration-to-molarity-calculator": PercentageConcentrationToMolarityCalculatorAbout,
     "percent-solution-calculator": PercentSolutionCalculatorAbout,
-    "ph-calculator": PhCalculatorAbout,
     "raoults-law-calculator": RaoultsLawCalculatorAbout,
     "reconstitution-calculator": ReconstitutionCalculatorAbout,
     "saponification-value-calculator": SaponificationValueCalculatorAbout,
@@ -2886,7 +2864,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "siding-calculator": SidingCalculatorAbout,
     "stair-calculator": StairCalculatorAbout,
     "window-calculator": WindowCalculatorAbout,
-
+  };
 
   return aboutComponents[toolId] || null;
 };
@@ -3066,7 +3044,6 @@ export const getToolFaqData = (toolId: string): Array<{ question: string; answer
     "warp-speed-calculator": warpspeedcalculatorFAQs,
     "hookes-law-calculator": hooksLawCalculatorFaqs,
     "text-diff-checker-online-tool": textdiffcheckeronlinetoolFAQs,
-    "text-case-converter": textcaseconverterFAQs,
     "text-counter-character-word-line": textcountercharacterwordlineFAQs,
     "text-reverser-online": textreverseronlineFAQs,
     "json-formatter-validator-online-tool": jsonformattervalidatoronlinetoolFAQs,
@@ -3081,7 +3058,6 @@ export const getToolFaqData = (toolId: string): Array<{ question: string; answer
     "lorem-ipsum-generator": loremipsumgeneratorFAQs,
     "password-generator-online": passwordgeneratoronlineFAQs,
     "random-text-generator": randomtextgeneratorFAQs,
-    "annealing-temperature-calculator": annealingtemperaturecalculatorFAQs,
     "generation-time-calculator": generationtimecalculatorFAQs,
     "cell-dilution-calculator": celldilutioncalculatorFAQs,
     "cell-doubling-time-calculator": celldoublingtimecalculatorFAQs,
@@ -3126,10 +3102,6 @@ export const getToolFaqData = (toolId: string): Array<{ question: string; answer
     "omega-3-for-dogs-calculator": omega3fordogscalculatorFAQs,
     "raw-dog-food-calculator": rawdogfoodcalculatorFAQs,
     "tramadol-for-dogs-calculator": tramadolfordogscalculatorFAQs,
-    "cat-age-calculator": catagecalculatorFAQs,
-    "cat-benadryl-dosage-calculator": catbenadryldosagecalculatorFAQs,
-    "cat-bmi-calculator": catbmicalculatorFAQs,
-    "cat-calorie-calculator": catcaloriecalculatorFAQs,
     "cat-chocolate-toxicity-calculator": catchocolatetoxicitycalculatorFAQs,
     "catculator": catculatorFAQs,
     "cat-quality-of-life-calculator": catqualityoflifecalculatorFAQs,
@@ -3185,7 +3157,6 @@ export const getToolFaqData = (toolId: string): Array<{ question: string; answer
     "pet-sitter-rates-calculator": petsitterratescalculatorFAQs,
     "protein-molecular-weight-calculator": proteinmolecularweightcalculatorFAQs,
     "wastewater-calculator": wastewatercalculatorFAQs,
-    "population-growth-calculator": populationgrowthcalculatorFAQs,
     "logistic-growth-calculator": logisticgrowthcalculatorFAQs,
     "exponential-growth-calculator": exponentialgrowthcalculatorFAQs,
     "population-density-calculator": populationdensitycalculatorFAQs,
@@ -3255,7 +3226,6 @@ export const getToolFaqData = (toolId: string): Array<{ question: string; answer
     "water-stress-calculator": waterstresscalculatorFAQs,
     "soil-health-index-calculator": soilhealthindexcalculatorFAQs,
     "soil-organic-matter-calculator": soilorganicmattercalculatorFAQs,
-    "nutrient-cycling-calculator": nutrientcyclingcalculatorFAQs,
     "soil-erosion-calculator": soilerosioncalculatorFAQs,
     "soil-compaction-calculator": soilcompactioncalculatorFAQs,
     "soil-moisture-calculator": soilmoisturecalculatorFAQs,
@@ -3297,7 +3267,6 @@ export const getToolFaqData = (toolId: string): Array<{ question: string; answer
     "pka-calculator": pkacalculatorFAQs,
     "afr-calculator-air-fuel-ratio": afrcalculatorairfuelratioFAQs,
     "atom-economy-calculator": atomeconomycalculatorFAQs,
-    "avogadros-number-calculator": avogadrosnumbercalculatorFAQs,
     "grams-to-moles-calculator": gramstomolescalculatorFAQs,
     "hydrogen-ion-concentration-calculator": hydrogenionconcentrationcalculatorFAQs,
     "molality-calculator": molalitycalculatorFAQs,
@@ -3321,7 +3290,6 @@ export const getToolFaqData = (toolId: string): Array<{ question: string; answer
     "neutralization-calculator": neutralizationcalculatorFAQs,
     "percentage-concentration-to-molarity-calculator": percentageconcentrationtomolaritycalculatorFAQs,
     "percent-solution-calculator": percentsolutioncalculatorFAQs,
-    "ph-calculator": phcalculatorFAQs,
     "raoults-law-calculator": raoultslawcalculatorFAQs,
     "reconstitution-calculator": reconstitutioncalculatorFAQs,
     "saponification-value-calculator": saponificationvaluecalculatorFAQs,
@@ -3470,7 +3438,7 @@ export const getToolFaqData = (toolId: string): Array<{ question: string; answer
     "siding-calculator": sidingcalculatorFAQs,
     "stair-calculator": staircalculatorFAQs,
     "window-calculator": windowcalculatorFAQs,
-
+  };
 
   return faqData[toolId] || null;
-};  
+};
