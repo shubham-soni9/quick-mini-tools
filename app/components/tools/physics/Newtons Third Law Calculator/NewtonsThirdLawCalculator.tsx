@@ -1,407 +1,271 @@
-'use client';
+"use client";
 
-import React, { useState, useMemo } from 'react';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, BarChart, Bar, ScatterChart, Scatter } from 'recharts';
+import { useState, useMemo } from 'react';
+import {
+  BarChart,
+  Bar,
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  Cell,
+} from 'recharts';
 
-interface ForcePair {
-  actionForce: number;
-  reactionForce: number;
-  description: string;
-}
+// --- Type Definitions ---
+type MassUnit = 'kg' | 'g' | 'lb';
+type ForceUnit = 'N' | 'kN';
 
-interface CalculationResult {
-  actionForce: number;
-  reactionForce: number;
-  netForce: number;
-  systemAcceleration: number;
-  mass1: number;
-  mass2: number;
-}
+// --- Conversion Factors to SI units ---
+const MASS_CONVERSIONS = { kg: 1, g: 0.001, lb: 0.453592 };
+const FORCE_CONVERSIONS = { N: 1, kN: 1000 };
 
-const NewtonsThirdLawCalculator: React.FC = () => {
-  const [actionForce, setActionForce] = useState<number>(50);
-  const [mass1, setMass1] = useState<number>(10);
-  const [mass2, setMass2] = useState<number>(5);
-  const [calculationType, setCalculationType] = useState<'forces' | 'motion' | 'collision'>('forces');
+// --- Main Component ---
+export default function NewtonsThirdLawCalculator() {
+  // --- State Management ---
+  // Inputs
+  const [mass1, setMass1] = useState<number>(5);
+  const [mass1Unit, setMass1Unit] = useState<MassUnit>('kg');
+  const [mass2, setMass2] = useState<number>(20);
+  const [mass2Unit, setMass2Unit] = useState<MassUnit>('kg');
+  const [actionForce, setActionForce] = useState<number>(100);
+  const [forceUnit, setForceUnit] = useState<ForceUnit>('N');
 
-  const calculateResult = useMemo((): CalculationResult => {
-    const reactionForce = -actionForce; // Equal and opposite
-    const netForce = actionForce + reactionForce; // Should be zero for the system
-    const systemAcceleration = netForce / (mass1 + mass2);
+  // Outputs
+  const [results, setResults] = useState({
+    reactionForce: 0,
+    acceleration1: 0,
+    acceleration2: 0,
+  });
 
-    return {
-      actionForce,
-      reactionForce,
-      netForce,
-      systemAcceleration,
-      mass1,
-      mass2
-    };
-  }, [actionForce, mass1, mass2]);
+  // UI State
+  const [isCalculated, setIsCalculated] = useState(false);
+  const [activeChart, setActiveChart] = useState<'comparison' | 'relation'>('comparison');
+  const [showAbout, setShowAbout] = useState(true);
 
-  const generateForceComparisonData = () => {
-    const data = [];
-    for (let force = 10; force <= 100; force += 10) {
-      data.push({
-        force: force,
-        actionForce: force,
-        reactionForce: -force,
-        magnitude: Math.abs(force)
-      });
-    }
-    return data;
-  };
-
-  const generateCollisionData = () => {
-    const data = [];
-    for (let velocity = 1; velocity <= 20; velocity += 1) {
-      const momentum1 = mass1 * velocity;
-      const momentum2 = -mass2 * velocity; // Equal and opposite
-      data.push({
-        velocity,
-        momentum1,
-        momentum2,
-        totalMomentum: momentum1 + momentum2
-      });
-    }
-    return data;
-  };
-
-  const generateMotionData = () => {
-    const data = [];
-    for (let time = 0; time <= 10; time += 0.5) {
-      const displacement1 = (actionForce / mass1) * time * time / 2;
-      const displacement2 = (actionForce / mass2) * time * time / 2;
-      data.push({
-        time,
-        displacement1,
-        displacement2,
-        relativeDisplacement: displacement1 + displacement2
-      });
-    }
-    return data;
-  };
-
-  const forceComparisonData = useMemo(() => generateForceComparisonData(), []);
-  const collisionData = useMemo(() => generateCollisionData(), [mass1, mass2]);
-  const motionData = useMemo(() => generateMotionData(), [actionForce, mass1, mass2]);
-
-  const commonForcePairs: ForcePair[] = [
-    { actionForce: 10, reactionForce: -10, description: "Person pushing wall" },
-    { actionForce: 50, reactionForce: -50, description: "Car pushing ground" },
-    { actionForce: 100, reactionForce: -100, description: "Rocket pushing gas" },
-    { actionForce: 200, reactionForce: -200, description: "Earth pulling moon" },
-    { actionForce: 500, reactionForce: -500, description: "Strong collision" }
-  ];
-
-  const handleInputChange = (value: number, type: 'actionForce' | 'mass1' | 'mass2') => {
-    if (value < 0) return;
+  // --- Calculation Logic ---
+  const calculate = () => {
+    // 1. Convert inputs to SI units (kg, N)
+    const m1_kg = mass1 * MASS_CONVERSIONS[mass1Unit];
+    const m2_kg = mass2 * MASS_CONVERSIONS[mass2Unit];
+    const f_N = actionForce * FORCE_CONVERSIONS[forceUnit];
     
-    switch (type) {
-      case 'actionForce':
-        setActionForce(value);
-        break;
-      case 'mass1':
-        setMass1(value);
-        break;
-      case 'mass2':
-        setMass2(value);
-        break;
+    // Validate inputs
+    if (m1_kg <= 0 || m2_kg <= 0 || f_N < 0) {
+      setIsCalculated(false);
+      return;
     }
+
+    // 2. Apply Newton's Third Law
+    const reactionF = f_N; // Magnitude is the same
+
+    // 3. Apply Newton's Second Law (a = F/m) to find consequences
+    const accel1 = f_N / m1_kg;
+    const accel2 = f_N / m2_kg;
+
+    setResults({
+      reactionForce: reactionF,
+      acceleration1: accel1,
+      acceleration2: accel2,
+    });
+    setIsCalculated(true);
+  };
+
+  // --- Data for Charts (Memoized) ---
+  const comparisonChartData = useMemo(() => {
+    if (!isCalculated) return [];
+    return [
+      { name: 'Body 1', force: actionForce * FORCE_CONVERSIONS[forceUnit], acceleration: results.acceleration1 },
+      { name: 'Body 2', force: results.reactionForce, acceleration: results.acceleration2 },
+    ];
+  }, [isCalculated, results, actionForce, forceUnit]);
+  
+  const relationChartData = useMemo(() => {
+    if (!isCalculated) return [];
+    const data = [];
+    const points = 100;
+    const forceInN = actionForce * FORCE_CONVERSIONS[forceUnit];
+    const maxMass = (mass1 > mass2 ? mass1 * MASS_CONVERSIONS[mass1Unit] : mass2 * MASS_CONVERSIONS[mass2Unit]) * 1.5;
+    if (maxMass <= 0) return [];
+    const interval = maxMass / points;
+    
+    for (let i = 1; i <= points; i++) {
+        const m = i * interval;
+        const a = forceInN / m;
+        data.push({ mass: parseFloat(m.toFixed(2)), acceleration: parseFloat(a.toFixed(2)) });
+    }
+    return data;
+  }, [isCalculated, actionForce, forceUnit, mass1, mass1Unit, mass2, mass2Unit]);
+
+  // --- UI Helper Functions ---
+  const clearAll = () => {
+    setMass1(5); setMass1Unit('kg');
+    setMass2(20); setMass2Unit('kg');
+    setActionForce(100); setForceUnit('N');
+    setResults({ reactionForce: 0, acceleration1: 0, acceleration2: 0 });
+    setIsCalculated(false);
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-100 p-4">
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-gray-800 mb-4">Newton's Third Law Calculator</h1>
-          <p className="text-lg text-gray-600">
-            Explore action-reaction force pairs and their effects on motion
-          </p>
-        </div>
+    <div className="space-y-4">
+      {/* Main Grid Layout */}
+      <div className="flex flex-col lg:flex-row gap-4">
 
-        <div className="grid lg:grid-cols-2 gap-8">
-          {/* Input Section */}
-          <div className="space-y-6">
-            <div className="card bg-white shadow-xl">
-              <div className="card-body">
-                <h2 className="card-title text-2xl text-purple-600 mb-4">
-                  <span className="text-3xl">⚡</span> Force Parameters
-                </h2>
-
-                {/* Calculation Type Selector */}
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-semibold">Analysis Type</span>
-                  </label>
-                  <select 
-                    className="select select-bordered w-full"
-                    value={calculationType}
-                    onChange={(e) => setCalculationType(e.target.value as 'forces' | 'motion' | 'collision')}
-                  >
-                    <option value="forces">Force Analysis</option>
-                    <option value="motion">Motion Analysis</option>
-                    <option value="collision">Collision Analysis</option>
-                  </select>
-                </div>
-
-                {/* Input Fields */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="form-control">
-                    <label className="label">
-                      <span className="label-text font-semibold">Action Force (N)</span>
-                    </label>
-                    <input
-                      type="number"
-                      className="input input-bordered"
-                      value={actionForce}
-                      onChange={(e) => handleInputChange(parseFloat(e.target.value) || 0, 'actionForce')}
-                      min="0"
-                      step="1"
-                    />
-                  </div>
-
-                  <div className="form-control">
-                    <label className="label">
-                      <span className="label-text font-semibold">Mass 1 (kg)</span>
-                    </label>
-                    <input
-                      type="number"
-                      className="input input-bordered"
-                      value={mass1}
-                      onChange={(e) => handleInputChange(parseFloat(e.target.value) || 0, 'mass1')}
-                      min="0.1"
-                      step="0.1"
-                    />
-                  </div>
-
-                  <div className="form-control">
-                    <label className="label">
-                      <span className="label-text font-semibold">Mass 2 (kg)</span>
-                    </label>
-                    <input
-                      type="number"
-                      className="input input-bordered"
-                      value={mass2}
-                      onChange={(e) => handleInputChange(parseFloat(e.target.value) || 0, 'mass2')}
-                      min="0.1"
-                      step="0.1"
-                    />
-                  </div>
-                </div>
+        {/* Left Side: Input & About */}
+        <div className="card bg-base-100 h-fit w-full lg:w-2/5">
+          <div className="card-body space-y-4">
+            <h2 className="card-title">Interaction Parameters</h2>
+            
+            <div className="form-control">
+              <label className="label"><span className="label-text font-medium">Mass of Body 1 (m₁)</span></label>
+              <div className="flex gap-2">
+                <input type="number" value={mass1} onChange={(e) => setMass1(Number(e.target.value))} className="input input-bordered flex-1" />
+                <select value={mass1Unit} onChange={(e) => setMass1Unit(e.target.value as MassUnit)} className="select select-bordered"><option value="kg">kg</option><option value="g">g</option><option value="lb">lb</option></select>
+              </div>
+            </div>
+            
+            <div className="form-control">
+              <label className="label"><span className="label-text font-medium">Mass of Body 2 (m₂)</span></label>
+              <div className="flex gap-2">
+                <input type="number" value={mass2} onChange={(e) => setMass2(Number(e.target.value))} className="input input-bordered flex-1" />
+                <select value={mass2Unit} onChange={(e) => setMass2Unit(e.target.value as MassUnit)} className="select select-bordered"><option value="kg">kg</option><option value="g">g</option><option value="lb">lb</option></select>
+              </div>
+            </div>
+            
+            <div className="form-control">
+              <label className="label"><span className="label-text font-medium">Interaction Force (F)</span></label>
+              <div className="flex gap-2">
+                <input type="number" value={actionForce} onChange={(e) => setActionForce(Number(e.target.value))} className="input input-bordered flex-1" />
+                <select value={forceUnit} onChange={(e) => setForceUnit(e.target.value as ForceUnit)} className="select select-bordered"><option value="N">N</option><option value="kN">kN</option></select>
               </div>
             </div>
 
-            {/* Results */}
-            <div className="card bg-white shadow-xl">
-              <div className="card-body">
-                <h2 className="card-title text-2xl text-green-600 mb-4">
-                  <span className="text-3xl">📊</span> Results
-                </h2>
-
-                <div className="stats stats-vertical lg:stats-horizontal shadow">
-                  <div className="stat">
-                    <div className="stat-title">Action Force</div>
-                    <div className="stat-value text-blue-600">{calculateResult.actionForce.toFixed(1)} N</div>
-                    <div className="stat-desc">Applied force</div>
-                  </div>
-
-                  <div className="stat">
-                    <div className="stat-title">Reaction Force</div>
-                    <div className="stat-value text-red-600">{calculateResult.reactionForce.toFixed(1)} N</div>
-                    <div className="stat-desc">Equal & opposite</div>
-                  </div>
-
-                  <div className="stat">
-                    <div className="stat-title">Net Force</div>
-                    <div className="stat-value text-purple-600">{calculateResult.netForce.toFixed(1)} N</div>
-                    <div className="stat-desc">System total</div>
-                  </div>
-                </div>
-
-                <div className="alert alert-info mt-4">
-                  <div>
-                    <span className="font-semibold">Third Law:</span> For every action, there is an equal and opposite reaction
-                  </div>
-                </div>
-              </div>
+            {/* Action Buttons */}
+            <div className="flex justify-end">
+                <button onClick={clearAll} className="btn btn-outline btn-sm gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+                    Clear All
+                </button>
             </div>
 
-            {/* Common Examples */}
-            <div className="card bg-white shadow-xl">
-              <div className="card-body">
-                <h2 className="card-title text-2xl text-orange-600 mb-4">
-                  <span className="text-3xl">💡</span> Common Examples
-                </h2>
-
-                <div className="space-y-3">
-                  {commonForcePairs.map((pair, index) => (
-                    <div 
-                      key={index}
-                      className="flex justify-between items-center p-3 bg-orange-50 rounded-lg cursor-pointer hover:bg-orange-100"
-                      onClick={() => setActionForce(pair.actionForce)}
-                    >
-                      <div>
-                        <p className="font-semibold text-orange-800">{pair.description}</p>
-                        <p className="text-sm text-orange-600">
-                          Action: {pair.actionForce}N, Reaction: {pair.reactionForce}N
-                        </p>
-                      </div>
-                      <div className="text-orange-600">→</div>
+            {/* About Section */}
+            <div className="form-control">
+              <div className="mb-2 mt-[-0.5rem]">
+                <button onClick={() => setShowAbout(!showAbout)} className="btn btn-ghost btn-sm justify-start pl-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 transition-transform" style={{ transform: showAbout ? 'rotate(0deg)' : 'rotate(-90deg)' }} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+                    About this tool
+                </button>
+              </div>
+                {showAbout && (
+                    <div className="text-sm text-base-content/70 p-2 space-y-2">
+                        <p>This tool demonstrates Newton's Third Law of Motion, which states that for every action, there is an equal and opposite reaction. [1, 2] When two objects interact, the force exerted by the first object on the second is equal in magnitude and opposite in direction to the force exerted by the second on the first. [3]</p>
+                        <ul className="list-disc list-inside">
+                            <li><strong>Action-Reaction Pair:</strong> The forces are always equal, but the resulting accelerations depend on the mass of each object (from F=ma). [4]</li>
+                            <li><strong>Consequences:</strong> A small object will experience a much greater acceleration than a large object when the same force is applied to both. This is why a person on roller skates moves backward when pushing against a wall. [5]</li>
+                        </ul>
+                         <p className="font-mono text-xs bg-base-200 p-2 rounded-md">F<sub>12</sub> = -F<sub>21</sub></p>
+                         <p className="font-mono text-xs bg-base-200 p-2 rounded-md">a = F/m</p>
                     </div>
-                  ))}
-                </div>
-              </div>
+                )}
             </div>
           </div>
+        </div>
+
+        {/* Right Side: Results & Charts */}
+        <div className="flex-1 flex flex-col gap-4">
+          {/* Calculate Button */}
+          <div className="card bg-base-100">
+            <div className="card-body">
+              <button onClick={calculate} className="btn btn-primary w-full btn-lg">
+                 Calculate
+              </button>
+              {!isCalculated && <p className="text-sm text-base-content/60 text-center mt-2">Enter parameters and click Calculate</p>}
+            </div>
+          </div>
+
+          {/* Results Summary */}
+          {isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Consequences of the Interaction</h3>
+                <p className="text-sm text-base-content/70">While the forces are equal ({results.reactionForce.toFixed(1)} N), the accelerations differ due to mass.</p>
+                <div className="space-y-3 mt-2">
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Acceleration of Body 1:</span>
+                    <span className="font-semibold text-lg">{results.acceleration1.toFixed(3)} m/s²</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Acceleration of Body 2:</span>
+                    <span className="font-semibold text-lg">{results.acceleration2.toFixed(3)} m/s²</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Charts Section */}
-          <div className="space-y-6">
-            {/* Force Comparison Chart */}
-            <div className="card bg-white shadow-xl">
+          {isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
               <div className="card-body">
-                <h3 className="card-title text-xl text-blue-600 mb-4">
-                  <span className="text-2xl">📈</span> Action-Reaction Forces
-                </h3>
-                <ResponsiveContainer width="100%" height={300}>
-                  <LineChart data={forceComparisonData}>
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="force" label={{ value: 'Force Magnitude (N)', position: 'insideBottom', offset: -5 }} />
-                    <YAxis label={{ value: 'Force (N)', angle: -90, position: 'insideLeft' }} />
-                    <Tooltip formatter={(value, name) => [`${value} N`, name === 'actionForce' ? 'Action Force' : 'Reaction Force']} />
-                    <Legend />
-                    <Line type="monotone" dataKey="actionForce" stroke="#3b82f6" strokeWidth={3} name="Action Force" />
-                    <Line type="monotone" dataKey="reactionForce" stroke="#ef4444" strokeWidth={3} name="Reaction Force" />
-                  </LineChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-
-            {/* Motion Analysis Chart */}
-            {calculationType === 'motion' && (
-              <div className="card bg-white shadow-xl">
-                <div className="card-body">
-                  <h3 className="card-title text-xl text-green-600 mb-4">
-                    <span className="text-2xl">📊</span> Motion Analysis
-                  </h3>
-                  <ResponsiveContainer width="100%" height={300}>
-                    <LineChart data={motionData}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="time" label={{ value: 'Time (s)', position: 'insideBottom', offset: -5 }} />
-                      <YAxis label={{ value: 'Displacement (m)', angle: -90, position: 'insideLeft' }} />
-                      <Tooltip formatter={(value, name) => [`${value} m`, name === 'displacement1' ? 'Object 1' : 'Object 2']} />
-                      <Legend />
-                      <Line type="monotone" dataKey="displacement1" stroke="#10b981" strokeWidth={3} name="Object 1" />
-                      <Line type="monotone" dataKey="displacement2" stroke="#f59e0b" strokeWidth={3} name="Object 2" />
-                    </LineChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
-            )}
-
-            {/* Collision Analysis Chart */}
-            {calculationType === 'collision' && (
-              <div className="card bg-white shadow-xl">
-                <div className="card-body">
-                  <h3 className="card-title text-xl text-purple-600 mb-4">
-                    <span className="text-2xl">💥</span> Momentum Analysis
-                  </h3>
-                  <ResponsiveContainer width="100%" height={300}>
-                    <BarChart data={collisionData}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="velocity" label={{ value: 'Velocity (m/s)', position: 'insideBottom', offset: -5 }} />
-                      <YAxis label={{ value: 'Momentum (kg·m/s)', angle: -90, position: 'insideLeft' }} />
-                      <Tooltip formatter={(value, name) => [`${value} kg·m/s`, name === 'momentum1' ? 'Object 1' : 'Object 2']} />
-                      <Legend />
-                      <Bar dataKey="momentum1" fill="#8b5cf6" name="Object 1" />
-                      <Bar dataKey="momentum2" fill="#ec4899" name="Object 2" />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Physics Explanation */}
-        <div className="card bg-white shadow-xl mt-8">
-          <div className="card-body">
-            <h2 className="card-title text-2xl text-purple-600 mb-4">
-              <span className="text-3xl">🔬</span> Physics Explanation
-            </h2>
-            
-            <div className="prose max-w-none">
-              <h3 className="text-xl font-semibold text-gray-800 mb-3">Newton's Third Law of Motion</h3>
-              
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <h4 className="text-lg font-semibold text-blue-600 mb-2">The Law</h4>
-                  <p className="text-gray-700 mb-4">
-                    Newton's Third Law states that for every action, there is an equal and opposite reaction. 
-                    When one object exerts a force on a second object, the second object exerts an equal 
-                    and opposite force on the first.
-                  </p>
-                  
-                  <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
-                    <p className="text-lg font-mono text-blue-800">
-                      F₁₂ = -F₂₁
-                    </p>
-                    <p className="text-sm text-blue-600 mt-2">
-                      Where: F₁₂ = Force of object 1 on object 2, F₂₁ = Force of object 2 on object 1
-                    </p>
+                 <div className="tabs tabs-boxed">
+                    <a className={`tab ${activeChart === 'comparison' ? 'tab-active' : ''}`} onClick={() => setActiveChart('comparison')}>Interaction Comparison</a> 
+                    <a className={`tab ${activeChart === 'relation' ? 'tab-active' : ''}`} onClick={() => setActiveChart('relation')}>Acceleration vs. Mass</a>
                   </div>
-                </div>
-
-                <div>
-                  <h4 className="text-lg font-semibold text-green-600 mb-2">Key Concepts</h4>
-                  <ul className="list-disc list-inside space-y-2 text-gray-700">
-                    <li><strong>Action-Reaction Pairs:</strong> Forces always come in pairs</li>
-                    <li><strong>Equal Magnitude:</strong> Both forces have the same strength</li>
-                    <li><strong>Opposite Direction:</strong> Forces act in opposite directions</li>
-                    <li><strong>Different Objects:</strong> Each force acts on a different object</li>
-                    <li><strong>Simultaneous:</strong> Both forces occur at the same time</li>
-                  </ul>
-                </div>
-              </div>
-
-              <div className="mt-6">
-                <h4 className="text-lg font-semibold text-purple-600 mb-2">Common Misconceptions</h4>
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div className="bg-red-50 p-4 rounded-lg border-l-4 border-red-500">
-                    <h5 className="font-semibold text-red-800">❌ Forces Cancel Out</h5>
-                    <p className="text-sm text-red-700">Action and reaction forces act on different objects, so they don't cancel each other out.</p>
-                  </div>
-                  <div className="bg-green-50 p-4 rounded-lg border-l-4 border-green-500">
-                    <h5 className="font-semibold text-green-800">✅ Net Force on System</h5>
-                    <p className="text-sm text-green-700">The net force on the entire system (both objects) is zero, but individual objects can accelerate.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-6">
-                <h4 className="text-lg font-semibold text-purple-600 mb-2">Applications</h4>
-                <div className="grid md:grid-cols-3 gap-4">
-                  <div className="bg-purple-50 p-4 rounded-lg">
-                    <h5 className="font-semibold text-purple-800">🚀 Rocket Propulsion</h5>
-                    <p className="text-sm text-purple-700">Rocket pushes gas backward, gas pushes rocket forward</p>
-                  </div>
-                  <div className="bg-purple-50 p-4 rounded-lg">
-                    <h5 className="font-semibold text-purple-800">🏃 Walking</h5>
-                    <p className="text-sm text-purple-700">Foot pushes ground backward, ground pushes foot forward</p>
-                  </div>
-                  <div className="bg-purple-50 p-4 rounded-lg">
-                    <h5 className="font-semibold text-purple-800">🎾 Ball Bouncing</h5>
-                    <p className="text-sm text-purple-700">Ball pushes surface down, surface pushes ball up</p>
-                  </div>
+                
+                <div className="h-72 mt-4">
+                    {activeChart === 'comparison' && (
+                        <ResponsiveContainer width="100%" height="100%">
+                            <BarChart data={comparisonChartData} margin={{ top: 5, right: 20, left: 10, bottom: 5 }}>
+                               <CartesianGrid strokeDasharray="3 3" />
+                               <XAxis dataKey="name" />
+                               <YAxis yAxisId="left" orientation="left" stroke="#8884d8" label={{ value: 'Force (N)', angle: -90, position: 'insideLeft' }} />
+                               <YAxis yAxisId="right" orientation="right" stroke="#82ca9d" label={{ value: 'Acceleration (m/s²)', angle: -90, position: 'insideRight' }}/>
+                               <Tooltip formatter={(value:number, name) => [`${value.toFixed(2)} ${name === 'force' ? 'N' : 'm/s²'}`]}/>
+                               <Legend verticalAlign="top"/>
+                               <Bar yAxisId="left" dataKey="force" name="force" fill="#8884d8" />
+                               <Bar yAxisId="right" dataKey="acceleration" name="acceleration" fill="#82ca9d" />
+                            </BarChart>
+                        </ResponsiveContainer>
+                    )}
+                   {activeChart === 'relation' && (
+                        <ResponsiveContainer width="100%" height="100%">
+                            <AreaChart data={relationChartData} margin={{ top: 5, right: 30, left: 10, bottom: 20 }}>
+                                <CartesianGrid strokeDasharray="3 3" />
+                                <XAxis 
+                                    type="number"
+                                    dataKey="mass"
+                                    name="Mass"
+                                    unit=" kg"
+                                    domain={['dataMin', 'dataMax']}
+                                    label={{ value: "Mass (kg)", position: 'insideBottom', offset: -10 }}/>
+                                <YAxis 
+                                    name="Acceleration"
+                                    unit=" m/s²"
+                                    label={{ value: "Acceleration (m/s²)", angle: -90, position: 'insideLeft' }}
+                                    domain={['dataMin', 'dataMax']}
+                                />
+                                <Tooltip formatter={(value: number) => [value.toLocaleString(), 'Acceleration']} />
+                                <Legend verticalAlign="top" payload={[{value: `For a constant force of ${actionForce} ${forceUnit}`, type:'line', color: '#ff7300'}]}/>
+                                <Area 
+                                    type="monotone" 
+                                    dataKey="acceleration"
+                                    name="Acceleration"
+                                    stroke="#ff7300"
+                                    fill="#ff7300"
+                                    fillOpacity={0.3}
+                                />
+                            </AreaChart>
+                        </ResponsiveContainer>
+                   )}
                 </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </div>
   );
-};
-
-export default NewtonsThirdLawCalculator; 
+}

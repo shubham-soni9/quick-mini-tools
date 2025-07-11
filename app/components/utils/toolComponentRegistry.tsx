@@ -510,6 +510,9 @@ import { quarterMileCalculatorFAQs } from '../tools/physics/Quarter Mile Calcula
 import { resultantVelocityCalculatorFAQs } from '../tools/physics/Resultant Velocity Calculator/resultantvelocitycalculatorFaqs';
 import { rollingResistanceCalculatorFAQs } from '../tools/physics/Rolling Resistance Calculator/rollingresistancecalculatorFaqs';
 import { freeFallWithAirResistanceFAQs } from '../tools/physics/Free Fall with Air Resistance Calculator/freefallwithairresistancecalculatorFaqs';
+import HookesLawCalculator from '../tools/physics/Hooks Law Calculator/HooksLawCalculator';
+import HookesLawCalculatorAbout from '../tools/physics/Hooks Law Calculator/HooksLawCalculatorAbout';
+import { hooksLawCalculatorFaqs } from '../tools/physics/Hooks Law Calculator/hooksLawCalculatorFaqs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -684,6 +687,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "reaction-time-calculator": ReactionTimeCalculator,
   "surface-tension-calculator": SurfaceTensionCalculator,
   "warp-speed-calculator": WarpSpeedCalculator,
+  "hookes-law-calculator": HookesLawCalculator,
 };
 
 // Function to get component by tool ID
@@ -869,6 +873,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "reaction-time-calculator": ReactionTimeCalculatorAbout,
     "surface-tension-calculator": SurfaceTensionCalculatorAbout,
     "warp-speed-calculator": WarpSpeedCalculatorAbout,
+    "hookes-law-calculator": HookesLawCalculatorAbout,
   };
 
   return aboutComponents[toolId] || null;
@@ -1047,6 +1052,7 @@ export const getToolFaqData = (toolId: string): Array<{ question: string; answer
     "reaction-time-calculator": reactiontimecalculatorFAQs,
     "surface-tension-calculator": surfacetensioncalculatorFAQs,
     "warp-speed-calculator": warpspeedcalculatorFAQs,
+    "hookes-law-calculator": hooksLawCalculatorFaqs,
   };
 
   return faqData[toolId] || null;
