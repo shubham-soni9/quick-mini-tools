@@ -2291,6 +2291,11 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "window-calculator": WindowCalculator,
 };
 
+// Function to get tool component by tool ID
+export const getToolComponent = (toolId: string): React.ComponentType | null => {
+  return componentRegistry[toolId] || null;
+};
+
 // Function to get About component by tool ID
 export const getToolAboutComponent = (toolId: string): React.ComponentType | null => {
   const aboutComponents: Record<string, React.ComponentType> = {
