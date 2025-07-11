@@ -23,6 +23,7 @@
     "crypto-js": "^4.2.0",
     "currency-codes": "^2.2.0",
     "daisyui": "^5.0.43",
+    "date-fns": "^4.1.0",
     "dns": "^0.2.2",
     "geoip-lite": "^1.4.10",
     "gtag": "^1.0.1",
