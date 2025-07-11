@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import {
-  LineChart,
-  Line,
+  AreaChart,
+  Area,
   BarChart,
   Bar,
   XAxis,
@@ -12,454 +12,231 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-  AreaChart,
-  Area
+  Cell,
 } from 'recharts';
 
-interface SledRideResult {
-  finalSpeed: number;
-  rideTime: number;
-  distance: number;
-  acceleration: number;
-  safetyFactor: number;
-  isSafe: boolean;
-  maxSafeAngle: number;
-}
+// --- Type Definitions ---
+type FrictionPreset = 'icy' | 'packed' | 'powder' | 'custom';
 
-interface RideData {
-  time: number;
-  speed: number;
-  distance: number;
-  acceleration: number;
-}
+// --- Constants ---
+const G_ACCELERATION = 9.807; // m/s²
+const FRICTION_VALUES: Record<Exclude<FrictionPreset, 'custom'>, number> = {
+  icy: 0.1,
+  packed: 0.2,
+  powder: 0.4,
+};
 
+// --- Main Component ---
 export default function SledRideCalculator() {
-  const [inputs, setInputs] = useState({
-    slopeAngle: 15, // degrees
-    slopeLength: 100, // meters
-    frictionCoefficient: 0.1, // snow/ice friction
-    riderWeight: 70, // kg
-    sledWeight: 5, // kg
-    airResistance: 0.5, // drag coefficient
-    slopeCondition: 'packed-snow', // packed-snow, ice, powder, wet
-    temperature: -5, // °C
-    windSpeed: 0, // km/h
-    slopeObstacles: 'none' // none, few, many
+  // --- State Management ---
+  // Inputs
+  const [mass, setMass] = useState<number>(50); // kg
+  const [slopeAngle, setSlopeAngle] = useState<number>(20); // degrees
+  const [slopeLength, setSlopeLength] = useState<number>(100); // meters
+  const [frictionPreset, setFrictionPreset] = useState<FrictionPreset>('packed');
+  const [customFriction, setCustomFriction] = useState(FRICTION_VALUES.packed);
+
+  // Outputs
+  const [results, setResults] = useState({
+    acceleration: 0,
+    finalVelocity: 0,
+    rideTime: 0,
+    forceParallel: 0,
+    forceFriction: 0,
   });
 
-  const [result, setResult] = useState<SledRideResult | null>(null);
-  const [rideData, setRideData] = useState<RideData[]>([]);
-  const [showAdvanced, setShowAdvanced] = useState(false);
-  const [activeChart, setActiveChart] = useState<'speed' | 'distance' | 'acceleration'>('speed');
+  // UI State
+  const [isCalculated, setIsCalculated] = useState(false);
+  const [activeChart, setActiveChart] = useState<'forces' | 'velocity'>('forces');
+  const [showAbout, setShowAbout] = useState(true);
 
-  // Friction coefficients for different slope conditions
-  const frictionCoefficients = {
-    'packed-snow': 0.1,
-    'ice': 0.05,
-    'powder': 0.15,
-    'wet': 0.2
-  };
-
-  // Safety thresholds
-  const safetyThresholds = {
-    maxSpeed: 30, // m/s (about 108 km/h)
-    maxAcceleration: 15, // m/s²
-    maxAngle: 45 // degrees
-  };
-
-  // Calculate sled ride physics
-  const calculateSledRide = () => {
-    const { 
-      slopeAngle, slopeLength, frictionCoefficient, riderWeight, sledWeight,
-      airResistance, slopeCondition, temperature, windSpeed, slopeObstacles 
-    } = inputs;
-
-    // Convert angles to radians
-    const angleRad = (slopeAngle * Math.PI) / 180;
-
-    // Total mass
-    const totalMass = riderWeight + sledWeight;
-
-    // Gravity component along slope
-    const gravityComponent = 9.81 * Math.sin(angleRad);
-
-    // Friction force
-    const frictionForce = frictionCoefficients[slopeCondition as keyof typeof frictionCoefficients] * 9.81 * Math.cos(angleRad);
-
-    // Net acceleration
-    const acceleration = gravityComponent - frictionForce;
-
-    // Air density (varies with temperature)
-    const airDensity = 1.225 * (1 - (temperature + 273.15 - 288.15) / 288.15);
-
-    // Time to reach bottom (simplified calculation)
-    const rideTime = Math.sqrt((2 * slopeLength) / acceleration);
-
-    // Final speed (without air resistance)
-    const finalSpeedNoAir = acceleration * rideTime;
-
-    // Air resistance effect (simplified)
-    const airResistanceFactor = 1 - (airResistance * airDensity * finalSpeedNoAir * finalSpeedNoAir) / (2 * totalMass * 9.81);
-    const finalSpeed = Math.min(finalSpeedNoAir * airResistanceFactor, finalSpeedNoAir);
-
-    // Distance traveled
-    const distance = slopeLength;
-
-    // Safety assessment
-    const speedSafety = finalSpeed <= safetyThresholds.maxSpeed;
-    const accelerationSafety = acceleration <= safetyThresholds.maxAcceleration;
-    const angleSafety = slopeAngle <= safetyThresholds.maxAngle;
-
-    // Obstacle factor
-    const obstacleFactor = slopeObstacles === 'none' ? 1 : slopeObstacles === 'few' ? 0.8 : 0.5;
-
-    // Wind factor
-    const windFactor = 1 - (windSpeed / 100);
-
-    // Overall safety factor (0-1, higher is safer)
-    const safetyFactor = (speedSafety ? 0.4 : 0) + 
-                        (accelerationSafety ? 0.3 : 0) + 
-                        (angleSafety ? 0.3 : 0) * 
-                        obstacleFactor * 
-                        windFactor;
-
-    const isSafe = safetyFactor > 0.6;
-
-    // Maximum safe angle calculation
-    const maxSafeAngle = Math.min(
-      Math.asin(safetyThresholds.maxAcceleration / 9.81) * 180 / Math.PI,
-      safetyThresholds.maxAngle
-    );
-
-    setResult({
-      finalSpeed,
-      rideTime,
-      distance,
-      acceleration,
-      safetyFactor,
-      isSafe,
-      maxSafeAngle
-    });
-
-    // Generate ride data for charts
-    const data: RideData[] = [];
-    const timeSteps = 50;
-    
-    for (let i = 0; i <= timeSteps; i++) {
-      const time = (rideTime * i) / timeSteps;
-      const speed = acceleration * time;
-      const distance = 0.5 * acceleration * time * time;
-      
-      if (distance <= slopeLength) {
-        data.push({
-          time,
-          speed: Math.min(speed, finalSpeed),
-          distance,
-          acceleration
-        });
-      }
-    }
-
-    setRideData(data);
-  };
-
-  // Clear all
-  const clearAll = () => {
-    setInputs({
-      slopeAngle: 15,
-      slopeLength: 100,
-      frictionCoefficient: 0.1,
-      riderWeight: 70,
-      sledWeight: 5,
-      airResistance: 0.5,
-      slopeCondition: 'packed-snow',
-      temperature: -5,
-      windSpeed: 0,
-      slopeObstacles: 'none'
-    });
-    setResult(null);
-    setRideData([]);
-  };
-
-  // Auto-calculate when inputs change
+  // Memoized value for the actual friction coefficient to be used
+  const frictionCoefficient = useMemo(() => {
+    return frictionPreset === 'custom' ? customFriction : FRICTION_VALUES[frictionPreset];
+  }, [frictionPreset, customFriction]);
+  
+  // Effect to update custom friction when preset changes
   useEffect(() => {
-    if (inputs.slopeAngle > 0 && inputs.slopeLength > 0) {
-      calculateSledRide();
+    if (frictionPreset !== 'custom') {
+      setCustomFriction(FRICTION_VALUES[frictionPreset]);
     }
-  }, [inputs]);
+  }, [frictionPreset]);
 
-  // Custom tooltip for charts
-  const CustomTooltip = ({ active, payload, label }: any) => {
-    if (active && payload && payload.length) {
-      return (
-        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
-          <p className="font-semibold">Time: {label.toFixed(2)}s</p>
-          {payload.map((entry: any, index: number) => (
-            <p key={index} className="text-sm" style={{ color: entry.color }}>
-              {entry.name}: {entry.value.toFixed(2)} {entry.dataKey === 'speed' ? 'm/s' : entry.dataKey === 'distance' ? 'm' : 'm/s²'}
-            </p>
-          ))}
-        </div>
-      );
+  // --- Calculation Logic ---
+  const calculateSledRide = () => {
+    // Validate inputs
+    if (mass <= 0 || slopeAngle <= 0 || slopeAngle >= 90 || slopeLength <= 0 || frictionCoefficient < 0) {
+      setIsCalculated(false);
+      return;
     }
-    return null;
+
+    const angleInRadians = slopeAngle * (Math.PI / 180);
+    
+    // Calculate force components
+    const fParallel = mass * G_ACCELERATION * Math.sin(angleInRadians);
+    const normalForce = mass * G_ACCELERATION * Math.cos(angleInRadians);
+    const fFriction = frictionCoefficient * normalForce;
+    
+    // Calculate net force and acceleration
+    const netForce = fParallel - fFriction;
+    const accel = netForce > 0 ? netForce / mass : 0; // Acceleration cannot be negative (sled won't go uphill)
+
+    // Calculate final results
+    let finalVel = 0;
+    let time = Infinity;
+    if (accel > 0) {
+      finalVel = Math.sqrt(2 * accel * slopeLength);
+      time = Math.sqrt((2 * slopeLength) / accel);
+    }
+
+    setResults({
+      acceleration: accel,
+      finalVelocity: finalVel,
+      rideTime: time,
+      forceParallel: fParallel,
+      forceFriction: fFriction,
+    });
+    setIsCalculated(true);
+  };
+
+  // --- Data for Charts (Memoized) ---
+  const chartData = useMemo(() => {
+    if (!isCalculated) return { forces: [], velocity: [] };
+
+    const forces = [
+      { name: 'Driving Force (Gravity)', value: results.forceParallel },
+      { name: 'Resisting Force (Friction)', value: results.forceFriction },
+    ];
+    
+    const velocity = [];
+    if (results.acceleration > 0 && isFinite(results.rideTime)) {
+        const points = 100;
+        const interval = results.rideTime / points;
+        for (let i = 0; i <= points; i++) {
+            const t = i * interval;
+            const v = results.acceleration * t;
+            velocity.push({ time: t, velocity: v });
+        }
+    }
+
+    return { forces, velocity };
+  }, [isCalculated, results]);
+
+  // --- UI Helper Functions ---
+  const clearAll = () => {
+    setMass(50);
+    setSlopeAngle(20);
+    setSlopeLength(100);
+    setFrictionPreset('packed');
+    setCustomFriction(FRICTION_VALUES.packed);
+    setResults({ acceleration: 0, finalVelocity: 0, rideTime: 0, forceParallel: 0, forceFriction: 0 });
+    setIsCalculated(false);
   };
 
   return (
-    <div className="space-y-3">
-      {/* Main Calculator Section */}
-      <div className="flex flex-col lg:flex-row gap-2">
-        {/* Input Section - Left Side */}
-        <div className="card bg-base-100 h-fit">
+    <div className="space-y-4">
+      {/* Main Grid Layout */}
+      <div className="flex flex-col lg:flex-row gap-4">
+
+        {/* Left Side: Input & About */}
+        <div className="card bg-base-100 h-fit w-full lg:w-2/5">
           <div className="card-body space-y-4">
-            {/* Slope Angle and Length - Side by side on larger screens */}
-            <div className="flex flex-col lg:flex-row gap-4">
-              {/* Slope Angle */}
-              <div className="w-full lg:w-1/2">
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-medium text-base-content">Slope Angle</span>
-                    <span className="label-text-alt text-base-content/60">Required</span>
-                  </label>
-                  <input
-                    type="number"
-                    value={inputs.slopeAngle}
-                    onChange={(e) => setInputs({ ...inputs, slopeAngle: Number(e.target.value) })}
-                    placeholder="Enter slope angle"
-                    className="input input-bordered w-full"
-                    min="1"
-                    max="60"
-                    step="1"
-                  />
-                  <div className="mt-2 text-sm text-base-content/50">
-                    Slope angle in degrees
-                  </div>
-                </div>
-              </div>
-
-              {/* Slope Length */}
-              <div className="w-full lg:w-1/2">
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-medium text-base-content">Slope Length</span>
-                    <span className="label-text-alt text-base-content/60">Required</span>
-                  </label>
-                  <input
-                    type="number"
-                    value={inputs.slopeLength}
-                    onChange={(e) => setInputs({ ...inputs, slopeLength: Number(e.target.value) })}
-                    placeholder="Enter slope length"
-                    className="input input-bordered w-full"
-                    min="10"
-                    max="1000"
-                    step="10"
-                  />
-                  <div className="mt-2 text-sm text-base-content/50">
-                    Slope length in meters
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Rider Weight and Sled Weight */}
-            <div className="flex flex-col lg:flex-row gap-4">
-              <div className="w-full lg:w-1/2">
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-medium text-base-content">Rider Weight</span>
-                  </label>
-                  <input
-                    type="number"
-                    value={inputs.riderWeight}
-                    onChange={(e) => setInputs({ ...inputs, riderWeight: Number(e.target.value) })}
-                    placeholder="Enter rider weight"
-                    className="input input-bordered w-full"
-                    min="20"
-                    max="150"
-                    step="1"
-                  />
-                  <div className="mt-2 text-sm text-base-content/50">
-                    Rider weight in kilograms
-                  </div>
-                </div>
-              </div>
-
-              <div className="w-full lg:w-1/2">
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-medium text-base-content">Sled Weight</span>
-                  </label>
-                  <input
-                    type="number"
-                    value={inputs.sledWeight}
-                    onChange={(e) => setInputs({ ...inputs, sledWeight: Number(e.target.value) })}
-                    placeholder="Enter sled weight"
-                    className="input input-bordered w-full"
-                    min="1"
-                    max="20"
-                    step="0.5"
-                  />
-                  <div className="mt-2 text-sm text-base-content/50">
-                    Sled weight in kilograms
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Slope Condition */}
+            <h2 className="card-title">Sled Ride Parameters</h2>
+            
             <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium text-base-content">Slope Condition</span>
-              </label>
-              <select
-                value={inputs.slopeCondition}
-                onChange={(e) => setInputs({ ...inputs, slopeCondition: e.target.value })}
-                className="select select-bordered w-full"
-              >
-                <option value="packed-snow">Packed Snow</option>
-                <option value="ice">Ice</option>
-                <option value="powder">Powder Snow</option>
-                <option value="wet">Wet Snow</option>
-              </select>
-              <div className="mt-2 text-sm text-base-content/50">
-                Surface condition of the slope
-              </div>
+              <label className="label"><span className="label-text font-medium">Mass (Sled + Rider)</span></label>
+              <div className="join w-full"><input type="number" value={mass} onChange={(e) => setMass(Number(e.target.value))} className="input input-bordered join-item w-full" /><span className="join-item btn btn-ghost mr-2">kg</span></div>
             </div>
-
-            {/* Action buttons */}
-            <div className="flex justify-end gap-2">
-              <button
-                onClick={clearAll}
-                className="btn btn-outline btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                </svg>
-                <span className="hidden sm:inline">Clear</span>
-              </button>
-            </div>
-
-            {/* Advanced Options */}
+            
             <div className="form-control">
-              <button
-                onClick={() => setShowAdvanced(!showAdvanced)}
-                className="btn btn-ghost btn-sm justify-start"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-                Advanced Options
-              </button>
+              <label className="label"><span className="label-text font-medium">Slope Angle</span></label>
+              <div className="join w-full"><input type="number" value={slopeAngle} onChange={(e) => setSlopeAngle(Number(e.target.value))} className="input input-bordered join-item w-full" /><span className="join-item btn btn-ghost mr-2">degrees</span></div>
             </div>
 
-            {showAdvanced && (
-              <div className="space-y-4 p-4 bg-base-200/50 rounded-lg">
-                {/* Temperature and Wind Speed */}
-                <div className="flex flex-col lg:flex-row gap-4">
-                  <div className="w-full lg:w-1/2">
-                    <div className="form-control">
-                      <label className="label">
-                        <span className="label-text font-medium text-base-content">Temperature</span>
-                      </label>
-                      <input
-                        type="number"
-                        value={inputs.temperature}
-                        onChange={(e) => setInputs({ ...inputs, temperature: Number(e.target.value) })}
-                        placeholder="Enter temperature"
-                        className="input input-bordered w-full"
-                        min="-40"
-                        max="10"
-                        step="1"
-                      />
-                      <div className="mt-2 text-sm text-base-content/50">
-                        Temperature in °C
-                      </div>
-                    </div>
-                  </div>
+            <div className="form-control">
+              <label className="label"><span className="label-text font-medium">Slope Length</span></label>
+              <div className="join w-full"><input type="number" value={slopeLength} onChange={(e) => setSlopeLength(Number(e.target.value))} className="input input-bordered join-item w-full" /><span className="join-item btn btn-ghost mr-2">m</span></div>
+            </div>
 
-                  <div className="w-full lg:w-1/2">
-                    <div className="form-control">
-                      <label className="label">
-                        <span className="label-text font-medium text-base-content">Wind Speed</span>
-                      </label>
-                      <input
-                        type="number"
-                        value={inputs.windSpeed}
-                        onChange={(e) => setInputs({ ...inputs, windSpeed: Number(e.target.value) })}
-                        placeholder="Enter wind speed"
-                        className="input input-bordered w-full"
-                        min="0"
-                        max="50"
-                        step="1"
-                      />
-                      <div className="mt-2 text-sm text-base-content/50">
-                        Wind speed in km/h
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Slope Obstacles */}
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-medium text-base-content">Slope Obstacles</span>
-                  </label>
-                  <select
-                    value={inputs.slopeObstacles}
-                    onChange={(e) => setInputs({ ...inputs, slopeObstacles: e.target.value })}
-                    className="select select-bordered w-full"
-                  >
-                    <option value="none">None</option>
-                    <option value="few">Few Obstacles</option>
-                    <option value="many">Many Obstacles</option>
-                  </select>
-                  <div className="mt-2 text-sm text-base-content/50">
-                    Presence of obstacles on the slope
-                  </div>
-                </div>
+            <div className="form-control">
+              <label className="label"><span className="label-text font-medium">Snow Condition (Friction)</span></label>
+              <div className="flex gap-2">
+                <select value={frictionPreset} onChange={(e) => setFrictionPreset(e.target.value as FrictionPreset)} className="select select-bordered flex-1">
+                  <option value="icy">Icy (μ ≈ 0.1)</option>
+                  <option value="packed">Packed Snow (μ ≈ 0.2)</option>
+                  <option value="powder">Powder Snow (μ ≈ 0.4)</option>
+                  <option value="custom">Custom</option>
+                </select>
+                {frictionPreset === 'custom' && (
+                    <input type="number" step="0.01" value={customFriction} onChange={(e) => setCustomFriction(Number(e.target.value))} className="input input-bordered w-24" />
+                )}
               </div>
-            )}
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex justify-end pt-4">
+                <button onClick={clearAll} className="btn btn-outline btn-sm gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+                    Clear All
+                </button>
+            </div>
+
+            {/* About Section */}
+            <div className="form-control">
+              <div className="mb-2 mt-[-0.5rem]">
+                <button onClick={() => setShowAbout(!showAbout)} className="btn btn-ghost btn-sm justify-start pl-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 transition-transform" style={{ transform: showAbout ? 'rotate(0deg)' : 'rotate(-90deg)' }} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
+                    About this tool
+                </button>
+              </div>
+                {showAbout && (
+                    <div className="text-sm text-base-content/70 p-2 space-y-2">
+                        <p>This calculator applies the principles of an inclined plane with friction to a classic winter activity. The motion of the sled is a battle between two main forces. [1, 2]</p>
+                        <ul className="list-disc list-inside">
+                            <li><strong>Driving Force:</strong> A component of gravity pulls the sled down the slope (mg sinθ). This force increases with the steepness of the hill. [3]</li>
+                            <li><strong>Resisting Force:</strong> Kinetic friction opposes the motion (μ mg cosθ). This force depends on the snow conditions (the coefficient of friction, μ) and the angle. [4, 5]</li>
+                            <li><strong>Net Force & Acceleration:</strong> The sled accelerates if the driving force is greater than the friction. The net force (F<sub>net</sub> = F<sub>driving</sub> - F<sub>friction</sub>) determines the acceleration (a = F<sub>net</sub> / m). [6]</li>
+                        </ul>
+                    </div>
+                )}
+            </div>
           </div>
         </div>
 
-        {/* Results Section - Right Side */}
-        <div className="space-y-3">
+        {/* Right Side: Results & Charts */}
+        <div className="flex-1 flex flex-col gap-4">
+          {/* Calculate Button */}
+          <div className="card bg-base-100">
+            <div className="card-body">
+              <button onClick={calculateSledRide} className="btn btn-primary w-full btn-lg">
+                 Calculate Ride!
+              </button>
+              {!isCalculated && <p className="text-sm text-base-content/60 text-center mt-2">Enter parameters and click Calculate</p>}
+            </div>
+          </div>
+
           {/* Results Summary */}
-          {result && (
+          {isCalculated && (
             <div className="card bg-base-100 shadow-xs">
               <div className="card-body">
-                <h3 className="card-title text-base">Sled Ride Analysis</h3>
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-base-content/70">Final Speed:</span>
-                    <span className="font-bold text-lg text-primary">{result.finalSpeed.toFixed(1)} m/s</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-base-content/70">Ride Time:</span>
-                    <span className="font-semibold">{result.rideTime.toFixed(1)}s</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-base-content/70">Distance:</span>
-                    <span className="font-semibold">{result.distance.toFixed(0)} m</span>
-                  </div>
+                <h3 className="card-title text-base">Ride Analysis</h3>
+                {results.acceleration === 0 && (
+                    <div role="alert" className="alert alert-warning text-sm p-2">
+                        <span>Friction is too high! The sled won't start moving.</span>
+                    </div>
+                )}
+                <div className="space-y-3 mt-2">
                   <div className="flex justify-between items-center">
                     <span className="text-base-content/70">Acceleration:</span>
-                    <span className="font-semibold">{result.acceleration.toFixed(2)} m/s²</span>
-                  </div>
-                  <div className="divider"></div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-base-content/70">Safety Status:</span>
-                    <span className={`font-semibold ${result.isSafe ? 'text-success' : 'text-error'}`}>
-                      {result.isSafe ? 'SAFE' : 'UNSAFE'}
-                    </span>
+                    <span className="font-semibold text-lg">{results.acceleration.toFixed(3)} m/s²</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-base-content/70">Safety Factor:</span>
-                    <span className="font-semibold text-warning">{(result.safetyFactor * 100).toFixed(0)}%</span>
+                    <span className="text-base-content/70">Final Velocity:</span>
+                    <span className="font-semibold text-lg">{results.finalVelocity.toFixed(2)} m/s</span>
                   </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-base-content/70">Max Safe Angle:</span>
-                    <span className="font-semibold">{result.maxSafeAngle.toFixed(1)}°</span>
+                   <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Ride Time:</span>
+                    <span className="font-semibold text-lg">{isFinite(results.rideTime) ? `${results.rideTime.toFixed(2)} s` : "Infinite"}</span>
                   </div>
                 </div>
               </div>
@@ -467,130 +244,40 @@ export default function SledRideCalculator() {
           )}
 
           {/* Charts Section */}
-          {result && rideData.length > 0 && (
+          {isCalculated && (
             <div className="card bg-base-100 shadow-xs">
               <div className="card-body">
-                <div className="flex justify-between items-center mb-4">
-                  <h3 className="card-title text-base">Ride Analysis</h3>
-                  <div className="flex gap-1">
-                    <button
-                      onClick={() => setActiveChart('speed')}
-                      className={`btn btn-xs ${activeChart === 'speed' ? 'btn-primary' : 'btn-ghost'}`}
-                    >
-                      Speed
-                    </button>
-                    <button
-                      onClick={() => setActiveChart('distance')}
-                      className={`btn btn-xs ${activeChart === 'distance' ? 'btn-primary' : 'btn-ghost'}`}
-                    >
-                      Distance
-                    </button>
-                    <button
-                      onClick={() => setActiveChart('acceleration')}
-                      className={`btn btn-xs ${activeChart === 'acceleration' ? 'btn-primary' : 'btn-ghost'}`}
-                    >
-                      Acceleration
-                    </button>
+                 <div className="tabs tabs-boxed">
+                    <a className={`tab ${activeChart === 'forces' ? 'tab-active' : ''}`} onClick={() => setActiveChart('forces')}>Force Breakdown</a> 
+                    <a className={`tab ${activeChart === 'velocity' ? 'tab-active' : ''}`} onClick={() => setActiveChart('velocity')}>Velocity vs. Time</a>
                   </div>
-                </div>
                 
-                <div className="h-64">
-                  {activeChart === 'speed' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <LineChart
-                        data={rideData}
-                        margin={{
-                          top: 10,
-                          right: 30,
-                          left: 0,
-                          bottom: 0,
-                        }}
-                      >
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="time" />
-                        <YAxis 
-                          tickFormatter={(value) => `${value.toFixed(1)} m/s`}
-                        />
-                        <Tooltip content={<CustomTooltip />} />
-                        <Line type="monotone" dataKey="speed" stroke="#0088FE" strokeWidth={2} dot={false} />
-                        <Legend />
-                      </LineChart>
-                    </ResponsiveContainer>
-                  )}
-                  
-                  {activeChart === 'distance' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <AreaChart
-                        data={rideData}
-                        margin={{
-                          top: 10,
-                          right: 30,
-                          left: 0,
-                          bottom: 0,
-                        }}
-                      >
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="time" />
-                        <YAxis 
-                          tickFormatter={(value) => `${value.toFixed(0)} m`}
-                        />
-                        <Tooltip content={<CustomTooltip />} />
-                        <Area type="monotone" dataKey="distance" stroke="#FF8042" fill="#FF8042" />
-                        <Legend />
-                      </AreaChart>
-                    </ResponsiveContainer>
-                  )}
-                  
-                  {activeChart === 'acceleration' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart
-                        data={rideData.filter((_, index) => index % 5 === 0)}
-                        margin={{
-                          top: 10,
-                          right: 30,
-                          left: 0,
-                          bottom: 0,
-                        }}
-                      >
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="time" />
-                        <YAxis 
-                          tickFormatter={(value) => `${value.toFixed(1)} m/s²`}
-                        />
-                        <Tooltip content={<CustomTooltip />} />
-                        <Bar dataKey="acceleration" fill="#8884d8" />
-                        <Legend />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  )}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Safety Warning */}
-          {result && !result.isSafe && (
-            <div className="alert alert-warning">
-              <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
-              </svg>
-              <div>
-                <h3 className="font-bold">Safety Warning!</h3>
-                <div className="text-xs">This slope may be unsafe for sledding. Consider finding a gentler slope or using safety equipment.</div>
-              </div>
-            </div>
-          )}
-
-          {/* Instructions */}
-          {!result && (
-            <div className="card bg-base-100">
-              <div className="card-body">
-                <h3 className="card-title text-base">Instructions</h3>
-                <div className="space-y-2 text-sm text-base-content/70">
-                  <p>• Enter slope angle and length to assess sledding safety</p>
-                  <p>• Adjust rider weight, sled weight, and slope conditions</p>
-                  <p>• Use advanced options for environmental factors</p>
-                  <p>• Results show speed, time, and safety assessment</p>
+                <div className="h-72 mt-4">
+                    {activeChart === 'forces' ? (
+                        <ResponsiveContainer width="100%" height="100%">
+                            <BarChart data={chartData.forces} margin={{ top: 5, right: 20, left: 10, bottom: 5 }}>
+                               <CartesianGrid strokeDasharray="3 3" />
+                               <XAxis dataKey="name" />
+                               <YAxis unit=" N" label={{ value: 'Force (N)', angle: -90, position: 'insideLeft' }}/>
+                               <Tooltip formatter={(value: number) => [`${value.toFixed(2)} N`]}/>
+                               <Bar dataKey="value" name="Force">
+                                   {chartData.forces.map((entry, index) => (
+                                       <Cell key={`cell-${index}`} fill={index === 0 ? '#82ca9d' : '#ff7300'} />
+                                   ))}
+                               </Bar>
+                            </BarChart>
+                        </ResponsiveContainer>
+                    ) : (
+                        <ResponsiveContainer width="100%" height="100%">
+                            <AreaChart data={chartData.velocity} margin={{ top: 5, right: 30, left: 10, bottom: 20 }}>
+                                <CartesianGrid strokeDasharray="3 3" />
+                                <XAxis type="number" dataKey="time" name="Time" domain={['dataMin', 'dataMax']} label={{ value: "Time (s)", position: 'insideBottom', offset: -10 }}/>
+                                <YAxis name="Velocity" unit=" m/s" label={{ value: "Velocity (m/s)", angle: -90, position: 'insideLeft' }}/>
+                                <Tooltip formatter={(value: number) => [`${value.toFixed(2)} m/s`]} />
+                                <Area type="monotone" dataKey="velocity" name="Velocity" stroke="#8884d8" fill="#8884d8" fillOpacity={0.3}/>
+                            </AreaChart>
+                        </ResponsiveContainer>
+                   )}
                 </div>
               </div>
             </div>

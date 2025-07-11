@@ -1,452 +1,185 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import {
-  LineChart,
-  Line,
-  BarChart,
-  Bar,
+  AreaChart,
+  Area,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
   Legend,
   ResponsiveContainer,
-  AreaChart,
-  Area
+  ReferenceLine,
 } from 'recharts';
 
-interface TerminalVelocityResult {
-  terminalVelocity: number;
-  timeToReach: number;
-  distanceFallen: number;
-  dragForce: number;
-  weightForce: number;
-  reynoldsNumber: number;
-}
+// --- Constants ---
+const G_ACCELERATION = 9.807; // m/s²
 
-interface FallData {
-  time: number;
-  velocity: number;
-  distance: number;
-  acceleration: number;
-}
-
+// --- Main Component ---
 export default function TerminalVelocityCalculator() {
-  const [inputs, setInputs] = useState({
-    mass: 70, // kg
-    crossSectionalArea: 0.5, // m²
-    dragCoefficient: 0.47, // sphere
-    airDensity: 1.225, // kg/m³
-    gravity: 9.81, // m/s²
-    initialHeight: 1000, // m
-    objectShape: 'sphere', // sphere, cylinder, flat-plate, streamlined
-    altitude: 0, // meters above sea level
-    temperature: 15, // °C
-    humidity: 50 // %
+  // --- State Management ---
+  // Inputs
+  const [mass, setMass] = useState<number>(80); // kg
+  const [dragCoefficient, setDragCoefficient] = useState<number>(1.0); // Dimensionless
+  const [area, setArea] = useState<number>(0.7); // m² (cross-sectional area)
+  const [fluidDensity, setFluidDensity] = useState<number>(1.225); // kg/m³ (air at sea level)
+
+  // Outputs
+  const [results, setResults] = useState({
+    terminalVelocity: 0,
+    weightForce: 0,
   });
 
-  const [result, setResult] = useState<TerminalVelocityResult | null>(null);
-  const [fallData, setFallData] = useState<FallData[]>([]);
-  const [showAdvanced, setShowAdvanced] = useState(false);
-  const [activeChart, setActiveChart] = useState<'velocity' | 'distance' | 'acceleration'>('velocity');
+  // UI State
+  const [isCalculated, setIsCalculated] = useState(false);
+  const [showAbout, setShowAbout] = useState(true);
 
-  // Drag coefficients for different shapes
-  const dragCoefficients = {
-    'sphere': 0.47,
-    'cylinder': 1.0,
-    'flat-plate': 1.28,
-    'streamlined': 0.04
-  };
-
-  // Calculate terminal velocity
+  // --- Calculation Logic ---
   const calculateTerminalVelocity = () => {
-    const { 
-      mass, crossSectionalArea, dragCoefficient, airDensity, gravity,
-      initialHeight, objectShape, altitude, temperature, humidity 
-    } = inputs;
+    // Validate inputs
+    if (mass <= 0 || dragCoefficient < 0 || area <= 0 || fluidDensity <= 0) {
+      setIsCalculated(false);
+      return;
+    }
 
-    // Update drag coefficient based on shape
-    const actualDragCoefficient = dragCoefficients[objectShape as keyof typeof dragCoefficients];
-
-    // Adjust air density for altitude and temperature
-    const adjustedAirDensity = airDensity * Math.exp(-altitude / 8000) * 
-                              (1 - (temperature - 15) * 0.003);
-
-    // Terminal velocity formula: v = sqrt((2mg)/(ρACd))
-    const terminalVelocity = Math.sqrt((2 * mass * gravity) / 
-                                      (adjustedAirDensity * crossSectionalArea * actualDragCoefficient));
-
-    // Time to reach terminal velocity (approximate)
-    const timeToReach = terminalVelocity / gravity;
-
-    // Distance fallen to reach terminal velocity
-    const distanceFallen = 0.5 * gravity * timeToReach * timeToReach;
-
-    // Forces at terminal velocity
-    const weightForce = mass * gravity;
-    const dragForce = 0.5 * adjustedAirDensity * terminalVelocity * terminalVelocity * 
-                     crossSectionalArea * actualDragCoefficient;
-
-    // Reynolds number
-    const reynoldsNumber = (adjustedAirDensity * terminalVelocity * 
-                           Math.sqrt(crossSectionalArea / Math.PI)) / 1.8e-5;
-
-    setResult({
-      terminalVelocity,
-      timeToReach,
-      distanceFallen,
-      dragForce,
-      weightForce,
-      reynoldsNumber
-    });
-
-    // Generate fall data for charts
-    generateFallData(terminalVelocity, timeToReach, initialHeight, gravity);
-  };
-
-  // Generate fall data for charts
-  const generateFallData = (terminalVelocity: number, timeToReach: number, initialHeight: number, gravity: number) => {
-    const data: FallData[] = [];
-    const timeSteps = 100;
-    const maxTime = Math.min(timeToReach * 3, Math.sqrt(2 * initialHeight / gravity));
+    // 1. Calculate the downward force of gravity (weight)
+    const weight = mass * G_ACCELERATION;
     
-    for (let i = 0; i <= timeSteps; i++) {
-      const time = (maxTime * i) / timeSteps;
-      
-      // Velocity with air resistance (simplified model)
-      let velocity;
-      if (time < timeToReach) {
-        velocity = gravity * time;
-      } else {
-        velocity = terminalVelocity * (1 - Math.exp(-gravity * (time - timeToReach) / terminalVelocity));
-      }
-      
-      // Distance fallen
-      let distance;
-      if (time < timeToReach) {
-        distance = 0.5 * gravity * time * time;
-      } else {
-        distance = 0.5 * gravity * timeToReach * timeToReach + 
-                  terminalVelocity * (time - timeToReach) * 
-                  (1 - Math.exp(-gravity * (time - timeToReach) / terminalVelocity));
-      }
-      
-      // Acceleration (decreasing due to air resistance)
-      const acceleration = gravity * Math.exp(-gravity * time / terminalVelocity);
-      
-      data.push({
-        time,
-        velocity: Math.min(velocity, terminalVelocity),
-        distance,
-        acceleration
-      });
-    }
+    // 2. Calculate the terminal velocity
+    // v_t = sqrt((2 * mg) / (ρ * C * A))
+    const termVel = Math.sqrt((2 * weight) / (fluidDensity * dragCoefficient * area));
 
-    setFallData(data);
-  };
-
-  // Clear all
-  const clearAll = () => {
-    setInputs({
-      mass: 70,
-      crossSectionalArea: 0.5,
-      dragCoefficient: 0.47,
-      airDensity: 1.225,
-      gravity: 9.81,
-      initialHeight: 1000,
-      objectShape: 'sphere',
-      altitude: 0,
-      temperature: 15,
-      humidity: 50
+    setResults({
+      terminalVelocity: termVel,
+      weightForce: weight,
     });
-    setResult(null);
-    setFallData([]);
+    setIsCalculated(true);
   };
 
-  // Auto-calculate when inputs change
-  useEffect(() => {
-    if (inputs.mass > 0 && inputs.crossSectionalArea > 0) {
-      calculateTerminalVelocity();
-    }
-  }, [inputs]);
+  // --- Data for Chart (Memoized) ---
+  const chartData = useMemo(() => {
+    if (!isCalculated || results.terminalVelocity <= 0) return [];
+    
+    const data = [];
+    const points = 100;
+    const maxVelocity = results.terminalVelocity * 1.25;
+    const interval = maxVelocity / points;
 
-  // Custom tooltip for charts
-  const CustomTooltip = ({ active, payload, label }: any) => {
-    if (active && payload && payload.length) {
-      return (
-        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
-          <p className="font-semibold">Time: {label.toFixed(2)}s</p>
-          {payload.map((entry: any, index: number) => (
-            <p key={index} className="text-sm" style={{ color: entry.color }}>
-              {entry.name}: {entry.value.toFixed(2)} {entry.dataKey === 'velocity' ? 'm/s' : entry.dataKey === 'distance' ? 'm' : 'm/s²'}
-            </p>
-          ))}
-        </div>
-      );
+    for (let i = 0; i <= points; i++) {
+        const v = i * interval;
+        // Drag Force: F_drag = 0.5 * ρ * v² * C * A
+        const dragForce = 0.5 * fluidDensity * Math.pow(v, 2) * dragCoefficient * area;
+        data.push({ 
+            velocity: parseFloat(v.toFixed(2)), 
+            dragForce: parseFloat(dragForce.toFixed(2)) 
+        });
     }
-    return null;
+    return data;
+  }, [isCalculated, results, dragCoefficient, area, fluidDensity]);
+
+  // --- UI Helper Functions ---
+  const clearAll = () => {
+    setMass(80);
+    setDragCoefficient(1.0);
+    setArea(0.7);
+    setFluidDensity(1.225);
+    setResults({ terminalVelocity: 0, weightForce: 0 });
+    setIsCalculated(false);
   };
 
   return (
-    <div className="space-y-3">
-      {/* Main Calculator Section */}
-      <div className="flex flex-col lg:flex-row gap-2">
-        {/* Input Section - Left Side */}
-        <div className="card bg-base-100 h-fit">
+    <div className="space-y-4">
+      {/* Main Grid Layout */}
+      <div className="flex flex-col lg:flex-row gap-4">
+
+        {/* Left Side: Input & About */}
+        <div className="card bg-base-100 h-fit w-full lg:w-2/5">
           <div className="card-body space-y-4">
-            {/* Mass and Cross-sectional Area - Side by side on larger screens */}
-            <div className="flex flex-col lg:flex-row gap-4">
-              {/* Mass */}
-              <div className="w-full lg:w-1/2">
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-medium text-base-content">Object Mass</span>
-                    <span className="label-text-alt text-base-content/60">Required</span>
-                  </label>
-                  <input
-                    type="number"
-                    value={inputs.mass}
-                    onChange={(e) => setInputs({ ...inputs, mass: Number(e.target.value) })}
-                    placeholder="Enter mass"
-                    className="input input-bordered w-full"
-                    min="0.1"
-                    max="1000"
-                    step="0.1"
-                  />
-                  <div className="mt-2 text-sm text-base-content/50">
-                    Mass of the falling object in kg
-                  </div>
-                </div>
-              </div>
-
-              {/* Cross-sectional Area */}
-              <div className="w-full lg:w-1/2">
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-medium text-base-content">Cross-sectional Area</span>
-                    <span className="label-text-alt text-base-content/60">Required</span>
-                  </label>
-                  <input
-                    type="number"
-                    value={inputs.crossSectionalArea}
-                    onChange={(e) => setInputs({ ...inputs, crossSectionalArea: Number(e.target.value) })}
-                    placeholder="Enter area"
-                    className="input input-bordered w-full"
-                    min="0.01"
-                    max="10"
-                    step="0.01"
-                  />
-                  <div className="mt-2 text-sm text-base-content/50">
-                    Frontal area in square meters
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Object Shape and Initial Height */}
-            <div className="flex flex-col lg:flex-row gap-4">
-              <div className="w-full lg:w-1/2">
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-medium text-base-content">Object Shape</span>
-                  </label>
-                  <select
-                    value={inputs.objectShape}
-                    onChange={(e) => setInputs({ ...inputs, objectShape: e.target.value })}
-                    className="select select-bordered w-full"
-                  >
-                    <option value="sphere">Sphere</option>
-                    <option value="cylinder">Cylinder</option>
-                    <option value="flat-plate">Flat Plate</option>
-                    <option value="streamlined">Streamlined</option>
-                  </select>
-                  <div className="mt-2 text-sm text-base-content/50">
-                    Shape affects drag coefficient
-                  </div>
-                </div>
-              </div>
-
-              <div className="w-full lg:w-1/2">
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-medium text-base-content">Initial Height</span>
-                  </label>
-                  <input
-                    type="number"
-                    value={inputs.initialHeight}
-                    onChange={(e) => setInputs({ ...inputs, initialHeight: Number(e.target.value) })}
-                    placeholder="Enter height"
-                    className="input input-bordered w-full"
-                    min="10"
-                    max="10000"
-                    step="10"
-                  />
-                  <div className="mt-2 text-sm text-base-content/50">
-                    Starting height in meters
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Action buttons */}
-            <div className="flex justify-end gap-2">
-              <button
-                onClick={clearAll}
-                className="btn btn-outline btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                </svg>
-                <span className="hidden sm:inline">Clear</span>
-              </button>
-            </div>
-
-            {/* Advanced Options */}
+            <h2 className="card-title">Object & Fluid Parameters</h2>
+            
             <div className="form-control">
-              <button
-                onClick={() => setShowAdvanced(!showAdvanced)}
-                className="btn btn-ghost btn-sm justify-start"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-                Advanced Options
-              </button>
+              <label className="label"><span className="label-text font-medium">Mass of Object (m)</span></label>
+              <div className="join w-full"><input type="number" value={mass} onChange={(e) => setMass(Number(e.target.value))} className="input input-bordered join-item w-full" /><span className="join-item btn btn-ghost mr-2">kg</span></div>
+            </div>
+            
+            <div className="form-control">
+              <label className="label"><span className="label-text font-medium">Drag Coefficient (C)</span></label>
+              <div className="join w-full"><input type="number" value={dragCoefficient} onChange={(e) => setDragCoefficient(Number(e.target.value))} className="input input-bordered join-item w-full" /><span className="join-item btn btn-ghost mr-2"></span></div>
+              <label className="label"><span className="label-text-alt">Dimensionless. ~0.5 for a sphere, ~1.0-1.3 for skydiver.</span></label>
+            </div>
+            
+            <div className="form-control">
+              <label className="label"><span className="label-text font-medium">Cross-Sectional Area (A)</span></label>
+              <div className="join w-full"><input type="number" value={area} onChange={(e) => setArea(Number(e.target.value))} className="input input-bordered join-item w-full" /><span className="join-item btn btn-ghost mr-2">m²</span></div>
             </div>
 
-            {showAdvanced && (
-              <div className="space-y-4 p-4 bg-base-200/50 rounded-lg">
-                {/* Altitude and Temperature */}
-                <div className="flex flex-col lg:flex-row gap-4">
-                  <div className="w-full lg:w-1/2">
-                    <div className="form-control">
-                      <label className="label">
-                        <span className="label-text font-medium text-base-content">Altitude</span>
-                      </label>
-                      <input
-                        type="number"
-                        value={inputs.altitude}
-                        onChange={(e) => setInputs({ ...inputs, altitude: Number(e.target.value) })}
-                        placeholder="Enter altitude"
-                        className="input input-bordered w-full"
-                        min="0"
-                        max="10000"
-                        step="100"
-                      />
-                      <div className="mt-2 text-sm text-base-content/50">
-                        Altitude above sea level in meters
-                      </div>
-                    </div>
-                  </div>
+            <div className="form-control">
+              <label className="label"><span className="label-text font-medium">Density of Fluid (ρ)</span></label>
+              <div className="join w-full"><input type="number" value={fluidDensity} onChange={(e) => setFluidDensity(Number(e.target.value))} className="input input-bordered join-item w-full" /><span className="join-item btn btn-ghost mr-2">kg/m³</span></div>
+               <label className="label"><span className="label-text-alt">Density of air at sea level is ~1.225 kg/m³.</span></label>
+            </div>
 
-                  <div className="w-full lg:w-1/2">
-                    <div className="form-control">
-                      <label className="label">
-                        <span className="label-text font-medium text-base-content">Temperature</span>
-                      </label>
-                      <input
-                        type="number"
-                        value={inputs.temperature}
-                        onChange={(e) => setInputs({ ...inputs, temperature: Number(e.target.value) })}
-                        placeholder="Enter temperature"
-                        className="input input-bordered w-full"
-                        min="-50"
-                        max="50"
-                        step="1"
-                      />
-                      <div className="mt-2 text-sm text-base-content/50">
-                        Air temperature in °C
-                      </div>
-                    </div>
-                  </div>
-                </div>
+            {/* Action Buttons */}
+            <div className="flex justify-end pt-4">
+                <button onClick={clearAll} className="btn btn-outline btn-sm gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+                    Clear All
+                </button>
+            </div>
 
-                {/* Humidity and Gravity */}
-                <div className="flex flex-col lg:flex-row gap-4">
-                  <div className="w-full lg:w-1/2">
-                    <div className="form-control">
-                      <label className="label">
-                        <span className="label-text font-medium text-base-content">Humidity</span>
-                      </label>
-                      <input
-                        type="number"
-                        value={inputs.humidity}
-                        onChange={(e) => setInputs({ ...inputs, humidity: Number(e.target.value) })}
-                        placeholder="Enter humidity"
-                        className="input input-bordered w-full"
-                        min="0"
-                        max="100"
-                        step="1"
-                      />
-                      <div className="mt-2 text-sm text-base-content/50">
-                        Relative humidity in %
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="w-full lg:w-1/2">
-                    <div className="form-control">
-                      <label className="label">
-                        <span className="label-text font-medium text-base-content">Gravity</span>
-                      </label>
-                      <input
-                        type="number"
-                        value={inputs.gravity}
-                        onChange={(e) => setInputs({ ...inputs, gravity: Number(e.target.value) })}
-                        placeholder="Enter gravity"
-                        className="input input-bordered w-full"
-                        min="1"
-                        max="20"
-                        step="0.01"
-                      />
-                      <div className="mt-2 text-sm text-base-content/50">
-                        Gravitational acceleration in m/s²
-                      </div>
-                    </div>
-                  </div>
-                </div>
+            {/* About Section */}
+            <div className="form-control">
+              <div className="mb-2 mt-[-0.5rem]">
+                <button onClick={() => setShowAbout(!showAbout)} className="btn btn-ghost btn-sm justify-start pl-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 transition-transform" style={{ transform: showAbout ? 'rotate(0deg)' : 'rotate(-90deg)' }} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
+                    About this tool
+                </button>
               </div>
-            )}
+                {showAbout && (
+                    <div className="text-sm text-base-content/70 p-2 space-y-2">
+                        <p>Terminal velocity is the constant speed that a freely falling object eventually reaches when the resistance of the medium (like air) through which it is moving equals the force of gravity. [1, 2]</p>
+                        <ul className="list-disc list-inside">
+                            <li><strong>Balance of Forces:</strong> As an object falls, its velocity increases, and so does the force of air resistance (drag). Terminal velocity is achieved when the drag force becomes equal in magnitude to the object's weight (the force of gravity). [3, 4]</li>
+                            <li><strong>Zero Acceleration:</strong> At this point, the net force on the object is zero, so it stops accelerating and continues to fall at a constant velocity. [1, 5]</li>
+                        </ul>
+                         <p className="font-mono text-xs bg-base-200 p-2 rounded-md">v<sub>t</sub> = √((2mg)/(ρCA))</p>
+                    </div>
+                )}
+            </div>
           </div>
         </div>
 
-        {/* Results Section - Right Side */}
-        <div className="space-y-3">
+        {/* Right Side: Results & Charts */}
+        <div className="flex-1 flex flex-col gap-4">
+          {/* Calculate Button */}
+          <div className="card bg-base-100">
+            <div className="card-body">
+              <button onClick={calculateTerminalVelocity} className="btn btn-primary w-full btn-lg">
+                 Calculate
+              </button>
+              {!isCalculated && <p className="text-sm text-base-content/60 text-center mt-2">Enter parameters and click Calculate</p>}
+            </div>
+          </div>
+
           {/* Results Summary */}
-          {result && (
+          {isCalculated && (
             <div className="card bg-base-100 shadow-xs">
               <div className="card-body">
-                <h3 className="card-title text-base">Terminal Velocity Results</h3>
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
+                <h3 className="card-title text-base">Calculation Results</h3>
+                <div className="space-y-3 mt-2">
+                  <div className="flex justify-between items-center text-lg">
                     <span className="text-base-content/70">Terminal Velocity:</span>
-                    <span className="font-bold text-lg text-primary">{result.terminalVelocity.toFixed(1)} m/s</span>
+                    <span className="font-bold text-primary">{results.terminalVelocity.toFixed(2)} m/s</span>
                   </div>
+                   <div className="divider my-0"></div>
                   <div className="flex justify-between items-center">
-                    <span className="text-base-content/70">Time to Reach:</span>
-                    <span className="font-semibold">{result.timeToReach.toFixed(1)}s</span>
+                    <span className="text-base-content/70">Object's Weight:</span>
+                    <span className="font-semibold">{results.weightForce.toFixed(2)} N</span>
                   </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-base-content/70">Distance Fallen:</span>
-                    <span className="font-semibold">{result.distanceFallen.toFixed(1)} m</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-base-content/70">Drag Force:</span>
-                    <span className="font-semibold">{result.dragForce.toFixed(1)} N</span>
-                  </div>
-                  <div className="divider"></div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-base-content/70">Weight Force:</span>
-                    <span className="font-semibold text-warning">{result.weightForce.toFixed(1)} N</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-base-content/70">Reynolds Number:</span>
-                    <span className="font-semibold">{result.reynoldsNumber.toExponential(2)}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-base-content/70">Speed (km/h):</span>
-                    <span className="font-semibold">{(result.terminalVelocity * 3.6).toFixed(1)} km/h</span>
+                  <div className="flex justify-between items-center text-sm">
+                    <span className="text-base-content/70">Drag Force at Terminal Velocity:</span>
+                    <span className="font-mono">{results.weightForce.toFixed(2)} N</span>
                   </div>
                 </div>
               </div>
@@ -454,117 +187,41 @@ export default function TerminalVelocityCalculator() {
           )}
 
           {/* Charts Section */}
-          {result && fallData.length > 0 && (
+          {isCalculated && (
             <div className="card bg-base-100 shadow-xs">
               <div className="card-body">
-                <div className="flex justify-between items-center mb-4">
-                  <h3 className="card-title text-base">Fall Analysis</h3>
-                  <div className="flex gap-1">
-                    <button
-                      onClick={() => setActiveChart('velocity')}
-                      className={`btn btn-xs ${activeChart === 'velocity' ? 'btn-primary' : 'btn-ghost'}`}
-                    >
-                      Velocity
-                    </button>
-                    <button
-                      onClick={() => setActiveChart('distance')}
-                      className={`btn btn-xs ${activeChart === 'distance' ? 'btn-primary' : 'btn-ghost'}`}
-                    >
-                      Distance
-                    </button>
-                    <button
-                      onClick={() => setActiveChart('acceleration')}
-                      className={`btn btn-xs ${activeChart === 'acceleration' ? 'btn-primary' : 'btn-ghost'}`}
-                    >
-                      Acceleration
-                    </button>
-                  </div>
-                </div>
-                
-                <div className="h-64">
-                  {activeChart === 'velocity' && (
+                 <h3 className="card-title text-base mb-2">Drag Force vs. Velocity</h3>
+                <div className="h-72 mt-4">
                     <ResponsiveContainer width="100%" height="100%">
-                      <LineChart
-                        data={fallData}
-                        margin={{
-                          top: 10,
-                          right: 30,
-                          left: 0,
-                          bottom: 0,
-                        }}
-                      >
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="time" />
-                        <YAxis 
-                          tickFormatter={(value) => `${value.toFixed(1)} m/s`}
-                        />
-                        <Tooltip content={<CustomTooltip />} />
-                        <Line type="monotone" dataKey="velocity" stroke="#0088FE" strokeWidth={2} dot={false} />
-                        <Legend />
-                      </LineChart>
+                         <AreaChart data={chartData} margin={{ top: 5, right: 30, left: 10, bottom: 20 }}>
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis 
+                                type="number"
+                                dataKey="velocity"
+                                name="Velocity"
+                                unit=" m/s"
+                                domain={['dataMin', 'dataMax']}
+                                label={{ value: "Velocity (m/s)", position: 'insideBottom', offset: -10 }}
+                            />
+                            <YAxis 
+                                name="Force"
+                                unit=" N"
+                                domain={['auto', `dataMax + ${results.weightForce * 0.1}`]}
+                                label={{ value: "Force (N)", angle: -90, position: 'insideLeft' }}
+                            />
+                            <Tooltip formatter={(value: number) => [`${value.toFixed(2)} N`]} />
+                            <Legend verticalAlign="top"/>
+                            <ReferenceLine y={results.weightForce} label={{value: 'Weight', position: 'insideTopLeft'}} stroke="#82ca9d" strokeDasharray="4 4" />
+                            <Area 
+                                type="monotone" 
+                                dataKey="dragForce"
+                                name="Drag Force"
+                                stroke="#8884d8"
+                                fill="#8884d8"
+                                fillOpacity={0.3}
+                            />
+                        </AreaChart>
                     </ResponsiveContainer>
-                  )}
-                  
-                  {activeChart === 'distance' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <AreaChart
-                        data={fallData}
-                        margin={{
-                          top: 10,
-                          right: 30,
-                          left: 0,
-                          bottom: 0,
-                        }}
-                      >
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="time" />
-                        <YAxis 
-                          tickFormatter={(value) => `${value.toFixed(0)} m`}
-                        />
-                        <Tooltip content={<CustomTooltip />} />
-                        <Area type="monotone" dataKey="distance" stroke="#FF8042" fill="#FF8042" />
-                        <Legend />
-                      </AreaChart>
-                    </ResponsiveContainer>
-                  )}
-                  
-                  {activeChart === 'acceleration' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart
-                        data={fallData.filter((_, index) => index % 10 === 0)}
-                        margin={{
-                          top: 10,
-                          right: 30,
-                          left: 0,
-                          bottom: 0,
-                        }}
-                      >
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="time" />
-                        <YAxis 
-                          tickFormatter={(value) => `${value.toFixed(1)} m/s²`}
-                        />
-                        <Tooltip content={<CustomTooltip />} />
-                        <Bar dataKey="acceleration" fill="#8884d8" />
-                        <Legend />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  )}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Instructions */}
-          {!result && (
-            <div className="card bg-base-100">
-              <div className="card-body">
-                <h3 className="card-title text-base">Instructions</h3>
-                <div className="space-y-2 text-sm text-base-content/70">
-                  <p>• Enter object mass and cross-sectional area</p>
-                  <p>• Select object shape for appropriate drag coefficient</p>
-                  <p>• Use advanced options for environmental factors</p>
-                  <p>• Results show terminal velocity and fall characteristics</p>
                 </div>
               </div>
             </div>
