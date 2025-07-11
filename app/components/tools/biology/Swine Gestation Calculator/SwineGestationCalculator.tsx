@@ -21,7 +21,12 @@ import {
 export default function SheepGestationCalculator() {
   // --- State Management ---
   const [matingDate, setMatingDate] = useState(new Date().toISOString().split('T')[0]);
-  const [results, setResults] = useState({
+  const [results, setResults] = useState<{
+    estimatedLambingDate: string | null;
+    lambingDateRange: string[];
+    pregnancyTimeline: Array<{ name: string; day: number; event: string }>;
+    currentDay: number;
+  }>({
     estimatedLambingDate: null,
     lambingDateRange: [],
     pregnancyTimeline: [],
@@ -90,7 +95,12 @@ export default function SheepGestationCalculator() {
   // --- UI Helper Functions ---
   const clearAll = () => {
     setMatingDate(new Date().toISOString().split('T')[0]);
-    setResults({ estimatedLambingDate: null, lambingDateRange: [], pregnancyTimeline: [], currentDay: 0 });
+    setResults({
+      estimatedLambingDate: null,
+      lambingDateRange: [],
+      pregnancyTimeline: [],
+      currentDay: 0,
+    });
     setError('');
     setIsCalculated(false);
   };
