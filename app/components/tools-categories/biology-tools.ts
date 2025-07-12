@@ -630,7 +630,7 @@ export const biologyTools: Tool[] = [
     category: "biology",
     subcategory: "other-animals",
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-12")
   },
   {
     id: "rabbit-cage-size-calculator",
