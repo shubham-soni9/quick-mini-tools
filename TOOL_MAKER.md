@@ -117,7 +117,7 @@ Verify all 3 files. Then report which tool you have completed.
 
 ### Step 16:
 
-Repeat this 10 times from Step 1 to complete atleast 10 tools
+Repeat this 30 times from Step 1 to complete atleast 30 tools
 
 ### Step 17: 
 
