@@ -11,7 +11,7 @@ Go to `app/components/`. Here you will see all the categories of tools.
 
 ### Step 2:
 
-Pick any category randomly.
+Pick any category randomly. hint: try construction category first and try other categories
 
 ### Step 3:
 
@@ -116,4 +116,4 @@ Verify all 3 files. Then report which tool you have completed.
 
 ### Step 16:
 
-Repeat this step **only once**.
+Don't do any other action and close.
