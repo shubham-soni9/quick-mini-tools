@@ -621,7 +621,7 @@ export default function HarmonicOscillatorCalculator() {
                         <Tooltip 
                           formatter={(value, name) => [
                             `${Number(value).toFixed(3)} ${name === 'displacement' ? 'm' : name === 'velocity' ? 'm/s' : 'm/s²'}`,
-                            name.charAt(0).toUpperCase() + name.slice(1)
+                            typeof name === 'string' ? name.charAt(0).toUpperCase() + name.slice(1) : String(name)
                           ]}
                           labelFormatter={(label) => `Time: ${label} s`}
                         />

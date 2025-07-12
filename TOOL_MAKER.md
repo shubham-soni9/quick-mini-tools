@@ -1,26 +1,119 @@
 # Our Tool Creator Setup
 
-The project is a collection of free client side calculator and converter.
+The project is a collection of free client-side calculators and converters.
 Your goal is to create a tool.
 
-There are  phases you need to complete
+There are several phases you need to complete:
 
-Step 1: Go To app/components/. Here you will see all the category of tools. 
-Step 2: Pick any category randomly.
-Step 3: Pick any tool. Each Tool will contain 3 files. If it does not contain 3 files. Ignore that and jump to next tool folder
-Step 4: Now in each tool contains 3 files
-      a. About file (file name ends with About.tsx, ignore casing)
-      b. faq file (name ends with faq.ts or faq.s. ignore casing )
-      c. tool file (3rd file which is not About and faq will be the tool file)
-Step 5: You need to modify each file if certain condition fulfilled. Don't ever try to create new files. You job is to only modify the file if it exist
-Step 6: Now Lets Start with tools file. 
-Step 7: Check if tool file has less than 100 line of code, if yes, then it means that tool need to implement. If no, then skip Step 8 and jump to Step 9, because tool is already implemented
-Step 8: Modify the tool file to create a fully working tool based on tool name and category, you can figure out what to implement. For design take reference of LogReductionCalculator.tsx. Use same design pattern. Keep upto 2 decimal. recharts should be good. Follow daisy ui. use card of daisy ui. Keep max width and auto responsive and mobile responsive. Keep the design pattern same, input types, about this tool, calculate button, graphs. keep the pattern same, but based on tool requirement. 
-Step 9: Now Lets Start with About file. 
-Step 10: Check if About file has less than 100 line of code, if yes, then it means that About need to implement. If no, then skip Step 11 and jump to Step 12, because About is already implemented
-Step 11: Now, we can start modifing About file. Find PersonalLoanCalculatorAbout.tsx and see the design pattern for About.tsx. Use almost similar pattern and Modify About for the tool. Try to have atleast 1500 words and make sure best SEO principle is followed, as the about will help in SEO and keyword targetting. So, About should be relavent to the tool and make helpful content related to tool only.
-Step 12: Now, Lets Start with Faq file
-Step 13: Check if faq file contains less than 10 faq in array. If yes, the faq is not implemented and remove all faqs existing. If no, skip step 14 and jump to step 15
-Step 14: Now create exactly 50 faq in the file and The faq should be very helpful content and most common question related to the tool topic. e.g. PersonalLoan Calculator will have question related to personal loan, types of loan and other frequent user question that he asks on google search regarding a particular topic
-Step 15: Now verify all 3 files and tell us which tool you have created.
-Step 16: Repeat this step for 1 time only. 
+### Step 1:
+
+Go to `app/components/`. Here you will see all the categories of tools.
+
+### Step 2:
+
+Pick any category randomly.
+
+### Step 3:
+
+Pick any tool. Each tool will contain 3 files. If it does not contain all 3 files, ignore it and move to the next tool folder.
+
+### Step 4:
+
+Each tool contains 3 files:
+
+* a. About file (file name ends with `About.tsx`, ignore casing)
+* b. FAQ file (file name ends with `faq.ts` or `faq.s`, ignore casing)
+* c. Tool file (the third file, which is neither About nor FAQ, is the tool file)
+
+### Step 5:
+
+You need to modify each file **only if certain conditions are fulfilled**.
+**Do not create new files** under any circumstances. You must **only modify** existing files.
+
+---
+
+### Step 6: Tool File
+
+Start with the tool file.
+
+### Step 7:
+
+Check if the tool file has less than 100 lines of code.
+
+* If **yes**, it means the tool is not implemented. Proceed to Step 8.
+* If **no**, the tool is already implemented. Skip Step 8 and go to Step 9.
+
+### Step 8:
+
+Modify the tool file to create a fully working tool based on the tool name and category.
+You can figure out what to implement using the tool name and category.
+
+For the design, refer to `LogReductionCalculator.tsx`.
+Follow the same design pattern. Make sure to:
+
+* Keep up to 2 decimal places
+* Use `recharts`
+* Use DaisyUI
+* Use DaisyUI cards
+* Set max width and make it fully responsive and mobile-friendly
+* Include: input fields, "About This Tool", "Calculate" button, and graphs
+  Design should follow the same structure but be specific to the tool’s requirements.
+
+---
+
+### Step 9: About File
+
+Now start with the About file.
+
+### Step 10:
+
+Check if the About file has less than 100 lines of code.
+
+* If **yes**, the About section is not implemented. Proceed to Step 11.
+* If **no**, skip Step 11 and go to Step 12.
+
+### Step 11:
+
+Modify the About file.
+Refer to `PersonalLoanCalculatorAbout.tsx` for the structure and design pattern.
+Use a similar pattern and create a detailed About section for the tool.
+
+* Content should be at least **1500 words**
+* Follow the best SEO practices
+* Make the content highly relevant and helpful for the specific tool
+* Target keywords related to the tool topic to improve SEO
+
+---
+
+### Step 12: FAQ File
+
+Now proceed to the FAQ file.
+
+### Step 13:
+
+Check if the FAQ array contains fewer than 10 questions.
+
+* If **yes**, it means FAQs are not implemented. Proceed to Step 14.
+* If **no**, skip Step 14 and go to Step 15.
+
+### Step 14:
+
+Remove all existing FAQs.
+Create **exactly 50 FAQs** that provide helpful content and cover common user questions related to the tool’s topic.
+For example, a Personal Loan Calculator should have questions about:
+
+* Personal loans
+* Loan types
+* Interest rates
+* Repayment options
+* Common user queries from Google searches
+
+---
+
+### Step 15:
+
+Verify all 3 files. Then report which tool you have completed.
+
+### Step 16:
+
+Repeat this step **only once**.
