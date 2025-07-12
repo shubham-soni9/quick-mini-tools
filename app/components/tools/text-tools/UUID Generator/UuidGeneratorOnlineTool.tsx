@@ -1,18 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
-import {
-  LineChart,
-  Line,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer
-} from 'recharts';
+import { useState } from 'react';
 
 export default function UuidGeneratorOnlineTool() {
   const [result, setResult] = useState(0);
@@ -27,7 +15,7 @@ export default function UuidGeneratorOnlineTool() {
       <div className="card bg-base-100">
         <div className="card-body">
           <h3 className="card-title">UUID Generator</h3>
-          <p className="text-base-content/70">Generate unique identifiers (UUIDs) in various formats for database records and APIs.</p>
+          <p className="text-base-content/70">Generate UUIDs (Universally Unique Identifiers) in various formats including v1, v4, and v5.</p>
           <button onClick={calculate} className="btn btn-primary">
             Calculate
           </button>

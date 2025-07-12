@@ -1,18 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
-import {
-  LineChart,
-  Line,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer
-} from 'recharts';
+import { useState } from 'react';
 
 export default function TextDiffCheckerOnlineTool() {
   const [result, setResult] = useState(0);
@@ -27,7 +15,7 @@ export default function TextDiffCheckerOnlineTool() {
       <div className="card bg-base-100">
         <div className="card-body">
           <h3 className="card-title">Text Diff Checker</h3>
-          <p className="text-base-content/70">Compare and find differences between two text files or strings with highlighted changes.</p>
+          <p className="text-base-content/70">Compare two text files or strings and highlight differences with side-by-side or unified diff views.</p>
           <button onClick={calculate} className="btn btn-primary">
             Calculate
           </button>

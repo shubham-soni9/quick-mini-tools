@@ -1,18 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
-import {
-  LineChart,
-  Line,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer
-} from 'recharts';
+import { useState } from 'react';
 
 export default function TextReverserOnline() {
   const [result, setResult] = useState(0);
@@ -27,7 +15,7 @@ export default function TextReverserOnline() {
       <div className="card bg-base-100">
         <div className="card-body">
           <h3 className="card-title">Text Reverser</h3>
-          <p className="text-base-content/70">Reverse text characters, words, or lines for creative writing and analysis.</p>
+          <p className="text-base-content/70">Reverse text characters, words, or lines with various reversal options and formatting.</p>
           <button onClick={calculate} className="btn btn-primary">
             Calculate
           </button>

@@ -8,20 +8,20 @@ const SledRideCalculatorAbout = () => {
           <div className="prose prose-base max-w-none">
             <h1 className="text-3xl font-bold mb-4">Mastering the Hill: The Ultimate Guide to Sledding Physics & Our Calculator</h1>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              There's a universal magic to a snow-covered hill. The crisp winter air, the crunch of snow underfoot, and the exhilarating promise of a thrilling descent on a simple sled. It's a timeless joy, connecting generations. But have you ever paused at the top of a hill, sled in hand, and wondered about the science behind the fun? What makes one sled faster than another? How does the steepness of the hill affect your speed? Why does a good running start make such a difference?
+              There&apos;s a universal magic to a snow-covered hill. The crisp winter air, the crunch of snow underfoot, and the exhilarating promise of a thrilling descent on a simple sled. It&apos;s a timeless joy, connecting generations. But have you ever paused at the top of a hill, sled in hand, and wondered about the science behind the fun? What makes one sled faster than another? How does the steepness of the hill affect your speed? Why does a good running start make such a difference?
             </p>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              Welcome to the ultimate resource for every aspiring sledding champion and curious mind. Our Sled Ride Calculator is more than just a tool; it's a gateway to understanding the fascinating physics that governs your favorite winter pastime. This guide will walk you through everything you need to know, from the fundamental forces at play to practical tips for achieving maximum speed and, most importantly, staying safe. Let's peel back the layers of snow and uncover the science of the slide.
+              Welcome to the ultimate resource for every aspiring sledding champion and curious mind. Our Sled Ride Calculator is more than just a tool; it&apos;s a gateway to understanding the fascinating physics that governs your favorite winter pastime. This guide will walk you through everything you need to know, from the fundamental forces at play to practical tips for achieving maximum speed and, most importantly, staying safe. Let&apos;s peel back the layers of snow and uncover the science of the slide.
             </p>
 
             <h2 className="text-2xl font-semibold mb-3 border-b pb-2">What is the Sled Ride Calculator?</h2>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              At its core, our Sled Ride Calculator is a user-friendly tool designed to predict the outcome of your sledding adventure. By inputting a few key variables—such as the angle of the hill, the mass of the rider and sled, and the type of snow—the calculator uses fundamental physics principles to estimate your potential final velocity, the distance you'll travel, and the time your ride will take. It's designed for everyone, from students working on a physics project to families looking to add an educational twist to their snow day.
+              At its core, our Sled Ride Calculator is a user-friendly tool designed to predict the outcome of your sledding adventure. By inputting a few key variables—such as the angle of the hill, the mass of the rider and sled, and the type of snow—the calculator uses fundamental physics principles to estimate your potential final velocity, the distance you&apos;ll travel, and the time your ride will take. It&apos;s designed for everyone, from students working on a physics project to families looking to add an educational twist to their snow day.
             </p>
 
             <h2 className="text-2xl font-semibold mb-3 border-b pb-2">The Physics Behind the Fun: A Deep Dive into Sledding Dynamics</h2>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              A sled ride is a perfect real-world example of classical mechanics. Your entire journey down the slope is a battle and a dance between several invisible forces. Understanding these forces is the key to unlocking the calculator's power and becoming a true sledding expert.
+              A sled ride is a perfect real-world example of classical mechanics. Your entire journey down the slope is a battle and a dance between several invisible forces. Understanding these forces is the key to unlocking the calculator&apos;s power and becoming a true sledding expert.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
               <div>
@@ -29,24 +29,24 @@ const SledRideCalculatorAbout = () => {
                 <p className="text-sm text-base-content/70 mb-3">
                   Everything starts with gravity. This is the force pulling you and your sled directly towards the center of the Earth. On a flat surface, this force is entirely counteracted by the ground. But on a slope, gravity gets interesting. We split it into two components:
                   <ul className="list-disc list-inside mt-2 space-y-1">
-                    <li><strong>Perpendicular Component:</strong> This part of gravity pushes the sled directly into the hill. It's what keeps you from flying off into space.</li>
-                    <li><strong>Parallel Component:</strong> This is the golden ticket. It's the part of gravity that pulls your sled *down the slope*. The steeper the hill, the larger this component becomes, and the greater your potential for acceleration. This is why a steep hill feels so much faster!</li>
+                    <li><strong>Perpendicular Component:</strong> This part of gravity pushes the sled directly into the hill. It&apos;s what keeps you from flying off into space.</li>
+                    <li><strong>Parallel Component:</strong> This is the golden ticket. It&apos;s the part of gravity that pulls your sled *down the slope*. The steeper the hill, the larger this component becomes, and the greater your potential for acceleration. This is why a steep hill feels so much faster!</li>
                   </ul>
                 </p>
               </div>
               <div>
                 <h3 className="text-xl font-medium mb-2">2. Normal Force: The Upholding Hero</h3>
                 <p className="text-sm text-base-content/70 mb-3">
-                  For every action, there is an equal and opposite reaction. The Normal Force is the ground's reaction to the perpendicular component of gravity. It's the upward force the snow exerts on your sled, preventing you from sinking into the hill. The Normal Force is crucial because it directly influences the amount of friction you'll experience.
+                  For every action, there is an equal and opposite reaction. The Normal Force is the ground&apos;s reaction to the perpendicular component of gravity. It&apos;s the upward force the snow exerts on your sled, preventing you from sinking into the hill. The Normal Force is crucial because it directly influences the amount of friction you&apos;ll experience.
                 </p>
               </div>
               <div>
                 <h3 className="text-xl font-medium mb-2">3. Friction: The Great Slowdown</h3>
                 <p className="text-sm text-base-content/70 mb-3">
-                  Friction is the force that resists motion. In sledding, it's the interaction between the bottom of your sled and the snow. It always acts in the opposite direction of your movement. The force of friction depends on two things:
+                  Friction is the force that resists motion. In sledding, it&apos;s the interaction between the bottom of your sled and the snow. It always acts in the opposite direction of your movement. The force of friction depends on two things:
                   <ul className="list-disc list-inside mt-2 space-y-1">
                     <li><strong>The Normal Force:</strong> The harder the sled pushes into the snow, the greater the friction.</li>
-                    <li><strong>The Coefficient of Friction (μ):</strong> This is a value that represents how "slippery" the two surfaces are. Wet, icy snow has a very low coefficient of friction (it's very slippery), while deep, sticky powder has a high one. This is one of the most important variables in our calculator.</li>
+                    <li><strong>The Coefficient of Friction (μ):</strong> This is a value that represents how &quot;slippery&quot; the two surfaces are. Wet, icy snow has a very low coefficient of friction (it&apos;s very slippery), while deep, sticky powder has a high one. This is one of the most important variables in our calculator.</li>
                   </ul>
                 </p>
               </div>

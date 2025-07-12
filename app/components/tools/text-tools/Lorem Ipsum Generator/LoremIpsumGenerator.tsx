@@ -1,18 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
-import {
-  LineChart,
-  Line,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer
-} from 'recharts';
+import { useState } from 'react';
 
 export default function LoremIpsumGenerator() {
   const [result, setResult] = useState(0);
@@ -27,7 +15,7 @@ export default function LoremIpsumGenerator() {
       <div className="card bg-base-100">
         <div className="card-body">
           <h3 className="card-title">Lorem Ipsum Generator</h3>
-          <p className="text-base-content/70">Generate placeholder text in Lorem Ipsum format for design and development.</p>
+          <p className="text-base-content/70">Generate Lorem Ipsum placeholder text with customizable length and formatting options.</p>
           <button onClick={calculate} className="btn btn-primary">
             Calculate
           </button>

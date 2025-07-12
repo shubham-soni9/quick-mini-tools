@@ -177,7 +177,7 @@ export default function SoilHealthIndexCalculator() {
                         <PolarGrid />
                         <PolarAngleAxis dataKey="subject" />
                         <PolarRadiusAxis angle={30} domain={[0, 10]} />
-                        <Radar name="Indicator Score" dataKey="value" stroke="hsl(var(--p))" fill="hsl(var(--p))" fillOpacity={0.6} />
+                        <Radar name="Indicator Score" dataKey="value" stroke="#10b981" fill="#10b981" fillOpacity={0.6} />
                         <Tooltip />
                       </RadarChart>
                     </ResponsiveContainer>

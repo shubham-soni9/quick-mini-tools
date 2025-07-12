@@ -1,18 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
-import {
-  LineChart,
-  Line,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer
-} from 'recharts';
+import { useState } from 'react';
 
 export default function JwtDebuggerOnline() {
   const [result, setResult] = useState(0);
@@ -27,7 +15,7 @@ export default function JwtDebuggerOnline() {
       <div className="card bg-base-100">
         <div className="card-body">
           <h3 className="card-title">JWT Debugger</h3>
-          <p className="text-base-content/70">Inspect and debug JWT tokens with header and payload analysis.</p>
+          <p className="text-base-content/70">Decode and debug JSON Web Tokens (JWT) with detailed header and payload information.</p>
           <button onClick={calculate} className="btn btn-primary">
             Calculate
           </button>

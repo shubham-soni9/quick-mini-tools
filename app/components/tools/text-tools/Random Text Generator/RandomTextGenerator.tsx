@@ -1,18 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
-import {
-  LineChart,
-  Line,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer
-} from 'recharts';
+import { useState } from 'react';
 
 export default function RandomTextGenerator() {
   const [result, setResult] = useState(0);
@@ -27,7 +15,7 @@ export default function RandomTextGenerator() {
       <div className="card bg-base-100">
         <div className="card-body">
           <h3 className="card-title">Random Text Generator</h3>
-          <p className="text-base-content/70">Generate random text strings for testing and placeholder content.</p>
+          <p className="text-base-content/70">Generate random text strings with various patterns and character sets for testing and development.</p>
           <button onClick={calculate} className="btn btn-primary">
             Calculate
           </button>

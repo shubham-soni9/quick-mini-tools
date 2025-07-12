@@ -1,18 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
-import {
-  LineChart,
-  Line,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer
-} from 'recharts';
+import { useState } from 'react';
 
 export default function UrlEncoderDecoderOnlineTool() {
   const [result, setResult] = useState(0);
@@ -27,7 +15,7 @@ export default function UrlEncoderDecoderOnlineTool() {
       <div className="card bg-base-100">
         <div className="card-body">
           <h3 className="card-title">URL Encoder/Decoder</h3>
-          <p className="text-base-content/70">Encode and decode URLs, handle special characters, and convert between URL-safe formats.</p>
+          <p className="text-base-content/70">Encode and decode URLs with support for various encoding schemes and special characters.</p>
           <button onClick={calculate} className="btn btn-primary">
             Calculate
           </button>

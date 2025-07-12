@@ -2,6 +2,7 @@
 
 The project is a collection of free client-side calculators and converters.
 Your goal is to create a tool.
+Use Context Caching and other technique to saving cost of Gemini API
 
 There are several phases you need to complete:
 

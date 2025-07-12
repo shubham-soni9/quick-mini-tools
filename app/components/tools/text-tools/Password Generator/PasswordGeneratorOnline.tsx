@@ -1,18 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
-import {
-  LineChart,
-  Line,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer
-} from 'recharts';
+import { useState } from 'react';
 
 export default function PasswordGeneratorOnline() {
   const [result, setResult] = useState(0);
@@ -27,7 +15,7 @@ export default function PasswordGeneratorOnline() {
       <div className="card bg-base-100">
         <div className="card-body">
           <h3 className="card-title">Password Generator</h3>
-          <p className="text-base-content/70">Generate secure passwords with customizable length and character types.</p>
+          <p className="text-base-content/70">Generate secure, random passwords with customizable length and character sets.</p>
           <button onClick={calculate} className="btn btn-primary">
             Calculate
           </button>

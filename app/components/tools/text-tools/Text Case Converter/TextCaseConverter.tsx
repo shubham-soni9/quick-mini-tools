@@ -1,18 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
-import {
-  LineChart,
-  Line,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer
-} from 'recharts';
+import { useState } from 'react';
 
 export default function TextCaseConverter() {
   const [result, setResult] = useState(0);
@@ -27,7 +15,7 @@ export default function TextCaseConverter() {
       <div className="card bg-base-100">
         <div className="card-body">
           <h3 className="card-title">Text Case Converter</h3>
-          <p className="text-base-content/70">Convert text between different cases: UPPERCASE, lowercase, Title Case, and more.</p>
+          <p className="text-base-content/70">Convert text between different cases: UPPERCASE, lowercase, Title Case, camelCase, and more.</p>
           <button onClick={calculate} className="btn btn-primary">
             Calculate
           </button>

@@ -1,18 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
-import {
-  LineChart,
-  Line,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer
-} from 'recharts';
+import { useState } from 'react';
 
 export default function TextCounterCharacterWordLine() {
   const [result, setResult] = useState(0);
@@ -27,7 +15,7 @@ export default function TextCounterCharacterWordLine() {
       <div className="card bg-base-100">
         <div className="card-body">
           <h3 className="card-title">Text Counter</h3>
-          <p className="text-base-content/70">Count characters, words, lines, and paragraphs in text with detailed statistics.</p>
+          <p className="text-base-content/70">Count characters, words, lines, and sentences in text with detailed statistics and analysis.</p>
           <button onClick={calculate} className="btn btn-primary">
             Calculate
           </button>
