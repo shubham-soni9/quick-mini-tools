@@ -1,0 +1,42 @@
+import pandas as pd
+
+data = [
+    {'Tool Name': 'Acres Per Hour Calculator', 'Tool Status': 'No', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Allele Frequency Calculator', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Animal Mortality Rate Calculator', 'Tool Status': 'No', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Annealing Temperature Calculator', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Basal Area Calculator', 'Tool Status': 'No', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Benadryl Dosage Calculator for Dogs', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Bird Age Calculator', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Bulb Spacing Calculator', 'Tool Status': 'No', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Cat Age Calculator', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Cat Benadryl Dosage Calculator', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Cat BMI Calculator', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Cat Calorie Calculator', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Cat Chocolate Toxicity Calculator', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Cat Pregnancy Calculator', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Cat Quality of Life Calculator', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Catculator', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Cattle per Acre Calculator', 'Tool Status': 'No', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Cell Dilution Calculator', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Cell Doubling Time Calculator', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Cephalexin For Cats Dosage Calculator', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Cephalexin For Dogs Dosage Calculator', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'CO₂ Grow Room Calculator', 'Tool Status': 'No', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Compost Calculator', 'Tool Status': 'No', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Corn Yield Calculator', 'Tool Status': 'No', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Cost of Owning a Dog Calculator', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Cow Gestation Calculator', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Crickets Chirping Thermometer', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Daily Light Integral Calculator', 'Tool Status': 'No', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Dihybrid Cross Calculator   Punnett Square', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'DNA Concentration Calculator', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'Yes'},
+    {'Tool Name': 'DNA Copy Number Calculator', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Dog Age Calculator', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'Yes'},
+    {'Tool Name': 'Dog BMI Calculator', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Dog Chocolate Toxicity Calculator', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Dog Crate Size Calculator', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'No'},
+    {'Tool Name': 'Dog Food Calculator', 'Tool Status': 'Yes', 'About Status': 'No', 'FAQs Status': 'No'}
+]
+df = pd.DataFrame(data)
+df.to_excel('E:/Github/tiny-tools/tool_status.xlsx', index=False)
