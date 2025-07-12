@@ -55,7 +55,8 @@ Follow the same design pattern. Make sure to:
 * Use `recharts`
 * Use DaisyUI
 * Use DaisyUI cards
-* Set max width and make it fully responsive and mobile-friendly
+* Set max width and make it fully responsive and mobile-friendly.
+* User colored graph with beautiful ui, not black
 * Include: input fields, "About This Tool", "Calculate" button, and graphs
   Design should follow the same structure but be specific to the tool’s requirements.
 
@@ -116,4 +117,8 @@ Verify all 3 files. Then report which tool you have completed.
 
 ### Step 16:
 
-Don't do any other action and close.
+Repeat this 10 times from Step 1 to complete 10 tools
+
+### Step 17: 
+
+Provide list of all tool you have created and close. Don't perform any other action
