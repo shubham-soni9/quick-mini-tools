@@ -12,7 +12,13 @@ Go to `app/components/`. Here you will see all the categories of tools.
 
 ### Step 2:
 
-Pick any category randomly. hint: try construction category first and try other categories.
+Pick biology category and check below tools
+1. Basal Area Calculator
+2. Tree Leaves Calculator
+3. Tree Age Calculator
+4. Tree Diameter Calculator
+5. Tree Height Calculator
+
 
 ### Step 3:
 
@@ -118,7 +124,7 @@ Verify all 3 files. Then report which tool you have completed.
 
 ### Step 16:
 
-Repeat this 30 times from Step 1 to complete atleast 30 tools
+Repeat this 30 times from Step 1 to complete atleast 5 tools
 
 ### Step 17: 
 
