@@ -374,5 +374,13 @@ const PavingCalculatorAbout = () => {
   <div>
     <h5 className="font-medium mb-2">What are the benefits of using recycled materials in paving?</h5>
     <p className="text-sm text-base-content/70">Benefits include reduced landfill waste, conservation of natural resources, lower transportation costs, and often a more sustainable construction practice.</p>
-  }
-]
+  </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default PavingCalculatorAbout;

@@ -201,7 +201,7 @@ export default function FenceCalculator() {
                       <YAxis>
                         <Label value="Quantity/Cost" angle={-90} position="insideLeft" style={{ textAnchor: 'middle' }} />
                       </YAxis>
-                      <Tooltip formatter={(value: number, name: string) => `${value.toFixed(2)} ${name.includes('Cost') ? ' : ''}`} />
+                      <Tooltip formatter={(value: number, name: string) => `${value.toFixed(2)}${name.includes('Cost') ? ' $' : ''}`} />
                       <Legend />
                       <Bar dataKey="value" name="Value" fill="hsl(var(--p))">
                         {chartData.map((entry, index) => (

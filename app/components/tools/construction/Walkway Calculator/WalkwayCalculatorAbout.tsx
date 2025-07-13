@@ -621,95 +621,139 @@ const WalkwayCalculatorAbout = () => {
                 <p className="text-sm text-base-content/70">
                   Proper sub-grade preparation ensures a stable, uniform foundation for the entire walkway structure, preventing future settlement and ensuring its longevity.
                 </p>
-              }
-              {
-                question: "How do I prevent my walkway from becoming overgrown with grass?",
-                answer: "Install a sturdy edging material that extends below ground level. Regular trimming and occasional herbicide application along the edges can also help."
-              },
-              {
-                question: "What is the role of a tamper in walkway construction?",
-                answer: "A tamper (hand tamper or plate compactor) is used to compact the soil and base layers, increasing their density and stability, which is crucial for preventing future settlement."
-              },
-              {
-                question: "How do I ensure my walkway is safe for children and pets?",
-                answer: "Choose non-toxic materials, ensure surfaces are smooth but not slippery, avoid sharp edges, and ensure proper lighting for night use."
-              },
-              {
-                question: "What are some creative design ideas for walkways?",
-                answer: "Incorporate stepping stones, mosaic patterns, contrasting borders, integrated lighting, or combine different materials for unique visual appeal."
-              },
-              {
-                question: "How do I deal with existing irrigation lines when building a walkway?",
-                answer: "Locate and mark all irrigation lines before digging. Reroute or protect lines as necessary to avoid damage during construction."
-              },
-              {
-                question: "What is the importance of proper base thickness for a walkway?",
-                answer: "Proper base thickness ensures adequate load distribution and prevents the walkway from settling or cracking due to insufficient support."
-              },
-              {
-                question: "How do I choose between a professional and DIY approach for my walkway?",
-                answer: "Consider the size and complexity of the project, your budget, time availability, and comfort level with physical labor and construction techniques."
-              },
-              {
-                question: "What are the key steps in building a paver walkway?",
-                answer: "Excavation, sub-grade compaction, base layer installation and compaction, sand bedding layer, laying pavers, installing edging, and sweeping in jointing sand."
-              },
-              {
-                question: "How do I ensure my walkway is level across its width?",
-                answer: "Use a long level or a string line stretched across the width of the walkway to ensure a consistent grade and level surface."
-              },
-              {
-                question: "What is the purpose of a weed barrier under a gravel walkway?",
-                answer: "A weed barrier (landscape fabric) is placed beneath the gravel to prevent weeds from growing up through the material while still allowing water to drain."
-              },
-              {
-                question: "How do I prevent my walkway from becoming a mud pit in wet weather?",
-                answer: "Ensure proper drainage slope, use permeable materials (gravel, permeable pavers), and ensure a well-compacted, permeable base layer."
-              },
-              {
-                question: "What are the benefits of a brick walkway?",
-                answer: "Brick walkways offer a classic, timeless aesthetic, are durable, and can be laid in various patterns. They are also relatively easy to repair if individual bricks are damaged."
-              },
-              {
-                question: "How do I choose the right aggregate size for my gravel walkway?",
-                answer: "Smaller, angular gravel (e.g., 1/4 inch or 6mm) tends to compact better and is more comfortable to walk on. Larger, rounded gravel can be less stable."
-              },
-              {
-                question: "What is the importance of proper compaction for the sub-grade?",
-                answer: "Proper sub-grade compaction prevents future settlement and ensures a stable, uniform foundation for the entire walkway structure, crucial for its longevity."
-              },
-              {
-                question: "How do I calculate the volume of material needed for a sloped area?",
-                answer: "For sloped areas, calculate the average thickness of the material and multiply it by the surface area. For significant slopes, it's best to consult with an engineer or use specialized software."
-              },
-              {
-                question: "What are the common types of edging for walkways?",
-                answer: "Common edging materials include plastic, metal, wood, concrete, and natural stone. The choice depends on the desired aesthetic, durability, and budget."
-              },
-              {
-                question: "How do I prevent water from undermining my walkway?",
-                answer: "Ensure proper drainage slope, install effective edge restraints, and maintain a well-compacted, permeable base to prevent water from infiltrating and undermining the walkway."
-              },
-              {
-                question: "What is the role of a vibratory plate compactor in walkway construction?",
-                answer: "A vibratory plate compactor is used for compacting the base layers, achieving high densities and ensuring a stable foundation for the walkway."
-              },
-              {
-                question: "Can I use a walkway calculator for a garden bed border?",
-                answer: "Yes, while designed for walkways, the area and volume calculations can be adapted for garden bed borders if you treat them as very narrow walkways."
-              },
-              {
-                question: "What are the benefits of a well-maintained walkway?",
-                answer: "Benefits include extended lifespan, improved aesthetics, enhanced safety, and reduced long-term repair costs."
-              },
-              {
-                question: "How do I choose between a DIY walkway project and hiring a professional?",
-                answer: "Consider the size and complexity of the project, your experience, available equipment, and budget. Small, simple projects might be suitable for DIY, while larger ones often benefit from professional expertise."
-              },
-              {
-                question: "What are the key safety precautions for walkway work?",
-                answer: "Wear appropriate PPE (gloves, safety glasses, hard hat), be aware of heavy machinery, and follow all equipment operating instructions."
-              }
+              </div>
+              <div>
+                <h5 className="font-medium mb-2">How do I prevent my walkway from becoming overgrown with grass?</h5>
+                <p className="text-sm text-base-content/70">
+                  Install a sturdy edging material that extends below ground level. Regular trimming and occasional herbicide application along the edges can also help.
+                </p>
+              </div>
+              <div>
+                <h5 className="font-medium mb-2">What is the role of a tamper in walkway construction?</h5>
+                <p className="text-sm text-base-content/70">
+                  A tamper (hand tamper or plate compactor) is used to compact the soil and base layers, increasing their density and stability, which is crucial for preventing future settlement.
+                </p>
+              </div>
+              <div>
+                <h5 className="font-medium mb-2">How do I ensure my walkway is safe for children and pets?</h5>
+                <p className="text-sm text-base-content/70">
+                  Choose non-toxic materials, ensure surfaces are smooth but not slippery, avoid sharp edges, and ensure proper lighting for night use.
+                </p>
+              </div>
+              <div>
+                <h5 className="font-medium mb-2">What are some creative design ideas for walkways?</h5>
+                <p className="text-sm text-base-content/70">
+                  Incorporate stepping stones, mosaic patterns, contrasting borders, integrated lighting, or combine different materials for unique visual appeal.
+                </p>
+              </div>
+              <div>
+                <h5 className="font-medium mb-2">How do I deal with existing irrigation lines when building a walkway?</h5>
+                <p className="text-sm text-base-content/70">
+                  Locate and mark all irrigation lines before digging. Reroute or protect lines as necessary to avoid damage during construction.
+                </p>
+              </div>
+              <div>
+                <h5 className="font-medium mb-2">What is the importance of proper base thickness for a walkway?</h5>
+                <p className="text-sm text-base-content/70">
+                  Proper base thickness ensures adequate load distribution and prevents the walkway from settling or cracking due to insufficient support.
+                </p>
+              </div>
+              <div>
+                <h5 className="font-medium mb-2">How do I choose between a professional and DIY approach for my walkway?</h5>
+                <p className="text-sm text-base-content/70">
+                  Consider the size and complexity of the project, your budget, time availability, and comfort level with physical labor and construction techniques.
+                </p>
+              </div>
+              <div>
+                <h5 className="font-medium mb-2">What are the key steps in building a paver walkway?</h5>
+                <p className="text-sm text-base-content/70">
+                  Excavation, sub-grade compaction, base layer installation and compaction, sand bedding layer, laying pavers, installing edging, and sweeping in jointing sand.
+                </p>
+              </div>
+              <div>
+                <h5 className="font-medium mb-2">How do I ensure my walkway is level across its width?</h5>
+                <p className="text-sm text-base-content/70">
+                  Use a long level or a string line stretched across the width of the walkway to ensure a consistent grade and level surface.
+                </p>
+              </div>
+              <div>
+                <h5 className="font-medium mb-2">What is the purpose of a weed barrier under a gravel walkway?</h5>
+                <p className="text-sm text-base-content/70">
+                  A weed barrier (landscape fabric) is placed beneath the gravel to prevent weeds from growing up through the material while still allowing water to drain.
+                </p>
+              </div>
+              <div>
+                <h5 className="font-medium mb-2">How do I prevent my walkway from becoming a mud pit in wet weather?</h5>
+                <p className="text-sm text-base-content/70">
+                  Ensure proper drainage slope, use permeable materials (gravel, permeable pavers), and ensure a well-compacted, permeable base layer.
+                </p>
+              </div>
+              <div>
+                <h5 className="font-medium mb-2">What are the benefits of a brick walkway?</h5>
+                <p className="text-sm text-base-content/70">
+                  Brick walkways offer a classic, timeless aesthetic, are durable, and can be laid in various patterns. They are also relatively easy to repair if individual bricks are damaged.
+                </p>
+              </div>
+              <div>
+                <h5 className="font-medium mb-2">How do I choose the right aggregate size for my gravel walkway?</h5>
+                <p className="text-sm text-base-content/70">
+                  Smaller, angular gravel (e.g., 1/4 inch or 6mm) tends to compact better and is more comfortable to walk on. Larger, rounded gravel can be less stable.
+                </p>
+              </div>
+              <div>
+                <h5 className="font-medium mb-2">What is the importance of proper compaction for the sub-grade?</h5>
+                <p className="text-sm text-base-content/70">
+                  Proper sub-grade compaction prevents future settlement and ensures a stable, uniform foundation for the entire walkway structure, crucial for its longevity.
+                </p>
+              </div>
+              <div>
+                <h5 className="font-medium mb-2">How do I calculate the volume of material needed for a sloped area?</h5>
+                <p className="text-sm text-base-content/70">
+                  For sloped areas, calculate the average thickness of the material and multiply it by the surface area. For significant slopes, it's best to consult with an engineer or use specialized software.
+                </p>
+              </div>
+              <div>
+                <h5 className="font-medium mb-2">What are the common types of edging for walkways?</h5>
+                <p className="text-sm text-base-content/70">
+                  Common edging materials include plastic, metal, wood, concrete, and natural stone. The choice depends on the desired aesthetic, durability, and budget.
+                </p>
+              </div>
+              <div>
+                <h5 className="font-medium mb-2">How do I prevent water from undermining my walkway?</h5>
+                <p className="text-sm text-base-content/70">
+                  Ensure proper drainage slope, install effective edge restraints, and maintain a well-compacted, permeable base to prevent water from infiltrating and undermining the walkway.
+                </p>
+              </div>
+              <div>
+                <h5 className="font-medium mb-2">What is the role of a vibratory plate compactor in walkway construction?</h5>
+                <p className="text-sm text-base-content/70">
+                  A vibratory plate compactor is used for compacting the base layers, achieving high densities and ensuring a stable foundation for the walkway.
+                </p>
+              </div>
+              <div>
+                <h5 className="font-medium mb-2">Can I use a walkway calculator for a garden bed border?</h5>
+                <p className="text-sm text-base-content/70">
+                  Yes, while designed for walkways, the area and volume calculations can be adapted for garden bed borders if you treat them as very narrow walkways.
+                </p>
+              </div>
+              <div>
+                <h5 className="font-medium mb-2">What are the benefits of a well-maintained walkway?</h5>
+                <p className="text-sm text-base-content/70">
+                  Benefits include extended lifespan, improved aesthetics, enhanced safety, and reduced long-term repair costs.
+                </p>
+              </div>
+              <div>
+                <h5 className="font-medium mb-2">How do I choose between a DIY walkway project and hiring a professional?</h5>
+                <p className="text-sm text-base-content/70">
+                  Consider the size and complexity of the project, your experience, available equipment, and budget. Small, simple projects might be suitable for DIY, while larger ones often benefit from professional expertise.
+                </p>
+              </div>
+              <div>
+                <h5 className="font-medium mb-2">What are the key safety precautions for walkway work?</h5>
+                <p className="text-sm text-base-content/70">
+                  Wear appropriate PPE (gloves, safety glasses, hard hat), be aware of heavy machinery, and follow all equipment operating instructions.
+                </p>
+              </div>
             </div>
 
             <h4 className="text-xl font-semibold mb-3">Start Planning Your Perfect Walkway Today!</h4>

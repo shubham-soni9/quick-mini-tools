@@ -38,7 +38,7 @@ const PatioCalculatorAbout = () => {
                 </p>
               </div>
               <div>
-                <h5 className="font-medium mb-2}>Jointing Material (Sand or Polymeric Sand)</h5>
+                <h5 className="font-medium mb-2">Jointing Material (Sand or Polymeric Sand)</h5>
                 <p className="text-sm text-base-content/70 mb-3">
                   The spaces between pavers are filled with jointing material, most commonly sand or polymeric sand. Regular sand is a traditional choice, while polymeric sand contains binders that harden when wet, creating a more durable and weed-resistant joint. This material helps to interlock the pavers, preventing shifting and weed growth, and contributes to the overall stability of the patio surface.
                 </p>

@@ -46,7 +46,8 @@ export const materialcostcalculatorFAQs = [
   {
     question: "How does a Material Cost Calculator help with budgeting?",
     answer: "It provides a clear, itemized breakdown of all material-related expenses, allowing you to allocate funds precisely and track spending against your budget. This prevents overspending and helps maintain financial control."
-  },\n  {
+  },
+  {
     question: "Can I compare different material options using this calculator?",
     answer: "Yes, by inputting the details for different material choices, you can easily compare their total estimated costs, helping you make informed decisions based on budget and quality."
   },

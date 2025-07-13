@@ -92,7 +92,7 @@ export const parallelogramcalculatorFAQs = [
     answer: "If you double the base while keeping the height constant, the area of the parallelogram will also double."
   },
   {
-    question:t is the perimeter if the base is 10 and the side is 6?",
+    question: "What is the perimeter if the base is 10 and the side is 6?",
     answer: "The perimeter would be 2 * (10 + 6) = 32 units."
   },
   {
@@ -179,7 +179,7 @@ export const parallelogramcalculatorFAQs = [
     question: "Can the side length be equal to the height?",
     answer: "Yes, if the side is equal to the height, it means the parallelogram is a rectangle."
   },
-_  {
+  {
     question: "What is the maximum possible area for a given perimeter?",
     answer: "For a given perimeter, the parallelogram with the maximum area is a square."
   },

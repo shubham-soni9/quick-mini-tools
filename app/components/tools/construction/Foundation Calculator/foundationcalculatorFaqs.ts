@@ -180,7 +180,7 @@ export const foundationcalculatorFAQs = [
     answer: "Parging is a thin coat of cementitious or polymeric mortar applied to the exterior surface of a foundation wall, primarily for aesthetic purposes but also offering some protection."
   },
   {
-    question: "What is the importance of 'compaction testing'?',
+    question: "What is the importance of 'compaction testing'?",
     answer: "Compaction testing verifies that the soil beneath and around the foundation has been compacted to the required density, ensuring adequate support and minimizing future settlement."
   },
   {
@@ -220,7 +220,7 @@ export const foundationcalculatorFAQs = [
     answer: "Shallow foundations transfer loads to the soil at a relatively shallow depth, while deep foundations transfer loads to deeper, stronger soil layers or rock formations."
   },
   {
-    question: "What is the purpose of a 'footing drain'?',
+    question: "What is the purpose of a 'footing drain'?",
     answer: "A footing drain (or perimeter drain) is a system of pipes installed around the exterior of a foundation at the footing level to collect and divert groundwater away, preventing hydrostatic pressure buildup."
   },
   {

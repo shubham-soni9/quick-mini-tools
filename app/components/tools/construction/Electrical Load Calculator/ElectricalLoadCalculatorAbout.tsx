@@ -88,7 +88,7 @@ const ElectricalLoadCalculatorAbout = () => {
                   <li>Real Power (W) = Apparent Power (VA) × Power Factor</li>
                   <li>Reactive Power (VAR) = Apparent Power (VA) × sin(arccos(Power Factor))</li>
                 </ul>
-              >
+              </li>
               <li>
                 <strong>For Three-Phase Systems:</strong>
                 <ul className="list-disc list-inside ml-4">
