@@ -74,6 +74,31 @@ import { hafnium } from './72_hafnium';
 import { tantalum } from './73_tantalum';
 import { tungsten } from './74_tungsten';
 import { rhenium } from './75_rhenium';
+import { osmium } from './76_osmium';
+import { iridium } from './77_iridium';
+import { platinum } from './78_platinum';
+import { gold } from './79_gold';
+import { mercury } from './80_mercury';
+import { thallium } from './81_thallium';
+import { lead } from './82_lead';
+import { bismuth } from './83_bismuth';
+import { polonium } from './84_polonium';
+import { astatine } from './85_astatine';
+import { radon } from './86_radon';
+import { francium } from './87_francium';
+import { radium } from './88_radium';
+import { actinium } from './89_actinium';
+import { thorium } from './90_thorium';
+import { protactinium } from './91_protactinium';
+import { uranium } from './92_uranium';
+import { neptunium } from './93_neptunium';
+import { plutonium } from './94_plutonium';
+import { americium } from './95_americium';
+import { curium } from './96_curium';
+import { berkelium } from './97_berkelium';
+import { californium } from './98_californium';
+import { einsteinium } from './99_einsteinium';
+import { fermium } from './100_fermium';
 
 export const elements: ElementProperties[] = [
   hydrogen,
@@ -151,6 +176,31 @@ export const elements: ElementProperties[] = [
   tantalum,
   tungsten,
   rhenium,
+  osmium,
+  iridium,
+  platinum,
+  gold,
+  mercury,
+  thallium,
+  lead,
+  bismuth,
+  polonium,
+  astatine,
+  radon,
+  francium,
+  radium,
+  actinium,
+  thorium,
+  protactinium,
+  uranium,
+  neptunium,
+  plutonium,
+  americium,
+  curium,
+  berkelium,
+  californium,
+  einsteinium,
+  fermium,
 ];
 
 export const elementsMap = new Map<number, ElementProperties>();
