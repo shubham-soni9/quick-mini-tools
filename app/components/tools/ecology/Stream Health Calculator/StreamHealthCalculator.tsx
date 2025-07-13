@@ -125,6 +125,16 @@ export default function StreamHealthCalculator() {
     }
   }
 
+  const getChartColor = (status: string) => {
+    switch (status) {
+      case 'Excellent': return '#10b981';
+      case 'Good': return '#3b82f6';
+      case 'Fair': return '#f59e0b';
+      case 'Poor': return '#ef4444';
+      default: return '#6b7280';
+    }
+  }
+
   return (
     <div className="space-y-4">
       {/* Main Grid Layout */}
@@ -262,7 +272,7 @@ export default function StreamHealthCalculator() {
                            <Legend />
                            <Bar dataKey="normalizedScore" name="Normalized Score">
                                {chartData.map((entry, index) => (
-                                   <Cell key={`cell-${index}`} fill={getStatusColor(results.contributingFactors[index].status).replace('text-', 'hsl(var(--')') + ')'} />
+                                   <Cell key={`cell-${index}`} fill={getChartColor(results.contributingFactors[index].status)} />
                                ))}
                            </Bar>
                         </BarChart>

@@ -1,4 +1,4 @@
-use client";
+"use client";
 
 import { useState, useMemo } from 'react';
 import {
@@ -278,7 +278,7 @@ export default function SimpsonDiversityCalculator() {
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis type="number" allowDecimals={false}/>
                         <YAxis type="category" dataKey="name" width={100} />
-                        <Tooltip formatter={(value) => `${value.toFixed(0)} individuals`} />
+                        <Tooltip formatter={(value: number) => `${value.toFixed(0)} individuals`} />
                         <Bar dataKey="count" name="Individuals" barSize={40} fill="hsl(var(--in))" /> {/* Info */}
                       </BarChart>
                     </ResponsiveContainer>
