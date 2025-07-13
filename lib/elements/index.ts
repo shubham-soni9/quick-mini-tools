@@ -49,6 +49,31 @@ import { silver } from './47_silver';
 import { cadmium } from './48_cadmium';
 import { indium } from './49_indium';
 import { tin } from './50_tin';
+import { antimony } from './51_antimony';
+import { tellurium } from './52_tellurium';
+import { iodine } from './53_iodine';
+import { xenon } from './54_xenon';
+import { cesium } from './55_cesium';
+import { barium } from './56_barium';
+import { lanthanum } from './57_lanthanum';
+import { cerium } from './58_cerium';
+import { praseodymium } from './59_praseodymium';
+import { neodymium } from './60_neodymium';
+import { promethium } from './61_promethium';
+import { samarium } from './62_samarium';
+import { europium } from './63_europium';
+import { gadolinium } from './64_gadolinium';
+import { terbium } from './65_terbium';
+import { dysprosium } from './66_dysprosium';
+import { holmium } from './67_holmium';
+import { erbium } from './68_erbium';
+import { thulium } from './69_thulium';
+import { ytterbium } from './70_ytterbium';
+import { lutetium } from './71_lutetium';
+import { hafnium } from './72_hafnium';
+import { tantalum } from './73_tantalum';
+import { tungsten } from './74_tungsten';
+import { rhenium } from './75_rhenium';
 
 export const elements: ElementProperties[] = [
   hydrogen,
@@ -101,6 +126,31 @@ export const elements: ElementProperties[] = [
   cadmium,
   indium,
   tin,
+  antimony,
+  tellurium,
+  iodine,
+  xenon,
+  cesium,
+  barium,
+  lanthanum,
+  cerium,
+  praseodymium,
+  neodymium,
+  promethium,
+  samarium,
+  europium,
+  gadolinium,
+  terbium,
+  dysprosium,
+  holmium,
+  erbium,
+  thulium,
+  ytterbium,
+  lutetium,
+  hafnium,
+  tantalum,
+  tungsten,
+  rhenium,
 ];
 
 export const elementsMap = new Map<number, ElementProperties>();
