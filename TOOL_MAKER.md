@@ -13,15 +13,6 @@ Go to `app/components/`. Here you will see all the categories of tools.
 ### Step 2:
 
 Pick ecology category and check tools
-1. Population Growth Calculator
-2. Population Density Calculator
-3. Reproductive Rate Calculator
-4. Productivity Calculator
-5. Succession Calculator
-6. Pollution Dispersion Calculator
-7. Toxicity Assessment Calculator
-8. Thermal Pollution Calculator
-9. Protected Area Calculator
 10. Restoration Success Calculator
 11. Species Richness Calculator
 12. Shannon Diversity Calculator
