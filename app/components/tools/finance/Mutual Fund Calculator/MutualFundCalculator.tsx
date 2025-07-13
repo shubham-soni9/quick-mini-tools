@@ -1,33 +1,27 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-
-import { getToolById } from "@/tools-categories";
+import { getToolById } from '@/app/components/tools-categories';
 import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
+  BarChart,
+  Bar,
+  LineChart,
+  Line,
+  PieChart,
+  Pie,
+  Cell,
+  XAxis,
+  YAxis,
+  CartesianGrid,
   Tooltip,
   Legend,
-  ArcElement,
-  Filler,
-} from 'chart.js';
-import { Line, Doughnut } from 'react-chartjs-2';
-
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-  ArcElement,
-  Filler
-);
+  ResponsiveContainer,
+  AreaChart,
+  Area
+} from 'recharts';
+import AmountInWords from '@/app/components/AmountInWords';
+import CurrencySelector from '@/app/components/CurrencySelector';
+import { getCurrencySymbol } from '@/app/components/utils/currencyUtils';
 
 interface MutualFundDetails {
   investmentType: 'lumpsum' | 'sip';
@@ -82,8 +76,11 @@ export default function MutualFundCalculator() {
 
   const [breakdown, setBreakdown] = useState<YearBreakdown[]>([]);
   const [copied, setCopied] = useState<null | 'summary' | 'breakdown'>(null);
-  const [activeChart, setActiveChart] = useState<'growth' | 'breakdown'>('growth');
+  const [activeChart, setActiveChart] = useState<'growth' | 'breakdown' | 'composition' | 'yearly'>('growth');
   const [showAdvanced, setShowAdvanced] = useState(false);
+  const [isCalculated, setIsCalculated] = useState(false);
+  const [displayedYears, setDisplayedYears] = useState(5);
+  const [selectedCurrency, setSelectedCurrency] = useState('INR');
 
   // Calculate mutual fund returns
   const calculateMutualFund = () => {
@@ -189,26 +186,161 @@ export default function MutualFundCalculator() {
       realReturn: Math.round(realReturn * 100) / 100,
     }));
     setBreakdown(yearlyBreakdown);
+    setIsCalculated(true);
+    setDisplayedYears(5);
   };
 
-  useEffect(() => {
-    calculateMutualFund();
-  }, [
-    details.investmentType,
-    details.lumpsumAmount,
-    details.sipAmount,
-    details.sipFrequency,
-    details.expectedReturn,
-    details.expenseRatio,
-    details.investmentPeriod,
-    details.startYear,
-    details.inflationRate
-  ]);
-
+  // Copy to clipboard
   const copyToClipboard = (content: string, type: 'summary' | 'breakdown') => {
     navigator.clipboard.writeText(content);
     setCopied(type);
     setTimeout(() => setCopied(null), 1000);
+  };
+
+  // Clear all
+  const clearAll = () => {
+    setDetails({
+      investmentType: 'lumpsum',
+      fundType: 'equity',
+      lumpsumAmount: 0,
+      sipAmount: 0,
+      sipFrequency: 'monthly',
+      expectedReturn: 0,
+      expenseRatio: 0,
+      investmentPeriod: 1,
+      startYear: new Date().getFullYear(),
+      totalInvestment: 0,
+      totalValue: 0,
+      totalGains: 0,
+      expensePaid: 0,
+      netGains: 0,
+      annualizedReturn: 0,
+      inflationRate: 6,
+      realReturn: 0,
+    });
+    setBreakdown([]);
+    setIsCalculated(false);
+    setDisplayedYears(5);
+  };
+
+  // Prepare data for charts
+  const breakdownData = [
+    { name: 'Total Investment', value: details.totalInvestment },
+    { name: 'Total Gains', value: details.totalGains },
+    { name: 'Expenses Paid', value: details.expensePaid }
+  ];
+
+  const COLORS = ['#0088FE', '#00C49F', '#FFBB28'];
+
+  // Prepare growth data for all years
+  const growthData = breakdown.map(item => ({
+    year: item.year,
+    cumulativeInvestment: item.cumulativeInvestment,
+    netValue: item.netValue,
+    inflationAdjustedValue: item.inflationAdjustedValue
+  }));
+
+  // Prepare composition data for all years
+  const compositionData = breakdown.map(item => ({
+    year: item.year,
+    investment: item.investment,
+    gains: item.gains
+  }));
+
+  // Prepare yearly breakdown data
+  const yearlyBreakdown = breakdown.map(item => ({
+    year: `Year ${item.year}`,
+    investment: Math.round(item.investment),
+    gains: Math.round(item.gains),
+    expenses: Math.round(item.expense),
+    netValue: Math.round(item.netValue)
+  }));
+
+  // Custom tooltip for growth chart
+  const GrowthTooltip = ({ active, payload, label }: any) => {
+    if (active && payload && payload.length) {
+      const cumulativeInvestment = payload.find((item: any) => item.dataKey === 'cumulativeInvestment')?.value;
+      const netValue = payload.find((item: any) => item.dataKey === 'netValue')?.value;
+      const inflationAdjustedValue = payload.find((item: any) => item.dataKey === 'inflationAdjustedValue')?.value;
+      
+      return (
+        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
+          <p className="font-semibold">Year {label}</p>
+          <p className="text-sm">
+            <span className="inline-block w-3 h-3 bg-blue-500 mr-1"></span>
+            Cumulative Investment: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{cumulativeInvestment?.toLocaleString()}</span>
+          </p>
+          <p className="text-sm">
+            <span className="inline-block w-3 h-3 bg-green-500 mr-1"></span>
+            Net Value: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{netValue?.toLocaleString()}</span>
+          </p>
+          <p className="text-sm">
+            <span className="inline-block w-3 h-3 bg-red-500 mr-1"></span>
+            Inflation Adjusted: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{inflationAdjustedValue?.toLocaleString()}</span>
+          </p>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  // Custom tooltip for composition chart
+  const CompositionTooltip = ({ active, payload, label }: any) => {
+    if (active && payload && payload.length) {
+      const investment = payload.find((item: any) => item.dataKey === 'investment')?.value;
+      const gains = payload.find((item: any) => item.dataKey === 'gains')?.value;
+      const total = investment + gains;
+      
+      return (
+        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
+          <p className="font-semibold">Year {label}</p>
+          <p className="text-sm">
+            <span className="inline-block w-3 h-3 bg-blue-500 mr-1"></span>
+            Investment: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{investment?.toLocaleString()}</span>
+          </p>
+          <p className="text-sm">
+            <span className="inline-block w-3 h-3 bg-green-500 mr-1"></span>
+            Gains: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{gains?.toLocaleString()}</span>
+          </p>
+          <p className="text-sm mt-1">
+            Total Value: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{total?.toLocaleString()}</span>
+          </p>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  // Custom tooltip for yearly breakdown
+  const YearlyTooltip = ({ active, payload, label }: any) => {
+    if (active && payload && payload.length) {
+      const investment = payload.find((item: any) => item.dataKey === 'investment')?.value;
+      const gains = payload.find((item: any) => item.dataKey === 'gains')?.value;
+      const expenses = payload.find((item: any) => item.dataKey === 'expenses')?.value;
+      const netValue = payload.find((item: any) => item.dataKey === 'netValue')?.value;
+      
+      return (
+        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
+          <p className="font-semibold">{label}</p>
+          <p className="text-sm">
+            <span className="inline-block w-3 h-3 bg-blue-500 mr-1"></span>
+            Investment: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{investment?.toLocaleString()}</span>
+          </p>
+          <p className="text-sm">
+            <span className="inline-block w-3 h-3 bg-green-500 mr-1"></span>
+            Gains: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{gains?.toLocaleString()}</span>
+          </p>
+          <p className="text-sm">
+            <span className="inline-block w-3 h-3 bg-red-500 mr-1"></span>
+            Expenses: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{expenses?.toLocaleString()}</span>
+          </p>
+          <p className="text-sm mt-1">
+            Net Value: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{netValue?.toLocaleString()}</span>
+          </p>
+        </div>
+      );
+    }
+    return null;
   };
 
   const getFundTypeInfo = () => {
@@ -228,180 +360,118 @@ export default function MutualFundCalculator() {
     }
   };
 
-  const growthChartData = {
-    labels: breakdown.map(item => `Year ${item.year}`),
-    datasets: [
-      {
-        label: 'Cumulative Investment',
-        data: breakdown.map(item => item.cumulativeInvestment),
-        borderColor: 'rgba(54, 162, 235, 1)',
-        backgroundColor: 'rgba(54, 162, 235, 0.1)',
-        fill: true,
-        tension: 0.4
-      },
-      {
-        label: 'Net Value',
-        data: breakdown.map(item => item.netValue),
-        borderColor: 'rgba(75, 192, 192, 1)',
-        backgroundColor: 'rgba(75, 192, 192, 0.1)',
-        fill: true,
-        tension: 0.4
-      },
-      {
-        label: 'Inflation Adjusted',
-        data: breakdown.map(item => item.inflationAdjustedValue),
-        borderColor: 'rgba(255, 99, 132, 1)',
-        backgroundColor: 'rgba(255, 99, 132, 0.1)',
-        fill: true,
-        tension: 0.4
-      }
-    ]
-  };
-
-  const breakdownChartData = {
-    labels: ['Total Investment', 'Gains', 'Expenses', 'Net Value'],
-    datasets: [{
-      data: [
-        details.totalInvestment,
-        details.totalGains,
-        details.expensePaid,
-        details.totalValue
-      ],
-      backgroundColor: [
-        'rgba(54, 162, 235, 0.8)',
-        'rgba(75, 192, 192, 0.8)',
-        'rgba(255, 99, 132, 0.8)',
-        'rgba(255, 205, 86, 0.8)'
-      ],
-      borderColor: [
-        'rgba(54, 162, 235, 1)',
-        'rgba(75, 192, 192, 1)',
-        'rgba(255, 99, 132, 1)',
-        'rgba(255, 205, 86, 1)'
-      ],
-      borderWidth: 2
-    }]
-  };
-
-  const chartOptions = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: {
-        position: 'bottom' as const,
-      },
-      tooltip: {
-        callbacks: {
-          label: function(context: any) {
-            return `${context.label}: ₹${context.parsed.toLocaleString()}`;
-          }
-        }
-      }
-    },
-    scales: {
-      y: {
-        beginAtZero: true,
-        ticks: {
-          callback: function(value: any) {
-            return '₹' + value.toLocaleString();
-          }
-        }
-      }
-    }
-  };
-
-  const tool = getToolById('mutual-fund-calculator-online');
   const fundTypeInfo = getFundTypeInfo();
 
   return (
-    <div className="space-y-3 mx-auto">
+    <div className="space-y-3">
+      {/* Main Calculator Section */}
       <div className="flex flex-col lg:flex-row gap-2">
-        {/* Input Section */}
-        <div className="card bg-base-100 shadow-xs h-fit">
+        {/* Input Section - Left Side */}
+        <div className="card bg-base-100 h-fit">
           <div className="card-body space-y-4">
-            <div className="flex justify-between items-start gap-4">
-              <h2 className="card-title text-md md:text-xl font-bold text-base-content">
-                Mutual Fund Calculator
-              </h2>
-              <button
-                onClick={() => copyToClipboard(
-                  `Mutual Fund Calculator Summary\nInvestment Type: ${details.investmentType === 'lumpsum' ? 'Lump Sum' : 'SIP'}\nFund Type: ${fundTypeInfo.name}\nTotal Investment: ₹${details.totalInvestment.toLocaleString()}\nTotal Value: ₹${details.totalValue.toLocaleString()}\nNet Gains: ₹${details.netGains.toLocaleString()}\nAnnualized Return: ${details.annualizedReturn}%`,
-                  'summary'
-                )}
-                className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
-              >
-                {copied === "summary" ? "Copied!" : "Copy Summary"}
-              </button>
-            </div>
-            <p className="text-sm text-base-content/70">
-              Calculate fund value growth via lump sum or SIP investments with expense ratio
-            </p>
-            
-            {/* Investment Type */}
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium text-base-content">Investment Type</span>
-              </label>
-              <select
-                value={details.investmentType}
-                onChange={(e) => setDetails({ ...details, investmentType: e.target.value as 'lumpsum' | 'sip' })}
-                className="select select-bordered w-full"
-              >
-                <option value="lumpsum">Lump Sum Investment</option>
-                <option value="sip">Systematic Investment Plan (SIP)</option>
-              </select>
-            </div>
+            {/* Investment Type and Fund Type - Side by side on larger screens */}
+            <div className="flex flex-col lg:flex-row gap-4">
+              {/* Investment Type - Takes more space on large screens */}
+              <div className="w-full lg:w-3/4">
+                <div className="form-control">
+                  <label className="label">
+                    <span className="label-text font-medium text-base-content">Investment Type</span>
+                    <span className="label-text-alt text-base-content/60">Required</span>
+                  </label>
+                  <select
+                    value={details.investmentType}
+                    onChange={(e) => setDetails({ ...details, investmentType: e.target.value as 'lumpsum' | 'sip' })}
+                    className="select select-bordered w-full"
+                  >
+                    <option value="lumpsum">Lump Sum Investment</option>
+                    <option value="sip">Systematic Investment Plan (SIP)</option>
+                  </select>
+                  <div className="mt-2 text-sm text-base-content/50">
+                    <span className="block sm:inline">
+                      Choose between one-time or regular investments
+                    </span>
+                  </div>
+                </div>
+              </div>
 
-            {/* Fund Type */}
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium text-base-content">Fund Type</span>
-              </label>
-              <select
-                value={details.fundType}
-                onChange={(e) => setDetails({ ...details, fundType: e.target.value as any })}
-                className="select select-bordered w-full"
-              >
-                <option value="equity">Equity Funds</option>
-                <option value="debt">Debt Funds</option>
-                <option value="hybrid">Hybrid Funds</option>
-                <option value="index">Index Funds</option>
-                <option value="sectoral">Sectoral Funds</option>
-              </select>
-              <div className="mt-1 text-xs text-base-content/60">
-                {fundTypeInfo.description}
+              {/* Fund Type - Takes less space on large screens */}
+              <div className="w-full lg:w-1/4">
+                <div className="form-control">
+                  <label className="label">
+                    <span className="label-text font-medium text-base-content">Fund Type</span>
+                    <span className="label-text-alt text-base-content/60">Required</span>
+                  </label>
+                  <select
+                    value={details.fundType}
+                    onChange={(e) => setDetails({ ...details, fundType: e.target.value as any })}
+                    className="select select-bordered w-full"
+                  >
+                    <option value="equity">Equity Funds</option>
+                    <option value="debt">Debt Funds</option>
+                    <option value="hybrid">Hybrid Funds</option>
+                    <option value="index">Index Funds</option>
+                    <option value="sectoral">Sectoral Funds</option>
+                  </select>
+                  <div className="mt-2 text-sm text-base-content/50">
+                    <span className="block sm:inline">
+                      {fundTypeInfo.description}
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
+
+            {/* Currency Selector */}
+            <CurrencySelector
+              selectedCurrency={selectedCurrency}
+              onCurrencyChange={setSelectedCurrency}
+            />
 
             {/* Investment Amount */}
             {details.investmentType === 'lumpsum' ? (
               <div className="form-control">
                 <label className="label">
-                  <span className="label-text font-medium text-base-content">Lump Sum Amount (₹)</span>
+                  <span className="label-text font-medium text-base-content">Lump Sum Amount</span>
+                  <span className="label-text-alt text-base-content/60">Required</span>
                 </label>
                 <input
                   type="number"
                   value={details.lumpsumAmount}
                   onChange={(e) => setDetails({ ...details, lumpsumAmount: Number(e.target.value) })}
+                  placeholder="Enter lump sum amount"
                   className="input input-bordered w-full"
                   min="1000"
                   step="1000"
                 />
+                <AmountInWords amount={details.lumpsumAmount} currency={selectedCurrency} />
+                <div className="mt-2 text-sm text-base-content/50">
+                  <span className="block sm:inline">
+                    One-time investment amount
+                  </span>
+                </div>
               </div>
             ) : (
               <div className="space-y-3">
                 <div className="form-control">
                   <label className="label">
-                    <span className="label-text font-medium text-base-content">SIP Amount (₹)</span>
+                    <span className="label-text font-medium text-base-content">SIP Amount</span>
+                    <span className="label-text-alt text-base-content/60">Required</span>
                   </label>
                   <input
                     type="number"
                     value={details.sipAmount}
                     onChange={(e) => setDetails({ ...details, sipAmount: Number(e.target.value) })}
+                    placeholder="Enter SIP amount"
                     className="input input-bordered w-full"
                     min="500"
                     step="500"
                   />
+                  <AmountInWords amount={details.sipAmount} currency={selectedCurrency} />
+                  <div className="mt-2 text-sm text-base-content/50">
+                    <span className="block sm:inline">
+                      Regular investment amount per period
+                    </span>
+                  </div>
                 </div>
                 <div className="form-control">
                   <label className="label">
@@ -420,74 +490,121 @@ export default function MutualFundCalculator() {
               </div>
             )}
 
-            {/* Expected Return */}
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium text-base-content">Expected Return (% per annum)</span>
-              </label>
-              <input
-                type="number"
-                value={details.expectedReturn}
-                onChange={(e) => setDetails({ ...details, expectedReturn: Number(e.target.value) })}
-                className="input input-bordered w-full"
-                min="1"
-                max="30"
-                step="0.5"
-              />
-              <div className="mt-1 text-xs text-base-content/60">
-                Historical returns: Equity 10-15%, Debt 6-8%, Hybrid 8-12%
+            {/* Expected Return and Expense Ratio - Side by side */}
+            <div className="flex flex-col lg:flex-row gap-4">
+              <div className="w-full lg:w-1/2">
+                <div className="form-control">
+                  <label className="label">
+                    <span className="label-text font-medium text-base-content">Expected Return (% per annum)</span>
+                    <span className="label-text-alt text-base-content/60">Required</span>
+                  </label>
+                  <input
+                    type="number"
+                    value={details.expectedReturn}
+                    onChange={(e) => setDetails({ ...details, expectedReturn: Number(e.target.value) })}
+                    placeholder="Enter expected return"
+                    className="input input-bordered w-full"
+                    min="1"
+                    max="30"
+                    step="0.5"
+                  />
+                  <div className="mt-2 text-sm text-base-content/50">
+                    <span className="block sm:inline">
+                      Historical: Equity 10-15%, Debt 6-8%
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="w-full lg:w-1/2">
+                <div className="form-control">
+                  <label className="label">
+                    <span className="label-text font-medium text-base-content">Expense Ratio (% per annum)</span>
+                    <span className="label-text-alt text-base-content/60">Required</span>
+                  </label>
+                  <input
+                    type="number"
+                    value={details.expenseRatio}
+                    onChange={(e) => setDetails({ ...details, expenseRatio: Number(e.target.value) })}
+                    placeholder="Enter expense ratio"
+                    className="input input-bordered w-full"
+                    min="0.1"
+                    max="5"
+                    step="0.1"
+                  />
+                  <div className="mt-2 text-sm text-base-content/50">
+                    <span className="block sm:inline">
+                      Typical: Equity 1.5-2%, Index 0.1-0.5%
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Expense Ratio */}
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium text-base-content">Expense Ratio (% per annum)</span>
-              </label>
-              <input
-                type="number"
-                value={details.expenseRatio}
-                onChange={(e) => setDetails({ ...details, expenseRatio: Number(e.target.value) })}
-                className="input input-bordered w-full"
-                min="0.1"
-                max="5"
-                step="0.1"
-              />
-              <div className="mt-1 text-xs text-base-content/60">
-                Typical: Equity 1.5-2%, Debt 0.5-1%, Index 0.1-0.5%
+            {/* Investment Period and Start Year - Side by side */}
+            <div className="flex flex-col lg:flex-row gap-4">
+              <div className="w-full lg:w-1/2">
+                <div className="form-control">
+                  <label className="label">
+                    <span className="label-text font-medium text-base-content">Investment Period (Years)</span>
+                    <span className="label-text-alt text-base-content/60">Required</span>
+                  </label>
+                  <input
+                    type="number"
+                    value={details.investmentPeriod}
+                    onChange={(e) => setDetails({ ...details, investmentPeriod: Number(e.target.value) })}
+                    placeholder="Enter investment period"
+                    className="input input-bordered w-full"
+                    min="1"
+                    max="30"
+                    step="1"
+                  />
+                </div>
+              </div>
+
+              <div className="w-full lg:w-1/2">
+                <div className="form-control">
+                  <label className="label">
+                    <span className="label-text font-medium text-base-content">Start Year</span>
+                  </label>
+                  <input
+                    type="number"
+                    value={details.startYear}
+                    onChange={(e) => setDetails({ ...details, startYear: Number(e.target.value) })}
+                    placeholder="Enter start year"
+                    className="input input-bordered w-full"
+                    min="2000"
+                    max="2050"
+                    step="1"
+                  />
+                </div>
               </div>
             </div>
 
-            {/* Investment Period */}
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium text-base-content">Investment Period (Years)</span>
-              </label>
-              <input
-                type="number"
-                value={details.investmentPeriod}
-                onChange={(e) => setDetails({ ...details, investmentPeriod: Number(e.target.value) })}
-                className="input input-bordered w-full"
-                min="1"
-                max="30"
-                step="1"
-              />
-            </div>
-
-            {/* Start Year */}
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium text-base-content">Start Year</span>
-              </label>
-              <input
-                type="number"
-                value={details.startYear}
-                onChange={(e) => setDetails({ ...details, startYear: Number(e.target.value) })}
-                className="input input-bordered w-full"
-                min="2000"
-                max="2050"
-                step="1"
-              />
+            {/* Action buttons - positioned above Advanced Options */}
+            <div className="flex justify-end gap-2">
+              <button
+                onClick={() => copyToClipboard(
+                  `Mutual Fund Calculator Summary\nInvestment Type: ${details.investmentType === 'lumpsum' ? 'Lump Sum' : 'SIP'}\nFund Type: ${fundTypeInfo.name}\nTotal Investment: ${getCurrencySymbol(selectedCurrency)}${details.totalInvestment.toLocaleString()}\nTotal Value: ${getCurrencySymbol(selectedCurrency)}${details.totalValue.toLocaleString()}\nNet Gains: ${getCurrencySymbol(selectedCurrency)}${details.netGains.toLocaleString()}\nAnnualized Return: ${details.annualizedReturn}%`,
+                  'summary'
+                )}
+                disabled={details.totalValue === 0}
+                className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy Summary</span>
+              </button>
+              <button
+                onClick={clearAll}
+                className="btn btn-outline btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <span className="hidden sm:inline">Clear</span>
+              </button>
             </div>
 
             {/* Advanced Options */}
@@ -496,12 +613,16 @@ export default function MutualFundCalculator() {
                 onClick={() => setShowAdvanced(!showAdvanced)}
                 className="btn btn-ghost btn-sm justify-start"
               >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
                 Advanced Options
               </button>
             </div>
 
             {showAdvanced && (
               <div className="space-y-4 p-4 bg-base-200/50 rounded-lg">
+                {/* Inflation Rate */}
                 <div className="form-control">
                   <label className="label">
                     <span className="label-text font-medium text-base-content">Inflation Rate (% per annum)</span>
@@ -510,128 +631,282 @@ export default function MutualFundCalculator() {
                     type="number"
                     value={details.inflationRate}
                     onChange={(e) => setDetails({ ...details, inflationRate: Number(e.target.value) })}
+                    placeholder="Enter inflation rate"
                     className="input input-bordered w-full"
                     min="0"
                     max="15"
                     step="0.5"
                   />
-                  <div className="mt-1 text-xs text-base-content/60">
-                    Used to calculate real returns (inflation-adjusted)
+                  <div className="mt-2 text-sm text-base-content/50">
+                    <span className="block sm:inline">
+                      Used to calculate real returns (inflation-adjusted)
+                    </span>
                   </div>
                 </div>
               </div>
             )}
           </div>
         </div>
-        
-        {/* Results Section */}
-        <div className="space-y-3 flex-1">
-          <div className="card bg-base-100 shadow-xs">
+
+        {/* Results Section - Right Side */}
+        <div className="space-y-3">
+          {/* Calculate Button */}
+          <div className="card bg-base-100">
             <div className="card-body">
-              <h3 className="card-title text-base">Investment Summary</h3>
-              <div className="space-y-3">
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Investment Type:</span>
-                  <span className="font-semibold capitalize">{details.investmentType}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Fund Type:</span>
-                  <span className="font-semibold">{fundTypeInfo.name}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Expected Return:</span>
-                  <span className="font-semibold text-success">{details.expectedReturn}%</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Expense Ratio:</span>
-                  <span className="font-semibold text-warning">{details.expenseRatio}%</span>
-                </div>
-                <div className="divider"></div>
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Total Investment:</span>
-                  <span className="font-semibold text-info">₹{details.totalInvestment.toLocaleString()}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Total Value:</span>
-                  <span className="font-bold text-lg text-primary">₹{details.totalValue.toLocaleString()}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Total Gains:</span>
-                  <span className="font-semibold text-success">₹{details.totalGains.toLocaleString()}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Expenses Paid:</span>
-                  <span className="font-semibold text-error">₹{details.expensePaid.toLocaleString()}</span>
-                </div>
-                <div className="divider"></div>
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Net Gains:</span>
-                  <span className="font-semibold text-success">₹{details.netGains.toLocaleString()}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Annualized Return:</span>
-                  <span className="font-semibold text-success">{details.annualizedReturn}%</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-base-content/70">Real Return:</span>
-                  <span className="font-semibold text-warning">{details.realReturn}%</span>
-                </div>
-              </div>
+              <button
+                onClick={calculateMutualFund}
+                className="btn btn-primary w-full btn-lg"
+                disabled={
+                  (details.investmentType === 'lumpsum' && details.lumpsumAmount <= 0) ||
+                  (details.investmentType === 'sip' && details.sipAmount <= 0) ||
+                  details.expectedReturn <= 0 ||
+                  details.expenseRatio < 0 ||
+                  details.investmentPeriod <= 0
+                }
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+                Calculate Returns
+              </button>
+              {!isCalculated && (
+                <p className="text-sm text-base-content/60 text-center mt-2">
+                  Enter investment details and click Calculate to see results
+                </p>
+              )}
             </div>
           </div>
 
-          {/* Charts Section */}
-          <div className="card bg-base-100 shadow-xs">
-            <div className="card-body">
-              <div className="flex justify-between items-center mb-4">
-                <h3 className="card-title text-base">Visual Analysis</h3>
-                <div className="flex gap-1">
-                  <button
-                    onClick={() => setActiveChart('growth')}
-                    className={`btn btn-xs ${activeChart === 'growth' ? 'btn-primary' : 'btn-ghost'}`}
-                  >
-                    Growth
-                  </button>
-                  <button
-                    onClick={() => setActiveChart('breakdown')}
-                    className={`btn btn-xs ${activeChart === 'breakdown' ? 'btn-primary' : 'btn-ghost'}`}
-                  >
-                    Breakdown
-                  </button>
+          {/* Investment Summary - Only show when calculated */}
+          {isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Investment Summary</h3>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Investment Type:</span>
+                    <span className="font-semibold capitalize">{details.investmentType}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Fund Type:</span>
+                    <span className="font-semibold">{fundTypeInfo.name}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Expected Return:</span>
+                    <span className="font-semibold text-success">{details.expectedReturn}%</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Expense Ratio:</span>
+                    <span className="font-semibold text-warning">{details.expenseRatio}%</span>
+                  </div>
+                  <div className="divider"></div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Total Investment:</span>
+                    <span className="font-semibold text-info">{getCurrencySymbol(selectedCurrency)}{details.totalInvestment.toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Total Value:</span>
+                    <span className="font-bold text-lg text-primary">{getCurrencySymbol(selectedCurrency)}{details.totalValue.toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Total Gains:</span>
+                    <span className="font-semibold text-success">{getCurrencySymbol(selectedCurrency)}{details.totalGains.toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Expenses Paid:</span>
+                    <span className="font-semibold text-error">{getCurrencySymbol(selectedCurrency)}{details.expensePaid.toLocaleString()}</span>
+                  </div>
+                  <div className="divider"></div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Net Gains:</span>
+                    <span className="font-semibold text-success">{getCurrencySymbol(selectedCurrency)}{details.netGains.toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Annualized Return:</span>
+                    <span className="font-semibold text-success">{details.annualizedReturn}%</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Real Return:</span>
+                    <span className="font-semibold text-warning">{details.realReturn}%</span>
+                  </div>
                 </div>
               </div>
-              
-              <div className="h-64">
-                {activeChart === 'growth' && (
-                  <Line data={growthChartData} options={chartOptions} />
-                )}
-                {activeChart === 'breakdown' && (
-                  <Doughnut data={breakdownChartData} options={chartOptions} />
-                )}
+            </div>
+          )}
+
+          {/* Charts Section - Only show when calculated */}
+          {isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <div className="flex justify-between items-center mb-4">
+                  <h3 className="card-title text-base">Visual Analysis</h3>
+                  <div className="flex gap-1">
+                    <button
+                      onClick={() => setActiveChart('growth')}
+                      className={`btn btn-xs ${activeChart === 'growth' ? 'btn-primary' : 'btn-ghost'}`}
+                    >
+                      Growth
+                    </button>
+                    <button
+                      onClick={() => setActiveChart('breakdown')}
+                      className={`btn btn-xs ${activeChart === 'breakdown' ? 'btn-primary' : 'btn-ghost'}`}
+                    >
+                      Breakdown
+                    </button>
+                    <button
+                      onClick={() => setActiveChart('composition')}
+                      className={`btn btn-xs ${activeChart === 'composition' ? 'btn-primary' : 'btn-ghost'}`}
+                    >
+                      Composition
+                    </button>
+                    <button
+                      onClick={() => setActiveChart('yearly')}
+                      className={`btn btn-xs ${activeChart === 'yearly' ? 'btn-primary' : 'btn-ghost'}`}
+                    >
+                      Yearly
+                    </button>
+                  </div>
+                </div>
+                
+                <div className="h-64">
+                  {activeChart === 'growth' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart
+                        data={growthData}
+                        margin={{
+                          top: 10,
+                          right: 30,
+                          left: 0,
+                          bottom: 0,
+                        }}
+                      >
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="year" />
+                        <YAxis 
+                          tickFormatter={(value) => `${getCurrencySymbol(selectedCurrency)}${(value / 100000).toFixed(1)}L`}
+                        />
+                        <Tooltip content={<GrowthTooltip />} />
+                        <Legend />
+                        <Line type="monotone" dataKey="cumulativeInvestment" stroke="#0088FE" strokeWidth={2} dot={false} />
+                        <Line type="monotone" dataKey="netValue" stroke="#00C49F" strokeWidth={2} dot={false} />
+                        <Line type="monotone" dataKey="inflationAdjustedValue" stroke="#FF8042" strokeWidth={2} dot={false} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  )}
+                  
+                  {activeChart === 'breakdown' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart>
+                        <Pie
+                          data={breakdownData}
+                          cx="50%"
+                          cy="50%"
+                          labelLine={false}
+                          outerRadius={80}
+                          fill="#8884d8"
+                          dataKey="value"
+                          label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(1)}%`}
+                        >
+                          {breakdownData.map((entry, index) => (
+                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                          ))}
+                        </Pie>
+                        <Tooltip 
+                          formatter={(value) => [`${getCurrencySymbol(selectedCurrency)}${Number(value).toLocaleString()}`, '']}
+                        />
+                        <Legend />
+                      </PieChart>
+                    </ResponsiveContainer>
+                  )}
+                  
+                  {activeChart === 'composition' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <AreaChart
+                        data={compositionData}
+                        margin={{
+                          top: 10,
+                          right: 30,
+                          left: 0,
+                          bottom: 0,
+                        }}
+                      >
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="year" />
+                        <YAxis 
+                          tickFormatter={(value) => `${getCurrencySymbol(selectedCurrency)}${(value / 1000).toFixed(0)}k`}
+                        />
+                        <Tooltip content={<CompositionTooltip />} />
+                        <Area type="monotone" dataKey="investment" stackId="1" stroke="#0088FE" fill="#0088FE" />
+                        <Area type="monotone" dataKey="gains" stackId="1" stroke="#00C49F" fill="#00C49F" />
+                        <Legend />
+                      </AreaChart>
+                    </ResponsiveContainer>
+                  )}
+                  
+                  {activeChart === 'yearly' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart
+                        data={yearlyBreakdown}
+                        margin={{
+                          top: 10,
+                          right: 30,
+                          left: 0,
+                          bottom: 0,
+                        }}
+                      >
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="year" />
+                        <YAxis 
+                          tickFormatter={(value) => `${getCurrencySymbol(selectedCurrency)}${(value / 100000).toFixed(1)}L`}
+                        />
+                        <Tooltip content={<YearlyTooltip />} />
+                        <Legend />
+                        <Bar dataKey="investment" stackId="a" fill="#0088FE" name="Investment" />
+                        <Bar dataKey="gains" stackId="a" fill="#00C49F" name="Gains" />
+                        <Bar dataKey="expenses" stackId="a" fill="#FF8042" name="Expenses" />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
+          )}
+
+          {/* Quick Actions - Only show when calculated */}
+          {isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Quick Actions</h3>
+                <div className="space-y-2">
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      onClick={() => copyToClipboard(
+                        breakdown.map(item => 
+                          `Year ${item.year}: Investment ${getCurrencySymbol(selectedCurrency)}${item.investment.toLocaleString()}, Net Value ${getCurrencySymbol(selectedCurrency)}${item.netValue.toLocaleString()}, Gains ${getCurrencySymbol(selectedCurrency)}${item.gains.toLocaleString()}`
+                        ).join('\n'),
+                        'breakdown'
+                      )}
+                      disabled={breakdown.length === 0}
+                      className="btn btn-outline btn-sm"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                      </svg>
+                      Copy Breakdown
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
       {/* Year Breakdown Table */}
-      {breakdown.length > 0 && (
+      {isCalculated && breakdown.length > 0 && (
         <div className="card bg-base-100 shadow-xs">
           <div className="card-body">
-            <div className="flex justify-between items-center mb-4">
-              <h3 className="card-title text-base">Year-wise Breakdown</h3>
-              <button
-                onClick={() => copyToClipboard(
-                  breakdown.map(item => 
-                    `Year ${item.year}: Investment ₹${item.investment.toLocaleString()}, Net Value ₹${item.netValue.toLocaleString()}, Gains ₹${item.gains.toLocaleString()}`
-                  ).join('\n'),
-                  'breakdown'
-                )}
-                className="btn btn-outline btn-sm"
-              >
-                {copied === "breakdown" ? "Copied!" : "Copy Breakdown"}
-              </button>
-            </div>
+            <h3 className="card-title text-base">Year-wise Breakdown</h3>
             <div className="overflow-x-auto">
               <table className="table table-zebra w-full">
                 <thead>
@@ -646,56 +921,45 @@ export default function MutualFundCalculator() {
                   </tr>
                 </thead>
                 <tbody>
-                  {breakdown.map((item) => (
+                  {breakdown.slice(0, displayedYears).map((item) => (
                     <tr key={item.year}>
                       <td className="font-mono">{item.year}</td>
-                      <td className="font-mono">₹{item.investment.toLocaleString()}</td>
-                      <td className="font-mono">₹{item.cumulativeInvestment.toLocaleString()}</td>
-                      <td className="font-mono text-success">₹{item.gains.toLocaleString()}</td>
-                      <td className="font-mono text-error">₹{item.expense.toLocaleString()}</td>
-                      <td className="font-mono font-bold">₹{item.netValue.toLocaleString()}</td>
-                      <td className="font-mono text-warning">₹{item.inflationAdjustedValue.toLocaleString()}</td>
+                      <td className="font-mono">{getCurrencySymbol(selectedCurrency)}{item.investment.toLocaleString()}</td>
+                      <td className="font-mono">{getCurrencySymbol(selectedCurrency)}{item.cumulativeInvestment.toLocaleString()}</td>
+                      <td className="font-mono text-success">{getCurrencySymbol(selectedCurrency)}{item.gains.toLocaleString()}</td>
+                      <td className="font-mono text-error">{getCurrencySymbol(selectedCurrency)}{item.expense.toLocaleString()}</td>
+                      <td className="font-mono font-bold">{getCurrencySymbol(selectedCurrency)}{item.netValue.toLocaleString()}</td>
+                      <td className="font-mono text-warning">{getCurrencySymbol(selectedCurrency)}{item.inflationAdjustedValue.toLocaleString()}</td>
                     </tr>
                   ))}
+                  {breakdown.length > displayedYears && (
+                    <tr>
+                      <td colSpan={7} className="text-center text-base-content/60">
+                        ... and {breakdown.length - displayedYears} more years
+                      </td>
+                    </tr>
+                  )}
                 </tbody>
               </table>
+            </div>
+            <div className="mt-4 text-center">
+              {breakdown.length > displayedYears ? (
+                <button
+                  onClick={() => setDisplayedYears(Math.min(displayedYears + 5, breakdown.length))}
+                  className="btn btn-outline btn-sm"
+                >
+                  Show {Math.min(5, breakdown.length - displayedYears)} More Years
+                </button>
+              ) : (
+                <div className="text-sm text-base-content/60">
+                  All {breakdown.length} years displayed
+                </div>
+              )}
             </div>
           </div>
         </div>
       )}
-      
-      {/* About Section */}
-      <div className="card bg-base-100 shadow-xs">
-        <div className="card-body">
-          <h3 className="card-title text-base">About Mutual Funds</h3>
-          <div className="space-y-3 text-sm">
-            <p className="text-base-content/80 leading-relaxed">
-              Mutual funds pool money from multiple investors to invest in a diversified portfolio of stocks, bonds, or other securities. They offer professional management, diversification, and accessibility to various asset classes.
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <h4 className="font-medium mb-2">Investment Types:</h4>
-                <ul className="space-y-1 text-xs">
-                  <li>• Lump Sum: One-time investment</li>
-                  <li>• SIP: Regular periodic investments</li>
-                  <li>• STP: Systematic Transfer Plan</li>
-                  <li>• SWP: Systematic Withdrawal Plan</li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-medium mb-2">Key Considerations:</h4>
-                <ul className="space-y-1 text-xs">
-                  <li>• Expense ratio affects net returns</li>
-                  <li>• Past performance ≠ future returns</li>
-                  <li>• Diversification reduces risk</li>
-                  <li>• Long-term investing recommended</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      {/* FAQ Section */}</div>
+
+    </div>
   );
 } 
