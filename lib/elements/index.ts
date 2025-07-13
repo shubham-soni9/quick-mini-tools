@@ -99,6 +99,24 @@ import { berkelium } from './97_berkelium';
 import { californium } from './98_californium';
 import { einsteinium } from './99_einsteinium';
 import { fermium } from './100_fermium';
+import { mendelevium } from './101_mendelevium';
+import { nobelium } from './102_nobelium';
+import { lawrencium } from './103_lawrencium';
+import { rutherfordium } from './104_rutherfordium';
+import { dubnium } from './105_dubnium';
+import { seaborgium } from './106_seaborgium';
+import { bohrium } from './107_bohrium';
+import { hassium } from './108_hassium';
+import { meitnerium } from './109_meitnerium';
+import { darmstadtium } from './110_darmstadtium';
+import { roentgenium } from './111_roentgenium';
+import { copernicium } from './112_copernicium';
+import { nihonium } from './113_nihonium';
+import { flerovium } from './114_flerovium';
+import { moscovium } from './115_moscovium';
+import { livermorium } from './116_livermorium';
+import { tennessine } from './117_tennessine';
+import { oganesson } from './118_oganesson';
 
 export const elements: ElementProperties[] = [
   hydrogen,
@@ -201,6 +219,24 @@ export const elements: ElementProperties[] = [
   californium,
   einsteinium,
   fermium,
+  mendelevium,
+  nobelium,
+  lawrencium,
+  rutherfordium,
+  dubnium,
+  seaborgium,
+  bohrium,
+  hassium,
+  meitnerium,
+  darmstadtium,
+  roentgenium,
+  copernicium,
+  nihonium,
+  flerovium,
+  moscovium,
+  livermorium,
+  tennessine,
+  oganesson,
 ];
 
 export const elementsMap = new Map<number, ElementProperties>();
