@@ -163,7 +163,7 @@ export default function CategoryPage({
                       {index + 1}.
                     </span>
                     <Link 
-                      href={`/${categorySlug}/${tool.id.replace(`${categorySlug}-`, '')}`}
+                      href={`/${categorySlug}/${tool.id}`}
                       className="flex items-center space-x-3 hover:text-primary transition-colors duration-200"
                     >
                       <span className="text-lg">{tool.icon}</span>
@@ -180,7 +180,7 @@ export default function CategoryPage({
                 {subcategoryTools.map((tool, index) => (
                   <Link 
                     key={tool.id}
-                    href={`/${categorySlug}/${tool.id.replace(`${categorySlug}-`, '')}`}
+                    href={`/${categorySlug}/${tool.id}`}
                     className="flex items-center space-x-3 p-3 rounded-lg hover:bg-base-200 transition-all duration-200 hover:scale-105"
                   >
                     <span className="text-base-content/60 font-medium min-w-[2rem]">
