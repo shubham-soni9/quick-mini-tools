@@ -29,6 +29,26 @@ import { cobalt } from './27_cobalt';
 import { nickel } from './28_nickel';
 import { copper } from './29_copper';
 import { zinc } from './30_zinc';
+import { gallium } from './31_gallium';
+import { germanium } from './32_germanium';
+import { arsenic } from './33_arsenic';
+import { selenium } from './34_selenium';
+import { bromine } from './35_bromine';
+import { krypton } from './36_krypton';
+import { rubidium } from './37_rubidium';
+import { strontium } from './38_strontium';
+import { yttrium } from './39_yttrium';
+import { zirconium } from './40_zirconium';
+import { niobium } from './41_niobium';
+import { molybdenum } from './42_molybdenum';
+import { technetium } from './43_technetium';
+import { ruthenium } from './44_ruthenium';
+import { rhodium } from './45_rhodium';
+import { palladium } from './46_palladium';
+import { silver } from './47_silver';
+import { cadmium } from './48_cadmium';
+import { indium } from './49_indium';
+import { tin } from './50_tin';
 
 export const elements: ElementProperties[] = [
   hydrogen,
@@ -61,7 +81,26 @@ export const elements: ElementProperties[] = [
   nickel,
   copper,
   zinc,
-  // Add all other elements here as they are created
+  gallium,
+  germanium,
+  arsenic,
+  selenium,
+  bromine,
+  krypton,
+  rubidium,
+  strontium,
+  yttrium,
+  zirconium,
+  niobium,
+  molybdenum,
+  technetium,
+  ruthenium,
+  rhodium,
+  palladium,
+  silver,
+  cadmium,
+  indium,
+  tin,
 ];
 
 export const elementsMap = new Map<number, ElementProperties>();
