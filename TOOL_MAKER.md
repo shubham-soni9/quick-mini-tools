@@ -12,54 +12,73 @@ Go to `app/components/`. Here you will see all the categories of tools.
 
 ### Step 2:
 
-Pick construction category and check tools
-1. Metal Roofing Calculator
-2. Roof Pitch Calculator
-3. Roofing Calculator
-4. Shingle Calculator
-5. Slate Roofing Calculator
-6. Tile Roofing Calculator
-7. Foundation Calculator
-8. Joist Calculator
-9. Load Calculator
-10. Retaining Wall Calculator
-11. Steel Beam Calculator
-12. Truss Calculator
-13. Wall Calculator
-14. Electrical Load Calculator
-15. Electrical Wire Calculator
-16. Outlet Calculator
-17. Panel Board Calculator
-18. Voltage Drop Calculator
-19. Drainage Calculator
-20. Pipe Calculator
-21. Plumbing Fixture Calculator
-22. Septic Tank Calculator
-23. Water Heater Calculator
-24. Water Supply Calculator
-25. Duct Calculator
-26. Heating Calculator
-27. HVAC Load Calculator
-28. Ventilation Calculator
-29. Driveway Calculator
-30. Fence Calculator
-31. Garden Calculator
-32. Patio Calculator
-33. Paving Calculator
-34. Pool Calculator
-35. Sprinkler Calculator
-36. Walkway Calculator
-37. Labor Cost Calculator
-38. Material Cost Calculator
-39. Project Cost Calculator
-40. Square Footage Calculator
-41. Gradient Calculator
-42. Insulation Calculator
-43. Paint Calculator
-44. Siding Calculator
-45. Stair Calculator
-46. Window Calculator
+Pick ecology category and check tools
+1. Population Growth Calculator
+2. Population Density Calculator
+3. Reproductive Rate Calculator
+4. Productivity Calculator
+5. Succession Calculator
+6. Pollution Dispersion Calculator
+7. Toxicity Assessment Calculator
+8. Thermal Pollution Calculator
+9. Protected Area Calculator
+10. Restoration Success Calculator
+11. Species Richness Calculator
+12. Shannon Diversity Calculator
+13. Simpson Diversity Calculator
+14. Species Abundance Calculator
+15. Phylogenetic Diversity Calculator
+16. Range Shift Calculator
+17. Water Quality Index Calculator
+18. Stream Health Calculator
+19. Wetland Function Calculator
+20. Water Flow Calculator
+21. Sediment Transport Calculator
+22. Riparian Buffer Calculator
+23. Water Stress Calculator
+24. Soil Organic Matter Calculator
+25. Soil Erosion Calculator
+26. Soil Compaction Calculator
+27. Soil Moisture Calculator
+28. Soil pH Calculator
+29. Soil Microbial Activity Calculator
+30. Soil Structure Calculator
+31. Soil Degradation Calculator
+32. Waste Generation Calculator
+33. Waste Reduction Calculator
+34. Recycling Efficiency Calculator
+35. Waste-to-Energy Calculator
+36. Waste Footprint Calculator
+37. Waste Hierarchy Calculator
+38. Waste Prevention Calculator
+39. Renewable Energy Potential Calculator
+40. Energy Return Calculator
 
+Then pick chemistry category and below tools
+1. Atom Calculator
+2. Atomic Mass Calculator
+3. Average Atomic Mass Calculator
+4. Bond Order Calculator
+5. Chemical Name Calculator
+6. Effective Nuclear Charge Calculator
+7. Electron Configuration Calculator
+8. Electronegativity Calculator
+9. Molar Mass Calculator 
+10. Percent Composition Calculator
+11. Percent Ionic Character Calculator
+12. pKa Calculator
+13. AFR Calculator (Air-Fuel Ratio)
+14. Atom Economy Calculator
+15. Grams to Moles Calculator
+16. Hydrogen Ion Concentration Calculator
+17. Molality Calculator
+18. Molarity Calculator
+19. Molar Mass of Gas Calculator
+20. Mole Calculator
+21. Molecular Weight Calculator
+22. Mole Fraction Calculator
+23. Normality Calculator
+24. PPM to Molarity Calculator
 
 ### Step 3:
 
