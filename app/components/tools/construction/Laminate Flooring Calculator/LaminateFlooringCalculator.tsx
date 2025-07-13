@@ -74,7 +74,7 @@ export default function LaminateFlooringCalculator() {
               <input type="number" value={length} onChange={(e) => setLength(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 10" />
             </div>
             <div className="form-control">
-              <label className className="label"><span className="label-text font-medium">Width (feet)</span></label>
+              <label className="label"><span className="label-text font-medium">Width (feet)</span></label>
               <input type="number" value={width} onChange={(e) => setWidth(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 10" />
             </div>
             <div className="form-control">
@@ -146,7 +146,7 @@ export default function LaminateFlooringCalculator() {
                       <Tooltip />
                       <Legend />
                       <Bar dataKey="value" fill="hsl(var(--p))" />
-                    </LineChart>
+                    </BarChart>
                   </ResponsiveContainer>
                 </div>
               </div>

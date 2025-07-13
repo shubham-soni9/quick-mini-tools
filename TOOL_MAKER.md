@@ -13,73 +13,52 @@ Go to `app/components/`. Here you will see all the categories of tools.
 ### Step 2:
 
 Pick construction category and check tools
-1. Ellipse Calculator
-2. Hexagon Calculator
-3. Octagon Calculator
-4. Parallelogram Calculator
-5. Pentagon Calculator
-6. Rectangle Calculator
-7. Rhombus Calculator
-8. Sphere Calculator
-9. Square Calculator
-10. Trapezoid Calculator
-11. Triangle Calculator
-12. Volume Calculator
-13. Ready Mix Concrete Calculator
-14. Flooring Calculator
-15. Hardwood Flooring Calculator
-16. Laminate Flooring Calculator
-17. Marble Tile Calculator
-18. Mosaic Tile Calculator
-19. Porcelain Tile Calculator
-20. Stone Tile Calculator
-21. Vinyl Flooring Calculator
-22. Metal Roofing Calculator
-23. Roof Pitch Calculator
-24. Roofing Calculator
-25. Shingle Calculator
-26. Slate Roofing Calculator
-27. Tile Roofing Calculator
-28. Foundation Calculator
-29. Joist Calculator
-30. Load Calculator
-31. Retaining Wall Calculator
-32. Steel Beam Calculator
-33. Truss Calculator
-34. Wall Calculator
-35. Electrical Load Calculator
-36. Electrical Wire Calculator
-37. Outlet Calculator
-38. Panel Board Calculator
-39. Voltage Drop Calculator
-40. Drainage Calculator
-41. Pipe Calculator
-42. Plumbing Fixture Calculator
-43. Septic Tank Calculator
-44. Water Heater Calculator
-45. Water Supply Calculator
-46. Duct Calculator
-47. Heating Calculator
-48. HVAC Load Calculator
-49. Ventilation Calculator
-50. Driveway Calculator
-51. Fence Calculator
-52. Garden Calculator
-53. Patio Calculator
-54. Paving Calculator
-55. Pool Calculator
-56. Sprinkler Calculator
-57. Walkway Calculator
-58. Labor Cost Calculator
-59. Material Cost Calculator
-60. Project Cost Calculator
-61. Square Footage Calculator
-62. Gradient Calculator
-63. Insulation Calculator
-64. Paint Calculator
-65. Siding Calculator
-66. Stair Calculator
-67. Window Calculator
+1. Metal Roofing Calculator
+2. Roof Pitch Calculator
+3. Roofing Calculator
+4. Shingle Calculator
+5. Slate Roofing Calculator
+6. Tile Roofing Calculator
+7. Foundation Calculator
+8. Joist Calculator
+9. Load Calculator
+10. Retaining Wall Calculator
+11. Steel Beam Calculator
+12. Truss Calculator
+13. Wall Calculator
+14. Electrical Load Calculator
+15. Electrical Wire Calculator
+16. Outlet Calculator
+17. Panel Board Calculator
+18. Voltage Drop Calculator
+19. Drainage Calculator
+20. Pipe Calculator
+21. Plumbing Fixture Calculator
+22. Septic Tank Calculator
+23. Water Heater Calculator
+24. Water Supply Calculator
+25. Duct Calculator
+26. Heating Calculator
+27. HVAC Load Calculator
+28. Ventilation Calculator
+29. Driveway Calculator
+30. Fence Calculator
+31. Garden Calculator
+32. Patio Calculator
+33. Paving Calculator
+34. Pool Calculator
+35. Sprinkler Calculator
+36. Walkway Calculator
+37. Labor Cost Calculator
+38. Material Cost Calculator
+39. Project Cost Calculator
+40. Square Footage Calculator
+41. Gradient Calculator
+42. Insulation Calculator
+43. Paint Calculator
+44. Siding Calculator
+45. Stair Calculator
+46. Window Calculator
 
 
 ### Step 3:

@@ -3,7 +3,7 @@ import { Tool } from '@/app/components/constants';
 export const healthTools: Tool[] = [
   // Health Tools - Body & Fitness Calculators
   {
-    id: "bmi-calculator-body-mass-index",
+    id: "bmi-calculator",
     name: "BMI Calculator (Body Mass Index)",
     description: "Calculate your Body Mass Index to determine weight category and health risk assessment.",
     icon: "⚖️",
@@ -13,7 +13,7 @@ export const healthTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "bmr-calculator-basal-metabolic-rate",
+    id: "bmr-calculator",
     name: "BMR Calculator (Basal Metabolic Rate)",
     description: "Estimate the calories your body needs at rest to maintain basic life functions.",
     icon: "🔥",
