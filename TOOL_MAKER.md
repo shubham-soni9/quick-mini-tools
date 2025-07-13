@@ -13,37 +13,28 @@ Go to `app/components/`. Here you will see all the categories of tools.
 ### Step 2:
 
 Pick ecology category and check tools
-10. Restoration Success Calculator
-11. Species Richness Calculator
-12. Shannon Diversity Calculator
-13. Simpson Diversity Calculator
-14. Species Abundance Calculator
-15. Phylogenetic Diversity Calculator
-16. Range Shift Calculator
-17. Water Quality Index Calculator
-18. Stream Health Calculator
-19. Wetland Function Calculator
-20. Water Flow Calculator
-21. Sediment Transport Calculator
-22. Riparian Buffer Calculator
-23. Water Stress Calculator
-24. Soil Organic Matter Calculator
-25. Soil Erosion Calculator
-26. Soil Compaction Calculator
-27. Soil Moisture Calculator
-28. Soil pH Calculator
-29. Soil Microbial Activity Calculator
-30. Soil Structure Calculator
-31. Soil Degradation Calculator
-32. Waste Generation Calculator
-33. Waste Reduction Calculator
-34. Recycling Efficiency Calculator
-35. Waste-to-Energy Calculator
-36. Waste Footprint Calculator
-37. Waste Hierarchy Calculator
-38. Waste Prevention Calculator
-39. Renewable Energy Potential Calculator
-40. Energy Return Calculator
+1. Wetland Function Calculator
+2. Water Flow Calculator
+3. Sediment Transport Calculator
+4. Riparian Buffer Calculator
+5. Water Stress Calculator
+6. Soil Organic Matter Calculator
+7. Soil Erosion Calculator
+8. Soil Compaction Calculator
+9. Soil Moisture Calculator
+10. Soil pH Calculator
+11. Soil Microbial Activity Calculator
+12. Soil Structure Calculator
+13. Soil Degradation Calculator
+14. Waste Generation Calculator
+15. Waste Reduction Calculator
+16. Recycling Efficiency Calculator
+17. Waste-to-Energy Calculator
+18. Waste Footprint Calculator
+19. Waste Hierarchy Calculator
+20. Waste Prevention Calculator
+21. Renewable Energy Potential Calculator
+22. Energy Return Calculator
 
 Then pick chemistry category and below tools
 1. Atom Calculator
