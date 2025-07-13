@@ -1721,6 +1721,9 @@ import RandomTextGenerator from '../tools/text-tools/Random Text Generator/Rando
 import RandomTextGeneratorAbout from '../tools/text-tools/Random Text Generator/RandomTextGeneratorAbout';
 import { randomtextgeneratorFAQs } from '../tools/text-tools/Random Text Generator/randomtextgeneratorFaqs';
 import PhCalculator from '../tools/chemistry/PH Calculator/PHCalculator';
+import LumpsumVsSIPCalculator from '../tools/finance/Lumpsum Vs SIP Calculator/LumpsumVsSIPCalculator';
+import LumpsumVsSIPCalculatorAbout from '../tools/finance/Lumpsum Vs SIP Calculator/LumpsumVsSIPCalculatorAbout';
+import { lumpsumVsSIPCalculatorFAQs } from '../tools/finance/Lumpsum Vs SIP Calculator/lumpsumvsSIPCalculatorFaqs';
 
 // Component registry mapping - starting with just PersonalLoanCalculator
 const componentRegistry: Record<string, React.ComponentType> = {
@@ -2297,6 +2300,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "siding-calculator": SidingCalculator,
   "stair-calculator": StairCalculator,
   "window-calculator": WindowCalculator,
+  "lumpsum-vs-sip-calculator": LumpsumVsSIPCalculator,
 };
 
 // Function to get tool component by tool ID
@@ -2879,6 +2883,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "siding-calculator": SidingCalculatorAbout,
     "stair-calculator": StairCalculatorAbout,
     "window-calculator": WindowCalculatorAbout,
+    "lumpsum-vs-sip-calculator": LumpsumVsSIPCalculatorAbout,
   };
 
   return aboutComponents[toolId] || null;
@@ -3455,6 +3460,7 @@ export const getToolFaqData = (toolId: string): Array<{ question: string; answer
     "siding-calculator": sidingcalculatorFAQs,
     "stair-calculator": staircalculatorFAQs,
     "window-calculator": windowcalculatorFAQs,
+    "lumpsum-vs-sip-calculator": lumpsumVsSIPCalculatorFAQs,
   };
 
   return faqData[toolId] || null;

@@ -19,6 +19,9 @@ import {
   ResponsiveContainer
 } from 'recharts';
 
+import LumpsumVsSIPCalculatorAbout from './LumpsumVsSIPCalculatorAbout';
+import { lumpsumVsSIPCalculatorFAQs } from './lumpsumvsSIPCalculatorFaqs';
+
 interface InvestmentDetails {
   lumpsumAmount: number;
   sipAmount: number;
@@ -617,37 +620,27 @@ export default function LumpsumVsSIPCalculator() {
       )}
       
       {/* About Section */}
+      <LumpsumVsSIPCalculatorAbout />
+
+      {/* FAQ Section */}
       <div className="card bg-base-100 shadow-xs">
         <div className="card-body">
-          <h3 className="card-title text-base">Lump Sum vs. SIP Investment</h3>
-          <div className="space-y-3 text-sm">
-            <p className="text-base-content/80 leading-relaxed">
-              Both lump sum and SIP (Systematic Investment Plan) are valid investment strategies, each with their own advantages. The choice depends on your financial situation, risk tolerance, and market timing ability.
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <h4 className="font-medium mb-2">Lump Sum Advantages:</h4>
-                <ul className="space-y-1 text-xs">
-                  <li>• Longer time in market</li>
-                  <li>• Higher compound interest</li>
-                  <li>• Lower transaction costs</li>
-                  <li>• Simpler to manage</li>
-                </ul>
+          <h3 className="card-title text-base mb-4">Frequently Asked Questions (FAQs)</h3>
+          <div className="join join-vertical w-full">
+            {lumpsumVsSIPCalculatorFAQs.map((faq, idx) => (
+              <div className="collapse collapse-arrow join-item border border-base-200" key={idx}>
+                <input type="checkbox" className="peer" />
+                <div className="collapse-title text-base font-medium">
+                  {faq.question}
+                </div>
+                <div className="collapse-content text-sm text-base-content/80">
+                  {faq.answer}
+                </div>
               </div>
-              <div>
-                <h4 className="font-medium mb-2">SIP Advantages:</h4>
-                <ul className="space-y-1 text-xs">
-                  <li>• Rupee-cost averaging</li>
-                  <li>• Reduces market timing risk</li>
-                  <li>• Better for regular income</li>
-                  <li>• Disciplined investing</li>
-                </ul>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
-      
-      {/* FAQ Section */}</div>
+    </div>
   );
 } 
