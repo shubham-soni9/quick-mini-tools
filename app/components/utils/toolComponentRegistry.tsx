@@ -124,6 +124,9 @@ import { rdCalculatorFAQs } from '../tools/finance/RD Calculator/RDCalculatorFaq
 import PPFCalculator from '../tools/finance/PPF Calculator/PPFCalculator';
 import PPFCalculatorAbout from '../tools/finance/PPF Calculator/PPFCalculatorAbout';
 import { ppfCalculatorFAQs } from '../tools/finance/PPF Calculator/PPFCalculatorFaqs';
+import MutualFundCalculator from '../tools/finance/Mutual Fund Calculator/MutualFundCalculator';
+import MutualFundCalculatorAbout from '../tools/finance/Mutual Fund Calculator/MutualFundCalculatorAbout';
+import { mutualfundCalculatorFAQs } from '../tools/finance/Mutual Fund Calculator/mutualfundCalculatorFAQs';
 import BodyFatPercentageCalculator from '../tools/Health/Body Fat Percentage Calculator/BodyFatPercentageCalculator';
 import BodyFatPercentageCalculatorAbout from '../tools/Health/Body Fat Percentage Calculator/BodyFatPercentageCalculatorAbout';
 import { bodyFatPercentageCalculatorFAQs } from '../tools/Health/Body Fat Percentage Calculator/bodyFatPercentageCalculatorFAQs';
@@ -1760,6 +1763,7 @@ const componentRegistry: Record<string, React.ComponentType> = {
   "fd-calculator": FDCalculator,
   "rd-calculator": RDCalculator,
   "ppf-calculator": PPFCalculator,
+  "mutual-fund-calculator": MutualFundCalculator,
   "body-fat-percentage-calculator": BodyFatPercentageCalculator,
   "ideal-body-weight-calculator": IdealBodyWeightCalculator,
   "waist-to-hip-ratio-calculator": WaistToHipRatioCalculator,
@@ -2341,6 +2345,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
     "fd-calculator": FDCalculatorAbout,
     "rd-calculator": RDCalculatorAbout,
     "ppf-calculator": PPFCalculatorAbout,
+    "mutual-fund-calculator": MutualFundCalculatorAbout,
     "body-fat-percentage-calculator": BodyFatPercentageCalculatorAbout,
     "ideal-body-weight-calculator": IdealBodyWeightCalculatorAbout,
     "waist-to-hip-ratio-calculator": WaistToHipRatioCalculatorAbout,
@@ -2919,6 +2924,7 @@ export const getToolFaqData = (toolId: string): Array<{ question: string; answer
     "fd-calculator": fdCalculatorFAQs,
     "rd-calculator": rdCalculatorFAQs,
     "ppf-calculator": ppfCalculatorFAQs,
+    "mutual-fund-calculator": mutualfundCalculatorFAQs,
     "body-fat-percentage-calculator": bodyFatPercentageCalculatorFAQs,
     "ideal-body-weight-calculator": idealBodyWeightCalculatorFAQs,
     "waist-to-hip-ratio-calculator": waistToHipRatioCalculatorFAQs,
