@@ -348,6 +348,9 @@ import SignalToNoiseRatioCalculatorAbout from '../tools/physics/Signal To Noise 
 import { signaltonoiseratiocalculatorFAQs } from '../tools/physics/Signal To Noise Ratio Calculator/signaltonoiseratiocalculatorFaqs';
 import TntEquivalentCalculator from '../tools/physics/TNT Equivalent Calculator/TntEquivalentCalculator';
 import TntEquivalentCalculatorAbout from '../tools/physics/TNT Equivalent Calculator/TntEquivalentCalculatorAbout';
+import RefinanceCalculator from '../tools/finance/Refinance Calculator/RefinanceCalculator';
+import RefinanceCalculatorAbout from '../tools/finance/Refinance Calculator/RefinanceCalculatorAbout';
+import { refinanceCalculatorFAQs } from '../tools/finance/Refinance Calculator/RefinanceCalculatorFaqs';
 import { tntequivalentcalculatorFAQs } from '../tools/physics/TNT Equivalent Calculator/tntequivalentcalculatorFaqs';
 import WattConverter from '../tools/physics/Watt Converter/WattConverter';
 import WattConverterAbout from '../tools/physics/Watt Converter/WattConverterAbout';
@@ -1723,6 +1726,7 @@ import PhCalculator from '../tools/chemistry/PH Calculator/PHCalculator';
 const componentRegistry: Record<string, React.ComponentType> = {
   "personal-loan-calculator": PersonalLoanCalculator,
   "mortgage-calculator": MortgageCalculator,
+  "refinance-calculator": RefinanceCalculator,
   "base64-encoder-decoder": Base64Tool,
   "uuid-generator": UuidGeneratorTool,
   "jwt-debugger": JwtDebuggerTool,
@@ -2305,6 +2309,7 @@ export const getToolAboutComponent = (toolId: string): React.ComponentType | nul
   const aboutComponents: Record<string, React.ComponentType> = {
     "personal-loan-calculator": PersonalLoanCalculatorAbout,
     "mortgage-calculator": MortgageCalculatorAbout,
+    "refinance-calculator": RefinanceCalculatorAbout,
     "base64-encoder-decoder": Base64EncoderAbout,
     "uuid-generator": UUIDGeneratorAbout,
     "jwt-debugger": JwtDebuggerAbout,
@@ -2884,6 +2889,7 @@ export const getToolFaqData = (toolId: string): Array<{ question: string; answer
   const faqData: Record<string, Array<{ question: string; answer: string }>> = {
     "personal-loan-calculator": personalLoanCalculatorFAQs,
     "mortgage-calculator": mortgageCalculatorFAQs,
+    "refinance-calculator": refinanceCalculatorFAQs,
     "base64-encoder-decoder": base64ToolFAQs,
     "uuid-generator": uuidGeneratorFAQs,
     "jwt-debugger": jwtDebuggerFAQs,
