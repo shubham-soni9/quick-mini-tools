@@ -37,7 +37,7 @@ export interface ElementProperties {
   electricalConductivity?: number;
   magneticType?: string;
   molarVolume?: number;
-  refractiveIndex?: number;
+  refractiveIndex?: number | null;
   speedOfSound?: number;
   youngsModulus?: number | null;
   shearModulus?: number | null;
@@ -58,7 +58,7 @@ export interface ElementProperties {
   superconductingPoint?: number | null;
   curiePoint?: number | null;
   neelPoint?: number | null;
-  adiabaticIndex?: number;
+  adiabaticIndex?: number | null;
   surfaceTension?: number | null;
   viscosity?: number | null;
   compressibility?: number | null;
