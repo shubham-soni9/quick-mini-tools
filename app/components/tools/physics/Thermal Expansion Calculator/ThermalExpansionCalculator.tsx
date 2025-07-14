@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -14,9 +14,7 @@ import {
   ResponsiveContainer,
   PieChart,
   Pie,
-  Cell,
-  AreaChart,
-  Area
+  Cell
 } from 'recharts';
 
 interface ThermalExpansionDetails {
@@ -59,7 +57,6 @@ export default function ThermalExpansionCalculator() {
   });
 
   const [history, setHistory] = useState<CalculationHistory[]>([]);
-  const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
   const [activeChart, setActiveChart] = useState<'expansion' | 'temperature' | 'material' | 'comparison'>('expansion');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);
@@ -114,10 +111,8 @@ export default function ThermalExpansionCalculator() {
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'history') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   // Clear all

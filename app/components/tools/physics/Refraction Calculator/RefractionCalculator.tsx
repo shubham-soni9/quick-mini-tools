@@ -67,7 +67,6 @@ export default function RefractionCalculator() {
   });
 
   const [isCalculated, setIsCalculated] = useState(false);
-  const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
   const [activeChart, setActiveChart] = useState<'snells' | 'critical' | 'deviation' | 'comparison'>('snells');
   const [calculationHistory, setCalculationHistory] = useState<CalculationHistory[]>([]);
   const [showAdvanced, setShowAdvanced] = useState(false);
@@ -143,10 +142,8 @@ export default function RefractionCalculator() {
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'history') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   // Clear all
@@ -207,7 +204,7 @@ export default function RefractionCalculator() {
   const COLORS = ['#0088FE', '#FF8042', '#FFBB28', '#00C49F'];
 
   // Custom tooltips
-  const SnellsTooltip = ({ active, payload, label }: any) => {
+  const SnellsTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value?: number }>; label?: string }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -221,7 +218,7 @@ export default function RefractionCalculator() {
     return null;
   };
 
-  const CriticalTooltip = ({ active, payload, label }: any) => {
+  const CriticalTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value?: number }>; label?: string }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -354,8 +351,7 @@ export default function RefractionCalculator() {
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
-                  `Incident Angle: ${refractionData.incidentAngle}°\nMedium 1 (${refractionData.medium1}): n₁ = ${refractionData.refractiveIndex1}\nMedium 2 (${refractionData.medium2}): n₂ = ${refractionData.refractiveIndex2}\nRefracted Angle: ${refractionData.refractedAngle}°\nCritical Angle: ${refractionData.criticalAngle}°\nDeviation: ${refractionData.deviationAngle}°\nTotal Internal Reflection: ${refractionData.totalInternalReflection ? 'Yes' : 'No'}`,
-                  'summary'
+                  `Incident Angle: ${refractionData.incidentAngle}°\nMedium 1 (${refractionData.medium1}): n₁ = ${refractionData.refractiveIndex1}\nMedium 2 (${refractionData.medium2}): n₂ = ${refractionData.refractiveIndex2}\nRefracted Angle: ${refractionData.refractedAngle}°\nCritical Angle: ${refractionData.criticalAngle}°\nDeviation: ${refractionData.deviationAngle}°\nTotal Internal Reflection: ${refractionData.totalInternalReflection ? 'Yes' : 'No'}`
                 )}
                 disabled={!isCalculated}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"

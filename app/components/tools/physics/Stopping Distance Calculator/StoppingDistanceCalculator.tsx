@@ -12,7 +12,6 @@ import {
   ResponsiveContainer,
   AreaChart,
   Area,
-  Label,
 } from 'recharts';
 
 // --- Type Definitions ---
@@ -254,7 +253,7 @@ export default function StoppingDistanceCalculator() {
                                <CartesianGrid strokeDasharray="3 3" />
                                <XAxis type="number" hide={true} />
                                <YAxis type="category" dataKey="name" hide={true} />
-                               <Tooltip formatter={(value:number, name, props) => [`${value} ${outputUnit} (${Math.round((value / (props.payload.reaction + props.payload.braking)) * 100)}%)`]}/>
+                               <Tooltip formatter={(value:number, _name, props) => [`${value} ${outputUnit} (${Math.round((value / (props.payload.reaction + props.payload.braking)) * 100)}%)`]}/>
                                <Legend verticalAlign="top"/>
                                <Bar dataKey="reaction" name="Reaction Distance" stackId="a" fill="#8884d8" />
                                <Bar dataKey="braking" name="Braking Distance" stackId="a" fill="#82ca9d" />
@@ -266,7 +265,7 @@ export default function StoppingDistanceCalculator() {
                                 <CartesianGrid strokeDasharray="3 3" />
                                 <XAxis type="number" dataKey="velocity" name="Velocity" domain={['dataMin', 'dataMax']} label={{ value: `Velocity (${velocityUnit})`, position: 'insideBottom', offset: -10 }}/>
                                 <YAxis name="Distance" label={{ value: `Distance (${outputUnit})`, angle: -90, position: 'insideLeft' }}/>
-                                <Tooltip formatter={(value: number, name) => [`${value} ${outputUnit}`, 'Total Distance']} />
+                                <Tooltip formatter={(value: number, _name) => [`${value} ${outputUnit}`, 'Total Distance']} />
                                 <Legend verticalAlign="top"/>
                                 <Area type="monotone" dataKey="distance" name="Total Stopping Distance" stroke="#ff7300" fill="#ff7300" fillOpacity={0.3}/>
                             </AreaChart>

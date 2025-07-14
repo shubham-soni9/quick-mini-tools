@@ -6,16 +6,11 @@ import {
   Line,
   BarChart,
   Bar,
-  PieChart,
-  Pie,
-  Cell,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
-  ResponsiveContainer,
-  AreaChart,
-  Area
+  ResponsiveContainer
 } from "recharts";
 
 interface TimeDilationInputs {
@@ -45,7 +40,6 @@ export default function TimeDilationCalculator() {
   const [result, setResult] = useState<CalculationResult | null>(null);
   const [error, setError] = useState("");
   const [history, setHistory] = useState<any[]>([]);
-  const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
   const [activeChart, setActiveChart] = useState<'dilated_vs_velocity' | 'gamma_vs_velocity' | 'time_breakdown'>('dilated_vs_velocity');
   const [isCalculated, setIsCalculated] = useState(false);
 
@@ -177,10 +171,8 @@ export default function TimeDilationCalculator() {
   }
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'history') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   // Clear all
@@ -227,10 +219,8 @@ export default function TimeDilationCalculator() {
     { velocity: '0.95c', gamma: calculateGamma(0.95 * c), dilatedTime: calculateDilatedTime(1, calculateGamma(0.95 * c)) }
   ];
 
-  const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#FF6B6B'];
-
   // Custom tooltips
-  const DilatedTooltip = ({ active, payload, label }: any) => {
+  const DilatedTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value?: number }>; label?: string }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -244,7 +234,7 @@ export default function TimeDilationCalculator() {
     return null;
   };
 
-  const GammaTooltip = ({ active, payload, label }: any) => {
+  const GammaTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value?: number }>; label?: string }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -405,8 +395,7 @@ export default function TimeDilationCalculator() {
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
-                  `Proper Time: ${result?.properTime.toFixed(2)} s\nDilated Time: ${result?.dilatedTime.toFixed(2)} s\nLorentz Factor: ${result?.gamma.toFixed(2)}\nVelocity: ${result?.velocityC.toFixed(4)}c`,
-                  'summary'
+                  `Proper Time: ${result?.properTime.toFixed(2)} s\nDilated Time: ${result?.dilatedTime.toFixed(2)} s\nLorentz Factor: ${result?.gamma.toFixed(2)}\nVelocity: ${result?.velocityC.toFixed(4)}c`
                 )}
                 disabled={!result}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
