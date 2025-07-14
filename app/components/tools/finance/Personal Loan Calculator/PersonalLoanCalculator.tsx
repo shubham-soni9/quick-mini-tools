@@ -387,13 +387,11 @@ export default function PersonalLoanCalculator() {
                     <span className="label-text-alt text-base-content/60">Required</span>
                   </label>
                   <input
-                    type="number"
-                    value={loanDetails.principal}
-                    onChange={(e) => setLoanDetails({ ...loanDetails, principal: Number(e.target.value) })}
+                    type="text"
+                    value={loanDetails.principal || ''}
+                    onChange={(e) => setLoanDetails({ ...loanDetails, principal: Number(e.target.value) || 0 })}
                     placeholder="Enter loan amount"
                     className="input input-bordered w-full"
-                    min="0"
-                    step="1000"
                   />
                   <AmountInWords amount={loanDetails.principal} currency={selectedCurrency} />
                   <div className="mt-2 text-sm text-base-content/50">
@@ -412,14 +410,11 @@ export default function PersonalLoanCalculator() {
                     <span className="label-text-alt text-base-content/60">Required</span>
                   </label>
                   <input
-                    type="number"
-                    value={loanDetails.interestRate}
-                    onChange={(e) => setLoanDetails({ ...loanDetails, interestRate: Number(e.target.value) })}
+                    type="text"
+                    value={loanDetails.interestRate || ''}
+                    onChange={(e) => setLoanDetails({ ...loanDetails, interestRate: Number(e.target.value) || 0 })}
                     placeholder="Enter interest rate"
                     className="input input-bordered w-full"
-                    min="0"
-                    max="50"
-                    step="0.1"
                   />
                   <div className="mt-2 text-sm text-base-content/50">
                     <span className="block sm:inline">
@@ -444,13 +439,11 @@ export default function PersonalLoanCalculator() {
               </label>
               <div className="flex gap-2">
                 <input
-                  type="number"
-                  value={loanDetails.tenure}
-                  onChange={(e) => setLoanDetails({ ...loanDetails, tenure: Number(e.target.value) })}
+                  type="text"
+                  value={loanDetails.tenure || ''}
+                  onChange={(e) => setLoanDetails({ ...loanDetails, tenure: Number(e.target.value) || 0 })}
                   placeholder="Enter tenure"
                   className="input input-bordered flex-1"
-                  min="1"
-                  max={loanDetails.tenureType === 'years' ? '30' : '360'}
                 />
                 <select
                   value={loanDetails.tenureType}
@@ -516,13 +509,11 @@ export default function PersonalLoanCalculator() {
                   </label>
                   <div className="flex gap-2">
                     <input
-                      type="number"
-                      value={loanDetails.processingFee}
-                      onChange={(e) => setLoanDetails({ ...loanDetails, processingFee: Number(e.target.value) })}
+                      type="text"
+                      value={loanDetails.processingFee || ''}
+                      onChange={(e) => setLoanDetails({ ...loanDetails, processingFee: Number(e.target.value) || 0 })}
                       placeholder="Enter processing fee"
                       className="input input-bordered flex-1"
-                      min="0"
-                      step="0.01"
                     />
                     <select
                       value={loanDetails.processingFeeType}
