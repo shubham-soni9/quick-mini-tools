@@ -1,25 +1,19 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   BarChart,
   Bar,
   LineChart,
   Line,
-  PieChart,
-  Pie,
-  Cell,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
   Legend,
   ResponsiveContainer,
-  AreaChart,
-  Area,
   ComposedChart
 } from 'recharts';
-import AmountInWords from '@/app/components/AmountInWords';
 import CurrencySelector from '@/app/components/CurrencySelector';
 import { getCurrencySymbol } from '@/app/components/utils/currencyUtils';
 
@@ -93,7 +87,6 @@ export default function LoanComparisonCalculator() {
   ]);
 
   const [amortizationSchedules, setAmortizationSchedules] = useState<AmortizationRow[]>([]);
-  const [copied, setCopied] = useState<null | 'summary' | 'schedule'>(null);
   const [activeChart, setActiveChart] = useState<'comparison' | 'cost' | 'balance' | 'yearly'>('comparison');
   const [showDownloadOptions, setShowDownloadOptions] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);
@@ -245,10 +238,8 @@ export default function LoanComparisonCalculator() {
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'schedule') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   // Download as CSV
@@ -559,8 +550,7 @@ export default function LoanComparisonCalculator() {
                 onClick={() => copyToClipboard(
                   loanOptions.map(opt => 
                     `${opt.name}: EMI ₹${opt.emi.toLocaleString()}, Total Interest ₹${opt.totalInterest.toLocaleString()}, Total Amount ₹${opt.totalAmount.toLocaleString()}`
-                  ).join('\n'),
-                  'summary'
+                  ).join('\n')
                 )}
                 disabled={!isCalculated}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -783,8 +773,7 @@ export default function LoanComparisonCalculator() {
                             values.push(`${option.name}: EMI ₹${row[`${option.id}_emi`] || 0}, Balance ₹${row[`${option.id}_balance`] || 0}`);
                           });
                           return values.join(' | ');
-                        }).join('\n'),
-                        'schedule'
+                        }).join('\n')
                       )}
                       disabled={amortizationSchedules.length === 0}
                       className="btn btn-outline btn-sm"
