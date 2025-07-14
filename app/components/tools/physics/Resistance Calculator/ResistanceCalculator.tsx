@@ -94,7 +94,7 @@ export default function ResistanceCalculator() {
   };
 
   // Calculate power: P = I²R = VI
-  const calculatePower = (voltage: number, current: number, resistance: number): number => {
+  const calculatePower = (voltage: number, current: number): number => {
     return voltage * current;
   };
 
@@ -111,7 +111,7 @@ export default function ResistanceCalculator() {
       resistanceDetails.temperatureCoefficient
     );
     
-    const power = calculatePower(resistanceDetails.voltage, resistanceDetails.current, resistance);
+    const power = calculatePower(resistanceDetails.voltage, resistanceDetails.current);
     
     const newCalculation: CalculationHistory = {
       id: Date.now(),
@@ -133,7 +133,7 @@ export default function ResistanceCalculator() {
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'history') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
   };
 
@@ -165,7 +165,7 @@ export default function ResistanceCalculator() {
         temperatureCoefficient: materialProps.tempCoeff
       }));
     }
-  }, [resistanceDetails.material]);
+  }, [resistanceDetails.material, materials]);
 
   // Prepare data for charts
   const breakdownData = [
@@ -189,7 +189,7 @@ export default function ResistanceCalculator() {
       resistanceDetails.calculationType,
       resistanceDetails.temperatureCoefficient
     );
-    const power = calculatePower(v, resistanceDetails.current, resistance);
+    const power = calculatePower(v, resistanceDetails.current);
     resistanceData.push({
       voltage: v,
       resistance: resistance,
@@ -213,7 +213,7 @@ export default function ResistanceCalculator() {
     currentData.push({
       current: i,
       resistance: resistance,
-      power: calculatePower(resistanceDetails.voltage, i, resistance)
+      power: calculatePower(resistanceDetails.voltage, i)
     });
   }
 
@@ -237,7 +237,11 @@ export default function ResistanceCalculator() {
   });
 
   // Custom tooltip for resistance chart
-  const ResistanceTooltip = ({ active, payload, label }: any) => {
+  const ResistanceTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -327,7 +331,7 @@ export default function ResistanceCalculator() {
                     onChange={(e) => setResistanceDetails({ ...resistanceDetails, calculationType: e.target.value as 'ohms_law' | 'resistivity' | 'series' | 'parallel' })}
                     className="select select-bordered w-full"
                   >
-                    <option value="ohms_law">Ohm's Law (R = V/I)</option>
+                    <option value="ohms_law">Ohm&apos;s Law (R = V/I)</option>
                     <option value="resistivity">Resistivity (R = ρL/A)</option>
                     <option value="series">Series Resistance</option>
                     <option value="parallel">Parallel Resistance</option>
@@ -372,8 +376,7 @@ export default function ResistanceCalculator() {
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
-                  `Resistance: ${resistanceDetails.resistance.toFixed(2)} Ω\nPower: ${resistanceDetails.power.toFixed(2)} W\nCurrent: ${resistanceDetails.current.toFixed(2)} A`,
-                  'summary'
+                  `Resistance: ${resistanceDetails.resistance.toFixed(2)} Ω\nPower: ${resistanceDetails.power.toFixed(2)} W\nCurrent: ${resistanceDetails.current.toFixed(2)} A`
                 )}
                 disabled={resistanceDetails.resistance === 0}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
