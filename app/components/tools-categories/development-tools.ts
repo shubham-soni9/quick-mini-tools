@@ -42,7 +42,7 @@ export const developmentTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "color-converter-hex-rgb-hsl",
+    id: "color-converter",
     name: "Color Converter",
     description: "Convert colors between HEX, RGB, and HSL formats with real-time preview and color picker.",
     icon: "🎨",
@@ -52,7 +52,7 @@ export const developmentTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "json-formatter-validator",
+    id: "json-formatter",
     name: "JSON Formatter & Validator",
     description: "Format, validate, and beautify JSON data with syntax highlighting and error detection.",
     icon: "📋",
@@ -72,7 +72,7 @@ export const developmentTools: Tool[] = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "hash-generator-md5-sha1-sha256",
+    id: "hash-generator",
     name: "Hash Generator",
     description: "Generate cryptographic hashes (MD5, SHA-1, SHA-256, SHA-512) for data integrity and security.",
     icon: "🔐",
