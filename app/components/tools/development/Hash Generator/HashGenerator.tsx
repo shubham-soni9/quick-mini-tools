@@ -129,7 +129,7 @@ export default function HashGenerator() {
     }
   };
 
-  // Generate all selected hashes
+  // Generate all selected hashes and calculate statistics
   const generateHashes = async () => {
     if (!inputText.trim()) {
       alert('Please enter some text to hash');
@@ -147,7 +147,7 @@ export default function HashGenerator() {
     setHashResults(results);
     setIsCalculated(true);
 
-    // Calculate statistics
+    // Calculate statistics only when generate button is clicked
     const totalHashes = results.length;
     const averageLength = results.reduce((sum, r) => sum + r.length, 0) / totalHashes;
     const fastestAlgorithm = results.reduce((fastest, current) => 
@@ -189,6 +189,28 @@ export default function HashGenerator() {
     setHashResults([]);
     setIsCalculated(false);
     setSelectedAlgorithms(['MD5', 'SHA-1', 'SHA-256', 'SHA-512']);
+    setHashStats({
+      totalHashes: 0,
+      averageLength: 0,
+      fastestAlgorithm: '',
+      slowestAlgorithm: '',
+      mostCommonLength: 0
+    });
+  };
+
+  // Clear results when input or algorithms change
+  const clearResults = () => {
+    if (isCalculated) {
+      setHashResults([]);
+      setIsCalculated(false);
+      setHashStats({
+        totalHashes: 0,
+        averageLength: 0,
+        fastestAlgorithm: '',
+        slowestAlgorithm: '',
+        mostCommonLength: 0
+      });
+    }
   };
 
   // Toggle algorithm selection
@@ -199,6 +221,16 @@ export default function HashGenerator() {
         : [...prev, algorithm]
     );
   };
+
+  // Clear results when input text changes
+  useEffect(() => {
+    clearResults();
+  }, [inputText]);
+
+  // Clear results when selected algorithms change
+  useEffect(() => {
+    clearResults();
+  }, [selectedAlgorithms]);
 
   // Select all algorithms
   const selectAllAlgorithms = () => {

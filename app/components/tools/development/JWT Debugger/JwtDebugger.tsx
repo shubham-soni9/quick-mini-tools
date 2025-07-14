@@ -6,7 +6,10 @@ import { getToolById } from '@/app/components/constants';
 
 
 export default function JwtDebuggerTool() {
-  const [jwtInput, setJwtInput] = useState('');
+  // Sample JWT token that expires in 1 year from now
+  const sampleToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiZW1haWwiOiJqb2huLmRvZUBleGFtcGxlLmNvbSIsImlhdCI6MTczNTY4MDAwMCwiZXhwIjoxNzY3MjE2MDAwLCJpc3MiOiJodHRwczovL2V4YW1wbGUuY29tIiwiaWF0IjoxNzM1NjgwMDAwfQ.Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8";
+  
+  const [jwtInput, setJwtInput] = useState(sampleToken);
   const [header, setHeader] = useState('');
   const [payload, setPayload] = useState('');
   const [signature, setSignature] = useState('');
@@ -97,11 +100,7 @@ export default function JwtDebuggerTool() {
     setTimeout(() => setCopied(null), 1000);
   };
 
-  const loadSampleToken = () => {
-    // Sample JWT token that expires in 1 year from now
-    const sampleToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiZW1haWwiOiJqb2huLmRvZUBleGFtcGxlLmNvbSIsImlhdCI6MTczNTY4MDAwMCwiZXhwIjoxNzY3MjE2MDAwLCJpc3MiOiJodHRwczovL2V4YW1wbGUuY29tIiwiaWF0IjoxNzM1NjgwMDAwfQ.Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8";
-    setJwtInput(sampleToken);
-  };
+
 
   return (
     <div className="space-y-3">
@@ -122,13 +121,13 @@ export default function JwtDebuggerTool() {
               </div>
               <div className="flex flex-wrap gap-1 sm:gap-2 min-w-0 flex-shrink-0">
                 <button
-                  onClick={loadSampleToken}
+                  onClick={() => setJwtInput(sampleToken)}
                   className="btn btn-ghost btn-sm gap-1 sm:gap-2 text-primary hover:text-primary-focus hidden md:flex"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                   </svg>
-                  <span className="hidden lg:inline">Sample</span>
+                  <span className="hidden lg:inline">Reset</span>
                 </button>
                 <button
                   onClick={() => copyToClipboard(jwtInput, 'header')}

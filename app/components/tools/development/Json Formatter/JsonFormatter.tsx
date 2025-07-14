@@ -41,7 +41,7 @@ interface ValidationResult {
 }
 
 export default function JsonFormatter() {
-  const [inputJson, setInputJson] = useState<string>('');
+  const [inputJson, setInputJson] = useState<string>('{"name": "John Doe", "age": 30, "city": "New York", "active": true}');
   const [formattedJson, setFormattedJson] = useState<string>('');
   const [indentSize, setIndentSize] = useState<number>(2);
   const [isMinified, setIsMinified] = useState<boolean>(false);
@@ -168,7 +168,7 @@ export default function JsonFormatter() {
     return maxDepth;
   };
 
-  // Format JSON
+  // Format JSON and run full analysis
   const formatJson = () => {
     if (!inputJson.trim()) {
       setFormattedJson('');
@@ -194,6 +194,7 @@ export default function JsonFormatter() {
       
       setFormattedJson(formatted);
       
+      // Always run analysis when format button is clicked
       const stats = analyzeJson(inputJson);
       setJsonStats(stats);
     } catch (error) {
@@ -202,10 +203,25 @@ export default function JsonFormatter() {
     }
   };
 
-  // Auto-format when input changes
+  // Auto-format when input changes (only formatting, not analysis)
   useEffect(() => {
     if (autoFormat && inputJson.trim()) {
-      formatJson();
+      // Only format the JSON, don't run analysis
+      try {
+        const parsed = JSON.parse(inputJson);
+        const formatted = isMinified 
+          ? JSON.stringify(parsed)
+          : JSON.stringify(parsed, null, indentSize);
+        setFormattedJson(formatted);
+        
+        // Clear analysis data until user clicks format
+        setJsonStats(null);
+        setValidationResult(null);
+      } catch (error) {
+        setFormattedJson('');
+        setJsonStats(null);
+        setValidationResult(null);
+      }
     }
   }, [inputJson, indentSize, isMinified, autoFormat]);
 
