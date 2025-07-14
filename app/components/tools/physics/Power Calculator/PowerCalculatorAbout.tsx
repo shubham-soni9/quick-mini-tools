@@ -8,19 +8,17 @@ const PowerCalculatorAbout = () => {
           <div className="prose prose-base max-w-none">
             <h1 className="text-3xl font-bold mb-4">The Rate of Energy: The Ultimate Guide to Our Power Calculator</h1>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              In our modern world, "power" is a word we encounter constantly. We talk about powerful engines, the power of a light bulb, the power consumption of our homes, and the power of an athlete. But what does power actually mean in the precise language of science? It's more than just strength or energy. **Power** is the crucial measure of **how fast energy is used, transferred, or transformed.**
+              In our modern world, &quot;power&quot; is a word we encounter constantly. We talk about powerful engines, the power of a light bulb, the power consumption of our homes, and the power of an athlete. But what does power actually mean in the precise language of science? It&apos;s more than just strength or energy. **Power** is the crucial measure of **how fast energy is used, transferred, or transformed.**
             </p>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              Consider two electric cars with identical batteries. Both store the same amount of total energy. However, one is a high-performance sports car that can accelerate from 0 to 60 mph in 3 seconds, while the other is an economy city car that takes 9 seconds. The sports car is dramatically more **powerful** because it can convert the battery's chemical energy into kinetic energy at a much higher rate.
+              Consider two electric cars with identical batteries. Both store the same amount of total energy. However, one is a high-performance sports car that can accelerate from 0 to 60 mph in 3 seconds, while the other is an economy city car that takes 9 seconds. The sports car is dramatically more **powerful** because it can convert the battery&apos;s chemical energy into kinetic energy at a much higher rate.
             </p>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              Welcome to the definitive guide to this fundamental concept. Our Power Calculator is a comprehensive tool designed to help you quantify power in its two most common contexts: mechanical systems and electrical circuits. This article will not only guide you through the calculator's use but will also explore the deep connections between power, energy, work, and time, revealing the physics that governs performance and efficiency.
+              Welcome to the definitive guide to this fundamental concept. Our Power Calculator is a comprehensive tool designed to help you quantify power in its two most common contexts: mechanical systems and electrical circuits. This article will not only guide you through the calculator&apos;s use but will also explore the deep connections between power, energy, work, and time, revealing the physics that governs performance and efficiency.
             </p>
 
             <h2 className="text-2xl font-semibold mb-3 border-b pb-2">What is Power? The Rate of Doing Work</h2>
-            <p className="text-base-content/80 leading-relaxed mb-4">
-              In physics, **Power (P)** is defined as the rate at which work is done or energy is transferred. It answers the question, "How much energy is being used per second?"
-            </p>
+            <p className="text-base-content/80 leading-relaxed mb-4">Power is the rate at which work is done or energy is transferred. It&apos;s a fundamental concept in physics and engineering, and it&apos;s measured in watts (W) in the International System of Units (SI).</p>
             <p className="text-base-content/80 leading-relaxed mb-4">
               The fundamental formula for average power is:
             </p>
@@ -67,14 +65,14 @@ const PowerCalculatorAbout = () => {
               Power (P) = Voltage (V) * Current (I)
             </div>
              <p className="text-base-content/80 leading-relaxed mb-4">
-              Let's break this down:
+              Let&apos;s break this down:
             </p>
             <ul className="list-disc list-inside mb-4 space-y-2">
-                <li><strong>Voltage (V):</strong> Measured in Volts (V), this is the electric potential difference, or the "electrical pressure," driving the charges. It's the energy per unit charge (`V = J/C`).</li>
-                <li><strong>Current (I):</strong> Measured in Amperes (A), this is the rate of flow of electric charge. It's the amount of charge passing a point per second (`A = C/s`).</li>
+                <li><strong>Voltage (V):</strong> Measured in Volts (V), this is the electric potential difference, or the &quot;electrical pressure,&quot; driving the charges. It&apos;s the energy per unit charge (`V = J/C`).</li>
+                <li><strong>Current (I):</strong> Measured in Amperes (A), this is the rate of flow of electric charge. It&apos;s the amount of charge passing a point per second (`A = C/s`).</li>
             </ul>
              <p className="text-base-content/80 leading-relaxed mb-4">
-               When you multiply them, `P = (J/C) * (C/s) = J/s`, which is the definition of a Watt. This elegant relationship is known as **Watt's Law**. Using Ohm's Law (`V=IR`), we can also derive two other useful forms of the power equation:
+               When you multiply them, `P = (J/C) * (C/s) = J/s`, which is the definition of a Watt. This elegant relationship is known as **Watt&apos;s Law**. Using Ohm&apos;s Law (`V=IR`), we can also derive two other useful forms of the power equation:
             </p>
              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
@@ -129,7 +127,7 @@ const PowerCalculatorAbout = () => {
                     <li>• <strong>Step 2: Use the Work & Time Formula.</strong> `Power = Work / Time`.</li>
                     <li>• <strong>Inputs for Calculator:</strong> Work = 3433.5 J, Time = 4 s.</li>
                     <li>• <strong>Calculation:</strong> `Power = 3433.5 J / 4 s ≈ 858.4 W`.</li>
-                    <li>• <strong>Result:</strong> The person's average power output is about 858 Watts, which is over one horsepower! This demonstrates the high power output humans can achieve in short bursts.</li>
+                    <li>• <strong>Result:</strong> The person&apos;s average power output is about 858 Watts, which is over one horsepower! This demonstrates the high power output humans can achieve in short bursts.</li>
                 </ul>
             </div>
             

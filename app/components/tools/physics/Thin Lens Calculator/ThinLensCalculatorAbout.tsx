@@ -8,16 +8,14 @@ const ThinLensCalculatorAbout = () => {
           <div className="prose prose-base max-w-none">
             <h4 className="text-xl font-semibold mb-3">The Architects of Vision: Your Definitive Guide to the Thin Lens Equation</h4>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              From the eyeglasses that bring the world into focus to the camera that captures a fleeting moment, and the telescope that unveils distant galaxies, lenses are humanity's primary tool for manipulating light. These simple-seeming pieces of curved glass are the architects of our visual technology, bending the very fabric of light to magnify, shrink, and clarify our perception of reality. At the heart of this optical magic lies a single, powerful mathematical relationship: the **Thin Lens Equation**.
+              From the eyeglasses that bring the world into focus to the camera that captures a fleeting moment, and the telescope that unveils distant galaxies, lenses are humanity&apos;s primary tool for manipulating light. These simple-seeming pieces of curved glass are the architects of our visual technology, bending the very fabric of light to magnify, shrink, and clarify our perception of reality. At the heart of this optical magic lies a single, powerful mathematical relationship: the **Thin Lens Equation**.
             </p>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              Welcome to our ultimate guide and Thin Lens Calculator. This is more than a tool to solve for a variable; it's a comprehensive masterclass in the foundational principles of geometric optics. We will dissect the famous lens equation, demystify the crucial sign conventions, explore the difference between real and virtual images, and show you how to visualize it all with ray diagrams. Whether you're a student of physics, a photography enthusiast, an aspiring optometrist, or simply curious about how a magnifying glass works, this guide will provide the clarity and tools you need.
+              Welcome to our ultimate guide and Thin Lens Calculator. This is more than a tool to solve for a variable; it&apos;s a comprehensive masterclass in the foundational principles of geometric optics. We will dissect the famous lens equation, demystify the crucial sign conventions, explore the difference between real and virtual images, and show you how to visualize it all with ray diagrams. Whether you&apos;re a student of physics, a photography enthusiast, an aspiring optometrist, or simply curious about how a magnifying glass works, this guide will provide the clarity and tools you need.
             </p>
 
-            <h4 className="text-xl font-semibold mb-3">What is a "Thin Lens"? The Idealized Model</h4>
-            <p className="text-base-content/80 leading-relaxed mb-4">
-              In physics, we often start with simplified models. A "thin lens" is an idealization where the thickness of the lens is considered negligible compared to its focal length and the distances to the object and image. This assumption allows us to ignore complex effects that occur within a thick piece of glass and focus on the overall behavior of the lens using a single elegant equation. This model is remarkably accurate for most everyday lenses.
-            </p>
+            <h4 className="text-xl font-semibold mb-3">What is a &quot;Thin Lens&quot;? The Idealized Model</h4>
+            <p className="text-base-content/80 leading-relaxed mb-4">A thin lens is a lens with a thickness that is negligible compared to its focal length. It&apos;s a common idealization in optics to simplify calculations.</p>
              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                 <div>
                     <h5 className="font-medium mb-2">Converging Lenses (Convex)</h5>
@@ -69,7 +67,7 @@ const ThinLensCalculatorAbout = () => {
                         1/f = 1/dₒ + 1/dᵢ
                     </p>
                      <ul className="text-base-content/70 list-disc list-inside mt-4 space-y-2">
-                        <li><strong>f (Focal Length):</strong> The distance from the center of the lens to its focal point. It's an intrinsic property of the lens, determined by its curvature and the material it's made from.</li>
+                        <li><strong>f (Focal Length):</strong> The distance from the center of the lens to its focal point. It&apos;s an intrinsic property of the lens, determined by its curvature and the material it&apos;s made from.</li>
                         <li><strong>dₒ (Object Distance):</strong> The distance from the center of the lens to the object being viewed.</li>
                         <li><strong>dᵢ (Image Distance):</strong> The distance from the center of the lens to where the image is formed.</li>
                     </ul>
@@ -101,7 +99,7 @@ const ThinLensCalculatorAbout = () => {
                 </li>
                  <li><strong>Object Distance (dₒ):</strong>
                     <ul className="text-sm text-base-content/70 list-disc list-inside mt-2 ml-4">
-                        <li>Is **POSITIVE (+)** if the object is on the same side as the incoming light (a "real" object). This is almost always the case.</li>
+                        <li>Is **POSITIVE (+)** if the object is on the same side as the incoming light (a &quot;real&quot; object). This is almost always the case.</li>
                     </ul>
                 </li>
                  <li><strong>Image Distance (dᵢ):</strong>

@@ -15,9 +15,7 @@ const TangentialVelocityCalculatorAbout = () => {
             </p>
 
             <h4 className="text-xl font-semibold mb-3">What is Tangential Velocity? The "Straight-Line" Speed of a Point in a Circle</h4>
-            <p className="text-base-content/80 leading-relaxed mb-4">
-              Tangential velocity (often symbolized as **v_t**) is the instantaneous linear velocity of an object moving along a circular path. The key word here is **tangential**. A tangent is a straight line that "just touches" a curve at a single point without crossing it.
-            </p>
+            <p className="text-base-content/80 leading-relaxed mb-4">Tangential velocity is the linear speed of something moving along a circular path. It&apos;s always tangent to the circle at the object&apos;s position.</p>
             <p className="text-base-content/80 leading-relaxed mb-4">
               Imagine swinging a ball on a string. At any given instant, the ball has a velocity that is directed along the tangent to the circle at its current position. If you were to suddenly cut the string, the ball would not fly outwards or spiral away; it would fly off in a straight line along the tangent at the exact moment the string was cut. This "fly-off" velocity is its tangential velocity.
             </p>

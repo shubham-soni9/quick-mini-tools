@@ -7,9 +7,7 @@ const StoppingDistanceCalculatorAbout = () => {
         <div className="text-base">
           <div className="prose prose-base max-w-none">
             <h4 className="text-xl font-semibold mb-3">Beyond the Brakes: The Complete Physics of Stopping a Vehicle</h4>
-            <p className="text-base-content/80 leading-relaxed mb-4">
-              Imagine you're driving on a clear day. A ball suddenly bounces into the road, followed by a child. You slam on the brakes. That heart-stopping gap between seeing the hazard and your car grinding to a halt is the **stopping distance**. It’s a moment governed not by luck, but by the cold, hard laws of physics. Understanding this distance isn't just an academic exercise—it's one of the most critical pieces of knowledge a driver can possess.
-            </p>
+            <p className="text-base-content/80 leading-relaxed mb-4">Stopping distance is the total distance a vehicle travels before it comes to a complete stop after the brakes are applied. It&apos;s a critical safety concept for drivers and engineers alike.</p>
             <p className="text-base-content/80 leading-relaxed mb-4">
               Welcome to our definitive guide and Stopping Distance Calculator. This tool is designed to do more than just spit out a number. It's an interactive laboratory for exploring the powerful forces at play every time you press the brake pedal. Whether you're a new driver learning the ropes, a student wrestling with kinematic equations, an engineer studying vehicle dynamics, or a seasoned driver looking for a safety refresher, you're in the right place. We'll break down the science, explore the variables, and reveal why a little extra speed has a much bigger consequence than you might think.
             </p>

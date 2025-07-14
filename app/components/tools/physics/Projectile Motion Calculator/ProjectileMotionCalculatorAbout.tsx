@@ -7,9 +7,7 @@ const ProjectileMotionCalculatorAbout = () => {
         <div className="text-base">
           <div className="prose prose-base max-w-none">
             <h4 className="text-xl font-semibold mb-3">The Arc of Flight: The Complete Guide to Projectile Motion</h4>
-            <p className="text-base-content/80 leading-relaxed mb-4">
-              From the moment an object is thrown, kicked, or launched into the air, it becomes a projectile, surrendering its fate to the fundamental laws of physics. Its path, a graceful and predictable parabolic arc, is a beautiful demonstration of the principles first laid down by Galileo and Newton. This path is the subject of **Projectile Motion**, one of the most essential and widely applicable topics in all of classical mechanics. Our comprehensive Projectile Motion Calculator is a powerful educational suite designed to help students, engineers, athletes, and physicists to model, predict, and analyze every aspect of a projectile&apos;s journey. This guide will provide a deep dive into the foundational principles, the kinematic equations that describe the trajectory, the real-world factors that complicate it, and how to use our all-in-one calculator to master the science of flight.
-            </p>
+            <p className="text-base-content/80 leading-relaxed mb-4">Projectile motion is a form of motion experienced by an object or particle that is thrown near the earth&apos;s surface and moves along a curved path under the action of gravity only (assuming air resistance is negligible).</p>
 
             <h4 className="text-xl font-semibold mb-3">The Cornerstone of Projectile Motion: The Independence of Motion</h4>
             <p className="text-base-content/80 leading-relaxed mb-4">

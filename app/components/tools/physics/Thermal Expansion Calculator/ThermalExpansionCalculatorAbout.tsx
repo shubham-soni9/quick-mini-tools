@@ -7,9 +7,7 @@ const ThermalExpansionCalculatorAbout = () => {
         <div className="text-base">
           <div className="prose prose-base max-w-none">
             <h4 className="text-xl font-semibold mb-3">The Unseen Force of Temperature: Your Definitive Guide to Thermal Expansion</h4>
-            <p className="text-base-content/80 leading-relaxed mb-4">
-              Have you ever noticed the rhythmic `clack-clack` of a train on the tracks, or seen the deliberate gaps in a concrete sidewalk? Ever struggled to open a tight metal jar lid, only to have it twist open easily after running it under hot water? These everyday occurrences are governed by a powerful and inescapable physical principle: **Thermal Expansion**. It is the fundamental tendency of matter to change its size—its length, area, or volume—in response to a change in temperature.
-            </p>
+            <p className="text-base-content/80 leading-relaxed mb-4">Thermal expansion is the tendency of matter to change its shape, area, and volume in response to a change in temperature. It&apos;s a fundamental concept in physics and engineering.</p>
             <p className="text-base-content/80 leading-relaxed mb-4">
               Welcome to our ultimate guide and Thermal Expansion Calculator. This is more than a simple tool; it's a deep dive into the microscopic world to understand a macroscopic phenomenon. We will explore why materials expand and contract, dissect the formulas that predict these changes, and reveal how engineers both combat and harness this unseen force. Whether you are a student of physics or materials science, an engineer designing a bridge, a builder, or just a curious mind, this resource will provide the clarity and tools needed to master the physics of thermal expansion.
             </p>
@@ -128,13 +126,13 @@ const ThermalExpansionCalculatorAbout = () => {
               <div>
                 <h5 className="font-medium mb-2">Q: Why does a hole in a metal plate get bigger when heated, not smaller?</h5>
                 <p className="text-sm text-base-content/70">
-                  This is a classic brain teaser. One might think the metal would expand "into" the hole, making it smaller. But the correct way to think about it is as a photographic enlargement. Every linear dimension of the plate, including the diameter of the hole, expands by the same percentage. The atoms around the hole are pushing each other apart, just like everywhere else, so the hole expands.
+                  This is a classic brain teaser. One might think the metal would expand &quot;into&quot; the hole, making it smaller. But the correct way to think about it is as a photographic enlargement. Every linear dimension of the plate, including the diameter of the hole, expands by the same percentage. The atoms around the hole are pushing each other apart, just like everywhere else, so the hole expands.
                 </p>
               </div>
               <div>
                 <h5 className="font-medium mb-2">Q: How much force can thermal expansion create?</h5>
                 <p className="text-sm text-base-content/70">
-                  An incredible amount. If a material is constrained and not allowed to expand, the change in temperature creates an internal stress. This thermal stress can be calculated and is often enormous, easily exceeding the material's structural strength, which is why unaccommodated expansion leads to buckling and failure.
+                  An incredible amount. If a material is constrained and not allowed to expand, the change in temperature creates an internal stress. This thermal stress can be calculated and is often enormous, easily exceeding the material&apos;s structural strength, which is why unaccommodated expansion leads to buckling and failure.
                 </p>
               </div>
             </div>

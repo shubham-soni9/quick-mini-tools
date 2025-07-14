@@ -7,9 +7,7 @@ const PressureCalculatorAbout = () => {
         <div className="text-base">
           <div className="prose prose-base max-w-none">
             <h4 className="text-xl font-semibold mb-3">The Unseen Force: Your Ultimate Guide to Understanding and Calculating Pressure</h4>
-            <p className="text-base-content/80 leading-relaxed mb-4">
-              Pressure is one of the most fundamental and pervasive forces in the universe. It's the reason a sharp knife cuts while a dull one doesn't, why a snowshoe keeps you from sinking into snow, and why deep-sea submersibles must be built like fortresses. From the air in your tires to the weather systems that span continents, pressure is the silent architect of countless phenomena in our daily lives and the natural world.
-            </p>
+            <p className="text-base-content/80 leading-relaxed mb-4">Pressure is the amount of force applied perpendicularly to the surface of an object per unit area. It&apos;s a key concept in fluid mechanics, engineering, and everyday life.</p>
             <p className="text-base-content/80 leading-relaxed mb-4">
               Welcome to the definitive resource for demystifying this essential concept. Our Pressure Calculator is a powerful tool designed not just to give you an answer, but to help you understand the principles behind it. This guide will walk you through the core definitions, the critical formulas, the myriad applications, and the subtle nuances of pressure. Whether you're a student tackling physics homework, an engineer designing a hydraulic system, a scuba diver mindful of the depths, or simply curious about the world, you've found the right place to build a solid understanding of pressure.
             </p>

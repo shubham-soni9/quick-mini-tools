@@ -7,9 +7,7 @@ const SurfaceTensionCalculatorAbout = () => {
         <div className="text-base">
           <div className="prose prose-base max-w-none">
             <h4 className="text-xl font-semibold mb-3">The Invisible Skin: A Deep Dive into the Physics of Surface Tension</h4>
-            <p className="text-base-content/80 leading-relaxed mb-4">
-              Have you ever marveled at a water strider darting across a pond's surface as if it were solid ground? Or carefully added drops of water to a glass until it formed a dome, seemingly defying gravity? Or watched a raindrop cling to a leaf, a perfect shimmering sphere? These everyday miracles are all demonstrations of a powerful and fascinating physical property: <strong>surface tension</strong>. It is the invisible force that gives liquids a "skin," allowing them to resist external forces and pull themselves into the most energy-efficient shapes.
-            </p>
+            <p className="text-base-content/80 leading-relaxed mb-4">Surface tension is a property of the surface of a liquid that allows it to resist an external force. It&apos;s the reason why water forms droplets and why some insects can walk on water.</p>
             <p className="text-base-content/80 leading-relaxed mb-4">
               Welcome to our definitive guide on the science of liquid surfaces. This exploration, designed to complement our powerful <strong>Surface Tension Calculator</strong>, will pull back the curtain on this captivating phenomenon. We'll journey from the microscopic world of intermolecular forces to the macroscopic effects we see all around us. Whether you are a physics student, a chemistry enthusiast, a biologist, an engineer, or simply someone curious about how the world works, this guide will provide you with the knowledge to understand, appreciate, and most importantly, quantify this fundamental property of matter.
             </p>
