@@ -50,6 +50,16 @@ interface AmortizationRow {
   pmi: number;
 }
 
+// Tooltip interfaces
+interface TooltipProps {
+  active?: boolean;
+  payload?: Array<{
+    dataKey: string;
+    value: number;
+  }>;
+  label?: string | number;
+}
+
 export default function MortgageCalculator() {
   const [mortgageDetails, setMortgageDetails] = useState<MortgageDetails>({
     homeValue: 5000000, // 50 lakh
@@ -69,7 +79,6 @@ export default function MortgageCalculator() {
   });
 
   const [amortizationSchedule, setAmortizationSchedule] = useState<AmortizationRow[]>([]);
-  const [copied, setCopied] = useState<null | 'summary' | 'schedule'>(null);
   const [activeChart, setActiveChart] = useState<'breakdown' | 'payment' | 'balance' | 'yearly'>('breakdown');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [showDownloadOptions, setShowDownloadOptions] = useState(false);
@@ -200,10 +209,9 @@ export default function MortgageCalculator() {
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'schedule') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
+    setTimeout(() => {}, 1000);
   };
 
   // Download as CSV
@@ -378,14 +386,14 @@ export default function MortgageCalculator() {
   }
 
   // Custom tooltip for payment composition chart
-  const PaymentTooltip = ({ active, payload, label }: any) => {
+  const PaymentTooltip = ({ active, payload, label }: TooltipProps) => {
     if (active && payload && payload.length) {
-      const principal = payload.find((item: any) => item.dataKey === 'principal')?.value;
-      const interest = payload.find((item: any) => item.dataKey === 'interest')?.value;
-      const tax = payload.find((item: any) => item.dataKey === 'tax')?.value;
-      const insurance = payload.find((item: any) => item.dataKey === 'insurance')?.value;
-      const pmi = payload.find((item: any) => item.dataKey === 'pmi')?.value;
-      const total = principal + interest + tax + insurance + pmi;
+      const principal = payload.find((item) => item.dataKey === 'principal')?.value;
+      const interest = payload.find((item) => item.dataKey === 'interest')?.value;
+      const tax = payload.find((item) => item.dataKey === 'tax')?.value;
+      const insurance = payload.find((item) => item.dataKey === 'insurance')?.value;
+      const pmi = payload.find((item) => item.dataKey === 'pmi')?.value;
+      const total = (principal || 0) + (interest || 0) + (tax || 0) + (insurance || 0) + (pmi || 0);
       
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -406,7 +414,7 @@ export default function MortgageCalculator() {
             <span className="inline-block w-3 h-3 bg-purple-500 mr-1"></span>
             Insurance: <span className="font-medium">${getCurrencySymbol(selectedCurrency)}${insurance?.toLocaleString()}</span>
           </p>
-          {pmi > 0 && (
+          {pmi && pmi > 0 && (
             <p className="text-sm">
               <span className="inline-block w-3 h-3 bg-yellow-500 mr-1"></span>
               PMI: <span className="font-medium">${getCurrencySymbol(selectedCurrency)}${pmi?.toLocaleString()}</span>
@@ -422,7 +430,7 @@ export default function MortgageCalculator() {
   };
 
   // Custom tooltip for balance chart
-  const BalanceTooltip = ({ active, payload, label }: any) => {
+  const BalanceTooltip = ({ active, payload, label }: TooltipProps) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -437,14 +445,14 @@ export default function MortgageCalculator() {
   };
 
   // Custom tooltip for yearly breakdown
-  const YearlyTooltip = ({ active, payload, label }: any) => {
+  const YearlyTooltip = ({ active, payload, label }: TooltipProps) => {
     if (active && payload && payload.length) {
-      const principal = payload.find((item: any) => item.dataKey === 'principal')?.value;
-      const interest = payload.find((item: any) => item.dataKey === 'interest')?.value;
-      const tax = payload.find((item: any) => item.dataKey === 'tax')?.value;
-      const insurance = payload.find((item: any) => item.dataKey === 'insurance')?.value;
-      const pmi = payload.find((item: any) => item.dataKey === 'pmi')?.value;
-      const total = principal + interest + tax + insurance + pmi;
+      const principal = payload.find((item) => item.dataKey === 'principal')?.value;
+      const interest = payload.find((item) => item.dataKey === 'interest')?.value;
+      const tax = payload.find((item) => item.dataKey === 'tax')?.value;
+      const insurance = payload.find((item) => item.dataKey === 'insurance')?.value;
+      const pmi = payload.find((item) => item.dataKey === 'pmi')?.value;
+      const total = (principal || 0) + (interest || 0) + (tax || 0) + (insurance || 0) + (pmi || 0);
       
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -465,7 +473,7 @@ export default function MortgageCalculator() {
             <span className="inline-block w-3 h-3 bg-purple-500 mr-1"></span>
             Insurance: <span className="font-medium">${getCurrencySymbol(selectedCurrency)}${insurance?.toLocaleString()}</span>
           </p>
-          {pmi > 0 && (
+          {pmi && pmi > 0 && (
             <p className="text-sm">
               <span className="inline-block w-3 h-3 bg-yellow-500 mr-1"></span>
               PMI: <span className="font-medium">${getCurrencySymbol(selectedCurrency)}${pmi?.toLocaleString()}</span>
@@ -649,8 +657,7 @@ export default function MortgageCalculator() {
                   `Loan Amount: ${getCurrencySymbol(selectedCurrency)}${mortgageDetails.loanAmount.toLocaleString()}\n` +
                   `Monthly Payment: ${getCurrencySymbol(selectedCurrency)}${mortgageDetails.monthlyPayment.toLocaleString()}\n` +
                   `Total Interest: ${getCurrencySymbol(selectedCurrency)}${mortgageDetails.totalInterest.toLocaleString()}\n` +
-                  `Total Cost: ${getCurrencySymbol(selectedCurrency)}${mortgageDetails.totalAmount.toLocaleString()}`,
-                  'summary'
+                  `Total Cost: ${getCurrencySymbol(selectedCurrency)}${mortgageDetails.totalAmount.toLocaleString()}`
                 )}
                 disabled={mortgageDetails.emi === 0}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -1022,8 +1029,7 @@ export default function MortgageCalculator() {
                           `Insurance ${getCurrencySymbol(selectedCurrency)}${row.insurance}, ` +
                           `PMI ${getCurrencySymbol(selectedCurrency)}${row.pmi}, ` +
                           `Balance ${getCurrencySymbol(selectedCurrency)}${row.remainingBalance}`
-                        ).join('\n'),
-                        'schedule'
+                        ).join('\n')
                       )}
                       disabled={amortizationSchedule.length === 0}
                       className="btn btn-outline btn-sm"
