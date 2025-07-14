@@ -15,7 +15,7 @@ import {
   ArcElement,
   Filler,
 } from "chart.js";
-import { Line, Doughnut } from "react-chartjs-2";
+import { Line } from "react-chartjs-2";
 
 ChartJS.register(
   CategoryScale,
@@ -73,8 +73,8 @@ export default function PensionCalculator() {
     let savings = inputs.currentSavings;
     const yearlyBreakdown: YearlyBreakdown[] = [];
     for (let i = 1; i <= yearsToRetire; i++) {
-      let yearlyContribution = inputs.monthlyContribution * 12;
-      let interest = (savings + yearlyContribution / 2) * (inputs.annualReturn / 100);
+      const yearlyContribution = inputs.monthlyContribution * 12;
+      const interest = (savings + yearlyContribution / 2) * (inputs.annualReturn / 100);
       savings += yearlyContribution + interest;
       yearlyBreakdown.push({
         year: i,
@@ -145,7 +145,7 @@ export default function PensionCalculator() {
       legend: { position: "bottom" as const },
       tooltip: {
         callbacks: {
-          label: function (context: any) {
+          label: function (context: { label: string; parsed: number }) {
             return `${context.label}: ₹${context.parsed.toLocaleString()}`;
           },
         },
@@ -161,7 +161,7 @@ export default function PensionCalculator() {
     setTimeout(() => setCopied(null), 1000);
   };
 
-  const tool = getToolById("pension-calculator-online");
+
 
   return (
     <div className="space-y-3 mx-auto">

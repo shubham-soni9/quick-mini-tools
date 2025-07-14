@@ -41,9 +41,6 @@ export default function InflationAdjustedReturnCalculator() {
     const r = details.inflationRate / 100;
     const t = period;
 
-    // Nominal return (percentage)
-    const nominalReturnPercent = ((FV - P) / P) * 100;
-    
     // Nominal return (amount)
     const nominalReturn = FV - P;
     
@@ -52,9 +49,6 @@ export default function InflationAdjustedReturnCalculator() {
     
     // Real return (amount)
     const realReturn = inflationAdjustedValue - P;
-    
-    // Real return (percentage)
-    const realReturnPercent = (realReturn / P) * 100;
     
     // Purchasing power loss
     const purchasingPowerLoss = FV - inflationAdjustedValue;
@@ -75,9 +69,7 @@ export default function InflationAdjustedReturnCalculator() {
   // Auto-calculate when inputs change
   useEffect(() => {
     calculateInflationAdjustedReturns();
-  }, [details.initialInvestment, details.finalValue, details.investmentPeriod, details.periodUnit, details.inflationRate]);
-
-  const tool = getToolById('inflation-adjusted-return-calculator');
+  }, [details.initialInvestment, details.finalValue, details.investmentPeriod, details.periodUnit, details.inflationRate, calculateInflationAdjustedReturns]);
 
   return (
     <div className="space-y-3 mx-auto">

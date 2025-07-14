@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -68,8 +68,6 @@ export default function InvestmentCalculator() {
   // Calculate compound interest with monthly contributions
   const calculateInvestment = () => {
     const monthlyRate = investmentDetails.annualReturn / 12 / 100;
-    const monthlyInflationRate = investmentDetails.inflationRate / 12 / 100;
-    const totalMonths = investmentDetails.years * 12;
     
     let balance = investmentDetails.initialInvestment;
     let totalContributions = investmentDetails.initialInvestment;
@@ -174,10 +172,10 @@ export default function InvestmentCalculator() {
   }));
 
   // Custom tooltips
-  const GrowthTooltip = ({ active, payload, label }: any) => {
+  const GrowthTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
-      const nominal = payload.find((item: any) => item.dataKey === 'balance')?.value;
-      const inflationAdjusted = payload.find((item: any) => item.dataKey === 'inflationAdjusted')?.value;
+      const nominal = payload.find((item) => item.dataKey === 'balance')?.value;
+      const inflationAdjusted = payload.find((item) => item.dataKey === 'inflationAdjusted')?.value;
       
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -196,10 +194,10 @@ export default function InvestmentCalculator() {
     return null;
   };
 
-  const YearlyTooltip = ({ active, payload, label }: any) => {
+  const YearlyTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
-      const contributions = payload.find((item: any) => item.dataKey === 'contributions')?.value;
-      const interest = payload.find((item: any) => item.dataKey === 'interest')?.value;
+      const contributions = payload.find((item) => item.dataKey === 'contributions')?.value;
+      const interest = payload.find((item) => item.dataKey === 'interest')?.value;
       
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">

@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
-import { getToolById } from '@/app/components/tools-categories';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -302,10 +301,10 @@ export default function PersonalLoanCalculator() {
   }
 
   // Custom tooltip for payment composition chart
-  const PaymentTooltip = ({ active, payload, label }: any) => {
+  const PaymentTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
-      const principal = payload.find((item: any) => item.dataKey === 'principal')?.value;
-      const interest = payload.find((item: any) => item.dataKey === 'interest')?.value;
+      const principal = payload.find((item) => item.dataKey === 'principal')?.value;
+      const interest = payload.find((item) => item.dataKey === 'interest')?.value;
       const total = principal + interest;
       
       return (
@@ -329,7 +328,7 @@ export default function PersonalLoanCalculator() {
   };
 
   // Custom tooltip for balance chart
-  const BalanceTooltip = ({ active, payload, label }: any) => {
+  const BalanceTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -344,10 +343,10 @@ export default function PersonalLoanCalculator() {
   };
 
   // Custom tooltip for yearly breakdown
-  const YearlyTooltip = ({ active, payload, label }: any) => {
+  const YearlyTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
-      const principal = payload.find((item: any) => item.dataKey === 'principal')?.value;
-      const interest = payload.find((item: any) => item.dataKey === 'interest')?.value;
+      const principal = payload.find((item) => item.dataKey === 'principal')?.value;
+      const interest = payload.find((item) => item.dataKey === 'interest')?.value;
       const total = principal + interest;
       
       return (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -64,7 +64,6 @@ export default function PPFCalculator() {
   const calculatePPF = (monthlyContribution: number, tenure: number, rate: number): PPFDetails => {
     const annualContribution = monthlyContribution * 12;
     const monthlyRate = rate / 12 / 100;
-    const totalMonths = tenure * 12;
     
     let balance = 0;
     const yearlyData: YearlyBreakdown[] = [];
@@ -111,7 +110,6 @@ export default function PPFCalculator() {
   const calculatePPFInvestment = () => {
     const annualContribution = ppfDetails.monthlyContribution * 12;
     const monthlyRate = ppfDetails.interestRate / 12 / 100;
-    const totalMonths = ppfDetails.tenure * 12;
     let balance = 0;
     const yearlyData: YearlyBreakdown[] = [];
     for (let year = 1; year <= ppfDetails.tenure; year++) {
@@ -201,14 +199,14 @@ export default function PPFCalculator() {
     closing: row.closingBalance
   }));
 
-  const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
+
 
   // Custom tooltips
-  const GrowthTooltip = ({ active, payload, label }: any) => {
+  const GrowthTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
-      const balance = payload.find((item: any) => item.dataKey === 'balance')?.value;
-      const contribution = payload.find((item: any) => item.dataKey === 'contribution')?.value;
-      const interest = payload.find((item: any) => item.dataKey === 'interest')?.value;
+      const balance = payload.find((item) => item.dataKey === 'balance')?.value;
+      const contribution = payload.find((item) => item.dataKey === 'contribution')?.value;
+      const interest = payload.find((item) => item.dataKey === 'interest')?.value;
       
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -231,12 +229,12 @@ export default function PPFCalculator() {
     return null;
   };
 
-  const YearlyTooltip = ({ active, payload, label }: any) => {
+  const YearlyTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
-      const opening = payload.find((item: any) => item.dataKey === 'opening')?.value;
-      const contribution = payload.find((item: any) => item.dataKey === 'contribution')?.value;
-      const interest = payload.find((item: any) => item.dataKey === 'interest')?.value;
-      const closing = payload.find((item: any) => item.dataKey === 'closing')?.value;
+      const opening = payload.find((item) => item.dataKey === 'opening')?.value;
+      const contribution = payload.find((item) => item.dataKey === 'contribution')?.value;
+      const interest = payload.find((item) => item.dataKey === 'interest')?.value;
+      const closing = payload.find((item) => item.dataKey === 'closing')?.value;
       
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">

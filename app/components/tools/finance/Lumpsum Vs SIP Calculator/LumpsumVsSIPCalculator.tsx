@@ -98,8 +98,7 @@ export default function LumpsumVsSIPCalculator() {
       sipFrequency,
       expectedReturn,
       investmentPeriod,
-      startYear,
-      inflationRate
+      startYear
     } = details;
 
     const r = expectedReturn / 100;
@@ -185,7 +184,8 @@ export default function LumpsumVsSIPCalculator() {
     details.expectedReturn,
     details.investmentPeriod,
     details.startYear,
-    details.inflationRate
+    details.inflationRate,
+    calculateInvestments
   ]);
 
   const copyToClipboard = (content: string, type: 'summary' | 'breakdown') => {
@@ -221,7 +221,7 @@ export default function LumpsumVsSIPCalculator() {
     { name: 'SIP Gains', value: details.sipTotalGains, fill: '#ff7300' },
   ];
 
-  const tool = getToolById('lumpsum-vs-sip-calculator');
+
 
   const getStrategyAdvice = () => {
     if (details.betterStrategy === 'lumpsum') {

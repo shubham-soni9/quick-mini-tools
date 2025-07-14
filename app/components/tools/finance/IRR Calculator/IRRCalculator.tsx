@@ -6,8 +6,6 @@ import { getToolById } from "@/tools-categories";
 import {
   BarChart,
   Bar,
-  LineChart,
-  Line,
   PieChart,
   Pie,
   Cell,
@@ -198,6 +196,7 @@ export default function IRRCalculator() {
     calculateIRRAnalysis();
   }, [
     calculation.initialInvestment,
+    calculateIRRAnalysis,
     calculation.cashFlows,
     calculation.projectDuration
   ]);
@@ -255,7 +254,7 @@ export default function IRRCalculator() {
     { name: 'Net Present Value', value: calculation.npv, fill: '#ffc658' },
   ];
 
-  const tool = getToolById('irr-calculator-internal-rate-of-return');
+
 
   const getViabilityAdvice = () => {
     if (calculation.projectViability === 'viable') {

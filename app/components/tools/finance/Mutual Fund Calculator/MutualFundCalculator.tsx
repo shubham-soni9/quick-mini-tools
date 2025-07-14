@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
-import { getToolById } from '@/app/components/tools-categories';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -257,11 +256,11 @@ export default function MutualFundCalculator() {
   }));
 
   // Custom tooltip for growth chart
-  const GrowthTooltip = ({ active, payload, label }: any) => {
-    if (active && payload && payload.length) {
-      const cumulativeInvestment = payload.find((item: any) => item.dataKey === 'cumulativeInvestment')?.value;
-      const netValue = payload.find((item: any) => item.dataKey === 'netValue')?.value;
-      const inflationAdjustedValue = payload.find((item: any) => item.dataKey === 'inflationAdjustedValue')?.value;
+  const GrowthTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number }>; label?: string }) => {
+          if (active && payload && payload.length) {
+        const cumulativeInvestment = payload.find((item) => item.dataKey === 'cumulativeInvestment')?.value;
+        const netValue = payload.find((item) => item.dataKey === 'netValue')?.value;
+        const inflationAdjustedValue = payload.find((item) => item.dataKey === 'inflationAdjustedValue')?.value;
       
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -285,10 +284,10 @@ export default function MutualFundCalculator() {
   };
 
   // Custom tooltip for composition chart
-  const CompositionTooltip = ({ active, payload, label }: any) => {
+  const CompositionTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
-      const investment = payload.find((item: any) => item.dataKey === 'investment')?.value;
-      const gains = payload.find((item: any) => item.dataKey === 'gains')?.value;
+      const investment = payload.find((item) => item.dataKey === 'investment')?.value;
+      const gains = payload.find((item) => item.dataKey === 'gains')?.value;
       const total = investment + gains;
       
       return (
@@ -312,12 +311,12 @@ export default function MutualFundCalculator() {
   };
 
   // Custom tooltip for yearly breakdown
-  const YearlyTooltip = ({ active, payload, label }: any) => {
+  const YearlyTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
-      const investment = payload.find((item: any) => item.dataKey === 'investment')?.value;
-      const gains = payload.find((item: any) => item.dataKey === 'gains')?.value;
-      const expenses = payload.find((item: any) => item.dataKey === 'expenses')?.value;
-      const netValue = payload.find((item: any) => item.dataKey === 'netValue')?.value;
+      const investment = payload.find((item) => item.dataKey === 'investment')?.value;
+      const gains = payload.find((item) => item.dataKey === 'gains')?.value;
+      const expenses = payload.find((item) => item.dataKey === 'expenses')?.value;
+      const netValue = payload.find((item) => item.dataKey === 'netValue')?.value;
       
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">

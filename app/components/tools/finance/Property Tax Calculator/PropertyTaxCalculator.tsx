@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -206,10 +206,10 @@ export default function PropertyTaxCalculator() {
            item.category === 'Net Tax' ? '#3B82F6' : '#F59E0B'
   }));
 
-  const COLORS = ['#F59E0B', '#10B981', '#EF4444', '#3B82F6'];
+
 
   // Custom tooltip for breakdown chart
-  const BreakdownTooltip = ({ active, payload, label }: any) => {
+  const BreakdownTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
       const item = payload[0];
       const originalItem = taxBreakdown.find(t => t.category === label);
@@ -231,7 +231,7 @@ export default function PropertyTaxCalculator() {
   };
 
   // Custom tooltip for yearly comparison
-  const YearlyTooltip = ({ active, payload, label }: any) => {
+  const YearlyTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">

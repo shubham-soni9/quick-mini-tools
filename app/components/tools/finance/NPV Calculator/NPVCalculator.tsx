@@ -6,8 +6,6 @@ import { getToolById } from "@/tools-categories";
 import {
   BarChart,
   Bar,
-  LineChart,
-  Line,
   PieChart,
   Pie,
   Cell,
@@ -57,7 +55,7 @@ export default function NPVCalculator() {
   const [breakdown, setBreakdown] = useState<CashFlowBreakdown[]>([]);
   const [copied, setCopied] = useState<null | 'summary' | 'breakdown'>(null);
   const [activeChart, setActiveChart] = useState<'cashflows' | 'npv' | 'breakdown'>('cashflows');
-  const [showAdvanced, setShowAdvanced] = useState(false);
+
 
   // Consistent number formatting function to prevent locale-based hydration issues
   const formatNumber = (num: number): string => {
@@ -138,7 +136,8 @@ export default function NPVCalculator() {
     calculation.initialInvestment,
     calculation.discountRate,
     calculation.cashFlows,
-    calculation.projectDuration
+    calculation.projectDuration,
+    calculateNPV
   ]);
 
   const copyToClipboard = (content: string, type: 'summary' | 'breakdown') => {
@@ -193,7 +192,7 @@ export default function NPVCalculator() {
     { name: 'Total Cash Flows', value: calculation.totalCashFlows, fill: '#82ca9d' },
   ];
 
-  const tool = getToolById('npv-calculator-net-present-value');
+
 
   const getNPVAdvice = () => {
     if (calculation.npv > calculation.initialInvestment * 0.5) {

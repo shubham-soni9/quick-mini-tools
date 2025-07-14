@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
-import { getToolById } from '@/app/components/tools-categories';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -101,7 +100,7 @@ export default function PaydayLoanCalculator() {
       : loanDetails.fee;
     
     let currentDate = new Date();
-    let remainingBalance = loanDetails.loanAmount;
+    const remainingBalance = loanDetails.loanAmount;
     
     // Initial payment
     schedule.push({
@@ -273,7 +272,7 @@ export default function PaydayLoanCalculator() {
   ];
 
   // Prepare timeline data
-  const timelineData = repaymentSchedule.map((row, index) => ({
+  const timelineData = repaymentSchedule.map((row) => ({
     period: `Period ${row.period}`,
     fees: row.fees,
     principal: row.principal
@@ -292,7 +291,7 @@ export default function PaydayLoanCalculator() {
   }
 
   // Custom tooltips
-  const FeesTooltip = ({ active, payload, label }: any) => {
+  const FeesTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -311,10 +310,10 @@ export default function PaydayLoanCalculator() {
     return null;
   };
 
-  const TimelineTooltip = ({ active, payload, label }: any) => {
+  const TimelineTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
-      const fees = payload.find((item: any) => item.dataKey === 'fees')?.value;
-      const principal = payload.find((item: any) => item.dataKey === 'principal')?.value;
+      const fees = payload.find((item) => item.dataKey === 'fees')?.value;
+      const principal = payload.find((item) => item.dataKey === 'principal')?.value;
       const total = fees + principal;
       
       return (
@@ -337,7 +336,7 @@ export default function PaydayLoanCalculator() {
     return null;
   };
 
-  const RolloverTooltip = ({ active, payload, label }: any) => {
+  const RolloverTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
