@@ -145,7 +145,7 @@ export const uuidGeneratorFAQs = [
   },
   {
     question: "How do I generate a UUID in Clojure?",
-    answer: "Use the uuid library: (require '[clojure.string :as str]); (defn generate-uuid [] (str (java.util.UUID/randomUUID))). For specific versions, use functions like uuid/v1, uuid/v3, uuid/v4, uuid/v5."
+    answer: "Use the uuid library: \n(require '[clojure.string :as str]); (defn generate-uuid [] (str (java.util.UUID/randomUUID)))\n. For specific versions, use functions like \nuuid/v1, uuid/v3, uuid/v4, uuid/v5\n."
   },
   {
     question: "What is the difference between UUID and Timeflake?",
@@ -153,7 +153,7 @@ export const uuidGeneratorFAQs = [
   },
   {
     question: "How do I generate a UUID in F#?",
-    answer: "Use System.Guid: open System; let uuid = Guid.NewGuid(); let uuidString = uuid.ToString(). For parsing: let parsed = Guid.Parse('uuid-string'); For validation: let isValid = Guid.TryParse('uuid-string', &result)."
+    answer: "Use System.Guid: \nopen System; let uuid = Guid.NewGuid(); let uuidString = uuid.ToString()\n. For parsing: \nlet parsed = Guid.Parse('uuid-string')\n. For validation: \nlet isValid = Guid.TryParse('uuid-string', &result)\n."
   },
   {
     question: "What is the difference between UUID and Sortable ID?",
@@ -161,7 +161,7 @@ export const uuidGeneratorFAQs = [
   },
   {
     question: "How do I generate a UUID in Erlang?",
-    answer: "Use the uuid library: uuid:uuid4() for random UUID, uuid:uuid1() for time-based UUID. For specific versions: uuid:uuid3() for MD5 hash-based, uuid:uuid5() for SHA-1 hash-based."
+    answer: "Use the uuid library: \nuuid:uuid4() for random UUID, uuid:uuid1() for time-based UUID\n. For specific versions: \nuuid:uuid3() for MD5 hash-based, uuid:uuid5() for SHA-1 hash-based\n."
   },
   {
     question: "What is the difference between UUID and Push ID?",
@@ -169,7 +169,7 @@ export const uuidGeneratorFAQs = [
   },
   {
     question: "How do I generate a UUID in Groovy?",
-    answer: "Use java.util.UUID: import java.util.UUID; def uuid = UUID.randomUUID(); def uuidString = uuid.toString(). For specific versions: UUID.nameUUIDFromBytes() for v3, or use libraries like Apache Commons Lang for other versions."
+    answer: "Use java.util.UUID: \nimport java.util.UUID; def uuid = UUID.randomUUID(); def uuidString = uuid.toString()\n. For specific versions: \nUUID.nameUUIDFromBytes() for v3, or use libraries like Apache Commons Lang for other versions\n."
   },
   {
     question: "What is the difference between UUID and Ordered ID?",
@@ -177,7 +177,7 @@ export const uuidGeneratorFAQs = [
   },
   {
     question: "How do I generate a UUID in Lua?",
-    answer: "Use the uuid library: local uuid = require('uuid'); local uuidString = uuid.generate(). For specific versions: uuid.generate_v1() for time-based, uuid.generate_v4() for random, uuid.generate_v5() for SHA-1 hash-based."
+    answer: "Use the uuid library: \nlocal uuid = require('uuid'); local uuidString = uuid.generate()\n. For specific versions: \nuuid.generate_v1() for time-based, uuid.generate_v4() for random, uuid.generate_v5() for SHA-1 hash-based\n."
   },
   {
     question: "What is the difference between UUID and Sequential ID?",
@@ -185,7 +185,7 @@ export const uuidGeneratorFAQs = [
   },
   {
     question: "How do I generate a UUID in Nim?",
-    answer: "Use the uuid library: import uuid; let uuid = genUUID(); let uuidString = $uuid. For specific versions: genUUID1() for time-based, genUUID4() for random, genUUID5() for SHA-1 hash-based."
+    answer: "Use the uuid library: \nimport uuid; let uuid = genUUID(); let uuidString = $uuid\n. For specific versions: \ngenUUID1() for time-based, genUUID4() for random, genUUID5() for SHA-1 hash-based\n."
   },
   {
     question: "What is the difference between UUID and Timestamp ID?",
@@ -193,7 +193,7 @@ export const uuidGeneratorFAQs = [
   },
   {
     question: "How do I generate a UUID in Crystal?",
-    answer: "Use the uuid library: require 'uuid'; uuid = UUID.random; uuidString = uuid.to_s. For specific versions: UUID.new for random, UUID.new_v1 for time-based, UUID.new_v4 for random, UUID.new_v5 for SHA-1 hash-based."
+    answer: "Use the uuid library: \nrequire 'uuid'; uuid = UUID.random; uuidString = uuid.to_s\n. For specific versions: \nUUID.new for random, UUID.new_v1 for time-based, UUID.new_v4 for random, UUID.new_v5 for SHA-1 hash-based\n."
   },
   {
     question: "What is the difference between UUID and Monotonic ID?",
@@ -201,7 +201,7 @@ export const uuidGeneratorFAQs = [
   },
   {
     question: "How do I generate a UUID in V?",
-    answer: "Use the uuid module: import uuid; uuid_string := uuid.new_v4(). For specific versions: uuid.new_v1() for time-based, uuid.new_v3() for MD5 hash-based, uuid.new_v4() for random, uuid.new_v5() for SHA-1 hash-based."
+    answer: "Use the uuid module: \nimport uuid; uuid_string := uuid.new_v4()\n. For specific versions: \nuuid.new_v1() for time-based, uuid.new_v3() for MD5 hash-based, uuid.new_v4() for random, uuid.new_v5() for SHA-1 hash-based\n."
   },
   {
     question: "What is the difference between UUID and Incremental ID?",
@@ -209,7 +209,7 @@ export const uuidGeneratorFAQs = [
   },
   {
     question: "How do I generate a UUID in Zig?",
-    answer: "Use the uuid library: const uuid = @import('uuid'); var uuid_bytes: [16]u8 = undefined; uuid.random(&uuid_bytes); const uuid_string = uuid.format(&uuid_bytes). For specific versions, use functions like uuid.v1, uuid.v4, uuid.v5."
+    answer: "Use the uuid library: \nconst uuid = @import('uuid'); var uuid_bytes: [16]u8 = undefined; uuid.random(&uuid_bytes); const uuid_string = uuid.format(&uuid_bytes)\n. For specific versions, use functions like \nuuid.v1, uuid.v4, uuid.v5\n."
   },
   {
     question: "What is the difference between UUID and Lexicographic ID?",
@@ -217,7 +217,7 @@ export const uuidGeneratorFAQs = [
   },
   {
     question: "How do I generate a UUID in Odin?",
-    answer: "Use the uuid library: import 'core:crypto/rand'; import 'core:mem'; uuid_bytes: [16]u8; rand.bytes(uuid_bytes[:]); uuid_string := fmt.tprintf('%x-%x-%x-%x-%x', uuid_bytes[0:4], uuid_bytes[4:6], uuid_bytes[6:8], uuid_bytes[8:10], uuid_bytes[10:16])."
+    answer: "Use the uuid library: \nimport 'core:crypto/rand'; import 'core:mem'; uuid_bytes: [16]u8; rand.bytes(uuid_bytes[:]); uuid_string := fmt.tprintf('%x-%x-%x-%x-%x', uuid_bytes[0:4], uuid_bytes[4:6], uuid_bytes[6:8], uuid_bytes[8:10], uuid_bytes[10:16])\n."
   },
   {
     question: "What is the difference between UUID and Chronological ID?",
@@ -225,7 +225,7 @@ export const uuidGeneratorFAQs = [
   },
   {
     question: "How do I generate a UUID in Carbon?",
-    answer: "Use the uuid library: import uuid; let uuid = uuid::random(); let uuid_string = uuid.to_string(). For specific versions: uuid::v1() for time-based, uuid::v4() for random, uuid::v5() for SHA-1 hash-based."
+    answer: "Use the uuid library: \nimport uuid; let uuid = uuid::random(); let uuid_string = uuid.to_string()\n. For specific versions: \nuuid::v1() for time-based, uuid::v4() for random, uuid::v5() for SHA-1 hash-based\n."
   },
   {
     question: "What is the difference between UUID and Temporal ID?",
@@ -233,7 +233,7 @@ export const uuidGeneratorFAQs = [
   },
   {
     question: "How do I generate a UUID in Mojo?",
-    answer: "Use the uuid library: from uuid import uuid4; uuid = uuid4(); uuid_string = str(uuid). For specific versions: uuid1() for time-based, uuid3() for MD5 hash-based, uuid4() for random, uuid5() for SHA-1 hash-based."
+    answer: "Use the uuid library: \nfrom uuid import uuid4; uuid = uuid4(); uuid_string = str(uuid)\n. For specific versions: \nuuid1() for time-based, uuid3() for MD5 hash-based, uuid4() for random, uuid5() for SHA-1 hash-based\n."
   },
   {
     question: "What is the difference between UUID and Time-Ordered ID?",
@@ -241,7 +241,7 @@ export const uuidGeneratorFAQs = [
   },
   {
     question: "How do I generate a UUID in Gleam?",
-    answer: "Use the uuid library: import gleam/uuid; let uuid = uuid.random(); let uuid_string = uuid.to_string(). For specific versions: uuid.v1() for time-based, uuid.v4() for random, uuid.v5() for SHA-1 hash-based."
+    answer: "Use the uuid library: \nimport gleam/uuid; let uuid = uuid.random(); let uuid_string = uuid.to_string()\n. For specific versions: \nuuid.v1() for time-based, uuid.v4() for random, uuid.v5() for SHA-1 hash-based\n."
   },
   {
     question: "What is the difference between UUID and Sequential UUID?",
@@ -249,7 +249,7 @@ export const uuidGeneratorFAQs = [
   },
   {
     question: "How do I generate a UUID in Roc?",
-    answer: "Use the uuid library: import uuid; uuid = uuid.random(); uuid_string = uuid.to_string(). For specific versions: uuid.v1() for time-based, uuid.v4() for random, uuid.v5() for SHA-1 hash-based."
+    answer: "Use the uuid library: \nimport uuid; uuid = uuid.random(); uuid_string = uuid.to_string()\n. For specific versions: \nuuid.v1() for time-based, uuid.v4() for random, uuid.v5() for SHA-1 hash-based\n."
   },
   {
     question: "What is the difference between UUID and Time-Sorted UUID?",
@@ -257,7 +257,7 @@ export const uuidGeneratorFAQs = [
   },
   {
     question: "How do I generate a UUID in Haxe?",
-    answer: "Use the uuid library: import uuid.Uuid; var uuid = Uuid.random(); var uuidString = uuid.toString(). For specific versions: Uuid.v1() for time-based, Uuid.v4() for random, Uuid.v5() for SHA-1 hash-based."
+    answer: "Use the uuid library: \nimport uuid.Uuid; var uuid = Uuid.random(); var uuidString = uuid.toString()\n. For specific versions: \nUuid.v1() for time-based, Uuid.v4() for random, Uuid.v5() for SHA-1 hash-based\n."
   },
   {
     question: "What is the difference between UUID and Time-Based UUID?",
@@ -265,7 +265,7 @@ export const uuidGeneratorFAQs = [
   },
   {
     question: "How do I generate a UUID in Vala?",
-    answer: "Use GLib.Uuid: using GLib; var uuid = Uuid.random(); var uuid_string = uuid.to_string(). For specific versions: Uuid.v1() for time-based, Uuid.v4() for random, Uuid.v5() for SHA-1 hash-based."
+    answer: "Use GLib.Uuid: \nusing GLib; var uuid = Uuid.random(); var uuid_string = uuid.to_string()\n. For specific versions: \nUuid.v1() for time-based, Uuid.v4() for random, Uuid.v5() for SHA-1 hash-based\n."
   },
   {
     question: "What is the difference between UUID and Sortable UUID?",
@@ -273,7 +273,7 @@ export const uuidGeneratorFAQs = [
   },
   {
     question: "How do I generate a UUID in Genie?",
-    answer: "Use GLib.Uuid: uses GLib; var uuid = Uuid.random(); var uuid_string = uuid.to_string(). For specific versions: Uuid.v1() for time-based, Uuid.v4() for random, Uuid.v5() for SHA-1 hash-based."
+    answer: "Use GLib.Uuid: \nuses GLib; var uuid = Uuid.random(); var uuid_string = uuid.to_string()\n. For specific versions: \nUuid.v1() for time-based, Uuid.v4() for random, Uuid.v5() for SHA-1 hash-based\n."
   },
   {
     question: "What is the difference between UUID and Ordered UUID?",
@@ -281,7 +281,7 @@ export const uuidGeneratorFAQs = [
   },
   {
     question: "How do I generate a UUID in Chapel?",
-    answer: "Use the uuid library: use uuid; var uuid = uuid.random(); var uuid_string = uuid: string. For specific versions: uuid.v1() for time-based, uuid.v4() for random, uuid.v5() for SHA-1 hash-based."
+    answer: "Use the uuid library: \nuse uuid; var uuid = uuid.random(); var uuid_string = uuid: string\n. For specific versions: \nuuid.v1() for time-based, uuid.v4() for random, uuid.v5() for SHA-1 hash-based\n."
   },
   {
     question: "What is the difference between UUID and Chronological UUID?",
@@ -289,7 +289,7 @@ export const uuidGeneratorFAQs = [
   },
   {
     question: "How do I generate a UUID in D?",
-    answer: "Use the uuid library: import uuid; auto uuid = UUID.random(); auto uuidString = uuid.toString(). For specific versions: UUID.v1() for time-based, UUID.v4() for random, UUID.v5() for SHA-1 hash-based."
+    answer: "Use the uuid library: \nimport uuid; auto uuid = UUID.random(); auto uuidString = uuid.toString()\n. For specific versions: \nUUID.v1() for time-based, UUID.v4() for random, UUID.v5() for SHA-1 hash-based\n."
   },
   {
     question: "What is the difference between UUID and Temporal UUID?",
@@ -297,7 +297,7 @@ export const uuidGeneratorFAQs = [
   },
   {
     question: "How do I generate a UUID in Nim?",
-    answer: "Use the uuid library: import uuid; let uuid = genUUID(); let uuidString = $uuid. For specific versions: genUUID1() for time-based, genUUID4() for random, genUUID5() for SHA-1 hash-based."
+    answer: "Use the uuid library: \nimport uuid; let uuid = genUUID(); let uuidString = $uuid\n. For specific versions: \ngenUUID1() for time-based, genUUID4() for random, genUUID5() for SHA-1 hash-based\n."
   },
   {
     question: "What is the difference between UUID and Time-Ordered UUID?",
