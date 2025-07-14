@@ -8,13 +8,13 @@ const RecoilEnergyCalculatorAbout = () => {
           <div className="prose prose-base max-w-none">
             <h1 className="text-3xl font-bold mb-4">Taming the Kick: The Ultimate Guide to Our Recoil Energy Calculator</h1>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              For every action, there is an equal and opposite reaction. This is Newton's Third Law, one of the most elegant and powerful principles in all of science. Nowhere is this law more viscerally demonstrated than in the firing of a firearm. As the bullet and propellant gases rocket forward out of the barrel, an equal and opposite force pushes the firearm backward into the shooter's shoulder. This backward push is what we call **recoil**.
+              For every action, there is an equal and opposite reaction. This is Newton&apos;s Third Law, one of the most elegant and powerful principles in all of science. Nowhere is this law more viscerally demonstrated than in the firing of a firearm. As the bullet and propellant gases rocket forward out of the barrel, an equal and opposite force pushes the firearm backward into the shooter&apos;s shoulder. This backward push is what we call **recoil**.
             </p>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              But how do we quantify this "kick"? While shooters often talk about how a gun "feels," a more objective measure is the **recoil energy**. This is the kinetic energy of the recoiling firearm, and it's the single best metric for comparing the raw, physical punch that a shooter will experience. It's a critical factor for marksmanship, shooter comfort, and even the design of the firearm itself.
+              But how do we quantify this &quot;kick&quot;? While shooters often talk about how a gun &quot;feels,&quot; a more objective measure is the **recoil energy**. This is the kinetic energy of the recoiling firearm, and it&apos;s the single best metric for comparing the raw, physical punch that a shooter will experience. It&apos;s a critical factor for marksmanship, shooter comfort, and even the design of the firearm itself.
             </p>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              Welcome to the definitive guide to the physics of recoil. Our Recoil Energy Calculator is a comprehensive tool designed to help you calculate the recoil velocity and energy of any firearm. This article will not only guide you through the calculator's use but will also take you on a deep dive into the underlying principles of momentum conservation, revealing the intricate dance between the bullet, the powder, and the gun.
+              Welcome to the definitive guide to the physics of recoil. Our Recoil Energy Calculator is a comprehensive tool designed to help you calculate the recoil velocity and energy of any firearm. This article will not only guide you through the calculator&apos;s use but will also take you on a deep dive into the underlying principles of momentum conservation, revealing the intricate dance between the bullet, the powder, and the gun.
             </p>
 
             <h2 className="text-2xl font-semibold mb-3 border-b pb-2">The Law of Conservation of Momentum</h2>
@@ -48,7 +48,7 @@ const RecoilEnergyCalculatorAbout = () => {
               <div className="border border-base-300 p-4 rounded-lg">
                 <h4 className="font-medium mb-2 text-center">2. The Powder Gases</h4>
                 <p className="text-sm text-base-content/70">
-                  This is a crucial but often overlooked component. The burning powder becomes a high-velocity jet of gas. This gas has mass (`m_powder`) and an exit velocity (`v_gas`). The exit velocity of the gas is actually significantly faster than the bullet's velocity.
+                  This is a crucial but often overlooked component. The burning powder becomes a high-velocity jet of gas. This gas has mass (`m_powder`) and an exit velocity (`v_gas`). The exit velocity of the gas is actually significantly faster than the bullet&apos;s velocity.
                 </p>
               </div>
               <div className="border border-base-300 p-4 rounded-lg">
@@ -97,7 +97,7 @@ const RecoilEnergyCalculatorAbout = () => {
               <div>
                 <h4 className="font-medium mb-2 text-lg">Step 3: Enter Muzzle Velocity</h4>
                 <p className="text-sm text-base-content/70">
-                  Input the bullet's velocity as it leaves the muzzle, in feet per second (fps).
+                  Input the bullet&apos;s velocity as it leaves the muzzle, in feet per second (fps).
                 </p>
               </div>
               <div>
@@ -113,7 +113,7 @@ const RecoilEnergyCalculatorAbout = () => {
               The calculator provides two key outputs: Recoil Velocity and Recoil Energy.
             </p>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              - **Recoil Velocity (fps):** This is how fast the gun is moving backward. While interesting, it's not the best measure of felt recoil, as a heavy gun moving slowly can feel softer than a light gun moving quickly.
+              - **Recoil Velocity (fps):** This is how fast the gun is moving backward. While interesting, it&apos;s not the best measure of felt recoil, as a heavy gun moving slowly can feel softer than a light gun moving quickly.
               <br/>- **Recoil Energy (ft-lbs):** This is the gold standard. It allows for a direct, objective comparison of the recoil generated by different loads and firearms.
             </p>
             <div className="border border-base-300 p-4 rounded-lg mb-6">
@@ -136,7 +136,7 @@ const RecoilEnergyCalculatorAbout = () => {
                 <div>
                   <h5 className="font-medium mb-2">1. Increase Firearm Mass</h5>
                   <p className="text-sm text-base-content/70">
-                    This is the most effective method. Since `v_gun = (Forward Momentum) / m_gun`, increasing the mass of the gun (`m_gun`) directly decreases the recoil velocity, which in turn dramatically decreases the recoil energy (since it's squared). This is why a heavy target rifle kicks less than a lightweight mountain rifle firing the same cartridge.
+                    This is the most effective method. Since `v_gun = (Forward Momentum) / m_gun`, increasing the mass of the gun (`m_gun`) directly decreases the recoil velocity, which in turn dramatically decreases the recoil energy (since it&apos;s squared). This is why a heavy target rifle kicks less than a lightweight mountain rifle firing the same cartridge.
                   </p>
                 </div>
                 <div>
@@ -148,13 +148,13 @@ const RecoilEnergyCalculatorAbout = () => {
                 <div>
                   <h5 className="font-medium mb-2">3. Add a Muzzle Brake</h5>
                   <p className="text-sm text-base-content/70">
-                    A muzzle brake is a device that attaches to the end of the barrel and redirects a portion of the high-velocity propellant gases sideways and sometimes backward. This creates a forward-pushing "jet" effect that actively counteracts some of the firearm's rearward momentum. It doesn't reduce the initial recoil impulse, but it significantly reduces the net momentum, and thus the felt recoil. The tradeoff is a dramatic increase in noise and blast.
+                    A muzzle brake is a device that attaches to the end of the barrel and redirects a portion of the high-velocity propellant gases sideways and sometimes backward. This creates a forward-pushing "jet" effect that actively counteracts some of the firearm&apos;s rearward momentum. It doesn&apos;t reduce the initial recoil impulse, but it significantly reduces the net momentum, and thus the felt recoil. The tradeoff is a dramatic increase in noise and blast.
                   </p>
                 </div>
                 <div>
-                  <h5 className="font-medium mb-2">4. Improve "Felt Recoil"</h5>
+                  <h5 className="font-medium mb-2">4. Improve &quot;Felt Recoil&quot;</h5>
                   <p className="text-sm text-base-content/70">
-                    While you can't change the recoil energy, you can change how it's perceived. A soft rubber recoil pad acts like a car's crumple zone—it increases the time over which the recoil energy is transferred to your shoulder. This reduces the *peak force* of the impact, making it feel more like a firm push than a sharp punch.
+                    While you can&apos;t change the recoil energy, you can change how it&apos;s perceived. A soft rubber recoil pad acts like a car&apos;s crumple zone—it increases the time over which the recoil energy is transferred to your shoulder. This reduces the *peak force* of the impact, making it feel more like a firm push than a sharp punch.
                   </p>
                 </div>
             </div>
@@ -162,22 +162,22 @@ const RecoilEnergyCalculatorAbout = () => {
             <h2 className="text-2xl font-semibold mb-3 border-b pb-2">Frequently Asked Questions (FAQ)</h2>
             <div className="space-y-4">
                 <div>
-                  <h4 className="font-medium mb-2">Q: Why do you need the powder weight? Isn't it tiny?</h4>
+                  <h4 className="font-medium mb-2">Q: Why do you need the powder weight? Isn&apos;t it tiny?</h4>
                   <p className="text-sm text-base-content/70">
-                    The powder mass itself is small, but its *velocity* is extremely high (often 1.5x to 2x the bullet's velocity). Because momentum is `mass * velocity`, the contribution from the powder gas can be significant, accounting for 20-30% of the total recoil in some cases. Ignoring it will lead to an inaccurate, underestimated recoil value.
+                    The powder mass itself is small, but its *velocity* is extremely high (often 1.5x to 2x the bullet&apos;s velocity). Because momentum is `mass * velocity`, the contribution from the powder gas can be significant, accounting for 20-30% of the total recoil in some cases. Ignoring it will lead to an inaccurate, underestimated recoil value.
                   </p>
                 </div>
                 <div>
-                  <h4 className="font-medium mb-2">Q: Is recoil energy the same as "felt recoil"?</h4>
+                  <h4 className="font-medium mb-2">Q: Is recoil energy the same as &quot;felt recoil&quot;?</h4>
                   <p className="text-sm text-base-content/70">
-                    Not exactly. Recoil energy is the objective physical value. "Felt recoil" is the subjective perception of that energy, which is influenced by many other factors like stock design, fit, recoil pads, gun weight, and even the shooter's stance and psychology. However, recoil energy is the best starting point for comparing how different loads will likely feel.
+                    Not exactly. Recoil energy is the objective physical value. &quot;Felt recoil&quot; is the subjective perception of that energy, which is influenced by many other factors like stock design, fit, recoil pads, gun weight, and even the shooter&apos;s stance and psychology. However, recoil energy is the best starting point for comparing how different loads will likely feel.
                   </p>
                 </div>
             </div>
 
             <h2 className="text-2xl font-semibold mt-6 mb-3 border-b pb-2">Master the Reaction</h2>
             <p className="text-base-content/80 leading-relaxed">
-              Understanding recoil is to understand Newton's Third Law in its most raw and practical form. It's a beautiful demonstration of the conservation of momentum that every shooter experiences. By quantifying this reaction, you can make smarter choices about the firearms and ammunition you use, leading to better accuracy, more comfort, and a deeper appreciation for the intricate physics at play every time you pull the trigger.
+              Understanding recoil is to understand Newton&apos;s Third Law in its most raw and practical form. It&apos;s a beautiful demonstration of the conservation of momentum that every shooter experiences. By quantifying this reaction, you can make smarter choices about the firearms and ammunition you use, leading to better accuracy, more comfort, and a deeper appreciation for the intricate physics at play every time you pull the trigger.
             </p>
             <p className="text-base-content/80 leading-relaxed">
               Use our Recoil Energy Calculator to compare loads, to understand why your magnum kicks so hard, or to see how much adding a heavier scope can tame the beast. The power is in the numbers.

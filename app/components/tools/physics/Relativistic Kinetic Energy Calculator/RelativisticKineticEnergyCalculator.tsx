@@ -4,18 +4,13 @@ import { useState } from "react";
 import {
   LineChart,
   Line,
-  BarChart,
-  Bar,
-  PieChart,
-  Pie,
-  Cell,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
-  AreaChart,
-  Area
+  BarChart,
+  Bar
 } from "recharts";
 
 interface RelativisticInputs {
@@ -46,7 +41,16 @@ export default function RelativisticKineticEnergyCalculator() {
   });
   const [result, setResult] = useState<CalculationResult | null>(null);
   const [error, setError] = useState("");
-  const [history, setHistory] = useState<any[]>([]);
+  const [history, setHistory] = useState<Array<{
+    mode: string;
+    mass: number;
+    velocity: number;
+    gamma: number;
+    kineticEnergy: number;
+    totalEnergy: number;
+    velocityC: number;
+    timestamp: Date;
+  }>>([]);
   const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
   const [activeChart, setActiveChart] = useState<'kinetic_vs_velocity' | 'gamma_vs_velocity' | 'energy_breakdown'>('kinetic_vs_velocity');
   const [isCalculated, setIsCalculated] = useState(false);
@@ -225,10 +229,14 @@ export default function RelativisticKineticEnergyCalculator() {
     { velocity: '0.95c', gamma: calculateGamma(0.95 * c), kineticEnergy: calculateKineticEnergy(1, calculateGamma(0.95 * c)) / 1e16 }
   ];
 
-  const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#FF6B6B'];
+
 
   // Custom tooltips
-  const KineticTooltip = ({ active, payload, label }: any) => {
+  const KineticTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -242,7 +250,11 @@ export default function RelativisticKineticEnergyCalculator() {
     return null;
   };
 
-  const GammaTooltip = ({ active, payload, label }: any) => {
+  const GammaTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">

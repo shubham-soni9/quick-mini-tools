@@ -163,15 +163,19 @@ export default function RollingResistanceCalculator() {
     if (inputs.vehicleWeight > 0 && inputs.speed > 0) {
       calculateRollingResistance();
     }
-  }, [inputs]);
+  }, [inputs, calculateRollingResistance]);
 
   // Custom tooltip for charts
-  const CustomTooltip = ({ active, payload, label }: any) => {
+  const CustomTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number; color: string; name: string; dataKey: string }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
           <p className="font-semibold">Speed: {label} km/h</p>
-          {payload.map((entry: any, index: number) => (
+          {payload.map((entry, index: number) => (
             <p key={index} className="text-sm" style={{ color: entry.color }}>
               {entry.name}: {entry.value.toFixed(2)} {entry.dataKey === 'resistance' ? 'N' : entry.dataKey === 'power' ? 'kW' : 'g/h'}
             </p>

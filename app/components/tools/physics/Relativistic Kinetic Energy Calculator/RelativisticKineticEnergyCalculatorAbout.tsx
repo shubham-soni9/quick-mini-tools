@@ -19,11 +19,11 @@ const RelativisticKineticEnergyCalculatorAbout = () => {
               The classical formula KE = ½mv² implies that if you keep applying force, you can keep increasing an object&apos;s velocity indefinitely. If you wanted to reach the speed of light, you would just need to provide a certain amount of energy. But special relativity revealed two mind-bending truths that make this impossible:
             </p>
             <ol className="list-decimal list-inside space-y-2 mb-4 text-base-content/80">
-              <li><strong>The Speed of Light is a Universal Limit:</strong> Nothing with mass can ever reach the speed of light, `c`. It is the ultimate speed limit of the cosmos.</li>
-              <li><strong>Mass Increases with Velocity:</strong> As an object approaches the speed of light, its "relativistic mass" increases. From the perspective of a stationary observer, the moving object gets "heavier."</li>
+              <li><strong>The Speed of Light is a Universal Limit:</strong> Nothing with mass can ever reach the speed of light, &quot;c&quot;. It is the ultimate speed limit of the cosmos.</li>
+              <li><strong>Mass Increases with Velocity:</strong> As an object approaches the speed of light, its &quot;relativistic mass&quot; increases. From the perspective of a stationary observer, the moving object gets &quot;heavier.&quot;</li>
             </ol>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              As you push an object closer and closer to `c`, more and more of the energy you put in goes into increasing its mass rather than its speed. To actually reach the speed of light, an object&apos;s mass would become infinite, requiring an infinite amount of energy. The classical formula completely misses this effect, which is why a new equation is needed.
+              As you push an object closer and closer to &quot;c&quot;, more and more of the energy you put in goes into increasing its mass rather than its speed. To actually reach the speed of light, an object&apos;s mass would become infinite, requiring an infinite amount of energy. The classical formula completely misses this effect, which is why a new equation is needed.
             </p>
             
             <h4 className="text-xl font-semibold mb-3">The Relativistic Formula: Energy of Motion in a New Light</h4>
@@ -32,7 +32,7 @@ const RelativisticKineticEnergyCalculatorAbout = () => {
               <br />
               <strong>E = γm₀c²</strong>
               <br />
-              Where `m₀` is the object&apos;s rest mass (its mass when stationary) and `γ` (gamma) is the <strong>Lorentz factor</strong>. The Lorentz factor is the heart of relativistic calculations and is defined as:
+              Where &apos;m₀&apos; is the object&apos;s rest mass (its mass when stationary) and &apos;γ&apos; (gamma) is the <strong>Lorentz factor</strong>. The Lorentz factor is the heart of relativistic calculations and is defined as:
               <br />
               <strong>γ = 1 / √(1 - v²/c²)</strong>
               <br />
@@ -88,7 +88,7 @@ const RelativisticKineticEnergyCalculatorAbout = () => {
               <div>
                 <h5 className="font-medium mb-2">Step 2: Input the Velocity</h5>
                 <p className="text-sm text-base-content/70">
-                  Enter the object's speed. You can input this directly in meters per second (m/s) or, more conveniently, as a percentage of the speed of light (`c`).
+                  Enter the object&apos;s speed. You can input this directly in meters per second (m/s) or, more conveniently, as a percentage of the speed of light (&apos;c&apos;).
                 </p>
               </div>
               <div>
@@ -100,7 +100,7 @@ const RelativisticKineticEnergyCalculatorAbout = () => {
                     <li>The <strong>Relativistic Kinetic Energy</strong> in Joules.</li>
                     <li>For comparison, the <strong>Classical Kinetic Energy</strong> (½mv²).</li>
                   </ul>
-                  Notice how at low speeds (e.g., 1% of `c`), the two kinetic energy values are nearly identical. But as you approach `c` (try 99% of `c`), the relativistic result skyrockets, dwarfing the incorrect classical calculation.
+                  Notice how at low speeds (e.g., 1% of &apos;c&apos;), the two kinetic energy values are nearly identical. But as you approach &apos;c&apos; (try 99% of &apos;c&apos;), the relativistic result skyrockets, dwarfing the incorrect classical calculation.
                 </p>
               </div>
             </div>

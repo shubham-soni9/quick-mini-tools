@@ -9,9 +9,7 @@ import {
   CartesianGrid,
   Tooltip,
   Legend,
-  ResponsiveContainer,
-  BarChart,
-  Bar
+  ResponsiveContainer
 } from "recharts";
 
 interface CapillaryInputs {
@@ -44,7 +42,11 @@ export default function SurfaceTensionCalculator() {
   });
   const [result, setResult] = useState<number | null>(null);
   const [error, setError] = useState<string>("");
-  const [history, setHistory] = useState<any[]>([]);
+  const [history, setHistory] = useState<Array<{
+    method: string;
+    value: number;
+    params: CapillaryInputs | DuNouyInputs;
+  }>>([]);
   const [copied, setCopied] = useState(false);
 
   // Capillary Rise Calculation
@@ -97,8 +99,8 @@ export default function SurfaceTensionCalculator() {
         ]);
       }
       setResult(value);
-    } catch (e: any) {
-      setError(e.message || "Calculation error");
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : "Calculation error");
       setResult(null);
     }
   }
@@ -149,7 +151,7 @@ export default function SurfaceTensionCalculator() {
               value={method}
               onChange={e => setMethod(e.target.value as "capillary" | "ring")}
             >
-              <option value="capillary">Capillary Rise (Jurin's Law)</option>
+              <option value="capillary">Capillary Rise (Jurin&apos;s Law)</option>
               <option value="ring">Du Noüy Ring</option>
             </select>
           </div>

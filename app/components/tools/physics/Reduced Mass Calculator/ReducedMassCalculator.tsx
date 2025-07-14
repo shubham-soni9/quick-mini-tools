@@ -169,10 +169,10 @@ export default function ReducedMassCalculator() {
               </div>
                 {showAbout && (
                     <div className="text-sm text-base-content/70 p-2 space-y-2">
-                        <p>Reduced mass is the "effective" inertial mass that appears in the two-body problem of Newtonian mechanics. [1, 2] It allows the complex motion of two interacting bodies to be analyzed as a simpler one-body problem. [2]</p>
+                        <p>Reduced mass is the &quot;effective&quot; inertial mass that appears in the two-body problem of Newtonian mechanics. [1, 2] It allows the complex motion of two interacting bodies to be analyzed as a simpler one-body problem. [2]</p>
                         <ul className="list-disc list-inside">
                             <li><strong>Key Property:</strong> The reduced mass is always smaller than the smallest of the two masses. [3]</li>
-                            <li><strong>Limiting Case:</strong> If one mass is much larger than the other (m₁ ≫ m₂), the reduced mass is approximately equal to the smaller mass (μ ≈ m₂). [4, 5] This is why we can approximate the Earth orbiting a stationary Sun.</li>
+                            <li><strong>Limiting Case:</strong> If one mass is much larger than the other (m₁ &apos; m₂), the reduced mass is approximately equal to the smaller mass (μ &apos; m₂). [4, 5] This is why we can approximate the Earth orbiting a stationary Sun.</li>
                         </ul>
                          <p className="font-mono text-xs bg-base-200 p-2 rounded-md">μ = (m₁ × m₂) / (m₁ + m₂)</p>
                     </div>

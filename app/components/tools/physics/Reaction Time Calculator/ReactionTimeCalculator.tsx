@@ -280,7 +280,7 @@ Total Tests: ${statistics.totalTests}`;
             <div className="text-center">
               {testState === 'waiting' && (
                 <div className="space-y-2">
-                  <p className="text-base-content/70">Click "Start Test" to begin</p>
+                  <p className="text-base-content/70">Click &quot;Start Test&quot; to begin</p>
                   <button
                     onClick={startTest}
                     className="btn btn-primary btn-lg"
@@ -350,10 +350,10 @@ Total Tests: ${statistics.totalTests}`;
             <div className="bg-base-200 p-3 rounded-lg">
               <h4 className="font-medium mb-2">Instructions:</h4>
               <ul className="text-sm space-y-1">
-                <li>• Click "Start Test" to begin</li>
+                <li>• Click &quot;Start Test&quot; to begin</li>
                 <li>• Wait for the countdown to finish</li>
                 <li>• When you see/hear the signal, click immediately</li>
-                <li>• Don't click before the signal (false start)</li>
+                <li>• Don&apos;t click before the signal (false start)</li>
                 <li>• Try multiple tests for better accuracy</li>
               </ul>
             </div>

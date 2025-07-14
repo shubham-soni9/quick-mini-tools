@@ -63,13 +63,13 @@ export default function ResistanceCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
 
   // Material properties
-  const materials = {
+  const materials = useMemo(() => ({
     copper: { resistivity: 1.68e-8, tempCoeff: 0.00393 },
     aluminum: { resistivity: 2.82e-8, tempCoeff: 0.0039 },
     iron: { resistivity: 9.71e-8, tempCoeff: 0.005 },
     silver: { resistivity: 1.59e-8, tempCoeff: 0.0038 },
     gold: { resistivity: 2.44e-8, tempCoeff: 0.0034 }
-  };
+  }), []);
 
   // Calculate resistance based on calculation type
   const calculateResistance = (voltage: number, current: number, resistivity: number, length: number, area: number, temperature: number, type: string, tempCoeff: number): number => {

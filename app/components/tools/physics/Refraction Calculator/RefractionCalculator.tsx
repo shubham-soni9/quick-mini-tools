@@ -399,7 +399,7 @@ export default function RefractionCalculator() {
                 <div className="space-y-2">
                   <h4 className="font-semibold text-base-content">Critical Angle:</h4>
                   <p className="text-sm font-mono bg-base-300 p-2 rounded">θc = arcsin(n₂/n₁)</p>
-                  <p className="text-xs text-base-content/60">Only when n₁ > n₂</p>
+                  <p className="text-xs text-base-content/60">Only when n₁ &gt; n₂</p>
                 </div>
                 <div className="space-y-2">
                   <h4 className="font-semibold text-base-content">Deviation Angle:</h4>
@@ -408,7 +408,7 @@ export default function RefractionCalculator() {
                 </div>
                 <div className="space-y-2">
                   <h4 className="font-semibold text-base-content">Total Internal Reflection:</h4>
-                  <p className="text-xs text-base-content/60">Occurs when θ₁ > θc and n₁ > n₂</p>
+                  <p className="text-xs text-base-content/60">Occurs when θ₁ &gt; θc and n₁ &gt; n₂</p>
                 </div>
               </div>
             )}

@@ -6,6 +6,7 @@ import {
   Area,
   BarChart,
   Bar,
+  Cell,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -220,7 +221,7 @@ export default function SledRideCalculator() {
                 <h3 className="card-title text-base">Ride Analysis</h3>
                 {results.acceleration === 0 && (
                     <div role="alert" className="alert alert-warning text-sm p-2">
-                        <span>Friction is too high! The sled won't start moving.</span>
+                        <span>Friction is too high! The sled won&apos;t start moving.</span>
                     </div>
                 )}
                 <div className="space-y-3 mt-2">

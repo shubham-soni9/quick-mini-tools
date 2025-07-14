@@ -11,12 +11,12 @@ const ReactionTimeCalculatorAbout = () => {
               Catching a falling phone before it hits the floor, slamming on the brakes to avoid a collision, or clicking a mouse at the precise moment in a competitive video game—these split-second actions are governed by one of the most fascinating and fundamental aspects of human performance: <strong>reaction time</strong>. It is the invisible, lightning-fast bridge between perception and action, a critical process that dictates success and survival in countless scenarios.
             </p>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              Welcome to our definitive guide on the science of reaction. This page, along with our simple yet precise <strong>Reaction Time Calculator</strong>, will take you on a journey into your own nervous system. We'll explore the intricate biological pathway from stimulus to response, connect it to the core principles of physics used for its measurement, and discover why this simple metric is so crucial in fields ranging from professional sports to neuroscience and transportation safety. Prepare to measure a fundamental aspect of your own cognitive and physical performance.
+              Welcome to our definitive guide on the science of reaction. This page, along with our simple yet precise <strong>Reaction Time Calculator</strong>, will take you on a journey into your own nervous system. We&apos;ll explore the intricate biological pathway from stimulus to response, connect it to the core principles of physics used for its measurement, and discover why this simple metric is so crucial in fields ranging from professional sports to neuroscience and transportation safety. Prepare to measure a fundamental aspect of your own cognitive and physical performance.
             </p>
 
             <h4 className="text-xl font-semibold mb-3">What is Reaction Time? The Journey from Signal to Action</h4>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              At its core, reaction time is the measure of the time that elapses between the presentation of a stimulus and the initiation of a motor response. It's not just a single event but a complex sequence of processes that happen in a fraction of a second:
+              At its core, reaction time is the measure of the time that elapses between the presentation of a stimulus and the initiation of a motor response. It&apos;s not just a single event but a complex sequence of processes that happen in a fraction of a second:
             </p>
             <ol className="list-decimal list-inside space-y-2 mb-4 text-base-content/80">
               <li><strong>Perception Time:</strong> Your sensory organs (eyes, ears, skin) first have to detect the stimulus. For a visual cue, this is the time it takes for light to hit your retina and be converted into a neural signal.</li>
@@ -24,7 +24,7 @@ const ReactionTimeCalculatorAbout = () => {
               <li><strong>Motor Response Time:</strong> The brain sends a signal down the spinal cord to the appropriate motor neurons, which then activate the required muscles (e.g., in your hand and arm) to perform the action (e.g., clicking the mouse).</li>
             </ol>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              Our calculator measures the sum of all these stages. It's a holistic assessment of your entire perception-cognition-action pathway, providing a powerful benchmark for your overall processing speed.
+              Our calculator measures the sum of all these stages. It&apos;s a holistic assessment of your entire perception-cognition-action pathway, providing a powerful benchmark for your overall processing speed.
             </p>
 
             <h4 className="text-xl font-semibold mb-3">Why Measuring Reaction Time is Vitally Important</h4>
@@ -35,7 +35,7 @@ const ReactionTimeCalculatorAbout = () => {
               <div>
                 <h5 className="font-medium mb-2">Driving and Transportation Safety</h5>
                 <p className="text-sm text-base-content/70 mb-3">
-                  A driver's reaction time (typically 0.7 to 1.5 seconds) is a critical factor in calculating total stopping distance. This time elapses *before* the brakes are even applied. A slower reaction time can be the difference between a near-miss and a serious accident.
+                  A driver&apos;s reaction time (typically 0.7 to 1.5 seconds) is a critical factor in calculating total stopping distance. This time elapses *before* the brakes are even applied. A slower reaction time can be the difference between a near-miss and a serious accident.
                 </p>
               </div>
               <div>
@@ -90,14 +90,14 @@ const ReactionTimeCalculatorAbout = () => {
               <div>
                 <h5 className="font-medium mb-2">Our Digital Calculator's Method</h5>
                 <p className="text-sm text-base-content/70">
-                  Our online tool works on a similar principle but uses a different stimulus. Instead of a falling ruler, it provides a visual cue (like the screen changing color). The computer's internal clock is incredibly precise. The moment the color changes, a timer starts. The moment you click your mouse, the timer stops. The elapsed time, typically displayed in milliseconds (ms), is your reaction time. It's a modern, highly accessible version of the same fundamental measurement.
+                  Our online tool works on a similar principle but uses a different stimulus. Instead of a falling ruler, it provides a visual cue (like the screen changing color). The computer&apos;s internal clock is incredibly precise. The moment the color changes, a timer starts. The moment you click your mouse, the timer stops. The elapsed time, typically displayed in milliseconds (ms), is your reaction time. It&apos;s a modern, highly accessible version of the same fundamental measurement.
                 </p>
               </div>
             </div>
 
             <h4 className="text-xl font-semibold mb-3">What Factors Influence Your Reaction Time?</h4>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              Your score isn't fixed; it's influenced by a wide range of internal and external factors. Understanding these can help you interpret your results and even improve your score.
+              Your score isn&apos;t fixed; it&apos;s influenced by a wide range of internal and external factors. Understanding these can help you interpret your results and even improve your score.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <div>

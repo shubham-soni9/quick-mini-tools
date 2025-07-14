@@ -11,12 +11,12 @@ const ResistanceCalculatorAbout = () => {
               Electricity is the invisible river that powers our modern world. It flows through our walls, into our devices, and brings light, information, and warmth. But this river does not flow unimpeded. In every circuit, there is a fundamental property that opposes this flow, a form of electrical "friction" that is both a critical design tool and an unavoidable physical reality. This property is **Electrical Resistance**.
             </p>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              Welcome to our ultimate guide and Resistance Calculator. This resource is designed to be your comprehensive masterclass in understanding this foundational concept of electronics and physics. We will explore what resistance is at an atomic level, dissect the legendary Ohm's Law, and reveal how resistance is harnessed to create everything from a simple LED circuit to a toaster. Whether you are a student, an electronics hobbyist, an engineer, or simply curious about the principles governing your home's wiring, this guide will provide the clarity and tools to master the concept of resistance.
+              Welcome to our ultimate guide and Resistance Calculator. This resource is designed to be your comprehensive masterclass in understanding this foundational concept of electronics and physics. We will explore what resistance is at an atomic level, dissect the legendary Ohm&apos;s Law, and reveal how resistance is harnessed to create everything from a simple LED circuit to a toaster. Whether you are a student, an electronics hobbyist, an engineer, or simply curious about the principles governing your home&apos;s wiring, this guide will provide the clarity and tools to master the concept of resistance.
             </p>
 
             <h4 className="text-xl font-semibold mb-3">What is Resistance? Electrical Friction Explained</h4>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              To understand resistance, it's helpful to use the classic analogy of water flowing through a pipe.
+              To understand resistance, it&apos;s helpful to use the classic analogy of water flowing through a pipe.
             </p>
              <ul className="text-base-content/70 list-disc list-inside space-y-2 mb-4">
                 <li><strong>Voltage (V)</strong> is like the water pressure pushing the water through the pipe.</li>
@@ -24,7 +24,7 @@ const ResistanceCalculatorAbout = () => {
                 <li><strong>Resistance (R)</strong> is like the narrowness of the pipe or obstacles within it. A narrow, rough pipe resists the flow of water more than a wide, smooth one.</li>
             </ul>
              <p className="text-base-content/80 leading-relaxed mb-4">
-              In an electrical circuit, the "water" is a flow of electrons. As these electrons are pushed by the voltage, they constantly collide with the atoms of the conductor material. Each collision slows the electron down and transfers some of its energy to the atom, causing the atom to vibrate more, which we perceive as heat. **Resistance is the measure of how much a material opposes this flow of electrons through these collisions.** It is measured in a unit called the **Ohm (Ω)**, named after German physicist Georg Simon Ohm.
+              In an electrical circuit, the &quot;water&quot; is a flow of electrons. As these electrons are pushed by the voltage, they constantly collide with the atoms of the conductor material. Each collision slows the electron down and transfers some of its energy to the atom, causing the atom to vibrate more, which we perceive as heat. **Resistance is the measure of how much a material opposes this flow of electrons through these collisions.** It is measured in a unit called the **Ohm (Ω)**, named after German physicist Georg Simon Ohm.
             </p>
 
             <h4 className="text-xl font-semibold mb-3">How to Use Our Resistance Calculator</h4>
@@ -69,7 +69,7 @@ const ResistanceCalculatorAbout = () => {
                 <div>
                     <h5 className="font-medium mb-2">1. Ohm's Law: The Holy Trinity of Electronics</h5>
                     <p className="text-base-content/80 leading-relaxed mb-4">
-                        Ohm's Law is the most fundamental equation in circuit analysis. It states that the voltage across a resistor is directly proportional to the current flowing through it.
+                        Ohm&apos;s Law is the most fundamental equation in circuit analysis. It states that the voltage across a resistor is directly proportional to the current flowing through it.
                     </p>
                     <p className="text-base-content/70 font-mono bg-base-200 p-3 rounded text-center text-lg">
                         V = I × R
@@ -132,7 +132,7 @@ const ResistanceCalculatorAbout = () => {
               <div>
                 <h5 className="font-medium mb-2">Q: What is the difference between resistance and resistivity?</h5>
                 <p className="text-sm text-base-content/70">
-                  This is a key distinction. **Resistivity (ρ)** is an intrinsic property of a *material*. It tells you how resistive that substance is, regardless of its shape or size. **Resistance (R)** is an extrinsic property of an *object*. It depends on the object's material (its resistivity) as well as its specific length and cross-sectional area.
+                  This is a key distinction. **Resistivity (ρ)** is an intrinsic property of a *material*. It tells you how resistive that substance is, regardless of its shape or size. **Resistance (R)** is an extrinsic property of an *object*. It depends on the object&apos;s material (its resistivity) as well as its specific length and cross-sectional area.
                 </p>
               </div>
               <div>
