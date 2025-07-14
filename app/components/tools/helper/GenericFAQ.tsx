@@ -25,9 +25,9 @@ export default function GenericFAQ({
                 {faq.question}
               </div>
               <div className="collapse-content">
-                <p className="text-sm text-base-content/80 leading-relaxed">
+                <div className="text-sm text-base-content/80 leading-relaxed whitespace-pre-line">
                   {faq.answer}
-                </p>
+                </div>
               </div>
             </div>
           ))}
