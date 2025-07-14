@@ -157,10 +157,10 @@ export default function AutoLoanCalculator() {
     setDisplayedMonths(10); // Reset to show first 10 months
   };
 
-  // Auto-calculate when inputs change
-  useEffect(() => {
-    calculateLoan();
-  }, [loanDetails.carPrice, loanDetails.downPayment, loanDetails.tradeInValue, loanDetails.interestRate, loanDetails.tenure, loanDetails.tenureType, loanDetails.processingFee, loanDetails.processingFeeType]);
+  // Auto-calculate when inputs change - REMOVED for performance
+  // useEffect(() => {
+  //   calculateLoan();
+  // }, [loanDetails.carPrice, loanDetails.downPayment, loanDetails.tradeInValue, loanDetails.interestRate, loanDetails.tenure, loanDetails.tenureType, loanDetails.processingFee, loanDetails.processingFeeType]);
 
   // Copy to clipboard
   const copyToClipboard = (content: string, type: 'summary' | 'schedule') => {
@@ -259,7 +259,7 @@ export default function AutoLoanCalculator() {
       tradeInValue: 0,
       loanAmount: 0,
       interestRate: 0,
-      tenure: 1,
+      tenure: 0,
       tenureType: 'years',
       emi: 0,
       totalInterest: 0,
@@ -407,13 +407,11 @@ export default function AutoLoanCalculator() {
                 <span className="label-text-alt text-base-content/60">Required</span>
               </label>
               <input
-                type="number"
-                value={loanDetails.carPrice}
-                onChange={(e) => setLoanDetails({ ...loanDetails, carPrice: Number(e.target.value) })}
+                type="text"
+                value={loanDetails.carPrice || ''}
+                onChange={(e) => setLoanDetails({ ...loanDetails, carPrice: Number(e.target.value) || 0 })}
                 placeholder="Enter car price"
                 className="input input-bordered w-full"
-                min="0"
-                step="1000"
               />
               <AmountInWords amount={loanDetails.carPrice} currency={selectedCurrency} />
               <div className="mt-2 text-sm text-base-content/50">
@@ -439,14 +437,11 @@ export default function AutoLoanCalculator() {
                     <span className="label-text-alt text-base-content/60">Required</span>
                   </label>
                   <input
-                    type="number"
-                    value={loanDetails.downPayment}
-                    onChange={(e) => setLoanDetails({ ...loanDetails, downPayment: Number(e.target.value) })}
+                    type="text"
+                    value={loanDetails.downPayment || ''}
+                    onChange={(e) => setLoanDetails({ ...loanDetails, downPayment: Number(e.target.value) || 0 })}
                     placeholder="Enter down payment"
                     className="input input-bordered w-full"
-                    min="0"
-                    max={loanDetails.carPrice}
-                    step="1000"
                   />
                   <div className="mt-2 text-sm text-base-content/50">
                     <span className="block sm:inline">
@@ -464,13 +459,11 @@ export default function AutoLoanCalculator() {
                     <span className="label-text-alt text-base-content/60">Optional</span>
                   </label>
                   <input
-                    type="number"
-                    value={loanDetails.tradeInValue}
-                    onChange={(e) => setLoanDetails({ ...loanDetails, tradeInValue: Number(e.target.value) })}
+                    type="text"
+                    value={loanDetails.tradeInValue || ''}
+                    onChange={(e) => setLoanDetails({ ...loanDetails, tradeInValue: Number(e.target.value) || 0 })}
                     placeholder="Enter trade-in value"
                     className="input input-bordered w-full"
-                    min="0"
-                    step="1000"
                   />
                   <div className="mt-2 text-sm text-base-content/50">
                     <span className="block sm:inline">
@@ -491,14 +484,11 @@ export default function AutoLoanCalculator() {
                     <span className="label-text-alt text-base-content/60">Required</span>
                   </label>
                   <input
-                    type="number"
-                    value={loanDetails.interestRate}
-                    onChange={(e) => setLoanDetails({ ...loanDetails, interestRate: Number(e.target.value) })}
+                    type="text"
+                    value={loanDetails.interestRate || ''}
+                    onChange={(e) => setLoanDetails({ ...loanDetails, interestRate: Number(e.target.value) || 0 })}
                     placeholder="Enter interest rate"
                     className="input input-bordered w-full"
-                    min="0"
-                    max="50"
-                    step="0.1"
                   />
                   <div className="mt-2 text-sm text-base-content/50">
                     <span className="block sm:inline">
@@ -517,13 +507,11 @@ export default function AutoLoanCalculator() {
                   </label>
                   <div className="flex gap-2">
                     <input
-                      type="number"
-                      value={loanDetails.tenure}
-                      onChange={(e) => setLoanDetails({ ...loanDetails, tenure: Number(e.target.value) })}
+                      type="text"
+                      value={loanDetails.tenure || ''}
+                      onChange={(e) => setLoanDetails({ ...loanDetails, tenure: Number(e.target.value) || 0 })}
                       placeholder="Enter tenure"
                       className="input input-bordered flex-1"
-                      min="1"
-                      max={loanDetails.tenureType === 'years' ? '8' : '96'}
                     />
                     <select
                       value={loanDetails.tenureType}
@@ -591,13 +579,11 @@ export default function AutoLoanCalculator() {
                   </label>
                   <div className="flex gap-2">
                     <input
-                      type="number"
-                      value={loanDetails.processingFee}
-                      onChange={(e) => setLoanDetails({ ...loanDetails, processingFee: Number(e.target.value) })}
+                      type="text"
+                      value={loanDetails.processingFee || ''}
+                      onChange={(e) => setLoanDetails({ ...loanDetails, processingFee: Number(e.target.value) || 0 })}
                       placeholder="Enter processing fee"
                       className="input input-bordered flex-1"
-                      min="0"
-                      step="0.01"
                     />
                     <select
                       value={loanDetails.processingFeeType}
@@ -621,6 +607,27 @@ export default function AutoLoanCalculator() {
 
         {/* Results Section - Right Side */}
         <div className="space-y-3">
+          {/* Calculate Button */}
+          <div className="card bg-base-100">
+            <div className="card-body">
+              <button
+                onClick={calculateLoan}
+                className="btn btn-primary w-full btn-lg"
+                disabled={loanDetails.carPrice <= 0 || loanDetails.interestRate <= 0 || loanDetails.tenure <= 0}
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+                Calculate Loan
+              </button>
+              {!isCalculated && (
+                <p className="text-sm text-base-content/60 text-center mt-2">
+                  Enter loan details and click Calculate to see results
+                </p>
+              )}
+            </div>
+          </div>
+
           {/* Loan Summary - Only show when calculated */}
           {isCalculated && (
             <div className="card bg-base-100 shadow-xs">
