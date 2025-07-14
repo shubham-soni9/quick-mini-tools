@@ -45,6 +45,17 @@ interface AmortizationRow {
   [key: string]: number | string;
 }
 
+interface TooltipProps {
+  active?: boolean;
+  payload?: Array<{
+    name: string;
+    value: number;
+    dataKey: string;
+    color: string;
+  }>;
+  label?: string;
+}
+
 export default function LoanComparisonCalculator() {
   const [loanOptions, setLoanOptions] = useState<LoanOption[]>([
     {
@@ -84,7 +95,6 @@ export default function LoanComparisonCalculator() {
   const [amortizationSchedules, setAmortizationSchedules] = useState<AmortizationRow[]>([]);
   const [copied, setCopied] = useState<null | 'summary' | 'schedule'>(null);
   const [activeChart, setActiveChart] = useState<'comparison' | 'cost' | 'balance' | 'yearly'>('comparison');
-  const [showAdvanced, setShowAdvanced] = useState(false);
   const [showDownloadOptions, setShowDownloadOptions] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);
   const [displayedMonths, setDisplayedMonths] = useState(10);
@@ -228,7 +238,7 @@ export default function LoanComparisonCalculator() {
   };
 
   // Update loan option
-  const updateLoanOption = (id: string, field: keyof LoanOption, value: any) => {
+  const updateLoanOption = (id: string, field: keyof LoanOption, value: string | number) => {
     setLoanOptions(loanOptions.map(option => 
       option.id === id ? { ...option, [field]: value } : option
     ));
@@ -328,7 +338,7 @@ export default function LoanComparisonCalculator() {
   }));
 
   const balanceData = amortizationSchedules.slice(0, 60).map(row => {
-    const data: any = { month: row.month };
+    const data: Record<string, number | string> = { month: row.month };
     loanOptions.forEach(option => {
       data[option.name] = row[`${option.id}_balance`] || 0;
     });
@@ -342,7 +352,7 @@ export default function LoanComparisonCalculator() {
       const startMonth = (year - 1) * 12;
       const endMonth = Math.min(year * 12, amortizationSchedules.length);
       
-      const yearData: any = { year: `Year ${year}` };
+      const yearData: Record<string, number | string> = { year: `Year ${year}` };
       
       loanOptions.forEach(option => {
         let totalInterest = 0;
@@ -357,12 +367,12 @@ export default function LoanComparisonCalculator() {
   }
 
   // Custom tooltips
-  const ComparisonTooltip = ({ active, payload, label }: any) => {
+  const ComparisonTooltip = ({ active, payload, label }: TooltipProps) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
           <p className="font-semibold">{label}</p>
-          {payload.map((entry: any, index: number) => (
+          {payload.map((entry, index) => (
             <p key={index} className="text-sm" style={{ color: entry.color }}>
               {entry.name}: {entry.dataKey === 'effectiveRate' ? `${entry.value}%` : `₹${entry.value?.toLocaleString()}`}
             </p>
@@ -373,12 +383,12 @@ export default function LoanComparisonCalculator() {
     return null;
   };
 
-  const BalanceTooltip = ({ active, payload, label }: any) => {
+  const BalanceTooltip = ({ active, payload, label }: TooltipProps) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
           <p className="font-semibold">Month {label}</p>
-          {payload.map((entry: any, index: number) => (
+          {payload.map((entry, index) => (
             <p key={index} className="text-sm" style={{ color: entry.color }}>
               {entry.name}: ₹{entry.value?.toLocaleString()}
             </p>
@@ -400,7 +410,7 @@ export default function LoanComparisonCalculator() {
             
             {/* Loan Options */}
             <div className="space-y-4">
-              {loanOptions.map((option, index) => (
+              {loanOptions.map((option) => (
                 <div key={option.id} className="p-4 border border-base-300 rounded-lg">
                   <div className="flex justify-between items-center mb-3">
                     <h4 className="font-medium text-base-content">{option.name}</h4>
