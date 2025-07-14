@@ -18,7 +18,7 @@ export const developmentTools: Tool[] = [
     icon: "💻",
     category: "development",
     subcategory: "web-development",
-
+    ready: false,
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -68,7 +68,7 @@ export const developmentTools: Tool[] = [
     icon: "🔗",
     category: "development",
     subcategory: "web-development",
-
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
   {

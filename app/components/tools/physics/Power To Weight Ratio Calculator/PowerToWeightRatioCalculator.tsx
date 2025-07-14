@@ -149,9 +149,9 @@ export default function PowerToWeightRatioCalculator() {
               </div>
                 {showAbout && (
                     <div className="text-sm text-base-content/70 p-2 space-y-2">
-                        <p>The power-to-weight ratio is a measurement of an object's power divided by its mass. [1, 2] It is a common specification used to compare the performance of engines and vehicles, where a higher value indicates better performance. [1, 3]</p>
+                        <p>The power-to-weight ratio is a measurement of an object&apos;s power divided by its mass. [1, 2] It is a common specification used to compare the performance of engines and vehicles, where a higher value indicates better performance. [1, 3]</p>
                         <ul className="list-disc list-inside">
-                            <li><strong>High Ratio:</strong> A higher power-to-weight ratio generally means greater acceleration. [2] This is why it's a critical metric for sports cars, aircraft, and competitive cyclists. [3]</li>
+                            <li><strong>High Ratio:</strong> A higher power-to-weight ratio generally means greater acceleration. [2] This is why it&apos;s a critical metric for sports cars, aircraft, and competitive cyclists. [3]</li>
                             <li><strong>Units:</strong> The standard unit is watts per kilogram (W/kg), but other units like horsepower per pound (hp/lb) are also widely used. [4]</li>
                         </ul>
                          <p className="font-mono text-xs bg-base-200 p-2 rounded-md">Ratio = Power / Weight</p>

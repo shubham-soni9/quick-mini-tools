@@ -54,7 +54,7 @@ export default function WaveSpeedCalculator() {
   });
 
   const [history, setHistory] = useState<CalculationHistory[]>([]);
-  const [copied] = useState<null | 'summary' | 'history'>(null);
+  const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
   const [activeChart, setActiveChart] = useState<'speed' | 'frequency' | 'wavelength' | 'comparison'>('speed');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);

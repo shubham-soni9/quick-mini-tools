@@ -11,18 +11,18 @@ const PotentialEnergyCalculatorAbout = () => {
               Energy is the currency of the universe. It flows, it transforms, but it is never lost. While we often think of energy in its most active form—the energy of motion, or kinetic energy—there is another, equally important form: **Potential Energy**. This is the silent, stored energy an object possesses not because of its movement, but because of its position or configuration within a system.
             </p>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              Think of a boulder perched at the edge of a cliff, a drawn archer's bow, or the water held back by a massive dam. In each case, there is immense energy waiting to be unleashed. This "energy of position" is what we call potential energy. It represents the *potential* to do work or to be converted into kinetic energy. Understanding and calculating it is fundamental to physics, engineering, and our understanding of the natural world.
+              Think of a boulder perched at the edge of a cliff, a drawn archer&apos;s bow, or the water held back by a massive dam. In each case, there is immense energy waiting to be unleashed. This &quot;energy of position&quot; is what we call potential energy. It represents the *potential* to do work or to be converted into kinetic energy. Understanding and calculating it is fundamental to physics, engineering, and our understanding of the natural world.
             </p>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              Welcome to the definitive guide to this core concept. Our Potential Energy Calculator is a versatile tool designed to help you quantify the two most common forms of potential energy in classical mechanics: **Gravitational Potential Energy** and **Elastic Potential Energy**. This comprehensive article will not only guide you through the calculator's use but will also illuminate the principles behind each form of stored energy.
+              Welcome to the definitive guide to this core concept. Our Potential Energy Calculator is a versatile tool designed to help you quantify the two most common forms of potential energy in classical mechanics: **Gravitational Potential Energy** and **Elastic Potential Energy**. This comprehensive article will not only guide you through the calculator&apos;s use but will also illuminate the principles behind each form of stored energy.
             </p>
 
             <h2 className="text-2xl font-semibold mb-3 border-b pb-2">What is Potential Energy?</h2>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              Potential energy (`PE` or `U`) is the energy stored within a physical system as a result of the position or arrangement of its parts. It is a consequence of the work done against a **conservative force**. A force is conservative if the work it does on an object moving between two points is independent of the path taken. Gravity and the elastic force of a spring are the two classic examples.
+              Potential energy is the stored energy of an object due to its position or state. It&apos;s the energy an object has because of its potential to move or change. For example, a ball held at a height has gravitational potential energy because it can fall due to gravity.
             </p>
              <p className="text-base-content/80 leading-relaxed mb-4">
-               When you lift a box from the floor to a shelf, you do work against the conservative force of gravity. This work isn't lost; it's stored in the box as gravitational potential energy. When you compress a spring, you do work against the conservative elastic force. This work is stored in the spring as elastic potential energy. This stored energy can be fully recovered and converted back into other forms.
+               When you lift a box from the floor to a shelf, you do work against the conservative force of gravity. This work isn&apos;t lost; it&apos;s stored in the box as gravitational potential energy. When you compress a spring, you do work against the conservative elastic force. This work is stored in the spring as elastic potential energy. This stored energy can be fully recovered and converted back into other forms.
             </p>
 
             <h2 className="text-2xl font-semibold mb-3 border-b pb-2">Part 1: Gravitational Potential Energy (GPE)</h2>
@@ -39,7 +39,7 @@ const PotentialEnergyCalculatorAbout = () => {
             <ul className="list-disc list-inside mb-4 space-y-2">
                 <li><strong>m</strong> is the **mass** of the object in kilograms (kg). A more massive object stores more energy at the same height.</li>
                 <li><strong>g</strong> is the **acceleration due to gravity**. On the surface of the Earth, this is a constant value of approximately **9.81 m/s²**.</li>
-                <li><strong>h</strong> is the **vertical height** of the object in meters (m), measured relative to a chosen "zero" point or reference level.</li>
+                <li><strong>h</strong> is the **vertical height** of the object in meters (m), measured relative to a chosen &quot;zero&quot; point or reference level.</li>
             </ul>
             <p className="text-base-content/80 leading-relaxed mb-4">
                 The choice of the zero level (h=0) is arbitrary. You can define it as the floor, the ground, or the top of a table. What matters for calculations is the *change* in height, and thus the *change* in potential energy. The energy itself is measured in **Joules (J)**.
@@ -51,7 +51,7 @@ const PotentialEnergyCalculatorAbout = () => {
                     <li>• <strong>Inputs:</strong> m = 1,200 kg, g = 9.81 m/s², h = 50 m.</li>
                     <li>• <strong>Formula:</strong> `GPE = mgh`</li>
                     <li>• <strong>Calculation:</strong> `GPE = 1200 * 9.81 * 50 = 588,600 J`.</li>
-                    <li>• <strong>Result:</strong> The beam has gained 588,600 Joules (or 588.6 kilojoules) of potential energy. This is the minimum amount of work the crane's motor had to do to lift the beam.</li>
+                    <li>• <strong>Result:</strong> The beam has gained 588,600 Joules (or 588.6 kilojoules) of potential energy. This is the minimum amount of work the crane&apos;s motor had to do to lift the beam.</li>
                 </ul>
             </div>
 
@@ -62,14 +62,14 @@ const PotentialEnergyCalculatorAbout = () => {
             </p>
             <h3 className="text-xl font-semibold mb-3">The EPE Formula</h3>
              <p className="text-base-content/80 leading-relaxed mb-4">
-              The calculation of EPE is based on Hooke's Law and represents the work done to deform the object.
+              The calculation of EPE is based on Hooke&apos;s Law and represents the work done to deform the object.
             </p>
             <div className="bg-base-200 p-4 rounded-lg my-4 text-center font-mono text-lg md:text-xl">
               EPE = ½ * k * x²
             </div>
             <ul className="list-disc list-inside mb-4 space-y-2">
-                <li><strong>k</strong> is the **spring constant**, a measure of the material's stiffness, in Newtons per meter (N/m). A higher `k` means a stiffer spring.</li>
-                <li><strong>x</strong> is the **displacement** from the object's equilibrium (natural) position, in meters (m). This is the distance it has been stretched or compressed.</li>
+                <li><strong>k</strong> is the **spring constant**, a measure of the material&apos;s stiffness, in Newtons per meter (N/m). A higher `k` means a stiffer spring.</li>
+                <li><strong>x</strong> is the **displacement** from the object&apos;s equilibrium (natural) position, in meters (m). This is the distance it has been stretched or compressed.</li>
             </ul>
              <p className="text-base-content/80 leading-relaxed mb-4">
                The most important feature here is the `x²` term. This means the energy stored is not linear. If you double the compression of a spring, you quadruple the stored energy. This non-linear relationship is key to the power of many elastic devices.
@@ -101,7 +101,7 @@ const PotentialEnergyCalculatorAbout = () => {
                   <ul className="list-disc list-inside mt-2">
                     <li>Enter the **Mass (m)** in kilograms.</li>
                     <li>Enter the **Vertical Height (h)** in meters.</li>
-                    <li>The calculator uses the standard value for Earth's gravity (`g`), but this can be adjusted for other planets if desired.</li>
+                    <li>The calculator uses the standard value for Earth&apos;s gravity (`g`), but this can be adjusted for other planets if desired.</li>
                   </ul>
                   <br/>
                   <strong>For Elastic Potential Energy:</strong>
@@ -145,7 +145,7 @@ const PotentialEnergyCalculatorAbout = () => {
                 <div>
                   <h4 className="font-medium mb-2">Q: What about non-conservative forces like friction?</h4>
                   <p className="text-sm text-base-content/70">
-                    Our calculator and the simple conservation of energy principle assume an ideal system. In the real world, non-conservative forces like air resistance and friction are almost always present. These forces do "negative work," converting some of the mechanical energy into thermal energy (heat). This is why a bouncing ball eventually stops bouncing; on each bounce, some energy is lost to heat and sound, so it can't return to its original height.
+                    Our calculator and the simple conservation of energy principle assume an ideal system. In the real world, non-conservative forces like air resistance and friction are almost always present. These forces do &quot;negative work,&quot; converting some of the mechanical energy into thermal energy (heat). This is why a bouncing ball eventually stops bouncing; on each bounce, some energy is lost to heat and sound, so it can&apos;t return to its original height.
                   </p>
                 </div>
             </div>

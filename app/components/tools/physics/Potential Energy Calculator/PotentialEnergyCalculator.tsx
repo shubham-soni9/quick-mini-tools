@@ -139,7 +139,7 @@ export default function PotentialEnergyCalculator() {
                 <span className="join-item btn btn-ghost mr-2">m/s²</span>
               </div>
                <label className="label">
-                <span className="label-text-alt">Default is Earth's gravity (~9.8 m/s²)</span>
+                <span className="label-text-alt">Default is Earth&apos;s gravity (~9.8 m/s²)</span>
               </label>
             </div>
             

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -198,7 +198,7 @@ export default function PowerCalculator() {
   ];
 
   // Custom tooltip for power chart
-  const PowerTooltip = ({ active, payload, label }: any) => {
+  const PowerTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -217,6 +217,12 @@ export default function PowerCalculator() {
 
   return (
     <div className="space-y-3">
+      {copied && (
+        <div className="alert alert-success shadow-sm mb-2">
+          <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current flex-shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4" /></svg>
+          <span>{copied === 'summary' ? 'Summary copied to clipboard!' : 'History copied to clipboard!'}</span>
+        </div>
+      )}
       {/* Main Calculator Section */}
       <div className="flex flex-col lg:flex-row gap-2">
         {/* Input Section - Left Side */}

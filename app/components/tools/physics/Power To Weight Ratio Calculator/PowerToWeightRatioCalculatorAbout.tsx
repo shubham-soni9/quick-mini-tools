@@ -8,41 +8,41 @@ const PowerToWeightRatioCalculatorAbout = () => {
           <div className="prose prose-base max-w-none">
             <h4 className="text-xl font-semibold mb-3">The Ultimate Performance Metric: Your Definitive Guide to Power-to-Weight Ratio</h4>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              What makes something "fast"? Is it a thunderous, high-horsepower engine? Is it a feather-light, minimalist chassis? The truth is, neither tells the whole story. A 1,000-horsepower semi-truck won't out-accelerate a 200-horsepower racing motorcycle. The secret to understanding true performance potential lies not in power alone, nor in weight alone, but in the elegant, critical relationship between the two: the **Power-to-Weight Ratio (PWR)**.
+              What makes something &quot;fast&quot;? Is it a thunderous, high-horsepower engine? Is it a feather-light, minimalist chassis? The truth is, neither tells the whole story. A 1,000-horsepower semi-truck won&apos;t out-accelerate a 200-horsepower racing motorcycle. The secret to understanding true performance potential lies not in power alone, nor in weight alone, but in the elegant, critical relationship between the two: the **Power-to-Weight Ratio (PWR)**.
             </p>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              Welcome to our comprehensive guide and Power-to-Weight Ratio Calculator. This is more than just a tool; it's your window into the heart of performance engineering. We're here to demystify the single most important metric that governs acceleration and agility. Whether you're a car enthusiast comparing supercars, a cyclist obsessed with your watts-per-kilogram, an engineer designing the next-generation drone, a physics student exploring dynamics, or even a gamer in a racing simulator, understanding PWR will fundamentally change how you view performance.
+              Welcome to our comprehensive guide and Power-to-Weight Ratio Calculator. This is more than just a tool; it&apos;s your window into the heart of performance engineering. We&apos;re here to demystify the single most important metric that governs acceleration and agility. Whether you&apos;re a car enthusiast comparing supercars, a cyclist obsessed with your watts-per-kilogram, an engineer designing the next-generation drone, a physics student exploring dynamics, or even a gamer in a racing simulator, understanding PWR will fundamentally change how you view performance.
             </p>
 
-            <h4 className="text-xl font-semibold mb-3">What is Power-to-Weight Ratio? The "Go-Fast" Formula</h4>
+            <h4 className="text-xl font-semibold mb-3">What is Power-to-Weight Ratio? The &quot;Go-Fast&quot; Formula</h4>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              At its core, the Power-to-Weight Ratio is a brilliantly simple concept: It measures how much power is available to move every single unit of weight (or mass). Think of it as a measure of "oomph per pound." A high PWR means an object has a large amount of power relative to its heft, giving it the potential for ferocious acceleration and nimble handling.
+              At its core, the Power-to-Weight Ratio is a brilliantly simple concept: It measures how much power is available to move every single unit of weight (or mass). Think of it as a measure of &quot;oomph per pound.&quot; A high PWR means an object has a large amount of power relative to its heft, giving it the potential for ferocious acceleration and nimble handling.
             </p>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              Consider two athletes. One is a massive powerlifter who can squat 800 pounds but weighs 350 pounds himself. The other is a lean gymnast who "only" squats 300 pounds but weighs a mere 150 pounds. While the powerlifter has more absolute power, the gymnast has a much higher power-to-weight ratio, which is why they can perform explosive, agile movements that the powerlifter cannot. The same principle applies to machines. PWR tells you not just how strong an engine is, but how effectively that strength can be used to propel the machine's own mass forward.
+              Consider two athletes. One is a massive powerlifter who can squat 800 pounds but weighs 350 pounds himself. The other is a lean gymnast who &quot;only&quot; squats 300 pounds but weighs a mere 150 pounds. While the powerlifter has more absolute power, the gymnast has a much higher power-to-weight ratio, which is why they can perform explosive, agile movements that the powerlifter cannot. The same principle applies to machines. PWR tells you not just how strong an engine is, but how effectively that strength can be used to propel the machine&apos;s own mass forward.
             </p>
 
             <h4 className="text-xl font-semibold mb-3">How to Use Our Power-to-Weight Ratio Calculator</h4>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              We've designed our calculator to be flexible and intuitive, handling a wide array of units to suit your needs.
+              We&apos;ve designed our calculator to be flexible and intuitive, handling a wide array of units to suit your needs.
             </p>
             <div className="space-y-3 mb-4">
               <div>
                 <h5 className="font-medium mb-2">Step 1: Input the Power Figure</h5>
                 <p className="text-sm text-base-content/70">
-                  Enter the power output of the machine's engine or motor. Our calculator accepts various common units, including Horsepower (hp), Kilowatts (kW), and Pferdestärke (PS). This is the "P" in PWR.
+                  Enter the power output of the machine&apos;s engine or motor. Our calculator accepts various common units, including Horsepower (hp), Kilowatts (kW), and Pferdestärke (PS). This is the &quot;P&quot; in PWR.
                 </p>
               </div>
               <div>
                 <h5 className="font-medium mb-2">Step 2: Input the Weight or Mass</h5>
                 <p className="text-sm text-base-content/70">
-                  Enter the total weight (or mass) of the object. This should be the "curb weight" or "all-up weight," including all necessary fluids and, for true accuracy, the driver or payload. You can use Pounds (lbs), Kilograms (kg), or Tons. This is the "W" in PWR.
+                  Enter the total weight (or mass) of the object. This should be the &quot;curb weight&quot; or &quot;all-up weight,&quot; including all necessary fluids and, for true accuracy, the driver or payload. You can use Pounds (lbs), Kilograms (kg), or Tons. This is the &quot;W&quot; in PWR.
                 </p>
               </div>
               <div>
                 <h5 className="font-medium mb-2">Step 3: Calculate and Interpret the Results</h5>
                 <p className="text-sm text-base-content/70">
-                  Hit "Calculate," and the tool will instantly provide the ratio in several standard formats, such as hp/lb, kW/kg, and hp/ton. This allows you to easily compare different vehicles or systems, even if their specs are listed in different units.
+                  Hit &quot;Calculate,&quot; and the tool will instantly provide the ratio in several standard formats, such as hp/lb, kW/kg, and hp/ton. This allows you to easily compare different vehicles or systems, even if their specs are listed in different units.
                 </p>
               </div>
             </div>
@@ -55,16 +55,16 @@ const PowerToWeightRatioCalculatorAbout = () => {
               <div>
                 <h5 className="font-medium mb-2">Power (P): The Rate of Doing Work</h5>
                 <p className="text-sm text-base-content/70">
-                  Power isn't just force; it's the rate at which force is used to create motion. The physics definition is `Power = Work / Time`. In terms of vehicle performance, it's more helpful to think of it as `Power = Force × Velocity`. An engine's horsepower rating tells you how much force it can deliver at high speeds. High power allows a vehicle to overcome air resistance and continue accelerating even at high velocities.
+                  Power isn&apos;t just force; it&apos;s the rate at which force is used to create motion. The physics definition is `Power = Work / Time`. In terms of vehicle performance, it&apos;s more helpful to think of it as `Power = Force × Velocity`. An engine&apos;s horsepower rating tells you how much force it can deliver at high speeds. High power allows a vehicle to overcome air resistance and continue accelerating even at high velocities.
                 </p>
               </div>
               <div>
                 <h5 className="font-medium mb-2">Weight (W) vs. Mass (m): A Crucial Note</h5>
                 <p className="text-sm text-base-content/70">
-                  In common parlance, we use weight. In physics, the more fundamental property is **mass** (measured in kg), which is a measure of an object's inertia—its resistance to acceleration. **Weight** (measured in Newtons or Pounds-force) is the force of gravity acting on that mass (`W = mg`).
+                  In common parlance, we use weight. In physics, the more fundamental property is **mass** (measured in kg), which is a measure of an object&apos;s inertia—its resistance to acceleration. **Weight** (measured in Newtons or Pounds-force) is the force of gravity acting on that mass (`W = mg`).
                 </p>
                 <p className="text-sm text-base-content/70 mt-2">
-                  Newton's Second Law, `F = ma`, tells us that acceleration (`a`) is force divided by mass (`a = F/m`). Since acceleration is what performance is all about, the most technically accurate ratio is **Power-to-Mass (P/m)**. However, since we are comparing performance on Earth where gravity is constant, using Power-to-Weight is a perfectly valid and more common convention. Our calculator handles both concepts seamlessly.
+                  Newton&apos;s Second Law, `F = ma`, tells us that acceleration (`a`) is force divided by mass (`a = F/m`). Since acceleration is what performance is all about, the most technically accurate ratio is **Power-to-Mass (P/m)**. However, since we are comparing performance on Earth where gravity is constant, using Power-to-Weight is a perfectly valid and more common convention. Our calculator handles both concepts seamlessly.
                 </p>
               </div>
             </div>

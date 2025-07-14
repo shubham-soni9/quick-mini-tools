@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation';
 import ToolPage from '@/app/components/ToolPage';
 import { generateToolMetadata } from '@/app/components/utils/metadataUtils';
 import { categories, tools, getToolReadyStatus } from '@/app/components/constants';
-import HorseWeightCalculator from '@/app/components/tools/biology/Horse Weight Calculator/HorseWeightCalculator';
 
 interface PageProps {
   params: Promise<{

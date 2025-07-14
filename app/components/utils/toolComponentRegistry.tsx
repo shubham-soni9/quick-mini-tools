@@ -1361,8 +1361,6 @@ import EnergyTransitionCalculator from '../tools/ecology/Energy Transition Calcu
 import EnergyTransitionCalculatorAbout from '../tools/ecology/Energy Transition Calculator/EnergyTransitionCalculatorAbout';
 import { energytransitioncalculatorFAQs } from '../tools/ecology/Energy Transition Calculator/energytransitioncalculatorFaqs';
 import AnnealingTemperatureCalculator from '../tools/biology/Annealing Temperature Calculator/AnnealingTemperatureCalculator';
-import AnnealingTemperatureCalculatorAbout from '../tools/biology/Annealing Temperature Calculator/AnnealingTemperatureCalculatorAbout';
-import { annealingtemperaturecalculatorFAQs } from '../tools/biology/Annealing Temperature Calculator/annealingtemperaturecalculatorFaqs';
 import GenerationTimeCalculator from '../tools/biology/Generation Time Calculator/GenerationTimeCalculator';
 import GenerationTimeCalculatorAbout from '../tools/biology/Generation Time Calculator/GenerationTimeCalculatorAbout';
 import { generationtimecalculatorFAQs } from '../tools/biology/Generation Time Calculator/generationtimecalculatorFaqs';
@@ -1677,7 +1675,7 @@ import TextDiffCheckerOnlineToolAbout from '../tools/text-tools/Text Diff Checke
 import { textdiffcheckeronlinetoolFAQs } from '../tools/text-tools/Text Diff Checker/textdiffcheckeronlinetoolFaqs';
 import TextCaseConverter from '../tools/text-tools/Text Case Converter/TextCaseConverter';
 import TextCaseConverterAbout from '../tools/text-tools/Text Case Converter/TextCaseConverterAbout';
-import { textcaseconverterFAQs } from '../tools/text-tools/Text Case Converter/textcaseconverterFaqs';
+
 import TextCounterCharacterWordLine from '../tools/text-tools/Text Counter/TextCounterCharacterWordLine';
 import TextCounterCharacterWordLineAbout from '../tools/text-tools/Text Counter/TextCounterCharacterWordLineAbout';
 import { textcountercharacterwordlineFAQs } from '../tools/text-tools/Text Counter/textcountercharacterwordlineFaqs';
@@ -1699,9 +1697,7 @@ import { cssformatterbeautifierFAQs } from '../tools/text-tools/CSS Formatter & 
 import Base64EncoderDecoderOnline from '../tools/text-tools/Base64 Encoder/Decoder/Base64EncoderDecoderOnline';
 import Base64EncoderDecoderOnlineAbout from '../tools/text-tools/Base64 Encoder/Decoder/Base64EncoderDecoderOnlineAbout';
 import { base64encoderdecoderonlineFAQs } from '../tools/text-tools/Base64 Encoder/Decoder/base64encoderdecoderonlineFaqs';
-import HashGeneratorMd5Sha1Sha256Online from '../tools/text-tools/Hash Generator/HashGeneratorMd5Sha1Sha256Online';
-import HashGeneratorMd5Sha1Sha256OnlineAbout from '../tools/text-tools/Hash Generator/HashGeneratorMd5Sha1Sha256OnlineAbout';
-import { hashgeneratormd5sha1sha256onlineFAQs } from '../tools/text-tools/Hash Generator/hashgeneratormd5sha1sha256onlineFaqs';
+
 import UrlEncoderDecoderOnlineTool from '../tools/text-tools/URL Encoder/Decoder/UrlEncoderDecoderOnlineTool';
 import UrlEncoderDecoderOnlineToolAbout from '../tools/text-tools/URL Encoder/Decoder/UrlEncoderDecoderOnlineToolAbout';
 import { urlencoderdecoderonlinetoolFAQs } from '../tools/text-tools/URL Encoder/Decoder/urlencoderdecoderonlinetoolFaqs';
@@ -1720,7 +1716,7 @@ import { passwordgeneratoronlineFAQs } from '../tools/text-tools/Password Genera
 import RandomTextGenerator from '../tools/text-tools/Random Text Generator/RandomTextGenerator';
 import RandomTextGeneratorAbout from '../tools/text-tools/Random Text Generator/RandomTextGeneratorAbout';
 import { randomtextgeneratorFAQs } from '../tools/text-tools/Random Text Generator/randomtextgeneratorFaqs';
-import PhCalculator from '../tools/chemistry/PH Calculator/PHCalculator';
+
 import LumpsumVsSIPCalculator from '../tools/finance/Lumpsum Vs SIP Calculator/LumpsumVsSIPCalculator';
 import LumpsumVsSIPCalculatorAbout from '../tools/finance/Lumpsum Vs SIP Calculator/LumpsumVsSIPCalculatorAbout';
 import { lumpsumVsSIPCalculatorFAQs } from '../tools/finance/Lumpsum Vs SIP Calculator/lumpsumvsSIPCalculatorFaqs';
@@ -3121,6 +3117,10 @@ export const getToolFaqData = (toolId: string): Array<{ question: string; answer
     "omega-3-for-dogs-calculator": omega3fordogscalculatorFAQs,
     "raw-dog-food-calculator": rawdogfoodcalculatorFAQs,
     "tramadol-for-dogs-calculator": tramadolfordogscalculatorFAQs,
+    "cat-age-calculator": catagecalculatorFAQs,
+    "cat-benadryl-dosage-calculator": catbenadryldosagecalculatorFAQs,
+    "cat-bmi-calculator": catbmicalculatorFAQs,
+    "cat-calorie-calculator": catcaloriecalculatorFAQs,
     "cat-chocolate-toxicity-calculator": catchocolatetoxicitycalculatorFAQs,
     "catculator": catculatorFAQs,
     "cat-quality-of-life-calculator": catqualityoflifecalculatorFAQs,
