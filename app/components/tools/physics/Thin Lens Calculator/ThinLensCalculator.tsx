@@ -41,6 +41,15 @@ interface CalculationHistory {
   timestamp: Date;
 }
 
+interface TooltipProps {
+  active?: boolean;
+  payload?: Array<{
+    value: number;
+    dataKey: string;
+  }>;
+  label?: string;
+}
+
 export default function ThinLensCalculator() {
   const [lensData, setLensData] = useState<ThinLensData>({
     objectDistance: 30,
@@ -196,7 +205,7 @@ export default function ThinLensCalculator() {
   const COLORS = ['#0088FE', '#FF8042', '#FFBB28', '#00C49F'];
 
   // Custom tooltips
-  const LensTooltip = ({ active, payload, label }: any) => {
+  const LensTooltip = ({ active, payload, label }: TooltipProps) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -213,7 +222,7 @@ export default function ThinLensCalculator() {
     return null;
   };
 
-  const MagnificationTooltip = ({ active, payload, label }: any) => {
+  const MagnificationTooltip = ({ active, payload, label }: TooltipProps) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">

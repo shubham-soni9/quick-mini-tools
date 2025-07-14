@@ -28,6 +28,11 @@ const UNITS = {
 
 type Unit = keyof typeof UNITS;
 
+interface ChartDataEntry {
+  name: string;
+  value: number;
+}
+
 // Main Component for the Watt Converter
 export default function WattConverter() {
   // --- State Management ---
@@ -61,7 +66,7 @@ export default function WattConverter() {
       }
 
       // 2. Convert from Watts to all other units
-      const newResults: Record<Unit, number> = {} as any;
+      const newResults: Record<Unit, number> = {} as Record<Unit, number>;
       for (const unitKey in UNITS) {
         const key = unitKey as Unit;
         const targetUnitDef = UNITS[key];
@@ -184,7 +189,7 @@ export default function WattConverter() {
                            />
                            <Tooltip formatter={(value: number) => [value.toLocaleString()]}/>
                            <Bar dataKey="value" name="Converted Value">
-                               {chartData.map((entry: any, index: number) => (
+                               {chartData.map((entry: ChartDataEntry, index: number) => (
                                    <Cell key={`cell-${index}`} fill={index === 0 ? '#8884d8' : (index === 1 ? '#82ca9d' : '#ffc658')} />
                                ))}
                            </Bar>

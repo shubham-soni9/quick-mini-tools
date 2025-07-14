@@ -54,7 +54,7 @@ export default function WeightOnOtherPlanetsCalculator() {
       return;
     }
 
-    const newResults: Record<CelestialBody, number> = {} as any;
+    const newResults: Record<CelestialBody, number> = {} as Record<CelestialBody, number>;
     for (const body in SURFACE_GRAVITY) {
       const key = body as CelestialBody;
       newResults[key] = earthWeight * SURFACE_GRAVITY[key];

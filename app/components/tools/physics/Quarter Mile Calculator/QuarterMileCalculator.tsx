@@ -31,6 +31,18 @@ interface ISensitivityDataPoint {
   speed: number;
 }
 
+interface CustomTooltipProps {
+  active?: boolean;
+  payload?: Array<{
+    value: number;
+    dataKey: string;
+  }>;
+  label?: string;
+  unit?: string;
+  valueName?: string;
+  valueUnit?: string;
+}
+
 // --- CONSTANTS ---
 const KG_TO_LBS_CONVERSION_FACTOR = 2.20462;
 
@@ -122,11 +134,11 @@ export default function QuarterMileCalculator() {
   };
 
   // --- CUSTOM RECHARTS TOOLTIP COMPONENTS ---
-  const CustomTooltip = ({ active, payload, label, unit, valueName, valueUnit }: any) => {
+  const CustomTooltip = ({ active, payload, label, unit, valueName, valueUnit }: CustomTooltipProps) => {
     if (active && payload && payload.length) {
       return (
         <div className="p-3 shadow-lg rounded-md bg-base-100 border border-base-300">
-          <p className="label font-bold">{`${label.toLocaleString()} ${unit}`}</p>
+          <p className="label font-bold">{`${label?.toLocaleString()} ${unit}`}</p>
           <p className="text-info font-semibold">{`${valueName}: ${payload[0].value} ${valueUnit}`}</p>
         </div>
       );
@@ -229,7 +241,7 @@ export default function QuarterMileCalculator() {
               <h2 className="card-title text-xl mb-2">Estimated Performance</h2>
               {!isCalculated ? (
                 <div className="text-center py-8 text-base-content/60">
-                  <p>Enter your vehicle's specs and click "Calculate" to see the results.</p>
+                  <p>Enter your vehicle&apos;s specs and click &quot;Calculate&quot; to see the results.</p>
                 </div>
               ) : (
                 <div className="stats stats-vertical lg:stats-horizontal shadow w-full">
@@ -318,7 +330,7 @@ export default function QuarterMileCalculator() {
         <div className="card-body prose max-w-none">
             <h2 className="card-title">About the Quarter Mile Calculator</h2>
             <p>
-                The quarter-mile (402m) is a standard distance in drag racing used to measure a vehicle's acceleration performance. This calculator provides an <strong>estimate</strong> of the time (Elapsed Time or ET) and final speed (Trap Speed) a vehicle might achieve over this distance based on its power and weight.
+                The quarter-mile (402m) is a standard distance in drag racing used to measure a vehicle&apos;s acceleration performance. This calculator provides an <strong>estimate</strong> of the time (Elapsed Time or ET) and final speed (Trap Speed) a vehicle might achieve over this distance based on its power and weight.
             </p>
             <h3>How It Works</h3>
             <p>
@@ -335,12 +347,12 @@ export default function QuarterMileCalculator() {
             <ul>
                 <li><strong>Traction:</strong> Tire type, suspension setup, and track conditions.</li>
                 <li><strong>Drivetrain:</strong> Transmission type (manual/auto), gearing, and drivetrain loss.</li>
-                <li><strong>Aerodynamics:</strong> The vehicle's drag coefficient becomes significant at higher speeds.</li>
+                <li><strong>Aerodynamics:</strong> The vehicle&apos;s drag coefficient becomes significant at higher speeds.</li>
                 <li><strong>Environmental Conditions:</strong> Air density, temperature, and altitude.</li>
                 <li><strong>Driver Skill:</strong> Reaction time and shifting efficiency.</li>
             </ul>
             <p>
-                For the most accurate results, use the vehicle's total weight (including the driver and any cargo) and its peak horsepower at the wheels (WHP), if available.
+                For the most accurate results, use the vehicle&apos;s total weight (including the driver and any cargo) and its peak horsepower at the wheels (WHP), if available.
             </p>
         </div>
       </div>

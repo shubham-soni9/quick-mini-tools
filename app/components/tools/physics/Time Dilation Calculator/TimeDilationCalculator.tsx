@@ -30,6 +30,17 @@ interface CalculationResult {
   beta: number; // velocity/c
 }
 
+interface HistoryItem {
+  mode: string;
+  properTime: number;
+  dilatedTime: number;
+  gamma: number;
+  velocity: number;
+  timeDifference: number;
+  velocityC: number;
+  timestamp: Date;
+}
+
 export default function TimeDilationCalculator() {
   const [inputs, setInputs] = useState<TimeDilationInputs>({
     properTime: 1,
@@ -39,7 +50,7 @@ export default function TimeDilationCalculator() {
   });
   const [result, setResult] = useState<CalculationResult | null>(null);
   const [error, setError] = useState("");
-  const [history, setHistory] = useState<any[]>([]);
+  const [history, setHistory] = useState<HistoryItem[]>([]);
   const [activeChart, setActiveChart] = useState<'dilated_vs_velocity' | 'gamma_vs_velocity' | 'time_breakdown'>('dilated_vs_velocity');
   const [isCalculated, setIsCalculated] = useState(false);
 
@@ -247,6 +258,12 @@ export default function TimeDilationCalculator() {
     }
     return null;
   };
+
+  const historyText = history.map(item => 
+    `${item.mode.replace('_', ' ')}: t₀=${item.properTime.toFixed(2)} s, t=${item.dilatedTime.toFixed(2)} s, v=${item.velocityC.toFixed(4)}c`
+  ).join('\n');
+
+  const [copied, setCopied] = useState(false);
 
   return (
     <div className="space-y-3">
@@ -562,15 +579,14 @@ export default function TimeDilationCalculator() {
             <div className="flex justify-between items-center mb-4">
               <h3 className="card-title text-base">Calculation History</h3>
               <button
-                onClick={() => copyToClipboard(
-                  history.map(item => 
-                    `${item.mode.replace('_', ' ')}: t₀=${item.properTime.toFixed(2)} s, t=${item.dilatedTime.toFixed(2)} s, v=${item.velocityC.toFixed(4)}c`
-                  ).join('\n'),
-                  'history'
-                )}
+                onClick={() => {
+                  copyToClipboard(historyText);
+                  setCopied(true);
+                  setTimeout(() => setCopied(false), 2000); // Reset copied state after 2 seconds
+                }}
                 className="btn btn-outline btn-sm"
               >
-                {copied === 'history' ? 'Copied!' : 'Copy History'}
+                {copied ? 'Copied!' : 'Copy History'}
               </button>
             </div>
             <div className="overflow-x-auto">

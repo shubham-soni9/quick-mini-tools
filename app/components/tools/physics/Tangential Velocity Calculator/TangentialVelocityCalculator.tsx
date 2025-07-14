@@ -144,7 +144,7 @@ export default function TangentialVelocityCalculator() {
               <label className="label"><span className="label-text font-medium">Radius of Rotation</span></label>
               <div className="flex gap-2">
                 <input type="number" value={radius} onChange={(e) => setRadius(Number(e.target.value))} className="input input-bordered flex-1" min="0" />
-                <select value={radiusUnit} onChange={(e) => setRadiusUnit(e.target.value as any)} className="select select-bordered">
+                <select value={radiusUnit} onChange={(e) => setRadiusUnit(e.target.value as 'm' | 'cm' | 'ft' | 'in')} className="select select-bordered">
                   <option value="m">Meters (m)</option>
                   <option value="cm">Centimeters (cm)</option>
                   <option value="ft">Feet (ft)</option>
@@ -158,7 +158,7 @@ export default function TangentialVelocityCalculator() {
               <label className="label"><span className="label-text font-medium">Rotational Speed</span></label>
               <div className="flex gap-2">
                 <input type="number" value={rotationalSpeed} onChange={(e) => setRotationalSpeed(Number(e.target.value))} className="input input-bordered flex-1" min="0" />
-                <select value={speedUnit} onChange={(e) => setSpeedUnit(e.target.value as any)} className="select select-bordered">
+                <select value={speedUnit} onChange={(e) => setSpeedUnit(e.target.value as 'rad_s' | 'rpm' | 'rps' | 'deg_s')} className="select select-bordered">
                   <option value="rad_s">Radians/sec (rad/s)</option>
                   <option value="rpm">Revolutions/min (RPM)</option>
                   <option value="rps">Revolutions/sec (RPS)</option>
@@ -217,7 +217,7 @@ export default function TangentialVelocityCalculator() {
                  {/* Output unit selector */}
                 <div className="form-control w-full max-w-xs self-end">
                     <label className="label"><span className="label-text">Output Unit</span></label>
-                    <select value={outputUnit} onChange={(e) => setOutputUnit(e.target.value as any)} className="select select-bordered select-sm">
+                    <select value={outputUnit} onChange={(e) => setOutputUnit(e.target.value as 'm_s' | 'km_h' | 'ft_s' | 'mph')} className="select select-bordered select-sm">
                         <option value="m_s">Meters/second (m/s)</option>
                         <option value="km_h">Kilometers/hour (km/h)</option>
                         <option value="ft_s">Feet/second (ft/s)</option>

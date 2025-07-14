@@ -43,6 +43,29 @@ interface CalculationResult {
   fluidType: string;
 }
 
+interface TooltipProps {
+  active?: boolean;
+  payload?: Array<{
+    value: number;
+    dataKey: string;
+  }>;
+  label?: string;
+}
+
+interface HistoryItem {
+  mode: string;
+  viscosity: number;
+  shearStress: number;
+  shearRate: number;
+  velocity: number;
+  distance: number;
+  temperature: number;
+  viscosityInCentiPoise: number;
+  reynoldsNumber: number;
+  fluidType: string;
+  timestamp: Date;
+}
+
 export default function ViscosityCalculator() {
   const [inputs, setInputs] = useState<ViscosityInputs>({
     shearStress: 1,
@@ -56,7 +79,7 @@ export default function ViscosityCalculator() {
   });
   const [result, setResult] = useState<CalculationResult | null>(null);
   const [error, setError] = useState("");
-  const [history, setHistory] = useState<any[]>([]);
+  const [history, setHistory] = useState<HistoryItem[]>([]);
   const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
   const [activeChart, setActiveChart] = useState<'viscosity_temperature' | 'fluid_comparison' | 'shear_analysis'>('viscosity_temperature');
   const [isCalculated, setIsCalculated] = useState(false);
@@ -266,7 +289,7 @@ export default function ViscosityCalculator() {
   const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
 
   // Custom tooltips
-  const ViscosityTemperatureTooltip = ({ active, payload, label }: any) => {
+  const ViscosityTemperatureTooltip = ({ active, payload, label }: TooltipProps) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -280,7 +303,7 @@ export default function ViscosityCalculator() {
     return null;
   };
 
-  const FluidTooltip = ({ active, payload, label }: any) => {
+  const FluidTooltip = ({ active, payload, label }: TooltipProps) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">

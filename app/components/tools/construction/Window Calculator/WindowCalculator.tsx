@@ -49,7 +49,7 @@ export default function WindowCalculator() {
     setWindows(windows.filter((item) => item.id !== id));
   };
 
-  const handleItemChange = (id: number, field: keyof WindowInput, value: any) => {
+  const handleItemChange = (id: number, field: keyof WindowInput, value: number) => {
     setWindows(
       windows.map((item) => (item.id === id ? { ...item, [field]: value } : item))
     );

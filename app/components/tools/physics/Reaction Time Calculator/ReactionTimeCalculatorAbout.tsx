@@ -152,7 +152,7 @@ const ReactionTimeCalculatorAbout = () => {
               <div>
                 <h5 className="font-medium mb-2">Step 2: Wait for the Stimulus</h5>
                 <p className="text-sm text-base-content/70">
-                  The screen will indicate a "wait" state. Stare at the screen and anticipate the change. It will happen after a random delay to prevent you from guessing.
+                  The screen will indicate a &quot;wait&quot; state. Stare at the screen and anticipate the change. It will happen after a random delay to prevent you from guessing.
                 </p>
               </div>
               <div>
@@ -164,13 +164,13 @@ const ReactionTimeCalculatorAbout = () => {
               <div>
                 <h5 className="font-medium mb-2">Step 4: See and Understand Your Score</h5>
                 <p className="text-sm text-base-content/70">
-                  Your reaction time will be displayed in milliseconds (ms). One trial isn't enough; we recommend performing the test 3-5 times and considering the average score, as natural variations are normal.
+                  Your reaction time will be displayed in milliseconds (ms). One trial isn&apos;t enough; we recommend performing the test 3-5 times and considering the average score, as natural variations are normal.
                 </p>
               </div>
             </div>
 
-            <h4 className="text-xl font-semibold mb-3">Interpreting Your Results: What is a "Good" Score?</h4>
-            <p className="text-base-content/80 leading-relaxed mb-4">While scores vary, here's a general guide for visual reaction time:</p>
+            <h4 className="text-xl font-semibold mb-3">Interpreting Your Results: What is a &quot;Good&quot; Score?</h4>
+            <p className="text-base-content/80 leading-relaxed mb-4">While scores vary, here&apos;s a general guide for visual reaction time:</p>
             <ul className="space-y-1 text-base-content/70 mb-4">
               <li>• <strong>Under 150 ms:</strong> Exceptional / Elite Athlete Level. Extremely rare and indicative of a highly trained nervous system.</li>
               <li>• <strong>150 - 200 ms:</strong> Excellent. This is faster than most and typical for competitive gamers and athletes.</li>
@@ -182,7 +182,7 @@ const ReactionTimeCalculatorAbout = () => {
 
             <h4 className="text-xl font-semibold mb-3">A Tool for Discovery</h4>
             <p className="text-base-content/80 leading-relaxed">
-              Our Reaction Time Calculator is more than just a game; it's a personal science experiment. Use it to see how your own performance changes based on how much sleep you got, before and after your morning coffee, or after a workout. It’s a direct window into the efficiency of your own brain and body, all measured through the elegant principles of physics.
+              Our Reaction Time Calculator is more than just a game; it&apos;s a personal science experiment. Use it to see how your own performance changes based on how much sleep you got, before and after your morning coffee, or after a workout. It&apos;s a direct window into the efficiency of your own brain and body, all measured through the elegant principles of physics.
             </p>
           </div>
         </div>

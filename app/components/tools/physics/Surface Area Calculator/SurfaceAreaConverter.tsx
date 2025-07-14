@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { getToolById } from "@/app/components/tools-categories";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar } from 'recharts';
 
 interface ConversionHistory {
@@ -10,6 +9,14 @@ interface ConversionHistory {
   toUnit: string;
   result: number;
   timestamp: Date;
+}
+
+interface SavedHistoryItem {
+  fromValue: number;
+  fromUnit: string;
+  toUnit: string;
+  result: number;
+  timestamp: string;
 }
 
 const SurfaceAreaConverter: React.FC = () => {
@@ -115,7 +122,7 @@ const SurfaceAreaConverter: React.FC = () => {
     if (savedHistory) {
       try {
         const parsed = JSON.parse(savedHistory);
-        setHistory(parsed.map((item: any) => ({
+        setHistory(parsed.map((item: SavedHistoryItem) => ({
           ...item,
           timestamp: new Date(item.timestamp)
         })));
@@ -180,8 +187,6 @@ const SurfaceAreaConverter: React.FC = () => {
   const getCurrentUnitSymbol = (unit: string) => {
     return units.find(u => u.value === unit)?.symbol || '';
   };
-
-  const tool = getToolById("surface-area-converter");
 
   return (
     <div className="space-y-3 mx-auto">
