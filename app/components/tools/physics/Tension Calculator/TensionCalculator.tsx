@@ -102,7 +102,7 @@ export default function TensionCalculator() {
       }
     }
     return data;
-  }, [isCalculated, mode, mass, massUnit, acceleration, angle]);
+  }, [isCalculated, mode, mass, massUnit, acceleration]);
 
   // --- UI Helper Functions ---
   const clearAll = () => {

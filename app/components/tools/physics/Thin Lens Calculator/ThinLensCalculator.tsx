@@ -65,7 +65,7 @@ export default function ThinLensCalculator() {
   });
 
   const [isCalculated, setIsCalculated] = useState(false);
-  const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
+  const [copied] = useState<null | 'summary' | 'history'>(null);
   const [activeChart, setActiveChart] = useState<'lens' | 'magnification' | 'image' | 'comparison'>('lens');
   const [calculationHistory, setCalculationHistory] = useState<CalculationHistory[]>([]);
   const [showAdvanced, setShowAdvanced] = useState(false);

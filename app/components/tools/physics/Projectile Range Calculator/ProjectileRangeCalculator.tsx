@@ -1,11 +1,9 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
-  BarChart,
-  Bar,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -188,7 +186,7 @@ Maximum Possible Range: ${rangeData.maxRange} m`;
   };
 
   // Custom tooltip for range chart
-  const RangeTooltip = ({ active, payload, label }: any) => {
+  const RangeTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -201,7 +199,7 @@ Maximum Possible Range: ${rangeData.maxRange} m`;
   };
 
   // Custom tooltip for time chart
-  const TimeTooltip = ({ active, payload, label }: any) => {
+  const TimeTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -214,7 +212,7 @@ Maximum Possible Range: ${rangeData.maxRange} m`;
   };
 
   // Custom tooltip for height chart
-  const HeightTooltip = ({ active, payload, label }: any) => {
+  const HeightTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">

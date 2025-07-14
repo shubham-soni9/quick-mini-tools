@@ -13,9 +13,7 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  ResponsiveContainer,
-  AreaChart,
-  Area
+  ResponsiveContainer
 } from 'recharts';
 
 interface ViscosityInputs {
@@ -263,7 +261,7 @@ export default function ViscosityCalculator() {
   });
 
   // Chart data: fluid comparison
-  const fluidComparisonData = Object.entries(fluids).map(([key, fluid]) => {
+  const fluidComparisonData = Object.entries(fluids).map(([, fluid]) => {
     const viscosity = temperatureDependentViscosity(fluid.baseViscosity, fluid.tempCoeff, inputs.temperature);
     return {
       fluid: fluid.name,

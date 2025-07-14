@@ -201,7 +201,7 @@ Vertical Velocity: ${projectileData.verticalVelocity} m/s`;
   };
 
   // Custom tooltip for trajectory chart
-  const TrajectoryTooltip = ({ active, payload, label }: any) => {
+  const TrajectoryTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -215,7 +215,7 @@ Vertical Velocity: ${projectileData.verticalVelocity} m/s`;
   };
 
   // Custom tooltip for velocity chart
-  const VelocityTooltip = ({ active, payload, label }: any) => {
+  const VelocityTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -228,7 +228,7 @@ Vertical Velocity: ${projectileData.verticalVelocity} m/s`;
   };
 
   // Custom tooltip for velocity components chart
-  const ComponentsTooltip = ({ active, payload, label }: any) => {
+  const ComponentsTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">

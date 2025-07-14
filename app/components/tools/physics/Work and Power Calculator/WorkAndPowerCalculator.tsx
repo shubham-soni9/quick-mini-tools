@@ -245,7 +245,7 @@ export default function WorkAndPowerCalculator() {
                                 tickFormatter={(value) => new Intl.NumberFormat('en-US', { notation: 'compact', compactDisplay: 'short' }).format(value)}
                                 label={{ value: getChartDetails().yLabel, angle: -90, position: 'insideLeft' }}
                             />
-                            <Tooltip formatter={(value: number, _name, _props) => [`${value.toLocaleString()} W`]} />
+                            <Tooltip formatter={(value: number) => [`${value.toLocaleString()} W`]} />
                             <Legend verticalAlign="top"/>
                             <Area 
                                 type="monotone" 

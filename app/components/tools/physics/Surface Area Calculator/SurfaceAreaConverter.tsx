@@ -110,7 +110,7 @@ const SurfaceAreaConverter: React.FC = () => {
       ];
       setHistory(newHistory);
       localStorage.setItem('surfaceAreaConverterHistory', JSON.stringify(newHistory));
-    } catch (error) {
+    } catch {
       setError('Conversion failed. Please check your input.');
       setResult('');
     }
@@ -126,7 +126,7 @@ const SurfaceAreaConverter: React.FC = () => {
           ...item,
           timestamp: new Date(item.timestamp)
         })));
-      } catch (error) {
+      } catch {
         console.error('Failed to load history');
       }
     }
@@ -135,7 +135,7 @@ const SurfaceAreaConverter: React.FC = () => {
   // Auto-convert when inputs change
   useEffect(() => {
     handleConvert();
-  }, [fromValue, fromUnit, toUnit]);
+  }, [fromValue, fromUnit, toUnit, handleConvert]);
 
   // Clear history
   const clearHistory = () => {

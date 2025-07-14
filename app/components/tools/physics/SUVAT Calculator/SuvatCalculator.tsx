@@ -4,8 +4,6 @@ import { useState, useMemo } from 'react';
 import {
   AreaChart,
   Area,
-  LineChart,
-  Line,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -218,7 +216,7 @@ export default function SuvatCalculator() {
               <div className="mb-2 mt-[-0.5rem]"><button onClick={() => setShowAbout(!showAbout)} className="btn btn-ghost btn-sm justify-start pl-1"><svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 transition-transform" style={{ transform: showAbout ? 'rotate(0deg)' : 'rotate(-90deg)' }} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>About this tool</button></div>
                 {showAbout && (
                     <div className="text-sm text-base-content/70 p-2 space-y-2">
-                        <p>The "SUVAT" equations are a set of five formulas in mechanics that describe the motion of an object under constant, uniform acceleration. [1, 2] They relate displacement (s), initial velocity (u), final velocity (v), acceleration (a), and time (t).</p>
+                        <p>The &quot;SUVAT&quot; equations are a set of five formulas in mechanics that describe the motion of an object under constant, uniform acceleration. [1, 2] They relate displacement (s), initial velocity (u), final velocity (v), acceleration (a), and time (t).</p>
                         <ul className="list-disc list-inside">
                             <li>v = u + at</li>
                             <li>s = ut + ½at²</li>

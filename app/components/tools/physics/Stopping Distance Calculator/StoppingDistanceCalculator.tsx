@@ -189,7 +189,7 @@ export default function StoppingDistanceCalculator() {
               </div>
                 {showAbout && (
                     <div className="text-sm text-base-content/70 p-2 space-y-2">
-                        <p>The total stopping distance of a vehicle is the sum of two components: the distance traveled during the driver's reaction time, and the distance traveled while the brakes are applied. [1, 2]</p>
+                        <p>The total stopping distance of a vehicle is the sum of two components: the distance traveled during the driver&apos;s reaction time, and the distance traveled while the brakes are applied. [1, 2]</p>
                         <ul className="list-disc list-inside">
                             <li><strong>Reaction Distance:</strong> The distance the vehicle travels from the moment a hazard is perceived until the brakes are actually applied. [3]</li>
                             <li><strong>Braking Distance:</strong> The distance the vehicle travels after the brakes have been applied until it comes to a complete stop. This distance is heavily influenced by speed and the coefficient of friction (μ) between the tires and the road surface. [4, 5]</li>
@@ -253,7 +253,7 @@ export default function StoppingDistanceCalculator() {
                                <CartesianGrid strokeDasharray="3 3" />
                                <XAxis type="number" hide={true} />
                                <YAxis type="category" dataKey="name" hide={true} />
-                               <Tooltip formatter={(value:number, _name, props) => [`${value} ${outputUnit} (${Math.round((value / (props.payload.reaction + props.payload.braking)) * 100)}%)`]}/>
+                               <Tooltip formatter={(value:number, _name: string, props: unknown) => [`${value} ${outputUnit} (${Math.round((value / (props.payload.reaction + props.payload.braking)) * 100)}%)`]}/>
                                <Legend verticalAlign="top"/>
                                <Bar dataKey="reaction" name="Reaction Distance" stackId="a" fill="#8884d8" />
                                <Bar dataKey="braking" name="Braking Distance" stackId="a" fill="#82ca9d" />
@@ -265,7 +265,7 @@ export default function StoppingDistanceCalculator() {
                                 <CartesianGrid strokeDasharray="3 3" />
                                 <XAxis type="number" dataKey="velocity" name="Velocity" domain={['dataMin', 'dataMax']} label={{ value: `Velocity (${velocityUnit})`, position: 'insideBottom', offset: -10 }}/>
                                 <YAxis name="Distance" label={{ value: `Distance (${outputUnit})`, angle: -90, position: 'insideLeft' }}/>
-                                <Tooltip formatter={(value: number, _name) => [`${value} ${outputUnit}`, 'Total Distance']} />
+                                <Tooltip formatter={(value: number) => [`${value} ${outputUnit}`, 'Total Distance']} />
                                 <Legend verticalAlign="top"/>
                                 <Area type="monotone" dataKey="distance" name="Total Stopping Distance" stroke="#ff7300" fill="#ff7300" fillOpacity={0.3}/>
                             </AreaChart>

@@ -8,7 +8,6 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   ResponsiveContainer,
   Cell
 } from 'recharts';
@@ -124,7 +123,7 @@ export default function WeightOnOtherPlanetsCalculator() {
                     <div className="text-sm text-base-content/70 p-2 space-y-2">
                         <p>This calculator determines your weight on other bodies in the solar system. While your mass remains constant everywhere, your weight changes based on the local force of gravity. [1, 2]</p>
                         <ul className="list-disc list-inside">
-                            <li><strong>Mass vs. Weight:</strong> Mass is the amount of "stuff" in an object. Weight is the force exerted on that mass by gravity (Weight = Mass × Gravity). [1, 3]</li>
+                            <li><strong>Mass vs. Weight:</strong> Mass is the amount of &quot;stuff&quot; in an object. Weight is the force exerted on that mass by gravity (Weight = Mass × Gravity). [1, 3]</li>
                             <li><strong>Surface Gravity:</strong> Each planet has a different mass and radius, resulting in a unique gravitational pull at its surface. [2, 4] A massive planet like Jupiter has very high gravity, while a small body like Pluto has very low gravity.</li>
                         </ul>
                          <p className="font-mono text-xs bg-base-200 p-2 rounded-md">Weight<sub>Planet</sub> = Weight<sub>Earth</sub> × g<sub>Factor</sub></p>

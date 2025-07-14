@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import {
   LineChart,
   Line,
@@ -59,7 +59,7 @@ export default function RollingResistanceCalculator() {
   };
 
   // Calculate rolling resistance
-  const calculateRollingResistance = () => {
+  const calculateRollingResistance = useCallback(() => {
     const { 
       vehicleWeight, speed, tirePressure, roadCondition, tireType, 
       temperature, humidity, elevation, loadFactor, aerodynamicDrag 
@@ -138,7 +138,7 @@ export default function RollingResistanceCalculator() {
     }
 
     setResistanceData(data);
-  };
+  }, [inputs]);
 
   // Clear all
   const clearAll = () => {

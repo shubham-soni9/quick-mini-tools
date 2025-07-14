@@ -256,7 +256,7 @@ export default function PressureCalculator() {
                                 tickFormatter={(value) => new Intl.NumberFormat('en-US', { notation: 'compact', compactDisplay: 'short' }).format(value)}
                                 label={{ value: getChartDetails().yLabel, angle: -90, position: 'insideLeft' }}
                             />
-                            <Tooltip formatter={(value: number, name, props) => [`${value.toLocaleString()} Pa`]} />
+                            <Tooltip formatter={(value: number) => [`${value.toLocaleString()} Pa`]} />
                             <Legend verticalAlign="top"/>
                             <Area 
                                 type="monotone" 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import {
   LineChart,
   Line,
@@ -11,8 +11,7 @@ import {
   CartesianGrid,
   Tooltip,
   Legend,
-  ResponsiveContainer,
-  Cell
+  ResponsiveContainer
 } from 'recharts';
 
 // Main Component for the Tangential Velocity Calculator
@@ -37,7 +36,7 @@ export default function TangentialVelocityCalculator() {
   const [showAbout, setShowAbout] = useState(true);
   
   // --- Conversion Utilities ---
-  const convertToMeters = (value: number, unit: typeof radiusUnit): number => {
+  const convertToMeters = useCallback((value: number, unit: typeof radiusUnit): number => {
     switch (unit) {
       case 'cm': return value / 100;
       case 'ft': return value * 0.3048;
@@ -45,7 +44,7 @@ export default function TangentialVelocityCalculator() {
       case 'm':
       default: return value;
     }
-  };
+  }, []);
   
   const convertToRadPerSecond = (value: number, unit: typeof speedUnit): number => {
     switch (unit) {
@@ -57,7 +56,7 @@ export default function TangentialVelocityCalculator() {
     }
   };
 
-  const convertFromMetersPerSecond = (value: number, unit: typeof outputUnit): number => {
+  const convertFromMetersPerSecond = useCallback((value: number, unit: typeof outputUnit): number => {
       switch(unit) {
           case 'km_h': return value * 3.6;
           case 'ft_s': return value * 3.28084;
@@ -65,7 +64,7 @@ export default function TangentialVelocityCalculator() {
           case 'm_s':
           default: return value;
       }
-  }
+  }, [])
 
   // --- Calculation Logic ---
   const calculateVelocity = () => {
@@ -104,7 +103,7 @@ export default function TangentialVelocityCalculator() {
         });
     }
     return data;
-  }, [isCalculated, results, outputUnit, radius, radiusUnit]);
+  }, [isCalculated, results, outputUnit, radius, radiusUnit, convertFromMetersPerSecond, convertToMeters]);
 
   const resultData = useMemo(() => {
       if(!isCalculated) return [];
@@ -112,7 +111,7 @@ export default function TangentialVelocityCalculator() {
           name: "Tangential Velocity",
           value: convertFromMetersPerSecond(results.tangentialVelocity, outputUnit)
       }]
-  }, [isCalculated, results, outputUnit])
+  }, [isCalculated, results, outputUnit, convertFromMetersPerSecond])
 
   // --- UI Helper Functions ---
   const clearAll = () => {
