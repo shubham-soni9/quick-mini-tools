@@ -27,8 +27,8 @@ const SoilPhCalculatorAbout = () => {
               <div>
                 <h5 className="font-medium mb-2">Nutrient Availability</h5>
                 <ul className="space-y-1 text-sm text-base-content/70">
-                  <li>• <strong>Acidic Soils (pH < 6.0):</strong> Nutrients like phosphorus, calcium, magnesium, and molybdenum become less available. Aluminum and manganese can become toxic at very low pH.</li>
-                  <li>• <strong>Alkaline Soils (pH > 7.5):</strong> Iron, manganese, zinc, copper, and boron can become deficient. Phosphorus can also become less available.</li>
+                  <li>• <strong>Acidic Soils (pH &lt; 6.0):</strong> Nutrients like phosphorus, calcium, magnesium, and molybdenum become less available. Aluminum and manganese can become toxic at very low pH.</li>
+                  <li>• <strong>Alkaline Soils (pH &gt; 7.5):</strong> Iron, manganese, zinc, copper, and boron can become deficient. Phosphorus can also become less available.</li>
                   <li>• <strong>Optimal Range (pH 6.0-7.0):</strong> Most essential plant nutrients are readily available.</li>
                 </ul>
               </div>

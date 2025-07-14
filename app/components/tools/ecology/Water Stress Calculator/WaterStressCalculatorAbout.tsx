@@ -152,10 +152,10 @@ const WaterStressCalculatorAbout = () => {
               The calculator provides a clear indication of the water stress level:
             </p>
             <ul className="list-disc list-inside space-y-1 text-sm text-base-content/70 mb-4">
-              <li><strong>Low Stress:</strong> Water Stress Index < 20%</li>
+              <li><strong>Low Stress:</strong> Water Stress Index &lt; 20%</li>
               <li><strong>Moderate Stress:</strong> Water Stress Index 20% - 40%</li>
               <li><strong>High Stress:</strong> Water Stress Index 40% - 60%</li>
-              <li><strong>Extreme Stress:</strong> Water Stress Index > 60%</li>
+              <li><strong>Extreme Stress:</strong> Water Stress Index &gt; 60%</li>
             </ul>
             <p className="text-base-content/80 leading-relaxed">
               These thresholds are general guidelines. The actual experience of water stress can vary based on local conditions, infrastructure, and management practices.
