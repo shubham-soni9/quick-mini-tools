@@ -9,7 +9,7 @@ export const networkTools: Tool[] = [
     icon: "🌍",
     category: "network",
     subcategory: "dns-domain",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -19,7 +19,7 @@ export const networkTools: Tool[] = [
     icon: "🏠",
     category: "network",
     subcategory: "network-diagnostics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -29,7 +29,7 @@ export const networkTools: Tool[] = [
     icon: "🔍",
     category: "network",
     subcategory: "dns-domain",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -39,7 +39,7 @@ export const networkTools: Tool[] = [
     icon: "📋",
     category: "network",
     subcategory: "dns-domain",
-      ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -49,7 +49,7 @@ export const networkTools: Tool[] = [
     icon: "🔄",
     category: "network",
     subcategory: "dns-domain",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -59,7 +59,7 @@ export const networkTools: Tool[] = [
     icon: "📧",
     category: "network",
     subcategory: "dns-domain",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -69,7 +69,7 @@ export const networkTools: Tool[] = [
     icon: "🏢",
     category: "network",
     subcategory: "dns-domain",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -79,7 +79,7 @@ export const networkTools: Tool[] = [
     icon: "🔗",
     category: "network",
     subcategory: "dns-domain",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -89,7 +89,7 @@ export const networkTools: Tool[] = [
     icon: "🖥️",
     category: "network",
     subcategory: "dns-domain",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -99,7 +99,7 @@ export const networkTools: Tool[] = [
     icon: "📍",
     category: "network",
     subcategory: "dns-domain",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -111,7 +111,7 @@ export const networkTools: Tool[] = [
     icon: "📡",
     category: "network",
     subcategory: "network-diagnostics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -121,7 +121,7 @@ export const networkTools: Tool[] = [
     icon: "🛣️",
     category: "network",
     subcategory: "network-diagnostics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -131,7 +131,7 @@ export const networkTools: Tool[] = [
     icon: "🔌",
     category: "network",
     subcategory: "network-diagnostics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -141,7 +141,7 @@ export const networkTools: Tool[] = [
     icon: "⚡",
     category: "network",
     subcategory: "network-diagnostics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -151,7 +151,7 @@ export const networkTools: Tool[] = [
     icon: "📦",
     category: "network",
     subcategory: "network-diagnostics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -161,7 +161,7 @@ export const networkTools: Tool[] = [
     icon: "⏱️",
     category: "network",
     subcategory: "network-diagnostics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -171,7 +171,7 @@ export const networkTools: Tool[] = [
     icon: "🔌",
     category: "network",
     subcategory: "network-diagnostics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -181,7 +181,7 @@ export const networkTools: Tool[] = [
     icon: "🏥",
     category: "network",
     subcategory: "network-diagnostics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -191,7 +191,7 @@ export const networkTools: Tool[] = [
     icon: "📶",
     category: "network",
     subcategory: "network-diagnostics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -201,7 +201,7 @@ export const networkTools: Tool[] = [
     icon: "🌐",
     category: "network",
     subcategory: "network-diagnostics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -213,7 +213,7 @@ export const networkTools: Tool[] = [
     icon: "🔍",
     category: "network",
     subcategory: "browser-http",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -223,7 +223,7 @@ export const networkTools: Tool[] = [
     icon: "📤",
     category: "network",
     subcategory: "browser-http",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -233,7 +233,7 @@ export const networkTools: Tool[] = [
     icon: "📋",
     category: "network",
     subcategory: "browser-http",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -243,7 +243,7 @@ export const networkTools: Tool[] = [
     icon: "📄",
     category: "network",
     subcategory: "browser-http",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -253,7 +253,7 @@ export const networkTools: Tool[] = [
     icon: "🧪",
     category: "network",
     subcategory: "browser-http",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -263,7 +263,7 @@ export const networkTools: Tool[] = [
     icon: "🌐",
     category: "network",
     subcategory: "browser-http",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -273,7 +273,7 @@ export const networkTools: Tool[] = [
     icon: "📊",
     category: "network",
     subcategory: "browser-http",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -283,7 +283,7 @@ export const networkTools: Tool[] = [
     icon: "🔄",
     category: "network",
     subcategory: "browser-http",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -293,7 +293,7 @@ export const networkTools: Tool[] = [
     icon: "🔒",
     category: "network",
     subcategory: "browser-http",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -303,7 +303,7 @@ export const networkTools: Tool[] = [
     icon: "🗜️",
     category: "network",
     subcategory: "browser-http",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -313,7 +313,7 @@ export const networkTools: Tool[] = [
     icon: "💾",
     category: "network",
     subcategory: "browser-http",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -325,7 +325,7 @@ export const networkTools: Tool[] = [
     icon: "🔢",
     category: "network",
     subcategory: "network-utilities",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -335,7 +335,7 @@ export const networkTools: Tool[] = [
     icon: "📊",
     category: "network",
     subcategory: "network-utilities",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -345,7 +345,7 @@ export const networkTools: Tool[] = [
     icon: "🏷️",
     category: "network",
     subcategory: "network-utilities",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -355,7 +355,7 @@ export const networkTools: Tool[] = [
     icon: "📈",
     category: "network",
     subcategory: "network-utilities",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -365,7 +365,7 @@ export const networkTools: Tool[] = [
     icon: "⏱️",
     category: "network",
     subcategory: "network-utilities",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -375,7 +375,7 @@ export const networkTools: Tool[] = [
     icon: "🔬",
     category: "network",
     subcategory: "network-utilities",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -385,7 +385,7 @@ export const networkTools: Tool[] = [
     icon: "✅",
     category: "network",
     subcategory: "network-utilities",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -395,7 +395,7 @@ export const networkTools: Tool[] = [
     icon: "🔗",
     category: "network",
     subcategory: "network-utilities",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -405,7 +405,7 @@ export const networkTools: Tool[] = [
     icon: "📧",
     category: "network",
     subcategory: "network-utilities",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -415,7 +415,7 @@ export const networkTools: Tool[] = [
     icon: "🌐",
     category: "network",
     subcategory: "network-utilities",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   }
 ]; 

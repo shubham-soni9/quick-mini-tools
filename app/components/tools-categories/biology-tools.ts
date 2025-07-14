@@ -9,7 +9,7 @@ export const biologyTools: Tool[] = [
     icon: "🔬",
     category: "biology",
     subcategory: "bio-laboratory",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -19,7 +19,7 @@ export const biologyTools: Tool[] = [
     icon: "🦠",
     category: "biology",
     subcategory: "bio-laboratory",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -29,7 +29,7 @@ export const biologyTools: Tool[] = [
     icon: "🧬",
     category: "biology",
     subcategory: "bio-laboratory",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -39,7 +39,7 @@ export const biologyTools: Tool[] = [
     icon: "⏱️",
     category: "biology",
     subcategory: "bio-laboratory",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -49,7 +49,7 @@ export const biologyTools: Tool[] = [
     icon: "🧬",
     category: "biology",
     subcategory: "bio-laboratory",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -59,7 +59,7 @@ export const biologyTools: Tool[] = [
     icon: "🔗",
     category: "biology",
     subcategory: "bio-laboratory",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -69,7 +69,7 @@ export const biologyTools: Tool[] = [
     icon: "📊",
     category: "biology",
     subcategory: "bio-laboratory",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -79,7 +79,7 @@ export const biologyTools: Tool[] = [
     icon: "🥚",
     category: "biology",
     subcategory: "bio-laboratory",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -91,7 +91,7 @@ export const biologyTools: Tool[] = [
     icon: "🧬",
     category: "biology",
     subcategory: "genetics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -101,7 +101,7 @@ export const biologyTools: Tool[] = [
     icon: "🔲",
     category: "biology",
     subcategory: "genetics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -111,7 +111,7 @@ export const biologyTools: Tool[] = [
     icon: "🔢",
     category: "biology",
     subcategory: "genetics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -121,7 +121,7 @@ export const biologyTools: Tool[] = [
     icon: "🔲",
     category: "biology",
     subcategory: "genetics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -131,7 +131,7 @@ export const biologyTools: Tool[] = [
     icon: "📈",
     category: "biology",
     subcategory: "genetics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -141,7 +141,7 @@ export const biologyTools: Tool[] = [
     icon: "🔲",
     category: "biology",
     subcategory: "genetics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -153,7 +153,7 @@ export const biologyTools: Tool[] = [
     icon: "🐱",
     category: "biology",
     subcategory: "animal-pregnancy",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -163,7 +163,7 @@ export const biologyTools: Tool[] = [
     icon: "🐄",
     category: "biology",
     subcategory: "animal-pregnancy",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -173,7 +173,7 @@ export const biologyTools: Tool[] = [
     icon: "🐕",
     category: "biology",
     subcategory: "animal-pregnancy",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -183,7 +183,7 @@ export const biologyTools: Tool[] = [
     icon: "🐐",
     category: "biology",
     subcategory: "animal-pregnancy",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -193,7 +193,7 @@ export const biologyTools: Tool[] = [
     icon: "🐹",
     category: "biology",
     subcategory: "animal-pregnancy",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -203,7 +203,7 @@ export const biologyTools: Tool[] = [
     icon: "🐎",
     category: "biology",
     subcategory: "animal-pregnancy",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -213,7 +213,7 @@ export const biologyTools: Tool[] = [
     icon: "🦙",
     category: "biology",
     subcategory: "animal-pregnancy",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -223,7 +223,7 @@ export const biologyTools: Tool[] = [
     icon: "🐰",
     category: "biology",
     subcategory: "animal-pregnancy",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -233,7 +233,7 @@ export const biologyTools: Tool[] = [
     icon: "🐑",
     category: "biology",
     subcategory: "animal-pregnancy",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -243,7 +243,7 @@ export const biologyTools: Tool[] = [
     icon: "🐷",
     category: "biology",
     subcategory: "animal-pregnancy",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -255,7 +255,7 @@ export const biologyTools: Tool[] = [
     icon: "💊",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -265,7 +265,7 @@ export const biologyTools: Tool[] = [
     icon: "💊",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -275,7 +275,7 @@ export const biologyTools: Tool[] = [
     icon: "💰",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -285,7 +285,7 @@ export const biologyTools: Tool[] = [
     icon: "📅",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -295,7 +295,7 @@ export const biologyTools: Tool[] = [
     icon: "⚖️",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -305,7 +305,7 @@ export const biologyTools: Tool[] = [
     icon: "🍖",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -315,7 +315,7 @@ export const biologyTools: Tool[] = [
     icon: "🍫",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -325,7 +325,7 @@ export const biologyTools: Tool[] = [
     icon: "🏠",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -335,7 +335,7 @@ export const biologyTools: Tool[] = [
     icon: "🍽️",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -345,7 +345,7 @@ export const biologyTools: Tool[] = [
     icon: "🦮",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -355,7 +355,7 @@ export const biologyTools: Tool[] = [
     icon: "🔄",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -365,7 +365,7 @@ export const biologyTools: Tool[] = [
     icon: "⏰",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -375,7 +375,7 @@ export const biologyTools: Tool[] = [
     icon: "💊",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -385,7 +385,7 @@ export const biologyTools: Tool[] = [
     icon: "🧅",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -395,7 +395,7 @@ export const biologyTools: Tool[] = [
     icon: "❤️",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -405,7 +405,7 @@ export const biologyTools: Tool[] = [
     icon: "🍇",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -415,7 +415,7 @@ export const biologyTools: Tool[] = [
     icon: "📏",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -425,7 +425,7 @@ export const biologyTools: Tool[] = [
     icon: "💧",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -435,7 +435,7 @@ export const biologyTools: Tool[] = [
     icon: "🐟",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -445,7 +445,7 @@ export const biologyTools: Tool[] = [
     icon: "🥩",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -455,7 +455,7 @@ export const biologyTools: Tool[] = [
     icon: "💊",
     category: "biology",
     subcategory: "dog-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -467,7 +467,7 @@ export const biologyTools: Tool[] = [
     icon: "🐱",
     category: "biology",
     subcategory: "cat-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -477,7 +477,7 @@ export const biologyTools: Tool[] = [
     icon: "💊",
     category: "biology",
     subcategory: "cat-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -487,7 +487,7 @@ export const biologyTools: Tool[] = [
     icon: "⚖️",
     category: "biology",
     subcategory: "cat-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -497,7 +497,7 @@ export const biologyTools: Tool[] = [
     icon: "🍽️",
     category: "biology",
     subcategory: "cat-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -507,7 +507,7 @@ export const biologyTools: Tool[] = [
     icon: "🍫",
     category: "biology",
     subcategory: "cat-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -517,7 +517,7 @@ export const biologyTools: Tool[] = [
     icon: "🐾",
     category: "biology",
     subcategory: "cat-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -527,7 +527,7 @@ export const biologyTools: Tool[] = [
     icon: "❤️",
     category: "biology",
     subcategory: "cat-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -537,7 +537,7 @@ export const biologyTools: Tool[] = [
     icon: "💊",
     category: "biology",
     subcategory: "cat-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -547,7 +547,7 @@ export const biologyTools: Tool[] = [
     icon: "🐟",
     category: "biology",
     subcategory: "cat-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -557,7 +557,7 @@ export const biologyTools: Tool[] = [
     icon: "📏",
     category: "biology",
     subcategory: "cat-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -567,7 +567,7 @@ export const biologyTools: Tool[] = [
     icon: "💊",
     category: "biology",
     subcategory: "cat-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -579,7 +579,7 @@ export const biologyTools: Tool[] = [
     icon: "🐦",
     category: "biology",
     subcategory: "other-animals",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -589,7 +589,7 @@ export const biologyTools: Tool[] = [
     icon: "🦗",
     category: "biology",
     subcategory: "other-animals",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -599,7 +599,7 @@ export const biologyTools: Tool[] = [
     icon: "🍽️",
     category: "biology",
     subcategory: "other-animals",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -609,7 +609,7 @@ export const biologyTools: Tool[] = [
     icon: "🐹",
     category: "biology",
     subcategory: "other-animals",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -619,7 +619,7 @@ export const biologyTools: Tool[] = [
     icon: "🐹",
     category: "biology",
     subcategory: "other-animals",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -629,7 +629,7 @@ export const biologyTools: Tool[] = [
     icon: "🐎",
     category: "biology",
     subcategory: "other-animals",
-    ready: true,
+
     updatedAt: new Date("2025-07-12")
   },
   {
@@ -639,7 +639,7 @@ export const biologyTools: Tool[] = [
     icon: "🏠",
     category: "biology",
     subcategory: "other-animals",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -649,7 +649,7 @@ export const biologyTools: Tool[] = [
     icon: "🎨",
     category: "biology",
     subcategory: "other-animals",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -659,7 +659,7 @@ export const biologyTools: Tool[] = [
     icon: "🏠",
     category: "biology",
     subcategory: "other-animals",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -669,7 +669,7 @@ export const biologyTools: Tool[] = [
     icon: "🐢",
     category: "biology",
     subcategory: "other-animals",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -681,7 +681,7 @@ export const biologyTools: Tool[] = [
     icon: "📊",
     category: "biology",
     subcategory: "livestock",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -691,7 +691,7 @@ export const biologyTools: Tool[] = [
     icon: "🐄",
     category: "biology",
     subcategory: "livestock",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -701,7 +701,7 @@ export const biologyTools: Tool[] = [
     icon: "🍽️",
     category: "biology",
     subcategory: "livestock",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -711,7 +711,7 @@ export const biologyTools: Tool[] = [
     icon: "🌾",
     category: "biology",
     subcategory: "livestock",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -721,7 +721,7 @@ export const biologyTools: Tool[] = [
     icon: "🏗️",
     category: "biology",
     subcategory: "livestock",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -733,7 +733,7 @@ export const biologyTools: Tool[] = [
     icon: "🚜",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -743,7 +743,7 @@ export const biologyTools: Tool[] = [
     icon: "🌷",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -753,7 +753,7 @@ export const biologyTools: Tool[] = [
     icon: "🌱",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -763,7 +763,7 @@ export const biologyTools: Tool[] = [
     icon: "🍂",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -773,7 +773,7 @@ export const biologyTools: Tool[] = [
     icon: "🌽",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -783,7 +783,7 @@ export const biologyTools: Tool[] = [
     icon: "☀️",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -793,7 +793,7 @@ export const biologyTools: Tool[] = [
     icon: "🌿",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -803,7 +803,7 @@ export const biologyTools: Tool[] = [
     icon: "🌡️",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -813,7 +813,7 @@ export const biologyTools: Tool[] = [
     icon: "🌾",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -823,7 +823,7 @@ export const biologyTools: Tool[] = [
     icon: "🌱",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -833,7 +833,7 @@ export const biologyTools: Tool[] = [
     icon: "💰",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -843,7 +843,7 @@ export const biologyTools: Tool[] = [
     icon: "🍂",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -853,7 +853,7 @@ export const biologyTools: Tool[] = [
     icon: "🌱",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -863,7 +863,7 @@ export const biologyTools: Tool[] = [
     icon: "📏",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -873,7 +873,7 @@ export const biologyTools: Tool[] = [
     icon: "🪴",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -883,7 +883,7 @@ export const biologyTools: Tool[] = [
     icon: "🌿",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -893,7 +893,7 @@ export const biologyTools: Tool[] = [
     icon: "🌍",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -903,7 +903,7 @@ export const biologyTools: Tool[] = [
     icon: "📊",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -913,7 +913,7 @@ export const biologyTools: Tool[] = [
     icon: "🥕",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -923,7 +923,7 @@ export const biologyTools: Tool[] = [
     icon: "🥬",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -933,7 +933,7 @@ export const biologyTools: Tool[] = [
     icon: "💧",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -943,7 +943,7 @@ export const biologyTools: Tool[] = [
     icon: "🌿",
     category: "biology",
     subcategory: "gardening-crops",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -955,7 +955,7 @@ export const biologyTools: Tool[] = [
     icon: "🌳",
     category: "biology",
     subcategory: "trees-forestry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -965,7 +965,7 @@ export const biologyTools: Tool[] = [
     icon: "🍂",
     category: "biology",
     subcategory: "trees-forestry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -975,7 +975,7 @@ export const biologyTools: Tool[] = [
     icon: "📅",
     category: "biology",
     subcategory: "trees-forestry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -985,7 +985,7 @@ export const biologyTools: Tool[] = [
     icon: "📏",
     category: "biology",
     subcategory: "trees-forestry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -995,7 +995,7 @@ export const biologyTools: Tool[] = [
     icon: "📐",
     category: "biology",
     subcategory: "trees-forestry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -1005,7 +1005,7 @@ export const biologyTools: Tool[] = [
     icon: "🌲",
     category: "biology",
     subcategory: "trees-forestry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -1015,7 +1015,7 @@ export const biologyTools: Tool[] = [
     icon: "💰",
     category: "biology",
     subcategory: "trees-forestry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -1027,7 +1027,7 @@ export const biologyTools: Tool[] = [
     icon: "🧪",
     category: "biology",
     subcategory: "other-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -1037,7 +1037,7 @@ export const biologyTools: Tool[] = [
     icon: "💰",
     category: "biology",
     subcategory: "other-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -1047,7 +1047,7 @@ export const biologyTools: Tool[] = [
     icon: "🧬",
     category: "biology",
     subcategory: "other-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -1057,7 +1057,7 @@ export const biologyTools: Tool[] = [
     icon: "💧",
     category: "biology",
     subcategory: "other-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   }
 ]; 

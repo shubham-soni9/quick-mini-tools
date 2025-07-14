@@ -8,7 +8,7 @@ export const chemistryTools: Tool[] = [
     description: "Find the number of protons, neutrons, and electrons in an atom.",
     icon: "⚛️",
     category: "chemistry",
-    subcategory: "general-chemistry",    ready: true,
+    subcategory: "general-chemistry",
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -17,7 +17,7 @@ export const chemistryTools: Tool[] = [
     description: "Calculate atomic mass in atomic mass units and kilograms from protons and neutrons.",
     icon: "⚖️",
     category: "chemistry",
-    subcategory: "general-chemistry",   ready: true,
+    subcategory: "general-chemistry",
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -26,7 +26,7 @@ export const chemistryTools: Tool[] = [
     description: "Determine average atomic mass of elements based on isotopic mass and natural abundance.",
     icon: "📊",
     category: "chemistry",
-    subcategory: "general-chemistry",    ready: true,
+    subcategory: "general-chemistry",
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -36,7 +36,7 @@ export const chemistryTools: Tool[] = [
     icon: "🔗",
     category: "chemistry",
     subcategory: "general-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -46,7 +46,7 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "general-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -56,7 +56,7 @@ export const chemistryTools: Tool[] = [
     icon: "⚡",
     category: "chemistry",
     subcategory: "general-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -66,7 +66,7 @@ export const chemistryTools: Tool[] = [
     icon: "🔋",
     category: "chemistry",
     subcategory: "general-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -76,7 +76,7 @@ export const chemistryTools: Tool[] = [
     icon: "🧲",
     category: "chemistry",
     subcategory: "general-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -86,7 +86,7 @@ export const chemistryTools: Tool[] = [
     icon: "⚗️",
     category: "chemistry",
     subcategory: "general-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -96,7 +96,7 @@ export const chemistryTools: Tool[] = [
     icon: "📈",
     category: "chemistry",
     subcategory: "general-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -106,7 +106,7 @@ export const chemistryTools: Tool[] = [
     icon: "🔬",
     category: "chemistry",
     subcategory: "general-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -116,7 +116,7 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "general-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -128,7 +128,7 @@ export const chemistryTools: Tool[] = [
     icon: "🔥",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -138,7 +138,7 @@ export const chemistryTools: Tool[] = [
     icon: "♻️",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -148,7 +148,7 @@ export const chemistryTools: Tool[] = [
     icon: "🔢",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -158,7 +158,7 @@ export const chemistryTools: Tool[] = [
     icon: "⚖️",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -168,7 +168,7 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -178,7 +178,7 @@ export const chemistryTools: Tool[] = [
     icon: "⚗️",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -188,7 +188,7 @@ export const chemistryTools: Tool[] = [
     icon: "🧬",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -198,7 +198,7 @@ export const chemistryTools: Tool[] = [
     icon: "💨",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -208,7 +208,7 @@ export const chemistryTools: Tool[] = [
     icon: "🔢",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -218,7 +218,7 @@ export const chemistryTools: Tool[] = [
     icon: "⚖️",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -228,7 +228,7 @@ export const chemistryTools: Tool[] = [
     icon: "📊",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -238,7 +238,7 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -248,7 +248,7 @@ export const chemistryTools: Tool[] = [
     icon: "🔄",
     category: "chemistry",
     subcategory: "stoichiometry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -260,7 +260,7 @@ export const chemistryTools: Tool[] = [
     icon: "📊",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -270,7 +270,7 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -280,7 +280,7 @@ export const chemistryTools: Tool[] = [
     icon: "🧴",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -290,7 +290,7 @@ export const chemistryTools: Tool[] = [
     icon: "🛡️",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -300,7 +300,7 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -310,7 +310,7 @@ export const chemistryTools: Tool[] = [
     icon: "📊",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -320,7 +320,7 @@ export const chemistryTools: Tool[] = [
     icon: "💧",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -330,7 +330,7 @@ export const chemistryTools: Tool[] = [
     icon: "🧬",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -340,7 +340,7 @@ export const chemistryTools: Tool[] = [
     icon: "⚖️",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -350,7 +350,7 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -360,7 +360,7 @@ export const chemistryTools: Tool[] = [
     icon: "⚖️",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -370,7 +370,7 @@ export const chemistryTools: Tool[] = [
     icon: "🔄",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -380,7 +380,7 @@ export const chemistryTools: Tool[] = [
     icon: "📊",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -390,7 +390,7 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -400,7 +400,7 @@ export const chemistryTools: Tool[] = [
     icon: "💨",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -410,7 +410,7 @@ export const chemistryTools: Tool[] = [
     icon: "💊",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -420,7 +420,7 @@ export const chemistryTools: Tool[] = [
     icon: "🧼",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -430,7 +430,7 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -440,7 +440,7 @@ export const chemistryTools: Tool[] = [
     icon: "💧",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -450,7 +450,7 @@ export const chemistryTools: Tool[] = [
     icon: "💧",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -460,7 +460,7 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -470,7 +470,7 @@ export const chemistryTools: Tool[] = [
     icon: "💧",
     category: "chemistry",
     subcategory: "mixtures-solutions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -482,7 +482,7 @@ export const chemistryTools: Tool[] = [
     icon: "⚡",
     category: "chemistry",
     subcategory: "chemical-reactions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -492,7 +492,7 @@ export const chemistryTools: Tool[] = [
     icon: "📊",
     category: "chemistry",
     subcategory: "chemical-reactions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -502,7 +502,7 @@ export const chemistryTools: Tool[] = [
     icon: "🔬",
     category: "chemistry",
     subcategory: "chemical-reactions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -512,7 +512,7 @@ export const chemistryTools: Tool[] = [
     icon: "⚖️",
     category: "chemistry",
     subcategory: "chemical-reactions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -522,7 +522,7 @@ export const chemistryTools: Tool[] = [
     icon: "📊",
     category: "chemistry",
     subcategory: "chemical-reactions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -532,7 +532,7 @@ export const chemistryTools: Tool[] = [
     icon: "⚖️",
     category: "chemistry",
     subcategory: "chemical-reactions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -542,7 +542,7 @@ export const chemistryTools: Tool[] = [
     icon: "📈",
     category: "chemistry",
     subcategory: "chemical-reactions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -552,7 +552,7 @@ export const chemistryTools: Tool[] = [
     icon: "⚡",
     category: "chemistry",
     subcategory: "chemical-reactions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -562,7 +562,7 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "chemical-reactions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -572,7 +572,7 @@ export const chemistryTools: Tool[] = [
     icon: "📊",
     category: "chemistry",
     subcategory: "chemical-reactions",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -584,7 +584,7 @@ export const chemistryTools: Tool[] = [
     icon: "🌡️",
     category: "chemistry",
     subcategory: "chemical-thermodynamics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -594,7 +594,7 @@ export const chemistryTools: Tool[] = [
     icon: "🏔️",
     category: "chemistry",
     subcategory: "chemical-thermodynamics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -604,7 +604,7 @@ export const chemistryTools: Tool[] = [
     icon: "📈",
     category: "chemistry",
     subcategory: "chemical-thermodynamics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -614,7 +614,7 @@ export const chemistryTools: Tool[] = [
     icon: "📊",
     category: "chemistry",
     subcategory: "chemical-thermodynamics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -624,7 +624,7 @@ export const chemistryTools: Tool[] = [
     icon: "❄️",
     category: "chemistry",
     subcategory: "chemical-thermodynamics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -634,7 +634,7 @@ export const chemistryTools: Tool[] = [
     icon: "⚡",
     category: "chemistry",
     subcategory: "chemical-thermodynamics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -644,7 +644,7 @@ export const chemistryTools: Tool[] = [
     icon: "📐",
     category: "chemistry",
     subcategory: "chemical-thermodynamics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -654,7 +654,7 @@ export const chemistryTools: Tool[] = [
     icon: "🔥",
     category: "chemistry",
     subcategory: "chemical-thermodynamics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -664,7 +664,7 @@ export const chemistryTools: Tool[] = [
     icon: "🌡️",
     category: "chemistry",
     subcategory: "chemical-thermodynamics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -674,7 +674,7 @@ export const chemistryTools: Tool[] = [
     icon: "💨",
     category: "chemistry",
     subcategory: "chemical-thermodynamics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -684,7 +684,7 @@ export const chemistryTools: Tool[] = [
     icon: "💧",
     category: "chemistry",
     subcategory: "chemical-thermodynamics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -696,7 +696,7 @@ export const chemistryTools: Tool[] = [
     icon: "🔋",
     category: "chemistry",
     subcategory: "electrochemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -706,7 +706,7 @@ export const chemistryTools: Tool[] = [
     icon: "⚡",
     category: "chemistry",
     subcategory: "electrochemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -716,7 +716,7 @@ export const chemistryTools: Tool[] = [
     icon: "⚡",
     category: "chemistry",
     subcategory: "electrochemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -726,7 +726,7 @@ export const chemistryTools: Tool[] = [
     icon: "💎",
     category: "chemistry",
     subcategory: "electrochemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -736,7 +736,7 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "electrochemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -748,7 +748,7 @@ export const chemistryTools: Tool[] = [
     icon: "🌊",
     category: "chemistry",
     subcategory: "physical-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -758,7 +758,7 @@ export const chemistryTools: Tool[] = [
     icon: "💨",
     category: "chemistry",
     subcategory: "physical-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -768,7 +768,7 @@ export const chemistryTools: Tool[] = [
     icon: "☢️",
     category: "chemistry",
     subcategory: "physical-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -778,7 +778,7 @@ export const chemistryTools: Tool[] = [
     icon: "📊",
     category: "chemistry",
     subcategory: "physical-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -788,7 +788,7 @@ export const chemistryTools: Tool[] = [
     icon: "💧",
     category: "chemistry",
     subcategory: "physical-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -798,7 +798,7 @@ export const chemistryTools: Tool[] = [
     icon: "💨",
     category: "chemistry",
     subcategory: "physical-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -808,7 +808,7 @@ export const chemistryTools: Tool[] = [
     icon: "☢️",
     category: "chemistry",
     subcategory: "physical-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -818,7 +818,7 @@ export const chemistryTools: Tool[] = [
     icon: "🔬",
     category: "chemistry",
     subcategory: "physical-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -828,7 +828,7 @@ export const chemistryTools: Tool[] = [
     icon: "💧",
     category: "chemistry",
     subcategory: "physical-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -840,7 +840,7 @@ export const chemistryTools: Tool[] = [
     icon: "💧",
     category: "chemistry",
     subcategory: "organic-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -850,7 +850,7 @@ export const chemistryTools: Tool[] = [
     icon: "🔥",
     category: "chemistry",
     subcategory: "organic-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -860,7 +860,7 @@ export const chemistryTools: Tool[] = [
     icon: "🔥",
     category: "chemistry",
     subcategory: "organic-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -870,7 +870,7 @@ export const chemistryTools: Tool[] = [
     icon: "🥩",
     category: "chemistry",
     subcategory: "organic-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -880,7 +880,7 @@ export const chemistryTools: Tool[] = [
     icon: "🔗",
     category: "chemistry",
     subcategory: "organic-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -890,7 +890,7 @@ export const chemistryTools: Tool[] = [
     icon: "🔗",
     category: "chemistry",
     subcategory: "organic-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -900,7 +900,7 @@ export const chemistryTools: Tool[] = [
     icon: "💧",
     category: "chemistry",
     subcategory: "organic-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -910,7 +910,7 @@ export const chemistryTools: Tool[] = [
     icon: "⏰",
     category: "chemistry",
     subcategory: "organic-chemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -922,7 +922,7 @@ export const chemistryTools: Tool[] = [
     icon: "📊",
     category: "chemistry",
     subcategory: "biochemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -932,7 +932,7 @@ export const chemistryTools: Tool[] = [
     icon: "🧬",
     category: "chemistry",
     subcategory: "biochemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -942,7 +942,7 @@ export const chemistryTools: Tool[] = [
     icon: "⚖️",
     category: "chemistry",
     subcategory: "biochemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -952,7 +952,7 @@ export const chemistryTools: Tool[] = [
     icon: "🧬",
     category: "chemistry",
     subcategory: "biochemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -962,7 +962,7 @@ export const chemistryTools: Tool[] = [
     icon: "🥚",
     category: "chemistry",
     subcategory: "biochemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -972,7 +972,7 @@ export const chemistryTools: Tool[] = [
     icon: "🧪",
     category: "chemistry",
     subcategory: "biochemistry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -984,7 +984,7 @@ export const chemistryTools: Tool[] = [
     icon: "🔬",
     category: "chemistry",
     subcategory: "other-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -994,7 +994,7 @@ export const chemistryTools: Tool[] = [
     icon: "💎",
     category: "chemistry",
     subcategory: "other-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -1004,7 +1004,7 @@ export const chemistryTools: Tool[] = [
     icon: "⏱️",
     category: "chemistry",
     subcategory: "other-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -1014,7 +1014,7 @@ export const chemistryTools: Tool[] = [
     icon: "💧",
     category: "chemistry",
     subcategory: "other-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -1024,7 +1024,7 @@ export const chemistryTools: Tool[] = [
     icon: "💎",
     category: "chemistry",
     subcategory: "other-calculators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   }
 ]; 

@@ -9,7 +9,7 @@ export const converterTools: Tool[] = [
     icon: "🔢",
     category: "converter",
     subcategory: "numerical-system",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -19,7 +19,7 @@ export const converterTools: Tool[] = [
     icon: "🔢",
     category: "converter",
     subcategory: "numerical-system",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -29,7 +29,7 @@ export const converterTools: Tool[] = [
     icon: "🔢",
     category: "converter",
     subcategory: "numerical-system",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -39,7 +39,7 @@ export const converterTools: Tool[] = [
     icon: "🔢",
     category: "converter",
     subcategory: "numerical-system",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -49,7 +49,7 @@ export const converterTools: Tool[] = [
     icon: "📜",
     category: "converter",
     subcategory: "numerical-system",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -59,7 +59,7 @@ export const converterTools: Tool[] = [
     icon: "📊",
     category: "converter",
     subcategory: "numerical-system",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -69,7 +69,7 @@ export const converterTools: Tool[] = [
     icon: "📊",
     category: "converter",
     subcategory: "numerical-system",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -79,7 +79,7 @@ export const converterTools: Tool[] = [
     icon: "📊",
     category: "converter",
     subcategory: "numerical-system",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -91,7 +91,7 @@ export const converterTools: Tool[] = [
     icon: "🌡️",
     category: "converter",
     subcategory: "science-physics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -101,7 +101,7 @@ export const converterTools: Tool[] = [
     icon: "🏃",
     category: "converter",
     subcategory: "science-physics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -111,7 +111,7 @@ export const converterTools: Tool[] = [
     icon: "⚖️",
     category: "converter",
     subcategory: "science-physics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -121,7 +121,7 @@ export const converterTools: Tool[] = [
     icon: "💪",
     category: "converter",
     subcategory: "science-physics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -131,7 +131,7 @@ export const converterTools: Tool[] = [
     icon: "⚡",
     category: "converter",
     subcategory: "science-physics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -141,7 +141,7 @@ export const converterTools: Tool[] = [
     icon: "🔋",
     category: "converter",
     subcategory: "science-physics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -151,7 +151,7 @@ export const converterTools: Tool[] = [
     icon: "📡",
     category: "converter",
     subcategory: "science-physics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -161,7 +161,7 @@ export const converterTools: Tool[] = [
     icon: "🔧",
     category: "converter",
     subcategory: "science-physics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -171,7 +171,7 @@ export const converterTools: Tool[] = [
     icon: "⚡",
     category: "converter",
     subcategory: "science-physics",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -183,7 +183,7 @@ export const converterTools: Tool[] = [
     icon: "📐",
     category: "converter",
     subcategory: "math-geometry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -193,7 +193,7 @@ export const converterTools: Tool[] = [
     icon: "📏",
     category: "converter",
     subcategory: "math-geometry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -203,7 +203,7 @@ export const converterTools: Tool[] = [
     icon: "📦",
     category: "converter",
     subcategory: "math-geometry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -213,7 +213,7 @@ export const converterTools: Tool[] = [
     icon: "📏",
     category: "converter",
     subcategory: "math-geometry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -223,7 +223,7 @@ export const converterTools: Tool[] = [
     icon: "📐",
     category: "converter",
     subcategory: "math-geometry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -233,7 +233,7 @@ export const converterTools: Tool[] = [
     icon: "📐",
     category: "converter",
     subcategory: "math-geometry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -243,7 +243,7 @@ export const converterTools: Tool[] = [
     icon: "📦",
     category: "converter",
     subcategory: "math-geometry",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -255,7 +255,7 @@ export const converterTools: Tool[] = [
     icon: "⚖️",
     category: "converter",
     subcategory: "weight-mass",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -265,7 +265,7 @@ export const converterTools: Tool[] = [
     icon: "⚖️",
     category: "converter",
     subcategory: "weight-mass",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -275,7 +275,7 @@ export const converterTools: Tool[] = [
     icon: "⚖️",
     category: "converter",
     subcategory: "weight-mass",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -285,7 +285,7 @@ export const converterTools: Tool[] = [
     icon: "⚖️",
     category: "converter",
     subcategory: "weight-mass",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -295,7 +295,7 @@ export const converterTools: Tool[] = [
     icon: "💎",
     category: "converter",
     subcategory: "weight-mass",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -307,7 +307,7 @@ export const converterTools: Tool[] = [
     icon: "💱",
     category: "converter",
     subcategory: "financial-commercial",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -317,7 +317,7 @@ export const converterTools: Tool[] = [
     icon: "📊",
     category: "converter",
     subcategory: "financial-commercial",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -327,7 +327,7 @@ export const converterTools: Tool[] = [
     icon: "💰",
     category: "converter",
     subcategory: "financial-commercial",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -337,7 +337,7 @@ export const converterTools: Tool[] = [
     icon: "🏷️",
     category: "converter",
     subcategory: "financial-commercial",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -347,7 +347,7 @@ export const converterTools: Tool[] = [
     icon: "🧾",
     category: "converter",
     subcategory: "financial-commercial",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -357,7 +357,7 @@ export const converterTools: Tool[] = [
     icon: "💳",
     category: "converter",
     subcategory: "financial-commercial",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -367,7 +367,7 @@ export const converterTools: Tool[] = [
     icon: "🏦",
     category: "converter",
     subcategory: "financial-commercial",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -379,7 +379,7 @@ export const converterTools: Tool[] = [
     icon: "👨‍🍳",
     category: "converter",
     subcategory: "lifestyle-miscellaneous",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -389,7 +389,7 @@ export const converterTools: Tool[] = [
     icon: "👟",
     category: "converter",
     subcategory: "lifestyle-miscellaneous",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -399,7 +399,7 @@ export const converterTools: Tool[] = [
     icon: "💍",
     category: "converter",
     subcategory: "lifestyle-miscellaneous",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -409,7 +409,7 @@ export const converterTools: Tool[] = [
     icon: "👕",
     category: "converter",
     subcategory: "lifestyle-miscellaneous",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -419,7 +419,7 @@ export const converterTools: Tool[] = [
     icon: "📏",
     category: "converter",
     subcategory: "lifestyle-miscellaneous",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -429,7 +429,7 @@ export const converterTools: Tool[] = [
     icon: "⛽",
     category: "converter",
     subcategory: "lifestyle-miscellaneous",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -439,7 +439,7 @@ export const converterTools: Tool[] = [
     icon: "⏰",
     category: "converter",
     subcategory: "lifestyle-miscellaneous",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -449,7 +449,7 @@ export const converterTools: Tool[] = [
     icon: "📅",
     category: "converter",
     subcategory: "lifestyle-miscellaneous",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -459,7 +459,7 @@ export const converterTools: Tool[] = [
     icon: "📅",
     category: "converter",
     subcategory: "lifestyle-miscellaneous",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -469,7 +469,7 @@ export const converterTools: Tool[] = [
     icon: "📅",
     category: "converter",
     subcategory: "lifestyle-miscellaneous",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -479,7 +479,7 @@ export const converterTools: Tool[] = [
     icon: "🌍",
     category: "converter",
     subcategory: "lifestyle-miscellaneous",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   }
 ]; 

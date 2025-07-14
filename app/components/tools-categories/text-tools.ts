@@ -9,7 +9,7 @@ export const textTools: Tool[] = [
     icon: "📝",
     category: "text-tools",
     subcategory: "text-processing",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -19,7 +19,7 @@ export const textTools: Tool[] = [
     icon: "🔄",
     category: "text-tools",
     subcategory: "text-processing",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -29,7 +29,7 @@ export const textTools: Tool[] = [
     icon: "📊",
     category: "text-tools",
     subcategory: "text-processing",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -39,7 +39,7 @@ export const textTools: Tool[] = [
     icon: "🔄",
     category: "text-tools",
     subcategory: "text-processing",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -51,7 +51,7 @@ export const textTools: Tool[] = [
     icon: "📋",
     category: "text-tools",
     subcategory: "formatting",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -61,7 +61,7 @@ export const textTools: Tool[] = [
     icon: "📄",
     category: "text-tools",
     subcategory: "formatting",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -71,7 +71,7 @@ export const textTools: Tool[] = [
     icon: "🗄️",
     category: "text-tools",
     subcategory: "formatting",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -81,7 +81,7 @@ export const textTools: Tool[] = [
     icon: "🎨",
     category: "text-tools",
     subcategory: "formatting",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -93,7 +93,7 @@ export const textTools: Tool[] = [
     icon: "🔐",
     category: "text-tools",
     subcategory: "encryption-security",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -103,7 +103,7 @@ export const textTools: Tool[] = [
     icon: "🔒",
     category: "text-tools",
     subcategory: "encryption-security",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -113,7 +113,7 @@ export const textTools: Tool[] = [
     icon: "🔗",
     category: "text-tools",
     subcategory: "encryption-security",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -123,7 +123,7 @@ export const textTools: Tool[] = [
     icon: "🔍",
     category: "text-tools",
     subcategory: "encryption-security",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -135,7 +135,7 @@ export const textTools: Tool[] = [
     icon: "🆔",
     category: "text-tools",
     subcategory: "generators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -145,7 +145,7 @@ export const textTools: Tool[] = [
     icon: "📄",
     category: "text-tools",
     subcategory: "generators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -155,7 +155,7 @@ export const textTools: Tool[] = [
     icon: "🔑",
     category: "text-tools",
     subcategory: "generators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -165,7 +165,7 @@ export const textTools: Tool[] = [
     icon: "🎲",
     category: "text-tools",
     subcategory: "generators",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   }
 ]; 

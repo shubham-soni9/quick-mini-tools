@@ -21,7 +21,7 @@ export interface Tool {
   icon: string;
   category: string;
   subcategory?: string; // New field for subcategories
-  ready: boolean; // defaults to false - set to true to show on website and include in sitemap
+  ready: boolean | null; // defaults to false - set to true to show on website and include in sitemap
   updatedAt?: Date; // When the tool was last updated
 }
 

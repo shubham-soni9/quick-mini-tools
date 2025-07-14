@@ -9,7 +9,7 @@ export const healthTools: Tool[] = [
     icon: "⚖️",
     category: "health",
     subcategory: "body-fitness",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -19,7 +19,7 @@ export const healthTools: Tool[] = [
     icon: "🔥",
     category: "health",
     subcategory: "body-fitness",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -29,7 +29,7 @@ export const healthTools: Tool[] = [
     icon: "📊",
     category: "health",
     subcategory: "body-fitness",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -39,7 +39,7 @@ export const healthTools: Tool[] = [
     icon: "🎯",
     category: "health",
     subcategory: "body-fitness",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -49,7 +49,7 @@ export const healthTools: Tool[] = [
     icon: "📏",
     category: "health",
     subcategory: "body-fitness",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -59,7 +59,7 @@ export const healthTools: Tool[] = [
     icon: "📐",
     category: "health",
     subcategory: "body-fitness",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -69,7 +69,7 @@ export const healthTools: Tool[] = [
     icon: "🏃",
     category: "health",
     subcategory: "body-fitness",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -79,7 +79,7 @@ export const healthTools: Tool[] = [
     icon: "🍽️",
     category: "health",
     subcategory: "body-fitness",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -89,7 +89,7 @@ export const healthTools: Tool[] = [
     icon: "❤️",
     category: "health",
     subcategory: "body-fitness",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -99,7 +99,7 @@ export const healthTools: Tool[] = [
     icon: "💓",
     category: "health",
     subcategory: "body-fitness",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -111,7 +111,7 @@ export const healthTools: Tool[] = [
     icon: "🥗",
     category: "health",
     subcategory: "diet-nutrition",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -121,7 +121,7 @@ export const healthTools: Tool[] = [
     icon: "💧",
     category: "health",
     subcategory: "diet-nutrition",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -131,7 +131,7 @@ export const healthTools: Tool[] = [
     icon: "🥑",
     category: "health",
     subcategory: "diet-nutrition",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -141,7 +141,7 @@ export const healthTools: Tool[] = [
     icon: "🤱",
     category: "health",
     subcategory: "diet-nutrition",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -151,7 +151,7 @@ export const healthTools: Tool[] = [
     icon: "🍼",
     category: "health",
     subcategory: "diet-nutrition",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -161,7 +161,7 @@ export const healthTools: Tool[] = [
     icon: "🍎",
     category: "health",
     subcategory: "diet-nutrition",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -171,7 +171,7 @@ export const healthTools: Tool[] = [
     icon: "👁️",
     category: "health",
     subcategory: "diet-nutrition",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -181,7 +181,7 @@ export const healthTools: Tool[] = [
     icon: "🍯",
     category: "health",
     subcategory: "diet-nutrition",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -191,7 +191,7 @@ export const healthTools: Tool[] = [
     icon: "🌾",
     category: "health",
     subcategory: "diet-nutrition",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -203,7 +203,7 @@ export const healthTools: Tool[] = [
     icon: "😴",
     category: "health",
     subcategory: "mental-lifestyle",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -213,7 +213,7 @@ export const healthTools: Tool[] = [
     icon: "😰",
     category: "health",
     subcategory: "mental-lifestyle",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -223,7 +223,7 @@ export const healthTools: Tool[] = [
     icon: "☕",
     category: "health",
     subcategory: "mental-lifestyle",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -233,7 +233,7 @@ export const healthTools: Tool[] = [
     icon: "🚬",
     category: "health",
     subcategory: "mental-lifestyle",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -243,7 +243,7 @@ export const healthTools: Tool[] = [
     icon: "🍷",
     category: "health",
     subcategory: "mental-lifestyle",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -255,7 +255,7 @@ export const healthTools: Tool[] = [
     icon: "👶",
     category: "health",
     subcategory: "pregnancy-womens-health",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -265,7 +265,7 @@ export const healthTools: Tool[] = [
     icon: "📅",
     category: "health",
     subcategory: "pregnancy-womens-health",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -275,7 +275,7 @@ export const healthTools: Tool[] = [
     icon: "🌙",
     category: "health",
     subcategory: "pregnancy-womens-health",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -285,7 +285,7 @@ export const healthTools: Tool[] = [
     icon: "📊",
     category: "health",
     subcategory: "pregnancy-womens-health",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -295,7 +295,7 @@ export const healthTools: Tool[] = [
     icon: "📈",
     category: "health",
     subcategory: "pregnancy-womens-health",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
 
@@ -307,7 +307,7 @@ export const healthTools: Tool[] = [
     icon: "🩺",
     category: "health",
     subcategory: "medical-health-monitoring",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   },
   {
@@ -317,7 +317,7 @@ export const healthTools: Tool[] = [
     icon: "🩸",
     category: "health",
     subcategory: "medical-health-monitoring",
-    ready: true,
+
     updatedAt: new Date("2025-04-07")
   }
 ]; 
