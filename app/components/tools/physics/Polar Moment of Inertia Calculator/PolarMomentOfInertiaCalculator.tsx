@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -177,7 +177,7 @@ Radius of Gyration: ${inertiaData.radiusOfGyration} mm`;
   };
 
   // Custom tooltip for comparison chart
-  const ComparisonTooltip = ({ active, payload, label }: any) => {
+  const ComparisonTooltip = ({ active, payload, label }: { active?: boolean; payload?: any[]; label?: string }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -192,7 +192,7 @@ Radius of Gyration: ${inertiaData.radiusOfGyration} mm`;
   };
 
   // Custom tooltip for radius chart
-  const RadiusTooltip = ({ active, payload, label }: any) => {
+  const RadiusTooltip = ({ active, payload, label }: { active?: boolean; payload?: any[]; label?: string }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -212,7 +212,7 @@ Radius of Gyration: ${inertiaData.radiusOfGyration} mm`;
   };
 
   // Custom tooltip for area chart
-  const AreaTooltip = ({ active, payload, label }: any) => {
+  const AreaTooltip = ({ active, payload, label }: { active?: boolean; payload?: any[]; label?: string }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">

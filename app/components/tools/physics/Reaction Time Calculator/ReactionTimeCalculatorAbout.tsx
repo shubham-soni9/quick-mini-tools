@@ -88,7 +88,7 @@ const ReactionTimeCalculatorAbout = () => {
                 </p>
               </div>
               <div>
-                <h5 className="font-medium mb-2">Our Digital Calculator's Method</h5>
+                <h5 className="font-medium mb-2">Our Digital Calculator&apos;s Method</h5>
                 <p className="text-sm text-base-content/70">
                   Our online tool works on a similar principle but uses a different stimulus. Instead of a falling ruler, it provides a visual cue (like the screen changing color). The computer&apos;s internal clock is incredibly precise. The moment the color changes, a timer starts. The moment you click your mouse, the timer stops. The elapsed time, typically displayed in milliseconds (ms), is your reaction time. It&apos;s a modern, highly accessible version of the same fundamental measurement.
                 </p>

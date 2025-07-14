@@ -6,7 +6,7 @@ const NetForceCalculatorAbout = () => {
       <div className="card-body">
         <div className="text-base">
           <div className="prose prose-base max-w-none">
-            <h4 className="text-xl font-semibold mb-3">The Unseen Tug-of-War: A Complete Guide to Net Force and Newton's Second Law</h4>
+            <h4 className="text-xl font-semibold mb-3">The Unseen Tug-of-War: A Complete Guide to Net Force and Newton&apos;s Second Law</h4>
             <p className="text-base-content/80 leading-relaxed mb-4">
               In the silent, invisible world around us, a constant battle is being waged. Every object, from a satellite orbiting Earth to a book resting on your desk, is subject to a multitude of pushes and pulls. This cosmic tug-of-war is governed by one of the most fundamental concepts in all of science: **Net Force**. Understanding net force is the key to unlocking the secrets of motion itself. It explains why objects start moving, why they stop, and why they change direction.
             </p>
@@ -157,7 +157,7 @@ const NetForceCalculatorAbout = () => {
               The concept of net force is the bedrock of classical mechanics. It bridges the gap between the "why" of forces and the "what" of motion. By understanding how to identify forces, represent them on a free-body diagram, and sum them to find the net force, you gain the power to predict the motion of almost any object.
             </p>
             <p className="text-base-content/80 leading-relaxed">
-              Use our Net Force Calculator as your digital sandbox. Test scenarios, check your homework, and build an unshakable intuition for how forces interact. The more you explore the relationship between force, mass, and acceleration, the more the physical world will open up to you, revealing the elegant and predictable dance choreographed by Newton's timeless laws.
+              Use our Net Force Calculator as your digital sandbox. Test scenarios, check your homework, and build an unshakable intuition for how forces interact. The more you explore the relationship between force, mass, and acceleration, the more the physical world will open up to you, revealing the elegant and predictable dance choreographed by Newton&apos;s timeless laws.
             </p>
           </div>
         </div>

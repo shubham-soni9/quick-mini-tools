@@ -17,7 +17,7 @@ const NormalForceCalculatorAbout = () => {
               Welcome to the definitive guide to this essential concept. Our Normal Force Calculator is a versatile tool designed to help you determine the magnitude of this support force in various common scenarios. This comprehensive article will not only show you how to use the calculator but will also build your intuition about what the Normal Force is, how it behaves, and why it is a cornerstone of mechanics.
             </p>
 
-            <h2 className="text-2xl font-semibold mb-3 border-b pb-2">What Exactly is the "Normal" Force?</h2>
+            <h2 className="text-2xl font-semibold mb-3 border-b pb-2">What Exactly is the &quot;Normal&quot; Force?</h2>
             <p className="text-base-content/80 leading-relaxed mb-4">
               In mathematics and physics, the word **"normal"** means **perpendicular**. The Normal Force (often denoted as `Fₙ` or `N`) is always directed perpendicular to the surface of contact.
             </p>
@@ -136,7 +136,7 @@ const NormalForceCalculatorAbout = () => {
                   </p>
                 </div>
                 <div>
-                  <h4 className="font-medium mb-2">Q: Are Normal Force and Weight an "Action-Reaction" pair from Newton's Third Law?</h4>
+                  <h4 className="font-medium mb-2">Q: Are Normal Force and Weight an &quot;Action-Reaction&quot; pair from Newton&apos;s Third Law?</h4>
                   <p className="text-sm text-base-content/70">
                     Another excellent question, and another common misconception. No, they are not. An action-reaction pair must be between the same two objects and be the same type of force.
                     <br/>- The action is the Earth pulling on the book (gravity). The reaction is the book pulling on the Earth (also gravity).
