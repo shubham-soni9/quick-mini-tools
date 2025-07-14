@@ -43,7 +43,7 @@ export const tungsten: ElementProperties = {
   criticalPoint: 8500,
   heatOfFusion: 35.4,
   heatOfVaporization: 824,
-  specificHeatCapacity: 0.132",
+  specificHeatCapacity: 0.132,
   molarHeatCapacity: 24.27,
   thermalExpansion: 4.5e-6,
   electricalResistivity: 5.4e-8,

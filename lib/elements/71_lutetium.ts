@@ -43,7 +43,7 @@ export const lutetium: ElementProperties = {
   criticalPoint: 8500,
   heatOfFusion: 22.0,
   heatOfVaporization: 415,
-  specificHeatCapacity: 0.154",
+  specificHeatCapacity: 0.154,
   molarHeatCapacity: 26.86,
   thermalExpansion: 9.9e-6,
   electricalResistivity: 5.9e-7,

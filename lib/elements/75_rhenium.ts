@@ -43,7 +43,7 @@ export const rhenium: ElementProperties = {
   criticalPoint: 8500,
   heatOfFusion: 33.05,
   heatOfVaporization: 704,
-  specificHeatCapacity: 0.137",
+  specificHeatCapacity: 0.137,
   molarHeatCapacity: 25.48,
   thermalExpansion: 6.2e-6,
   electricalResistivity: 1.9e-7,

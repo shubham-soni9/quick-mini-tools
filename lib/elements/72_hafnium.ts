@@ -43,7 +43,7 @@ export const hafnium: ElementProperties = {
   criticalPoint: 8500,
   heatOfFusion: 25.5,
   heatOfVaporization: 630,
-  specificHeatCapacity: 0.144",
+  specificHeatCapacity: 0.144,
   molarHeatCapacity: 25.73,
   thermalExpansion: 5.9e-6,
   electricalResistivity: 3.3e-7,

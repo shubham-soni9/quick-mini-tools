@@ -43,7 +43,7 @@ export const thulium: ElementProperties = {
   criticalPoint: 8500,
   heatOfFusion: 16.84,
   heatOfVaporization: 250,
-  specificHeatCapacity: 0.160",
+  specificHeatCapacity: 0.160,
   molarHeatCapacity: 27.03,
   thermalExpansion: 13.3e-6,
   electricalResistivity: 6.8e-7,
