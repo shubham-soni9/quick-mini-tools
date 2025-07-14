@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -12,9 +12,6 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell,
   AreaChart,
   Area
 } from 'recharts';
@@ -77,7 +74,7 @@ export default function OhmsLawCalculator() {
   };
 
   // Calculate power: P = VI = I²R = V²/R
-  const calculatePower = (voltage: number, current: number, resistance: number): number => {
+  const calculatePower = (voltage: number, current: number): number => {
     return voltage * current;
   };
 
@@ -106,20 +103,20 @@ export default function OhmsLawCalculator() {
       case 'power':
         // For power calculation, we need at least two values
         if (voltage > 0 && current > 0) {
-          power = calculatePower(voltage, current, resistance);
+          power = calculatePower(voltage, current);
         } else if (voltage > 0 && resistance > 0) {
           current = calculateCurrent(voltage, resistance);
-          power = calculatePower(voltage, current, resistance);
+          power = calculatePower(voltage, current);
         } else if (current > 0 && resistance > 0) {
           voltage = calculateVoltage(current, resistance);
-          power = calculatePower(voltage, current, resistance);
+          power = calculatePower(voltage, current);
         }
         break;
     }
 
     // Calculate power if not already calculated
     if (power === 0) {
-      power = calculatePower(voltage, current, resistance);
+      power = calculatePower(voltage, current);
     }
 
     const energy = calculateEnergy(power, ohmsLawDetails.time);
@@ -183,7 +180,7 @@ export default function OhmsLawCalculator() {
   const voltageData = [];
   for (let v = 1; v <= 24; v += 1) {
     const current = calculateCurrent(v, ohmsLawDetails.resistance);
-    const power = calculatePower(v, current, ohmsLawDetails.resistance);
+    const power = calculatePower(v, current);
     voltageData.push({
       voltage: v,
       current: current,
@@ -195,7 +192,7 @@ export default function OhmsLawCalculator() {
   const currentData = [];
   for (let r = 1; r <= 20; r += 0.5) {
     const current = calculateCurrent(ohmsLawDetails.voltage, r);
-    const power = calculatePower(ohmsLawDetails.voltage, current, r);
+    const power = calculatePower(ohmsLawDetails.voltage, current);
     currentData.push({
       resistance: r,
       current: current,
@@ -207,7 +204,7 @@ export default function OhmsLawCalculator() {
   const powerData = [];
   for (let v = 1; v <= 24; v += 1) {
     const current = calculateCurrent(v, ohmsLawDetails.resistance);
-    const power = calculatePower(v, current, ohmsLawDetails.resistance);
+    const power = calculatePower(v, current);
     powerData.push({
       voltage: v,
       power: power,
@@ -220,7 +217,7 @@ export default function OhmsLawCalculator() {
     { name: 'V = IR', type: 'voltage', value: calculateVoltage(ohmsLawDetails.current, ohmsLawDetails.resistance) },
     { name: 'I = V/R', type: 'current', value: calculateCurrent(ohmsLawDetails.voltage, ohmsLawDetails.resistance) },
     { name: 'R = V/I', type: 'resistance', value: calculateResistance(ohmsLawDetails.voltage, ohmsLawDetails.current) },
-    { name: 'P = VI', type: 'power', value: calculatePower(ohmsLawDetails.voltage, ohmsLawDetails.current, ohmsLawDetails.resistance) }
+    { name: 'P = VI', type: 'power', value: calculatePower(ohmsLawDetails.voltage, ohmsLawDetails.current) }
   ];
 
   // Custom tooltip for voltage chart
@@ -259,23 +256,7 @@ export default function OhmsLawCalculator() {
     return null;
   };
 
-  // Custom tooltip for power chart
-  const PowerTooltip = ({ active, payload, label }: any) => {
-    if (active && payload && payload.length) {
-      return (
-        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
-          <p className="font-semibold">Voltage: {label}V</p>
-          <p className="text-sm">
-            Power: <span className="font-medium">{payload[0].value.toFixed(3)}W</span>
-          </p>
-          <p className="text-sm">
-            Current: <span className="font-medium">{payload[1].value.toFixed(3)}A</span>
-          </p>
-        </div>
-      );
-    }
-    return null;
-  };
+
 
   // Custom tooltip for comparison chart
   const ComparisonTooltip = ({ active, payload, label }: any) => {

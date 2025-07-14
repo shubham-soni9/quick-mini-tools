@@ -79,7 +79,6 @@ export default function NewtonsSecondLawCalculator() {
     
     const data = [];
     const points = 100;
-    const forceInN = mode === 'force' ? results.calculatedValue : force * FORCE_CONVERSIONS[forceUnit];
     const massInKg = mode === 'mass' ? results.calculatedValue : mass * MASS_CONVERSIONS[massUnit];
     const accelerationInMps2 = mode === 'acceleration' ? results.calculatedValue : acceleration * ACCELERATION_CONVERSIONS[accelerationUnit];
 
@@ -180,7 +179,7 @@ export default function NewtonsSecondLawCalculator() {
               </div>
                 {showAbout && (
                     <div className="text-sm text-base-content/70 p-2 space-y-2">
-                        <p>This calculator is built on Newton's Second Law of Motion, a cornerstone of classical physics. [1, 2] The law describes how the velocity of an object changes when it is subjected to a net external force. [1]</p>
+                        <p>This calculator is built on Newton&apos;s Second Law of Motion, a cornerstone of classical physics. [1, 2] The law describes how the velocity of an object changes when it is subjected to a net external force. [1]</p>
                         <ul className="list-disc list-inside">
                             <li><strong>The Law:</strong> The force acting on an object is equal to the product of its mass and acceleration. [3] This shows that force is directly proportional to both mass and acceleration. [4]</li>
                             <li><strong>Vector Quantities:</strong> Force and acceleration are vector quantities, meaning they have both magnitude and direction. The direction of the force vector is the same as the direction of the acceleration vector. [5]</li>

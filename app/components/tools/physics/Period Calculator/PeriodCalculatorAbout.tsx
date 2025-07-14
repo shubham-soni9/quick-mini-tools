@@ -96,16 +96,16 @@ const PeriodCalculatorAbout = () => {
               </div>
               <div>
                 <h4 className="font-medium mb-2 text-lg">2. Enter the Known Variables</h4>
-                <p className="text-sm text-base-content/70">
-                  - For **Frequency**, enter the frequency `f` in Hertz (Hz).
-                  <br/>- For a **Simple Pendulum**, enter the length `L` in meters and optionally adjust the gravitational acceleration `g`.
-                  <br/>- For a **Mass-Spring System**, enter the mass `m` in kilograms and the spring constant `k` in N/m.
-                </p>
+                                  <p className="text-sm text-base-content/70">
+                    - For **Frequency**, enter the frequency f in Hertz (Hz).
+                    <br/>- For a **Simple Pendulum**, enter the length L in meters and optionally adjust the gravitational acceleration g.
+                    <br/>- For a **Mass-Spring System**, enter the mass m in kilograms and the spring constant k in N/m.
+                  </p>
               </div>
                <div>
                 <h4 className="font-medium mb-2 text-lg">3. View the Result</h4>
                 <p className="text-sm text-base-content/70">
-                  The calculator will instantly compute the period `T` in seconds.
+                  The calculator will instantly compute the period T in seconds.
                 </p>
               </div>
             </div>
@@ -118,10 +118,10 @@ const PeriodCalculatorAbout = () => {
                 <ul className="space-y-1 text-sm text-base-content/80 mb-3">
                     <li>• <strong>Knowns:</strong> T = 2 s, g = 9.81 m/s².</li>
                     <li>• <strong>Goal:</strong> Find Length (L).</li>
-                    <li>• <strong>Formula:</strong> Start with `T = 2π * √(L / g)` and rearrange to solve for L.
-                        <br/>`T² = (2π)² * (L / g)` => `L = g * T² / (2π)²`.
+                    <li>• <strong>Formula:</strong> Start with T = 2π * √(L / g) and rearrange to solve for L.
+                        <br/>T² = (2π)² * (L / g) =&gt; L = g * T² / (2π)².
                     </li>
-                    <li>• <strong>Calculation:</strong> `L = 9.81 * (2)² / (4π²) ≈ 9.81 * 4 / 39.48 ≈ 0.994` meters.</li>
+                    <li>• <strong>Calculation:</strong> L = 9.81 * (2)² / (4π²) ≈ 9.81 * 4 / 39.48 ≈ 0.994 meters.</li>
                     <li>• <strong>Result:</strong> The pendulum needs to be almost exactly one meter long. This is why grandfather clocks are so tall!</li>
                 </ul>
             </div>
@@ -131,8 +131,8 @@ const PeriodCalculatorAbout = () => {
                 <p className="italic text-base-content/70 mb-3">A corner of a 1600 kg car is supported by a spring that has a spring constant of 50,000 N/m. If this corner of the car hits a bump and starts to oscillate, what is the period of the oscillation? (Assume the corner's effective mass is 1/4 of the total, so 400 kg).</p>
                 <ul className="space-y-1 text-sm text-base-content/80 mb-3">
                     <li>• <strong>Inputs:</strong> m = 400 kg, k = 50,000 N/m.</li>
-                    <li>• <strong>Formula:</strong> `T = 2π * √(m / k)`</li>
-                    <li>• <strong>Calculation:</strong> `T = 2π * √(400 / 50000) = 2π * √(0.008) ≈ 2π * 0.0894 ≈ 0.56` seconds.</li>
+                    <li>• <strong>Formula:</strong> T = 2π * √(m / k)</li>
+                    <li>• <strong>Calculation:</strong> T = 2π * √(400 / 50000) = 2π * √(0.008) ≈ 2π * 0.0894 ≈ 0.56 seconds.</li>
                     <li>• <strong>Result:</strong> The car's suspension will naturally oscillate with a period of about 0.56 seconds. Shock absorbers are added to "damp" this oscillation quickly so the car doesn't keep bouncing.</li>
                 </ul>
             </div>
@@ -154,7 +154,7 @@ const PeriodCalculatorAbout = () => {
                  <div>
                   <h4 className="font-medium mb-2">Q: How is the period of a wave related to its wavelength?</h4>
                   <p className="text-sm text-base-content/70">
-                    They are not directly related. The period (T) and frequency (f) describe the *temporal* behavior of a wave (what happens at one point over time). The wavelength (λ) describes the *spatial* behavior (a snapshot of the wave at one instant in time). They are linked through the wave speed `v` by the universal wave equation `v = fλ`. You can substitute `f = 1/T` to get `v = λ/T`, or `T = λ/v`.
+                    They are not directly related. The period (T) and frequency (f) describe the *temporal* behavior of a wave (what happens at one point over time). The wavelength (λ) describes the *spatial* behavior (a snapshot of the wave at one instant in time). They are linked through the wave speed v by the universal wave equation v = fλ. You can substitute f = 1/T to get v = λ/T, or T = λ/v.
                   </p>
                 </div>
             </div>

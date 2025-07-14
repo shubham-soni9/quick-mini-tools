@@ -12,7 +12,6 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-  Cell,
 } from 'recharts';
 
 // --- Type Definitions ---
@@ -161,7 +160,7 @@ export default function NewtonsThirdLawCalculator() {
               </div>
                 {showAbout && (
                     <div className="text-sm text-base-content/70 p-2 space-y-2">
-                        <p>This tool demonstrates Newton's Third Law of Motion, which states that for every action, there is an equal and opposite reaction. [1, 2] When two objects interact, the force exerted by the first object on the second is equal in magnitude and opposite in direction to the force exerted by the second on the first. [3]</p>
+                        <p>This tool demonstrates Newton&apos;s Third Law of Motion, which states that for every action, there is an equal and opposite reaction. [1, 2] When two objects interact, the force exerted by the first object on the second is equal in magnitude and opposite in direction to the force exerted by the second on the first. [3]</p>
                         <ul className="list-disc list-inside">
                             <li><strong>Action-Reaction Pair:</strong> The forces are always equal, but the resulting accelerations depend on the mass of each object (from F=ma). [4]</li>
                             <li><strong>Consequences:</strong> A small object will experience a much greater acceleration than a large object when the same force is applied to both. This is why a person on roller skates moves backward when pushing against a wall. [5]</li>
