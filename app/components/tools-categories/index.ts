@@ -1,4 +1,4 @@
-import { Tool } from '@/app/components/constants';
+import { Tool, getToolReadyStatus } from '@/app/components/constants';
 
 // Import all tool arrays from their respective category directories
 import { converterTools } from './converter-tools';
@@ -45,28 +45,28 @@ export const tools: Tool[] = [
 
 // Utility functions
 export const getToolById = (id: string): Tool | undefined => {
-  return tools.find(tool => tool.id === id && tool.ready !== false);
+  return tools.find(tool => tool.id === id && getToolReadyStatus(tool));
 };
 
 export const getAllToolIds = (): string[] => {
-  return tools.filter(tool => tool.ready !== false).map(tool => tool.id);
+  return tools.filter(tool => getToolReadyStatus(tool)).map(tool => tool.id);
 };
 
 export const getToolsByCategory = (category: string): Tool[] => {
-  return tools.filter(tool => tool.category === category && tool.ready !== false);
+  return tools.filter(tool => tool.category === category && getToolReadyStatus(tool));
 };
 
 export const getToolsBySubcategory = (subcategories: string[] | string): Tool[] => {
   const subcategoriesArray = Array.isArray(subcategories) ? subcategories : [subcategories];
   return tools.filter(tool => {
-    if (!tool.subcategory || tool.ready === false) return false;
+    if (!tool.subcategory || !getToolReadyStatus(tool)) return false;
     return subcategoriesArray.some(subcategory => tool.subcategory === subcategory);
   });
 };
 
 export const getToolsByCategoryAndSubcategory = (category: string, subcategory: string): Tool[] => {
   return tools.filter(tool => {
-    if (tool.category !== category || tool.ready === false) return false;
+    if (tool.category !== category || !getToolReadyStatus(tool)) return false;
     if (!tool.subcategory) return false;
     return tool.subcategory === subcategory;
   });
@@ -86,7 +86,7 @@ export const getSubcategoriesForCategory = (category: string): string[] => {
 };
 
 export const getToolCount = (): number => {
-  return tools.filter(tool => tool.ready !== false).length;
+  return tools.filter(tool => getToolReadyStatus(tool)).length;
 };
 
 export const getToolCountByCategory = (category: string): number => {
@@ -97,7 +97,7 @@ export const getToolCountsByCategory = (): Record<string, number> => {
   const counts: Record<string, number> = {};
   
   // Get unique categories from ready tools only
-  const readyTools = tools.filter(tool => tool.ready !== false);
+  const readyTools = tools.filter(tool => getToolReadyStatus(tool));
   const categories = new Set(readyTools.map(tool => tool.category));
   
   categories.forEach(category => {

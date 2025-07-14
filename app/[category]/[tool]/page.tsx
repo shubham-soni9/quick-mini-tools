@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ToolPage from '@/app/components/ToolPage';
 import { generateToolMetadata } from '@/app/components/utils/metadataUtils';
-import { categories, tools } from '@/app/components/constants';
+import { categories, tools, getToolReadyStatus } from '@/app/components/constants';
 import HorseWeightCalculator from '@/app/components/tools/biology/Horse Weight Calculator/HorseWeightCalculator';
 
 interface PageProps {
@@ -14,7 +14,7 @@ interface PageProps {
 
 // Generate static params for all ready tools
 export async function generateStaticParams() {
-  const readyTools = tools.filter(tool => tool.ready !== false);
+  const readyTools = tools.filter(tool => getToolReadyStatus(tool));
   
   return readyTools.map((tool) => ({
     category: tool.category,

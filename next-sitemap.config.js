@@ -68,8 +68,8 @@ module.exports = {
     const allTools = require('./public/tools.json');
     
     // Utility functions
-    const getToolById = (id) => allTools.find(tool => tool.id === id && tool.ready !== false);
-    const getAllToolIds = () => allTools.filter(tool => tool.ready !== false).map(tool => tool.id);
+    const getToolById = (id) => allTools.find(tool => tool.id === id && tool.ready === true);
+    const getAllToolIds = () => allTools.filter(tool => tool.ready === true).map(tool => tool.id);
     
     // Get all ready tool IDs
     const toolIds = getAllToolIds();
@@ -77,7 +77,7 @@ module.exports = {
     // Generate entries for all tool pages with their actual updatedAt dates
     for (const toolId of toolIds) {
       const tool = getToolById(toolId);
-      if (tool && tool.ready !== false) {
+      if (tool && tool.ready === true) {
         result.push({
           loc: `/${tool.category}/${toolId}`,
           lastmod: tool.updatedAt || new Date().toISOString(),
@@ -158,7 +158,7 @@ module.exports = {
         
         try {
           const allTools = require('./public/tools.json');
-          const tool = allTools.find(t => t.id === toolId && t.category === category && t.ready !== false);
+          const tool = allTools.find(t => t.id === toolId && t.category === category && t.ready === true);
           
           if (tool) {
             return {

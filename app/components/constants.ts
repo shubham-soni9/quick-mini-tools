@@ -21,8 +21,13 @@ export interface Tool {
   icon: string;
   category: string;
   subcategory?: string; // New field for subcategories
-  ready: boolean | null; // defaults to false - set to true to show on website and include in sitemap
+  ready?: boolean | null; // optional - defaults to false when not specified
   updatedAt?: Date; // When the tool was last updated
+}
+
+// Utility function to get the ready status with default fallback
+export const getToolReadyStatus = (tool: Tool): boolean => {
+  return tool.ready ?? false;
 }
 
 export const categories: Category[] = [
