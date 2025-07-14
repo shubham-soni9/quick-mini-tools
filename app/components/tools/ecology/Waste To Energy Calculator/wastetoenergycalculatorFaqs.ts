@@ -124,123 +124,67 @@ export const wastetoenergycalculatorFAQs = [
     answer: "Megajoules per kilogram (MJ/kg) is a standard unit for expressing the energy density or calorific value of a fuel, indicating how much energy is contained per unit mass."
   },
   {
-    question: "Why is input validation important in this calculator?",
-    answer: "Input validation ensures that users enter appropriate values (e.g., positive numbers, efficiency between 0-100%), preventing errors in calculations and providing helpful feedback."
+    question: "What is the typical energy content of different waste types?",
+    answer: "Plastics typically have 20-40 MJ/kg, paper 12-18 MJ/kg, food waste 4-8 MJ/kg, and mixed municipal waste 8-12 MJ/kg, depending on composition and moisture."
   },
   {
-    question: "How does the 'clearAll' function enhance usability?",
-    answer: "The 'clearAll' function allows users to quickly reset all input fields and calculated results, facilitating new calculations and improving the overall user experience."
+    question: "How does seasonal variation affect waste energy content?",
+    answer: "Seasonal changes in waste composition (e.g., more garden waste in summer, more packaging in winter) can significantly impact the average energy content of waste streams."
   },
   {
-    question: "What is the benefit of using 'useState' and 'useMemo' hooks in React?",
-    answer: "'useState' manages the component's state (inputs, results), allowing for dynamic updates. 'useMemo' optimizes performance by memoizing (caching) chart data, preventing unnecessary re-calculations on re-renders."
+    question: "What is the role of pre-treatment in WtE processes?",
+    answer: "Pre-treatment includes sorting, shredding, and sometimes drying of waste to improve combustion efficiency and reduce emissions in thermal WtE processes."
   },
   {
-    question: "How does the 'showAbout' state variable control the 'About' section?",
-    answer: "The 'showAbout' state variable is a boolean that toggles the visibility of the 'About this tool' section, allowing users to expand or collapse it as needed, improving UI cleanliness."
+    question: "How does WtE compare to landfill gas recovery?",
+    answer: "WtE provides immediate energy recovery with higher efficiency, while landfill gas recovery is a slower process with lower energy recovery but can be applied to existing landfills."
   },
   {
-    question: "What is the purpose of the 'tabs tabs-boxed' component for charts?",
-    answer: "This DaisyUI component creates a tabbed interface, allowing users to switch between different chart views (e.g., 'Total Energy Output' and 'Energy Breakdown') without cluttering the display."
+    question: "What are the main environmental concerns with WtE?",
+    answer: "Concerns include air emissions (dioxins, heavy metals), ash disposal, and the potential to compete with recycling efforts, though modern plants have strict emission controls."
   },
   {
-    question: "Why is 'toFixed(2)' used for displaying results?",
-    answer: "'toFixed(2)' formats numerical results to two decimal places, ensuring consistency and readability, especially for energy values."
+    question: "What is the role of flue gas treatment in WtE plants?",
+    answer: "Flue gas treatment removes pollutants like acid gases, heavy metals, and particulates before release, ensuring compliance with environmental regulations."
   },
   {
-    question: "What is the role of the 'placeholder' attribute in input fields?",
-    answer: "The 'placeholder' attribute provides a hint to the user about what kind of information is expected in an input field (e.g., 'e.g., 1000'), improving usability."
+    question: "How does WtE contribute to circular economy principles?",
+    answer: "WtE recovers energy from waste that cannot be recycled, supporting the circular economy by extracting maximum value from materials at the end of their useful life."
   },
   {
-    question: "How does the 'label-text-alt' class enhance input descriptions?",
-    answer: "This class (likely from DaisyUI) styles alternative or secondary label text, providing additional context or units for input fields in a visually distinct manner."
+    question: "What is the difference between mass burn and refuse-derived fuel (RDF)?",
+    answer: "Mass burn processes waste as-received, while RDF involves pre-processing waste to create a more homogeneous fuel with higher energy content and better combustion characteristics."
   },
   {
-    question: "What is the significance of the 'btn btn-primary' class for the calculate button?",
-    answer: "'btn btn-primary' styles the button as a primary action button using DaisyUI's theming, making it visually prominent and indicating its main function."
+    question: "How does WtE support renewable energy targets?",
+    answer: "WtE is often classified as renewable energy because it uses waste as fuel, helping countries meet renewable energy targets and reduce fossil fuel dependence."
   },
   {
-    question: "How does the 'error' state variable provide user feedback?",
-    answer: "The 'error' state variable stores and displays error messages (e.g., 'text-error' class) when input validation fails, guiding them to correct their entries."
+    question: "What is the role of district heating in WtE systems?",
+    answer: "District heating systems distribute heat from WtE plants to nearby buildings, maximizing energy efficiency and providing a reliable heat source for communities."
   },
   {
-    question: "What is the purpose of the 'space-y-4' class in the main container?",
-    answer: "This Tailwind CSS utility class adds vertical spacing between child elements, creating a clean and organized layout with appropriate visual separation."
+    question: "How does WtE impact landfill requirements?",
+    answer: "WtE significantly reduces the volume of waste requiring landfill disposal, extending landfill lifespans and reducing the need for new landfill sites."
   },
   {
-    question: "How does the 'card-title' class contribute to the UI?",
-    answer: "The 'card-title' class (likely DaisyUI) styles headings within card components, ensuring consistent typography and visual hierarchy for section titles."
+    question: "What is the significance of the waste-to-energy ratio?",
+    answer: "The waste-to-energy ratio measures how much energy is recovered per unit of waste processed, indicating the efficiency and effectiveness of the WtE process."
   },
   {
-    question: "What is the benefit of using 'h-fit w-full lg:w-2/5' for the input section?",
-    answer: "These Tailwind CSS classes ensure the input section takes up full width on small screens ('w-full') but only 40% width on large screens ('lg:w-2/5'), and its height adjusts to content ('h-fit'), optimizing layout for different devices."
+    question: "How does WtE contribute to energy security?",
+    answer: "WtE provides a domestic, reliable source of energy that reduces dependence on imported fuels and contributes to energy diversification strategies."
   },
   {
-    question: "Why is 'strokeLinecap' and 'strokeLinejoin' used in SVG icons?",
-    answer: "These SVG attributes control the appearance of line endings and corners, ensuring that icons (like the 'Clear All' cross) are rendered cleanly and consistently."
+    question: "What is the role of public acceptance in WtE development?",
+    answer: "Public acceptance is crucial for WtE project success, requiring transparent communication about benefits, environmental controls, and community engagement."
   },
   {
-    question: "What is the role of 'CartesianGrid' in the charts?",
-    answer: "'CartesianGrid' draws a grid within the chart area, providing visual guides that help users read and compare data points more easily."
+    question: "How does WtE compare to other renewable energy sources?",
+    answer: "WtE provides baseload power unlike intermittent renewables, but has higher emissions than wind or solar. It's complementary to other renewables in a diversified energy mix."
   },
   {
-    question: "How does 'XAxis' and 'YAxis' function in the charts?",
-    answer: "'XAxis' and 'YAxis' define the horizontal and vertical axes of the charts, respectively, displaying labels and scales for the data being plotted."
-  },
-  {
-    question: "What is the purpose of the 'Label' component on the Y-axis?",
-    answer: "The 'Label' component provides a descriptive title for the Y-axis, clarifying what the numerical values on that axis represent (e.g., 'Energy (MJ/day)')."
-  },
-  {
-    question: "How does 'domain={[0, (dataMax: number) => dataMax * 1.2]}' affect the X-axis scale for the breakdown chart?",
-    answer: "This domain setting ensures the X-axis starts at zero and extends slightly beyond the maximum data value (120% of dataMax), providing appropriate scaling for the energy breakdown values."
-  },
-  {
-    question: "What is the significance of 'barSize={40}' for the bar charts?",
-    answer: "'barSize={40}' sets a fixed width for the bars in the bar chart, controlling their visual appearance and ensuring they are appropriately sized within the chart area."
-  },
-  {
-    question: "How does 'layout=\"vertical\"' change the bar chart orientation?",
-    answer: "'layout=\"vertical\"' configures the bar chart to display bars horizontally, with categories on the Y-axis and values on the X-axis, which can be useful for certain data representations."
-  },
-  {
-    question: "What is the purpose of the 'text-base-content/70' class for text?",
-    answer: "This Tailwind CSS class sets the text color to a slightly muted version of the base content color, often used for secondary text or descriptions to create visual hierarchy."
-  },
-  {
-    question: "How does the 'font-mono text-xs bg-base-200 p-2 rounded-md' class style the formula display?",
-    answer: "These Tailwind CSS classes style the formula as monospace, extra-small text, with a light background, padding, and rounded corners, making it stand out as code or a specific formula."
-  },
-  {
-    question: "What is the benefit of using 'flex justify-between items-center' for result rows?",
-    answer: "These Tailwind CSS classes arrange elements in a row, distributing space between them ('justify-between') and vertically aligning them ('items-center'), creating a clean and balanced display for results."
-  },
-  {
-    question: "How does the 'text-primary' and 'text-accent' classes color the results?",
-    answer: "These DaisyUI classes apply the primary and accent colors from the theme to the text, visually highlighting key results and maintaining a consistent design language."
-  },
-  {
-    question: "What is the purpose of the 'shadow-xs' class on result cards?",
-    answer: "The 'shadow-xs' class (likely Tailwind CSS) adds a small, subtle shadow to the cards, giving them a slight lift and visual separation from the background."
-  },
-  {
-    question: "How does the 'btn-ghost btn-sm justify-start px-2' class style the 'About' toggle button?",
-    answer: "These DaisyUI and Tailwind CSS classes style the button as a subtle, ghost-like button, small in size, aligned to the start, with horizontal padding, suitable for toggling content visibility."
-  },
-  {
-    question: "What is the role of the 'transition-transform' class on the SVG icon?",
-    answer: "This Tailwind CSS class applies a smooth transition effect to the SVG icon's transform property, making the rotation animation (when toggling the 'About' section) visually appealing."
-  },
-  {
-    question: "What is the significance of the 'form-control' class for input fields?",
-    answer: "This DaisyUI class groups related form elements (label, input, helper text) and applies consistent styling, ensuring proper spacing and alignment for form inputs."
-  },
-  {
-    question: "How does the 'input input-bordered w-full' class style the input fields?",
-    answer: "These DaisyUI and Tailwind CSS classes style the input fields with a border, making them visually distinct, and ensure they take up the full width of their container."
-  },
-  {
-    question: "What is the purpose of the 'label' and 'label-text' classes for input descriptions?",
-    answer: "The 'label' class provides accessibility for form controls, and 'label-text' styles the text associated with the input, ensuring clear descriptions for each field."
+    question: "What is the future outlook for WtE technology?",
+    answer: "Future developments focus on improving efficiency, reducing emissions, integrating with carbon capture, and developing advanced thermal and biological conversion technologies."
   }
 ];

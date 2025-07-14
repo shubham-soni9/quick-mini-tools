@@ -1,222 +1,210 @@
 export const soilstructurecalculatorFAQs = [
   {
     question: "What is soil structure?",
-    answer: "Soil structure refers to the arrangement of soil particles (sand, silt, clay, and organic matter) into aggregates or peds. It's the physical organization of the soil."
+    answer: "Soil structure refers to the arrangement of soil particles into aggregates or clumps, and the pore spaces between them. It's a key indicator of soil health and quality."
   },
   {
-    question: "Why is good soil structure important?",
-    answer: "Good soil structure is crucial for optimal water infiltration, aeration, root growth, nutrient cycling, and overall soil health and productivity."
+    question: "Why is soil structure important?",
+    answer: "Soil structure affects water infiltration, root growth, air movement, nutrient availability, and overall soil fertility. Good structure is essential for healthy plant growth."
   },
   {
-    question: "What is 'aggregate stability'?",
-    answer: "Aggregate stability is the ability of soil aggregates to resist breakdown when subjected to disruptive forces like water (e.g., rainfall, irrigation) or tillage."
+    question: "What are soil aggregates?",
+    answer: "Soil aggregates are clumps of soil particles held together by organic matter, clay, and microbial activity. They create pore spaces that allow air and water movement."
   },
   {
-    question: "What are the main types of soil structure?",
-    answer: "Common types include granular (crumb), blocky, prismatic, columnar, and platy. Granular and crumb structures are generally considered ideal for plant growth."
+    question: "What is aggregate stability?",
+    answer: "Aggregate stability is the ability of soil aggregates to resist breakdown when exposed to water, mechanical stress, or other disruptive forces."
   },
   {
-    question: "How does soil organic matter (SOM) influence soil structure?",
-    answer: "SOM acts as a primary binding agent, cementing soil particles into stable aggregates. Higher SOM generally leads to better soil structure and aggregate stability."
+    question: "How is aggregate stability measured?",
+    answer: "Aggregate stability is typically measured using wet sieving techniques, where soil samples are subjected to water and mechanical stress to see how well aggregates hold together."
   },
   {
-    question: "How does clay content affect soil structure?",
-    answer: "Clay particles, with their large surface area and charges, play a significant role in aggregate formation. Certain clay types can also influence aggregate stability through swelling and shrinking."
+    question: "What is the mean weight diameter (MWD)?",
+    answer: "Mean weight diameter is a measure of aggregate size distribution, calculated as the weighted average diameter of all aggregates in a soil sample."
   },
   {
-    question: "What is the role of biological activity in soil structure?",
-    answer: "Microorganisms (bacteria, fungi) produce sticky substances that bind particles, and plant roots physically bind soil and release exudates that promote aggregation."
+    question: "What is the geometric mean diameter (GMD)?",
+    answer: "Geometric mean diameter is another measure of aggregate size that gives more weight to smaller aggregates and is less sensitive to extreme values than MWD."
   },
   {
-    question: "How does tillage affect soil structure?",
-    answer: "Intensive tillage disrupts existing aggregates, exposes organic matter to rapid decomposition, and can lead to compaction, all of which degrade soil structure."
+    question: "What factors influence soil structure?",
+    answer: "Factors include organic matter content, clay content, microbial activity, root systems, tillage practices, and environmental conditions like wetting and drying cycles."
   },
   {
-    question: "What are the benefits of stable aggregates?",
-    answer: "Stable aggregates improve water infiltration, reduce runoff and erosion, enhance aeration, and provide a stable environment for root growth and microbial activity."
+    question: "How does organic matter affect soil structure?",
+    answer: "Organic matter acts as a binding agent, helping to form and stabilize soil aggregates. It also provides food for soil organisms that contribute to structure formation."
   },
   {
-    question: "What is 'surface crusting' and how does it relate to soil structure?",
-    answer: "Surface crusting occurs when unstable aggregates break down, and fine particles fill surface pores, forming a hard crust that reduces water infiltration and hinders seedling emergence."
+    question: "What is the role of clay in soil structure?",
+    answer: "Clay particles have high surface area and can bind together to form aggregates. However, too much clay can lead to dense, poorly structured soil."
   },
   {
-    question: "What inputs does this calculator use?",
-    answer: "This calculator uses the percentage of stable aggregates, organic matter percentage, and clay content percentage."
+    question: "How do soil organisms affect structure?",
+    answer: "Earthworms, fungi, bacteria, and other soil organisms create channels, produce binding agents, and help break down organic matter, all contributing to good soil structure."
   },
   {
-    question: "What is the 'Aggregate Stability Index'?",
-    answer: "The Aggregate Stability Index is a conceptual score calculated by this tool to reflect the overall quality of the soil structure based on the input parameters."
+    question: "What is the impact of tillage on soil structure?",
+    answer: "Excessive tillage can break down soil aggregates and destroy soil structure, leading to compaction and reduced porosity."
   },
   {
-    question: "What does the 'Soil Structure Quality' output mean?",
-    answer: "The 'Soil Structure Quality' output provides a qualitative rating (Poor, Fair, Good, Excellent) based on the calculated Aggregate Stability Index, offering an easy-to-understand assessment."
+    question: "How does soil structure affect water infiltration?",
+    answer: "Well-structured soil has stable aggregates that create pore spaces, allowing water to infiltrate quickly and reducing surface runoff."
   },
   {
-    question: "Is this calculator suitable for precise scientific analysis?",
-    answer: "No, this calculator provides a simplified conceptual model for educational and preliminary assessment purposes, not for precise scientific or engineering applications."
+    question: "What is the relationship between structure and aeration?",
+    answer: "Good soil structure creates air-filled pores that allow oxygen to reach plant roots and soil organisms, essential for healthy soil function."
   },
   {
-    question: "How can I measure 'Stable Aggregates (%)'?",
-    answer: "The percentage of stable aggregates is typically determined through laboratory analysis using methods like wet sieving."
+    question: "How does soil structure affect root growth?",
+    answer: "Well-structured soil provides channels and pore spaces that allow roots to penetrate easily and access water and nutrients throughout the soil profile."
   },
   {
-    question: "What is the role of wetting and drying cycles in soil structure?",
-    answer: "Repeated cycles of wetting and drying can promote aggregate formation by causing clay particles to shrink and swell, drawing soil particles closer together."
+    question: "What is the impact of structure on nutrient availability?",
+    answer: "Good structure improves nutrient cycling by providing habitat for soil organisms and creating conditions for optimal chemical and biological processes."
   },
   {
-    question: "How do freezing and thawing cycles affect soil structure?",
-    answer: "In cold climates, freezing water can break apart large soil clods, and subsequent thawing can lead to the formation of smaller, more stable aggregates."
+    question: "What are the different types of soil structure?",
+    answer: "Common structure types include granular, blocky, prismatic, columnar, platy, and single grain, each with different characteristics and implications for soil function."
   },
   {
-    question: "What are the benefits of good soil structure for water management?",
-    answer: "It increases water infiltration, enhances water holding capacity, and improves drainage, reducing runoff and erosion."
+    question: "What is granular structure?",
+    answer: "Granular structure consists of small, rounded aggregates that are loosely arranged. It's ideal for plant growth as it provides good aeration and water movement."
   },
   {
-    question: "How does good soil structure benefit root growth?",
-    answer: "Roots can easily penetrate well-structured soil due to sufficient pore space, allowing them to access water and nutrients from a larger soil volume."
+    question: "What is blocky structure?",
+    answer: "Blocky structure consists of angular or sub-angular blocks that fit together like pieces of a puzzle. It's common in clay soils and can be good for plant growth."
   },
   {
-    question: "What are some strategies to improve soil structure?",
-    answer: "Strategies include increasing soil organic matter, minimizing soil disturbance (no-till), maximizing living roots, promoting biodiversity, and managing traffic."
+    question: "What is prismatic structure?",
+    answer: "Prismatic structure consists of vertical columns or prisms. It's common in subsoils and can indicate good drainage but may limit root penetration."
   },
   {
-    question: "How does no-till farming improve soil structure?",
-    answer: "No-till farming minimizes soil disturbance, which preserves existing aggregates and allows for the formation of new, stable aggregates over time."
+    question: "What is platy structure?",
+    answer: "Platy structure consists of thin, horizontal plates or layers. It can restrict water movement and root growth, often indicating compaction."
   },
   {
-    question: "What is the role of cover crops in improving soil structure?",
-    answer: "Cover crops provide continuous root activity and organic matter input, which are crucial for enhancing soil aggregation and stability."
+    question: "What is single grain structure?",
+    answer: "Single grain structure occurs when soil particles don't form aggregates, common in sandy soils. It provides good aeration but poor water and nutrient retention."
   },
   {
-    question: "How does soil structure affect soil aeration?",
-    answer: "Good soil structure creates sufficient pore space, ensuring adequate oxygen supply for plant roots and aerobic soil microorganisms."
+    question: "How does soil structure affect erosion?",
+    answer: "Well-structured soil with stable aggregates is more resistant to erosion by water and wind, as the aggregates are less likely to be dislodged and carried away."
   },
   {
-    question: "What is the relationship between soil structure and soil erosion?",
-    answer: "Soils with good, stable structure are less susceptible to detachment by raindrops and surface runoff, significantly reducing both wind and water erosion."
+    question: "What is the impact of structure on soil temperature?",
+    answer: "Soil structure affects thermal properties and can influence soil temperature, which in turn affects seed germination, root growth, and microbial activity."
   },
   {
-    question: "What is the significance of the 'Conceptual' label for the Aggregate Stability Index?",
-    answer: "It emphasizes that the index is a simplified, illustrative score and not a universally standardized or precisely calibrated scientific measure."
+    question: "How does soil structure affect water holding capacity?",
+    answer: "Good structure creates a balance of large and small pores, allowing both good drainage and adequate water retention for plant use."
   },
   {
-    question: "Why is it important to consult a professional for detailed soil structure assessment?",
-    answer: "Professionals can conduct comprehensive laboratory analyses, perform field assessments, and provide tailored recommendations based on specific soil type, climate, and land use goals."
+    question: "What is the relationship between structure and soil pH?",
+    answer: "While structure doesn't directly affect pH, it influences pH indirectly by affecting water movement, root activity, and microbial processes that can alter pH."
   },
   {
-    question: "How does the 'Clear All' button work?",
-    answer: "The 'Clear All' button resets all input fields to their default values and clears the calculated results, allowing users to start a new calculation easily."
+    question: "How does soil structure affect carbon sequestration?",
+    answer: "Well-structured soil provides better conditions for organic matter accumulation and protection, enhancing carbon sequestration potential."
   },
   {
-    question: "What is the purpose of the 'About this tool' section?",
-    answer: "The 'About this tool' section provides detailed information about the calculator's purpose, underlying principles, input parameters, calculation logic, applications, and important limitations."
+    question: "What is the impact of structure on soil biodiversity?",
+    answer: "Good soil structure provides diverse habitats for soil organisms, supporting higher biodiversity and the ecosystem services they provide."
   },
   {
-    question: "How does the 'showAbout' state variable function?",
-    answer: "The 'showAbout' state variable controls the visibility of the 'About this tool' section, allowing users to toggle it open or closed for a cleaner interface."
+    question: "How does soil structure affect the success of no-till farming?",
+    answer: "No-till farming relies on good soil structure for water infiltration and root growth, as tillage is not used to create favorable conditions."
   },
   {
-    question: "What is the role of 'useState' and 'useMemo' in this React component?",
-    answer: "'useState' manages the component's dynamic data (inputs, results, UI states), while 'useMemo' optimizes performance by memoizing (caching) chart data, preventing unnecessary re-calculations."
+    question: "What is the role of structure in precision agriculture?",
+    answer: "Soil structure variability across fields affects crop response and should be considered in precision agriculture management decisions."
   },
   {
-    question: "How do the charts visualize the results?",
-    answer: "The charts use bar graphs to visually represent the 'Aggregate Stability Index', making the calculated results easy to interpret."
+    question: "How does soil structure affect irrigation efficiency?",
+    answer: "Good structure improves irrigation efficiency by allowing uniform water distribution and reducing runoff and deep percolation losses."
   },
   {
-    question: "Why is 'toFixed(2)' used for displaying numerical results?",
-    answer: "'toFixed(2)' formats numerical results to two decimal places, ensuring consistency and readability, which is important for presenting index values."
+    question: "What is the impact of structure on pesticide movement?",
+    answer: "Soil structure affects how pesticides move through the soil, influencing their effectiveness and potential for environmental contamination."
   },
   {
-    question: "What is the purpose of the 'placeholder' attribute in input fields?",
-    answer: "The 'placeholder' attribute provides example values (e.g., 'e.g., 60') to guide the user on the expected format and magnitude of input, improving usability."
+    question: "How does soil structure affect soil salinity?",
+    answer: "Good structure can help manage soil salinity by improving drainage and leaching of salts, while poor structure may exacerbate salinity problems."
   },
   {
-    question: "How does the 'label-text-alt' class enhance input descriptions?",
-    answer: "This class (likely from DaisyUI) styles alternative or secondary label text, providing additional context or units for input fields in a visually distinct manner."
+    question: "What is the relationship between structure and soil fertility?",
+    answer: "Soil structure is fundamental to soil fertility as it affects all the physical, chemical, and biological processes that determine nutrient availability."
   },
   {
-    question: "What is the significance of the 'btn btn-primary' class for the calculate button?",
-    answer: "'btn btn-primary' styles the button as a prominent primary action button using DaisyUI's theming, making it visually clear to the user."
+    question: "How does soil structure affect the success of organic farming?",
+    answer: "Organic farming relies heavily on good soil structure for nutrient cycling, water management, and overall soil health without synthetic inputs."
   },
   {
-    question: "How does the 'error' state variable provide user feedback?",
-    answer: "The 'error' state variable stores and displays error messages (e.g., 'text-error' class) when input validation fails, guiding the user to correct their entries."
+    question: "What is the impact of structure on soil ecosystem services?",
+    answer: "Soil structure is crucial for the provision of ecosystem services including water regulation, nutrient cycling, carbon storage, and habitat provision."
   },
   {
-    question: "What is the purpose of the 'space-y-4' class in the main container?",
-    answer: "This Tailwind CSS utility class adds vertical spacing between major sections of the tool, creating a clean and organized layout with appropriate visual separation."
+    question: "How does soil structure affect the success of sustainable agriculture?",
+    answer: "Maintaining good soil structure is essential for sustainable agriculture as it affects long-term soil productivity and environmental quality."
   },
   {
-    question: "How does the 'card-title' class contribute to the UI?",
-    answer: "The 'card-title' class (likely DaisyUI) styles headings within card components, ensuring consistent typography and visual hierarchy for section titles."
+    question: "What is the role of structure in climate change adaptation?",
+    answer: "Good soil structure helps agricultural systems adapt to climate change by improving water management, reducing erosion, and enhancing resilience."
   },
   {
-    question: "What is the benefit of using 'h-fit w-full lg:w-2/5' for the input section?",
-    answer: "These Tailwind CSS classes ensure the input section takes up full width on small screens ('w-full') but only 40% width on large screens ('lg:w-2/5'), and its height adjusts to content ('h-fit'), optimizing layout for different devices."
+    question: "How does soil structure affect soil microbial communities?",
+    answer: "Soil structure provides the physical framework that determines microbial habitat and activity, influencing community composition and function."
   },
   {
-    question: "Why is 'strokeLinecap' and 'strokeLinejoin' used in SVG icons?",
-    answer: "These SVG attributes control the appearance of line endings and corners, ensuring that icons (like the 'Clear All' cross) are rendered cleanly and consistently."
+    question: "What is the impact of structure on soil fauna?",
+    answer: "Soil structure affects habitat quality for soil fauna like earthworms, nematodes, and arthropods, influencing their abundance and activity."
   },
   {
-    question: "What is the role of 'CartesianGrid' in the charts?",
-    answer: "'CartesianGrid' draws a grid within the chart area, providing visual guides that help users read and compare data points more easily."
+    question: "How does soil structure affect soil-plant interactions?",
+    answer: "Soil structure mediates soil-plant interactions by affecting root growth, water and nutrient availability, and the soil environment around roots."
   },
   {
-    question: "How does 'XAxis' and 'YAxis' function in the charts?",
-    answer: "'XAxis' and 'YAxis' define the horizontal and vertical axes of the charts, respectively, displaying labels and scales for the data being plotted."
+    question: "What is the relationship between structure and soil resilience?",
+    answer: "Well-structured soil is more resilient to environmental stresses and disturbances, recovering more quickly from adverse conditions."
   },
   {
-    question: "What is the purpose of the 'Label' component on the Y-axis?",
-    answer: "The 'Label' component provides a descriptive title for the Y-axis, clarifying what the numerical values on that axis represent (e.g., 'Index Value')."
+    question: "How does soil structure affect the success of restoration projects?",
+    answer: "Soil structure is a key consideration in restoration projects as it affects the establishment and growth of vegetation and ecosystem recovery."
   },
   {
-    question: "How does 'domain={[0, (dataMax: number) => Math.max(dataMax * 1.2, 100)]}' affect the Y-axis scale for the chart?",
-    answer: "This domain setting ensures the Y-axis starts at zero and extends slightly beyond the maximum data value, with a minimum upper bound of 100, providing appropriate scaling for the index."
+    question: "What is the impact of structure on urban soils?",
+    answer: "Urban soils often have poor structure due to compaction and disturbance, requiring special management to support vegetation and ecosystem function."
   },
   {
-    question: "What is the significance of 'barSize={40}' for the bar charts?",
-    answer: "'barSize={40}' sets a fixed width for the bars in the bar chart, controlling their visual appearance and ensuring they are appropriately sized within the chart area."
+    question: "How does soil structure affect forest soils?",
+    answer: "Forest soils develop unique structure characteristics that support tree growth and forest ecosystem function, which can be disrupted by management activities."
   },
   {
-    question: "What is the purpose of the 'text-base-content/70' class for text?",
-    answer: "This Tailwind CSS class sets the text color to a slightly muted version of the base content color, often used for secondary text or descriptions to create visual hierarchy."
+    question: "What is the role of structure in wetland soils?",
+    answer: "Wetland soil structure is adapted to saturated conditions and supports unique vegetation and ecosystem processes that differ from upland soils."
   },
   {
-    question: "How does the 'font-mono text-xs bg-base-200 p-2 rounded-md' class style the formula display?",
-    answer: "These Tailwind CSS classes style the formula as monospace, extra-small text, with a light background, padding, and rounded corners, making it stand out as code or a specific formula."
+    question: "How does soil structure affect soil carbon storage?",
+    answer: "Soil structure affects carbon storage by influencing organic matter decomposition, protection, and accumulation in different soil fractions."
   },
   {
-    question: "What is the benefit of using 'flex justify-between items-center' for result rows?",
-    answer: "These Tailwind CSS classes arrange elements in a row, distributing space between them ('justify-between') and vertically aligning them ('items-center'), creating a clean and balanced display for results."
+    question: "What is the relationship between structure and soil erosion?",
+    answer: "Soil structure is a key factor in erosion resistance, with well-structured soils being more resistant to both water and wind erosion."
   },
   {
-    question: "How does the 'text-primary' and 'text-accent' classes color the results?",
-    answer: "These DaisyUI classes apply the primary and accent colors from the theme to the text, visually highlighting key results and maintaining a consistent design language."
+    question: "How does soil structure affect soil quality indicators?",
+    answer: "Soil structure is a fundamental soil quality indicator that affects and is affected by other indicators including organic matter, bulk density, and biological activity."
   },
   {
-    question: "What is the purpose of the 'shadow-xs' class on result cards?",
-    answer: "The 'shadow-xs' class (likely Tailwind CSS) adds a small, subtle shadow to the cards, giving them a slight lift and visual separation from the background."
+    question: "What is the impact of structure on soil health?",
+    answer: "Soil structure is a key component of soil health, affecting the physical, chemical, and biological processes that determine overall soil function."
   },
   {
-    question: "How does the 'btn-ghost btn-sm justify-start px-2' class style the 'About' toggle button?",
-    answer: "These DaisyUI and Tailwind CSS classes style the button as a subtle, ghost-like button, small in size, aligned to the start, with horizontal padding, suitable for toggling content visibility."
+    question: "How does soil structure affect the success of conservation agriculture?",
+    answer: "Conservation agriculture practices rely on good soil structure for water management, nutrient cycling, and crop performance without intensive tillage."
   },
   {
-    question: "What is the role of the 'transition-transform' class on the SVG icon?",
-    answer: "This Tailwind CSS class applies a smooth transition effect to the SVG icon's transform property, making the rotation animation (when toggling the 'About' section) visually appealing."
-  },
-  {
-    question: "What is the significance of the 'form-control' class for input fields?",
-    answer: "This DaisyUI class groups related form elements (label, input, helper text) and applies consistent styling, ensuring proper spacing and alignment for form inputs."
-  },
-  {
-    question: "How does the 'input input-bordered w-full' class style the input fields?",
-    answer: "These DaisyUI and Tailwind CSS classes style the input fields with a border, making them visually distinct, and ensure they take up the full width of their container."
-  },
-  {
-    question: "What is the purpose of the 'label' and 'label-text' classes for input descriptions?",
-    answer: "The 'label' class provides accessibility for form controls, and 'label-text' styles the text associated with the input, ensuring clear descriptions for each field."
+    question: "What is the role of structure in soil management?",
+    answer: "Understanding and managing soil structure is fundamental to effective soil management for agricultural, environmental, and engineering applications."
   }
 ];

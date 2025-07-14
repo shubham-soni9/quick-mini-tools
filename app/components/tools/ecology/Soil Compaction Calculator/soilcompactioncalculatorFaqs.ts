@@ -1,290 +1,202 @@
 export const soilcompactioncalculatorFAQs = [
   {
-    question: "What is a Soil Compaction Calculator?",
-    answer: "A Soil Compaction Calculator is a tool that helps assess the degree of soil compaction by calculating key indicators like total porosity and a compaction index based on soil density measurements."
-  },
-  {
     question: "What is soil compaction?",
-    answer: "Soil compaction occurs when soil particles are pressed together, reducing the pore space between them, leading to increased bulk density and decreased total porosity."
+    answer: "Soil compaction is the process by which soil particles are pressed together, reducing pore space and increasing soil density. This can occur naturally or through human activities like heavy machinery, livestock, or foot traffic."
   },
   {
-    question: "Why is soil compaction a problem?",
-    answer: "Soil compaction negatively impacts soil health by hindering water infiltration, reducing air circulation, impeding root growth, and decreasing nutrient availability, ultimately affecting plant growth and yield."
+    question: "Why is soil compaction important to measure?",
+    answer: "Soil compaction affects root growth, water infiltration, nutrient availability, and overall soil health. Measuring it helps assess soil quality and determine if remediation is needed."
   },
   {
-    question: "What is 'Bulk Density'?",
-    answer: "Bulk Density (ρb) is the mass of dry soil per unit volume, including both solid particles and pore spaces. It is typically expressed in grams per cubic centimeter (g/cm³)."
+    question: "What is bulk density?",
+    answer: "Bulk density is the mass of dry soil per unit volume, typically expressed in grams per cubic centimeter (g/cm³) or megagrams per cubic meter (Mg/m³). It's a key indicator of soil compaction."
   },
   {
-    question: "What is 'Particle Density'?",
-    answer: "Particle Density (ρp) is the mass of the solid soil particles per unit volume, excluding the pore space. For most mineral soils, it averages around 2.65 g/cm³."
+    question: "What is particle density?",
+    answer: "Particle density is the mass of soil solids per unit volume of soil solids, typically around 2.65 g/cm³ for most mineral soils. It represents the density of the soil particles themselves."
   },
   {
-    question: "How is 'Total Porosity' calculated?",
-    answer: "Total Porosity (%) is calculated as (1 - (Current Bulk Density / Particle Density)) * 100. It represents the percentage of soil volume occupied by pore spaces."
+    question: "What is porosity?",
+    answer: "Porosity is the percentage of soil volume occupied by pore spaces. It's calculated as: Porosity (%) = (1 - Bulk Density / Particle Density) × 100."
   },
   {
-    question: "What is 'Optimal Bulk Density'?",
-    answer: "Optimal Bulk Density is the bulk density considered ideal for healthy plant growth for a specific soil type. This value varies significantly with soil texture."
-  },
-  {
-    question: "How is the 'Compaction Index' calculated?",
-    answer: "The Compaction Index (%) is calculated as (Current Bulk Density / Optimal Bulk Density) * 100. It indicates how compacted the soil is relative to its optimal state."
-  },
-  {
-    question: "What does a Compaction Index above 100% mean?",
-    answer: "A Compaction Index above 100% indicates that the soil is compacted, with values significantly above 100% suggesting severe compaction."
+    question: "How does soil compaction affect plant growth?",
+    answer: "Compacted soil restricts root penetration, reduces water and air movement, and limits nutrient availability, all of which can significantly reduce plant growth and yield."
   },
   {
     question: "What are the main causes of soil compaction?",
-    answer: "Main causes include heavy machinery traffic, livestock trampling, excessive foot traffic, and working with soil when it is too wet."
+    answer: "Main causes include heavy machinery traffic, livestock trampling, construction activities, repeated foot traffic, and natural processes like rainfall on bare soil."
   },
   {
-    question: "How does compaction affect water infiltration?",
-    answer: "Compacted soil has fewer large pores, which significantly reduces the rate at which water can infiltrate, leading to increased surface runoff and potential erosion."
+    question: "What is the difference between surface and subsurface compaction?",
+    answer: "Surface compaction affects the top few inches of soil, while subsurface compaction occurs deeper in the soil profile and can be more difficult to remediate."
   },
   {
-    question: "How does compaction affect root growth?",
-    answer: "Compacted layers (hardpans) physically restrict root penetration, limiting a plant's access to water and nutrients in deeper soil profiles."
+    question: "How does soil moisture affect compaction?",
+    answer: "Soil is most susceptible to compaction when it's at or near field capacity (moist but not saturated). Very wet or very dry soils are less prone to compaction."
   },
   {
-    question: "What are the impacts of compaction on soil aeration?",
-    answer: "Compaction reduces air-filled pore space, leading to anaerobic conditions that harm beneficial soil microbes and impede root respiration."
+    question: "What is the Proctor test?",
+    answer: "The Proctor test is a laboratory method used to determine the maximum dry density and optimum moisture content of soil for compaction in construction projects."
   },
   {
-    question: "How does compaction affect nutrient availability?",
-    answer: "Compaction can lead to impaired nutrient uptake by plants and altered microbial activity, resulting in nutrient deficiencies."
+    question: "What is the California Bearing Ratio (CBR)?",
+    answer: "CBR is a measure of soil strength and bearing capacity, commonly used in road construction to assess the suitability of subgrade materials."
   },
   {
-    question: "What are the environmental consequences of soil compaction?",
-    answer: "Environmental consequences include increased soil erosion, water quality decline due to runoff of pollutants, and altered greenhouse gas emissions."
+    question: "How does soil texture affect compaction susceptibility?",
+    answer: "Clay soils are more susceptible to compaction than sandy soils due to their smaller particle size and higher plasticity. Loamy soils have intermediate susceptibility."
   },
   {
-    question: "What are some strategies to prevent soil compaction?",
-    answer: "Strategies include minimizing heavy machinery traffic, especially on wet soil, using controlled traffic farming, and maintaining high soil organic matter levels."
+    question: "What is the impact of organic matter on soil compaction?",
+    answer: "Higher organic matter content generally reduces soil compaction by improving soil structure, increasing porosity, and enhancing soil resilience to compression."
   },
   {
-    question: "How can soil organic matter help reduce compaction?",
-    answer: "High organic matter content improves soil structure and aggregation, making the soil more resilient to compaction and promoting better pore space development."
+    question: "How does soil compaction affect water infiltration?",
+    answer: "Compacted soil has reduced pore space, which decreases water infiltration rates and can lead to increased surface runoff and erosion."
   },
   {
-    question: "What is subsoiling or deep tillage?",
-    answer: "Subsoiling or deep tillage is a practice used to break up compacted layers below the topsoil, but it should be done when the soil is dry and followed by practices to prevent re-compaction."
+    question: "What is the relationship between soil compaction and aeration?",
+    answer: "Compacted soil has reduced air-filled porosity, which can limit oxygen availability to plant roots and soil microorganisms."
   },
   {
-    question: "How do cover crops help alleviate compaction?",
-    answer: "Cover crops, with their extensive root systems, can naturally break up compacted layers and improve soil structure over time, enhancing porosity."
+    question: "How does soil compaction affect nutrient availability?",
+    answer: "Compaction can reduce nutrient availability by limiting root exploration, reducing microbial activity, and affecting the movement of nutrients in the soil solution."
   },
   {
-    question: "What is the typical range for bulk density in healthy agricultural soils?",
-    answer: "Typical bulk density values for healthy agricultural soils range from approximately 1.0 to 1.6 g/cm³."
+    question: "What is the impact of soil compaction on earthworms?",
+    answer: "Earthworms are sensitive to soil compaction and may avoid or be unable to survive in heavily compacted soils, reducing their beneficial effects on soil structure."
   },
   {
-    question: "Why is it important to know the optimal bulk density for my soil type?",
-    answer: "Knowing the optimal bulk density is crucial for accurately assessing compaction, as what is optimal for sandy soil may be severely compacted for clayey soil."
+    question: "How does soil compaction affect crop yields?",
+    answer: "Soil compaction can significantly reduce crop yields by limiting root development, reducing water and nutrient uptake, and creating unfavorable growing conditions."
   },
   {
-    question: "Can this calculator identify the cause of compaction?",
-    answer: "No, this calculator quantifies the degree of compaction but does not identify its specific cause (e.g., plow pan, wheel traffic, livestock). Field observations are needed for that."
+    question: "What is the role of soil structure in compaction resistance?",
+    answer: "Well-structured soil with stable aggregates is more resistant to compaction than poorly structured soil, as the aggregates help maintain pore space."
   },
   {
-    question: "What is the significance of 'Total Porosity'?",
-    answer: "Total porosity is a direct indicator of soil health; higher porosity means more space for air and water, which are essential for plant roots and soil organisms."
+    question: "How does tillage affect soil compaction?",
+    answer: "While tillage can temporarily relieve surface compaction, repeated tillage can create a compacted layer (plow pan) below the tilled zone."
   },
   {
-    question: "How does soil texture influence optimal bulk density?",
-    answer: "Sandy soils generally have higher optimal bulk densities than clayey soils because their particles are larger and less prone to forming dense aggregates."
+    question: "What is the impact of soil compaction on erosion?",
+    answer: "Compacted soil has reduced infiltration capacity, leading to increased surface runoff and erosion, especially on sloping land."
   },
   {
-    question: "What are the economic impacts of soil compaction?",
-    answer: "Economic impacts include reduced crop yields, increased fuel consumption due to higher draft requirements for tillage, and costs associated with erosion control."
+    question: "How does soil compaction affect soil temperature?",
+    answer: "Compacted soil may have different thermal properties, potentially affecting soil temperature and the timing of seed germination and plant growth."
   },
   {
-    question: "How can I measure bulk density in the field?",
-    answer: "Bulk density can be measured by collecting a known volume of soil (e.g., using a core sampler), drying it, and then weighing the dry soil."
+    question: "What is the relationship between soil compaction and drainage?",
+    answer: "Compacted soil has reduced permeability, which can lead to poor drainage, waterlogging, and anaerobic conditions that are harmful to most plants."
   },
   {
-    question: "What is the role of soil structure in compaction?",
-    answer: "Good soil structure, characterized by stable aggregates, makes soil more resistant to compaction. Compaction, in turn, destroys this structure."
+    question: "How does soil compaction affect soil pH?",
+    answer: "While compaction doesn't directly change soil pH, it can affect pH indirectly by influencing water movement, root activity, and microbial processes."
   },
   {
-    question: "How does compaction affect water runoff?",
-    answer: "Compacted soil has reduced infiltration rates, leading to increased surface runoff, which can carry away topsoil and pollutants."
+    question: "What is the impact of soil compaction on soil biodiversity?",
+    answer: "Compacted soil provides less favorable habitat for soil organisms, potentially reducing soil biodiversity and the ecosystem services they provide."
   },
   {
-    question: "What is the relationship between bulk density and root growth?",
-    answer: "As bulk density increases (soil becomes more compacted), root growth is increasingly restricted due to physical impedance and reduced oxygen availability."
+    question: "How does soil compaction affect carbon sequestration?",
+    answer: "Compacted soil may have reduced carbon sequestration potential due to limited root growth, reduced microbial activity, and altered decomposition processes."
   },
   {
-    question: "What is the significance of the 'Compaction Level' output?",
-    answer: "The 'Compaction Level' output (Optimal, Slight, Moderate, Severe) provides a qualitative, easy-to-understand assessment of the soil's compaction status based on the calculated Compaction Index."
+    question: "What is the role of cover crops in preventing soil compaction?",
+    answer: "Cover crops can help prevent soil compaction by protecting the soil surface, improving soil structure, and reducing the impact of rainfall on bare soil."
   },
   {
-    question: "Why are different colors used for compaction levels in the output?",
-    answer: "Different colors (e.g., green for optimal, red for severe) are used to provide immediate visual feedback on the severity of soil compaction, enhancing user understanding."
+    question: "How does soil compaction affect irrigation efficiency?",
+    answer: "Compacted soil has reduced water infiltration and distribution, which can reduce irrigation efficiency and lead to uneven water application."
   },
   {
-    question: "How does the 'About this tool' section help users?",
-    answer: "The 'About this tool' section provides a comprehensive explanation of the calculator's purpose, the concepts of soil compaction and density, its impacts, and important limitations."
+    question: "What is the impact of soil compaction on pesticide effectiveness?",
+    answer: "Compacted soil may affect pesticide movement and effectiveness by altering water flow patterns and reducing root uptake of systemic pesticides."
   },
   {
-    question: "Why are DaisyUI components used in the tool's design?",
-    answer: "DaisyUI components provide a consistent, modern, and responsive user interface with pre-designed elements like cards, buttons, and form controls, streamlining the development process and ensuring a good user experience."
+    question: "How does soil compaction affect soil salinity?",
+    answer: "Compacted soil can exacerbate salinity problems by reducing leaching of salts and creating poor drainage conditions."
   },
   {
-    question: "How does 'recharts' enhance the calculator's output?",
-    answer: "'Recharts' is a charting library that allows for the creation of interactive and visually appealing graphs (like bar charts), making the calculated results easier to understand and interpret for users."
+    question: "What is the relationship between soil compaction and soil fertility?",
+    answer: "Soil compaction can reduce soil fertility by limiting root exploration, reducing microbial activity, and affecting nutrient cycling processes."
   },
   {
-    question: "What is the purpose of the 'ResponsiveContainer' in the charts?",
-    answer: "'ResponsiveContainer' ensures that the charts automatically adjust their size to fit the available space, making the tool mobile-friendly and ensuring a good user experience across different devices."
+    question: "How does soil compaction affect the success of no-till farming?",
+    answer: "No-till farming can help prevent soil compaction, but existing compaction may need to be addressed before transitioning to no-till systems."
   },
   {
-    question: "Why are 'hsl(var(--p))' and 'hsl(var(--ac))' used for chart colors?",
-    answer: "These are likely CSS custom properties (variables) from a theming system (like DaisyUI) that define primary and accent colors in HSL format, ensuring the charts match the overall theme of the application."
+    question: "What is the impact of soil compaction on precision agriculture?",
+    answer: "Soil compaction can vary across fields, affecting crop response and the effectiveness of precision agriculture technologies."
   },
   {
-    question: "What is the role of the 'Tooltip' and 'Legend' in the charts?",
-    answer: "The 'Tooltip' provides detailed information when a user hovers over a data point, and the 'Legend' helps users understand what each bar or line in the chart represents, improving data interpretation."
+    question: "How does soil compaction affect soil water holding capacity?",
+    answer: "While compacted soil may have higher water holding capacity per unit volume, the reduced root zone and poor aeration often make this water less available to plants."
   },
   {
-    question: "How does the 'step' attribute for number inputs improve user experience?",
-    answer: "The 'step' attribute defines the legal number intervals for an input field. For example, 'step=\"0.01\"' allows for precise decimal inputs for density values."
+    question: "What is the role of soil compaction in urban soils?",
+    answer: "Urban soils are often highly compacted due to construction activities, foot traffic, and vehicle traffic, requiring special management considerations."
   },
   {
-    question: "What is the significance of the 'card bg-base-100' classes?",
-    answer: "These classes are likely from DaisyUI, styling elements as 'cards' with a background color defined by the 'base-100' theme variable, providing a clean and structured layout for sections of the tool."
+    question: "How does soil compaction affect forest soils?",
+    answer: "Forest soils can become compacted through logging operations, recreational use, and other human activities, affecting tree growth and forest health."
   },
   {
-    question: "How does the 'flex flex-col lg:flex-row' class contribute to responsiveness?",
-    answer: "This Tailwind CSS class makes the layout a vertical column by default ('flex-col') but switches to a horizontal row ('flex-row') on large screens ('lg:'), ensuring the tool adapts well to different screen sizes."
+    question: "What is the impact of soil compaction on wetland soils?",
+    answer: "Compaction of wetland soils can alter hydrology, reduce water storage capacity, and affect the growth of wetland vegetation."
   },
   {
-    question: "What is the purpose of the 'divider' component in the results summary?",
-    answer: "A 'divider' is a UI element used to visually separate content, making the results summary more organized and easier to read by breaking up different pieces of information."
+    question: "How does soil compaction affect soil carbon storage?",
+    answer: "Compacted soil may have reduced carbon storage potential due to limited root growth, reduced microbial activity, and altered decomposition rates."
   },
   {
-    question: "Why is input validation important in this calculator?",
-    answer: "Input validation ensures that users enter appropriate values (e.g., positive numbers, bulk density less than particle density), preventing errors in calculations and providing helpful feedback to the user."
+    question: "What is the relationship between soil compaction and soil erosion?",
+    answer: "Compacted soil is more prone to erosion due to reduced infiltration and increased surface runoff, especially on sloping land."
   },
   {
-    question: "How does the 'clearAll' function enhance usability?",
-    answer: "The 'clearAll' function allows users to quickly reset all input fields and calculated results, facilitating new calculations and improving the overall user experience."
+    question: "How does soil compaction affect soil quality indicators?",
+    answer: "Soil compaction affects multiple soil quality indicators including bulk density, porosity, water infiltration, and root penetration resistance."
   },
   {
-    question: "What is the benefit of using 'useState' and 'useMemo' hooks in React?",
-    answer: "'useState' manages the component's state (inputs, results), allowing for dynamic updates. 'useMemo' optimizes performance by memoizing (caching) chart data, preventing unnecessary re-calculations on re-renders."
+    question: "What is the impact of soil compaction on soil health?",
+    answer: "Soil compaction is a key indicator of soil health and can significantly impact the overall functioning of soil ecosystems."
   },
   {
-    question: "How does the 'showAbout' state variable control the 'About' section?",
-    answer: "The 'showAbout' state variable is a boolean that toggles the visibility of the 'About this tool' section, allowing users to expand or collapse it as needed, improving UI cleanliness."
+    question: "How does soil compaction affect the success of restoration projects?",
+    answer: "Existing soil compaction must be addressed in restoration projects to ensure successful establishment of vegetation and ecosystem recovery."
   },
   {
-    question: "What is the purpose of the 'tabs tabs-boxed' component for charts?",
-    answer: "This DaisyUI component creates a tabbed interface, allowing users to switch between different chart views (e.g., 'Porosity' and 'Compaction Index') without cluttering the display."
+    question: "What is the role of soil compaction in climate change adaptation?",
+    answer: "Managing soil compaction is important for climate change adaptation as it affects water storage, carbon sequestration, and crop resilience."
   },
   {
-    question: "Why is 'toFixed(2)' used for displaying results?",
-    answer: "'toFixed(2)' formats numerical results to two decimal places, ensuring consistency and readability, especially for percentages and index values."
+    question: "How does soil compaction affect soil microbial communities?",
+    answer: "Compacted soil provides less favorable conditions for soil microorganisms, potentially reducing microbial diversity and activity."
   },
   {
-    question: "What is the role of the 'placeholder' attribute in input fields?",
-    answer: "The 'placeholder' attribute provides a hint to the user about what kind of information is expected in an input field (e.g., 'e.g., 1.5'), improving usability."
+    question: "What is the impact of soil compaction on soil fauna?",
+    answer: "Soil compaction can reduce habitat quality for soil fauna like earthworms, nematodes, and arthropods, affecting soil ecosystem function."
   },
   {
-    question: "How does the 'label-text-alt' class enhance input descriptions?",
-    answer: "This class (likely from DaisyUI) styles alternative or secondary label text, providing additional context or units for input fields in a visually distinct manner."
+    question: "How does soil compaction affect soil-plant interactions?",
+    answer: "Compacted soil affects soil-plant interactions by limiting root growth, reducing water and nutrient availability, and creating unfavorable growing conditions."
   },
   {
-    question: "What is the significance of the 'btn btn-primary' class for the calculate button?",
-    answer: "'btn btn-primary' styles the button as a primary action button using DaisyUI's theming, making it visually prominent and indicating its main function."
+    question: "What is the relationship between soil compaction and soil resilience?",
+    answer: "Compacted soil has reduced resilience to environmental stresses and may be less able to recover from disturbances."
   },
   {
-    question: "How does the 'error' state variable provide user feedback?",
-    answer: "The 'error' state variable stores and displays error messages (e.g., 'text-error' class) when input validation fails, guiding them to correct their entries."
+    question: "How does soil compaction affect the success of organic farming?",
+    answer: "Soil compaction management is crucial in organic farming as it affects nutrient cycling, water management, and overall soil health without synthetic inputs."
   },
   {
-    question: "What is the purpose of the 'space-y-4' class in the main container?",
-    answer: "This Tailwind CSS utility class adds vertical spacing between child elements, creating a clean and organized layout with appropriate visual separation."
+    question: "What is the impact of soil compaction on soil ecosystem services?",
+    answer: "Soil compaction can reduce the provision of ecosystem services including water regulation, nutrient cycling, and carbon storage."
   },
   {
-    question: "How does the 'card-title' class contribute to the UI?",
-    answer: "The 'card-title' class (likely DaisyUI) styles headings within card components, ensuring consistent typography and visual hierarchy for section titles."
-  },
-  {
-    question: "What is the benefit of using 'h-fit w-full lg:w-2/5' for the input section?",
-    answer: "These Tailwind CSS classes ensure the input section takes up full width on small screens ('w-full') but only 40% width on large screens ('lg:w-2/5'), and its height adjusts to content ('h-fit'), optimizing layout for different devices."
-  },
-  {
-    question: "Why is 'strokeLinecap' and 'strokeLinejoin' used in SVG icons?",
-    answer: "These SVG attributes control the appearance of line endings and corners, ensuring that icons (like the 'Clear All' cross) are rendered cleanly and consistently."
-  },
-  {
-    question: "What is the role of 'CartesianGrid' in the charts?",
-    answer: "'CartesianGrid' draws a grid within the chart area, providing visual guides that help users read and compare data points more easily."
-  },
-  {
-    question: "How does 'XAxis' and 'YAxis' function in the charts?",
-    answer: "'XAxis' and 'YAxis' define the horizontal and vertical axes of the charts, respectively, displaying labels and scales for the data being plotted."
-  },
-  {
-    question: "What is the purpose of the 'Label' component on the Y-axis?",
-    answer: "The 'Label' component provides a descriptive title for the Y-axis, clarifying what the numerical values on that axis represent (e.g., 'Porosity (%)' or 'Compaction Index (%)')."
-  },
-  {
-    question: "How does 'domain={[0, 100]}' affect the Y-axis scale for the porosity chart?",
-    answer: "Setting the domain to [0, 100] ensures the Y-axis for the porosity chart always ranges from 0% to 100%, providing a consistent and easily interpretable scale for percentages."
-  },
-  {
-    question: "How does 'domain={[0, (dataMax: number) => Math.max(dataMax * 1.2, 120)]}' affect the X-axis scale for the compaction chart?",
-    answer: "This domain setting ensures the X-axis starts at zero and extends slightly beyond the maximum data value, with a minimum upper bound of 120, providing appropriate scaling for the compaction index."
-  },
-  {
-    question: "What is the significance of 'barSize={40}' for the bar charts?",
-    answer: "'barSize={40}' sets a fixed width for the bars in the bar chart, controlling their visual appearance and ensuring they are appropriately sized within the chart area."
-  },
-  {
-    question: "How does 'layout=\"vertical\"' change the bar chart orientation?",
-    answer: "'layout=\"vertical\"' configures the bar chart to display bars horizontally, with categories on the Y-axis and values on the X-axis, which can be useful for certain data representations."
-  },
-  {
-    question: "What is the purpose of the 'text-base-content/70' class for text?",
-    answer: "This Tailwind CSS class sets the text color to a slightly muted version of the base content color, often used for secondary text or descriptions to create visual hierarchy."
-  },
-  {
-    question: "How does the 'font-mono text-xs bg-base-200 p-2 rounded-md' class style the formula display?",
-    answer: "These Tailwind CSS classes style the formula as monospace, extra-small text, with a light background, padding, and rounded corners, making it stand out as code or a specific formula."
-  },
-  {
-    question: "What is the benefit of using 'flex justify-between items-center' for result rows?",
-    answer: "These Tailwind CSS classes arrange elements in a row, distributing space between them ('justify-between') and vertically aligning them ('items-center'), creating a clean and balanced display for results."
-  },
-  {
-    question: "How does the 'text-primary' and 'text-accent' classes color the results?",
-    answer: "These DaisyUI classes apply the primary and accent colors from the theme to the text, visually highlighting key results and maintaining a consistent design language."
-  },
-  {
-    question: "What is the purpose of the 'shadow-xs' class on result cards?",
-    answer: "The 'shadow-xs' class (likely Tailwind CSS) adds a small, subtle shadow to the cards, giving them a slight lift and visual separation from the background."
-  },
-  {
-    question: "How does the 'btn-ghost btn-sm justify-start px-2' class style the 'About' toggle button?",
-    answer: "These DaisyUI and Tailwind CSS classes style the button as a subtle, ghost-like button, small in size, aligned to the start, with horizontal padding, suitable for toggling content visibility."
-  },
-  {
-    question: "What is the role of the 'transition-transform' class on the SVG icon?",
-    answer: "This Tailwind CSS class applies a smooth transition effect to the SVG icon's transform property, making the rotation animation (when toggling the 'About' section) visually appealing."
-  },
-  {
-    question: "What is the significance of the 'form-control' class for input fields?",
-    answer: "This DaisyUI class groups related form elements (label, input, helper text) and applies consistent styling, ensuring proper spacing and alignment for form inputs."
-  },
-  {
-    question: "How does the 'input input-bordered w-full' class style the input fields?",
-    answer: "These DaisyUI and Tailwind CSS classes style the input fields with a border, making them visually distinct, and ensure they take up the full width of their container."
-  },
-  {
-    question: "What is the purpose of the 'label' and 'label-text' classes for input descriptions?",
-    answer: "The 'label' class provides accessibility for form controls, and 'label-text' styles the text associated with the input, ensuring clear descriptions for each field."
+    question: "How does soil compaction affect the success of sustainable agriculture?",
+    answer: "Managing soil compaction is essential for sustainable agriculture as it affects long-term soil productivity and environmental quality."
   }
 ];

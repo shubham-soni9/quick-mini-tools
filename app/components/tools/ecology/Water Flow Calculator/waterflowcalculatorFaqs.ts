@@ -148,263 +148,111 @@ export const waterflowcalculatorFAQs = [
     answer: "Open channel flow has a free surface, while closed conduit flow (like in a full pipe) is entirely enclosed and typically under pressure."
   },
   {
-    question: "How does the 'About this tool' section help users?",
-    answer: "The 'About this tool' section provides a comprehensive explanation of the calculator's purpose, the underlying Manning's Equation, definitions of key terms, and its applications and limitations, enhancing user understanding."
+    question: "What is the Froude number and its significance?",
+    answer: "The Froude number indicates whether flow is subcritical (slow, tranquil) or supercritical (fast, rapid). It's important for understanding flow behavior and potential hydraulic jumps."
   },
   {
-    question: "Why are DaisyUI components used in the tool's design?",
-    answer: "DaisyUI components provide a consistent, modern, and responsive user interface with pre-designed elements like cards, buttons, and form controls, streamlining the development process and ensuring a good user experience."
+    question: "How does channel shape affect flow efficiency?",
+    answer: "Channel shape significantly affects flow efficiency. Circular and trapezoidal channels are generally more efficient than rectangular ones for the same cross-sectional area."
   },
   {
-    question: "How does 'recharts' enhance the calculator's output?",
-    answer: "'Recharts' is a charting library that allows for the creation of interactive and visually appealing graphs (like bar charts), making the calculated results easier to understand and interpret for users."
+    question: "What is the relationship between flow depth and velocity?",
+    answer: "In uniform flow, as depth increases, velocity typically increases due to reduced relative roughness and improved hydraulic efficiency."
   },
   {
-    question: "What is the purpose of the 'ResponsiveContainer' in the charts?",
-    answer: "'ResponsiveContainer' ensures that the charts automatically adjust their size to fit the available space, making the tool mobile-friendly and ensuring a good user experience across different devices."
+    question: "How does seasonal variation affect channel roughness?",
+    answer: "Seasonal changes in vegetation, sediment deposition, and ice formation can significantly alter channel roughness and affect flow calculations."
   },
   {
-    question: "Why are 'hsl(var(--p))' and 'hsl(var(--su))' used for chart colors?",
-    answer: "These are likely CSS custom properties (variables) from a theming system (like DaisyUI) that define primary and success colors in HSL format, ensuring the charts match the overall theme of the application."
+    question: "What is the role of water flow in ecosystem health?",
+    answer: "Water flow patterns influence habitat availability, sediment transport, nutrient cycling, and the distribution of aquatic organisms in river ecosystems."
   },
   {
-    question: "What is the role of the 'Tooltip' and 'Legend' in the charts?",
-    answer: "The 'Tooltip' provides detailed information when a user hovers over a data point, and the 'Legend' helps users understand what each bar or line in the chart represents, improving data interpretation."
+    question: "How does urbanization affect water flow patterns?",
+    answer: "Urbanization increases impervious surfaces, leading to higher peak flows, reduced infiltration, and altered channel geometry that affects natural flow patterns."
   },
   {
-    question: "How does the 'step' attribute for number inputs improve user experience?",
-    answer: "The 'step' attribute defines the legal number intervals for an input field. For example, 'step=\"0.01\"' allows users to input precise decimal values, which is crucial for engineering calculations."
+    question: "What is the significance of bankfull discharge?",
+    answer: "Bankfull discharge is the flow that just fills the channel to the top of its banks. It's important for channel maintenance and is often used as a design criterion."
   },
   {
-    question: "What is the significance of the 'card bg-base-100' classes?",
-    answer: "These classes are likely from DaisyUI, styling elements as 'cards' with a background color defined by the 'base-100' theme variable, providing a clean and structured layout for sections of the tool."
+    question: "How does climate change affect water flow calculations?",
+    answer: "Climate change can alter precipitation patterns, affecting both the magnitude and timing of flows, requiring updated calculations for infrastructure design."
   },
   {
-    question: "How does the 'flex flex-col lg:flex-row' class contribute to responsiveness?",
-    answer: "This Tailwind CSS class makes the layout a vertical column by default ('flex-col') but switches to a horizontal row ('flex-row') on large screens ('lg:'), ensuring the tool adapts well to different screen sizes."
+    question: "What is the role of water flow in water quality?",
+    answer: "Flow velocity affects oxygen levels, temperature distribution, and the transport of pollutants, making it crucial for water quality management."
   },
   {
-    question: "What is the purpose of the 'divider' component in the results summary?",
-    answer: "A 'divider' is a UI element used to visually separate content, making the results summary more organized and easier to read by breaking up different pieces of information."
+    question: "How does channel modification affect flow patterns?",
+    answer: "Channel straightening, dredging, or lining can significantly alter flow patterns, often increasing velocity and reducing habitat diversity."
   },
   {
-    question: "Why is input validation important in this calculator?",
-    answer: "Input validation ensures that users enter appropriate values (e.g., positive numbers), preventing errors in calculations and providing helpful feedback to the user."
+    question: "What is the importance of flow duration curves?",
+    answer: "Flow duration curves show the percentage of time that a given flow is equaled or exceeded, providing important information for water resource planning."
   },
   {
-    question: "How does the 'clearAll' function enhance usability?",
-    answer: "The 'clearAll' function allows users to quickly reset all input fields and calculated results, facilitating new calculations and improving the overall user experience."
+    question: "How does groundwater interaction affect surface flow?",
+    answer: "Groundwater can contribute to or receive water from surface channels, affecting base flow and overall water balance in watersheds."
   },
   {
-    question: "What is the benefit of using 'useState' and 'useMemo' hooks in React?",
-    answer: "'useState' manages the component's state (inputs, results), allowing for dynamic updates. 'useMemo' optimizes performance by memoizing (caching) chart data, preventing unnecessary re-calculations on re-renders."
+    question: "What is the role of flow in fish passage design?",
+    answer: "Understanding flow patterns is essential for designing fish passages that allow aquatic organisms to navigate around barriers like dams."
   },
   {
-    question: "How does the 'showAbout' state variable control the 'About' section?",
-    answer: "The 'showAbout' state variable is a boolean that toggles the visibility of the 'About this tool' section, allowing users to expand or collapse it as needed, improving UI cleanliness."
+    question: "How does flow affect river morphology?",
+    answer: "Flow patterns determine sediment transport, channel shape, and the formation of features like pools, riffles, and meanders."
   },
   {
-    question: "What is the purpose of the 'tabs tabs-boxed' component for charts?",
-    answer: "This DaisyUI component creates a tabbed interface, allowing users to switch between different chart views (e.g., 'Flow Rate' and 'Channel Geometry') without cluttering the display."
+    question: "What is the significance of critical flow?",
+    answer: "Critical flow occurs when the Froude number equals 1, representing the transition between subcritical and supercritical flow conditions."
   },
   {
-    question: "Why is 'toFixed(2)' used for displaying results?",
-    answer: "'toFixed(2)' formats numerical results to two decimal places, ensuring consistency and readability, especially for engineering calculations where precision is important."
+    question: "How does flow affect bridge design?",
+    answer: "Bridge design must account for flow patterns, including scour potential, debris transport, and flood capacity to ensure structural integrity."
   },
   {
-    question: "What is the role of the 'placeholder' attribute in input fields?",
-    answer: "The 'placeholder' attribute provides a hint to the user about what kind of information is expected in an input field (e.g., 'e.g., 2'), improving usability."
+    question: "What is the role of flow in dam design?",
+    answer: "Dam design requires understanding of flow patterns for spillway capacity, sediment management, and downstream channel stability."
   },
   {
-    question: "How does the 'label-text-alt' class enhance input descriptions?",
-    answer: "This class (likely from DaisyUI) styles alternative or secondary label text, providing additional context or instructions for input fields in a visually distinct manner."
+    question: "How does flow affect water treatment plant design?",
+    answer: "Water treatment plants must be designed to handle varying flow rates while maintaining treatment efficiency and water quality standards."
   },
   {
-    question: "What is the significance of the 'btn btn-primary' class for the calculate button?",
-    answer: "'btn btn-primary' styles the button as a primary action button using DaisyUI's theming, making it visually prominent and indicating its main function."
+    question: "What is the importance of flow monitoring?",
+    answer: "Continuous flow monitoring provides data for flood forecasting, water resource management, and environmental protection efforts."
   },
   {
-    question: "How does the 'error' state variable provide user feedback?",
-    answer: "The 'error' state variable stores error messages, which are then displayed to the user (e.g., 'text-error' class) when input validation fails, guiding them to correct their entries."
+    question: "How does flow affect recreational water use?",
+    answer: "Flow conditions determine the suitability of water bodies for activities like fishing, boating, and swimming, affecting public safety and enjoyment."
   },
   {
-    question: "What is the purpose of the 'space-y-4' class in the main container?",
-    answer: "This Tailwind CSS utility class adds vertical spacing between child elements, creating a clean and organized layout with appropriate visual separation."
+    question: "What is the role of flow in agricultural drainage?",
+    answer: "Understanding flow patterns is essential for designing effective drainage systems that remove excess water while preventing soil erosion."
   },
   {
-    question: "How does the 'card-title' class contribute to the UI?",
-    answer: "The 'card-title' class (likely DaisyUI) styles headings within card components, ensuring consistent typography and visual hierarchy for section titles."
+    question: "How does flow affect wetland function?",
+    answer: "Flow patterns influence wetland hydrology, nutrient cycling, and habitat conditions, affecting the ecological functions of wetland systems."
   },
   {
-    question: "What is the benefit of using 'h-fit w-full lg:w-2/5' for the input section?",
-    answer: "These Tailwind CSS classes ensure the input section takes up full width on small screens ('w-full') but only 40% width on large screens ('lg:w-2/5'), and its height adjusts to content ('h-fit'), optimizing layout for different devices."
+    question: "What is the significance of low flow conditions?",
+    answer: "Low flow conditions are critical for maintaining aquatic habitat, water quality, and ecosystem health during dry periods."
   },
   {
-    question: "Why is 'strokeLinecap' and 'strokeLinejoin' used in SVG icons?",
-    answer: "These SVG attributes control the appearance of line endings and corners, ensuring that icons (like the 'Clear All' cross) are rendered cleanly and consistently."
+    question: "How does flow affect water rights and allocation?",
+    answer: "Flow measurements are essential for managing water rights, ensuring fair allocation, and resolving conflicts over water use."
   },
   {
-    question: "What is the role of 'CartesianGrid' in the charts?",
-    answer: "'CartesianGrid' draws a grid within the chart area, providing visual guides that help users read and compare data points more easily."
+    question: "What is the role of flow in emergency response?",
+    answer: "Real-time flow data is crucial for flood warning systems, emergency evacuations, and coordinating response efforts during extreme events."
   },
   {
-    question: "How does 'XAxis' and 'YAxis' function in the charts?",
-    answer: "'XAxis' and 'YAxis' define the horizontal and vertical axes of the charts, respectively, displaying labels and scales for the data being plotted."
+    question: "How does flow affect infrastructure resilience?",
+    answer: "Understanding flow patterns helps design resilient infrastructure that can withstand extreme events and changing climate conditions."
   },
   {
-    question: "What is the purpose of the 'Label' component on the Y-axis?",
-    answer: "The 'Label' component provides a descriptive title for the Y-axis, clarifying what the numerical values on that axis represent (e.g., 'Flow Rate (m³/s)')."
-  },
-  {
-    question: "How does 'domain={['auto', 'auto']}' affect the Y-axis scale?",
-    answer: "Setting the domain to 'auto' allows the Y-axis to automatically adjust its scale based on the minimum and maximum values of the data, ensuring all data points are visible."
-  },
-  {
-    question: "What is the significance of 'barSize={40}' for the bar charts?",
-    answer: "'barSize={40}' sets a fixed width for the bars in the bar chart, controlling their visual appearance and ensuring they are appropriately sized within the chart area."
-  },
-  {
-    question: "How does 'layout=\"vertical\"' change the bar chart orientation?",
-    answer: "'layout=\"vertical\"' configures the bar chart to display bars horizontally, with categories on the Y-axis and values on the X-axis, which can be useful for certain data representations."
-  },
-  {
-    question: "What is the purpose of the 'text-base-content/70' class for text?",
-    answer: "This Tailwind CSS class sets the text color to a slightly muted version of the base content color, often used for secondary text or descriptions to create visual hierarchy."
-  },
-  {
-    question: "How does the 'font-mono text-xs bg-base-200 p-2 rounded-md' class style the formula display?",
-    answer: "These Tailwind CSS classes style the formula as monospace, extra-small text, with a light background, padding, and rounded corners, making it stand out as code or a specific formula."
-  },
-  {
-    question: "What is the benefit of using 'flex justify-between items-center' for result rows?",
-    answer: "These Tailwind CSS classes arrange elements in a row, distributing space between them ('justify-between') and vertically aligning them ('items-center'), creating a clean and balanced display for results."
-  },
-  {
-    question: "How does the 'text-primary' and 'text-accent' classes color the results?",
-    answer: "These DaisyUI classes apply the primary and accent colors from the theme to the text, visually highlighting key results and maintaining a consistent design language."
-  },
-  {
-    question: "What is the purpose of the 'shadow-xs' class on result cards?",
-    answer: "The 'shadow-xs' class (likely Tailwind CSS) adds a small, subtle shadow to the cards, giving them a slight lift and visual separation from the background."
-  },
-  {
-    question: "How does the 'btn-ghost btn-sm justify-start px-2' class style the 'About' toggle button?",
-    answer: "These DaisyUI and Tailwind CSS classes style the button as a subtle, ghost-like button, small in size, aligned to the start, with horizontal padding, suitable for toggling content visibility."
-  },
-  {
-    question: "What is the role of the 'transition-transform' class on the SVG icon?",
-    answer: "This Tailwind CSS class applies a smooth transition effect to the SVG icon's transform property, making the rotation animation (when toggling the 'About' section) visually appealing."
-  },
-  {
-    question: "What is the significance of the 'form-control' class for input fields?",
-    answer: "This DaisyUI class groups related form elements (label, input, helper text) and applies consistent styling, ensuring proper spacing and alignment for form inputs."
-  },
-  {
-    question: "How does the 'input input-bordered w-full' class style the input fields?",
-    answer: "These DaisyUI and Tailwind CSS classes style the input fields with a border, making them visually distinct, and ensure they take up the full width of their container."
-  },
-  {
-    question: "What is the purpose of the 'label' and 'label-text' classes for input descriptions?",
-    answer: "The 'label' class provides accessibility for form controls, and 'label-text' styles the text associated with the input, ensuring clear descriptions for each field."
-  },
-  {
-    question: "What is the difference between 'flow rate' and 'velocity'?",
-    answer: "Flow rate (discharge) is the volume of water passing a point per unit time, while velocity is the speed of the water at a given point. Flow rate is the product of average velocity and cross-sectional area."
-  },
-  {
-    question: "How does the 'Cell' component in Recharts help with chart customization?",
-    answer: "The 'Cell' component allows individual bars or segments in a chart to be styled differently, for example, by assigning different colors to represent different parameters like cross-sectional area, wetted perimeter, and hydraulic radius."
-  },
-  {
-    question: "What is the significance of the 'placeholder' attribute in input fields?",
-    answer: "The 'placeholder' attribute provides a hint to the user about what kind of information is expected in an input field (e.g., 'e.g., 0.03'), improving usability without being a default value."
-  },
-  {
-    question: "Why is it important to specify 'step' for numerical inputs like channel slope and Manning's n?",
-    answer: "Specifying 'step' allows users to increment or decrement values by a defined amount, which is crucial for precise inputs like small decimal values for slope and roughness coefficients, improving accuracy and user experience."
-  },
-  {
-    question: "What is the role of the 'Legend' component in the charts?",
-    answer: "The 'Legend' component helps users understand what each bar or line in the chart represents, especially when multiple data series are displayed, by providing labels and corresponding colors."
-  },
-  {
-    question: "How does the 'activeChart' state variable control the displayed chart?",
-    answer: "The 'activeChart' state variable determines which chart (e.g., 'flow' or 'geometry') is currently visible, allowing users to toggle between different visual representations of the results."
-  },
-  {
-    question: "What is the purpose of the 'tabs tabs-boxed' styling for chart selection?",
-    answer: "This DaisyUI styling creates a visually appealing and intuitive tab interface, making it easy for users to switch between different views of the calculated data."
-  },
-  {
-    question: "How does the 'error' state variable provide feedback to the user?",
-    answer: "The 'error' state variable stores and displays messages to the user when input validation fails or other issues occur, guiding them to correct their entries or understand calculation limitations."
-  },
-  {
-    question: "What is the benefit of using 'useMemo' for chart data?",
-    answer: "'useMemo' optimizes performance by memoizing (caching) the chart data arrays. This prevents the data from being re-calculated on every render if the dependencies (like 'isCalculated' or 'results') haven't changed, improving application responsiveness."
-  },
-  {
-    question: "How does the 'showAbout' state variable enhance the user interface?",
-    answer: "The 'showAbout' state variable allows the 'About this tool' section to be toggled open or closed, providing users with the option to view detailed information without cluttering the main interface when not needed."
-  },
-  {
-    question: "What is the significance of the 'font-mono text-xs bg-base-200 p-2 rounded-md' styling for the Manning's Equation?",
-    answer: "This styling makes the equation stand out as a code-like block, using a monospace font, small text size, a distinct background color, padding, and rounded corners, which is ideal for presenting formulas or technical details."
-  },
-  {
-    question: "How does the 'flex justify-end' class help with button placement?",
-    answer: "This Tailwind CSS class aligns items to the end of the flex container, typically used to place buttons like 'Clear All' on the right side of a section, improving layout and user flow."
-  },
-  {
-    question: "What is the role of the 'btn btn-outline btn-sm gap-2' classes for the 'Clear All' button?",
-    answer: "These DaisyUI classes style the button as an outlined, small button with a gap between its content and icon, making it visually distinct from the primary calculate button while maintaining a clean design."
-  },
-  {
-    question: "Why is it important to have a 'Clear All' button?",
-    answer: "A 'Clear All' button enhances usability by allowing users to quickly reset all input fields and calculated results, facilitating new calculations and improving the overall user experience without manual clearing."
-  },
-  {
-    question: "What is the purpose of the 'Label' component on the Y-axis of the geometry chart?",
-    answer: "The 'Label' component provides a descriptive title for the Y-axis, clarifying that the values represent 'Value (m or m²)', which is important as the chart displays different geometric parameters with varying units."
-  },
-  {
-    question: "How does the 'domain={[0, (dataMax: number) => dataMax * 1.2]}' affect the X-axis scale in the vertical bar chart?",
-    answer: "This domain setting ensures that the X-axis starts at zero and extends slightly beyond the maximum data value (120% of dataMax), providing appropriate scaling and preventing bars from being cut off."
-  },
-  {
-    question: "What is the significance of the 'text-primary', 'text-accent', 'text-secondary', and 'text-info' classes for results?",
-    answer: "These DaisyUI classes apply different theme-defined colors to the results, visually distinguishing each calculated parameter (Flow Rate, Area, Perimeter, Hydraulic Radius) and making the summary easier to read."
-  },
-  {
-    question: "How does the 'shadow-xs' class contribute to the visual design of the result cards?",
-    answer: "The 'shadow-xs' class adds a subtle, extra-small shadow to the result cards, giving them a slight depth effect and making them stand out from the background without being overly prominent."
-  },
-  {
-    question: "What is the role of the 'h-72 mt-4' classes for the chart container?",
-    answer: "These Tailwind CSS classes set a fixed height of 72 units (e.g., 18rem or 288px) for the chart container and add a top margin of 4 units, ensuring the charts have sufficient space and are well-separated from preceding elements."
-  },
-  {
-    question: "Why is it important to have a clear error message for invalid inputs?",
-    answer: "Clear error messages (e.g., 'All input values must be positive numbers.') guide the user on how to correct their input, improving the usability and robustness of the calculator."
-  },
-  {
-    question: "How does the 'isCalculated' state variable control the display of results and charts?",
-    answer: "The 'isCalculated' boolean state variable acts as a flag. Results and charts are only rendered when 'isCalculated' is true, ensuring they are shown only after a successful calculation, providing a cleaner initial UI."
-  },
-  {
-    question: "What is the purpose of the 'space-y-3' class within the results summary?",
-    answer: "This Tailwind CSS utility class adds vertical spacing between the individual result rows within the summary, making the information easier to digest and visually separating each parameter."
-  },
-  {
-    question: "How does the 'prose prose-base max-w-none' class affect the 'About' section content?",
-    answer: "These classes (likely from a typography plugin for Tailwind CSS) apply sensible default styling for prose content (like paragraphs, lists, headings) within the 'About' section, ensuring readability and a consistent look without manual styling for every element."
-  },
-  {
-    question: "What is the significance of the 'list-disc list-inside text-xs bg-base-200 p-2 rounded-md' styling for the Manning's Equation variables?",
-    answer: "This styling presents the variable definitions as a bulleted list, with a small font size, a distinct background, padding, and rounded corners, making the technical details clear and easy to read within the 'About' section."
-  },
-  {
-    question: "How does the 'card-body' class contribute to the internal spacing of the cards?",
-    answer: "The 'card-body' class (from DaisyUI) typically applies internal padding to the content area of a card, ensuring that the text and elements within the card are not too close to the edges, providing a clean and readable layout."
+    question: "What is the importance of flow in watershed management?",
+    answer: "Flow patterns are fundamental to watershed management, affecting water supply, flood control, and ecosystem health across entire drainage basins."
   }
 ];

@@ -120,215 +120,127 @@ export const soilphcalculatorFAQs = [
     answer: "The lime requirement is estimated in tonnes per hectare (tonnes/ha)."
   },
   {
-    question: "Why is input validation important in this calculator?",
-    answer: "Input validation ensures that users enter appropriate pH values (0-14) and that the target pH is greater than the current pH for liming calculations, preventing errors."
+    question: "What is the relationship between soil pH and aluminum toxicity?",
+    answer: "In acidic soils (pH < 5.5), aluminum becomes more soluble and can be toxic to plant roots, inhibiting root growth and nutrient uptake."
   },
   {
-    question: "How does the 'clearAll' function enhance usability?",
-    answer: "The 'clearAll' function allows users to quickly reset all input fields and calculated results, facilitating new calculations and improving the overall user experience."
+    question: "How does soil pH affect phosphorus availability?",
+    answer: "Phosphorus availability is highest in slightly acidic to neutral soils (pH 6.0-7.0). In very acidic or alkaline soils, phosphorus becomes less available to plants."
   },
   {
-    question: "What is the benefit of using 'useState' and 'useMemo' hooks in React?",
-    answer: "'useState' manages the component's state (inputs, results), allowing for dynamic updates. 'useMemo' optimizes performance by memoizing (caching) chart data, preventing unnecessary re-calculations on re-renders."
+    question: "What is the role of soil pH in nitrogen cycling?",
+    answer: "Soil pH affects the activity of nitrifying bacteria that convert ammonium to nitrate. These bacteria work best in neutral to slightly alkaline conditions."
   },
   {
-    question: "How does the 'showAbout' state variable control the 'About' section?",
-    answer: "The 'showAbout' state variable is a boolean that toggles the visibility of the 'About this tool' section, allowing users to expand or collapse it as needed, improving UI cleanliness."
+    question: "How does soil pH influence the availability of micronutrients?",
+    answer: "Iron, manganese, zinc, and copper are more available in acidic soils, while molybdenum is more available in alkaline soils."
   },
   {
-    question: "What is the purpose of the 'tabs tabs-boxed' component for charts?",
-    answer: "This DaisyUI component creates a tabbed interface, allowing users to switch between different chart views (e.g., 'Lime Requirement' and 'pH Change') without cluttering the display."
+    question: "What is the impact of soil pH on herbicide effectiveness?",
+    answer: "Some herbicides are more effective at certain pH levels. For example, some herbicides work better in acidic soils, while others are more effective in alkaline conditions."
   },
   {
-    question: "Why is 'toFixed(2)' used for displaying results?",
-    answer: "'toFixed(2)' formats numerical results to two decimal places, ensuring consistency and readability, especially for lime requirements and pH changes."
+    question: "How does soil pH affect the decomposition of organic matter?",
+    answer: "Microbial decomposition of organic matter is most active in neutral to slightly acidic soils (pH 6.0-7.5), affecting nutrient release and soil structure."
   },
   {
-    question: "What is the role of the 'placeholder' attribute in input fields?",
-    answer: "The 'placeholder' attribute provides a hint to the user about what kind of information is expected in an input field (e.g., 'e.g., 5.5'), improving usability."
+    question: "What is the relationship between soil pH and plant disease resistance?",
+    answer: "Some plant diseases are more prevalent at certain pH levels. For example, clubroot in brassicas is more severe in acidic soils, while some fungal diseases prefer alkaline conditions."
   },
   {
-    question: "How does the 'label-text-alt' class enhance input descriptions?",
-    answer: "This class (likely from DaisyUI) styles alternative or secondary label text, providing additional context or units for input fields in a visually distinct manner."
+    question: "How does soil pH affect the availability of calcium and magnesium?",
+    answer: "Calcium and magnesium are more available in neutral to alkaline soils. In acidic soils, these nutrients can become deficient, affecting plant growth and development."
   },
   {
-    question: "What is the significance of the 'btn btn-primary' class for the calculate button?",
-    answer: "'btn btn-primary' styles the button as a primary action button using DaisyUI's theming, making it visually prominent and indicating its main function."
+    question: "What is the role of soil pH in seed germination?",
+    answer: "Soil pH can affect seed germination rates and early seedling development, with most seeds preferring neutral to slightly acidic conditions."
   },
   {
-    question: "How does the 'error' state variable provide user feedback?",
-    answer: "The 'error' state variable stores and displays error messages (e.g., 'text-error' class) when input validation fails, guiding them to correct their entries."
+    question: "How does soil pH influence the effectiveness of soil amendments?",
+    answer: "The effectiveness of many soil amendments depends on soil pH. For example, phosphate fertilizers are more effective in neutral to slightly acidic soils."
   },
   {
-    question: "What is the purpose of the 'space-y-4' class in the main container?",
-    answer: "This Tailwind CSS utility class adds vertical spacing between child elements, creating a clean and organized layout with appropriate visual separation."
+    question: "What is the impact of soil pH on earthworm activity?",
+    answer: "Earthworms prefer neutral to slightly acidic soils (pH 6.0-7.0). Very acidic or alkaline soils can reduce earthworm populations, affecting soil structure and nutrient cycling."
   },
   {
-    question: "How does the 'card-title' class contribute to the UI?",
-    answer: "The 'card-title' class (likely DaisyUI) styles headings within card components, ensuring consistent typography and visual hierarchy for section titles."
+    question: "How does soil pH affect the leaching of nutrients?",
+    answer: "In acidic soils, basic cations like calcium, magnesium, and potassium are more prone to leaching, while in alkaline soils, some micronutrients may be less available."
   },
   {
-    question: "What is the benefit of using 'h-fit w-full lg:w-2/5' for the input section?",
-    answer: "These Tailwind CSS classes ensure the input section takes up full width on small screens ('w-full') but only 40% width on large screens ('lg:w-2/5'), and its height adjusts to content ('h-fit'), optimizing layout for different devices."
+    question: "What is the relationship between soil pH and soil structure?",
+    answer: "Soil pH affects the stability of soil aggregates and the activity of soil organisms that help maintain good soil structure."
   },
   {
-    question: "Why is 'strokeLinecap' and 'strokeLinejoin' used in SVG icons?",
-    answer: "These SVG attributes control the appearance of line endings and corners, ensuring that icons (like the 'Clear All' cross) are rendered cleanly and consistently."
+    question: "How does soil pH influence the effectiveness of biological nitrogen fixation?",
+    answer: "Rhizobia bacteria that fix nitrogen in legume roots work best in neutral to slightly acidic soils (pH 6.0-7.0)."
   },
   {
-    question: "What is the role of 'CartesianGrid' in the charts?",
-    answer: "'CartesianGrid' draws a grid within the chart area, providing visual guides that help users read and compare data points more easily."
+    question: "What is the impact of soil pH on mycorrhizal fungi?",
+    answer: "Mycorrhizal fungi, which help plants absorb nutrients, are most active in slightly acidic to neutral soils (pH 6.0-7.0)."
   },
   {
-    question: "How does 'XAxis' and 'YAxis' function in the charts?",
-    answer: "'XAxis' and 'YAxis' define the horizontal and vertical axes of the charts, respectively, displaying labels and scales for the data being plotted."
+    question: "How does soil pH affect the availability of sulfur?",
+    answer: "Sulfur availability is generally good across a wide pH range, but very acidic soils can reduce sulfur availability to plants."
   },
   {
-    question: "What is the purpose of the 'Label' component on the Y-axis?",
-    answer: "The 'Label' component provides a descriptive title for the Y-axis, clarifying what the numerical values on that axis represent (e.g., 'Lime (tonnes/ha)' or 'pH Change')."
+    question: "What is the role of soil pH in determining soil color?",
+    answer: "Soil pH can influence soil color through its effect on iron compounds. Acidic soils often have reddish colors due to iron oxides, while alkaline soils may have more grayish tones."
   },
   {
-    question: "How does 'domain={[0, (dataMax: number) => dataMax * 1.2]}' affect the X-axis scale for the pH change chart?",
-    answer: "This domain setting ensures the X-axis starts at zero and extends slightly beyond the maximum data value (120% of dataMax), providing appropriate scaling for the pH change values."
+    question: "How does soil pH affect the effectiveness of foliar fertilizers?",
+    answer: "While foliar fertilizers are applied to leaves, soil pH can affect the overall plant health and nutrient uptake efficiency, indirectly affecting foliar fertilizer effectiveness."
   },
   {
-    question: "What is the significance of 'barSize={40}' for the bar charts?",
-    answer: "'barSize={40}' sets a fixed width for the bars in the bar chart, controlling their visual appearance and ensuring they are appropriately sized within the chart area."
+    question: "What is the relationship between soil pH and water quality?",
+    answer: "Soil pH affects the leaching of nutrients and potential contaminants into groundwater, influencing water quality in agricultural areas."
   },
   {
-    question: "How does 'layout=\"vertical\"' change the bar chart orientation?",
-    answer: "'layout=\"vertical\"' configures the bar chart to display bars horizontally, with categories on the Y-axis and values on the X-axis, which can be useful for certain data representations."
+    question: "How does soil pH influence the success of crop rotation?",
+    answer: "Different crops have different pH preferences, so soil pH management is important for successful crop rotation and maintaining soil health."
   },
   {
-    question: "What is the purpose of the 'text-base-content/70' class for text?",
-    answer: "This Tailwind CSS class sets the text color to a slightly muted version of the base content color, often used for secondary text or descriptions to create visual hierarchy."
+    question: "What is the impact of soil pH on the effectiveness of organic fertilizers?",
+    answer: "Organic fertilizers release nutrients through microbial decomposition, which is most efficient in neutral to slightly acidic soils."
   },
   {
-    question: "How does the 'font-mono text-xs bg-base-200 p-2 rounded-md' class style the formula display?",
-    answer: "These Tailwind CSS classes style the formula as monospace, extra-small text, with a light background, padding, and rounded corners, making it stand out as code or a specific formula."
+    question: "How does soil pH affect the availability of boron?",
+    answer: "Boron availability is highest in neutral to slightly acidic soils (pH 6.0-7.0) and decreases in both very acidic and alkaline soils."
   },
   {
-    question: "What is the benefit of using 'flex justify-between items-center' for result rows?",
-    answer: "These Tailwind CSS classes arrange elements in a row, distributing space between them ('justify-between') and vertically aligning them ('items-center'), creating a clean and balanced display for results."
+    question: "What is the role of soil pH in determining soil salinity?",
+    answer: "While pH and salinity are different properties, alkaline soils often have higher salt content, and pH management can help control soil salinity issues."
   },
   {
-    question: "How does the 'text-primary' and 'text-accent' classes color the results?",
-    answer: "These DaisyUI classes apply the primary and accent colors from the theme to the text, visually highlighting key results and maintaining a consistent design language."
+    question: "How does soil pH influence the effectiveness of soil fumigation?",
+    answer: "Soil pH can affect the effectiveness and persistence of soil fumigants, with some being more effective at certain pH levels."
   },
   {
-    question: "What is the purpose of the 'shadow-xs' class on result cards?",
-    answer: "The 'shadow-xs' class (likely Tailwind CSS) adds a small, subtle shadow to the cards, giving them a slight lift and visual separation from the background."
+    question: "What is the relationship between soil pH and soil compaction?",
+    answer: "Soil pH affects the activity of soil organisms that help maintain soil structure, indirectly influencing soil compaction and root penetration."
   },
   {
-    question: "How does the 'btn-ghost btn-sm justify-start px-2' class style the 'About' toggle button?",
-    answer: "These DaisyUI and Tailwind CSS classes style the button as a subtle, ghost-like button, small in size, aligned to the start, with horizontal padding, suitable for toggling content visibility."
+    question: "How does soil pH affect the availability of chlorine?",
+    answer: "Chlorine availability is generally good across most pH ranges, but very acidic soils can reduce chlorine availability to plants."
   },
   {
-    question: "What is the role of the 'transition-transform' class on the SVG icon?",
-    answer: "This Tailwind CSS class applies a smooth transition effect to the SVG icon's transform property, making the rotation animation (when toggling the 'About' section) visually appealing."
+    question: "What is the impact of soil pH on the effectiveness of soil conditioners?",
+    answer: "The effectiveness of soil conditioners like gypsum can be influenced by soil pH, with some working better in specific pH ranges."
   },
   {
-    question: "What is the significance of the 'form-control' class for input fields?",
-    answer: "This DaisyUI class groups related form elements (label, input, helper text) and applies consistent styling, ensuring proper spacing and alignment for form inputs."
+    question: "How does soil pH influence the success of no-till farming?",
+    answer: "Soil pH management is crucial in no-till systems as it affects nutrient availability and microbial activity in the surface soil layers."
   },
   {
-    question: "How does the 'input input-bordered w-full' class style the input fields?",
-    answer: "These DaisyUI and Tailwind CSS classes style the input fields with a border, making them visually distinct, and ensure they take up the full width of their container."
+    question: "What is the role of soil pH in determining soil fertility?",
+    answer: "Soil pH is a fundamental factor in soil fertility as it directly affects the availability of all essential plant nutrients."
   },
   {
-    question: "What is the purpose of the 'label' and 'label-text' classes for input descriptions?",
-    answer: "The 'label' class provides accessibility for form controls, and 'label-text' styles the text associated with the input, ensuring clear descriptions for each field."
+    question: "How does soil pH affect the effectiveness of precision agriculture?",
+    answer: "Soil pH variability across fields affects nutrient availability and crop response, making pH management important for precision agriculture success."
   },
   {
-    question: "What is the significance of the 'min=\"0\" max=\"14\"' attributes for pH inputs?",
-    answer: "These attributes constrain the input for pH values to the standard pH scale (0-14), ensuring valid data entry."
-  },
-  {
-    question: "How does the 'select' element for soil texture and liming material improve user experience?",
-    answer: "The 'select' element provides predefined lists of options, making data entry easier and more consistent for the user, reducing potential errors and guiding choices."
-  },
-  {
-    question: "What is the purpose of the 'text-warning' class in the 'About' section note?",
-    answer: "The 'text-warning' class (from DaisyUI) applies a warning color to the text, drawing the user's attention to important disclaimers or limitations of the tool, such as the simplified nature of the model."
-  },
-  {
-    question: "How does the 'h-72 mt-4' classes for the chart container contribute to the layout?",
-    answer: "These Tailwind CSS classes set a fixed height of 72 units (e.g., 18rem or 288px) for the chart container and add a top margin of 4 units, ensuring the charts have sufficient space and are well-separated from preceding elements."
-  },
-  {
-    question: "What is the role of the 'Legend' component in the charts?",
-    answer: "The 'Legend' component helps users understand what each bar or line in the chart represents, especially when multiple data series are displayed, by providing labels and corresponding colors."
-  },
-  {
-    question: "How does the 'Tooltip' component enhance data visualization?",
-    answer: "The 'Tooltip' component displays detailed information about a specific data point when the user hovers over it on the chart, providing precise values and context."
-  },
-  {
-    question: "Why is it important to have a 'Clear All' button?",
-    answer: "A 'Clear All' button enhances usability by allowing users to quickly reset all input fields and calculated results, facilitating new calculations without manually clearing each field."
-  },
-  {
-    question: "How does the 'flex justify-end' class help with button placement?",
-    answer: "This Tailwind CSS class aligns items to the end of the flex container, typically used to place buttons like 'Clear All' on the right side of a section, improving layout and user flow."
-  },
-  {
-    question: "What is the role of the 'btn btn-outline btn-sm gap-2' classes for the 'Clear All' button?",
-    answer: "These DaisyUI classes style the button as an outlined, small button with a gap between its content and icon, making it visually distinct from the primary calculate button while maintaining a clean design."
-  },
-  {
-    question: "How does the 'h-72 mt-4' classes for the chart container contribute to the layout?",
-    answer: "These Tailwind CSS classes set a fixed height of 72 units (e.g., 18rem or 288px) for the chart container and add a top margin of 4 units, ensuring the charts have sufficient space and are well-separated from preceding elements."
-  },
-  {
-    question: "What is the purpose of the 'Label' component on the Y-axis of the charts?",
-    answer: "The 'Label' component provides a descriptive title for the Y-axis, clarifying what the numerical values on that axis represent (e.g., 'Lime (tonnes/ha)' or 'pH Change'), improving chart readability."
-  },
-  {
-    question: "What is the significance of 'barSize={40}' for the bar charts?",
-    answer: "'barSize={40}' sets a fixed width for the bars in the bar chart, controlling their visual appearance and ensuring they are appropriately sized within the chart area."
-  },
-  {
-    question: "How does 'layout=\"vertical\"' change the bar chart orientation?",
-    answer: "'layout=\"vertical\"' configures the bar chart to display bars horizontally, with categories on the Y-axis and values on the X-axis, which can be useful for certain data representations."
-  },
-  {
-    question: "What is the purpose of the 'text-base-content/70' class for text?",
-    answer: "This Tailwind CSS class sets the text color to a slightly muted version of the base content color, often used for secondary text or descriptions to create visual hierarchy."
-  },
-  {
-    question: "How does the 'font-mono text-xs bg-base-200 p-2 rounded-md' class style the formula display?",
-    answer: "These Tailwind CSS classes style the formula as monospace, extra-small text, with a light background, padding, and rounded corners, making it stand out as code or a specific formula."
-  },
-  {
-    question: "What is the benefit of using 'flex justify-between items-center' for result rows?",
-    answer: "These Tailwind CSS classes arrange elements in a row, distributing space between them ('justify-between') and vertically aligning them ('items-center'), creating a clean and balanced display for results."
-  },
-  {
-    question: "How does the 'text-primary' and 'text-accent' classes color the results?",
-    answer: "These DaisyUI classes apply the primary and accent colors from the theme to the text, visually highlighting key results and maintaining a consistent design language."
-  },
-  {
-    question: "What is the purpose of the 'shadow-xs' class on result cards?",
-    answer: "The 'shadow-xs' class (likely Tailwind CSS) adds a small, subtle shadow to the cards, giving them a slight lift and visual separation from the background."
-  },
-  {
-    question: "How does the 'btn-ghost btn-sm justify-start px-2' class style the 'About' toggle button?",
-    answer: "These DaisyUI and Tailwind CSS classes style the button as a subtle, ghost-like button, small in size, aligned to the start, with horizontal padding, suitable for toggling content visibility."
-  },
-  {
-    question: "What is the role of the 'transition-transform' class on the SVG icon?",
-    answer: "This Tailwind CSS class applies a smooth transition effect to the SVG icon's transform property, making the rotation animation (when toggling the 'About' section) visually appealing."
-  },
-  {
-    question: "What is the significance of the 'form-control' class for input fields?",
-    answer: "This DaisyUI class groups related form elements (label, input, helper text) and applies consistent styling, ensuring proper spacing and alignment for form inputs."
-  },
-  {
-    question: "How does the 'input input-bordered w-full' class style the input fields?",
-    answer: "These DaisyUI and Tailwind CSS classes style the input fields with a border, making them visually distinct, and ensure they take up the full width of their container."
-  },
-  {
-    question: "What is the purpose of the 'label' and 'label-text' classes for input descriptions?",
-    answer: "The 'label' class provides accessibility for form controls, and 'label-text' styles the text associated with the input, ensuring clear descriptions for each field."
+    question: "What is the relationship between soil pH and climate change adaptation?",
+    answer: "Understanding and managing soil pH is important for adapting agricultural systems to climate change, as pH affects plant stress tolerance and nutrient efficiency."
   }
 ];

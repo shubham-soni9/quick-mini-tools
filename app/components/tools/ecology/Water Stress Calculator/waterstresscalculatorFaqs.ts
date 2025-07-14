@@ -128,167 +128,147 @@ export const waterstresscalculatorFAQs = [
     answer: "The 'stress level' output categorizes the calculated water stress index into qualitative levels (Low, Moderate, High, Extreme), making the results easier to interpret at a glance."
   },
   {
-    question: "Why are different colors used for stress levels in the output?",
-    answer: "Different colors (e.g., green for low, red for extreme) are used to provide immediate visual feedback on the severity of water stress, enhancing user understanding."
+    question: "What is virtual water and how does it relate to water stress?",
+    answer: "Virtual water is the water embedded in the production of goods and services. Understanding virtual water trade helps assess the true water footprint of regions and can influence water stress calculations."
   },
   {
-    question: "How does the 'About this tool' section help users?",
-    answer: "The 'About this tool' section provides a comprehensive explanation of the calculator's purpose, the concepts of water stress and scarcity, causes, impacts, and important limitations."
+    question: "How does urbanization affect water stress?",
+    answer: "Urbanization increases water demand, reduces natural water infiltration, and often leads to water pollution, all of which can exacerbate water stress in urban areas."
   },
   {
-    question: "Why are DaisyUI components used in the tool's design?",
-    answer: "DaisyUI components provide a consistent, modern, and responsive user interface with pre-designed elements like cards, buttons, and form controls, streamlining the development process and ensuring a good user experience."
+    question: "What is the role of groundwater in water stress?",
+    answer: "Groundwater is a critical resource that can buffer against water stress, but over-extraction can lead to depletion and increased stress in the long term."
   },
   {
-    question: "How does 'recharts' enhance the calculator's output?",
-    answer: "'Recharts' is a charting library that allows for the creation of interactive and visually appealing graphs (like bar charts), making the calculated results easier to understand and interpret for users."
+    question: "How does water stress affect biodiversity?",
+    answer: "Water stress can lead to habitat loss, reduced water quality, and changes in ecosystem structure, all of which negatively impact aquatic and terrestrial biodiversity."
   },
   {
-    question: "What is the purpose of the 'ResponsiveContainer' in the charts?",
-    answer: "'ResponsiveContainer' ensures that the charts automatically adjust their size to fit the available space, making the tool mobile-friendly and ensuring a good user experience across different devices."
+    question: "What is the relationship between water stress and energy production?",
+    answer: "Energy production requires significant water resources, while water treatment and distribution require energy, creating a water-energy nexus that affects both sectors."
   },
   {
-    question: "Why are 'hsl(var(--p))' and 'hsl(var(--su))' used for chart colors?",
-    answer: "These are likely CSS custom properties (variables) from a theming system (like DaisyUI) that define primary and success colors in HSL format, ensuring the charts match the overall theme of the application."
+    question: "How does water stress impact food security?",
+    answer: "Water stress directly affects agricultural productivity, potentially leading to food shortages, increased food prices, and reduced food security, especially in water-scarce regions."
   },
   {
-    question: "What is the role of the 'Tooltip' and 'Legend' in the charts?",
-    answer: "The 'Tooltip' provides detailed information when a user hovers over a data point, and the 'Legend' helps users understand what each bar or line in the chart represents, improving data interpretation."
+    question: "What is the role of transboundary water management?",
+    answer: "Many water resources cross political boundaries, requiring international cooperation to manage water stress and prevent conflicts over shared water resources."
   },
   {
-    question: "How does the 'step' attribute for number inputs improve user experience?",
-    answer: "The 'step' attribute defines the legal number intervals for an input field. For example, 'step=\"1\"' ensures whole numbers for population and water volumes, which is appropriate for these inputs."
+    question: "How does water stress affect public health?",
+    answer: "Water stress can lead to inadequate sanitation, waterborne diseases, and reduced access to clean drinking water, all of which negatively impact public health."
   },
   {
-    question: "What is the significance of the 'card bg-base-100' classes?",
-    answer: "These classes are likely from DaisyUI, styling elements as 'cards' with a background color defined by the 'base-100' theme variable, providing a clean and structured layout for sections of the tool."
+    question: "What is the impact of water stress on economic development?",
+    answer: "Water stress can limit economic growth by constraining industrial development, reducing agricultural productivity, and increasing costs for water-intensive sectors."
   },
   {
-    question: "How does the 'flex flex-col lg:flex-row' class contribute to responsiveness?",
-    answer: "This Tailwind CSS class makes the layout a vertical column by default ('flex-col') but switches to a horizontal row ('flex-row') on large screens ('lg:'), ensuring the tool adapts well to different screen sizes."
+    question: "How does water stress affect gender equality?",
+    answer: "In many regions, women and girls bear the burden of water collection when water is scarce, affecting their education, health, and economic opportunities."
   },
   {
-    question: "What is the purpose of the 'divider' component in the results summary?",
-    answer: "A 'divider' is a UI element used to visually separate content, making the results summary more organized and easier to read by breaking up different pieces of information."
+    question: "What is the role of technology in addressing water stress?",
+    answer: "Technology can help address water stress through improved water treatment, smart irrigation systems, leak detection, and water monitoring and management tools."
   },
   {
-    question: "Why is input validation important in this calculator?",
-    answer: "Input validation ensures that users enter appropriate values (e.g., positive numbers, withdrawal not exceeding availability), preventing errors in calculations and providing helpful feedback to the user."
+    question: "How does water stress affect migration patterns?",
+    answer: "Severe water stress can force people to migrate in search of better water access, contributing to environmental migration and potential social conflicts."
   },
   {
-    question: "How does the 'clearAll' function enhance usability?",
-    answer: "The 'clearAll' function allows users to quickly reset all input fields and calculated results, facilitating new calculations and improving the overall user experience."
+    question: "What is the relationship between water stress and climate adaptation?",
+    answer: "Addressing water stress is a key component of climate adaptation strategies, as climate change is expected to exacerbate water scarcity in many regions."
   },
   {
-    question: "What is the benefit of using 'useState' and 'useMemo' hooks in React?",
-    answer: "'useState' manages the component's state (inputs, results), allowing for dynamic updates. 'useMemo' optimizes performance by memoizing (caching) chart data, preventing unnecessary re-calculations on re-renders."
+    question: "How does water stress affect indigenous communities?",
+    answer: "Indigenous communities often have traditional water management practices and may be disproportionately affected by water stress due to their dependence on local water resources."
   },
   {
-    question: "How does the 'showAbout' state variable control the 'About' section?",
-    answer: "The 'showAbout' state variable is a boolean that toggles the visibility of the 'About this tool' section, allowing users to expand or collapse it as needed, improving UI cleanliness."
+    question: "What is the role of water stress in conflict?",
+    answer: "Water stress can contribute to social and political conflicts, especially in regions where water resources are shared or where access to water is inequitable."
   },
   {
-    question: "What is the purpose of the 'tabs tabs-boxed' component for charts?",
-    answer: "This DaisyUI component creates a tabbed interface, allowing users to switch between different chart views (e.g., 'Stress Index' and 'Per Capita Availability') without cluttering the display."
+    question: "How does water stress affect tourism?",
+    answer: "Water stress can impact tourism by reducing water availability for tourist facilities, affecting natural attractions like lakes and rivers, and limiting recreational activities."
   },
   {
-    question: "Why is 'toFixed(2)' used for displaying results?",
-    answer: "'toFixed(2)' formats numerical results to two decimal places, ensuring consistency and readability, especially for percentages and per capita values."
+    question: "What is the relationship between water stress and land use?",
+    answer: "Land use changes, such as deforestation and urbanization, can affect water availability and quality, contributing to water stress in affected regions."
   },
   {
-    question: "What is the role of the 'placeholder' attribute in input fields?",
-    answer: "The 'placeholder' attribute provides a hint to the user about what kind of information is expected in an input field (e.g., 'e.g., 1000'), improving usability."
+    question: "How does water stress affect cultural practices?",
+    answer: "Water stress can threaten cultural practices that depend on water resources, such as traditional fishing, water-based ceremonies, and cultural landscapes."
   },
   {
-    question: "How does the 'label-text-alt' class enhance input descriptions?",
-    answer: "This class (likely from DaisyUI) styles alternative or secondary label text, providing additional context or units for input fields in a visually distinct manner."
+    question: "What is the role of education in addressing water stress?",
+    answer: "Education about water conservation, sustainable water use, and water management can help reduce water stress by changing behaviors and building capacity."
   },
   {
-    question: "What is the significance of the 'btn btn-primary' class for the calculate button?",
-    answer: "'btn btn-primary' styles the button as a primary action button using DaisyUI's theming, making it visually prominent and indicating its main function."
+    question: "How does water stress affect infrastructure planning?",
+    answer: "Water stress requires careful infrastructure planning to ensure water security, including investments in water storage, treatment, and distribution systems."
   },
   {
-    question: "How does the 'error' state variable provide user feedback?",
-    answer: "The 'error' state variable stores and displays error messages (e.g., 'text-error' class) when input validation fails, guiding them to correct their entries."
+    question: "What is the relationship between water stress and disaster risk?",
+    answer: "Water stress can increase vulnerability to disasters like droughts and floods, while also affecting the capacity to respond to and recover from such events."
   },
   {
-    question: "What is the purpose of the 'space-y-4' class in the main container?",
-    answer: "This Tailwind CSS utility class adds vertical spacing between child elements, creating a clean and organized layout with appropriate visual separation."
+    question: "How does water stress affect innovation?",
+    answer: "Water stress can drive innovation in water technologies, management practices, and policy approaches as societies seek solutions to water challenges."
   },
   {
-    question: "How does the 'card-title' class contribute to the UI?",
-    answer: "The 'card-title' class (likely DaisyUI) styles headings within card components, ensuring consistent typography and visual hierarchy for section titles."
+    question: "What is the role of water stress in sustainable development?",
+    answer: "Addressing water stress is essential for achieving sustainable development goals, particularly those related to clean water, food security, and environmental protection."
   },
   {
-    question: "What is the benefit of using 'h-fit w-full lg:w-2/5' for the input section?",
-    answer: "These Tailwind CSS classes ensure the input section takes up full width on small screens ('w-full') but only 40% width on large screens ('lg:w-2/5'), and its height adjusts to content ('h-fit'), optimizing layout for different devices."
+    question: "How does water stress affect water governance?",
+    answer: "Water stress requires effective water governance that balances competing demands, ensures equitable access, and promotes sustainable water management."
   },
   {
-    question: "Why is 'strokeLinecap' and 'strokeLinejoin' used in SVG icons?",
-    answer: "These SVG attributes control the appearance of line endings and corners, ensuring that icons (like the 'Clear All' cross) are rendered cleanly and consistently."
+    question: "What is the relationship between water stress and water rights?",
+    answer: "Water stress can complicate water rights systems and lead to conflicts over water allocation, requiring clear and equitable water rights frameworks."
   },
   {
-    question: "What is the role of 'CartesianGrid' in the charts?",
-    answer: "'CartesianGrid' draws a grid within the chart area, providing visual guides that help users read and compare data points more easily."
+    question: "How does water stress affect water quality?",
+    answer: "Water stress can lead to reduced water quality as pollutants become more concentrated in limited water volumes, and as water treatment becomes more challenging."
   },
   {
-    question: "How does 'XAxis' and 'YAxis' function in the charts?",
-    answer: "'XAxis' and 'YAxis' define the horizontal and vertical axes of the charts, respectively, displaying labels and scales for the data being plotted."
+    question: "What is the role of water stress in ecosystem services?",
+    answer: "Water stress can reduce the provision of ecosystem services that depend on water, such as water purification, flood regulation, and habitat provision."
   },
   {
-    question: "What is the purpose of the 'Label' component on the Y-axis?",
-    answer: "The 'Label' component provides a descriptive title for the Y-axis, clarifying what the numerical values on that axis represent (e.g., 'Stress Index (%)')."
+    question: "How does water stress affect water diplomacy?",
+    answer: "Water stress can require diplomatic efforts to manage shared water resources, prevent conflicts, and promote cooperation between countries and regions."
   },
   {
-    question: "How does 'domain={[0, 100]}' affect the Y-axis scale for the stress index chart?",
-    answer: "Setting the domain to [0, 100] ensures the Y-axis for the stress index chart always ranges from 0% to 100%, providing a consistent and easily interpretable scale for percentages."
+    question: "What is the relationship between water stress and water security?",
+    answer: "Water stress directly threatens water security by reducing the availability and reliability of water resources needed for human well-being and ecosystem health."
   },
   {
-    question: "What is the significance of 'barSize={40}' for the bar charts?",
-    answer: "'barSize={40}' sets a fixed width for the bars in the bar chart, controlling their visual appearance and ensuring they are appropriately sized within the chart area."
+    question: "How does water stress affect water resilience?",
+    answer: "Water stress can reduce water resilience by depleting water resources and reducing the capacity of systems to absorb and recover from water-related shocks."
   },
   {
-    question: "How does 'layout=\"vertical\"' change the bar chart orientation?",
-    answer: "'layout=\"vertical\"' configures the bar chart to display bars horizontally, with categories on the Y-axis and values on the X-axis, which can be useful for certain data representations."
+    question: "What is the role of water stress in water policy?",
+    answer: "Water stress influences water policy development, requiring policies that promote water conservation, efficient use, and sustainable management practices."
   },
   {
-    question: "What is the purpose of the 'text-base-content/70' class for text?",
-    answer: "This Tailwind CSS class sets the text color to a slightly muted version of the base content color, often used for secondary text or descriptions to create visual hierarchy."
+    question: "How does water stress affect water research?",
+    answer: "Water stress drives research priorities in hydrology, water management, and related fields, as scientists seek to understand and address water challenges."
   },
   {
-    question: "How does the 'font-mono text-xs bg-base-200 p-2 rounded-md' class style the formula display?",
-    answer: "These Tailwind CSS classes style the formula as monospace, extra-small text, with a light background, padding, and rounded corners, making it stand out as code or a specific formula."
+    question: "What is the relationship between water stress and water technology?",
+    answer: "Water stress accelerates the development and adoption of water technologies, from efficient irrigation systems to advanced water treatment methods."
   },
   {
-    question: "What is the benefit of using 'flex justify-between items-center' for result rows?",
-    answer: "These Tailwind CSS classes arrange elements in a row, distributing space between them ('justify-between') and vertically aligning them ('items-center'), creating a clean and balanced display for results."
+    question: "How does water stress affect water planning?",
+    answer: "Water stress requires comprehensive water planning that considers multiple uses, future scenarios, and the need for sustainable water management strategies."
   },
   {
-    question: "How does the 'text-primary' and 'text-accent' classes color the results?",
-    answer: "These DaisyUI classes apply the primary and accent colors from the theme to the text, visually highlighting key results and maintaining a consistent design language."
+    question: "What is the role of water stress in water assessment?",
+    answer: "Water stress is a key indicator in water assessments, helping to evaluate the sustainability of water use and the effectiveness of water management practices."
   },
   {
-    question: "What is the purpose of the 'shadow-xs' class on result cards?",
-    answer: "The 'shadow-xs' class (likely Tailwind CSS) adds a small, subtle shadow to the cards, giving them a slight lift and visual separation from the background."
-  },
-  {
-    question: "How does the 'btn-ghost btn-sm justify-start px-2' class style the 'About' toggle button?",
-    answer: "These DaisyUI and Tailwind CSS classes style the button as a subtle, ghost-like button, small in size, aligned to the start, with horizontal padding, suitable for toggling content visibility."
-  },
-  {
-    question: "What is the role of the 'transition-transform' class on the SVG icon?",
-    answer: "This Tailwind CSS class applies a smooth transition effect to the SVG icon's transform property, making the rotation animation (when toggling the 'About' section) visually appealing."
-  },
-  {
-    question: "What is the significance of the 'form-control' class for input fields?",
-    answer: "This DaisyUI class groups related form elements (label, input, helper text) and applies consistent styling, ensuring proper spacing and alignment for form inputs."
-  },
-  {
-    question: "How does the 'input input-bordered w-full' class style the input fields?",
-    answer: "These DaisyUI and Tailwind CSS classes style the input fields with a border, making them visually distinct, and ensure they take up the full width of their container."
-  },
-  {
-    question: "What is the purpose of the 'label' and 'label-text' classes for input descriptions?",
-    answer: "The 'label' class provides accessibility for form controls, and 'label-text' styles the text associated with the input, ensuring clear descriptions for each field."
+    question: "How does water stress affect water protection?",
+    answer: "Water stress highlights the importance of water protection measures, including source water protection, pollution prevention, and ecosystem conservation."
   }
 ];

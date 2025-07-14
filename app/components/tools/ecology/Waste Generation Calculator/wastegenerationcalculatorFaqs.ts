@@ -116,163 +116,159 @@ export const wastegenerationcalculatorFAQs = [
     answer: "Waste audits involve systematically analyzing a waste stream to determine its quantity and composition. They provide accurate data for waste management planning and are more precise than general estimates."
   },
   {
-    question: "How does the 'About this tool' section help users?",
-    answer: "The 'About this tool' section provides a comprehensive explanation of the calculator's purpose, the concepts of waste generation and composition, its applications, and important limitations."
+    question: "What is the relationship between waste generation and climate change?",
+    answer: "Waste generation contributes to climate change through methane emissions from landfills, energy consumption in waste processing, and the carbon footprint of producing goods that become waste."
   },
   {
-    question: "Why are DaisyUI components used in the tool's design?",
-    answer: "DaisyUI components provide a consistent, modern, and responsive user interface with pre-designed elements like cards, buttons, and form controls, streamlining the development process and ensuring a good user experience."
+    question: "How does waste generation affect resource depletion?",
+    answer: "Waste generation represents the loss of valuable resources that could be reused or recycled, contributing to the depletion of finite natural resources and increasing environmental impacts."
   },
   {
-    question: "How does 'recharts' enhance the calculator's output?",
-    answer: "'Recharts' is a charting library that allows for the creation of interactive and visually appealing graphs (like pie charts and bar charts), making the calculated results easier to understand and interpret for users."
+    question: "What is the role of extended producer responsibility (EPR)?",
+    answer: "EPR policies require manufacturers to take responsibility for the end-of-life management of their products, encouraging design for recyclability and reducing waste generation."
   },
   {
-    question: "What is the purpose of the 'ResponsiveContainer' in the charts?",
-    answer: "'ResponsiveContainer' ensures that the charts automatically adjust their size to fit the available space, making the tool mobile-friendly and ensuring a good user experience across different devices."
+    question: "How does waste generation affect public health?",
+    answer: "Improper waste management can lead to water and air pollution, disease transmission, and exposure to hazardous materials, all of which negatively impact public health."
   },
   {
-    question: "Why are various colors used for waste composition in the pie chart?",
-    answer: "Different colors are used to visually distinguish between various waste material categories (organic, paper, plastic, etc.), making the pie chart easy to read and understand."
+    question: "What is the impact of waste generation on biodiversity?",
+    answer: "Waste generation affects biodiversity through habitat destruction from landfills, pollution of ecosystems, and the extraction of resources needed to produce goods that become waste."
   },
   {
-    question: "What is the role of the 'Tooltip' and 'Legend' in the charts?",
-    answer: "The 'Tooltip' provides detailed information (e.g., mass in kg) when a user hovers over a segment in the pie chart or a bar in the bar chart, and the 'Legend' helps users understand what each color represents."
+    question: "How does waste generation affect water quality?",
+    answer: "Improper waste disposal can lead to water pollution through leachate from landfills, litter entering water bodies, and contamination from hazardous waste."
   },
   {
-    question: "How does the 'step' attribute for number inputs improve user experience?",
-    answer: "The 'step' attribute defines the legal number intervals for an input field. For example, 'step=\"1\"' for population and percentages ensures whole numbers, while 'step=\"0.01\"' for waste per capita allows for decimal inputs."
+    question: "What is the role of waste generation in urban planning?",
+    answer: "Understanding waste generation patterns is essential for urban planning, including the siting of waste facilities, transportation routes, and infrastructure development."
   },
   {
-    question: "What is the significance of the 'card bg-base-100' classes?",
-    answer: "These classes are likely from DaisyUI, styling elements as 'cards' with a background color defined by the 'base-100' theme variable, providing a clean and structured layout for sections of the tool."
+    question: "How does waste generation affect economic costs?",
+    answer: "Waste generation imposes economic costs through collection, transportation, treatment, and disposal expenses, as well as the loss of valuable materials that could be recovered."
   },
   {
-    question: "How does the 'flex flex-col lg:flex-row' class contribute to responsiveness?",
-    answer: "This Tailwind CSS class makes the layout a vertical column by default ('flex-col') but switches to a horizontal row ('flex-row') on large screens ('lg:'), ensuring the tool adapts well to different screen sizes."
+    question: "What is the relationship between waste generation and consumption patterns?",
+    answer: "Waste generation is directly linked to consumption patterns, with higher consumption typically leading to increased waste generation unless offset by waste reduction efforts."
   },
   {
-    question: "What is the purpose of the 'divider' component in the results summary?",
-    answer: "A 'divider' is a UI element used to visually separate content, making the results summary more organized and easier to read by breaking up different pieces of information."
+    question: "How does waste generation affect energy consumption?",
+    answer: "Waste generation affects energy consumption through the energy required to produce goods that become waste, transport waste, and process waste through various treatment methods."
   },
   {
-    question: "Why is input validation important in this calculator?",
-    answer: "Input validation ensures that users enter appropriate values (e.g., positive numbers, percentages summing to 100%), preventing errors in calculations and providing helpful feedback to the user."
+    question: "What is the role of waste generation in sustainable development?",
+    answer: "Reducing waste generation is essential for sustainable development, as it conserves resources, reduces environmental impacts, and supports economic efficiency."
   },
   {
-    question: "How does the 'clearAll' function enhance usability?",
-    answer: "The 'clearAll' function allows users to quickly reset all input fields and calculated results, facilitating new calculations and improving the overall user experience."
+    question: "How does waste generation affect social equity?",
+    answer: "Waste generation can affect social equity through the disproportionate siting of waste facilities in disadvantaged communities and the unequal distribution of waste management services."
   },
   {
-    question: "What is the benefit of using 'useState' and 'useMemo' hooks in React?",
-    answer: "'useState' manages the component's state (inputs, results), allowing for dynamic updates. 'useMemo' optimizes performance by memoizing (caching) chart data, preventing unnecessary re-calculations on re-renders."
+    question: "What is the impact of waste generation on food security?",
+    answer: "Food waste generation affects food security by reducing the availability of food for consumption and wasting the resources used to produce, transport, and store food."
   },
   {
-    question: "How does the 'showAbout' state variable control the 'About' section?",
-    answer: "The 'showAbout' state variable is a boolean that toggles the visibility of the 'About this tool' section, allowing users to expand or collapse it as needed, improving UI cleanliness."
+    question: "How does waste generation affect air quality?",
+    answer: "Waste generation affects air quality through emissions from waste transportation, processing, and disposal, particularly from landfills and incineration facilities."
   },
   {
-    question: "What is the purpose of the 'tabs tabs-boxed' component for charts?",
-    answer: "This DaisyUI component creates a tabbed interface, allowing users to switch between different chart views (e.g., 'Waste Composition' and 'Total Waste') without cluttering the display."
+    question: "What is the role of waste generation in environmental justice?",
+    answer: "Waste generation raises environmental justice concerns when waste facilities are disproportionately located in marginalized communities, leading to environmental and health impacts."
   },
   {
-    question: "Why is 'toFixed(2)' used for displaying results?",
-    answer: "'toFixed(2)' formats numerical results to two decimal places, ensuring consistency and readability, especially for mass values."
+    question: "How does waste generation affect soil quality?",
+    answer: "Waste generation affects soil quality through contamination from improper disposal, leaching of pollutants from landfills, and the loss of organic matter that could be returned to soil."
   },
   {
-    question: "What is the role of the 'placeholder' attribute in input fields?",
-    answer: "The 'placeholder' attribute provides a hint to the user about what kind of information is expected in an input field (e.g., 'e.g., 1000'), improving usability."
+    question: "What is the relationship between waste generation and technology?",
+    answer: "Technology can help reduce waste generation through improved product design, more efficient manufacturing processes, and better waste management and recycling technologies."
   },
   {
-    question: "How does the 'label-text-alt' class enhance input descriptions?",
-    answer: "This class (likely from DaisyUI) styles alternative or secondary label text, providing additional context or units for input fields in a visually distinct manner."
+    question: "How does waste generation affect cultural practices?",
+    answer: "Waste generation can affect cultural practices by changing consumption patterns, influencing traditional resource use, and creating new waste management challenges for cultural activities."
   },
   {
-    question: "What is the significance of the 'btn btn-primary' class for the calculate button?",
-    answer: "'btn btn-primary' styles the button as a primary action button using DaisyUI's theming, making it visually prominent and indicating its main function."
+    question: "What is the role of waste generation in policy development?",
+    answer: "Understanding waste generation patterns is essential for developing effective waste management policies, regulations, and incentives to reduce waste and improve resource efficiency."
   },
   {
-    question: "How does the 'error' state variable provide user feedback?",
-    answer: "The 'error' state variable stores and displays error messages (e.g., 'text-error' class) when input validation fails, guiding them to correct their entries."
+    question: "How does waste generation affect innovation?",
+    answer: "Waste generation challenges can drive innovation in product design, materials science, waste processing technologies, and circular economy business models."
   },
   {
-    question: "What is the purpose of the 'space-y-4' class in the main container?",
-    answer: "This Tailwind CSS utility class adds vertical spacing between child elements, creating a clean and organized layout with appropriate visual separation."
+    question: "What is the impact of waste generation on tourism?",
+    answer: "Waste generation can affect tourism through environmental degradation, reduced aesthetic appeal of destinations, and increased costs for waste management in tourist areas."
   },
   {
-    question: "How does the 'card-title' class contribute to the UI?",
-    answer: "The 'card-title' class (likely DaisyUI) styles headings within card components, ensuring consistent typography and visual hierarchy for section titles."
+    question: "How does waste generation affect education?",
+    answer: "Waste generation provides opportunities for environmental education, teaching about resource conservation, responsible consumption, and sustainable waste management practices."
   },
   {
-    question: "What is the benefit of using 'h-fit w-full lg:w-2/5' for the input section?",
-    answer: "These Tailwind CSS classes ensure the input section takes up full width on small screens ('w-full') but only 40% width on large screens ('lg:w-2/5'), and its height adjusts to content ('h-fit'), optimizing layout for different devices."
+    question: "What is the relationship between waste generation and infrastructure?",
+    answer: "Waste generation patterns influence infrastructure needs, including waste collection systems, processing facilities, transportation networks, and disposal sites."
   },
   {
-    question: "Why is 'strokeLinecap' and 'strokeLinejoin' used in SVG icons?",
-    answer: "These SVG attributes control the appearance of line endings and corners, ensuring that icons (like the 'Clear All' cross) are rendered cleanly and consistently."
+    question: "How does waste generation affect community resilience?",
+    answer: "High waste generation can reduce community resilience by increasing dependence on external waste management services and creating vulnerability to waste-related environmental hazards."
   },
   {
-    question: "What is the role of 'CartesianGrid' in the charts?",
-    answer: "'CartesianGrid' draws a grid within the chart area, providing visual guides that help users read and compare data points more easily."
+    question: "What is the role of waste generation in disaster management?",
+    answer: "Waste generation is a critical consideration in disaster management, as disasters can create large amounts of debris and waste that must be managed to support recovery efforts."
   },
   {
-    question: "How does 'XAxis' and 'YAxis' function in the charts?",
-    answer: "'XAxis' and 'YAxis' define the horizontal and vertical axes of the charts, respectively, displaying labels and scales for the data being plotted."
+    question: "How does waste generation affect international trade?",
+    answer: "Waste generation affects international trade through the export and import of waste materials, regulations on waste trade, and the environmental impacts of transporting waste across borders."
   },
   {
-    question: "What is the purpose of the 'Label' component on the Y-axis?",
-    answer: "The 'Label' component provides a descriptive title for the Y-axis, clarifying what the numerical values on that axis represent (e.g., 'Total Waste (kg)')."
+    question: "What is the impact of waste generation on indigenous communities?",
+    answer: "Waste generation can affect indigenous communities through environmental degradation of traditional lands, changes in resource availability, and impacts on cultural practices."
   },
   {
-    question: "How does 'domain={[0, (dataMax: number) => dataMax * 1.2]}' affect the X-axis scale for the total waste chart?",
-    answer: "This domain setting ensures the X-axis starts at zero and extends slightly beyond the maximum data value (120% of dataMax), providing appropriate scaling for the total waste values."
+    question: "How does waste generation affect gender roles?",
+    answer: "Waste generation and management can affect gender roles, with women often bearing a disproportionate burden of waste-related health impacts and waste management responsibilities."
   },
   {
-    question: "What is the significance of 'barSize={40}' for the bar charts?",
-    answer: "'barSize={40}' sets a fixed width for the bars in the bar chart, controlling their visual appearance and ensuring they are appropriately sized within the chart area."
+    question: "What is the relationship between waste generation and human rights?",
+    answer: "Waste generation can affect human rights through environmental degradation, health impacts, and the displacement of communities for waste management facilities."
   },
   {
-    question: "How does 'layout=\"vertical\"' change the bar chart orientation?",
-    answer: "'layout=\"vertical\"' configures the bar chart to display bars horizontally, with categories on the Y-axis and values on the X-axis, which can be useful for certain data representations."
+    question: "How does waste generation affect future generations?",
+    answer: "Current waste generation patterns affect future generations through environmental degradation, resource depletion, and the long-term impacts of waste disposal on ecosystems and human health."
   },
   {
-    question: "What is the purpose of the 'text-base-content/70' class for text?",
-    answer: "This Tailwind CSS class sets the text color to a slightly muted version of the base content color, often used for secondary text or descriptions to create visual hierarchy."
+    question: "What is the role of waste generation in global sustainability?",
+    answer: "Addressing waste generation is essential for global sustainability, as it affects resource conservation, environmental protection, and the transition to more sustainable consumption patterns."
   },
   {
-    question: "How does the 'font-mono text-xs bg-base-200 p-2 rounded-md' class style the formula display?",
-    answer: "These Tailwind CSS classes style the formula as monospace, extra-small text, with a light background, padding, and rounded corners, making it stand out as code or a specific formula."
+    question: "How does waste generation affect ecosystem services?",
+    answer: "Waste generation affects ecosystem services through pollution, habitat destruction, and the loss of resources that could support ecosystem functions and human well-being."
   },
   {
-    question: "What is the benefit of using 'flex justify-between items-center' for result rows?",
-    answer: "These Tailwind CSS classes arrange elements in a row, distributing space between them ('justify-between') and vertically aligning them ('items-center'), creating a clean and balanced display for results."
+    question: "What is the impact of waste generation on cultural heritage?",
+    answer: "Waste generation can affect cultural heritage through environmental degradation of culturally significant sites and the loss of traditional knowledge related to resource use and waste management."
   },
   {
-    question: "How does the 'text-primary' and 'text-accent' classes color the results?",
-    answer: "These DaisyUI classes apply the primary and accent colors from the theme to the text, visually highlighting key results and maintaining a consistent design language."
+    question: "How does waste generation affect scientific research?",
+    answer: "Waste generation provides opportunities for scientific research in materials science, environmental engineering, waste treatment technologies, and sustainable resource management."
   },
   {
-    question: "What is the purpose of the 'shadow-xs' class on result cards?",
-    answer: "The 'shadow-xs' class (likely Tailwind CSS) adds a small, subtle shadow to the cards, giving them a slight lift and visual separation from the background."
+    question: "What is the relationship between waste generation and economic development?",
+    answer: "Waste generation patterns reflect economic development levels and can influence economic efficiency through resource use, waste management costs, and opportunities for waste-based industries."
   },
   {
-    question: "How does the 'btn-ghost btn-sm justify-start px-2' class style the 'About' toggle button?",
-    answer: "These DaisyUI and Tailwind CSS classes style the button as a subtle, ghost-like button, small in size, aligned to the start, with horizontal padding, suitable for toggling content visibility."
+    question: "How does waste generation affect social cohesion?",
+    answer: "Waste generation can affect social cohesion through community conflicts over waste facilities, shared responsibility for waste reduction, and collective action for sustainable waste management."
   },
   {
-    question: "What is the role of the 'transition-transform' class on the SVG icon?",
-    answer: "This Tailwind CSS class applies a smooth transition effect to the SVG icon's transform property, making the rotation animation (when toggling the 'About' section) visually appealing."
+    question: "What is the role of waste generation in environmental governance?",
+    answer: "Waste generation is a key concern in environmental governance, requiring coordinated policies, regulations, and stakeholder engagement to address waste-related environmental challenges."
   },
   {
-    question: "What is the significance of the 'form-control' class for input fields?",
-    answer: "This DaisyUI class groups related form elements (label, input, helper text) and applies consistent styling, ensuring proper spacing and alignment for form inputs."
+    question: "How does waste generation affect human well-being?",
+    answer: "Waste generation affects human well-being through environmental quality, public health, resource availability, and the social and economic costs of waste management."
   },
   {
-    question: "How does the 'input input-bordered w-full' class style the input fields?",
-    answer: "These DaisyUI and Tailwind CSS classes style the input fields with a border, making them visually distinct, and ensure they take up the full width of their container."
-  },
-  {
-    question: "What is the purpose of the 'label' and 'label-text' classes for input descriptions?",
-    answer: "The 'label' class provides accessibility for form controls, and 'label-text' styles the text associated with the input, ensuring clear descriptions for each field."
+    question: "What is the impact of waste generation on planetary boundaries?",
+    answer: "Waste generation contributes to exceeding planetary boundaries through resource depletion, pollution, and environmental degradation that threatens Earth's life-support systems."
   }
 ];

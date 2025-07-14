@@ -120,167 +120,151 @@ export const soilmoisturecalculatorFAQs = [
     answer: "Gravimetric percentage is based on mass and is common in lab analysis, while volumetric percentage is based on volume and is more directly applicable to irrigation and water balance calculations."
   },
   {
-    question: "How does the 'About this tool' section help users?",
-    answer: "The 'About this tool' section provides a comprehensive explanation of the calculator's purpose, the concepts of soil moisture and water holding capacity, its applications, and important limitations."
+    question: "What is the relationship between soil moisture and soil structure?",
+    answer: "Soil moisture affects soil structure by influencing the stability of soil aggregates. Too much moisture can cause slaking, while too little can lead to crusting."
   },
   {
-    question: "Why are DaisyUI components used in the tool's design?",
-    answer: "DaisyUI components provide a consistent, modern, and responsive user interface with pre-designed elements like cards, buttons, and form controls, streamlining the development process and ensuring a good user experience."
+    question: "How does soil moisture affect microbial activity?",
+    answer: "Most soil microorganisms require adequate moisture for activity. Too little moisture limits microbial processes, while too much can create anaerobic conditions."
   },
   {
-    question: "How does 'recharts' enhance the calculator's output?",
-    answer: "'Recharts' is a charting library that allows for the creation of interactive and visually appealing graphs (like bar charts), making the calculated results easier to understand and interpret for users."
+    question: "What is the role of soil moisture in carbon cycling?",
+    answer: "Soil moisture influences the rate of organic matter decomposition and carbon mineralization, affecting soil carbon storage and greenhouse gas emissions."
   },
   {
-    question: "What is the purpose of the 'ResponsiveContainer' in the charts?",
-    answer: "'ResponsiveContainer' ensures that the charts automatically adjust their size to fit the available space, making the tool mobile-friendly and ensuring a good user experience across different devices."
+    question: "How does soil moisture affect root development?",
+    answer: "Optimal soil moisture promotes healthy root growth, while water stress can limit root elongation and branching, affecting overall plant development."
   },
   {
-    question: "Why are 'hsl(var(--p))' and 'hsl(var(--ac))' used for chart colors?",
-    answer: "These are likely CSS custom properties (variables) from a theming system (like DaisyUI) that define primary and accent colors in HSL format, ensuring the charts match the overall theme of the application."
+    question: "What is the relationship between soil moisture and erosion?",
+    answer: "Soil moisture affects erosion by influencing soil cohesion and infiltration rates. Very dry or saturated soils are more prone to erosion than moderately moist soils."
   },
   {
-    question: "What is the role of the 'Tooltip' and 'Legend' in the charts?",
-    answer: "The 'Tooltip' provides detailed information when a user hovers over a data point, and the 'Legend' helps users understand what each bar or line in the chart represents, improving data interpretation."
+    question: "How does soil moisture influence pesticide effectiveness?",
+    answer: "Soil moisture affects the availability and movement of pesticides in soil, influencing their effectiveness and potential for leaching or runoff."
   },
   {
-    question: "How does the 'step' attribute for number inputs improve user experience?",
-    answer: "The 'step' attribute defines the legal number intervals for an input field. For example, 'step=\"0.1\"' allows for precise decimal inputs for percentages."
+    question: "What is the role of soil moisture in drought monitoring?",
+    answer: "Soil moisture is a key indicator of drought conditions, helping assess agricultural drought severity and guide drought response measures."
   },
   {
-    question: "What is the significance of the 'card bg-base-100' classes?",
-    answer: "These classes are likely from DaisyUI, styling elements as 'cards' with a background color defined by the 'base-100' theme variable, providing a clean and structured layout for sections of the tool."
+    question: "How does soil moisture affect groundwater recharge?",
+    answer: "Soil moisture levels influence the rate of water percolation to groundwater, affecting aquifer recharge and groundwater availability."
   },
   {
-    question: "How does the 'flex flex-col lg:flex-row' class contribute to responsiveness?",
-    answer: "This Tailwind CSS class makes the layout a vertical column by default ('flex-col') but switches to a horizontal row ('flex-row') on large screens ('lg:'), ensuring the tool adapts well to different screen sizes."
+    question: "What is the relationship between soil moisture and climate?",
+    answer: "Soil moisture influences local climate through its effect on evapotranspiration, surface temperature, and atmospheric humidity."
   },
   {
-    question: "What is the purpose of the 'divider' component in the results summary?",
-    answer: "A 'divider' is a UI element used to visually separate content, making the results summary more organized and easier to read by breaking up different pieces of information."
+    question: "How does soil moisture affect soil salinity?",
+    answer: "Soil moisture influences salt movement and accumulation in soil, affecting soil salinity and plant growth in arid and semi-arid regions."
   },
   {
-    question: "Why is input validation important in this calculator?",
-    answer: "Input validation ensures that users enter appropriate values (e.g., positive numbers, dry weight less than wet weight), preventing errors in calculations and providing helpful feedback to the user."
+    question: "What is the role of soil moisture in precision agriculture?",
+    answer: "Soil moisture monitoring enables precision irrigation, optimizing water use efficiency and crop productivity across variable field conditions."
   },
   {
-    question: "How does the 'clearAll' function enhance usability?",
-    answer: "The 'clearAll' function allows users to quickly reset all input fields and calculated results, facilitating new calculations and improving the overall user experience."
+    question: "How does soil moisture affect soil aeration?",
+    answer: "Soil moisture content determines the balance between water and air in soil pores, affecting root respiration and microbial activity."
   },
   {
-    question: "What is the benefit of using 'useState' and 'useMemo' hooks in React?",
-    answer: "'useState' manages the component's state (inputs, results), allowing for dynamic updates. 'useMemo' optimizes performance by memoizing (caching) chart data, preventing unnecessary re-calculations on re-renders."
+    question: "What is the relationship between soil moisture and soil pH?",
+    answer: "Soil moisture can influence pH through its effect on chemical reactions, ion exchange, and the activity of acid-producing microorganisms."
   },
   {
-    question: "How does the 'showAbout' state variable control the 'About' section?",
-    answer: "The 'showAbout' state variable is a boolean that toggles the visibility of the 'About this tool' section, allowing users to expand or collapse it as needed, improving UI cleanliness."
+    question: "How does soil moisture affect soil fertility?",
+    answer: "Soil moisture influences nutrient availability, organic matter decomposition, and microbial activity, all of which affect soil fertility."
   },
   {
-    question: "What is the purpose of the 'tabs tabs-boxed' component for charts?",
-    answer: "This DaisyUI component creates a tabbed interface, allowing users to switch between different chart views (e.g., 'Moisture Content' and 'Plant Available Water') without cluttering the display."
+    question: "What is the role of soil moisture in ecosystem services?",
+    answer: "Soil moisture supports ecosystem services like water purification, carbon sequestration, and habitat provision for soil organisms."
   },
   {
-    question: "Why is 'toFixed(2)' used for displaying results?",
-    answer: "'toFixed(2)' formats numerical results to two decimal places, ensuring consistency and readability, especially for percentages and water depth."
+    question: "How does soil moisture affect soil biodiversity?",
+    answer: "Soil moisture influences the diversity and activity of soil organisms, from bacteria and fungi to earthworms and other soil fauna."
   },
   {
-    question: "What is the role of the 'placeholder' attribute in input fields?",
-    answer: "The 'placeholder' attribute provides a hint to the user about what kind of information is expected in an input field (e.g., 'e.g., 150'), improving usability."
+    question: "What is the relationship between soil moisture and land use?",
+    answer: "Different land uses (agriculture, forestry, urban) affect soil moisture patterns through changes in vegetation, soil management, and surface characteristics."
   },
   {
-    question: "How does the 'label-text-alt' class enhance input descriptions?",
-    answer: "This class (likely from DaisyUI) styles alternative or secondary label text, providing additional context or units for input fields in a visually distinct manner."
+    question: "How does soil moisture affect soil restoration?",
+    answer: "Soil moisture management is crucial for successful soil restoration, influencing plant establishment and soil structure recovery."
   },
   {
-    question: "What is the significance of the 'btn btn-primary' class for the calculate button?",
-    answer: "'btn btn-primary' styles the button as a primary action button using DaisyUI's theming, making it visually prominent and indicating its main function."
+    question: "What is the role of soil moisture in watershed management?",
+    answer: "Soil moisture affects runoff generation, infiltration, and water quality, making it important for watershed-scale water management."
   },
   {
-    question: "How does the 'error' state variable provide user feedback?",
-    answer: "The 'error' state variable stores and displays error messages (e.g., 'text-error' class) when input validation fails, guiding them to correct their entries."
+    question: "How does soil moisture affect soil carbon sequestration?",
+    answer: "Soil moisture influences the balance between carbon inputs (plant growth) and outputs (decomposition), affecting soil carbon storage."
   },
   {
-    question: "What is the purpose of the 'space-y-4' class in the main container?",
-    answer: "This Tailwind CSS utility class adds vertical spacing between child elements, creating a clean and organized layout with appropriate visual separation."
+    question: "What is the relationship between soil moisture and soil health?",
+    answer: "Soil moisture is a fundamental indicator of soil health, affecting physical, chemical, and biological soil properties and processes."
   },
   {
-    question: "How does the 'card-title' class contribute to the UI?",
-    answer: "The 'card-title' class (likely DaisyUI) styles headings within card components, ensuring consistent typography and visual hierarchy for section titles."
+    question: "How does soil moisture affect soil resilience?",
+    answer: "Optimal soil moisture enhances soil resilience to disturbances like drought, flooding, and land use changes."
   },
   {
-    question: "What is the benefit of using 'h-fit w-full lg:w-2/5' for the input section?",
-    answer: "These Tailwind CSS classes ensure the input section takes up full width on small screens ('w-full') but only 40% width on large screens ('lg:w-2/5'), and its height adjusts to content ('h-fit'), optimizing layout for different devices."
+    question: "What is the role of soil moisture in sustainable agriculture?",
+    answer: "Efficient soil moisture management is essential for sustainable agriculture, optimizing water use while maintaining soil health and productivity."
   },
   {
-    question: "Why is 'strokeLinecap' and 'strokeLinejoin' used in SVG icons?",
-    answer: "These SVG attributes control the appearance of line endings and corners, ensuring that icons (like the 'Clear All' cross) are rendered cleanly and consistently."
+    question: "How does soil moisture affect soil conservation?",
+    answer: "Soil moisture influences erosion susceptibility and soil structure stability, affecting soil conservation practices and outcomes."
   },
   {
-    question: "What is the role of 'CartesianGrid' in the charts?",
-    answer: "'CartesianGrid' draws a grid within the chart area, providing visual guides that help users read and compare data points more easily."
+    question: "What is the relationship between soil moisture and food security?",
+    answer: "Soil moisture directly affects crop yields and agricultural productivity, making it crucial for global food security."
   },
   {
-    question: "How does 'XAxis' and 'YAxis' function in the charts?",
-    answer: "'XAxis' and 'YAxis' define the horizontal and vertical axes of the charts, respectively, displaying labels and scales for the data being plotted."
+    question: "How does soil moisture affect soil remediation?",
+    answer: "Soil moisture influences the effectiveness of remediation techniques for contaminated soils, affecting contaminant mobility and degradation."
   },
   {
-    question: "What is the purpose of the 'Label' component on the Y-axis?",
-    answer: "The 'Label' component provides a descriptive title for the Y-axis, clarifying what the numerical values on that axis represent (e.g., 'Moisture (%)' or 'mm')."
+    question: "What is the role of soil moisture in urban soils?",
+    answer: "Urban soil moisture patterns are affected by impervious surfaces, altered drainage, and urban heat islands, requiring special management considerations."
   },
   {
-    question: "How does 'domain={[0, 100]}' affect the Y-axis scale for the moisture chart?",
-    answer: "Setting the domain to [0, 100] ensures the Y-axis for the moisture chart always ranges from 0% to 100%, providing a consistent and easily interpretable scale for percentages."
+    question: "How does soil moisture affect soil-plant interactions?",
+    answer: "Soil moisture mediates the complex interactions between soil properties, plant roots, and soil organisms, affecting ecosystem functioning."
   },
   {
-    question: "How does 'domain={[0, (dataMax: number) => dataMax * 1.2]}' affect the X-axis scale for the PAW chart?",
-    answer: "This domain setting ensures the X-axis starts at zero and extends slightly beyond the maximum data value (120% of dataMax), providing appropriate scaling for the PAW values."
+    question: "What is the relationship between soil moisture and soil evolution?",
+    answer: "Soil moisture influences soil formation processes, affecting mineral weathering, organic matter accumulation, and soil profile development over time."
   },
   {
-    question: "What is the significance of 'barSize={40}' for the bar charts?",
-    answer: "'barSize={40}' sets a fixed width for the bars in the bar chart, controlling their visual appearance and ensuring they are appropriately sized within the chart area."
+    question: "How does soil moisture affect soil monitoring?",
+    answer: "Soil moisture is a key parameter in soil monitoring programs, providing insights into soil conditions and management effectiveness."
   },
   {
-    question: "How does 'layout=\"vertical\"' change the bar chart orientation?",
-    answer: "'layout=\"vertical\"' configures the bar chart to display bars horizontally, with categories on the Y-axis and values on the X-axis, which can be useful for certain data representations."
+    question: "What is the role of soil moisture in soil policy?",
+    answer: "Soil moisture considerations inform soil and water management policies, affecting agricultural, environmental, and land use regulations."
   },
   {
-    question: "What is the purpose of the 'text-base-content/70' class for text?",
-    answer: "This Tailwind CSS class sets the text color to a slightly muted version of the base content color, often used for secondary text or descriptions to create visual hierarchy."
+    question: "How does soil moisture affect soil education?",
+    answer: "Understanding soil moisture is fundamental to soil science education, connecting physical, chemical, and biological soil processes."
   },
   {
-    question: "How does the 'font-mono text-xs bg-base-200 p-2 rounded-md' class style the formula display?",
-    answer: "These Tailwind CSS classes style the formula as monospace, extra-small text, with a light background, padding, and rounded corners, making it stand out as code or a specific formula."
+    question: "What is the relationship between soil moisture and soil research?",
+    answer: "Soil moisture is a critical variable in soil research, affecting experimental design and interpretation of soil-related studies."
   },
   {
-    question: "What is the benefit of using 'flex justify-between items-center' for result rows?",
-    answer: "These Tailwind CSS classes arrange elements in a row, distributing space between them ('justify-between') and vertically aligning them ('items-center'), creating a clean and balanced display for results."
+    question: "How does soil moisture affect soil technology?",
+    answer: "Advances in soil moisture sensing and management technology are driving innovations in precision agriculture and environmental monitoring."
   },
   {
-    question: "How does the 'text-primary' and 'text-accent' classes color the results?",
-    answer: "These DaisyUI classes apply the primary and accent colors from the theme to the text, visually highlighting key results and maintaining a consistent design language."
+    question: "What is the role of soil moisture in soil planning?",
+    answer: "Soil moisture considerations are essential for land use planning, affecting decisions about agriculture, development, and conservation."
   },
   {
-    question: "What is the purpose of the 'shadow-xs' class on result cards?",
-    answer: "The 'shadow-xs' class (likely Tailwind CSS) adds a small, subtle shadow to the cards, giving them a slight lift and visual separation from the background."
+    question: "How does soil moisture affect soil assessment?",
+    answer: "Soil moisture is a key indicator in soil quality assessment, reflecting soil function and management effectiveness."
   },
   {
-    question: "How does the 'btn-ghost btn-sm justify-start px-2' class style the 'About' toggle button?",
-    answer: "These DaisyUI and Tailwind CSS classes style the button as a subtle, ghost-like button, small in size, aligned to the start, with horizontal padding, suitable for toggling content visibility."
-  },
-  {
-    question: "What is the role of the 'transition-transform' class on the SVG icon?",
-    answer: "This Tailwind CSS class applies a smooth transition effect to the SVG icon's transform property, making the rotation animation (when toggling the 'About' section) visually appealing."
-  },
-  {
-    question: "What is the significance of the 'form-control' class for input fields?",
-    answer: "This DaisyUI class groups related form elements (label, input, helper text) and applies consistent styling, ensuring proper spacing and alignment for form inputs."
-  },
-  {
-    question: "How does the 'input input-bordered w-full' class style the input fields?",
-    answer: "These DaisyUI and Tailwind CSS classes style the input fields with a border, making them visually distinct, and ensure they take up the full width of their container."
-  },
-  {
-    question: "What is the purpose of the 'label' and 'label-text' classes for input descriptions?",
-    answer: "The 'label' class provides accessibility for form controls, and 'label-text' styles the text associated with the input, ensuring clear descriptions for each field."
+    question: "What is the relationship between soil moisture and soil protection?",
+    answer: "Maintaining appropriate soil moisture levels is crucial for protecting soil resources from degradation and ensuring long-term productivity."
   }
 ];

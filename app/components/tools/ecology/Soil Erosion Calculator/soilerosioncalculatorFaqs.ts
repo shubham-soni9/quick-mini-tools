@@ -148,111 +148,151 @@ export const soilerosioncalculatorFAQs = [
     answer: "This unit expresses the mass of soil lost per unit area per year, providing a standardized measure for comparing erosion rates across different locations or management scenarios."
   },
   {
-    question: "Why is input validation important in this calculator?",
-    answer: "Input validation ensures that users enter appropriate values (e.g., positive numbers for factors), preventing errors in calculations and providing helpful feedback."
+    question: "What is wind erosion and how does it differ from water erosion?",
+    answer: "Wind erosion is the detachment and transport of soil particles by wind, primarily affecting dry, bare soils. It differs from water erosion in its mechanisms and control measures."
   },
   {
-    question: "How does the 'clearAll' function enhance usability?",
-    answer: "The 'clearAll' function allows users to quickly reset all input fields and calculated results, facilitating new calculations and improving the overall user experience."
+    question: "How does soil structure affect erosion resistance?",
+    answer: "Well-aggregated soils with stable structure are more resistant to erosion because aggregates are less easily detached and transported by water or wind."
   },
   {
-    question: "What is the benefit of using 'useState' and 'useMemo' hooks in React?",
-    answer: "'useState' manages the component's state (inputs, results), allowing for dynamic updates. 'useMemo' optimizes performance by memoizing (caching) chart data, preventing unnecessary re-calculations on re-renders."
+    question: "What is the role of soil crusting in erosion?",
+    answer: "Soil crusting reduces infiltration and increases runoff, leading to higher erosion rates. Crusts form when raindrops break down soil aggregates and compact the surface."
   },
   {
-    question: "How does the 'showAbout' state variable control the 'About' section?",
-    answer: "The 'showAbout' state variable is a boolean that toggles the visibility of the 'About this tool' section, allowing users to expand or collapse it as needed, improving UI cleanliness."
+    question: "How does climate change affect soil erosion?",
+    answer: "Climate change can increase erosion through more intense rainfall events, changes in precipitation patterns, and increased drought conditions that reduce vegetation cover."
   },
   {
-    question: "Why is 'toFixed(2)' used for displaying results?",
-    answer: "'toFixed(2)' formats numerical results to two decimal places, ensuring consistency and readability, especially for soil loss rates."
+    question: "What is the relationship between erosion and soil organic carbon?",
+    answer: "Erosion preferentially removes soil organic carbon-rich topsoil, reducing soil fertility and contributing to carbon emissions when eroded material decomposes."
   },
   {
-    question: "What is the role of the 'placeholder' attribute in input fields?",
-    answer: "The 'placeholder' attribute provides a hint to the user about what kind of information is expected in an input field (e.g., 'e.g., 200'), improving usability."
+    question: "How does erosion affect soil biodiversity?",
+    answer: "Erosion removes the habitat and food sources for soil organisms, reducing soil biodiversity and affecting ecosystem functions like nutrient cycling."
   },
   {
-    question: "How does the 'label-text-alt' class enhance input descriptions?",
-    answer: "This class (likely from DaisyUI) styles alternative or secondary label text, providing additional context or units for input fields in a visually distinct manner."
+    question: "What is the role of buffer strips in erosion control?",
+    answer: "Buffer strips of vegetation along watercourses trap sediment, reduce runoff velocity, and filter pollutants, protecting water quality and reducing downstream erosion."
   },
   {
-    question: "What is the significance of the 'btn btn-primary' class for the calculate button?",
-    answer: "'btn btn-primary' styles the button as a primary action button using DaisyUI's theming, making it visually prominent and indicating its main function."
+    question: "How does erosion affect soil water holding capacity?",
+    answer: "Erosion removes the most fertile topsoil with high organic matter content, reducing the soil's ability to hold water and support plant growth."
   },
   {
-    question: "How does the 'error' state variable provide user feedback?",
-    answer: "The 'error' state variable stores and displays error messages (e.g., 'text-error' class) when input validation fails, guiding them to correct their entries."
+    question: "What is the impact of erosion on soil pH?",
+    answer: "Erosion can expose subsoil with different pH characteristics, potentially affecting crop growth and requiring pH management adjustments."
   },
   {
-    question: "What is the purpose of the 'space-y-4' class in the main container?",
-    answer: "This Tailwind CSS utility class adds vertical spacing between child elements, creating a clean and organized layout with appropriate visual separation."
+    question: "How does erosion affect soil nutrient availability?",
+    answer: "Erosion removes nutrient-rich topsoil, reducing the availability of essential nutrients for plant growth and requiring increased fertilizer inputs."
   },
   {
-    question: "How does the 'card-title' class contribute to the UI?",
-    answer: "The 'card-title' class (likely DaisyUI) styles headings within card components, ensuring consistent typography and visual hierarchy for section titles."
+    question: "What is the role of erosion in desertification?",
+    answer: "Severe soil erosion can lead to desertification by removing fertile soil, reducing vegetation cover, and creating conditions unsuitable for plant growth."
   },
   {
-    question: "What is the benefit of using 'h-fit w-full lg:w-2/5' for the input section?",
-    answer: "These Tailwind CSS classes ensure the input section takes up full width on small screens ('w-full') but only 40% width on large screens ('lg:w-2/5'), and its height adjusts to content ('h-fit'), optimizing layout for different devices."
+    question: "How does erosion affect soil temperature?",
+    answer: "Erosion can expose darker subsoil or reduce organic matter content, affecting soil temperature patterns and potentially impacting crop growth."
   },
   {
-    question: "Why is 'strokeLinecap' and 'strokeLinejoin' used in SVG icons?",
-    answer: "These SVG attributes control the appearance of line endings and corners, ensuring that icons (like the 'Clear All' cross) are rendered cleanly and consistently."
+    question: "What is the relationship between erosion and soil compaction?",
+    answer: "Erosion can expose compacted subsoil layers, while the erosion process itself can lead to surface compaction through raindrop impact."
   },
   {
-    question: "What is the role of 'CartesianGrid' in the charts?",
-    answer: "'CartesianGrid' draws a grid within the chart area, providing visual guides that help users read and compare data points more easily."
+    question: "How does erosion affect soil aeration?",
+    answer: "Erosion can expose denser subsoil with poorer aeration, affecting root growth and microbial activity in the remaining soil."
   },
   {
-    question: "How does 'XAxis' and 'YAxis' function in the charts?",
-    answer: "'XAxis' and 'YAxis' define the horizontal and vertical axes of the charts, respectively, displaying labels and scales for the data being plotted."
+    question: "What is the role of erosion in soil formation?",
+    answer: "While erosion is often destructive, it's also part of natural soil formation processes, contributing to the development of soil profiles over geological time."
   },
   {
-    question: "What is the purpose of the 'Label' component on the Y-axis?",
-    answer: "The 'Label' component provides a descriptive title for the Y-axis, clarifying what the numerical values on that axis represent (e.g., 'Soil Loss (tonnes/ha/year)')."
+    question: "How does erosion affect soil salinity?",
+    answer: "Erosion can expose saline subsoil layers or remove surface soil that was helping to leach salts, potentially increasing soil salinity problems."
   },
   {
-    question: "What is the significance of 'barSize={40}' for the bar charts?",
-    answer: "'barSize={40}' sets a fixed width for the bars in the bar chart, controlling their visual appearance and ensuring they are appropriately sized within the chart area."
+    question: "What is the impact of erosion on soil microbial communities?",
+    answer: "Erosion removes the habitat and organic matter that support soil microbial communities, reducing their diversity and activity."
   },
   {
-    question: "What is the purpose of the 'text-base-content/70' class for text?",
-    answer: "This Tailwind CSS class sets the text color to a slightly muted version of the base content color, often used for secondary text or descriptions to create visual hierarchy."
+    question: "How does erosion affect soil restoration efforts?",
+    answer: "Erosion can undermine soil restoration by removing newly established vegetation and soil amendments, requiring additional protection measures."
   },
   {
-    question: "How does the 'font-mono text-xs bg-base-200 p-2 rounded-md' class style the formula display?",
-    answer: "These Tailwind CSS classes style the formula as monospace, extra-small text, with a light background, padding, and rounded corners, making it stand out as code or a specific formula."
+    question: "What is the role of erosion in watershed management?",
+    answer: "Erosion control is fundamental to watershed management, affecting water quality, sediment transport, and downstream ecosystem health."
   },
   {
-    question: "What is the benefit of using 'flex justify-between items-center' for result rows?",
-    answer: "These Tailwind CSS classes arrange elements in a row, distributing space between them ('justify-between') and vertically aligning them ('items-center'), creating a clean and balanced display for results."
+    question: "How does erosion affect soil carbon sequestration?",
+    answer: "Erosion reduces soil carbon sequestration by removing organic matter-rich topsoil and exposing carbon-poor subsoil."
   },
   {
-    question: "How does the 'text-primary' and 'text-accent' classes color the results?",
-    answer: "These DaisyUI classes apply the primary and accent colors from the theme to the text, visually highlighting key results and maintaining a consistent design language."
+    question: "What is the relationship between erosion and soil health?",
+    answer: "Erosion is a major threat to soil health, affecting physical, chemical, and biological soil properties and reducing soil's ability to function."
   },
   {
-    question: "What is the purpose of the 'shadow-xs' class on result cards?",
-    answer: "The 'shadow-xs' class (likely Tailwind CSS) adds a small, subtle shadow to the cards, giving them a slight lift and visual separation from the background."
+    question: "How does erosion affect soil resilience?",
+    answer: "Erosion reduces soil resilience by removing the most fertile and biologically active soil layers, making the remaining soil more vulnerable to further degradation."
   },
   {
-    question: "How does the 'btn-ghost btn-sm justify-start px-2' class style the 'About' toggle button?",
-    answer: "These DaisyUI and Tailwind CSS classes style the button as a subtle, ghost-like button, small in size, aligned to the start, with horizontal padding, suitable for toggling content visibility."
+    question: "What is the role of erosion in sustainable agriculture?",
+    answer: "Controlling erosion is essential for sustainable agriculture, ensuring long-term soil productivity and reducing environmental impacts."
   },
   {
-    question: "What is the role of the 'transition-transform' class on the SVG icon?",
-    answer: "This Tailwind CSS class applies a smooth transition effect to the SVG icon's transform property, making the rotation animation (when toggling the 'About' section) visually appealing."
+    question: "How does erosion affect soil conservation?",
+    answer: "Erosion control is a primary goal of soil conservation, protecting soil resources and maintaining agricultural productivity."
   },
   {
-    question: "What is the significance of the 'form-control' class for input fields?",
-    answer: "This DaisyUI class groups related form elements (label, input, helper text) and applies consistent styling, ensuring proper spacing and alignment for form inputs."
+    question: "What is the relationship between erosion and food security?",
+    answer: "Soil erosion threatens food security by reducing agricultural productivity and degrading the soil resource base needed for crop production."
   },
   {
-    question: "How does the 'input input-bordered w-full' class style the input fields?",
-    answer: "These DaisyUI and Tailwind CSS classes style the input fields with a border, making them visually distinct, and ensure they take up the full width of their container."
+    question: "How does erosion affect soil remediation?",
+    answer: "Erosion can spread contaminated soil and undermine remediation efforts, requiring erosion control as part of cleanup strategies."
   },
   {
-    question: "What is the purpose of the 'label' and 'label-text' classes for input descriptions?",
-    answer: "The 'label' class provides accessibility for form controls, and 'label-text' styles the text associated with the input, ensuring clear descriptions for each field."
+    question: "What is the role of erosion in urban soil management?",
+    answer: "Urban areas face unique erosion challenges from construction activities, requiring specialized erosion control measures and soil management strategies."
+  },
+  {
+    question: "How does erosion affect soil-plant interactions?",
+    answer: "Erosion disrupts soil-plant interactions by removing the soil environment that supports root growth and nutrient uptake."
+  },
+  {
+    question: "What is the relationship between erosion and soil evolution?",
+    answer: "Erosion is a natural process in soil evolution, but accelerated erosion from human activities can outpace natural soil formation rates."
+  },
+  {
+    question: "How does erosion affect soil monitoring?",
+    answer: "Erosion can complicate soil monitoring by changing soil properties and making it difficult to establish baseline conditions for comparison."
+  },
+  {
+    question: "What is the role of erosion in soil policy?",
+    answer: "Erosion control is often addressed in soil and environmental policies, with regulations and incentives to promote conservation practices."
+  },
+  {
+    question: "How does erosion affect soil education?",
+    answer: "Understanding erosion processes and control measures is fundamental to soil science education and sustainable land management training."
+  },
+  {
+    question: "What is the relationship between erosion and soil research?",
+    answer: "Erosion is a major focus of soil research, driving studies on erosion processes, control measures, and their environmental impacts."
+  },
+  {
+    question: "How does erosion affect soil technology?",
+    answer: "Erosion control drives innovation in soil technology, from erosion prediction models to new conservation practices and monitoring tools."
+  },
+  {
+    question: "What is the role of erosion in soil planning?",
+    answer: "Erosion risk assessment and control measures are essential components of land use planning and soil management strategies."
+  },
+  {
+    question: "How does erosion affect soil assessment?",
+    answer: "Erosion is a key indicator in soil quality assessment, reflecting soil degradation and the effectiveness of conservation practices."
+  },
+  {
+    question: "What is the relationship between erosion and soil protection?",
+    answer: "Erosion control is fundamental to soil protection, preventing the loss of valuable soil resources and maintaining soil functions."
   }
 ];
