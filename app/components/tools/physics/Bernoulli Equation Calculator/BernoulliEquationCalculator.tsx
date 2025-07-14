@@ -6,16 +6,11 @@ import {
   Line,
   BarChart,
   Bar,
-  PieChart,
-  Pie,
-  Cell,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
-  ResponsiveContainer,
-  AreaChart,
-  Area
+  ResponsiveContainer
 } from 'recharts';
 
 interface BernoulliInputs {
@@ -56,18 +51,24 @@ export default function BernoulliEquationCalculator() {
   });
   const [result, setResult] = useState<CalculationResult | null>(null);
   const [error, setError] = useState("");
-  const [history, setHistory] = useState<any[]>([]);
+  const [history, setHistory] = useState<Array<{
+    mode: string;
+    pressure1: number;
+    velocity1: number;
+    height1: number;
+    pressure2: number;
+    velocity2: number;
+    height2: number;
+    density: number;
+    bernoulliConstant: number;
+    timestamp: Date;
+  }>>([]);
   const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
   const [activeChart, setActiveChart] = useState<'pressure_flow' | 'velocity_profile' | 'energy_breakdown'>('pressure_flow');
   const [isCalculated, setIsCalculated] = useState(false);
 
   // Constants
   const g = 9.81; // gravitational acceleration m/s²
-
-  // Bernoulli equation: P₁ + ½ρv₁² + ρgh₁ = P₂ + ½ρv₂² + ρgh₂
-  function calculateBernoulli(p1: number, v1: number, h1: number, p2: number, v2: number, h2: number, ρ: number): number {
-    return p1 + 0.5 * ρ * v1 * v1 + ρ * g * h1 - (p2 + 0.5 * ρ * v2 * v2 + ρ * g * h2);
-  }
 
   // Calculate pressure from Bernoulli equation
   function calculatePressure(p1: number, v1: number, h1: number, v2: number, h2: number, ρ: number): number {
@@ -222,10 +223,12 @@ export default function BernoulliEquationCalculator() {
     }
   ] : [];
 
-  const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
-
   // Custom tooltips
-  const PressureTooltip = ({ active, payload, label }: any) => {
+  const PressureTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -239,7 +242,11 @@ export default function BernoulliEquationCalculator() {
     return null;
   };
 
-  const VelocityTooltip = ({ active, payload, label }: any) => {
+  const VelocityTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">

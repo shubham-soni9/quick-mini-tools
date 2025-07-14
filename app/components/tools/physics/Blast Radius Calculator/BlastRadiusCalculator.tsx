@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -185,14 +185,7 @@ export default function BlastRadiusCalculator() {
     setIsCalculated(false);
   };
 
-  // Prepare data for charts
-  const blastData = isCalculated ? [
-    { name: 'Blast Radius', value: blastDetails.blastRadius, unit: 'm' },
-    { name: 'Safety Distance', value: blastDetails.safetyDistance, unit: 'm' },
-    { name: 'Current Distance', value: blastDetails.distance, unit: 'm' }
-  ] : [];
 
-  const COLORS = ['#FF6B6B', '#4ECDC4', '#45B7D1'];
 
   // Prepare comparison data
   const comparisonData = isCalculated ? [
@@ -202,11 +195,15 @@ export default function BlastRadiusCalculator() {
   ] : [];
 
   // Custom tooltip for distance analysis
-  const DistanceTooltip = ({ active, payload, label }: any) => {
+  const DistanceTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ dataKey: string; value: number }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
-      const overpressure = payload.find((item: any) => item.dataKey === 'overpressure')?.value;
-      const impulse = payload.find((item: any) => item.dataKey === 'impulse')?.value;
-      const safetyFactor = payload.find((item: any) => item.dataKey === 'safetyFactor')?.value;
+      const overpressure = payload.find((item) => item.dataKey === 'overpressure')?.value;
+      const impulse = payload.find((item) => item.dataKey === 'impulse')?.value;
+      const safetyFactor = payload.find((item) => item.dataKey === 'safetyFactor')?.value;
       
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -185,7 +185,11 @@ export default function CapacitanceCalculator() {
   ];
 
   // Custom tooltip for energy chart
-  const EnergyTooltip = ({ active, payload, label }: any) => {
+  const EnergyTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">

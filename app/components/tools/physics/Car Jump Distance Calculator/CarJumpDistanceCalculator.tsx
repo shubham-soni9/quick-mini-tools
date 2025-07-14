@@ -151,7 +151,11 @@ export default function CarJumpCalculator() {
     URL.revokeObjectURL(url);
   };
 
-  const CustomTooltip = ({ active, payload, label }: any) => {
+  const CustomTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ payload: { x: number }; value: number }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       const heightUnit = params.heightUnit === 'm' ? 'm' : 'ft';
       return (

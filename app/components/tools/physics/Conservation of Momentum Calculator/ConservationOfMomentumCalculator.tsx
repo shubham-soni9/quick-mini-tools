@@ -106,8 +106,8 @@ export default function MomentumCalculator() {
          throw new Error("Calculation resulted in an invalid number (Infinity or NaN). Please check your inputs.");
       }
 
-    } catch (error: any) {
-      errorMessage = error.message;
+    } catch (error: unknown) {
+      errorMessage = error instanceof Error ? error.message : 'An unknown error occurred';
       solvedValue = 'Error';
     }
     

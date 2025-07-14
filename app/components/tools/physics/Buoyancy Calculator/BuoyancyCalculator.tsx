@@ -13,9 +13,7 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  ResponsiveContainer,
-  AreaChart,
-  Area
+  ResponsiveContainer
 } from 'recharts';
 
 interface BuoyancyInputs {
@@ -49,7 +47,18 @@ export default function BuoyancyCalculator() {
   });
   const [result, setResult] = useState<CalculationResult | null>(null);
   const [error, setError] = useState("");
-  const [history, setHistory] = useState<any[]>([]);
+  const [history, setHistory] = useState<Array<{
+    mode: string;
+    objectVolume: number;
+    objectMass: number;
+    objectDensity: number;
+    fluidDensity: number;
+    buoyantForce: number;
+    weight: number;
+    netForce: number;
+    floatationStatus: string;
+    timestamp: Date;
+  }>>([]);
   const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
   const [activeChart, setActiveChart] = useState<'force_comparison' | 'density_analysis' | 'submersion_breakdown'>('force_comparison');
   const [isCalculated, setIsCalculated] = useState(false);
@@ -213,7 +222,11 @@ export default function BuoyancyCalculator() {
   const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
 
   // Custom tooltips
-  const ForceTooltip = ({ active, payload, label }: any) => {
+  const ForceTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -227,7 +240,11 @@ export default function BuoyancyCalculator() {
     return null;
   };
 
-  const DensityTooltip = ({ active, payload, label }: any) => {
+  const DensityTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
