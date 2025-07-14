@@ -106,9 +106,9 @@ export default function JwtDebuggerTool() {
   return (
     <div className="space-y-3">
       {/* Main JWT Decoder Section */}
-      <div className="flex flex-col md:flex-row gap-2">
+      <div className="flex flex-col md:flex-row gap-2 w-full">
       {/* Input Section - Left Side */}
-        <div className="card bg-base-100 shadow-xs h-fit">
+        <div className="card bg-base-100 shadow-xs h-fit flex-shrink-0">
           <div className="card-body space-y-4">
             {/* Header with title and buttons on same row */}
             <div className="flex justify-between items-start gap-4">
@@ -218,11 +218,11 @@ export default function JwtDebuggerTool() {
         </div>
 
         {/* Decoded Parts - Right Side */}
-        <div className="space-y-3">
+        <div className="space-y-3 flex-1 min-w-0">
           {/* Header and Payload - Side by Side */}
-          <div className="flex flex-col lg:flex-row gap-2">
+          <div className="flex flex-col md:flex-row gap-2 w-full">
             {/* Header */}
-            <div className="card bg-base-100 lg:w-1/2 shadow-xs">
+            <div className="card bg-base-100 w-full md:w-1/2 shadow-xs flex-1">
               <div className="card-body">
                 <div className="flex justify-between items-center">
                   <h3 className="card-title text-base">Header</h3>
@@ -257,7 +257,7 @@ export default function JwtDebuggerTool() {
               </div>
             </div>
 
-            <div className="card bg-base-100 lg:w-1/2 shadow-xs">
+            <div className="card bg-base-100 w-full md:w-1/2 shadow-xs flex-1">
               <div className="card-body">
                 <div className="flex justify-between items-center">
                   <h3 className="card-title text-base">Payload</h3>

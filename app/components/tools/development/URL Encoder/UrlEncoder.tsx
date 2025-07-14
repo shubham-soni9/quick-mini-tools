@@ -41,7 +41,7 @@ export default function UrlEncoder() {
   const [decodedText, setDecodedText] = useState('');
   const [operation, setOperation] = useState<'encode' | 'decode'>('encode');
   const [copied, setCopied] = useState<null | 'encoded' | 'decoded'>(null);
-  const [activeChart, setActiveChart] = useState<'analysis' | 'characters' | 'efficiency' | 'comparison'>('analysis');
+  const [activeChart, setActiveChart] = useState<'analysis' | 'efficiency' | 'comparison'>('analysis');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [encodingType, setEncodingType] = useState<'url' | 'uri' | 'component'>('url');
   const [isProcessed, setIsProcessed] = useState(false);
@@ -212,12 +212,7 @@ export default function UrlEncoder() {
 
   const COLORS = ['#0088FE', '#FF8042', '#FFBB28', '#00C49F'];
 
-  // Character frequency data
-  const characterData = encodingStats.slice(0, 10).map(stat => ({
-    character: stat.character,
-    frequency: stat.frequency,
-    encoded: stat.encodedValue
-  }));
+
 
   // Efficiency data
   const efficiencyData = [
@@ -233,23 +228,7 @@ export default function UrlEncoder() {
     { type: 'Compression %', value: Math.abs(Math.round(urlAnalysis.compressionRatio)) }
   ];
 
-  // Custom tooltip for character chart
-  const CharacterTooltip = ({ active, payload, label }: any) => {
-    if (active && payload && payload.length) {
-      return (
-        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
-          <p className="font-semibold">Character: {label}</p>
-          <p className="text-sm">
-            Frequency: <span className="font-medium">{payload[0].value}</span>
-          </p>
-          <p className="text-sm">
-            Encoded: <span className="font-medium">{payload[0].payload.encoded}</span>
-          </p>
-        </div>
-      );
-    }
-    return null;
-  };
+
 
   return (
     <div className="space-y-3">
@@ -484,12 +463,6 @@ export default function UrlEncoder() {
                       Analysis
                     </button>
                     <button
-                      onClick={() => setActiveChart('characters')}
-                      className={`btn btn-xs ${activeChart === 'characters' ? 'btn-primary' : 'btn-ghost'}`}
-                    >
-                      Characters
-                    </button>
-                    <button
                       onClick={() => setActiveChart('efficiency')}
                       className={`btn btn-xs ${activeChart === 'efficiency' ? 'btn-primary' : 'btn-ghost'}`}
                     >
@@ -528,26 +501,7 @@ export default function UrlEncoder() {
                     </ResponsiveContainer>
                   )}
                   
-                  {activeChart === 'characters' && characterData.length > 0 && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart
-                        data={characterData}
-                        margin={{
-                          top: 10,
-                          right: 30,
-                          left: 0,
-                          bottom: 0,
-                        }}
-                      >
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="character" />
-                        <YAxis />
-                        <Tooltip content={<CharacterTooltip />} />
-                        <Bar dataKey="frequency" fill="#0088FE" />
-                        <Legend />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  )}
+
                   
                   {activeChart === 'efficiency' && (
                     <ResponsiveContainer width="100%" height="100%">
