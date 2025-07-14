@@ -6,16 +6,11 @@ import {
   Line,
   BarChart,
   Bar,
-  PieChart,
-  Pie,
-  Cell,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
-  ResponsiveContainer,
-  AreaChart,
-  Area
+  ResponsiveContainer
 } from "recharts";
 
 interface DeBroglieInputs {
@@ -32,6 +27,23 @@ interface CalculationResult {
   frequency: number;
 }
 
+interface HistoryItem {
+  mode: string;
+  mass: number;
+  velocity: number;
+  momentum: number;
+  wavelength: number;
+  energy: number;
+  frequency: number;
+  timestamp: Date;
+}
+
+interface TooltipProps {
+  active?: boolean;
+  payload?: Array<{ value: number }>;
+  label?: string;
+}
+
 export default function DeBroglieWavelengthCalculator() {
   const [inputs, setInputs] = useState<DeBroglieInputs>({
     mass: 9.1093837015e-31, // electron mass
@@ -41,14 +53,13 @@ export default function DeBroglieWavelengthCalculator() {
   });
   const [result, setResult] = useState<CalculationResult | null>(null);
   const [error, setError] = useState("");
-  const [history, setHistory] = useState<any[]>([]);
+  const [history, setHistory] = useState<HistoryItem[]>([]);
   const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
   const [activeChart, setActiveChart] = useState<'wavelength_vs_velocity' | 'wavelength_vs_mass' | 'energy_distribution'>('wavelength_vs_velocity');
   const [isCalculated, setIsCalculated] = useState(false);
 
   // Constants
   const h = 6.62607015e-34; // Planck's constant in J⋅s
-  const c = 299792458; // Speed of light in m/s
 
   // Calculate De Broglie wavelength: λ = h/p
   function calculateWavelength(momentum: number): number {
@@ -170,10 +181,8 @@ export default function DeBroglieWavelengthCalculator() {
     { particle: 'Alpha', mass: 6.64465723e-27, velocity: 1e6, energy: calculateEnergy(6.64465723e-27, 1e6) }
   ];
 
-  const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
-
   // Custom tooltips
-  const WavelengthTooltip = ({ active, payload, label }: any) => {
+  const WavelengthTooltip = ({ active, payload, label }: TooltipProps) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -187,7 +196,7 @@ export default function DeBroglieWavelengthCalculator() {
     return null;
   };
 
-  const MassTooltip = ({ active, payload, label }: any) => {
+  const MassTooltip = ({ active, payload, label }: TooltipProps) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">

@@ -6,16 +6,11 @@ import {
   Line,
   BarChart,
   Bar,
-  PieChart,
-  Pie,
-  Cell,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
-  ResponsiveContainer,
-  AreaChart,
-  Area
+  ResponsiveContainer
 } from "recharts";
 
 interface EinsteinInputs {
@@ -31,6 +26,21 @@ interface CalculationResult {
   equivalentEnergy: number; // in eV
 }
 
+interface HistoryItem {
+  mode: string;
+  mass: number;
+  energy: number;
+  equivalentMass: number;
+  equivalentEnergy: number;
+  timestamp: Date;
+}
+
+interface TooltipProps {
+  active?: boolean;
+  payload?: Array<{ value: number }>;
+  label?: string;
+}
+
 export default function EinsteinMassEnergyCalculator() {
   const [inputs, setInputs] = useState<EinsteinInputs>({
     mass: 1,
@@ -39,7 +49,7 @@ export default function EinsteinMassEnergyCalculator() {
   });
   const [result, setResult] = useState<CalculationResult | null>(null);
   const [error, setError] = useState("");
-  const [history, setHistory] = useState<any[]>([]);
+  const [history, setHistory] = useState<HistoryItem[]>([]);
   const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
   const [activeChart, setActiveChart] = useState<'energy_vs_mass' | 'small_masses' | 'energy_breakdown'>('energy_vs_mass');
   const [isCalculated, setIsCalculated] = useState(false);
@@ -184,10 +194,8 @@ export default function EinsteinMassEnergyCalculator() {
     { object: '1 μg', mass: 0.000000001, energy: calculateEnergy(0.000000001) }
   ];
 
-  const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
-
   // Custom tooltips
-  const EnergyTooltip = ({ active, payload, label }: any) => {
+  const EnergyTooltip = ({ active, payload, label }: TooltipProps) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -201,7 +209,7 @@ export default function EinsteinMassEnergyCalculator() {
     return null;
   };
 
-  const SmallMassTooltip = ({ active, payload, label }: any) => {
+  const SmallMassTooltip = ({ active, payload, label }: TooltipProps) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
