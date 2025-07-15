@@ -28,6 +28,7 @@ interface GForceDetails {
   tangentialVelocity: number;
   period: number;
   frequency: number;
+  showAdvanced: boolean;
 }
 
 interface TimeAnalysis {
@@ -50,15 +51,15 @@ export default function GForceCalculator() {
     gForce: 0,
     tangentialVelocity: 0,
     period: 0,
-    frequency: 0
+    frequency: 0,
+    showAdvanced: false
   });
 
   const [timeAnalysis, setTimeAnalysis] = useState<TimeAnalysis[]>([]);
   const [copied, setCopied] = useState<null | 'summary' | 'analysis'>(null);
-  const [activeChart, setActiveChart] = useState<'gforce' | 'velocity' | 'acceleration' | 'comparison'>('gforce');
-  const [showAdvanced, setShowAdvanced] = useState(false);
-  const [isCalculated, setIsCalculated] = useState(false);
   const [calculationType, setCalculationType] = useState<'centripetal' | 'linear' | 'angular'>('centripetal');
+  const [activeChart, setActiveChart] = useState<'gforce' | 'velocity' | 'acceleration' | 'comparison'>('gforce');
+  const [isCalculated, setIsCalculated] = useState(false);
 
   // Calculate angular velocity from linear velocity and radius
   const calculateAngularVelocity = (velocity: number, radius: number): number => {
@@ -110,7 +111,7 @@ export default function GForceCalculator() {
       const time = (i / steps) * timeRange;
       const velocity = initialVelocity + (time * 2); // Simple linear acceleration model
       const acceleration = calculateCentripetalAcceleration(velocity, radius);
-             const gForce = calculateGForceValue(acceleration);
+      const gForce = calculateGForceValue(acceleration);
       const centripetalForce = calculateCentripetalForce(mass, velocity, radius);
       
       analysis.push({
@@ -202,60 +203,66 @@ export default function GForceCalculator() {
       gForce: 0,
       tangentialVelocity: 0,
       period: 0,
-      frequency: 0
+      frequency: 0,
+      showAdvanced: false
     });
     setTimeAnalysis([]);
     setIsCalculated(false);
   };
 
   // Prepare data for charts
-  const gForceData = isCalculated ? [
-    { name: 'G-Force', value: gForceDetails.gForce, unit: 'g' },
-    { name: 'Centripetal Force', value: gForceDetails.centripetalForce, unit: 'N' },
-    { name: 'Acceleration', value: gForceDetails.gForce * 9.81, unit: 'm/s²' }
-  ] : [];
+  const gForceData = timeAnalysis.map(item => ({
+    time: item.time,
+    gForce: item.gForce
+  }));
 
-  const COLORS = ['#FF6B6B', '#4ECDC4', '#45B7D1'];
+  const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
 
   // Prepare comparison data
-  const comparisonData = isCalculated ? [
-    { parameter: 'G-Force', value: gForceDetails.gForce, unit: 'g' },
-    { parameter: 'Centripetal Force', value: gForceDetails.centripetalForce, unit: 'N' },
-    { parameter: 'Angular Velocity', value: gForceDetails.angularVelocity, unit: 'rad/s' },
-    { parameter: 'Frequency', value: gForceDetails.frequency, unit: 'Hz' }
-  ] : [];
+  const comparisonData = timeAnalysis.map(item => ({
+    parameter: 'G-Force',
+    value: item.gForce,
+    unit: 'g'
+  }));
 
   // Custom tooltip for time analysis
-  const TimeTooltip = ({ active, payload, label }: any) => {
-    if (active && payload && payload.length) {
-      const velocity = payload.find((item: any) => item.dataKey === 'velocity')?.value;
-      const acceleration = payload.find((item: any) => item.dataKey === 'acceleration')?.value;
-      const gForce = payload.find((item: any) => item.dataKey === 'gForce')?.value;
-      const centripetalForce = payload.find((item: any) => item.dataKey === 'centripetalForce')?.value;
-      
-      return (
-        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
-          <p className="font-semibold">Time: {label} s</p>
-          <p className="text-sm">
-            <span className="inline-block w-3 h-3 bg-blue-500 mr-1"></span>
-            Velocity: <span className="font-medium">{velocity?.toFixed(2)} m/s</span>
-          </p>
-          <p className="text-sm">
-            <span className="inline-block w-3 h-3 bg-green-500 mr-1"></span>
-            Acceleration: <span className="font-medium">{acceleration?.toFixed(2)} m/s²</span>
-          </p>
-          <p className="text-sm">
-            <span className="inline-block w-3 h-3 bg-red-500 mr-1"></span>
-            G-Force: <span className="font-medium">{gForce?.toFixed(3)} g</span>
-          </p>
-          <p className="text-sm">
-            <span className="inline-block w-3 h-3 bg-orange-500 mr-1"></span>
-            Centripetal Force: <span className="font-medium">{centripetalForce?.toFixed(2)} N</span>
-          </p>
-        </div>
-      );
-    }
-    return null;
+  const TimeTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{
+      value: number;
+      name: string;
+      color: string;
+      dataKey: string;
+    }>;
+    label?: string;
+  }) => {
+    if (!active || !payload || !payload.length) return null;
+    const velocity = payload.find((item) => item.dataKey === 'velocity')?.value;
+    const acceleration = payload.find((item) => item.dataKey === 'acceleration')?.value;
+    const gForce = payload.find((item) => item.dataKey === 'gForce')?.value;
+    const centripetalForce = payload.find((item) => item.dataKey === 'centripetalForce')?.value;
+    
+    return (
+      <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
+        <p className="font-semibold">Time: {label} s</p>
+        <p className="text-sm">
+          <span className="inline-block w-3 h-3 bg-blue-500 mr-1"></span>
+          Velocity: <span className="font-medium">{velocity?.toFixed(2)} m/s</span>
+        </p>
+        <p className="text-sm">
+          <span className="inline-block w-3 h-3 bg-green-500 mr-1"></span>
+          Acceleration: <span className="font-medium">{acceleration?.toFixed(2)} m/s²</span>
+        </p>
+        <p className="text-sm">
+          <span className="inline-block w-3 h-3 bg-red-500 mr-1"></span>
+          G-Force: <span className="font-medium">{gForce?.toFixed(3)} g</span>
+        </p>
+        <p className="text-sm">
+          <span className="inline-block w-3 h-3 bg-orange-500 mr-1"></span>
+          Centripetal Force: <span className="font-medium">{centripetalForce?.toFixed(2)} N</span>
+        </p>
+      </div>
+    );
   };
   
   return (
@@ -494,7 +501,7 @@ export default function GForceCalculator() {
             {/* Advanced Options */}
             <div className="form-control">
               <button
-                onClick={() => setShowAdvanced(!showAdvanced)}
+                onClick={() => setGForceDetails(prev => ({ ...prev, showAdvanced: !prev.showAdvanced }))}
                 className="btn btn-ghost btn-sm justify-start"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -504,7 +511,7 @@ export default function GForceCalculator() {
               </button>
             </div>
 
-            {showAdvanced && (
+            {gForceDetails.showAdvanced && (
               <div className="space-y-4 p-4 bg-base-200/50 rounded-lg">
                 <div className="text-sm text-base-content/70">
                   <p className="mb-2">Advanced G-force analysis and motion modeling features:</p>
@@ -521,8 +528,8 @@ export default function GForceCalculator() {
         {/* Results Section - Right Side */}
         <div className="space-y-3">
           {/* Calculate Button */}
-      <div className="card bg-base-100">
-        <div className="card-body">
+          <div className="card bg-base-100">
+            <div className="card-body">
               <button
                 onClick={calculateGForce}
                 className="btn btn-primary w-full btn-lg"
@@ -538,11 +545,6 @@ export default function GForceCalculator() {
                 </svg>
                 Calculate G-Force
               </button>
-              {!isCalculated && (
-                <p className="text-sm text-base-content/60 text-center mt-2">
-                  Enter motion parameters and click Calculate to see results
-                </p>
-              )}
             </div>
           </div>
 
@@ -776,7 +778,7 @@ export default function GForceCalculator() {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                       </svg>
                       Copy Time Analysis
-          </button>
+                    </button>
                   </div>
                 </div>
               </div>
