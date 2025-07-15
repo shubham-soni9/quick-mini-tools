@@ -105,7 +105,7 @@ const ThermalExpansionCalculator = ({
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, p0: string) => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
   };
 
@@ -276,8 +276,7 @@ const ThermalExpansionCalculator = ({
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
-                  `Initial Length: ${details.initialLength} mm\nMaterial: ${details.material}\nTemperature Change: ${details.finalTemp - details.initialTemp}°C\nChange in Length: ${details.changeInLength.toFixed(6)} mm\nFinal Length: ${details.finalLength.toFixed(6)} mm`,
-                  'summary'
+                  `Initial Length: ${details.initialLength} mm\nMaterial: ${details.material}\nTemperature Change: ${details.finalTemp - details.initialTemp}°C\nChange in Length: ${details.changeInLength.toFixed(6)} mm\nFinal Length: ${details.finalLength.toFixed(6)} mm`
                 )}
                 disabled={!isCalculated}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -570,8 +569,7 @@ const ThermalExpansionCalculator = ({
                 onClick={() => copyToClipboard(
                   history.map(calc => 
                     `${calc.material}: ${calc.initialLength}mm → ${calc.finalLength.toFixed(6)}mm (ΔT: ${calc.finalTemp - calc.initialTemp}°C)`
-                  ).join('\n'),
-                  'history'
+                  ).join('\n')
                 )}
                 className="btn btn-outline btn-sm"
               >

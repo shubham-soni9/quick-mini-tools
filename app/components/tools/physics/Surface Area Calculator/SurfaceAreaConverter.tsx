@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar } from 'recharts';
 
 interface ConversionHistory {
@@ -72,7 +72,7 @@ const SurfaceAreaConverter: React.FC = () => {
   };
 
   // Handle conversion
-  const handleConvert = () => {
+  const handleConvert = useCallback(() => {
     setError('');
     
     if (!fromValue.trim()) {
@@ -114,7 +114,7 @@ const SurfaceAreaConverter: React.FC = () => {
       setError('Conversion failed. Please check your input.');
       setResult('');
     }
-  };
+  }, [fromValue, fromUnit, toUnit]);
 
   // Load history from localStorage
   useEffect(() => {
@@ -135,7 +135,7 @@ const SurfaceAreaConverter: React.FC = () => {
   // Auto-convert when inputs change
   useEffect(() => {
     handleConvert();
-  }, [fromValue, fromUnit, toUnit, handleConvert]);
+  }, [handleConvert]);
 
   // Clear history
   const clearHistory = () => {
