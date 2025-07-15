@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from 'react';
+import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 interface CapacitanceDetails {
   area: number;
@@ -516,7 +517,7 @@ const CapacitanceCalculator = ({
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="voltage" />
                         <YAxis 
-                          tickFormatter={(value) => `${(value * 1e6).toFixed(0)}μJ`}
+                          tickFormatter={(value) => `${Number(value).toFixed(1)}μF`}
                         />
                         <Tooltip content={<EnergyTooltip />} />
                         <Area type="monotone" dataKey="energy" stackId="1" stroke="#0088FE" fill="#0088FE" />
@@ -540,9 +541,9 @@ const CapacitanceCalculator = ({
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="area" />
                         <YAxis 
-                          tickFormatter={(value) => `${value.toFixed(1)}μF`}
+                          tickFormatter={(value) => `${Number(value).toFixed(1)}μF`}
                         />
-                        <Tooltip formatter={(value) => [`${value.toFixed(3)}`, '']} />
+                        <Tooltip formatter={(value) => [`${Number(value).toFixed(3)}`, '']} />
                         <Line type="monotone" dataKey="capacitance" stroke="#8884d8" strokeWidth={2} dot={false} />
                         <Legend />
                       </LineChart>
@@ -563,9 +564,9 @@ const CapacitanceCalculator = ({
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="name" />
                         <YAxis 
-                          tickFormatter={(value) => `${(value * 1e6).toFixed(1)}μF`}
+                          tickFormatter={(value) => `${Number(value).toFixed(1)}μF`}
                         />
-                        <Tooltip formatter={(value) => [`${(Number(value) * 1e6).toFixed(3)} μF`, 'Capacitance']} />
+                        <Tooltip formatter={(value) => [`${Number(value).toFixed(3)} μF`, 'Capacitance']} />
                         <Legend />
                         <Bar dataKey="capacitance" fill="#0088FE" name="Capacitance" />
                       </BarChart>
