@@ -45,12 +45,6 @@ interface DebtToIncomeData {
   backEndRatio: number;
 }
 
-interface DebtBreakdown {
-  category: string;
-  amount: number;
-  percentage: number;
-}
-
 export default function DebtToIncomeCalculator() {
   const [dtiData, setDtiData] = useState<DebtToIncomeData>({
     // Income Sources

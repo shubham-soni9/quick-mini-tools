@@ -95,7 +95,7 @@ export default function DebtSnowballCalculator() {
     let totalPayments = 0;
     let totalInterest = 0;
     let monthsToPayoff = 0;
-    let remainingDebts = [...debts];
+    const remainingDebts = [...debts];
     let currentExtraPayment = extraPayment;
     
     while (remainingDebts.length > 0) {
@@ -141,7 +141,7 @@ export default function DebtSnowballCalculator() {
     let totalPayments = 0;
     let totalInterest = 0;
     let monthsToPayoff = 0;
-    let remainingDebts = [...debts];
+    const remainingDebts = [...debts];
     let currentExtraPayment = extraPayment;
     
     while (remainingDebts.length > 0) {
@@ -210,7 +210,7 @@ export default function DebtSnowballCalculator() {
       ? [...debts].sort((a, b) => a.balance - b.balance)
       : [...debts].sort((a, b) => b.interestRate - a.interestRate);
     
-    let remainingDebts = sortedDebts.map(d => ({ ...d }));
+    const remainingDebts = sortedDebts.map(d => ({ ...d }));
     let currentExtraPayment = extraPayment;
     
     for (let month = 1; month <= targetMonth; month++) {
@@ -601,7 +601,7 @@ Avalanche Method:
                   {/* Recommendation */}
                   <div className="alert alert-info">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" className="stroke-current shrink-0 w-6 h-6">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                     <div>
                       <h3 className="font-bold">Recommendation</h3>

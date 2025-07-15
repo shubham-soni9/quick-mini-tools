@@ -61,6 +61,12 @@ interface Results {
   }>;
 }
 
+interface DepreciationData {
+  year: number;
+  value: number;
+  accumulated: number;
+}
+
 export default function DepreciationCalculator() {
   const [inputs, setInputs] = useState<Inputs>({
     assetCost: 50000,
@@ -157,7 +163,7 @@ export default function DepreciationCalculator() {
 
   useEffect(() => {
     calculateDepreciation();
-  }, [inputs]);
+  }, [calculateDepreciation]);
 
   const copySummary = () => {
     const text = `Depreciation Calculator Summary
@@ -255,8 +261,6 @@ First Year Convention: ${inputs.firstYearConvention}`;
       },
     },
   };
-
-  const tool = getToolById("depreciation-calculator-straight-line-declining-balance");
 
   return (
     <div className="space-y-3 mx-auto">
@@ -550,7 +554,6 @@ First Year Convention: ${inputs.firstYearConvention}`;
           </div>
         </div>
       </div>
-      
-      {/* FAQ Section */}</div>
+    </div>
   );
-} 
+}

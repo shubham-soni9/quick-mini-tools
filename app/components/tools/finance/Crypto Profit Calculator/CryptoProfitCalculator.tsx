@@ -13,6 +13,7 @@ import {
   Legend,
   ArcElement,
   Filler,
+  TooltipItem,
 } from "chart.js";
 import { Line, Doughnut, Bar } from "react-chartjs-2";
 
@@ -58,6 +59,11 @@ interface Results {
     totalValue: number;
   }>;
 }
+
+type ChartData = {
+  name: string;
+  value: number;
+};
 
 export default function CryptoProfitCalculator() {
   const [inputs, setInputs] = useState<Inputs>({
@@ -173,7 +179,7 @@ export default function CryptoProfitCalculator() {
 
   useEffect(() => {
     calculateCryptoProfit();
-  }, [inputs]);
+  }, [calculateCryptoProfit]);
 
   const copySummary = () => {
     const text = `Crypto Profit Calculator Summary
@@ -273,15 +279,13 @@ Holding Period: ${inputs.holdingPeriod} ${inputs.holdingPeriodType}`;
       legend: { position: "bottom" as const },
       tooltip: {
         callbacks: {
-          label: function (context: any) {
+          label: function (context: TooltipItem<'doughnut' | 'line' | 'bar'>) {
             return `${context.label}: $${context.parsed.toLocaleString()}`;
           },
         },
       },
     },
   };
-
-  const tool = getToolById("crypto-profit-calculator-online");
 
   return (
     <div className="space-y-3 mx-auto">
@@ -608,6 +612,7 @@ Holding Period: ${inputs.holdingPeriod} ${inputs.holdingPeriodType}`;
         </div>
       </div>
       
-      {/* FAQ Section */}</div>
+      {/* FAQ Section */}
+    </div>
   );
-} 
+}

@@ -210,7 +210,7 @@ export default function DebtPayoffCalculator() {
       setSnowballStrategy(snowball);
       setAvalancheStrategy(avalanche);
     }
-  }, [debts, monthlyPayment]);
+  }, [debts, monthlyPayment, calculateAvalancheStrategy, calculateSnowballStrategy]);
 
   // Add new debt
   const addDebt = () => {
@@ -339,8 +339,6 @@ RECOMMENDATION: ${savings > 0 ? `Avalanche saves ₹${savings.toLocaleString()} 
       }
     ]
   };
-
-  const tool = getToolById('debt-snowball-avalanche-calculator');
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-8">
@@ -677,7 +675,8 @@ RECOMMENDATION: ${savings > 0 ? `Avalanche saves ₹${savings.toLocaleString()} 
           </div>
         </div>
 
-        {/* FAQ Section */}</div>
+        {/* FAQ Section */}
+      </div>
     </div>
   );
-} 
+}
