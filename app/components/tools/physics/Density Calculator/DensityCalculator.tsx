@@ -31,12 +31,24 @@ interface CalculationResult {
   densityInGcm3: number;
   densityInLbFt3: number;
   materialType: string;
+  mode: "mass_volume" | "weight_volume" | "specific_gravity";
+  timestamp: number;
 }
 
 type DensityCalculatorProps = {
   initialMass?: number;
   initialVolume?: number;
 };
+
+interface TooltipProps {
+  active?: boolean;
+  payload?: {
+    value: number;
+    name: string;
+    payload: any;
+  }[];
+  label?: string;
+}
 
 const DensityCalculator = ({ 
   initialMass = 1, 
@@ -51,7 +63,7 @@ const DensityCalculator = ({
   });
   const [result, setResult] = useState<CalculationResult | null>(null);
   const [error, setError] = useState("");
-  const [history, setHistory] = useState<any[]>([]);
+  const [history, setHistory] = useState<CalculationResult[]>([]);
   const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
   const [activeChart, setActiveChart] = useState<'density_comparison' | 'material_breakdown' | 'unit_conversion'>('density_comparison');
   const [isCalculated, setIsCalculated] = useState(false);
@@ -151,22 +163,15 @@ const DensityCalculator = ({
       specificGravity,
       densityInGcm3,
       densityInLbFt3,
-      materialType
+      materialType,
+      mode: inputs.mode,
+      timestamp: Date.now()
     };
     setResult(calculationResult);
     setIsCalculated(true);
     
     setHistory([
-      { 
-        mode: inputs.mode, 
-        mass, 
-        volume, 
-        weight,
-        density,
-        specificGravity,
-        materialType,
-        timestamp: new Date()
-      },
+      calculationResult,
       ...history.slice(0, 9)
     ]);
   }
@@ -229,37 +234,11 @@ const DensityCalculator = ({
   const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
 
   // Custom tooltips
-  type ChartData = {
-    name: string;
-    value: number;
-    fill?: string;
-  };
-
-  const renderCustomizedLabel = ({
-    cx,
-    cy,
-    midAngle,
-    innerRadius,
-    outerRadius,
-    percent,
-    index
-  }: {
-    cx: number;
-    cy: number;
-    midAngle: number;
-    innerRadius: number;
-    outerRadius: number;
-    percent: number;
-    index: number;
-  }) => {
-    // Implementation
-  };
-
   const formatTooltip = (value: number, name: string) => {
     return [`${value.toFixed(2)} kg/m³`, name];
   };
 
-  const DensityTooltip = ({ active, payload, label }: any) => {
+  const DensityTooltip = ({ active, payload, label }: TooltipProps) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -273,7 +252,7 @@ const DensityCalculator = ({
     return null;
   };
 
-  const UnitTooltip = ({ active, payload, label }: any) => {
+  const UnitTooltip = ({ active, payload, label }: TooltipProps) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -533,6 +512,10 @@ const DensityCalculator = ({
                   <div className="flex justify-between items-center">
                     <span className="text-base-content/70">Material Type:</span>
                     <span className="font-semibold text-warning">{result.materialType}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Mode:</span>
+                    <span className="font-semibold">{result.mode}</span>
                   </div>
                   <div className="divider"></div>
                   <div className="flex justify-between items-center">
