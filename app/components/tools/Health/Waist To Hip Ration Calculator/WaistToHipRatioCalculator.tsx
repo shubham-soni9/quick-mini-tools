@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import { getToolById } from "@/app/components/tools-categories";
+import React, { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -16,11 +15,7 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-  AreaChart,
-  Area
 } from 'recharts';
-import CurrencySelector from '@/app/components/CurrencySelector';
-import { getCurrencySymbol } from '@/app/components/utils/currencyUtils';
 
 interface WHRResult {
   ratio: number;
@@ -45,6 +40,21 @@ interface WHRDetails {
   healthyLimit: number;
 }
 
+interface TooltipPayloadItem {
+  value: number;
+  name: string;
+  payload: {
+    whr?: number;
+    risk?: string;
+  };
+}
+
+interface TooltipProps {
+  active?: boolean;
+  payload?: TooltipPayloadItem[];
+  label?: string;
+}
+
 const WaistToHipRatioCalculator: React.FC = () => {
   const [whrDetails, setWhrDetails] = useState<WHRDetails>({
     gender: 'male',
@@ -61,11 +71,9 @@ const WaistToHipRatioCalculator: React.FC = () => {
   });
 
   const [results, setResults] = useState<WHRResult[]>([]);
-  const [copied, setCopied] = useState<null | 'summary' | 'details'>(null);
   const [activeChart, setActiveChart] = useState<'breakdown' | 'risk' | 'comparison' | 'trend'>('breakdown');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);
-  const [selectedCurrency, setSelectedCurrency] = useState('INR');
 
   // WHR categories and risk levels
   const whrCategories = {
@@ -163,52 +171,9 @@ const WaistToHipRatioCalculator: React.FC = () => {
       
       const newResults = [whrResult, ...results.slice(0, 4)];
       setResults(newResults);
-      localStorage.setItem('waistToHipRatioHistory', JSON.stringify(newResults));
       setIsCalculated(true);
     }
   };
-
-  // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'details') => {
-    navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
-  };
-
-  // Clear all
-  const clearAll = () => {
-    setWhrDetails({
-      gender: 'male',
-      age: 30,
-      waist: 80,
-      hip: 95,
-      ratio: 0,
-      category: '',
-      risk: '',
-      healthStatus: '',
-      bodyShape: '',
-      riskScore: 0,
-      healthyLimit: 0.9
-    });
-    setResults([]);
-    setIsCalculated(false);
-  };
-
-  // Load history from localStorage
-  useEffect(() => {
-    const savedHistory = localStorage.getItem('waistToHipRatioHistory');
-    if (savedHistory) {
-      try {
-        const parsed = JSON.parse(savedHistory);
-        setResults(parsed.map((item: any) => ({
-          ...item,
-          timestamp: new Date(item.timestamp)
-        })));
-      } catch (error) {
-        console.error('Failed to load history');
-      }
-    }
-  }, []);
 
   // Prepare data for charts
   const breakdownData = [
@@ -239,37 +204,27 @@ const WaistToHipRatioCalculator: React.FC = () => {
     risk: result.risk === 'Very High' ? 5 : result.risk === 'High' ? 4 : result.risk === 'Moderate' ? 3 : result.risk === 'Low' ? 2 : 1
   }));
 
-  // Custom tooltip for risk comparison
-  const RiskTooltip = ({ active, payload, label }: any) => {
+  const RiskTooltip = ({ active, payload, label }: TooltipProps) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
-          <p className="font-semibold">{label}</p>
-          <p className="text-sm">
-            WHR: <span className="font-medium">{payload[0].value}</span>
-          </p>
+          <p className="font-medium">{label}</p>
+          <p>WHR: {payload[0].value.toFixed(2)}</p>
         </div>
       );
     }
     return null;
   };
 
-  // Custom tooltip for trend chart
-  const TrendTooltip = ({ active, payload, label }: any) => {
+  const TrendTooltip = ({ active, payload, label }: TooltipProps) => {
     if (active && payload && payload.length) {
-      const whr = payload.find((item: any) => item.dataKey === 'whr')?.value;
-      const risk = payload.find((item: any) => item.dataKey === 'risk')?.value;
-      const riskLevel = risk === 5 ? 'Very High' : risk === 4 ? 'High' : risk === 3 ? 'Moderate' : risk === 2 ? 'Low' : 'Very Low';
-      
+      const whr = payload.find((item) => item.name === 'WHR')?.value;
+      const risk = payload.find((item) => item.name === 'Risk')?.value;
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
-          <p className="font-semibold">{label}</p>
-          <p className="text-sm">
-            WHR: <span className="font-medium">{whr}</span>
-          </p>
-          <p className="text-sm">
-            Risk: <span className="font-medium">{riskLevel}</span>
-          </p>
+          <p className="font-medium">{label}</p>
+          {whr && <p>WHR: {whr.toFixed(2)}</p>}
+          {risk && <p>Risk: {risk}</p>}
         </div>
       );
     }
@@ -387,26 +342,14 @@ const WaistToHipRatioCalculator: React.FC = () => {
             {/* Action buttons */}
             <div className="flex justify-end gap-2">
               <button
-                onClick={() => copyToClipboard(
-                  `WHR: ${whrDetails.ratio} (${whrDetails.category} risk) - ${whrDetails.bodyShape}`,
-                  'summary'
-                )}
-                disabled={whrDetails.ratio === 0}
-                className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
+                onClick={processWHRCalculation}
+                className="btn btn-primary w-full btn-lg"
+                disabled={whrDetails.waist <= 0 || whrDetails.hip <= 0 || whrDetails.age <= 0}
               >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                 </svg>
-                <span>Copy Summary</span>
-              </button>
-              <button
-                onClick={clearAll}
-                className="btn btn-outline btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                </svg>
-                <span className="hidden sm:inline">Clear</span>
+                Calculate WHR
               </button>
             </div>
 
@@ -448,27 +391,6 @@ const WaistToHipRatioCalculator: React.FC = () => {
 
         {/* Results Section - Right Side */}
         <div className="space-y-3">
-          {/* Calculate Button */}
-          <div className="card bg-base-100">
-            <div className="card-body">
-              <button
-                onClick={processWHRCalculation}
-                className="btn btn-primary w-full btn-lg"
-                disabled={whrDetails.waist <= 0 || whrDetails.hip <= 0 || whrDetails.age <= 0}
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                </svg>
-                Calculate WHR
-              </button>
-              {!isCalculated && (
-                <p className="text-sm text-base-content/60 text-center mt-2">
-                  Enter measurements and click Calculate to see results
-                </p>
-              )}
-            </div>
-          </div>
-
           {/* WHR Summary - Only show when calculated */}
           {isCalculated && (
             <div className="card bg-base-100 shadow-xs">
@@ -613,31 +535,6 @@ const WaistToHipRatioCalculator: React.FC = () => {
                       </p>
                     </div>
                   )}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Quick Actions - Only show when calculated */}
-          {isCalculated && (
-            <div className="card bg-base-100 shadow-xs">
-              <div className="card-body">
-                <h3 className="card-title text-base">Quick Actions</h3>
-                <div className="space-y-2">
-                  <div className="flex flex-wrap gap-2">
-                    <button
-                      onClick={() => copyToClipboard(
-                        `WHR: ${whrDetails.ratio}\nBody Shape: ${whrDetails.bodyShape}\nHealth Status: ${whrDetails.healthStatus}\nRisk Level: ${whrDetails.risk}\nHealthy Limit: ${whrDetails.healthyLimit}`,
-                        'details'
-                      )}
-                      className="btn btn-outline btn-sm"
-                    >
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                      </svg>
-                      Copy Details
-                    </button>
-                  </div>
                 </div>
               </div>
             </div>
