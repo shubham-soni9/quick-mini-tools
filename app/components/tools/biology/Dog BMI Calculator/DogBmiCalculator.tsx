@@ -9,7 +9,8 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
-  ReferenceDot
+  ReferenceDot,
+  Legend
 } from 'recharts';
 
 // --- Data & Helper Functions ---

@@ -11,7 +11,9 @@ import {
   Legend,
   ResponsiveContainer,
   ReferenceDot,
-  Label
+  Label,
+  Cell,
+  Line
 } from 'recharts';
 
 export default function RangeShiftCalculator() {
@@ -34,6 +36,8 @@ export default function RangeShiftCalculator() {
   // UI State
   const [isCalculated, setIsCalculated] = useState(false);
   const [showAbout, setShowAbout] = useState(true);
+  const [activeChart, setActiveChart] = useState('map');
+  
 
   // Constants for Haversine formula (simplified for small distances, or use a library for accuracy)
   const R = 6371; // Radius of Earth in kilometers
@@ -223,7 +227,7 @@ export default function RangeShiftCalculator() {
             <div className="card bg-base-100 shadow-xs">
               <div className="card-body">
                  <div className="tabs tabs-boxed">
-                    <a className={`tab ${activeChart === 'contributions' ? 'tab-active' : ''}`} onClick={() => setActiveChart('contributions')}>Range Shift Map</a> 
+                    <a className={`tab ${activeChart === 'map' ? 'tab-active' : ''}`} onClick={() => setActiveChart('map')}>Range Shift Map</a> 
                   </div>
                 
                 <div className="h-72 mt-4">

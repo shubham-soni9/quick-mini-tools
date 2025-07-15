@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } => 'react';
+import { useState } from 'react';
 
 export default function EnzymeActivityCalculator() {
   const [result, setResult] = useState(0);

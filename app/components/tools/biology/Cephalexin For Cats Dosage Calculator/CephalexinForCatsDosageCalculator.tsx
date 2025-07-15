@@ -56,7 +56,7 @@ export default function CephalexinDosageCalculator() {
   const chartData = useMemo(() => {
     if (!isCalculated) return [];
     return [
-      { name: 'Dosage Range', 'Minimum Dose (mg)': parseFloat(results.minDose.toFixed(2)), 'Maximum Dose (mg)': parseFloat(results.maxDose.toFixed(2)) }
+      { 'Minimum Dose (mg)': parseFloat(results.minDose.toFixed(2)), 'Maximum Dose (mg)': parseFloat(results.maxDose.toFixed(2)) }
     ];
   }, [isCalculated, results]);
   
@@ -161,7 +161,7 @@ export default function CephalexinDosageCalculator() {
                     <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={chartData} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
                             <CartesianGrid strokeDasharray="3 3" />
-                            <XAxis dataKey="name" />
+                            <XAxis />
                             <YAxis />
                             <Tooltip formatter={(value, name) => `${value} mg`} />
                             <Legend />
