@@ -1,22 +1,17 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
   LineChart,
   Line,
-  PieChart,
-  Pie,
-  Cell,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
   Legend,
-  ResponsiveContainer,
-  AreaChart,
-  Area
+  ResponsiveContainer
 } from 'recharts';
 import AmountInWords from '@/app/components/AmountInWords';
 import CurrencySelector from '@/app/components/CurrencySelector';
@@ -79,7 +74,6 @@ export default function DebtSnowballCalculator() {
 
   const [extraPayment, setExtraPayment] = useState(500);
   const [selectedCurrency, setSelectedCurrency] = useState('INR');
-  const [showAdvanced, setShowAdvanced] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);
   const [results, setResults] = useState<{
     snowball: PaymentPlan;
@@ -274,7 +268,7 @@ export default function DebtSnowballCalculator() {
   };
 
   // Update debt
-  const updateDebt = (id: string, field: keyof Debt, value: any) => {
+  const updateDebt = (id: string, field: keyof Debt, value: string | number) => {
     setDebts(debts.map(debt => 
       debt.id === id ? { ...debt, [field]: value } : debt
     ));
@@ -313,21 +307,15 @@ Avalanche Method:
   const comparisonData = results ? [
     {
       name: 'Snowball',
-      totalPayments: results.snowball.totalPayments,
       totalInterest: results.snowball.totalInterest,
-      monthsToPayoff: results.snowball.monthsToPayoff,
       savings: results.snowball.savings
     },
     {
       name: 'Avalanche',
-      totalPayments: results.avalanche.totalPayments,
       totalInterest: results.avalanche.totalInterest,
-      monthsToPayoff: results.avalanche.monthsToPayoff,
       savings: results.avalanche.savings
     }
   ] : [];
-
-  const COLORS = ['#0088FE', '#FF8042', '#FFBB28', '#00C49F'];
 
   return (
     <div className="space-y-3">
