@@ -114,7 +114,7 @@ const SurfaceAreaConverter: React.FC = () => {
       setError('Conversion failed. Please check your input.');
       setResult('');
     }
-  }, [fromValue, fromUnit, toUnit]);
+  }, [fromValue, fromUnit, toUnit, convertSurfaceArea, history]);
 
   // Load history from localStorage
   useEffect(() => {

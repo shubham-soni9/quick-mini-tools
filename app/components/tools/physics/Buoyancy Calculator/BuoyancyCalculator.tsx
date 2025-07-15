@@ -29,10 +29,10 @@ type BuoyancyCalculatorProps = {
   initialVolume?: number;
 };
 
-const BuoyancyCalculator = ({ 
+export default function BuoyancyCalculator({ 
   initialDensity = 1000, 
   initialVolume = 0.001 
-}: BuoyancyCalculatorProps) => {
+}: BuoyancyCalculatorProps) {
   const [inputs, setInputs] = useState<BuoyancyInputs>({
     objectVolume: initialVolume, 
     objectDensity: 800, // oil

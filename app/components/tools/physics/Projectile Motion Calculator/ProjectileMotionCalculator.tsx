@@ -40,10 +40,10 @@ type ProjectileMotionCalculatorProps = {
   initialAngle?: number;
 };
 
-const ProjectileMotionCalculator = ({ 
+export default function ProjectileMotionCalculator({ 
   initialVelocity = 50,
   initialAngle = 45
-}: ProjectileMotionCalculatorProps) => {
+}: ProjectileMotionCalculatorProps) {
   const [projectileData, setProjectileData] = useState<ProjectileData>({
     initialVelocity: initialVelocity,
     angle: initialAngle,
