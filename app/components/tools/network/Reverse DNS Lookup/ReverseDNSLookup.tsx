@@ -155,11 +155,23 @@ export default function ReverseDNSLookup() {
       setHistory(prev => [result, ...prev.slice(0, 9)]); // Keep last 10 results
 
     } catch (err) {
-      setError('Failed to perform reverse DNS lookup. Please try again.');
+      handleError(err);
     } finally {
       setLoading(false);
     }
   };
+
+  const handleError = (err: unknown) => {
+    const error = err instanceof Error ? err : new Error(String(err));
+    console.error(error);
+    setError(error.message);
+  };
+
+  useEffect(() => {
+    if (ipAddress) {
+      performReverseDNSLookup();
+    }
+  }, [performReverseDNSLookup, ipAddress]);
 
   const copyToClipboard = (content: string, type: 'summary' | 'details') => {
     navigator.clipboard.writeText(content);
@@ -178,8 +190,6 @@ export default function ReverseDNSLookup() {
       return { text: 'Not Found', color: 'badge-error', icon: '❌' };
     }
   };
-
-  const tool = getToolById('reverse-dns-lookup-ptr-records');
 
   const quickIPs = [
     '8.8.8.8',      // Google DNS
@@ -510,6 +520,7 @@ export default function ReverseDNSLookup() {
         </div>
       </div>
       
-      {/* FAQ Section */}</div>
+      {/* FAQ Section */}
+    </div>
   );
-} 
+}

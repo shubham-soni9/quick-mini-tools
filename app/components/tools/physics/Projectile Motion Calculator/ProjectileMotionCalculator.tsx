@@ -35,10 +35,18 @@ interface TrajectoryPoint {
   velocity: number;
 }
 
-export default function ProjectileMotionCalculator() {
+type ProjectileMotionCalculatorProps = {
+  initialVelocity?: number;
+  initialAngle?: number;
+};
+
+const ProjectileMotionCalculator = ({ 
+  initialVelocity = 50,
+  initialAngle = 45
+}: ProjectileMotionCalculatorProps) => {
   const [projectileData, setProjectileData] = useState<ProjectileData>({
-    initialVelocity: 50,
-    angle: 45,
+    initialVelocity: initialVelocity,
+    angle: initialAngle,
     initialHeight: 0,
     gravity: 9.81,
     maximumHeight: 0,

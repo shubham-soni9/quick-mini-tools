@@ -1,18 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import {
-  AreaChart,
-  Area,
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
-} from 'recharts';
+import { Area, AreaChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 // --- Type Definitions ---
 interface MotionState {
@@ -35,13 +24,20 @@ interface Units {
   time: 's' | 'min' | 'hr';
 }
 
-// --- Main Calculator Component ---
-export default function DisplacementCalculator() {
+type DisplacementCalculatorProps = {
+  initialVelocity?: number;
+  initialTime?: number;
+};
+
+const DisplacementCalculator = ({ 
+  initialVelocity = 10, 
+  initialTime = 5 
+}: DisplacementCalculatorProps) => {
   // --- State Management ---
   const [motionState, setMotionState] = useState<MotionState>({
-    initialVelocity: 0,
+    initialVelocity: initialVelocity,
     acceleration: 9.8,
-    time: 10,
+    time: initialTime,
     finalVelocity: 0,
     displacement: 0,
     averageVelocity: 0,

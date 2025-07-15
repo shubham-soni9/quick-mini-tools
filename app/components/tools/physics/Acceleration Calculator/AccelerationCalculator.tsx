@@ -15,14 +15,22 @@ import {
 // --- Type Definitions ---
 type CalculationMode = 'velocity' | 'distance' | 'force';
 
+type AccelerationCalculatorProps = {
+  initialVelocity?: number;
+  initialTime?: number;
+};
+
 // --- Main Component ---
-export default function AccelerationCalculator() {
+export default function AccelerationCalculator({ 
+  initialVelocity = 0, 
+  initialTime = 0 
+}: AccelerationCalculatorProps) {
   // --- State Management ---
   // Inputs
   const [mode, setMode] = useState<CalculationMode>('velocity');
-  const [initialVelocity, setInitialVelocity] = useState<number>(0);
+  const [initialVelocityState, setInitialVelocity] = useState<number>(initialVelocity);
   const [finalVelocity, setFinalVelocity] = useState<number>(20);
-  const [time, setTime] = useState<number>(10);
+  const [time, setTime] = useState<number>(initialTime);
   const [distance, setDistance] = useState<number>(100);
   const [force, setForce] = useState<number>(50);
   const [mass, setMass] = useState<number>(5);
@@ -47,8 +55,8 @@ export default function AccelerationCalculator() {
     switch (mode) {
       case 'velocity':
         if (time <= 0) { setIsCalculated(false); return; }
-        calculatedAcceleration = (finalVelocity - initialVelocity) / time;
-        v_i = initialVelocity;
+        calculatedAcceleration = (finalVelocity - initialVelocityState) / time;
+        v_i = initialVelocityState;
         t = time;
         break;
       case 'distance':
@@ -114,7 +122,7 @@ export default function AccelerationCalculator() {
           <>
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Initial Velocity (vᵢ)</span></label>
-              <div className="join w-full"><input type="number" value={initialVelocity} onChange={(e) => setInitialVelocity(Number(e.target.value))} className="input input-bordered join-item w-full" /><span className="join-item btn btn-ghost mr-2">m/s</span></div>
+              <div className="join w-full"><input type="number" value={initialVelocityState} onChange={(e) => setInitialVelocity(Number(e.target.value))} className="input input-bordered join-item w-full" /><span className="join-item btn btn-ghost mr-2">m/s</span></div>
             </div>
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Final Velocity (v<sub>f</sub>)</span></label>

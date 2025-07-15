@@ -1,17 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import {
-  LineChart,
-  Line,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer
-} from "recharts";
+import { useState } from 'react';
+import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 interface EinsteinInputs {
   mass: number; // kg
@@ -41,9 +31,15 @@ interface TooltipProps {
   label?: string;
 }
 
-export default function EinsteinMassEnergyCalculator() {
+type EinsteinMassEnergyCalculatorProps = {
+  initialMass?: number;
+};
+
+const EinsteinMassEnergyCalculator = ({ 
+  initialMass = 1 
+}: EinsteinMassEnergyCalculatorProps) => {
   const [inputs, setInputs] = useState<EinsteinInputs>({
-    mass: 1,
+    mass: initialMass,
     mode: "mass_to_energy",
     energy: 0
   });
@@ -156,7 +152,7 @@ export default function EinsteinMassEnergyCalculator() {
   // Clear all
   const clearAll = () => {
     setInputs({
-      mass: 1,
+      mass: initialMass,
       mode: "mass_to_energy",
       energy: 0
     });

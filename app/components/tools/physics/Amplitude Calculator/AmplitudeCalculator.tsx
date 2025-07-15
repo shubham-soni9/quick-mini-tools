@@ -107,6 +107,16 @@ export default function AmplitudeCalculator() {
   };
 
   // Custom Tooltip for Waveform Chart
+  type ChartPoint = {
+    x: number;
+    y: number;
+  };
+
+  type ChartContext = {
+    raw: number;
+    formattedValue: string;
+  };
+
   const WaveTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
       return (

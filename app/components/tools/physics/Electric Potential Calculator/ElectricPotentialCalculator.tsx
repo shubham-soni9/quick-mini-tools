@@ -40,10 +40,18 @@ interface CalculationHistory {
   timestamp: Date;
 }
 
-export default function ElectricPotentialCalculator() {
+type ElectricPotentialCalculatorProps = {
+  initialCharge?: number;
+  initialDistance?: number;
+};
+
+export default function ElectricPotentialCalculator({ 
+  initialCharge = 1e-9, 
+  initialDistance = 0.1 
+}: ElectricPotentialCalculatorProps) {
   const [electricPotentialDetails, setElectricPotentialDetails] = useState<ElectricPotentialDetails>({
-    charge: 1e-6, // 1 μC
-    distance: 0.1, // 10 cm
+    charge: initialCharge, 
+    distance: initialDistance, 
     potential: 0,
     fieldStrength: 0,
     energy: 0,
@@ -576,7 +584,7 @@ export default function ElectricPotentialCalculator() {
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="distance" />
                         <YAxis 
-                          tickFormatter={(value) => `${value.toExponential(1)}`}
+                          tickFormatter={(value) => `${Number(value).toExponential(1)}`}
                         />
                         <Tooltip content={<PotentialTooltip />} />
                         <Area type="monotone" dataKey="potential" stackId="1" stroke="#0088FE" fill="#0088FE" />
@@ -600,9 +608,9 @@ export default function ElectricPotentialCalculator() {
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="charge" />
                         <YAxis 
-                          tickFormatter={(value) => `${value.toExponential(1)}`}
+                          tickFormatter={(value) => `${Number(value).toExponential(1)}`}
                         />
-                        <Tooltip formatter={(value) => [`${value.toExponential(2)}`, '']} />
+                        <Tooltip formatter={(value) => [`${Number(value).toExponential(2)}`, '']} />
                         <Line type="monotone" dataKey="potential" stroke="#8884d8" strokeWidth={2} dot={false} />
                         <Legend />
                       </LineChart>
@@ -623,7 +631,7 @@ export default function ElectricPotentialCalculator() {
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="name" />
                         <YAxis 
-                          tickFormatter={(value) => `${value.toExponential(1)}`}
+                          tickFormatter={(value) => `${Number(value).toExponential(1)}`}
                         />
                         <Tooltip formatter={(value) => [`${Number(value).toExponential(2)} V`, 'Potential']} />
                         <Legend />

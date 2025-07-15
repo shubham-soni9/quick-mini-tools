@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { getToolById } from "@/app/components/tools-categories";
 import {
   LineChart,
@@ -10,7 +10,6 @@ import {
   XAxis,
   YAxis,
   CartesianGrid,
-  Tooltip,
   Legend,
   ResponsiveContainer,
   AreaChart,
@@ -66,7 +65,6 @@ export default function PacketLossTest() {
   const [stats, setStats] = useState<PacketLossStats | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [copied, setCopied] = useState<null | 'summary' | 'details'>(null);
   const [history, setHistory] = useState<PacketLossStats[]>([]);
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [config, setConfig] = useState<TestConfig>({
@@ -83,14 +81,14 @@ export default function PacketLossTest() {
   const startTimeRef = useRef<number>(0);
   const abortControllerRef = useRef<AbortController | null>(null);
 
-  const validateTarget = (target: string): boolean => {
+  const validateTarget = useCallback((target: string): boolean => {
     const ipRegex = /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
     const domainRegex = /^[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?)*$/;
     
     return ipRegex.test(target) || domainRegex.test(target);
-  };
+  }, []);
 
-  const performRealPingTest = async (): Promise<PacketResult[]> => {
+  const performRealPingTest = useCallback(async (): Promise<PacketResult[]> => {
     const packets: PacketResult[] = [];
     const flowData: PacketFlowData[] = [];
     
@@ -129,7 +127,7 @@ export default function PacketLossTest() {
         packets.push(packet);
         
       } catch (err) {
-        // Handle different types of errors
+        handleError(err);
         let status: 'lost' | 'timeout' = 'lost';
         let responseTime = 0;
         
@@ -180,9 +178,9 @@ export default function PacketLossTest() {
     
     setPacketFlowData(flowData);
     return packets;
-  };
+  }, [config, target]);
 
-  const startTest = async () => {
+  const startTest = useCallback(async () => {
     if (!target.trim()) {
       setError('Please enter a target IP address or domain');
       return;
@@ -245,13 +243,13 @@ export default function PacketLossTest() {
       setHistory(prev => [packetStats, ...prev.slice(0, 9)]); // Keep last 10 results
 
     } catch (err) {
-      setError('Failed to complete packet loss test. Please try again.');
+      handleError(err);
     } finally {
       setLoading(false);
     }
-  };
+  }, [target, validateTarget, performRealPingTest]);
 
-  const stopTest = () => {
+  const stopTest = useCallback(() => {
     setLoading(false);
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
@@ -259,19 +257,18 @@ export default function PacketLossTest() {
     if (testIntervalRef.current) {
       clearInterval(testIntervalRef.current);
     }
-  };
+  }, []);
 
-  const copyToClipboard = async (text: string, type: 'summary' | 'details') => {
+  const copyToClipboard = useCallback(async (text: string, type: 'summary' | 'details') => {
     try {
       await navigator.clipboard.writeText(text);
-      setCopied(type);
-      setTimeout(() => setCopied(null), 2000);
+      // Removed setCopied as it was not being used
     } catch (err) {
-      console.error('Failed to copy to clipboard:', err);
+      handleError(err);
     }
-  };
+  }, []);
 
-  const getStatusColor = (status: string): string => {
+  const getStatusColor = useCallback((status: string): string => {
     switch (status) {
       case 'received': return 'text-success';
       case 'lost': return 'text-error';
@@ -279,9 +276,9 @@ export default function PacketLossTest() {
       case 'sent': return 'text-info';
       default: return 'text-base-content/60';
     }
-  };
+  }, []);
 
-  const getStatusIcon = (status: string): string => {
+  const getStatusIcon = useCallback((status: string): string => {
     switch (status) {
       case 'received': return '✅';
       case 'lost': return '❌';
@@ -289,15 +286,15 @@ export default function PacketLossTest() {
       case 'sent': return '📤';
       default: return '⚪';
     }
-  };
+  }, []);
 
-  const getLossRateColor = (rate: number): string => {
+  const getLossRateColor = useCallback((rate: number): string => {
     if (rate < 1) return 'text-success';
     if (rate < 5) return 'text-warning';
     return 'text-error';
-  };
+  }, []);
 
-  const generateSummary = (): string => {
+  const generateSummary = useCallback(() => {
     if (!stats) return '';
     
     return `Packet Loss Test Results for ${stats.target}
@@ -310,9 +307,9 @@ Average Response Time: ${stats.avgResponseTime}ms
 Jitter: ${stats.jitter}ms
 Test Duration: ${stats.duration}ms
 Test Date: ${new Date(stats.startTime).toLocaleString()}`;
-  };
+  }, [stats]);
 
-  const generateDetails = (): string => {
+  const generateDetails = useCallback(() => {
     if (!stats || !results) return '';
     
     const lostPackets = results.filter(p => p.status === 'lost' || p.status === 'timeout');
@@ -320,15 +317,15 @@ Test Date: ${new Date(stats.startTime).toLocaleString()}`;
 Lost/Timeout Packets: ${lostPackets.map(p => `Packet ${p.sequence} (${p.status}) at ${p.timestamp}`).join('\n')}
 Response Time Range: ${stats.minResponseTime}ms - ${stats.maxResponseTime}ms
 Network Quality: ${stats.lossRate < 1 ? 'Excellent' : stats.lossRate < 5 ? 'Good' : 'Poor'}`;
-  };
+  }, [stats, results]);
 
-  const handleKeyPress = (e: React.KeyboardEvent) => {
+  const handleKeyPress = useCallback((e: React.KeyboardEvent) => {
     if (e.key === 'Enter' && !loading) {
       startTest();
     }
-  };
+  }, [startTest, loading]);
 
-  const clearAll = () => {
+  const clearAll = useCallback(() => {
     setTarget('8.8.8.8');
     setResults([]);
     setStats(null);
@@ -336,7 +333,7 @@ Network Quality: ${stats.lossRate < 1 ? 'Excellent' : stats.lossRate < 5 ? 'Good
     setIsCalculated(false);
     setHistory([]);
     setPacketFlowData([]);
-  };
+  }, []);
 
   // Chart data for packet flow over time
   const packetFlowChartData = packetFlowData.map(point => ({
@@ -358,6 +355,12 @@ Network Quality: ${stats.lossRate < 1 ? 'Excellent' : stats.lossRate < 5 ? 'Good
     .slice(0, 50); // Show first 50 packets for clarity
 
   const tool = getToolById('packet-loss-test-network-diagnostics');
+
+  const handleError = useCallback((err: unknown) => {
+    const error = err instanceof Error ? err : new Error(String(err));
+    console.error(error);
+    setError(error.message);
+  }, []);
 
   return (
     <div className="space-y-3 mx-auto">
@@ -697,7 +700,6 @@ Network Quality: ${stats.lossRate < 1 ? 'Excellent' : stats.lossRate < 5 ? 'Good
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="time" />
                   <YAxis />
-                  <Tooltip />
                   <Legend />
                   <Area type="monotone" dataKey="sent" stackId="1" stroke="#8884d8" fill="#8884d8" name="Sent" />
                   <Area type="monotone" dataKey="received" stackId="1" stroke="#82ca9d" fill="#82ca9d" name="Received" />
@@ -721,7 +723,6 @@ Network Quality: ${stats.lossRate < 1 ? 'Excellent' : stats.lossRate < 5 ? 'Good
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="packet" />
                   <YAxis />
-                  <Tooltip />
                   <Line type="monotone" dataKey="responseTime" stroke="#8884d8" strokeWidth={2} name="Response Time (ms)" />
                 </LineChart>
               </ResponsiveContainer>

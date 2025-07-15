@@ -13,11 +13,19 @@ import {
 } from 'recharts';
 
 // Main Component for the Centripetal Force Calculator
-export default function CentripetalForceCalculator() {
+type CentripetalForceCalculatorProps = {
+  initialMass?: number;
+  initialVelocity?: number;
+};
+
+export default function CentripetalForceCalculator({ 
+  initialMass = 10, 
+  initialVelocity = 5 
+}: CentripetalForceCalculatorProps) {
   // --- State Management ---
   // Inputs
-  const [mass, setMass] = useState<number>(10); // in kg
-  const [velocity, setVelocity] = useState<number>(5); // in m/s
+  const [mass, setMass] = useState<number>(initialMass); // in kg
+  const [velocity, setVelocity] = useState<number>(initialVelocity); // in m/s
   const [radius, setRadius] = useState<number>(8); // in m
 
   // Outputs
@@ -82,8 +90,8 @@ export default function CentripetalForceCalculator() {
 
   // --- UI Helper Functions ---
   const clearAll = () => {
-    setMass(10);
-    setVelocity(5);
+    setMass(initialMass);
+    setVelocity(initialVelocity);
     setRadius(8);
     setResults({ centripetalForce: 0, centripetalAcceleration: 0 });
     setIsCalculated(false);

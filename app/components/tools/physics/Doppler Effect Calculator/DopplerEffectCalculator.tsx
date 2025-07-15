@@ -16,12 +16,20 @@ import {
 } from 'recharts';
 
 // Main Component for the Doppler Effect Calculator
-export default function DopplerEffectCalculator() {
+type DopplerEffectCalculatorProps = {
+  initialSourceFreq?: number;
+  initialObserverVel?: number;
+};
+
+export default function DopplerEffectCalculator({ 
+  initialSourceFreq = 1000, 
+  initialObserverVel = 0 
+}: DopplerEffectCalculatorProps) {
   // --- State Management ---
   // Inputs
-  const [sourceFrequency, setSourceFrequency] = useState<number>(1000); // in Hz
+  const [sourceFrequency, setSourceFrequency] = useState<number>(initialSourceFreq); // in Hz
   const [sourceVelocity, setSourceVelocity] = useState<number>(20); // in m/s
-  const [observerVelocity, setObserverVelocity] = useState<number>(10); // in m/s
+  const [observerVelocity, setObserverVelocity] = useState<number>(initialObserverVel); // in m/s
   const [waveSpeed, setWaveSpeed] = useState<number>(343); // Speed of sound in air in m/s
   const [sourceDirection, setSourceDirection] = useState<'towards' | 'away'>('towards');
   const [observerDirection, setObserverDirection] = useState<'towards' | 'away'>('towards');

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useRef, useCallback } from 'react';
 import { getToolById } from "@/app/components/tools-categories";
 import {
   LineChart,
@@ -10,7 +10,6 @@ import {
   XAxis,
   YAxis,
   CartesianGrid,
-  Tooltip,
   Legend,
   ResponsiveContainer
 } from 'recharts';
@@ -67,7 +66,6 @@ export default function PortScanner() {
   const [results, setResults] = useState<ScanResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [copied, setCopied] = useState<null | 'summary' | 'details'>(null);
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);
   const [config, setConfig] = useState<ScanConfig>({
@@ -172,17 +170,21 @@ export default function PortScanner() {
       setIsCalculated(true);
 
     } catch (err) {
-      setError('Failed to complete port scan. Please try again.');
+      handleError(err);
     } finally {
       setLoading(false);
     }
   };
 
-  const copyToClipboard = async (text: string, type: 'summary' | 'details') => {
+  const handleError = useCallback((err: unknown) => {
+    const error = err instanceof Error ? err : new Error(String(err));
+    console.error(error);
+    setError(error.message);
+  }, []);
+
+  const copyToClipboard = async (text: string) => {
     try {
       await navigator.clipboard.writeText(text);
-      setCopied(type);
-      setTimeout(() => setCopied(null), 2000);
     } catch (err) {
       console.error('Failed to copy to clipboard:', err);
     }
@@ -206,17 +208,6 @@ export default function PortScanner() {
       case 'error': return '⚫';
       default: return '⚪';
     }
-  };
-
-  const generateSummary = (): string => {
-    if (!results) return '';
-    
-    return `Port Scan Results for ${results.target}
-Scan Duration: ${results.scanDuration}ms
-Open Ports: ${results.openPorts}
-Closed Ports: ${results.closedPorts}
-Filtered Ports: ${results.filteredPorts}
-Scan Date: ${new Date(results.timestamp).toLocaleString()}`;
   };
 
   const generateDetails = (): string => {
@@ -344,7 +335,7 @@ ${openPorts.map(p => `${p.port}/tcp\t${p.service}\t${p.description}`).join('\n')
                               setIsCalculated(true);
 
                             } catch (err) {
-                              setError('Failed to complete port scan. Please try again.');
+                              handleError(err);
                             } finally {
                               setLoading(false);
                             }
@@ -368,7 +359,6 @@ ${openPorts.map(p => `${p.port}/tcp\t${p.service}\t${p.description}`).join('\n')
               <button
                 onClick={() => copyToClipboard(
                   `Target: ${results?.target}\nOpen Ports: ${results?.openPorts}\nScan Duration: ${results?.scanDuration}ms`,
-                  'summary'
                 )}
                 disabled={!results}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -504,8 +494,8 @@ ${openPorts.map(p => `${p.port}/tcp\t${p.service}\t${p.description}`).join('\n')
 
           {error && (
               <div className="alert alert-error">
-                <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <span>{error}</span>
             </div>
@@ -584,7 +574,7 @@ ${openPorts.map(p => `${p.port}/tcp\t${p.service}\t${p.description}`).join('\n')
                 <div className="space-y-2">
                   <div className="flex flex-wrap gap-2">
                     <button
-                      onClick={() => copyToClipboard(generateDetails(), 'details')}
+                      onClick={() => copyToClipboard(generateDetails())}
                       className="btn btn-outline btn-sm"
                     >
                       <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -612,7 +602,7 @@ ${openPorts.map(p => `${p.port}/tcp\t${p.service}\t${p.description}`).join('\n')
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="status" />
                     <YAxis />
-                    <Tooltip />
+                    <Legend />
                     <Bar dataKey="count" fill="#8884d8" />
                   </BarChart>
                 </ResponsiveContainer>
@@ -633,7 +623,7 @@ ${openPorts.map(p => `${p.port}/tcp\t${p.service}\t${p.description}`).join('\n')
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="port" />
                     <YAxis />
-                    <Tooltip />
+                    <Legend />
                     <Line type="monotone" dataKey="responseTime" stroke="#8884d8" strokeWidth={2} />
                   </LineChart>
                 </ResponsiveContainer>
@@ -731,7 +721,7 @@ ${openPorts.map(p => `${p.port}/tcp\t${p.service}\t${p.description}`).join('\n')
               </div>
             </div>
             <div className="alert alert-warning">
-              <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 w-6 h-6" fill="none" viewBox="0 0 24 24">
+              <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
               </svg>
               <span>Only scan networks and systems you own or have explicit permission to test. Unauthorized port scanning may be illegal in some jurisdictions.</span>

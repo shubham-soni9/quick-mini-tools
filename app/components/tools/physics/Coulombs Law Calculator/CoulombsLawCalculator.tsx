@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
   LineChart,
   Line,
@@ -41,10 +41,18 @@ interface CalculationHistory {
   timestamp: Date;
 }
 
-export default function CoulombsLawCalculator() {
+type CoulombsLawCalculatorProps = {
+  initialCharge1?: number;
+  initialCharge2?: number;
+};
+
+const CoulombsLawCalculator = ({ 
+  initialCharge1 = 1e-6, 
+  initialCharge2 = -1e-6 
+}: CoulombsLawCalculatorProps) => {
   const [coulombsLawDetails, setCoulombsLawDetails] = useState<CoulombsLawDetails>({
-    charge1: 1e-6, // 1 μC
-    charge2: -1e-6, // -1 μC
+    charge1: initialCharge1,
+    charge2: initialCharge2,
     distance: 0.1, // 10 cm
     force: 0,
     electricField: 0,
@@ -692,4 +700,4 @@ export default function CoulombsLawCalculator() {
 
     </div>
   );
-} 
+}

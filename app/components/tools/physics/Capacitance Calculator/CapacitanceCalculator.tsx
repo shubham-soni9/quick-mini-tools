@@ -1,23 +1,6 @@
 "use client";
 
 import { useState } from 'react';
-import {
-  LineChart,
-  Line,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell,
-  AreaChart,
-  Area
-} from 'recharts';
 
 interface CapacitanceDetails {
   area: number;
@@ -41,10 +24,18 @@ interface CalculationHistory {
   timestamp: Date;
 }
 
-export default function CapacitanceCalculator() {
+type CapacitanceCalculatorProps = {
+  initialArea?: number;
+  initialDistance?: number;
+};
+
+const CapacitanceCalculator = ({ 
+  initialArea = 0.01, 
+  initialDistance = 0.001 
+}: CapacitanceCalculatorProps) => {
   const [capacitanceDetails, setCapacitanceDetails] = useState<CapacitanceDetails>({
-    area: 0.01, // 1 cm²
-    distance: 0.001, // 1 mm
+    area: initialArea,
+    distance: initialDistance,
     dielectricConstant: 1, // Air
     capacitance: 0,
     energy: 0,
@@ -641,3 +632,5 @@ export default function CapacitanceCalculator() {
     </div>
   );
 }
+
+export default CapacitanceCalculator;

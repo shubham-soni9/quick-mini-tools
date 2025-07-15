@@ -30,10 +30,18 @@ interface ProjectileResults {
   trajectory: Array<{ x: number; y: number; time: number }>;
 }
 
-export default function HorizontalProjectileMotionCalculator() {
+type HorizontalProjectileMotionCalculatorProps = {
+  initialVelocity?: number;
+  initialHeight?: number;
+};
+
+const HorizontalProjectileMotionCalculator = ({ 
+  initialVelocity = 20, 
+  initialHeight = 100
+}: HorizontalProjectileMotionCalculatorProps) => {
   const [inputs, setInputs] = useState<ProjectileInputs>({
-    initialHeight: 100,
-    initialVelocity: 20,
+    initialHeight,
+    initialVelocity,
     gravity: 9.81
   });
 

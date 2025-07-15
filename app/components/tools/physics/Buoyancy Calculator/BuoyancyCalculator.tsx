@@ -1,20 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import {
-  LineChart,
-  Line,
-  BarChart,
-  Bar,
-  PieChart,
-  Pie,
-  Cell,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer
-} from 'recharts';
+import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 interface BuoyancyInputs {
   objectVolume: number; // m³
@@ -37,11 +24,19 @@ interface CalculationResult {
   percentageSubmerged: number;
 }
 
-export default function BuoyancyCalculator() {
+type BuoyancyCalculatorProps = {
+  initialDensity?: number;
+  initialVolume?: number;
+};
+
+const BuoyancyCalculator = ({ 
+  initialDensity = 1000, 
+  initialVolume = 0.001 
+}: BuoyancyCalculatorProps) => {
   const [inputs, setInputs] = useState<BuoyancyInputs>({
-    objectVolume: 0.001, // 1 liter
+    objectVolume: initialVolume, 
     objectDensity: 800, // oil
-    fluidDensity: 1000, // water
+    fluidDensity: initialDensity, // water
     objectMass: 0,
     mode: "volume_density"
   });

@@ -1,20 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import {
-  LineChart,
-  Line,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
-  AreaChart,
-  Area
-} from 'recharts';
+import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 interface OhmsLawDetails {
   voltage: number;
@@ -38,11 +25,21 @@ interface CalculationHistory {
   timestamp: Date;
 }
 
-export default function OhmsLawCalculator() {
+type OhmsLawCalculatorProps = {
+  initialVoltage?: number;
+  initialCurrent?: number;
+  initialResistance?: number;
+};
+
+const OhmsLawCalculator = ({ 
+  initialVoltage = 12,
+  initialCurrent = 1,
+  initialResistance = 12
+}: OhmsLawCalculatorProps) => {
   const [ohmsLawDetails, setOhmsLawDetails] = useState<OhmsLawDetails>({
-    voltage: 12, // 12V
-    current: 2, // 2A
-    resistance: 6, // 6Ω
+    voltage: initialVoltage, 
+    current: initialCurrent, 
+    resistance: initialResistance, 
     power: 0,
     energy: 0,
     calculationType: 'voltage',
@@ -649,7 +646,7 @@ export default function OhmsLawCalculator() {
                       <BarChart
                         data={typeData}
                         margin={{
-                          top: 10,
+                            top: 10,
                           right: 30,
                           left: 0,
                           bottom: 0,
@@ -736,4 +733,4 @@ export default function OhmsLawCalculator() {
 
     </div>
   );
-} 
+}

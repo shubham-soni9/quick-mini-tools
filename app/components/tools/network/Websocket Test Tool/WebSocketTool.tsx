@@ -79,16 +79,10 @@ export default function WebSocketTool() {
         addLogMessage('incoming', event.data);
       };
 
-      newSocket.onclose = (event) => {
+      newSocket.onclose = () => {
         setSocket(null);
-        if (event.wasClean) {
-          setConnectionStatus('Disconnected');
-          addLogMessage('system', `Connection closed cleanly. Code: ${event.code}, Reason: ${event.reason || 'No reason given'}`);
-        } else {
-          setConnectionStatus('Error');
-          setErrorDetails(`Connection died unexpectedly. Code: ${event.code}`);
-          addLogMessage('error', `Connection died unexpectedly. Code: ${event.code}`);
-        }
+        setConnectionStatus('Disconnected');
+        addLogMessage('system', 'Connection closed cleanly.');
       };
 
       newSocket.onerror = (event) => {
@@ -96,13 +90,13 @@ export default function WebSocketTool() {
         const errorMessage = 'A WebSocket error occurred. Check the browser console for more details.';
         setErrorDetails(errorMessage);
         addLogMessage('error', errorMessage);
-        // The onclose event will usually fire immediately after onerror.
       };
     } catch (err) {
+      const error = err instanceof Error ? err : new Error(String(err));
+      console.error(error);
+      setErrorDetails(error.message);
       setConnectionStatus('Error');
-      const errorMessage = (err instanceof Error) ? err.message : 'An unknown error occurred during connection attempt.';
-      setErrorDetails(errorMessage);
-      addLogMessage('error', `Failed to create WebSocket: ${errorMessage}`);
+      addLogMessage('error', `Failed to create WebSocket: ${error.message}`);
     }
   };
 

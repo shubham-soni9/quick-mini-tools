@@ -40,10 +40,18 @@ interface CalculationResult {
   depthInFeet: number;
 }
 
-export default function FluidPressureCalculator() {
+type FluidPressureCalculatorProps = {
+  initialDensity?: number;
+  initialDepth?: number;
+};
+
+const FluidPressureCalculator = ({ 
+  initialDensity = 1000, 
+  initialDepth = 1 
+}: FluidPressureCalculatorProps) => {
   const [inputs, setInputs] = useState<FluidPressureInputs>({
-    depth: 10,
-    fluidDensity: 1000, // water
+    depth: initialDepth,
+    fluidDensity: initialDensity, // water
     atmosphericPressure: 101325, // 1 atm
     mode: "depth_density",
     selectedFluid: "water",
@@ -189,8 +197,8 @@ export default function FluidPressureCalculator() {
   // Clear all
   const clearAll = () => {
     setInputs({
-      depth: 10,
-      fluidDensity: 1000,
+      depth: initialDepth,
+      fluidDensity: initialDensity,
       atmosphericPressure: 101325,
       mode: "depth_density",
       selectedFluid: "water",

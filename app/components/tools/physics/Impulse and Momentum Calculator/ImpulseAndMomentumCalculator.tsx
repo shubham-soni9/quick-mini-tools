@@ -35,12 +35,24 @@ interface ChartData {
   force: number;
 }
 
-export default function ImpulseAndMomentumCalculator() {
+type ImpulseAndMomentumCalculatorProps = {
+  initialMass?: number;
+  initialVelocity?: number;
+  initialForce?: number;
+  initialTime?: number;
+};
+
+export default function ImpulseAndMomentumCalculator({ 
+  initialMass = 1,
+  initialVelocity = 10,
+  initialForce = 50,
+  initialTime = 2
+}: ImpulseAndMomentumCalculatorProps) {
   const [data, setData] = useState<ImpulseMomentumData>({
-    mass: 1,
+    mass: initialMass,
     initialVelocity: 0,
-    finalVelocity: 10,
-    timeInterval: 1,
+    finalVelocity: initialVelocity,
+    timeInterval: initialTime,
     force: 0,
     impulse: 0,
     momentumChange: 0,
@@ -102,10 +114,10 @@ export default function ImpulseAndMomentumCalculator() {
   // Clear all
   const clearAll = () => {
     setData({
-      mass: 1,
+      mass: initialMass,
       initialVelocity: 0,
-      finalVelocity: 10,
-      timeInterval: 1,
+      finalVelocity: initialVelocity,
+      timeInterval: initialTime,
       force: 0,
       impulse: 0,
       momentumChange: 0,

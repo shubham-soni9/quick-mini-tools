@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import { getToolById } from "@/tools-categories";
 import axios from 'axios';
 
-
 interface IPInfo {
   ip: string;
   country: string;
@@ -41,10 +40,6 @@ export default function WhatIsMyIP() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState<null | 'public' | 'local' | 'all'>(null);
-
-  const formatNumber = (num: number): string => {
-    return num.toLocaleString('en-IN');
-  };
 
   const getPublicIPInfo = async () => {
     try {
@@ -135,7 +130,7 @@ export default function WhatIsMyIP() {
     if (ipInfo) {
       getLocalInfo();
     }
-  }, [ipInfo]);
+  }, [getLocalInfo, ipInfo]);
 
   const copyToClipboard = (content: string, type: 'public' | 'local' | 'all') => {
     navigator.clipboard.writeText(content);

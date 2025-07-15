@@ -16,15 +16,27 @@ import {
 } from 'recharts';
 
 // Main Component for the Angular Momentum Calculator
-export default function AngularMomentumCalculator() {
+type AngularMomentumCalculatorProps = {
+  initialMomentOfInertia?: number;
+  initialAngularVelocity?: number;
+  initialMass?: number;
+  initialLinearVelocity?: number;
+};
+
+export default function AngularMomentumCalculator({
+  initialMomentOfInertia = 25,
+  initialAngularVelocity = 10,
+  initialMass = 50,
+  initialLinearVelocity = 5,
+}: AngularMomentumCalculatorProps) {
   // --- State Management ---
   // Inputs for Angular Momentum
-  const [momentOfInertia, setMomentOfInertia] = useState<number>(25); // in kg·m²
-  const [angularVelocity, setAngularVelocity] = useState<number>(10); // in rad/s
+  const [momentOfInertia, setMomentOfInertia] = useState<number>(initialMomentOfInertia); // in kg·m²
+  const [angularVelocity, setAngularVelocity] = useState<number>(initialAngularVelocity); // in rad/s
 
   // Inputs for Linear Momentum (for comparison)
-  const [mass, setMass] = useState<number>(50); // in kg
-  const [linearVelocity, setLinearVelocity] = useState<number>(5); // in m/s
+  const [mass, setMass] = useState<number>(initialMass); // in kg
+  const [linearVelocity, setLinearVelocity] = useState<number>(initialLinearVelocity); // in m/s
 
   // Outputs
   const [results, setResults] = useState({
@@ -34,8 +46,8 @@ export default function AngularMomentumCalculator() {
 
   // Chart data state - stores the values used for calculation
   const [chartCalculationData, setChartCalculationData] = useState({
-    momentOfInertia: 25,
-    angularVelocity: 10,
+    momentOfInertia: initialMomentOfInertia,
+    angularVelocity: initialAngularVelocity,
   });
 
   // UI State
@@ -100,14 +112,14 @@ export default function AngularMomentumCalculator() {
 
   // --- UI Helper Functions ---
   const clearAll = () => {
-    setMomentOfInertia(25);
-    setAngularVelocity(10);
-    setMass(50);
-    setLinearVelocity(5);
+    setMomentOfInertia(initialMomentOfInertia);
+    setAngularVelocity(initialAngularVelocity);
+    setMass(initialMass);
+    setLinearVelocity(initialLinearVelocity);
     setResults({ angularMomentum: 0, linearMomentum: 0 });
     setChartCalculationData({
-      momentOfInertia: 25,
-      angularVelocity: 10,
+      momentOfInertia: initialMomentOfInertia,
+      angularVelocity: initialAngularVelocity,
     });
     setIsCalculated(false);
   };

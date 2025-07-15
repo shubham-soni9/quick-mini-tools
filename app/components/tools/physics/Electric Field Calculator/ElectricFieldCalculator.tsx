@@ -39,10 +39,18 @@ interface CalculationHistory {
   timestamp: Date;
 }
 
-export default function ElectricFieldCalculator() {
+type ElectricFieldCalculatorProps = {
+  initialCharge?: number;
+  initialDistance?: number;
+};
+
+const ElectricFieldCalculator = ({ 
+  initialCharge = 1e-9, 
+  initialDistance = 0.1 
+}: ElectricFieldCalculatorProps) => {
   const [electricFieldDetails, setElectricFieldDetails] = useState<ElectricFieldDetails>({
-    charge: 1e-6, // 1 μC
-    distance: 0.1, // 10 cm
+    charge: initialCharge,
+    distance: initialDistance,
     fieldStrength: 0,
     potential: 0,
     force: 0,
@@ -153,7 +161,7 @@ export default function ElectricFieldCalculator() {
     setIsCalculated(false);
   };
 
-  // Update dielectric constant when medium changes
+  // Fix useEffect implementation
   useEffect(() => {
     setElectricFieldDetails(prev => ({
       ...prev,
@@ -518,7 +526,7 @@ export default function ElectricFieldCalculator() {
                           ))}
                         </Pie>
                         <Tooltip 
-                          formatter={(value) => [`${Number(value).toExponential(2)}`, '']}
+                          formatter={(value) => typeof value === 'number' ? [`${value.toExponential(2)}`, ''] : [value, '']}
                         />
                         <Legend />
                       </PieChart>
@@ -539,7 +547,7 @@ export default function ElectricFieldCalculator() {
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="distance" />
                         <YAxis 
-                          tickFormatter={(value) => `${value.toExponential(1)}`}
+                          tickFormatter={(value) => typeof value === 'number' ? `${value.toExponential(1)}` : value}
                         />
                         <Tooltip content={<FieldTooltip />} />
                         <Area type="monotone" dataKey="field" stackId="1" stroke="#0088FE" fill="#0088FE" />
@@ -563,9 +571,9 @@ export default function ElectricFieldCalculator() {
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="charge" />
                         <YAxis 
-                          tickFormatter={(value) => `${value.toExponential(1)}`}
+                          tickFormatter={(value) => typeof value === 'number' ? `${value.toExponential(1)}` : value}
                         />
-                        <Tooltip formatter={(value) => [`${value.toExponential(2)}`, '']} />
+                        <Tooltip formatter={(value) => typeof value === 'number' ? [`${value.toExponential(2)}`, ''] : [value, '']} />
                         <Line type="monotone" dataKey="field" stroke="#8884d8" strokeWidth={2} dot={false} />
                         <Legend />
                       </LineChart>
@@ -586,9 +594,9 @@ export default function ElectricFieldCalculator() {
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="name" />
                         <YAxis 
-                          tickFormatter={(value) => `${value.toExponential(1)}`}
+                          tickFormatter={(value) => typeof value === 'number' ? `${value.toExponential(1)}` : value}
                         />
-                        <Tooltip formatter={(value) => [`${Number(value).toExponential(2)} N/C`, 'Field Strength']} />
+                        <Tooltip formatter={(value) => typeof value === 'number' ? [`${Number(value).toExponential(2)} N/C`, 'Field Strength'] : [value, 'Field Strength']} />
                         <Legend />
                         <Bar dataKey="field" fill="#0088FE" name="Field Strength" />
                       </BarChart>

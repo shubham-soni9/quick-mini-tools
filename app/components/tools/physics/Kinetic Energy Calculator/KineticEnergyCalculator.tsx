@@ -16,11 +16,19 @@ import {
 } from 'recharts';
 
 // Main Component for the Kinetic Energy Calculator
-export default function KineticEnergyCalculator() {
+type KineticEnergyCalculatorProps = {
+  initialMass?: number;
+  initialVelocity?: number;
+};
+
+export default function KineticEnergyCalculator({ 
+  initialMass = 10,
+  initialVelocity = 20
+}: KineticEnergyCalculatorProps) {
   // --- State Management ---
   // Inputs
-  const [mass, setMass] = useState<number>(10); // in kg
-  const [velocity, setVelocity] = useState<number>(20); // in m/s
+  const [mass, setMass] = useState<number>(initialMass); // in kg
+  const [velocity, setVelocity] = useState<number>(initialVelocity); // in m/s
 
   // Outputs
   const [results, setResults] = useState({
@@ -85,8 +93,8 @@ export default function KineticEnergyCalculator() {
 
   // --- UI Helper Functions ---
   const clearAll = () => {
-    setMass(10);
-    setVelocity(20);
+    setMass(initialMass);
+    setVelocity(initialVelocity);
     setResults({ kineticEnergy: 0, momentum: 0 });
     setIsCalculated(false);
   };

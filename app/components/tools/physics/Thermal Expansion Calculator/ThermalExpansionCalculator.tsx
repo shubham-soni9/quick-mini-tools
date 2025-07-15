@@ -1,21 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import {
-  LineChart,
-  Line,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell
-} from 'recharts';
+import { Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 interface ThermalExpansionDetails {
   initialLength: number;
@@ -42,12 +28,20 @@ interface CalculationHistory {
   timestamp: Date;
 }
 
-export default function ThermalExpansionCalculator() {
+type ThermalExpansionCalculatorProps = {
+  initialLength?: number;
+  initialTempChange?: number;
+};
+
+const ThermalExpansionCalculator = ({ 
+  initialLength = 100,
+  initialTempChange = 80
+}: ThermalExpansionCalculatorProps) => {
   const [details, setDetails] = useState<ThermalExpansionDetails>({
-    initialLength: 100,
+    initialLength,
     coefficient: 0.000012,
     initialTemp: 20,
-    finalTemp: 100,
+    finalTemp: initialTempChange + 20,
     changeInLength: 0,
     finalLength: 0,
     strain: 0,
@@ -111,7 +105,7 @@ export default function ThermalExpansionCalculator() {
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string) => {
+  const copyToClipboard = (content: string, p0: string) => {
     navigator.clipboard.writeText(content);
   };
 
@@ -622,3 +616,5 @@ export default function ThermalExpansionCalculator() {
     </div>
   );
 }
+
+export default ThermalExpansionCalculator;

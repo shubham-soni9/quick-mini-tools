@@ -16,14 +16,22 @@ import {
 // --- Type Definitions ---
 type CalculationMode = 'force' | 'springConstant' | 'displacement';
 
+type HooksLawCalculatorProps = {
+  initialSpringConstant?: number;
+  initialDisplacement?: number;
+};
+
 // --- Main Component ---
-export default function HookesLawCalculator() {
+export default function HooksLawCalculator({ 
+  initialSpringConstant = 200, 
+  initialDisplacement = 0.25
+}: HooksLawCalculatorProps) {
   // --- State Management ---
   // Inputs & Calculation Mode
   const [mode, setMode] = useState<CalculationMode>('force');
   const [force, setForce] = useState<number>(50);
-  const [springConstant, setSpringConstant] = useState<number>(200);
-  const [displacement, setDisplacement] = useState<number>(0.25);
+  const [springConstant, setSpringConstant] = useState<number>(initialSpringConstant);
+  const [displacement, setDisplacement] = useState<number>(initialDisplacement);
 
   // Outputs
   const [results, setResults] = useState({
@@ -102,8 +110,8 @@ export default function HookesLawCalculator() {
   // --- UI Helper Functions ---
   const clearAll = () => {
     setForce(50);
-    setSpringConstant(200);
-    setDisplacement(0.25);
+    setSpringConstant(initialSpringConstant);
+    setDisplacement(initialDisplacement);
     setResults({ calculatedValue: 0, potentialEnergy: 0 });
     setIsCalculated(false);
   };

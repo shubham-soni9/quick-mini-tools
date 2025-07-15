@@ -19,17 +19,12 @@ import {
   Area
 } from 'recharts';
 
-interface IdealGasDetails {
-  pressure: number;
-  volume: number;
-  temperature: number;
-  moles: number;
-  gasConstant: number;
-  calculationType: 'pressure' | 'volume' | 'temperature' | 'moles';
-  unitSystem: 'SI' | 'Imperial';
-  gasType: string;
-  molarMass: number;
-}
+type IdealGasLawCalculatorProps = {
+  initialPressure?: number;
+  initialVolume?: number;
+  initialTemperature?: number;
+  initialMoles?: number;
+};
 
 interface CalculationHistory {
   id: number;
@@ -42,12 +37,17 @@ interface CalculationHistory {
   timestamp: Date;
 }
 
-export default function IdealGasLawCalculator() {
-  const [details, setDetails] = useState<IdealGasDetails>({
-    pressure: 101325,
-    volume: 0.001,
-    temperature: 298.15,
-    moles: 0.0408,
+const IdealGasLawCalculator = ({ 
+  initialPressure = 101325,
+  initialVolume = 0.001,
+  initialTemperature = 298.15,
+  initialMoles = 0.0408
+}: IdealGasLawCalculatorProps) => {
+  const [details, setDetails] = useState({
+    pressure: initialPressure,
+    volume: initialVolume,
+    temperature: initialTemperature,
+    moles: initialMoles,
     gasConstant: 8.314,
     calculationType: 'pressure',
     unitSystem: 'SI',
@@ -56,8 +56,8 @@ export default function IdealGasLawCalculator() {
   });
 
   const [history, setHistory] = useState<CalculationHistory[]>([]);
-  const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
-  const [activeChart, setActiveChart] = useState<'pressure' | 'volume' | 'temperature' | 'comparison'>('pressure');
+  const [copied, setCopied] = useState<string | null>(null);
+  const [activeChart, setActiveChart] = useState('pressure');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);
 
@@ -115,9 +115,9 @@ export default function IdealGasLawCalculator() {
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'history') => {
+  const copyToClipboard = (content: string, type: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
+    setCopied(type as any);
     setTimeout(() => setCopied(null), 1000);
   };
 
@@ -199,7 +199,7 @@ export default function IdealGasLawCalculator() {
                   </label>
                   <select
                     value={details.calculationType}
-                    onChange={(e) => setDetails({ ...details, calculationType: e.target.value as 'pressure' | 'volume' | 'temperature' | 'moles' })}
+                    onChange={(e) => setDetails({ ...details, calculationType: e.target.value })}
                     className="select select-bordered w-full"
                   >
                     <option value="pressure">Pressure</option>
@@ -410,7 +410,7 @@ export default function IdealGasLawCalculator() {
                   </label>
                   <select
                     value={details.unitSystem}
-                    onChange={(e) => setDetails({ ...details, unitSystem: e.target.value as 'SI' | 'Imperial' })}
+                    onChange={(e) => setDetails({ ...details, unitSystem: e.target.value })}
                     className="select select-bordered w-full"
                   >
                     <option value="SI">SI Units</option>
@@ -725,3 +725,5 @@ export default function IdealGasLawCalculator() {
     </div>
   );
 }
+
+export default IdealGasLawCalculator;

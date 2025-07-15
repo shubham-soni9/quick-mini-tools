@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -41,10 +41,18 @@ interface CalculationHistory {
   timestamp: Date;
 }
 
-export default function LatentHeatCalculator() {
+type LatentHeatCalculatorProps = {
+  initialMass?: number;
+  initialHeat?: number;
+};
+
+const LatentHeatCalculator = ({ 
+  initialMass = 100,
+  initialHeat = 334000
+}: LatentHeatCalculatorProps) => {
   const [details, setDetails] = useState<LatentHeatDetails>({
-    mass: 100,
-    latentHeat: 334000,
+    mass: initialMass,
+    latentHeat: initialHeat,
     heatEnergy: 0,
     material: 'Water',
     phaseChange: 'fusion',

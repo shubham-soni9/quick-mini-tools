@@ -25,12 +25,19 @@ interface ShapeParams {
   length?: number;
 }
 
-// Main Component for the Moment of Inertia Calculator
-export default function MomentOfInertiaCalculator() {
+type MomentOfInertiaCalculatorProps = {
+  initialMass?: number;
+  initialRadius?: number;
+};
+
+export default function MomentOfInertiaCalculator({ 
+  initialMass = 10,
+  initialRadius = 0.5
+}: MomentOfInertiaCalculatorProps) {
   // --- State Management ---
   // Inputs
   const [shape, setShape] = useState<ShapeType>('solid_sphere');
-  const [params, setParams] = useState<ShapeParams>({ mass: 10, radius: 0.5 });
+  const [params, setParams] = useState<ShapeParams>({ mass: initialMass, radius: initialRadius });
 
   // Outputs
   const [momentOfInertia, setMomentOfInertia] = useState<number | null>(null);
@@ -116,7 +123,7 @@ export default function MomentOfInertiaCalculator() {
   
   const clearAll = () => {
     setShape('solid_sphere');
-    setParams({ mass: 10, radius: 0.5 });
+    setParams({ mass: initialMass, radius: initialRadius });
     setMomentOfInertia(null);
     setIsCalculated(false);
   };

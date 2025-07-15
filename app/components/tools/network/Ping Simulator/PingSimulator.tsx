@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useRef, useCallback } from 'react';
 
 import { getToolById } from '@/app/components/tools-categories';
 
@@ -42,7 +42,7 @@ export default function PingSimulator() {
   const [results, setResults] = useState<PingResult[]>([]);
   const [stats, setStats] = useState<PingStats | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [copied, setCopied] = useState<null | 'summary' | 'results'>(null);
+  const [copied, setCopied] = useState(false);
   const [history, setHistory] = useState<PingStats[]>([]);
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [config, setConfig] = useState<PingConfig>({
@@ -56,8 +56,13 @@ export default function PingSimulator() {
   const [autoScroll, setAutoScroll] = useState(true);
   const [isCalculated, setIsCalculated] = useState(false);
   
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const resultsEndRef = useRef<HTMLDivElement>(null);
+
+  const handleError = useCallback((err: unknown) => {
+    const error = err instanceof Error ? err : new Error(String(err));
+    console.error(error);
+    setError(error.message);
+  }, []);
 
   const validateTarget = (target: string): boolean => {
     if (!target.trim()) return false;
@@ -116,13 +121,14 @@ export default function PingSimulator() {
     };
   };
 
-  const startPing = async () => {
+  const startPing = useCallback(async () => {
     if (!target.trim()) {
       setError('Please enter a target hostname or IP address');
       return;
     }
 
-    if (!validateTarget(target.trim())) {
+    const isValid = validateTarget(target);
+    if (!isValid) {
       setError('Please enter a valid hostname or IP address');
       return;
     }
@@ -185,57 +191,45 @@ export default function PingSimulator() {
       setHistory(prev => [pingStats, ...prev.slice(0, 9)]); // Keep last 10 results
 
     } catch (err) {
-      setError('Failed to perform ping test. Please try again.');
+      handleError(err);
     } finally {
       setIsRunning(false);
     }
-  };
+  }, [target, config, isRunning, autoScroll, resultsEndRef, handleError]);
 
-  const stopPing = () => {
+  const stopPing = useCallback(() => {
     setIsRunning(false);
-  };
+  }, []);
 
-  const copyToClipboard = async (text: string, type: 'summary' | 'results') => {
+  const copyToClipboard = useCallback(async (text: string, type: 'summary' | 'results') => {
     try {
       await navigator.clipboard.writeText(text);
-      setCopied(type);
-      window.setTimeout(() => setCopied(null), 2000);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
     } catch (err) {
       console.error('Failed to copy to clipboard:', err);
     }
-  };
+  }, []);
 
-  const getStatusColor = (status: string): string => {
+  const getStatusColor = useCallback((status: string): string => {
     switch (status) {
       case 'success': return 'text-success';
       case 'timeout': return 'text-warning';
       case 'error': return 'text-error';
       default: return 'text-base-content/60';
     }
-  };
+  }, []);
 
-  const getStatusIcon = (status: string): string => {
+  const getStatusIcon = useCallback((status: string): string => {
     switch (status) {
       case 'success': return '✅';
       case 'timeout': return '⏰';
       case 'error': return '❌';
       default: return '❓';
     }
-  };
+  }, []);
 
-  const generateSummary = (): string => {
-    if (!stats) return '';
-    
-    return `Ping Statistics for ${stats.target}
-Packets: Sent = ${stats.totalPings}, Received = ${stats.successfulPings}, Lost = ${stats.failedPings} (${stats.packetLoss}% loss)
-Approximate round trip times in milliseconds:
-    Minimum = ${stats.minResponseTime}ms, Maximum = ${stats.maxResponseTime}ms, Average = ${stats.avgResponseTime}ms
-Duration: ${Math.round(stats.duration / 1000)}s
-Start: ${new Date(stats.startTime).toLocaleString()}
-End: ${new Date(stats.endTime).toLocaleString()}`;
-  };
-
-  const generateResults = (): string => {
+  const generateResults = useCallback(() => {
     if (!results.length) return '';
     
     return results.map(result => {
@@ -247,21 +241,21 @@ End: ${new Date(stats.endTime).toLocaleString()}`;
         return `Request failed.`;
       }
     }).join('\n');
-  };
+  }, [results]);
 
-  const handleKeyPress = (e: React.KeyboardEvent) => {
+  const handleKeyPress = useCallback((e: React.KeyboardEvent) => {
     if (e.key === 'Enter' && !isRunning) {
       startPing();
     }
-  };
+  }, [startPing, isRunning]);
 
-  const clearAll = () => {
+  const clearAll = useCallback(() => {
     setTarget('');
     setResults([]);
     setStats(null);
     setError(null);
     setIsCalculated(false);
-  };
+  }, []);
 
   const quickTargets = [
     '8.8.8.8',      // Google DNS

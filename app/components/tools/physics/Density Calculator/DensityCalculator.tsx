@@ -2,20 +2,16 @@
 
 import { useState } from 'react';
 import {
-  LineChart,
-  Line,
+  ResponsiveContainer,
   BarChart,
+  CartesianGrid,
+  XAxis,
+  YAxis,
+  Tooltip,
   Bar,
   PieChart,
   Pie,
   Cell,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  AreaChart,
-  Area
 } from 'recharts';
 
 interface DensityInputs {
@@ -37,10 +33,18 @@ interface CalculationResult {
   materialType: string;
 }
 
-export default function DensityCalculator() {
+type DensityCalculatorProps = {
+  initialMass?: number;
+  initialVolume?: number;
+};
+
+const DensityCalculator = ({ 
+  initialMass = 1, 
+  initialVolume = 0.001 
+}: DensityCalculatorProps) => {
   const [inputs, setInputs] = useState<DensityInputs>({
-    mass: 1,
-    volume: 0.001, // 1 liter
+    mass: initialMass,
+    volume: initialVolume,
     mode: "mass_volume",
     weight: 0,
     specificGravity: 0
@@ -225,6 +229,36 @@ export default function DensityCalculator() {
   const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
 
   // Custom tooltips
+  type ChartData = {
+    name: string;
+    value: number;
+    fill?: string;
+  };
+
+  const renderCustomizedLabel = ({
+    cx,
+    cy,
+    midAngle,
+    innerRadius,
+    outerRadius,
+    percent,
+    index
+  }: {
+    cx: number;
+    cy: number;
+    midAngle: number;
+    innerRadius: number;
+    outerRadius: number;
+    percent: number;
+    index: number;
+  }) => {
+    // Implementation
+  };
+
+  const formatTooltip = (value: number, name: string) => {
+    return [`${value.toFixed(2)} kg/m³`, name];
+  };
+
   const DensityTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
       return (
@@ -641,3 +675,5 @@ export default function DensityCalculator() {
     </div>
   );
 }
+
+export default DensityCalculator;

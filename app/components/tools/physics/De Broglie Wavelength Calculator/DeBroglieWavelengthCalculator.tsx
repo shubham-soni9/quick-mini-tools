@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -12,6 +12,11 @@ import {
   Tooltip,
   ResponsiveContainer
 } from "recharts";
+
+type DeBroglieWavelengthCalculatorProps = {
+  initialMass?: number;
+  initialVelocity?: number;
+};
 
 interface DeBroglieInputs {
   mass: number; // kg
@@ -44,10 +49,13 @@ interface TooltipProps {
   label?: string;
 }
 
-export default function DeBroglieWavelengthCalculator() {
+const DeBroglieWavelengthCalculator = ({ 
+  initialMass = 9.11e-31, 
+  initialVelocity = 1e6 
+}: DeBroglieWavelengthCalculatorProps) => {
   const [inputs, setInputs] = useState<DeBroglieInputs>({
-    mass: 9.1093837015e-31, // electron mass
-    velocity: 1e6,
+    mass: initialMass,
+    velocity: initialVelocity,
     momentum: 0,
     mode: "mass_velocity"
   });
@@ -140,8 +148,8 @@ export default function DeBroglieWavelengthCalculator() {
   // Clear all
   const clearAll = () => {
     setInputs({
-      mass: 9.1093837015e-31,
-      velocity: 1e6,
+      mass: initialMass,
+      velocity: initialVelocity,
       momentum: 0,
       mode: "mass_velocity"
     });
@@ -508,3 +516,5 @@ export default function DeBroglieWavelengthCalculator() {
     </div>
   );
 }
+
+export default DeBroglieWavelengthCalculator;

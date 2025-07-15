@@ -31,7 +31,12 @@ const resistanceUnits: ResistanceUnit[] = [
   { name: 'Teraohms', symbol: 'TΩ', toOhm: 1000000000000 },
 ];
 
-export default function ResistanceConverter() {
+type ResistanceConverterProps = {
+  value: number;
+  onChange: (value: number) => void;
+};
+
+export default function ResistanceConverter({ value, onChange }: ResistanceConverterProps) {
   const [fromValue, setFromValue] = useState('');
   const [fromUnit, setFromUnit] = useState('Ω');
   const [toUnit, setToUnit] = useState('kΩ');
@@ -354,4 +359,4 @@ export default function ResistanceConverter() {
       </div>
     </div>
   );
-} 
+}

@@ -16,6 +16,12 @@ import {
 type MassUnit = 'kg' | 'g' | 't'; // kilograms, grams, metric tons
 type DistanceUnit = 'm' | 'km';
 
+type GravitationalForceCalculatorProps = {
+  initialMass1?: number;
+  initialMass2?: number;
+  initialDistance?: number;
+};
+
 // --- Conversion Factors to SI units ---
 const MASS_CONVERSIONS = {
   kg: 1,
@@ -31,15 +37,19 @@ const DISTANCE_CONVERSIONS = {
 const G = 6.67430e-11; // Gravitational Constant in m³·kg⁻¹·s⁻²
 
 // --- Main Component ---
-export default function GravitationalForceCalculator() {
+export default function GravitationalForceCalculator({
+  initialMass1 = 5.97e24, 
+  initialMass2 = 7.35e22,
+  initialDistance = 3.84e8
+}: GravitationalForceCalculatorProps) {
   // --- State Management ---
   // Inputs
-  const [mass1, setMass1] = useState<number>(5.972e24); // Earth's mass
+  const [mass1, setMass1] = useState<number>(initialMass1); 
   const [mass1Unit, setMass1Unit] = useState<MassUnit>('kg');
-  const [mass2, setMass2] = useState<number>(7.347e22); // Moon's mass
+  const [mass2, setMass2] = useState<number>(initialMass2); 
   const [mass2Unit, setMass2Unit] = useState<MassUnit>('kg');
-  const [distance, setDistance] = useState<number>(384400);
-  const [distanceUnit, setDistanceUnit] = useState<DistanceUnit>('km');
+  const [distance, setDistance] = useState<number>(initialDistance); 
+  const [distanceUnit, setDistanceUnit] = useState<DistanceUnit>('m');
 
   // Outputs
   const [results, setResults] = useState({
@@ -105,9 +115,9 @@ export default function GravitationalForceCalculator() {
 
   // --- UI Helper Functions ---
   const clearAll = () => {
-    setMass1(5.972e24); setMass1Unit('kg');
-    setMass2(7.347e22); setMass2Unit('kg');
-    setDistance(384400); setDistanceUnit('km');
+    setMass1(initialMass1); setMass1Unit('kg');
+    setMass2(initialMass2); setMass2Unit('kg');
+    setDistance(initialDistance); setDistanceUnit('m');
     setResults({ gravitationalForce: 0 });
     setIsCalculated(false);
   };

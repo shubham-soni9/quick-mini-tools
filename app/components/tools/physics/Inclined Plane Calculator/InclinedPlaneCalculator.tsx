@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -40,10 +40,18 @@ interface ChartData {
   height: number;
 }
 
-export default function InclinedPlaneCalculator() {
+type InclinedPlaneCalculatorProps = {
+  initialAngle?: number;
+  initialMass?: number;
+};
+
+const InclinedPlaneCalculator = ({ 
+  initialAngle = 30,
+  initialMass = 1
+}: InclinedPlaneCalculatorProps) => {
   const [data, setData] = useState<InclinedPlaneData>({
-    mass: 1,
-    angle: 30,
+    mass: initialMass,
+    angle: initialAngle,
     coefficientOfFriction: 0.2,
     height: 2,
     length: 4,
@@ -129,8 +137,8 @@ export default function InclinedPlaneCalculator() {
   // Clear all
   const clearAll = () => {
     setData({
-      mass: 1,
-      angle: 30,
+      mass: initialMass,
+      angle: initialAngle,
       coefficientOfFriction: 0.2,
       height: 2,
       length: 4,

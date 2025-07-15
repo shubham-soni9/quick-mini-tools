@@ -1,17 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import {
-  LineChart,
-  Line,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer
-} from 'recharts';
+import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 interface BernoulliInputs {
   pressure1: number; // Pa
@@ -38,10 +28,18 @@ interface CalculationResult {
   bernoulliConstant: number;
 }
 
-export default function BernoulliEquationCalculator() {
+type BernoulliEquationCalculatorProps = {
+  initialPressure?: number;
+  initialVelocity?: number;
+};
+
+const BernoulliEquationCalculator = ({ 
+  initialPressure = 101325, 
+  initialVelocity = 0 
+}: BernoulliEquationCalculatorProps) => {
   const [inputs, setInputs] = useState<BernoulliInputs>({
-    pressure1: 101325, // 1 atm
-    velocity1: 5,
+    pressure1: initialPressure, 
+    velocity1: initialVelocity,
     height1: 10,
     pressure2: 0,
     velocity2: 0,
@@ -169,8 +167,8 @@ export default function BernoulliEquationCalculator() {
   // Clear all
   const clearAll = () => {
     setInputs({
-      pressure1: 101325,
-      velocity1: 5,
+      pressure1: initialPressure,
+      velocity1: initialVelocity,
       height1: 10,
       pressure2: 0,
       velocity2: 0,

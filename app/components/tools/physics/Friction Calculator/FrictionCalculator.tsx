@@ -1,21 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import {
-  LineChart,
-  Line,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell
-} from 'recharts';
+import { Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 interface FrictionInputs {
   mass: number;
@@ -34,10 +20,18 @@ interface FrictionResults {
   maxStaticFriction: number;
 }
 
-export default function FrictionCalculator() {
+type FrictionCalculatorProps = {
+  initialCoefficient?: number;
+  initialNormalForce?: number;
+};
+
+const FrictionCalculator = ({ 
+  initialCoefficient = 0.3, 
+  initialNormalForce = 10 
+}: FrictionCalculatorProps) => {
   const [inputs, setInputs] = useState<FrictionInputs>({
     mass: 10,
-    coefficientOfFriction: 0.3,
+    coefficientOfFriction: initialCoefficient,
     appliedForce: 50,
     angle: 0,
     gravity: 9.81
@@ -89,7 +83,7 @@ export default function FrictionCalculator() {
   const clearAll = () => {
     setInputs({
       mass: 10,
-      coefficientOfFriction: 0.3,
+      coefficientOfFriction: initialCoefficient,
       appliedForce: 50,
       angle: 0,
       gravity: 9.81

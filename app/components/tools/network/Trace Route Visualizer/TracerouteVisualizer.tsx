@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useRef, useCallback } from 'react';
 
 import { getToolById } from '@/app/components/tools-categories';
 
@@ -43,7 +43,6 @@ export default function TracerouteVisualizer() {
   const [isRunning, setIsRunning] = useState(false);
   const [results, setResults] = useState<TracerouteResult | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [copied, setCopied] = useState<null | 'summary' | 'path'>(null);
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [config, setConfig] = useState<TracerouteConfig>({
     maxHops: 30,
@@ -219,7 +218,7 @@ export default function TracerouteVisualizer() {
       setIsCalculated(true);
 
     } catch (err) {
-      setError('Failed to perform traceroute. Please try again.');
+      handleError(err);
     } finally {
       setIsRunning(false);
     }
@@ -232,10 +231,9 @@ export default function TracerouteVisualizer() {
   const copyToClipboard = async (text: string, type: 'summary' | 'path') => {
     try {
       await navigator.clipboard.writeText(text);
-      setCopied(type);
-      window.setTimeout(() => setCopied(null), 2000);
+      console.log(`Copied ${type} to clipboard`);
     } catch (err) {
-      console.error('Failed to copy to clipboard:', err);
+      handleError(err);
     }
   };
 
@@ -255,18 +253,6 @@ export default function TracerouteVisualizer() {
       case 'error': return '❌';
       default: return '❓';
     }
-  };
-
-  const generateSummary = (): string => {
-    if (!results) return '';
-    
-    return `Traceroute to ${results.target}
-Hops: ${results.totalHops} total, ${results.successfulHops} successful, ${results.failedHops} failed
-Max Response Time: ${results.maxResponseTime}ms
-Average Response Time: ${results.avgResponseTime}ms
-Duration: ${Math.round(results.duration / 1000)}s
-Start: ${new Date(results.startTime).toLocaleString()}
-End: ${new Date(results.endTime).toLocaleString()}`;
   };
 
   const generatePath = (): string => {
@@ -304,6 +290,12 @@ End: ${new Date(results.endTime).toLocaleString()}`;
     'github.com',   // GitHub
     'stackoverflow.com' // Stack Overflow
   ];
+
+  const handleError = useCallback((err: unknown) => {
+    const error = err instanceof Error ? err : new Error(String(err));
+    console.error(error);
+    setError(error.message);
+  }, []);
 
   return (
     <div className="space-y-3 mx-auto">

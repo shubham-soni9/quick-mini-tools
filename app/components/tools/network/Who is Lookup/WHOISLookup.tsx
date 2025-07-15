@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect } from 'react';
-import {
+import { useState, useCallback } from 'react';
+import { 
   LineChart,
   Line,
   BarChart,
@@ -12,11 +12,11 @@ import {
   XAxis,
   YAxis,
   CartesianGrid,
-  Tooltip,
-  Legend,
   ResponsiveContainer,
   AreaChart,
-  Area
+  Area,
+  Tooltip,
+  Legend
 } from 'recharts';
 
 interface WHOISData {
@@ -47,7 +47,7 @@ export default function WHOISLookup() {
   const [error, setError] = useState<string | null>(null);
   const [searchHistory, setSearchHistory] = useState<string[]>([]);
   const [activeTab, setActiveTab] = useState<'details' | 'history' | 'analytics'>('details');
-  const [copied, setCopied] = useState<null | 'summary' | 'details'>(null);
+  const [copied, setCopied] = useState(false);
   const [showAdvanced, setShowAdvanced] = useState(false);
 
   // Mock WHOIS data for demonstration
@@ -94,7 +94,7 @@ export default function WHOISLookup() {
   };
 
   // Perform WHOIS lookup
-  const performLookup = async () => {
+  const performLookup = useCallback(async () => {
     if (!domain.trim()) {
       setError('Please enter a domain name');
       return;
@@ -119,13 +119,13 @@ export default function WHOISLookup() {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [domain, searchHistory]);
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'details') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1000);
   };
 
   // Clear all
@@ -237,7 +237,6 @@ export default function WHOISLookup() {
               <button
                 onClick={() => copyToClipboard(
                   `Domain: ${whoisData?.domainName}\nRegistrar: ${whoisData?.registrar}\nCreation Date: ${whoisData?.creationDate}\nExpiration Date: ${whoisData?.expirationDate}`,
-                  'summary'
                 )}
                 disabled={!whoisData}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -431,7 +430,6 @@ export default function WHOISLookup() {
               <button
                 onClick={() => copyToClipboard(
                   `Domain: ${whoisData.domainName}\nRegistrar: ${whoisData.registrar}\nRegistrant: ${whoisData.registrant}\nCreation Date: ${whoisData.creationDate}\nExpiration Date: ${whoisData.expirationDate}\nUpdated Date: ${whoisData.updatedDate}\nName Servers: ${whoisData.nameServers.join(', ')}\nStatus: ${whoisData.status.join(', ')}\nDNSSEC: ${whoisData.dnssec}`,
-                  'details'
                 )}
                 className="btn btn-outline btn-sm"
               >

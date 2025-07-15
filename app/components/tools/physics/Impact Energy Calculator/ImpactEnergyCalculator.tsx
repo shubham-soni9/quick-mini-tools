@@ -18,11 +18,19 @@ import {
 } from 'recharts';
 
 // Main Component for the Impact Energy Calculator
-export default function ImpactEnergyCalculator() {
+type ImpactEnergyCalculatorProps = {
+  initialMass?: number;
+  initialVelocity?: number;
+};
+
+export default function ImpactEnergyCalculator({ 
+  initialMass = 1000,
+  initialVelocity = 10
+}: ImpactEnergyCalculatorProps) {
   // --- State Management ---
   // Inputs
-  const [mass, setMass] = useState<number>(1000); // in kg
-  const [velocity, setVelocity] = useState<number>(10); // in m/s
+  const [mass, setMass] = useState<number>(initialMass); // in kg
+  const [velocity, setVelocity] = useState<number>(initialVelocity); // in m/s
 
   // Outputs
   const [results, setResults] = useState({
@@ -86,8 +94,8 @@ export default function ImpactEnergyCalculator() {
 
   // --- UI Helper Functions ---
   const clearAll = () => {
-    setMass(1000);
-    setVelocity(10);
+    setMass(initialMass);
+    setVelocity(initialVelocity);
     setResults({ impactEnergy: 0, momentum: 0 });
     setIsCalculated(false);
   };
