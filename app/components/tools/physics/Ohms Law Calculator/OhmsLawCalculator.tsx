@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 interface OhmsLawDetails {
@@ -31,11 +31,11 @@ type OhmsLawCalculatorProps = {
   initialResistance?: number;
 };
 
-const OhmsLawCalculator = ({ 
+export default function OhmsLawCalculator({ 
   initialVoltage = 12,
   initialCurrent = 1,
   initialResistance = 12
-}: OhmsLawCalculatorProps) => {
+}: OhmsLawCalculatorProps): React.JSX.Element {
   const [ohmsLawDetails, setOhmsLawDetails] = useState<OhmsLawDetails>({
     voltage: initialVoltage, 
     current: initialCurrent, 

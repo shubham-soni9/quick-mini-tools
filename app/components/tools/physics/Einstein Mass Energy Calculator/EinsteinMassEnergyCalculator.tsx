@@ -35,9 +35,9 @@ type EinsteinMassEnergyCalculatorProps = {
   initialMass?: number;
 };
 
-const EinsteinMassEnergyCalculator = ({ 
+export default function EinsteinMassEnergyCalculator({ 
   initialMass = 1 
-}: EinsteinMassEnergyCalculatorProps) => {
+}: EinsteinMassEnergyCalculatorProps): React.JSX.Element {
   const [inputs, setInputs] = useState<EinsteinInputs>({
     mass: initialMass,
     mode: "mass_to_energy",

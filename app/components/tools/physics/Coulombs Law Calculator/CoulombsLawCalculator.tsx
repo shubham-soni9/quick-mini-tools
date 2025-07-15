@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   LineChart,
   Line,
@@ -46,10 +46,10 @@ type CoulombsLawCalculatorProps = {
   initialCharge2?: number;
 };
 
-const CoulombsLawCalculator = ({ 
+export default function CoulombsLawCalculator({ 
   initialCharge1 = 1e-6, 
   initialCharge2 = -1e-6 
-}: CoulombsLawCalculatorProps) => {
+}: CoulombsLawCalculatorProps): React.JSX.Element {
   const [coulombsLawDetails, setCoulombsLawDetails] = useState<CoulombsLawDetails>({
     charge1: initialCharge1,
     charge2: initialCharge2,

@@ -46,10 +46,10 @@ type LatentHeatCalculatorProps = {
   initialHeat?: number;
 };
 
-const LatentHeatCalculator = ({ 
+export default function LatentHeatCalculator({ 
   initialMass = 100,
   initialHeat = 334000
-}: LatentHeatCalculatorProps) => {
+}: LatentHeatCalculatorProps): React.JSX.Element {
   const [details, setDetails] = useState<LatentHeatDetails>({
     mass: initialMass,
     latentHeat: initialHeat,

@@ -45,10 +45,10 @@ type InclinedPlaneCalculatorProps = {
   initialMass?: number;
 };
 
-const InclinedPlaneCalculator = ({ 
+export default function InclinedPlaneCalculator({ 
   initialAngle = 30,
   initialMass = 1
-}: InclinedPlaneCalculatorProps) => {
+}: InclinedPlaneCalculatorProps): React.JSX.Element {
   const [data, setData] = useState<InclinedPlaneData>({
     mass: initialMass,
     angle: initialAngle,

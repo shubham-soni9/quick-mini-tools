@@ -44,10 +44,10 @@ type ElectricFieldCalculatorProps = {
   initialDistance?: number;
 };
 
-const ElectricFieldCalculator = ({ 
+export default function ElectricFieldCalculator({ 
   initialCharge = 1e-9, 
   initialDistance = 0.1 
-}: ElectricFieldCalculatorProps) => {
+}: ElectricFieldCalculatorProps): React.JSX.Element {
   const [electricFieldDetails, setElectricFieldDetails] = useState<ElectricFieldDetails>({
     charge: initialCharge,
     distance: initialDistance,

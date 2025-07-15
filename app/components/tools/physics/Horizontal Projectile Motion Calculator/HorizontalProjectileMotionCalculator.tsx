@@ -35,10 +35,10 @@ type HorizontalProjectileMotionCalculatorProps = {
   initialHeight?: number;
 };
 
-const HorizontalProjectileMotionCalculator = ({ 
+export default function HorizontalProjectileMotionCalculator({ 
   initialVelocity = 20, 
   initialHeight = 100
-}: HorizontalProjectileMotionCalculatorProps) => {
+}: HorizontalProjectileMotionCalculatorProps): React.JSX.Element {
   const [inputs, setInputs] = useState<ProjectileInputs>({
     initialHeight,
     initialVelocity,

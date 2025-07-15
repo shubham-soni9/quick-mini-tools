@@ -45,10 +45,10 @@ type FluidPressureCalculatorProps = {
   initialDepth?: number;
 };
 
-const FluidPressureCalculator = ({ 
+export default function FluidPressureCalculator({ 
   initialDensity = 1000, 
   initialDepth = 1 
-}: FluidPressureCalculatorProps) => {
+}: FluidPressureCalculatorProps): React.JSX.Element {
   const [inputs, setInputs] = useState<FluidPressureInputs>({
     depth: initialDepth,
     fluidDensity: initialDensity, // water

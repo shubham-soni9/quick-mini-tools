@@ -29,10 +29,10 @@ type DisplacementCalculatorProps = {
   initialTime?: number;
 };
 
-const DisplacementCalculator = ({ 
+export default function DisplacementCalculator({ 
   initialVelocity = 10, 
   initialTime = 5 
-}: DisplacementCalculatorProps) => {
+}: DisplacementCalculatorProps): React.JSX.Element {
   // --- State Management ---
   const [motionState, setMotionState] = useState<MotionState>({
     initialVelocity: initialVelocity,

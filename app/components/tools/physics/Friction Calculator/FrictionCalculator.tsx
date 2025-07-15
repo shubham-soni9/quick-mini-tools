@@ -25,10 +25,10 @@ type FrictionCalculatorProps = {
   initialNormalForce?: number;
 };
 
-const FrictionCalculator = ({ 
+export default function FrictionCalculator({ 
   initialCoefficient = 0.3, 
   initialNormalForce = 10 
-}: FrictionCalculatorProps) => {
+}: FrictionCalculatorProps): React.JSX.Element {
   const [inputs, setInputs] = useState<FrictionInputs>({
     mass: 10,
     coefficientOfFriction: initialCoefficient,

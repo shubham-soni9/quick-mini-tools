@@ -33,10 +33,10 @@ type BernoulliEquationCalculatorProps = {
   initialVelocity?: number;
 };
 
-const BernoulliEquationCalculator = ({ 
+export default function BernoulliEquationCalculator({ 
   initialPressure = 101325, 
   initialVelocity = 0 
-}: BernoulliEquationCalculatorProps) => {
+}: BernoulliEquationCalculatorProps): React.JSX.Element {
   const [inputs, setInputs] = useState<BernoulliInputs>({
     pressure1: initialPressure, 
     velocity1: initialVelocity,
