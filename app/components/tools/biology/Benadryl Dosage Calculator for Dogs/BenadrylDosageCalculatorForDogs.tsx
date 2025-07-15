@@ -196,7 +196,7 @@ export default function BenadrylDosageCalculator() {
                           <CartesianGrid strokeDasharray="3 3" />
                           <XAxis dataKey="name" />
                           <YAxis unit="mg" />
-                          <Tooltip formatter={(value) => `${value} mg`} />
+                          <Tooltip formatter={(value) => typeof value === 'number' ? value.toFixed(2) : value} />
                           <Legend payload={[{ value: 'Your Dog\'s Dose', type: 'rect', color: 'hsl(var(--a))' }, { value: 'Standard Doses', type: 'rect', color: 'hsl(var(--p))' }]}/>
                           <Bar dataKey="dose" name="Dosage (mg)">
                             {dosageContextData.map((entry, index) => (
@@ -211,9 +211,9 @@ export default function BenadrylDosageCalculator() {
                       <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={formulationAmountData} layout="vertical" margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
                           <CartesianGrid strokeDasharray="3 3" />
-                          <XAxis type="number" domain={[0, dataMax => dataMax * 1.2]}/>
+                          <XAxis type="number" domain={[0, (dataMax: number) => dataMax * 1.2]}/>
                           <YAxis type="category" dataKey="name" width={80} />
-                          <Tooltip formatter={(value) => value.toFixed(2)}/>
+                          <Tooltip formatter={(value) => typeof value === 'number' ? value.toFixed(2) : value} />
                           <Bar dataKey="amount" name="Calculated Amount" barSize={50} fill="hsl(var(--p))" />
                         </BarChart>
                       </ResponsiveContainer>

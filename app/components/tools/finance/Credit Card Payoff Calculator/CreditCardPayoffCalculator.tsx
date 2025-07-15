@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -68,7 +68,6 @@ export default function CreditCardPayoffCalculator() {
   const [selectedResult, setSelectedResult] = useState<PayoffStrategy | null>(null);
   const [copied, setCopied] = useState<null | 'summary' | 'schedule'>(null);
   const [activeChart, setActiveChart] = useState<'breakdown' | 'progress' | 'interest' | 'comparison'>('breakdown');
-  const [showAdvanced, setShowAdvanced] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);
   const [displayedMonths, setDisplayedMonths] = useState(12);
   const [selectedCurrency, setSelectedCurrency] = useState('INR');
@@ -419,7 +418,11 @@ export default function CreditCardPayoffCalculator() {
   }));
 
   // Custom tooltips
-  const ProgressTooltip = ({ active, payload, label }: any) => {
+  const ProgressTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{value: number, name: string, color: string}>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -433,7 +436,11 @@ export default function CreditCardPayoffCalculator() {
     return null;
   };
 
-  const InterestTooltip = ({ active, payload, label }: any) => {
+  const InterestTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{value: number, name: string, color: string}>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       const principal = payload.find((item: any) => item.dataKey === 'principal')?.value;
       const interest = payload.find((item: any) => item.dataKey === 'interest')?.value;
@@ -563,7 +570,7 @@ export default function CreditCardPayoffCalculator() {
                   className="btn btn-outline btn-sm w-full"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                   </svg>
                   Add Another Card
                 </button>
