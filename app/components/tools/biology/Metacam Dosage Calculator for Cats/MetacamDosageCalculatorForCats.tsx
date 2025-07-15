@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from 'react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 // Main Component for the Metacam Dosage Calculator
 export default function MetacamDosageCalculator() {
@@ -64,7 +64,7 @@ export default function MetacamDosageCalculator() {
               <label className="label"><span className="label-text font-medium">Cat's Weight</span></label>
               <div className="flex gap-2">
                 <input type="number" value={catWeight} onChange={(e) => setCatWeight(Number(e.target.value))} className="input input-bordered flex-1" />
-                <select value={weightUnit} onChange={(e) => setWeightUnit(e.target.value as any)} className="select select-bordered mr-2">
+                <select value={weightUnit} onChange={(e) => setWeightUnit(e.target.value as 'kg' | 'lbs')} className="select select-bordered mr-2">
                   <option value="kg">kg</option>
                   <option value="lbs">lbs</option>
                 </select>
@@ -73,7 +73,7 @@ export default function MetacamDosageCalculator() {
             
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Dose Type</span></label>
-              <select value={doseType} onChange={(e) => setDoseType(e.target.value as any)} className="select select-bordered w-full">
+              <select value={doseType} onChange={(e) => setDoseType(e.target.value as 'initial' | 'maintenance')} className="select select-bordered w-full">
                 <option value="initial">Initial Dose (First Day)</option>
                 <option value="maintenance">Maintenance Dose</option>
               </select>

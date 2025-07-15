@@ -93,7 +93,7 @@ const BeerLambertLawCalculatorAbout = () => {
               While extremely useful, the law is not perfect and has several limitations. Deviations from the linear relationship between absorbance and concentration can occur due to:
             </p>
             <ul className="list-disc list-inside mb-4">
-                <li><strong>Real Deviations:</strong> These are fundamental limitations. The law only holds true for dilute solutions. At high concentrations (typically > 0.01 M), interactions between solute molecules can alter the molar absorptivity.</li>
+                <li><strong>Real Deviations:</strong> These are fundamental limitations. The law only holds true for dilute solutions. At high concentrations (typically &gt; 0.01 M), interactions between solute molecules can alter the molar absorptivity.</li>
                 <li><strong>Chemical Deviations:</strong> These occur if the absorbing species undergoes a chemical reaction, such as association, dissociation, or reaction with the solvent, leading to a change in its chemical form and absorptivity.</li>
                 <li><strong>Instrumental Deviations:</strong> These arise from the measuring instrument. If the light used is not monochromatic (i.e., it contains a range of wavelengths), or if there is stray light within the spectrophotometer, deviations can occur.</li>
             </ul>

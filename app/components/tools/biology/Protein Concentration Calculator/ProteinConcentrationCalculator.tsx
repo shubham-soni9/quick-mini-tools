@@ -145,7 +145,7 @@ export default function ProteinConcentrationCalculator() {
             {/* Calculation Method */}
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Calculation Method</span></label>
-              <select value={method} onChange={(e) => setMethod(e.target.value as any)} className="select select-bordered w-full">
+              <select value={method} onChange={(e) => setMethod(e.target.value as 'coefficient' | 'standard')} className="select select-bordered w-full">
                 <option value="coefficient">Using Extinction Coefficient</option>
                 <option value="standard">Using Standard (e.g., Bradford)</option>
               </select>

@@ -70,7 +70,7 @@ export default function BeerLambertLawCalculator() {
         }
         setResult(calculatedValue);
         setIsCalculated(true);
-    } catch (e: any) {
+    } catch (e: unknown) {
         setError(e.message);
     }
   };

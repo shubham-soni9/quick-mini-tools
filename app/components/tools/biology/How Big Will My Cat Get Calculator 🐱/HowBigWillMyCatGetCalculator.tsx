@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from 'react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 
 // Main Component for the Cat Size Estimator
 export default function CatSizeCalculator() {
@@ -73,7 +73,7 @@ export default function CatSizeCalculator() {
               <label className="label"><span className="label-text font-medium">Current Weight</span></label>
               <div className="flex gap-2">
                 <input type="number" value={currentWeight} onChange={(e) => setCurrentWeight(Number(e.target.value))} className="input input-bordered flex-1" />
-                <select value={weightUnit} onChange={(e) => setWeightUnit(e.target.value as any)} className="select select-bordered mr-2">
+                <select value={weightUnit} onChange={(e) => setWeightUnit(e.target.value as 'kg' | 'lbs')} className="select select-bordered mr-2">
                   <option value="kg">kg</option>
                   <option value="lbs">lbs</option>
                 </select>
