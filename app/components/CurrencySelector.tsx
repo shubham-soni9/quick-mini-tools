@@ -76,7 +76,7 @@ const CurrencySelector = ({ selectedCurrency, onCurrencyChange, className = "" }
   }, [currencies, selectedCurrency, onCurrencyChange]);
 
   const getCountryName = (countryCode: string): string => {
-    const countryData = (countries as any)[countryCode.toUpperCase()];
+    const countryData = (countries as Record<string, { name: string }>)[countryCode.toUpperCase()];
     return countryData?.name?.toLowerCase() || countryCode;
   };
 
@@ -111,7 +111,7 @@ const CurrencySelector = ({ selectedCurrency, onCurrencyChange, className = "" }
       </label>
       <select
         value={selectedCurrency}
-        onChange={(e) => onCurrencyChange(e.target.value)}
+        onChange={(e) => onCurrencyChange(e.target.value as string)}
         className="select select-bordered w-full"
       >
         {currencies.map((currency) => (

@@ -176,7 +176,7 @@ export default function DogBmiCalculator() {
               <label className="label"><span className="label-text font-medium">Current Weight</span></label>
               <div className="flex gap-2">
                 <input type="number" value={dogWeight} onChange={(e) => setDogWeight(Number(e.target.value))} className="input input-bordered flex-1" />
-                <select value={weightUnit} onChange={(e) => setWeightUnit(e.target.value as any)} className="select select-bordered">
+                <select value={weightUnit} onChange={(e) => setWeightUnit(e.target.value as 'lbs' | 'kg')} className="select select-bordered">
                   <option value="lbs">lbs</option>
                   <option value="kg">kg</option>
                 </select>

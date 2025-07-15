@@ -37,12 +37,12 @@ export default function DnaConcentrationCalculator() {
   const [error, setError] = useState<string | null>(null);
 
   // Conversion factors (µg/mL per 1 A260 unit)
-  const CONVERSION_FACTORS = {
+  const CONVERSION_FACTORS = useMemo(() => ({
     dsDNA: 50,
     ssDNA: 33,
     RNA: 40,
     Oligonucleotide: 33, // Typically single-stranded
-  };
+  }), []);
 
   // --- Calculation Logic ---
   const calculateConcentration = () => {
@@ -155,7 +155,7 @@ export default function DnaConcentrationCalculator() {
             {/* Type of Nucleic Acid */}
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Type of Nucleic Acid</span></label>
-              <select value={nucleicAcidType} onChange={(e) => setNucleicAcidType(e.target.value as any)} className="select select-bordered w-full">
+              <select value={nucleicAcidType} onChange={(e) => setNucleicAcidType(e.target.value as NucleicAcidType)} className="select select-bordered w-full">
                 <option value="dsDNA">dsDNA (Double-stranded)</option>
                 <option value="ssDNA">ssDNA (Single-stranded)</option>
                 <option value="RNA">RNA</option>

@@ -147,7 +147,7 @@ export default function DebtToIncomeCalculator() {
   const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884D8', '#82CA9D'];
 
   // Custom tooltip for ratio comparison
-  const RatioTooltip = ({ active, payload, label }: any) => {
+  const RatioTooltip = ({ active, payload, label }: { active?: boolean, payload?: any[], label?: string | number }) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload;
       return (

@@ -261,7 +261,7 @@ export default function TrihybridCrossCalculator() {
                                         <CartesianGrid strokeDasharray="3 3" />
                                         <XAxis type="number" domain={[0, 100]} unit="%"/>
                                         <YAxis type="category" dataKey="name" width={120} interval={0} tick={{fontSize: 12}}/>
-                                        <Tooltip formatter={(value: number, name: string, props: any) => [`${value.toFixed(2)}% (${props.payload.count}/${results.punnettSquare.flat().length})`, 'Frequency']} />
+                                        <Tooltip formatter={(value: number, name: string, props: { payload: { count: number } }) => [`${value.toFixed(2)}% (${props.payload.count}/${results.punnettSquare.flat().length})`, 'Frequency']} />
                                         <Legend />
                                         <Bar dataKey="value" name="Frequency (%)">
                                             {(activeTab === 'genotype' ? results.genotypeRatio : results.phenotypeRatio).map((entry: GenotypeRatio | PhenotypeRatio, index: number) => (

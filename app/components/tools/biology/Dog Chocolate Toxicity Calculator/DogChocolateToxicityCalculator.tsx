@@ -139,7 +139,7 @@ export default function DogChocolateToxicityCalculator() {
               <label className="label"><span className="label-text font-medium">Dog's Weight</span></label>
               <div className="flex gap-2">
                 <input type="number" value={dogWeight} onChange={(e) => setDogWeight(Number(e.target.value))} className="input input-bordered flex-1" />
-                <select value={weightUnit} onChange={(e) => setWeightUnit(e.target.value as any)} className="select select-bordered">
+                <select value={weightUnit} onChange={(e) => setWeightUnit(e.target.value as 'lbs' | 'kg')} className="select select-bordered">
                   <option value="lbs">lbs (pounds)</option>
                   <option value="kg">kg (kilograms)</option>
                 </select>
@@ -148,7 +148,7 @@ export default function DogChocolateToxicityCalculator() {
 
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Type of Chocolate</span></label>
-              <select value={chocolateType} onChange={(e) => setChocolateType(e.target.value as any)} className="select select-bordered w-full">
+              <select value={chocolateType} onChange={(e) => setChocolateType(e.target.value as keyof typeof THEOBROMINE_CONTENT)} className="select select-bordered w-full">
                 <option value="milk">Milk Chocolate</option>
                 <option value="dark">Dark/Semi-Sweet Chocolate</option>
                 <option value="baking">Baking Chocolate</option>
@@ -160,7 +160,7 @@ export default function DogChocolateToxicityCalculator() {
               <label className="label"><span className="label-text font-medium">Amount Eaten</span></label>
               <div className="flex gap-2">
                 <input type="number" value={chocolateAmount} onChange={(e) => setChocolateAmount(Number(e.target.value))} className="input input-bordered flex-1" />
-                <select value={amountUnit} onChange={(e) => setAmountUnit(e.target.value as any)} className="select select-bordered">
+                <select value={amountUnit} onChange={(e) => setAmountUnit(e.target.value as 'oz' | 'g')} className="select select-bordered">
                   <option value="oz">oz (ounces)</option>
                   <option value="g">g (grams)</option>
                 </select>

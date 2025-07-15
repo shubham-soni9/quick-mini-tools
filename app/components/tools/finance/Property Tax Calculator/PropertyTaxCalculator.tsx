@@ -209,7 +209,7 @@ export default function PropertyTaxCalculator() {
 
 
   // Custom tooltip for breakdown chart
-  const BreakdownTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number }>; label?: string }) => {
+  const BreakdownTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number, name: string }>; label?: string }) => {
     if (active && payload && payload.length) {
       const item = payload[0];
       const originalItem = taxBreakdown.find(t => t.category === label);
@@ -298,7 +298,7 @@ export default function PropertyTaxCalculator() {
                   </label>
                   <select
                     value={propertyDetails.propertyType}
-                    onChange={(e) => setPropertyDetails({ ...propertyDetails, propertyType: e.target.value as any })}
+                    onChange={(e) => setPropertyDetails({ ...propertyDetails, propertyType: e.target.value as PropertyType })}
                     className="select select-bordered w-full"
                   >
                     <option value="residential">Residential</option>
@@ -336,7 +336,7 @@ export default function PropertyTaxCalculator() {
                 />
                 <select
                   value={propertyDetails.propertySizeUnit}
-                  onChange={(e) => setPropertyDetails({ ...propertyDetails, propertySizeUnit: e.target.value as any })}
+                  onChange={(e) => setPropertyDetails({ ...propertyDetails, propertySizeUnit: e.target.value as 'sqft' | 'sqm' | 'acres' })}
                   className="select select-bordered"
                 >
                   <option value="sqft">Sq Ft</option>
@@ -408,7 +408,7 @@ export default function PropertyTaxCalculator() {
                 />
                 <select
                   value={propertyDetails.taxRateType}
-                  onChange={(e) => setPropertyDetails({ ...propertyDetails, taxRateType: e.target.value as any })}
+                  onChange={(e) => setPropertyDetails({ ...propertyDetails, taxRateType: e.target.value as 'percentage' | 'perSqft' | 'perSqm' })}
                   className="select select-bordered"
                 >
                   <option value="percentage">% of Value</option>
@@ -479,7 +479,7 @@ export default function PropertyTaxCalculator() {
                     />
                     <select
                       value={propertyDetails.exemptionsType}
-                      onChange={(e) => setPropertyDetails({ ...propertyDetails, exemptionsType: e.target.value as any })}
+                      onChange={(e) => setPropertyDetails({ ...propertyDetails, exemptionsType: e.target.value as 'percentage' | 'fixed' })}
                       className="select select-bordered"
                     >
                       <option value="percentage">%</option>
@@ -508,7 +508,7 @@ export default function PropertyTaxCalculator() {
                     />
                     <select
                       value={propertyDetails.penaltiesType}
-                      onChange={(e) => setPropertyDetails({ ...propertyDetails, penaltiesType: e.target.value as any })}
+                      onChange={(e) => setPropertyDetails({ ...propertyDetails, penaltiesType: e.target.value as 'percentage' | 'fixed' })}
                       className="select select-bordered"
                     >
                       <option value="percentage">%</option>

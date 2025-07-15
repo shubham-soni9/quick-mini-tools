@@ -265,7 +265,7 @@ First Year Convention: ${inputs.firstYearConvention}`;
       legend: { position: "bottom" as const },
       tooltip: {
         callbacks: {
-          label: function (context: any) {
+          label: function (context: { label: string; parsed: number; }) {
             return `${context.label}: $${context.parsed.toLocaleString()}`;
           },
         },

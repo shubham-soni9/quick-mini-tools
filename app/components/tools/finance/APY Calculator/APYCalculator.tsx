@@ -324,7 +324,7 @@ export default function APYCalculator() {
               </label>
               <select
                 value={calculation.compoundingFrequency}
-                onChange={(e) => setCalculation({ ...calculation, compoundingFrequency: e.target.value as any })}
+                onChange={(e) => setCalculation({ ...calculation, compoundingFrequency: e.target.value as 'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'weekly' | 'daily' | 'continuously' })}
                 className="select select-bordered w-full"
               >
                 <option value="annually">Annually</option>

@@ -402,7 +402,7 @@ export default function MutualFundCalculator() {
                   </label>
                   <select
                     value={details.fundType}
-                    onChange={(e) => setDetails({ ...details, fundType: e.target.value as any })}
+                    onChange={(e) => setDetails({ ...details, fundType: e.target.value as 'equity' | 'debt' | 'hybrid' | 'index' | 'sectoral' })}
                     className="select select-bordered w-full"
                   >
                     <option value="equity">Equity Funds</option>

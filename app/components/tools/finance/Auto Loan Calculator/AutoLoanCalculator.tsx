@@ -325,7 +325,7 @@ export default function AutoLoanCalculator() {
   }
 
   // Custom tooltip for payment composition chart
-  const PaymentTooltip = ({ active, payload, label }: any) => {
+  const PaymentTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
       const principal = payload.find((item: any) => item.dataKey === 'principal')?.value;
       const interest = payload.find((item: any) => item.dataKey === 'interest')?.value;
@@ -352,7 +352,7 @@ export default function AutoLoanCalculator() {
   };
 
   // Custom tooltip for balance chart
-  const BalanceTooltip = ({ active, payload, label }: any) => {
+  const BalanceTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -367,7 +367,7 @@ export default function AutoLoanCalculator() {
   };
 
   // Custom tooltip for yearly breakdown
-  const YearlyTooltip = ({ active, payload, label }: any) => {
+  const YearlyTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
       const principal = payload.find((item: any) => item.dataKey === 'principal')?.value;
       const interest = payload.find((item: any) => item.dataKey === 'interest')?.value;
@@ -516,6 +516,7 @@ export default function AutoLoanCalculator() {
                     <select
                       value={loanDetails.tenureType}
                       onChange={(e) => setLoanDetails({ ...loanDetails, tenureType: e.target.value as 'years' | 'months' })}
+                      className="select select-bordered"
                       className="select select-bordered"
                     >
                       <option value="years">Years</option>

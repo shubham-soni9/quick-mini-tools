@@ -307,11 +307,11 @@ export default function RDCalculator() {
   }
 
   // Custom tooltips
-  const GrowthTooltip = ({ active, payload, label }: any) => {
+  const GrowthTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
-      const balance = payload.find((item: any) => item.dataKey === 'balance')?.value;
-      const deposits = payload.find((item: any) => item.dataKey === 'deposits')?.value;
-      const interest = payload.find((item: any) => item.dataKey === 'interest')?.value;
+      const balance = payload.find((item: { dataKey: string; }) => item.dataKey === 'balance')?.value;
+      const deposits = payload.find((item: { dataKey: string; }) => item.dataKey === 'deposits')?.value;
+      const interest = payload.find((item: { dataKey: string; }) => item.dataKey === 'interest')?.value;
       
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -334,7 +334,7 @@ export default function RDCalculator() {
     return null;
   };
 
-  const BalanceTooltip = ({ active, payload, label }: any) => {
+  const BalanceTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -348,10 +348,10 @@ export default function RDCalculator() {
     return null;
   };
 
-  const YearlyTooltip = ({ active, payload, label }: any) => {
+  const YearlyTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
-      const deposits = payload.find((item: any) => item.dataKey === 'deposits')?.value;
-      const interest = payload.find((item: any) => item.dataKey === 'interest')?.value;
+      const deposits = payload.find((item: { dataKey: string; }) => item.dataKey === 'deposits')?.value;
+      const interest = payload.find((item: { dataKey: string; }) => item.dataKey === 'interest')?.value;
       const total = deposits + interest;
       
       return (
@@ -518,7 +518,8 @@ export default function RDCalculator() {
                   </label>
                   <select
                     value={rdDetails.compoundingFrequency}
-                    onChange={(e) => setRdDetails({ ...rdDetails, compoundingFrequency: e.target.value as any })}
+                    onChange={(e) => setRdDetails({ ...rdDetails, compoundingFrequency: e.target.value as 'monthly' | 'quarterly' | 'half-yearly' | 'yearly' })}
+                    className="select select-bordered w-full"
                     className="select select-bordered w-full"
                   >
                     <option value="monthly">Monthly</option>
