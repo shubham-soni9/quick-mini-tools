@@ -8,8 +8,7 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
-  ResponsiveContainer,
+  ResponsiveContainer
 } from 'recharts';
 
 // --- Type Definitions ---
@@ -124,6 +123,39 @@ export default function AngleOfBankingCalculator() {
     return { xLabel: 'Radius (m)', yLabel: 'Angle (°)', name: 'Angle vs. Radius' };
   };
 
+  // Typed tooltip
+  const AngleTooltip = ({
+    active,
+    payload,
+    label
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number}>;
+    label?: string;
+  }) => {
+    if (active && payload && payload.length) {
+      return (
+        <div className="p-3 shadow-md rounded-md border border-gray-200 bg-base-100">
+          <p className="font-semibold">{`${getChartDetails().xLabel.split(' ')[0]}: ${label} ${getChartDetails().xLabel.split(' ')[1] || ''}`}</p>
+          <p className="text-sm text-info">
+            {`Angle: ${payload[0].value.toFixed(2)}°`}
+          </p>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  // Consolidated input handler
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    const numericValue = Number(value);
+    
+    if (name === 'velocity') setVelocity(numericValue);
+    else if (name === 'radius') setRadius(numericValue);
+    else if (name === 'gravity') setGravity(numericValue);
+  };
+
   return (
     <div className="space-y-4">
       {/* Main Grid Layout */}
@@ -137,7 +169,13 @@ export default function AngleOfBankingCalculator() {
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Design Velocity (v)</span></label>
               <div className="flex gap-2">
-                <input type="number" value={velocity} onChange={(e) => setVelocity(Number(e.target.value))} className="input input-bordered flex-1" />
+                <input 
+                  type="number" 
+                  value={velocity} 
+                  onChange={handleInputChange}
+                  name="velocity"
+                  className="input input-bordered flex-1" 
+                />
                 <select value={velocityUnit} onChange={(e) => setVelocityUnit(e.target.value as VelocityUnit)} className="select select-bordered">
                   <option value="mps">m/s</option>
                   <option value="kph">km/h</option>
@@ -149,7 +187,13 @@ export default function AngleOfBankingCalculator() {
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Radius of Curve (r)</span></label>
               <div className="flex gap-2">
-                <input type="number" value={radius} onChange={(e) => setRadius(Number(e.target.value))} className="input input-bordered flex-1" />
+                <input 
+                  type="number" 
+                  value={radius} 
+                  onChange={handleInputChange}
+                  name="radius"
+                  className="input input-bordered flex-1" 
+                />
                 <select value={radiusUnit} onChange={(e) => setRadiusUnit(e.target.value as RadiusUnit)} className="select select-bordered">
                   <option value="m">meters</option>
                   <option value="ft">feet</option>
@@ -160,7 +204,13 @@ export default function AngleOfBankingCalculator() {
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Gravitational Acceleration (g)</span></label>
               <div className="join w-full">
-                <input type="number" value={gravity} onChange={(e) => setGravity(Number(e.target.value))} className="input input-bordered join-item w-full" />
+                <input 
+                  type="number" 
+                  value={gravity} 
+                  onChange={handleInputChange}
+                  name="gravity"
+                  className="input input-bordered join-item w-full" 
+                />
                 <span className="join-item btn btn-ghost mr-2">m/s²</span>
               </div>
             </div>
@@ -252,8 +302,7 @@ export default function AngleOfBankingCalculator() {
                                 unit="°"
                                 label={{ value: getChartDetails().yLabel, angle: -90, position: 'insideLeft' }}
                             />
-                            <Tooltip formatter={(value: number) => [`${value.toFixed(2)}°`]} />
-                            <Legend verticalAlign="top"/>
+                            <Tooltip content={<AngleTooltip />} />
                             <Area 
                                 type="monotone" 
                                 dataKey="angle"

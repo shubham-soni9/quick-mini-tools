@@ -1,30 +1,31 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { getToolById } from "@/tools-categories";
 import {
   Chart as ChartJS,
   CategoryScale,
   LinearScale,
   PointElement,
   LineElement,
+  BarElement,
+  ArcElement,
   Title,
   Tooltip,
   Legend,
-  ArcElement,
-  Filler,
-} from "chart.js";
-import { Line, Doughnut, Bar } from "react-chartjs-2";
+  Filler
+} from 'chart.js';
+import { Doughnut, Line, Bar } from 'react-chartjs-2';
 
 ChartJS.register(
   CategoryScale,
   LinearScale,
   PointElement,
   LineElement,
+  BarElement,
+  ArcElement,
   Title,
   Tooltip,
   Legend,
-  ArcElement,
   Filler
 );
 
@@ -163,7 +164,7 @@ export default function DepreciationCalculator() {
 
   useEffect(() => {
     calculateDepreciation();
-  }, [calculateDepreciation]);
+  }, [inputs]);
 
   const copySummary = () => {
     const text = `Depreciation Calculator Summary
@@ -185,6 +186,16 @@ First Year Convention: ${inputs.firstYearConvention}`;
     navigator.clipboard.writeText(text);
     setCopied("summary");
     setTimeout(() => setCopied(null), 1000);
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setInputs(prev => ({...prev, [name]: value}));
+  };
+
+  const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setInputs(prev => ({...prev, [name]: value}));
   };
 
   const pieChartData = {
@@ -290,7 +301,8 @@ First Year Convention: ${inputs.firstYearConvention}`;
               <input
                 type="number"
                 value={inputs.assetCost}
-                onChange={(e) => setInputs({ ...inputs, assetCost: Number(e.target.value) })}
+                onChange={handleInputChange}
+                name="assetCost"
                 className="input input-bordered w-full"
                 min="0"
                 step="100"
@@ -304,7 +316,8 @@ First Year Convention: ${inputs.firstYearConvention}`;
               <input
                 type="number"
                 value={inputs.salvageValue}
-                onChange={(e) => setInputs({ ...inputs, salvageValue: Number(e.target.value) })}
+                onChange={handleInputChange}
+                name="salvageValue"
                 className="input input-bordered w-full"
                 min="0"
                 step="100"
@@ -318,7 +331,8 @@ First Year Convention: ${inputs.firstYearConvention}`;
               <input
                 type="number"
                 value={inputs.usefulLife}
-                onChange={(e) => setInputs({ ...inputs, usefulLife: Number(e.target.value) })}
+                onChange={handleInputChange}
+                name="usefulLife"
                 className="input input-bordered w-full"
                 min="1"
                 max="50"
@@ -331,7 +345,8 @@ First Year Convention: ${inputs.firstYearConvention}`;
               </label>
               <select
                 value={inputs.depreciationMethod}
-                onChange={(e) => setInputs({ ...inputs, depreciationMethod: e.target.value as 'straight-line' | 'declining-balance' })}
+                onChange={handleSelectChange}
+                name="depreciationMethod"
                 className="select select-bordered w-full"
               >
                 <option value="straight-line">Straight-Line</option>
@@ -346,7 +361,8 @@ First Year Convention: ${inputs.firstYearConvention}`;
                 </label>
                 <select
                   value={inputs.decliningBalanceRate}
-                  onChange={(e) => setInputs({ ...inputs, decliningBalanceRate: Number(e.target.value) })}
+                  onChange={handleSelectChange}
+                  name="decliningBalanceRate"
                   className="select select-bordered w-full"
                 >
                   <option value={150}>150% (1.5x)</option>
@@ -364,7 +380,8 @@ First Year Convention: ${inputs.firstYearConvention}`;
               <input
                 type="date"
                 value={inputs.startDate}
-                onChange={(e) => setInputs({ ...inputs, startDate: e.target.value })}
+                onChange={handleInputChange}
+                name="startDate"
                 className="input input-bordered w-full"
               />
             </div>
@@ -375,7 +392,8 @@ First Year Convention: ${inputs.firstYearConvention}`;
               </label>
               <select
                 value={inputs.firstYearConvention}
-                onChange={(e) => setInputs({ ...inputs, firstYearConvention: e.target.value as 'full-year' | 'half-year' | 'mid-month' })}
+                onChange={handleSelectChange}
+                name="firstYearConvention"
                 className="select select-bordered w-full"
               >
                 <option value="full-year">Full Year</option>

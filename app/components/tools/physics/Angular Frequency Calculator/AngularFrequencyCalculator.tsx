@@ -8,8 +8,7 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
-  ResponsiveContainer,
+  ResponsiveContainer
 } from 'recharts';
 
 // Main Component for the Angular Frequency Calculator
@@ -98,6 +97,37 @@ export default function AngularFrequencyCalculator() {
     return data;
   }, [isCalculated, chartCalculationData]);
 
+  // Typed tooltip
+  const WaveTooltip = ({
+    active,
+    payload,
+    label
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number}>;
+    label?: string;
+  }) => {
+    if (active && payload && payload.length) {
+      return (
+        <div className="p-3 shadow-md rounded-md border border-gray-200 bg-base-100">
+          <p className="font-semibold">{`Time: ${label}s`}</p>
+          <p className="text-sm text-info">
+            {`Amplitude: ${payload[0].value.toFixed(3)}`}
+          </p>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  // Consolidated input handler
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    const numericValue = Number(value);
+    
+    if (name === 'frequency') setFrequency(numericValue);
+    else if (name === 'period') setPeriod(numericValue);
+  };
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -129,8 +159,15 @@ export default function AngularFrequencyCalculator() {
               <div className="form-control">
                 <label className="label"><span className="label-text font-medium">Frequency (f)</span></label>
                 <div className="join w-full">
-                  <input type="number" value={frequency} onChange={(e) => setFrequency(Number(e.target.value))} className="input input-bordered join-item w-full" placeholder="e.g., 1"/>
-                  <span className="join-item btn btn-ghost mr-2">Hz</span>
+                  <input 
+                    type="number"
+                    name="frequency"
+                    value={frequency}
+                    onChange={handleInputChange}
+                    className="input input-bordered join-item w-full"
+                    placeholder="e.g., 1"
+                  />
+                  <span className="join-item btn btn-ghost">Hz</span>
                 </div>
               </div>
             )}
@@ -139,8 +176,15 @@ export default function AngularFrequencyCalculator() {
               <div className="form-control">
                 <label className="label"><span className="label-text font-medium">Period (T)</span></label>
                 <div className="join w-full">
-                  <input type="number" value={period} onChange={(e) => setPeriod(Number(e.target.value))} className="input input-bordered join-item w-full" placeholder="e.g., 1"/>
-                  <span className="join-item btn btn-ghost mr-2">s</span>
+                  <input 
+                    type="number"
+                    name="period"
+                    value={period}
+                    onChange={handleInputChange}
+                    className="input input-bordered join-item w-full"
+                    placeholder="e.g., 1"
+                  />
+                  <span className="join-item btn btn-ghost">s</span>
                 </div>
               </div>
             )}
@@ -220,8 +264,7 @@ export default function AngularFrequencyCalculator() {
                             <CartesianGrid strokeDasharray="3 3" />
                             <XAxis dataKey="time" unit="s" label={{ value: 'Time (s)', position: 'insideBottom', offset: -5 }}/>
                             <YAxis label={{ value: 'Amplitude', angle: -90, position: 'insideLeft' }} domain={[-1.1, 1.1]}/>
-                            <Tooltip formatter={(value, name) => [Number(value).toFixed(3), 'Amplitude']} />
-                            <Legend verticalAlign="top"/>
+                            <Tooltip content={<WaveTooltip />} />
                             <Line type="monotone" dataKey="amplitude" name="Waveform (sin(ωt))" stroke="#8884d8" strokeWidth={2} dot={false} />
                         </LineChart>
                     </ResponsiveContainer>

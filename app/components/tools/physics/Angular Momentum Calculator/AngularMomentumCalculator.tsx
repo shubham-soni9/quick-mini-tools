@@ -8,11 +8,10 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   ResponsiveContainer,
-  Cell,
   LineChart,
   Line,
+  Cell
 } from 'recharts';
 
 // Main Component for the Angular Momentum Calculator
@@ -109,6 +108,61 @@ export default function AngularMomentumCalculator({
     return data;
   }, [isCalculated, chartCalculationData]);
 
+  // Typed tooltips
+  const ComparisonTooltip = ({
+    active,
+    payload,
+    label
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number, name: string}>;
+    label?: string;
+  }) => {
+    if (active && payload && payload.length) {
+      return (
+        <div className="p-3 shadow-md rounded-md border border-gray-200 bg-base-100">
+          <p className="font-semibold">{label}</p>
+          <p className="text-sm text-info">
+            {`${payload[0].value.toFixed(3)} ${payload[0].name.includes('Angular') ? 'kg·m²/s' : 'kg·m/s'}`}
+          </p>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  const RelationTooltip = ({
+    active,
+    payload,
+    label
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number, payload: {velocity: number}}>;
+    label?: string;
+  }) => {
+    if (active && payload && payload.length) {
+      return (
+        <div className="p-3 shadow-md rounded-md border border-gray-200 bg-base-100">
+          <p className="font-semibold">{`ω = ${payload[0].payload.velocity.toFixed(3)} rad/s`}</p>
+          <p className="text-sm text-info">
+            {`L = ${payload[0].value.toFixed(3)} kg·m²/s`}
+          </p>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  // Consolidated input handler
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    const numericValue = Number(value);
+    
+    if (name === 'momentOfInertia') setMomentOfInertia(numericValue);
+    else if (name === 'angularVelocity') setAngularVelocity(numericValue);
+    else if (name === 'mass') setMass(numericValue);
+    else if (name === 'linearVelocity') setLinearVelocity(numericValue);
+  };
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -139,14 +193,14 @@ export default function AngularMomentumCalculator({
                 <div className="form-control">
                   <label className="label"><span className="label-text">Moment of Inertia (I)</span></label>
                   <div className="join w-full">
-                    <input type="number" value={momentOfInertia} onChange={(e) => setMomentOfInertia(Number(e.target.value))} className="input input-bordered join-item w-full"/>
+                    <input type="number" value={momentOfInertia} onChange={handleInputChange} name="momentOfInertia" className="input input-bordered join-item w-full"/>
                     <span className="join-item btn btn-ghost mr-2">kg·m²</span>
                   </div>
                 </div>
                 <div className="form-control mt-2">
                   <label className="label"><span className="label-text">Angular Velocity (ω)</span></label>
                   <div className="join w-full">
-                    <input type="number" value={angularVelocity} onChange={(e) => setAngularVelocity(Number(e.target.value))} className="input input-bordered join-item w-full"/>
+                    <input type="number" value={angularVelocity} onChange={handleInputChange} name="angularVelocity" className="input input-bordered join-item w-full"/>
                     <span className="join-item btn btn-ghost mr-2">rad/s</span>
                   </div>
                 </div>
@@ -157,14 +211,14 @@ export default function AngularMomentumCalculator({
                 <div className="form-control">
                   <label className="label"><span className="label-text">Mass (m)</span></label>
                   <div className="join w-full">
-                    <input type="number" value={mass} onChange={(e) => setMass(Number(e.target.value))} className="input input-bordered join-item w-full"/>
+                    <input type="number" value={mass} onChange={handleInputChange} name="mass" className="input input-bordered join-item w-full"/>
                     <span className="join-item btn btn-ghost mr-2">kg</span>
                   </div>
                 </div>
                 <div className="form-control mt-2">
                   <label className="label"><span className="label-text">Linear Velocity (v)</span></label>
                   <div className="join w-full">
-                    <input type="number" value={linearVelocity} onChange={(e) => setLinearVelocity(Number(e.target.value))} className="input input-bordered join-item w-full"/>
+                    <input type="number" value={linearVelocity} onChange={handleInputChange} name="linearVelocity" className="input input-bordered join-item w-full"/>
                     <span className="join-item btn btn-ghost mr-2">m/s</span>
                   </div>
                 </div>
@@ -249,8 +303,7 @@ export default function AngularMomentumCalculator({
                             <CartesianGrid strokeDasharray="3 3" />
                             <XAxis dataKey="name" />
                             <YAxis />
-                            <Tooltip formatter={(value, name) => [`${value} ${name === 'Angular Momentum (L)' ? 'kg·m²/s' : 'kg·m/s'}`]}/>
-                            <Legend />
+                            <Tooltip content={<ComparisonTooltip />} />
                             <Bar dataKey="value" name="Momentum Value">
                                 {comparisonData.map((entry, index) => (
                                     <Cell key={`cell-${index}`} fill={index === 0 ? '#8884d8' : '#82ca9d'} />
@@ -265,8 +318,7 @@ export default function AngularMomentumCalculator({
                             <CartesianGrid strokeDasharray="3 3" />
                             <XAxis dataKey="velocity" unit=" rad/s" name="Angular Velocity" label={{ value: 'Angular Velocity (rad/s)', position: 'insideBottom', offset: -10 }}/>
                             <YAxis unit=" kg·m²/s" name="Angular Momentum" label={{ value: 'Angular Momentum', angle: -90, position: 'insideLeft' }}/>
-                            <Tooltip formatter={(value, name) => [`${value} kg·m²/s`, `ω = ${name}`]}/>
-                            <Legend verticalAlign="top"/>
+                            <Tooltip content={<RelationTooltip />} />
                             <Line type="monotone" dataKey="momentum" name="Angular Momentum (L)" stroke="#ff7300" strokeWidth={2} dot={false} />
                         </LineChart>
                     </ResponsiveContainer>

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar } from 'recharts';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 interface Calculation {
   monthlyIncome: number;
@@ -95,6 +95,14 @@ const EMIAffordabilityCalculator: React.FC = () => {
     return { income, maxEMI, maxLoan };
   });
 
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>, setter: React.Dispatch<React.SetStateAction<string>>) => {
+    setter(e.target.value);
+  };
+
+  const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>, setter: React.Dispatch<React.SetStateAction<string>>) => {
+    setter(e.target.value);
+  };
+
   useEffect(() => {
     const saved = localStorage.getItem('emiAffordabilityHistory');
     if (saved) {
@@ -137,9 +145,11 @@ const EMIAffordabilityCalculator: React.FC = () => {
                 <input
                   type="number"
                   value={monthlyIncome}
-                  onChange={(e) => setMonthlyIncome(e.target.value)}
+                  onChange={(e) => handleInputChange(e, setMonthlyIncome)}
                   placeholder="Enter monthly income"
                   className="input input-bordered w-full"
+                  min="0"
+                  step="1000"
                 />
               </div>
               <div className="form-control">
@@ -149,9 +159,11 @@ const EMIAffordabilityCalculator: React.FC = () => {
                 <input
                   type="number"
                   value={monthlyExpenses}
-                  onChange={(e) => setMonthlyExpenses(e.target.value)}
+                  onChange={(e) => handleInputChange(e, setMonthlyExpenses)}
                   placeholder="Enter monthly expenses"
                   className="input input-bordered w-full"
+                  min="0"
+                  step="1000"
                 />
               </div>
               <div className="form-control">
@@ -161,9 +173,11 @@ const EMIAffordabilityCalculator: React.FC = () => {
                 <input
                   type="number"
                   value={interestRate}
-                  onChange={(e) => setInterestRate(e.target.value)}
+                  onChange={(e) => handleInputChange(e, setInterestRate)}
                   placeholder="Enter interest rate"
                   className="input input-bordered w-full"
+                  min="0"
+                  step="0.1"
                 />
               </div>
               <div className="form-control">
@@ -172,7 +186,7 @@ const EMIAffordabilityCalculator: React.FC = () => {
                 </label>
                 <select
                   value={loanTenure}
-                  onChange={(e) => setLoanTenure(e.target.value)}
+                  onChange={(e) => handleSelectChange(e, setLoanTenure)}
                   className="select select-bordered w-full"
                 >
                   {tenureOptions.map(option => (

@@ -8,8 +8,7 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
-  ResponsiveContainer,
+  ResponsiveContainer
 } from 'recharts';
 
 // Main Component for the Angular Acceleration Calculator
@@ -91,6 +90,38 @@ export default function AngularAccelerationCalculator() {
     return data;
   }, [isCalculated, chartCalculationData]);
 
+  // Typed tooltip
+  const AngularTooltip = ({
+    active,
+    payload,
+    label
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number; name: string}>;
+    label?: string;
+  }) => {
+    if (active && payload && payload.length) {
+      const value = payload[0].value ?? 0;
+      const name = payload[0].name;
+      return (
+        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
+          <p className="font-semibold">Time: {label}s</p>
+          <p className="text-sm">{name}: <span className="font-medium">{value.toFixed(3)} {name === 'velocity' ? 'rad/s' : 'rad'}</span></p>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  // Consolidated input handler
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    const numericValue = Number(value);
+    
+    if (name === 'initialVelocity') setInitialVelocity(numericValue);
+    else if (name === 'finalVelocity') setFinalVelocity(numericValue);
+    else if (name === 'time') setTime(numericValue);
+  };
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -118,17 +149,35 @@ export default function AngularAccelerationCalculator() {
             
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Initial Angular Velocity (rad/s)</span></label>
-              <input type="number" value={initialVelocity} onChange={(e) => setInitialVelocity(Number(e.target.value))} className="input input-bordered w-full" />
+              <input 
+                type="number"
+                name="initialVelocity"
+                value={initialVelocity}
+                onChange={handleInputChange}
+                className="input input-bordered w-full"
+              />
             </div>
 
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Final Angular Velocity (rad/s)</span></label>
-              <input type="number" value={finalVelocity} onChange={(e) => setFinalVelocity(Number(e.target.value))} className="input input-bordered w-full" />
+              <input 
+                type="number"
+                name="finalVelocity"
+                value={finalVelocity}
+                onChange={handleInputChange}
+                className="input input-bordered w-full"
+              />
             </div>
 
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Time (s)</span></label>
-              <input type="number" value={time} onChange={(e) => setTime(Number(e.target.value))} className="input input-bordered w-full" />
+              <input 
+                type="number"
+                name="time"
+                value={time}
+                onChange={handleInputChange}
+                className="input input-bordered w-full"
+              />
             </div>
             
             {/* Action Buttons */}
@@ -207,8 +256,7 @@ export default function AngularAccelerationCalculator() {
                             <CartesianGrid strokeDasharray="3 3" />
                             <XAxis dataKey="time" unit="s" />
                             <YAxis />
-                            <Tooltip formatter={(value, name) => [`${value} ${name === 'velocity' ? 'rad/s' : 'rad'}`, name]} />
-                            <Legend />
+                            <Tooltip content={<AngularTooltip />} />
                             {activeChart === 'velocity' && (
                                 <Line type="monotone" dataKey="velocity" name="Velocity" stroke="#8884d8" strokeWidth={2} dot={false} />
                             )}

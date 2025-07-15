@@ -8,8 +8,7 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
-  ResponsiveContainer,
+  ResponsiveContainer
 } from 'recharts';
 
 // --- Type Definitions ---
@@ -122,15 +121,15 @@ export default function AccelerationCalculator({
           <>
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Initial Velocity (vᵢ)</span></label>
-              <div className="join w-full"><input type="number" value={initialVelocityState} onChange={(e) => setInitialVelocity(Number(e.target.value))} className="input input-bordered join-item w-full" /><span className="join-item btn btn-ghost mr-2">m/s</span></div>
+              <div className="join w-full"><input type="number" name="initialVelocity" value={initialVelocityState} onChange={handleInputChange} className="input input-bordered join-item w-full" /><span className="join-item btn btn-ghost mr-2">m/s</span></div>
             </div>
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Final Velocity (v<sub>f</sub>)</span></label>
-              <div className="join w-full"><input type="number" value={finalVelocity} onChange={(e) => setFinalVelocity(Number(e.target.value))} className="input input-bordered join-item w-full" /><span className="join-item btn btn-ghost mr-2">m/s</span></div>
+              <div className="join w-full"><input type="number" name="finalVelocity" value={finalVelocity} onChange={handleInputChange} className="input input-bordered join-item w-full" /><span className="join-item btn btn-ghost mr-2">m/s</span></div>
             </div>
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Time (t)</span></label>
-              <div className="join w-full"><input type="number" value={time} onChange={(e) => setTime(Number(e.target.value))} className="input input-bordered join-item w-full" /><span className="join-item btn btn-ghost mr-2">s</span></div>
+              <div className="join w-full"><input type="number" name="time" value={time} onChange={handleInputChange} className="input input-bordered join-item w-full" /><span className="join-item btn btn-ghost mr-2">s</span></div>
             </div>
           </>
         );
@@ -140,11 +139,11 @@ export default function AccelerationCalculator({
             <p className="text-sm text-base-content/70 -mt-2 mb-2">Calculates average acceleration from rest.</p>
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Distance (d)</span></label>
-              <div className="join w-full"><input type="number" value={distance} onChange={(e) => setDistance(Number(e.target.value))} className="input input-bordered join-item w-full" /><span className="join-item btn btn-ghost mr-2">m</span></div>
+              <div className="join w-full"><input type="number" name="distance" value={distance} onChange={handleInputChange} className="input input-bordered join-item w-full" /><span className="join-item btn btn-ghost mr-2">m</span></div>
             </div>
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Time (t)</span></label>
-              <div className="join w-full"><input type="number" value={time} onChange={(e) => setTime(Number(e.target.value))} className="input input-bordered join-item w-full" /><span className="join-item btn btn-ghost mr-2">s</span></div>
+              <div className="join w-full"><input type="number" name="time" value={time} onChange={handleInputChange} className="input input-bordered join-item w-full" /><span className="join-item btn btn-ghost mr-2">s</span></div>
             </div>
           </>
         );
@@ -153,17 +152,64 @@ export default function AccelerationCalculator({
           <>
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Force (F)</span></label>
-              <div className="join w-full"><input type="number" value={force} onChange={(e) => setForce(Number(e.target.value))} className="input input-bordered join-item w-full" /><span className="join-item btn btn-ghost mr-2">N</span></div>
+              <div className="join w-full"><input type="number" name="force" value={force} onChange={handleInputChange} className="input input-bordered join-item w-full" /><span className="join-item btn btn-ghost mr-2">N</span></div>
             </div>
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Mass (m)</span></label>
-              <div className="join w-full"><input type="number" value={mass} onChange={(e) => setMass(Number(e.target.value))} className="input input-bordered join-item w-full" /><span className="join-item btn btn-ghost mr-2">kg</span></div>
+              <div className="join w-full"><input type="number" name="mass" value={mass} onChange={handleInputChange} className="input input-bordered join-item w-full" /><span className="join-item btn btn-ghost mr-2">kg</span></div>
             </div>
           </>
         );
       default: return null;
     }
   }
+
+  // Typed tooltip
+  const VelocityTooltip = ({
+    active,
+    payload,
+    label
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number}>;
+    label?: string;
+  }) => {
+    if (active && payload && payload.length) {
+      const velocity = payload[0].value ?? 0;
+      return (
+        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
+          <p className="font-semibold">Time: {label}s</p>
+          <p className="text-sm">Velocity: <span className="font-medium">{velocity.toFixed(2)} m/s</span></p>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  // Consolidated input handler
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    
+    switch(name) {
+      case 'mode':
+        setMode(value as CalculationMode);
+        break;
+      case 'initialVelocity':
+      case 'finalVelocity':
+      case 'time':
+      case 'distance':
+      case 'force':
+      case 'mass':
+        const numericValue = Number(value);
+        if (name === 'initialVelocity') setInitialVelocity(numericValue);
+        else if (name === 'finalVelocity') setFinalVelocity(numericValue);
+        else if (name === 'time') setTime(numericValue);
+        else if (name === 'distance') setDistance(numericValue);
+        else if (name === 'force') setForce(numericValue);
+        else if (name === 'mass') setMass(numericValue);
+        break;
+    }
+  };
 
   return (
     <div className="space-y-4">
@@ -176,9 +222,16 @@ export default function AccelerationCalculator({
             <h2 className="card-title">Calculation Method</h2>
             
              <div className="tabs tabs-boxed">
-                <a className={`tab ${mode === 'velocity' ? 'tab-active' : ''}`} onClick={() => setMode('velocity')}>Velocity Change</a> 
-                <a className={`tab ${mode === 'distance' ? 'tab-active' : ''}`} onClick={() => setMode('distance')}>Distance & Time</a>
-                <a className={`tab ${mode === 'force' ? 'tab-active' : ''}`} onClick={() => setMode('force')}>Force & Mass</a>
+                <select
+                  name="mode"
+                  value={mode}
+                  onChange={handleInputChange}
+                  className="select select-bordered w-full"
+                >
+                  <option value="velocity">Velocity Change</option>
+                  <option value="distance">Distance & Time</option>
+                  <option value="force">Force & Mass</option>
+                </select>
             </div>
 
             {renderInputs()}
@@ -266,8 +319,7 @@ export default function AccelerationCalculator({
                                 tickFormatter={(value) => new Intl.NumberFormat('en-US', { notation: 'compact', compactDisplay: 'short' }).format(value)}
                                 label={{ value: 'Velocity (m/s)', angle: -90, position: 'insideLeft' }}
                             />
-                            <Tooltip formatter={(value: number) => [value.toLocaleString(), 'Velocity']} />
-                            <Legend verticalAlign="top"/>
+                            <Tooltip content={<VelocityTooltip />} />
                             <Area 
                                 type="monotone" 
                                 dataKey="velocity"

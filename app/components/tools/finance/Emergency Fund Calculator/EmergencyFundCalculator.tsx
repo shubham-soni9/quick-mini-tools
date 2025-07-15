@@ -8,26 +8,21 @@ import {
   LinearScale,
   PointElement,
   LineElement,
-  BarElement,
   Title,
   Tooltip,
   Legend,
-  ArcElement,
-  Filler,
+  type TooltipItem,
 } from "chart.js";
-import { Line, Doughnut } from "react-chartjs-2";
+import { Line } from "react-chartjs-2";
 
 ChartJS.register(
   CategoryScale,
   LinearScale,
   PointElement,
   LineElement,
-  BarElement,
   Title,
   Tooltip,
-  Legend,
-  ArcElement,
-  Filler
+  Legend
 );
 
 interface EmergencyFundInputs {
@@ -188,29 +183,6 @@ export default function EmergencyFundCalculator() {
     ],
   };
 
-  const scenariosChartData = {
-    labels: scenarios.map(s => s.name),
-    datasets: [
-      {
-        label: "Target Amount (₹)",
-        data: scenarios.map(s => s.targetAmount),
-        backgroundColor: [
-          "rgba(54, 162, 235, 0.8)",
-          "rgba(255, 99, 132, 0.8)",
-          "rgba(255, 205, 86, 0.8)",
-          "rgba(75, 192, 192, 0.8)",
-        ],
-        borderColor: [
-          "rgba(54, 162, 235, 1)",
-          "rgba(255, 99, 132, 1)",
-          "rgba(255, 205, 86, 1)",
-          "rgba(75, 192, 192, 1)",
-        ],
-        borderWidth: 2,
-      },
-    ],
-  };
-
   const chartOptions = {
     responsive: true,
     maintainAspectRatio: false,
@@ -218,8 +190,8 @@ export default function EmergencyFundCalculator() {
       legend: { position: "bottom" as const },
       tooltip: {
         callbacks: {
-          label: function (context: any) {
-            return `${context.label}: ₹${context.parsed.toLocaleString()}`;
+          label: function (tooltipItem: TooltipItem<'line'>) {
+            return `${tooltipItem.dataset.label}: ₹${tooltipItem.parsed.y.toLocaleString()}`;
           },
         },
       },
@@ -239,6 +211,20 @@ Monthly Savings Needed: ₹${inputs.monthlySavings.toLocaleString()}`;
     navigator.clipboard.writeText(text);
     setCopied("summary");
     setTimeout(() => setCopied(null), 1000);
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>, key: keyof EmergencyFundInputs) => {
+    setInputs(prev => ({
+      ...prev,
+      [key]: e.target.type === 'number' ? Number(e.target.value) : e.target.value
+    }));
+  };
+
+  const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>, key: keyof EmergencyFundInputs) => {
+    setInputs(prev => ({
+      ...prev,
+      [key]: e.target.value
+    }));
   };
 
   const tool = getToolById("emergency-fund-calculator");
@@ -271,7 +257,7 @@ Monthly Savings Needed: ₹${inputs.monthlySavings.toLocaleString()}`;
               <input
                 type="number"
                 value={inputs.monthlyExpenses}
-                onChange={(e) => setInputs({ ...inputs, monthlyExpenses: Number(e.target.value) })}
+                onChange={(e) => handleInputChange(e, 'monthlyExpenses')}
                 className="input input-bordered w-full"
                 min="0"
                 step="1000"
@@ -284,7 +270,7 @@ Monthly Savings Needed: ₹${inputs.monthlySavings.toLocaleString()}`;
               </label>
               <select
                 value={inputs.monthsToCover}
-                onChange={(e) => setInputs({ ...inputs, monthsToCover: Number(e.target.value) })}
+                onChange={(e) => handleSelectChange(e, 'monthsToCover')}
                 className="select select-bordered w-full"
               >
                 <option value={3}>3 months</option>
@@ -301,7 +287,7 @@ Monthly Savings Needed: ₹${inputs.monthlySavings.toLocaleString()}`;
               <input
                 type="number"
                 value={inputs.currentEmergencyFund}
-                onChange={(e) => setInputs({ ...inputs, currentEmergencyFund: Number(e.target.value) })}
+                onChange={(e) => handleInputChange(e, 'currentEmergencyFund')}
                 className="input input-bordered w-full"
                 min="0"
                 step="1000"
@@ -315,7 +301,7 @@ Monthly Savings Needed: ₹${inputs.monthlySavings.toLocaleString()}`;
               <input
                 type="number"
                 value={inputs.monthlySavings}
-                onChange={(e) => setInputs({ ...inputs, monthlySavings: Number(e.target.value) })}
+                onChange={(e) => handleInputChange(e, 'monthlySavings')}
                 className="input input-bordered w-full"
                 min="0"
                 step="100"
@@ -329,7 +315,7 @@ Monthly Savings Needed: ₹${inputs.monthlySavings.toLocaleString()}`;
               <input
                 type="number"
                 value={inputs.expectedReturn}
-                onChange={(e) => setInputs({ ...inputs, expectedReturn: Number(e.target.value) })}
+                onChange={(e) => handleInputChange(e, 'expectedReturn')}
                 className="input input-bordered w-full"
                 min="0"
                 max="10"
@@ -343,7 +329,7 @@ Monthly Savings Needed: ₹${inputs.monthlySavings.toLocaleString()}`;
               </label>
               <select
                 value={inputs.jobSecurity}
-                onChange={(e) => setInputs({ ...inputs, jobSecurity: e.target.value as 'high' | 'medium' | 'low' })}
+                onChange={(e) => handleSelectChange(e, 'jobSecurity')}
                 className="select select-bordered w-full"
               >
                 <option value="high">High (Stable job)</option>
@@ -359,7 +345,7 @@ Monthly Savings Needed: ₹${inputs.monthlySavings.toLocaleString()}`;
               <input
                 type="number"
                 value={inputs.dependents}
-                onChange={(e) => setInputs({ ...inputs, dependents: Number(e.target.value) })}
+                onChange={(e) => handleInputChange(e, 'dependents')}
                 className="input input-bordered w-full"
                 min="0"
                 max="10"
@@ -372,7 +358,7 @@ Monthly Savings Needed: ₹${inputs.monthlySavings.toLocaleString()}`;
                 <input
                   type="checkbox"
                   checked={inputs.healthInsurance}
-                  onChange={(e) => setInputs({ ...inputs, healthInsurance: e.target.checked })}
+                  onChange={(e) => handleInputChange(e, 'healthInsurance')}
                   className="checkbox checkbox-primary"
                 />
               </label>
@@ -437,7 +423,6 @@ Monthly Savings Needed: ₹${inputs.monthlySavings.toLocaleString()}`;
               </div>
               <div className="h-64">
                 {activeChart === 'progress' && <Line data={progressChartData} options={chartOptions} />}
-                {activeChart === 'scenarios' && <Doughnut data={scenariosChartData} options={chartOptions} />}
               </div>
             </div>
           </div>
@@ -509,6 +494,7 @@ Monthly Savings Needed: ₹${inputs.monthlySavings.toLocaleString()}`;
         </div>
       </div>
       
-      {/* FAQ Section */}</div>
+      {/* FAQ Section */}
+    </div>
   );
 } 

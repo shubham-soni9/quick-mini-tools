@@ -38,6 +38,13 @@ interface CookieAnalysis {
   recommendations: string[];
 }
 
+interface FilterOptions {
+  secure: boolean;
+  httpOnly: boolean;
+  session: boolean;
+  thirdParty: boolean;
+}
+
 export default function CookieInspector() {
   const [cookies, setCookies] = useState<Cookie[]>([]);
   const [filteredCookies, setFilteredCookies] = useState<Cookie[]>([]);
@@ -49,7 +56,7 @@ export default function CookieInspector() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCookie, setSelectedCookie] = useState<Cookie | null>(null);
   const [showAdvanced, setShowAdvanced] = useState(false);
-  const [filterOptions, setFilterOptions] = useState({
+  const [filterOptions, setFilterOptions] = useState<FilterOptions>({
     secure: false,
     httpOnly: false,
     session: false,
@@ -231,6 +238,17 @@ export default function CookieInspector() {
     }
 
     setFilteredCookies(filtered);
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>, key: keyof FilterOptions) => {
+    setFilterOptions(prev => ({
+      ...prev,
+      [key]: e.target.checked
+    }));
+  };
+
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchTerm(e.target.value);
   };
 
   useEffect(() => {
@@ -447,6 +465,25 @@ Timestamp: ${new Date().toLocaleString()}`;
             <li>Regularly review and clean up unused cookies</li>
           </ul>
         </div>
+      </div>
+      <input
+        type="text"
+        placeholder="Search cookies..."
+        className="input input-bordered w-full"
+        value={searchTerm}
+        onChange={handleSearchChange}
+        onKeyPress={handleKeyPress}
+      />
+      <div className="form-control">
+        <label className="label cursor-pointer">
+          <span className="label-text">Secure Only</span>
+          <input 
+            type="checkbox" 
+            className="toggle toggle-primary" 
+            checked={filterOptions.secure}
+            onChange={(e) => handleInputChange(e, 'secure')}
+          />
+        </label>
       </div>
     </div>
   );

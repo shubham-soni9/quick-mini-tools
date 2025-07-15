@@ -1,7 +1,23 @@
 "use client";
 
 import { useState } from 'react';
-import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { 
+  LineChart, 
+  Line, 
+  CartesianGrid, 
+  ResponsiveContainer, 
+  Tooltip, 
+  XAxis, 
+  YAxis, 
+  PieChart, 
+  Pie, 
+  Cell, 
+  Legend,
+  AreaChart,
+  Area,
+  BarChart,
+  Bar
+} from 'recharts';
 
 interface CapacitanceDetails {
   area: number;
@@ -136,6 +152,19 @@ const CapacitanceCalculator = ({
     setIsCalculated(false);
   };
 
+  // Consolidated typed input handler
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    
+    setCapacitanceDetails(prev => ({
+      ...prev,
+      [name]: name === 'area' || name === 'distance' || name === 'dielectricConstant' || 
+              name === 'voltage' || name === 'numberOfCapacitors'
+        ? Number(value)
+        : value
+    }));
+  };
+
   // Prepare data for charts
   const breakdownData = [
     { name: 'Capacitance', value: capacitanceDetails.capacitance },
@@ -177,25 +206,38 @@ const CapacitanceCalculator = ({
   ];
 
   // Custom tooltip for energy chart
-  const EnergyTooltip = ({ active, payload, label }: {
+  const EnergyTooltip = ({ 
+    active, 
+    payload, 
+    label 
+  }: {
     active?: boolean;
     payload?: Array<{ value: number }>;
     label?: string;
   }) => {
     if (active && payload && payload.length) {
+      const value = payload[0].value ?? 0;
+      
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
           <p className="font-semibold">Voltage: {label}V</p>
           <p className="text-sm">
-            Energy: <span className="font-medium">{(payload[0].value * 1e6).toFixed(3)} μJ</span>
-          </p>
-          <p className="text-sm">
-            Charge: <span className="font-medium">{(payload[1].value * 1e6).toFixed(3)} μC</span>
+            Energy: <span className="font-medium">{(value * 1e6).toFixed(3)} μJ</span>
           </p>
         </div>
       );
     }
     return null;
+  };
+
+  const renderCustomizedLabel = ({
+    name, 
+    percent
+  }: {
+    name: string;
+    percent: number;
+  }) => {
+    return `${name}: ${(percent * 100).toFixed(0)}%`;
   };
 
   return (
@@ -216,8 +258,9 @@ const CapacitanceCalculator = ({
                   </label>
                   <input
                     type="number"
+                    name="area"
                     value={capacitanceDetails.area}
-                    onChange={(e) => setCapacitanceDetails({ ...capacitanceDetails, area: Number(e.target.value) })}
+                    onChange={handleInputChange}
                     placeholder="Enter plate area"
                     className="input input-bordered w-full"
                     min="0.0001"
@@ -240,8 +283,9 @@ const CapacitanceCalculator = ({
                   </label>
                   <input
                     type="number"
+                    name="distance"
                     value={capacitanceDetails.distance}
-                    onChange={(e) => setCapacitanceDetails({ ...capacitanceDetails, distance: Number(e.target.value) })}
+                    onChange={handleInputChange}
                     placeholder="Enter separation distance"
                     className="input input-bordered w-full"
                     min="0.0001"
@@ -266,8 +310,9 @@ const CapacitanceCalculator = ({
                   </label>
                   <input
                     type="number"
+                    name="dielectricConstant"
                     value={capacitanceDetails.dielectricConstant}
-                    onChange={(e) => setCapacitanceDetails({ ...capacitanceDetails, dielectricConstant: Number(e.target.value) })}
+                    onChange={handleInputChange}
                     placeholder="Enter dielectric constant"
                     className="input input-bordered w-full"
                     min="1"
@@ -289,8 +334,9 @@ const CapacitanceCalculator = ({
                   </label>
                   <input
                     type="number"
+                    name="voltage"
                     value={capacitanceDetails.voltage}
-                    onChange={(e) => setCapacitanceDetails({ ...capacitanceDetails, voltage: Number(e.target.value) })}
+                    onChange={handleInputChange}
                     placeholder="Enter voltage"
                     className="input input-bordered w-full"
                     min="0"
@@ -352,8 +398,9 @@ const CapacitanceCalculator = ({
                     <span className="label-text font-medium text-base-content">Capacitor Configuration</span>
                   </label>
                   <select
+                    name="capacitanceType"
                     value={capacitanceDetails.capacitanceType}
-                    onChange={(e) => setCapacitanceDetails({ ...capacitanceDetails, capacitanceType: e.target.value as 'parallel' | 'series' | 'single' })}
+                    onChange={handleInputChange}
                     className="select select-bordered"
                   >
                     <option value="single">Single Capacitor</option>
@@ -370,8 +417,9 @@ const CapacitanceCalculator = ({
                     </label>
                     <input
                       type="number"
+                      name="numberOfCapacitors"
                       value={capacitanceDetails.numberOfCapacitors}
-                      onChange={(e) => setCapacitanceDetails({ ...capacitanceDetails, numberOfCapacitors: Number(e.target.value) })}
+                      onChange={handleInputChange}
                       placeholder="Enter number of capacitors"
                       className="input input-bordered"
                       min="2"
@@ -489,7 +537,7 @@ const CapacitanceCalculator = ({
                           outerRadius={80}
                           fill="#8884d8"
                           dataKey="value"
-                          label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(1)}%`}
+                          label={renderCustomizedLabel}
                         >
                           {breakdownData.map((entry, index) => (
                             <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />

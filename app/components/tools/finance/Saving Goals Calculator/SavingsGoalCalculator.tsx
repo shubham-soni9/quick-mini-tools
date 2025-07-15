@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { getToolById } from "@/tools-categories";
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -9,10 +9,9 @@ import {
   PointElement,
   LineElement,
   Title,
-  Tooltip,
   Legend,
 } from "chart.js";
-import { Line } from "react-chartjs-2";
+import { Line as LineChartJS } from "react-chartjs-2";
 
 ChartJS.register(
   CategoryScale,
@@ -20,7 +19,6 @@ ChartJS.register(
   PointElement,
   LineElement,
   Title,
-  Tooltip,
   Legend
 );
 
@@ -141,8 +139,8 @@ export default function SavingsGoalCalculator() {
       legend: { position: "bottom" as const },
       tooltip: {
         callbacks: {
-          label: function (context: any) {
-            return `${context.label}: ₹${context.parsed.toLocaleString()}`;
+          label: function (context: { parsed: { y: number } }) {
+            return `₹${context.parsed.y.toLocaleString()}`;
           },
         },
       },
@@ -163,7 +161,12 @@ Required Monthly Contribution: ₹${requiredMonthlyContribution.toLocaleString()
     setTimeout(() => setCopied(null), 1000);
   };
 
-  const tool = getToolById("savings-goal-calculator-online");
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>, key: keyof SavingsGoalInputs) => {
+    setInputs(prev => ({
+      ...prev,
+      [key]: e.target.type === 'number' ? Number(e.target.value) : e.target.value
+    }));
+  };
 
   return (
     <div className="space-y-3 mx-auto">
@@ -193,7 +196,7 @@ Required Monthly Contribution: ₹${requiredMonthlyContribution.toLocaleString()
               <input
                 type="number"
                 value={inputs.targetAmount}
-                onChange={(e) => setInputs({ ...inputs, targetAmount: Number(e.target.value) })}
+                onChange={(e) => handleInputChange(e, 'targetAmount')}
                 className="input input-bordered w-full"
                 min="0"
                 step="1000"
@@ -207,7 +210,7 @@ Required Monthly Contribution: ₹${requiredMonthlyContribution.toLocaleString()
               <input
                 type="number"
                 value={inputs.currentSavings}
-                onChange={(e) => setInputs({ ...inputs, currentSavings: Number(e.target.value) })}
+                onChange={(e) => handleInputChange(e, 'currentSavings')}
                 className="input input-bordered w-full"
                 min="0"
                 step="1000"
@@ -221,7 +224,7 @@ Required Monthly Contribution: ₹${requiredMonthlyContribution.toLocaleString()
               <input
                 type="number"
                 value={inputs.monthlyContribution}
-                onChange={(e) => setInputs({ ...inputs, monthlyContribution: Number(e.target.value) })}
+                onChange={(e) => handleInputChange(e, 'monthlyContribution')}
                 className="input input-bordered w-full"
                 min="0"
                 step="100"
@@ -235,7 +238,7 @@ Required Monthly Contribution: ₹${requiredMonthlyContribution.toLocaleString()
               <input
                 type="number"
                 value={inputs.expectedReturn}
-                onChange={(e) => setInputs({ ...inputs, expectedReturn: Number(e.target.value) })}
+                onChange={(e) => handleInputChange(e, 'expectedReturn')}
                 className="input input-bordered w-full"
                 min="0"
                 max="20"
@@ -250,7 +253,7 @@ Required Monthly Contribution: ₹${requiredMonthlyContribution.toLocaleString()
               <input
                 type="date"
                 value={inputs.targetDate}
-                onChange={(e) => setInputs({ ...inputs, targetDate: e.target.value })}
+                onChange={(e) => handleInputChange(e, 'targetDate')}
                 className="input input-bordered w-full"
               />
             </div>
@@ -301,7 +304,7 @@ Required Monthly Contribution: ₹${requiredMonthlyContribution.toLocaleString()
             <div className="card-body">
               <h3 className="card-title text-base">Savings Progress</h3>
               <div className="h-64">
-                <Line data={progressChartData} options={chartOptions} />
+                <LineChartJS data={progressChartData} options={chartOptions} />
               </div>
             </div>
           </div>
@@ -340,6 +343,7 @@ Required Monthly Contribution: ₹${requiredMonthlyContribution.toLocaleString()
         </div>
       </div>
       
-      {/* FAQ Section */}</div>
+      {/* FAQ Section */}
+    </div>
   );
 } 

@@ -6,14 +6,13 @@ import {
   Bar,
   LineChart,
   Line,
-  AreaChart,
-  Area,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   ResponsiveContainer,
+  AreaChart,
+  Area
 } from 'recharts';
 
 // Interface for the motion parameters (inputs)
@@ -59,10 +58,76 @@ export default function AccelerationCalculator() {
   const [activeChart, setActiveChart] = useState<'velocity' | 'displacement' | 'summary'>('velocity');
   const [isCalculated, setIsCalculated] = useState(false);
 
+  // Typed tooltips
+  const VelocityTooltip = ({
+    active,
+    payload,
+    label
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number}>;
+    label?: string;
+  }) => {
+    if (active && payload && payload.length) {
+      return (
+        <div className="p-3 shadow-md rounded-md border border-gray-200 bg-base-100">
+          <p className="font-semibold">{`Time: ${label}s`}</p>
+          <p className="text-sm text-info">
+            {`Velocity: ${payload[0].value.toFixed(2)} m/s`}
+          </p>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  const DisplacementTooltip = ({
+    active,
+    payload,
+    label
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number}>;
+    label?: string;
+  }) => {
+    if (active && payload && payload.length) {
+      return (
+        <div className="p-3 shadow-md rounded-md border border-gray-200 bg-base-100">
+          <p className="font-semibold">{`Time: ${label}s`}</p>
+          <p className="text-sm text-info">
+            {`Displacement: ${payload[0].value.toFixed(2)} m`}
+          </p>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  const SummaryTooltip = ({
+    active,
+    payload
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number, payload: {unit: string}}>;
+  }) => {
+    if (active && payload && payload.length) {
+      return (
+        <div className="p-3 shadow-md rounded-md border border-gray-200 bg-base-100">
+          <p className="font-semibold">{payload[0].payload.unit}</p>
+          <p className="text-sm text-info">
+            {`Value: ${payload[0].value.toFixed(2)}`}
+          </p>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  // Consolidated input handler
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setParams(prev => ({ ...prev, [name]: value }));
-    setResult(null); // Clear results on new input
+    setResult(null);
     setError(null);
     setIsCalculated(false);
   };
@@ -410,8 +475,7 @@ export default function AccelerationCalculator() {
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="time" type="number" domain={['dataMin', 'dataMax']} label={{ value: "Time (s)", position: 'insideBottom', offset: -5 }} />
                         <YAxis label={{ value: 'Velocity (m/s)', angle: -90, position: 'insideLeft' }} />
-                        <Tooltip formatter={(value: number) => `${value.toFixed(2)} m/s`} labelFormatter={(label) => `Time: ${label} s`} />
-                        <Legend />
+                        <Tooltip content={<VelocityTooltip />} />
                         <Line type="monotone" dataKey="velocity" stroke="#8884d8" strokeWidth={2} dot={false} />
                       </LineChart>
                     </ResponsiveContainer>
@@ -422,8 +486,7 @@ export default function AccelerationCalculator() {
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="time" type="number" domain={['dataMin', 'dataMax']} label={{ value: "Time (s)", position: 'insideBottom', offset: -5 }} />
                         <YAxis label={{ value: 'Displacement (m)', angle: -90, position: 'insideLeft' }} />
-                        <Tooltip formatter={(value: number) => `${value.toFixed(2)} m`} labelFormatter={(label) => `Time: ${label} s`} />
-                        <Legend />
+                        <Tooltip content={<DisplacementTooltip />} />
                         <Area type="monotone" dataKey="displacement" stroke="#82ca9d" fill="#82ca9d" fillOpacity={0.6} />
                       </AreaChart>
                     </ResponsiveContainer>
@@ -434,7 +497,7 @@ export default function AccelerationCalculator() {
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis type="number" />
                         <YAxis type="category" dataKey="name" width={100} />
-                        <Tooltip formatter={(value: number, name, props) => `${value.toFixed(2)} ${props.payload.unit}`} />
+                        <Tooltip content={<SummaryTooltip />} />
                         <Bar dataKey="value" fill="#22d3ee" />
                       </BarChart>
                     </ResponsiveContainer>

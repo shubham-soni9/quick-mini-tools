@@ -1,16 +1,9 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-
-import { getToolById } from "@/tools-categories";
 import {
-  BarChart,
-  Bar,
   LineChart,
   Line,
-  PieChart,
-  Pie,
-  Cell,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -77,7 +70,6 @@ export default function DividendReinvestmentCalculator() {
   const [breakdown, setBreakdown] = useState<YearlyBreakdown[]>([]);
   const [copied, setCopied] = useState<null | 'summary' | 'breakdown'>(null);
   const [activeChart, setActiveChart] = useState<'growth' | 'comparison' | 'breakdown'>('growth');
-  const [showAdvanced, setShowAdvanced] = useState(false);
 
   // Consistent number formatting function to prevent locale-based hydration issues
   const formatNumber = (num: number): string => {
@@ -206,8 +198,6 @@ export default function DividendReinvestmentCalculator() {
     { name: 'Dividend Income', value: investment.totalDividends, fill: '#ffc658' },
   ];
 
-  const tool = getToolById('dividend-reinvestment-calculator-drip');
-
   const getDRIPAdvice = () => {
     if (investment.dripAdvantage > investment.totalInvestment * 0.5) {
       return {
@@ -242,6 +232,20 @@ export default function DividendReinvestmentCalculator() {
 
   const dripAdvice = getDRIPAdvice();
 
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>, key: keyof DRIPInvestment) => {
+    setInvestment(prev => ({
+      ...prev,
+      [key]: e.target.type === 'number' ? Number(e.target.value) : e.target.value
+    }));
+  };
+
+  const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>, key: keyof DRIPInvestment) => {
+    setInvestment(prev => ({
+      ...prev,
+      [key]: e.target.value
+    }));
+  };
+
   return (
     <div className="space-y-3 mx-auto">
       <div className="flex flex-col lg:flex-row gap-2">
@@ -274,7 +278,7 @@ export default function DividendReinvestmentCalculator() {
               <input
                 type="number"
                 value={investment.initialShares}
-                onChange={(e) => setInvestment({ ...investment, initialShares: Number(e.target.value) })}
+                onChange={(e) => handleInputChange(e, 'initialShares')}
                 className="input input-bordered w-full"
                 min="1"
                 step="1"
@@ -292,7 +296,7 @@ export default function DividendReinvestmentCalculator() {
               <input
                 type="number"
                 value={investment.sharePrice}
-                onChange={(e) => setInvestment({ ...investment, sharePrice: Number(e.target.value) })}
+                onChange={(e) => handleInputChange(e, 'sharePrice')}
                 className="input input-bordered w-full"
                 min="1"
                 step="0.01"
@@ -310,7 +314,7 @@ export default function DividendReinvestmentCalculator() {
               <input
                 type="number"
                 value={investment.dividendPerShare}
-                onChange={(e) => setInvestment({ ...investment, dividendPerShare: Number(e.target.value) })}
+                onChange={(e) => handleInputChange(e, 'dividendPerShare')}
                 className="input input-bordered w-full"
                 min="0"
                 step="0.01"
@@ -327,7 +331,7 @@ export default function DividendReinvestmentCalculator() {
               </label>
               <select
                 value={investment.dividendFrequency}
-                onChange={(e) => setInvestment({ ...investment, dividendFrequency: e.target.value as 'monthly' | 'quarterly' | 'yearly' })}
+                onChange={(e) => handleSelectChange(e, 'dividendFrequency')}
                 className="select select-bordered w-full"
               >
                 <option value="monthly">Monthly</option>
@@ -344,7 +348,7 @@ export default function DividendReinvestmentCalculator() {
               <input
                 type="number"
                 value={investment.dividendGrowthRate}
-                onChange={(e) => setInvestment({ ...investment, dividendGrowthRate: Number(e.target.value) })}
+                onChange={(e) => handleInputChange(e, 'dividendGrowthRate')}
                 className="input input-bordered w-full"
                 min="0"
                 max="20"
@@ -363,7 +367,7 @@ export default function DividendReinvestmentCalculator() {
               <input
                 type="number"
                 value={investment.sharePriceGrowthRate}
-                onChange={(e) => setInvestment({ ...investment, sharePriceGrowthRate: Number(e.target.value) })}
+                onChange={(e) => handleInputChange(e, 'sharePriceGrowthRate')}
                 className="input input-bordered w-full"
                 min="-20"
                 max="30"
@@ -382,7 +386,7 @@ export default function DividendReinvestmentCalculator() {
               <input
                 type="number"
                 value={investment.investmentPeriod}
-                onChange={(e) => setInvestment({ ...investment, investmentPeriod: Number(e.target.value) })}
+                onChange={(e) => handleInputChange(e, 'investmentPeriod')}
                 className="input input-bordered w-full"
                 min="1"
                 max="50"
@@ -398,7 +402,7 @@ export default function DividendReinvestmentCalculator() {
               <input
                 type="date"
                 value={investment.startDate}
-                onChange={(e) => setInvestment({ ...investment, startDate: e.target.value })}
+                onChange={(e) => handleInputChange(e, 'startDate')}
                 className="input input-bordered w-full"
               />
             </div>
@@ -411,7 +415,7 @@ export default function DividendReinvestmentCalculator() {
               <input
                 type="date"
                 value={investment.endDate}
-                onChange={(e) => setInvestment({ ...investment, endDate: e.target.value })}
+                onChange={(e) => handleInputChange(e, 'endDate')}
                 className="input input-bordered w-full"
               />
             </div>
@@ -537,37 +541,28 @@ export default function DividendReinvestmentCalculator() {
                 )}
                 {activeChart === 'comparison' && (
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={comparisonChartData}>
+                    <LineChart data={comparisonChartData}>
                       <CartesianGrid strokeDasharray="3 3" />
                       <XAxis dataKey="name" />
                       <YAxis />
                       <Tooltip formatter={(value) => `₹${formatNumber(Number(value))}`} />
                       <Legend />
-                      <Bar dataKey="DRIP Value" fill="#8884d8" />
-                      <Bar dataKey="Non-DRIP Value" fill="#82ca9d" />
-                      <Bar dataKey="DRIP Advantage" fill="#ffc658" />
-                    </BarChart>
+                      <Line type="monotone" dataKey="DRIP Value" stroke="#8884d8" activeDot={{ r: 8 }} />
+                      <Line type="monotone" dataKey="Non-DRIP Value" stroke="#82ca9d" activeDot={{ r: 8 }} />
+                      <Line type="monotone" dataKey="DRIP Advantage" stroke="#ffc658" activeDot={{ r: 8 }} />
+                    </LineChart>
                   </ResponsiveContainer>
                 )}
                 {activeChart === 'breakdown' && (
                   <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={breakdownChartData}
-                        cx="50%"
-                        cy="50%"
-                        labelLine={false}
-                        outerRadius={80}
-                        fill="#8884d8"
-                        dataKey="value"
-                        label={({ name, value }) => `${name}: ₹${formatNumber(value)}`}
-                      >
-                        {breakdownChartData.map((entry, index) => (
-                          <Cell key={`cell-${index}`} fill={entry.fill} />
-                        ))}
-                      </Pie>
+                    <LineChart data={breakdownChartData}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="name" />
+                      <YAxis />
                       <Tooltip formatter={(value) => `₹${formatNumber(Number(value))}`} />
-                    </PieChart>
+                      <Legend />
+                      <Line type="monotone" dataKey="value" stroke="#8884d8" activeDot={{ r: 8 }} />
+                    </LineChart>
                   </ResponsiveContainer>
                 )}
               </div>
@@ -659,7 +654,6 @@ export default function DividendReinvestmentCalculator() {
           </div>
         </div>
       </div>
-      
-      {/* FAQ Section */}</div>
+    </div>
   );
-} 
+}

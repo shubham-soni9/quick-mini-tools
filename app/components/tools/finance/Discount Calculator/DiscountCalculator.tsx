@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar } from 'recharts';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 interface Calculation {
   originalPrice: number;
@@ -72,6 +72,14 @@ const DiscountCalculator: React.FC = () => {
     return { percent, original, discount, final };
   });
 
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>, setter: React.Dispatch<React.SetStateAction<string>>) => {
+    setter(e.target.value);
+  };
+
+  const handleModeChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    setMode(e.target.value as 'percent' | 'amount');
+  };
+
   useEffect(() => {
     const saved = localStorage.getItem('discountHistory');
     if (saved) {
@@ -87,10 +95,8 @@ const DiscountCalculator: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (originalPrice && ((mode === 'percent' && discountPercent) || (mode === 'amount' && discountAmount))) {
-      calculateDiscount();
-    }
-  }, [originalPrice, discountPercent, discountAmount, mode]);
+    calculateDiscount();
+  }, [originalPrice, discountPercent, discountAmount, mode, calculateDiscount]);
 
   return (
     <div className="space-y-3 mx-auto">
@@ -129,7 +135,7 @@ const DiscountCalculator: React.FC = () => {
                 <input
                   type="number"
                   value={originalPrice}
-                  onChange={(e) => setOriginalPrice(e.target.value)}
+                  onChange={(e) => handleInputChange(e, setOriginalPrice)}
                   placeholder="Enter original price"
                   className="input input-bordered w-full"
                 />
@@ -143,7 +149,7 @@ const DiscountCalculator: React.FC = () => {
                 <input
                   type="number"
                   value={mode === 'percent' ? discountPercent : discountAmount}
-                  onChange={(e) => mode === 'percent' ? setDiscountPercent(e.target.value) : setDiscountAmount(e.target.value)}
+                  onChange={(e) => handleInputChange(e, mode === 'percent' ? setDiscountPercent : setDiscountAmount)}
                   placeholder={mode === 'percent' ? 'Enter discount %' : 'Enter discount amount'}
                   className="input input-bordered w-full"
                 />

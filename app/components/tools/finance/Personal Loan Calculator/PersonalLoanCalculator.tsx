@@ -2,8 +2,6 @@
 
 import { useState } from 'react';
 import {
-  BarChart,
-  Bar,
   LineChart,
   Line,
   PieChart,
@@ -15,8 +13,8 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-  AreaChart,
-  Area
+  BarChart,
+  Bar
 } from 'recharts';
 import AmountInWords from '@/app/components/AmountInWords';
 import CurrencySelector from '@/app/components/CurrencySelector';
@@ -303,24 +301,15 @@ export default function PersonalLoanCalculator() {
   // Custom tooltip for payment composition chart
   const PaymentTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
-      const principal = payload.find((item) => item.dataKey === 'principal')?.value;
-      const interest = payload.find((item) => item.dataKey === 'interest')?.value;
-      const total = principal + interest;
+      const principal = payload.find((item) => item.dataKey === 'principal')?.value ?? 0;
+      const interest = payload.find((item) => item.dataKey === 'interest')?.value ?? 0;
       
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
           <p className="font-semibold">Month {label}</p>
-          <p className="text-sm">
-            <span className="inline-block w-3 h-3 bg-blue-500 mr-1"></span>
-            Principal: <span className="font-medium">₹{principal?.toLocaleString()}</span>
-          </p>
-          <p className="text-sm">
-            <span className="inline-block w-3 h-3 bg-orange-500 mr-1"></span>
-            Interest: <span className="font-medium">₹{interest?.toLocaleString()}</span>
-          </p>
-          <p className="text-sm mt-1">
-            Total Payment: <span className="font-medium">₹{total?.toLocaleString()}</span>
-          </p>
+          <p className="text-sm">Principal: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{principal.toLocaleString()}</span></p>
+          <p className="text-sm">Interest: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{interest.toLocaleString()}</span></p>
+          <p className="text-sm">Total: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{(principal + interest).toLocaleString()}</span></p>
         </div>
       );
     }
@@ -330,12 +319,12 @@ export default function PersonalLoanCalculator() {
   // Custom tooltip for balance chart
   const BalanceTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
+      const value = payload[0].value ?? 0;
+      
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
           <p className="font-semibold">Month {label}</p>
-          <p className="text-sm">
-            Remaining Balance: <span className="font-medium">₹{payload[0].value.toLocaleString()}</span>
-          </p>
+          <p className="text-sm">Remaining Balance: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{value.toLocaleString()}</span></p>
         </div>
       );
     }
@@ -345,28 +334,39 @@ export default function PersonalLoanCalculator() {
   // Custom tooltip for yearly breakdown
   const YearlyTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
-      const principal = payload.find((item) => item.dataKey === 'principal')?.value;
-      const interest = payload.find((item) => item.dataKey === 'interest')?.value;
-      const total = principal + interest;
+      const principal = payload.find((item) => item.dataKey === 'principal')?.value ?? 0;
+      const interest = payload.find((item) => item.dataKey === 'interest')?.value ?? 0;
       
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
-          <p className="font-semibold">{label}</p>
-          <p className="text-sm">
-            <span className="inline-block w-3 h-3 bg-blue-500 mr-1"></span>
-            Principal: <span className="font-medium">₹{principal?.toLocaleString()}</span>
-          </p>
-          <p className="text-sm">
-            <span className="inline-block w-3 h-3 bg-orange-500 mr-1"></span>
-            Interest: <span className="font-medium">₹{interest?.toLocaleString()}</span>
-          </p>
-          <p className="text-sm mt-1">
-            Total Payment: <span className="font-medium">₹{total?.toLocaleString()}</span>
-          </p>
+          <p className="font-semibold">Year {label}</p>
+          <p className="text-sm">Principal: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{principal.toLocaleString()}</span></p>
+          <p className="text-sm">Interest: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{interest.toLocaleString()}</span></p>
+          <p className="text-sm">Total: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{(principal + interest).toLocaleString()}</span></p>
         </div>
       );
     }
     return null;
+  };
+
+  // Typed input change handler
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setLoanDetails(prev => ({
+      ...prev,
+      [name]: name === 'principal' || name === 'interestRate' || name === 'tenure' || name === 'processingFee' 
+        ? Number(value) 
+        : value
+    }));
+  };
+
+  // Typed select change handler
+  const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setLoanDetails(prev => ({
+      ...prev,
+      [name]: value
+    }));
   };
 
   return (
@@ -386,11 +386,14 @@ export default function PersonalLoanCalculator() {
                     <span className="label-text-alt text-base-content/60">Required</span>
                   </label>
                   <input
-                    type="text"
-                    value={loanDetails.principal || ''}
-                    onChange={(e) => setLoanDetails({ ...loanDetails, principal: Number(e.target.value) || 0 })}
-                    placeholder="Enter loan amount"
+                    type="number"
+                    name="principal"
+                    value={loanDetails.principal}
+                    onChange={handleInputChange}
                     className="input input-bordered w-full"
+                    min="10000"
+                    step="10000"
+                    placeholder="Loan amount"
                   />
                   <AmountInWords amount={loanDetails.principal} currency={selectedCurrency} />
                   <div className="mt-2 text-sm text-base-content/50">
@@ -409,11 +412,14 @@ export default function PersonalLoanCalculator() {
                     <span className="label-text-alt text-base-content/60">Required</span>
                   </label>
                   <input
-                    type="text"
-                    value={loanDetails.interestRate || ''}
-                    onChange={(e) => setLoanDetails({ ...loanDetails, interestRate: Number(e.target.value) || 0 })}
-                    placeholder="Enter interest rate"
+                    type="number"
+                    name="interestRate"
+                    value={loanDetails.interestRate}
+                    onChange={handleInputChange}
                     className="input input-bordered w-full"
+                    min="0"
+                    step="0.1"
+                    placeholder="Interest rate"
                   />
                   <div className="mt-2 text-sm text-base-content/50">
                     <span className="block sm:inline">
@@ -438,15 +444,19 @@ export default function PersonalLoanCalculator() {
               </label>
               <div className="flex gap-2">
                 <input
-                  type="text"
-                  value={loanDetails.tenure || ''}
-                  onChange={(e) => setLoanDetails({ ...loanDetails, tenure: Number(e.target.value) || 0 })}
-                  placeholder="Enter tenure"
+                  type="number"
+                  name="tenure"
+                  value={loanDetails.tenure}
+                  onChange={handleInputChange}
                   className="input input-bordered flex-1"
+                  min="1"
+                  step="1"
+                  placeholder="Tenure"
                 />
                 <select
+                  name="tenureType"
                   value={loanDetails.tenureType}
-                  onChange={(e) => setLoanDetails({ ...loanDetails, tenureType: e.target.value as 'years' | 'months' })}
+                  onChange={handleSelectChange}
                   className="select select-bordered"
                 >
                   <option value="years">Years</option>
@@ -508,15 +518,19 @@ export default function PersonalLoanCalculator() {
                   </label>
                   <div className="flex gap-2">
                     <input
-                      type="text"
-                      value={loanDetails.processingFee || ''}
-                      onChange={(e) => setLoanDetails({ ...loanDetails, processingFee: Number(e.target.value) || 0 })}
-                      placeholder="Enter processing fee"
+                      type="number"
+                      name="processingFee"
+                      value={loanDetails.processingFee}
+                      onChange={handleInputChange}
                       className="input input-bordered flex-1"
+                      min="0"
+                      step="0.1"
+                      placeholder="Processing fee"
                     />
                     <select
+                      name="processingFeeType"
                       value={loanDetails.processingFeeType}
-                      onChange={(e) => setLoanDetails({ ...loanDetails, processingFeeType: e.target.value as 'percentage' | 'fixed' })}
+                      onChange={handleSelectChange}
                       className="select select-bordered"
                     >
                       <option value="percentage">%</option>
@@ -666,7 +680,7 @@ export default function PersonalLoanCalculator() {
                   
                   {activeChart === 'payment' && (
                     <ResponsiveContainer width="100%" height="100%">
-                      <AreaChart
+                      <LineChart
                         data={paymentCompositionData}
                         margin={{
                           top: 10,
@@ -681,10 +695,10 @@ export default function PersonalLoanCalculator() {
                           tickFormatter={(value) => `₹${(value / 1000).toFixed(0)}k`}
                         />
                         <Tooltip content={<PaymentTooltip />} />
-                        <Area type="monotone" dataKey="principal" stackId="1" stroke="#0088FE" fill="#0088FE" />
-                        <Area type="monotone" dataKey="interest" stackId="1" stroke="#FF8042" fill="#FF8042" />
+                        <Line type="monotone" dataKey="principal" stroke="#0088FE" fill="#0088FE" />
+                        <Line type="monotone" dataKey="interest" stroke="#FF8042" fill="#FF8042" />
                         <Legend />
-                      </AreaChart>
+                      </LineChart>
                     </ResponsiveContainer>
                   )}
                   

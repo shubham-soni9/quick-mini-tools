@@ -4,14 +4,13 @@ import { useState, useMemo } from 'react';
 import {
   LineChart,
   Line,
-  BarChart,
-  Bar,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
-  ResponsiveContainer
+  ResponsiveContainer,
+  BarChart,
+  Bar
 } from 'recharts';
 
 // Main Component for the Amplitude Calculator
@@ -106,24 +105,45 @@ export default function AmplitudeCalculator() {
     setIsCalculated(false);
   };
 
-  // Custom Tooltip for Waveform Chart
-  type ChartPoint = {
-    x: number;
-    y: number;
-  };
-
-  type ChartContext = {
-    raw: number;
-    formattedValue: string;
-  };
-
-  const WaveTooltip = ({ active, payload, label }: any) => {
+  // Typed tooltip for waveform
+  const WaveTooltip = ({
+    active,
+    payload,
+    label
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number}>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="p-3 shadow-md rounded-md border border-gray-200 bg-base-100">
           <p className="font-semibold">{`Angle: ${label}°`}</p>
           <p className="text-sm text-info">
             {`Voltage: ${payload[0].value.toFixed(3)} V`}
+          </p>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  // Typed tooltip for comparison chart
+  const ComparisonTooltip = ({
+    active,
+    payload,
+    label
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number; name: string}>;
+    label?: string;
+  }) => {
+    if (active && payload && payload.length) {
+      return (
+        <div className="p-3 shadow-md rounded-md border border-gray-200 bg-base-100">
+          <p className="font-semibold">{label}</p>
+          <p className="text-sm text-info">
+            {`Amplitude: ${payload[0].value.toFixed(3)} V`}
           </p>
         </div>
       );
@@ -274,20 +294,18 @@ export default function AmplitudeCalculator() {
                         <XAxis dataKey="angle" unit="°" />
                         <YAxis />
                         <Tooltip content={<WaveTooltip />} />
-                        <Legend />
                         <Line type="monotone" dataKey="voltage" name="Sine Wave" stroke="#8884d8" strokeWidth={2} dot={false} />
                       </LineChart>
                     </ResponsiveContainer>
                   )}
 
                   {activeChart === 'comparison' && (
-                     <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={comparisonData} layout="vertical" margin={{ top: 5, right: 20, left: 30, bottom: 5 }}>
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={comparisonData} margin={{ top: 5, right: 20, left: 30, bottom: 5 }}>
                         <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis type="number" />
-                        <YAxis type="category" dataKey="name" width={80} />
-                        <Tooltip cursor={{fill: 'rgba(206, 206, 206, 0.2)'}} formatter={(value) => `${value} V`} />
-                        <Legend />
+                        <XAxis type="category" dataKey="name" />
+                        <YAxis />
+                        <Tooltip content={<ComparisonTooltip />} />
                         <Bar dataKey="value" name="Amplitude (V)" fill="#82ca9d" />
                       </BarChart>
                     </ResponsiveContainer>

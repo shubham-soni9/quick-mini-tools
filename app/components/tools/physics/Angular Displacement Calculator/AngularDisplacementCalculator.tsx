@@ -8,8 +8,7 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
-  ResponsiveContainer,
+  ResponsiveContainer
 } from 'recharts';
 
 // Main Component for the Angular Displacement Calculator
@@ -91,6 +90,38 @@ export default function AngularDisplacementCalculator() {
     return data;
   }, [isCalculated, chartCalculationData]);
 
+  // Typed tooltip
+  const AngularTooltip = ({
+    active,
+    payload,
+    label
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number; name: string}>;
+    label?: string;
+  }) => {
+    if (active && payload && payload.length) {
+      const value = payload[0].value ?? 0;
+      const name = payload[0].name;
+      return (
+        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
+          <p className="font-semibold">Time: {label}s</p>
+          <p className="text-sm">{name}: <span className="font-medium">{value.toFixed(3)} {name === 'velocity' ? 'rad/s' : 'rad'}</span></p>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  // Consolidated input handler
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    const numericValue = Number(value);
+    
+    if (name === 'initialVelocity') setInitialVelocity(numericValue);
+    else if (name === 'acceleration') setAcceleration(numericValue);
+    else if (name === 'time') setTime(numericValue);
+  };
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -119,24 +150,45 @@ export default function AngularDisplacementCalculator() {
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Initial Angular Velocity (ω₀)</span></label>
               <div className="join w-full">
-                <input type="number" value={initialVelocity} onChange={(e) => setInitialVelocity(Number(e.target.value))} className="input input-bordered join-item w-full" placeholder="e.g., 2"/>
-                <span className="join-item btn btn-ghost mr-2">rad/s</span>
+                <input 
+                  type="number"
+                  name="initialVelocity"
+                  value={initialVelocity}
+                  onChange={handleInputChange}
+                  className="input input-bordered join-item w-full"
+                  placeholder="e.g., 2"
+                />
+                <span className="join-item btn btn-ghost">rad/s</span>
               </div>
             </div>
 
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Angular Acceleration (α)</span></label>
               <div className="join w-full">
-                <input type="number" value={acceleration} onChange={(e) => setAcceleration(Number(e.target.value))} className="input input-bordered join-item w-full" placeholder="e.g., 1.5"/>
-                <span className="join-item btn btn-ghost mr-2">rad/s²</span>
+                <input 
+                  type="number"
+                  name="acceleration"
+                  value={acceleration}
+                  onChange={handleInputChange}
+                  className="input input-bordered join-item w-full"
+                  placeholder="e.g., 1.5"
+                />
+                <span className="join-item btn btn-ghost">rad/s²</span>
               </div>
             </div>
 
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Time (t)</span></label>
                <div className="join w-full">
-                <input type="number" value={time} onChange={(e) => setTime(Number(e.target.value))} className="input input-bordered join-item w-full" placeholder="e.g., 10"/>
-                <span className="join-item btn btn-ghost mr-2">s</span>
+                <input 
+                  type="number"
+                  name="time"
+                  value={time}
+                  onChange={handleInputChange}
+                  className="input input-bordered join-item w-full"
+                  placeholder="e.g., 10"
+                />
+                <span className="join-item btn btn-ghost">s</span>
               </div>
             </div>
             
@@ -218,8 +270,7 @@ export default function AngularDisplacementCalculator() {
                             <CartesianGrid strokeDasharray="3 3" />
                             <XAxis dataKey="time" label={{ value: 'Time (s)', position: 'insideBottom', offset: -5 }}/>
                             <YAxis label={{ value: activeChart === 'displacement' ? 'Displacement (rad)' : 'Velocity (rad/s)', angle: -90, position: 'insideLeft' }} />
-                            <Tooltip formatter={(value, name) => [`${Number(value).toFixed(2)} ${name === 'Displacement' ? 'rad' : 'rad/s'}`, name]} />
-                            <Legend verticalAlign="top" />
+                            <Tooltip content={<AngularTooltip />} />
                             {activeChart === 'displacement' && (
                                 <Line type="monotone" dataKey="displacement" name="Displacement" stroke="#82ca9d" strokeWidth={2} dot={false} />
                             )}

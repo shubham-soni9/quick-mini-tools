@@ -202,27 +202,56 @@ export default function AttenuationCalculator() {
     { parameter: 'Gain (dB)', value: attenuationDetails.gainDB, unit: 'dB' }
   ] : [];
 
-  // Custom tooltip for frequency response
-  const FrequencyTooltip = ({ active, payload, label }: any) => {
+  // Typed tooltips
+  const AttenuationTooltip = ({
+    active,
+    payload,
+    label
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number}>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
-      const attenuation = payload.find((item: any) => item.dataKey === 'attenuation')?.value;
-      const gain = payload.find((item: any) => item.dataKey === 'gain')?.value;
-      
       return (
-        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
-          <p className="font-semibold">Frequency: {label} Hz</p>
-          <p className="text-sm">
-            <span className="inline-block w-3 h-3 bg-blue-500 mr-1"></span>
-            Attenuation: <span className="font-medium">{attenuation?.toFixed(3)}</span>
-          </p>
-          <p className="text-sm">
-            <span className="inline-block w-3 h-3 bg-orange-500 mr-1"></span>
-            Gain: <span className="font-medium">{gain?.toFixed(3)}</span>
+        <div className="p-3 shadow-md rounded-md border border-gray-200 bg-base-100">
+          <p className="font-semibold">{`Frequency: ${label}Hz`}</p>
+          <p className="text-sm text-info">
+            {`Attenuation: ${payload[0].value.toFixed(2)}`}
           </p>
         </div>
       );
     }
     return null;
+  };
+
+  const GainTooltip = ({
+    active,
+    payload,
+    label
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number}>;
+    label?: string;
+  }) => {
+    if (active && payload && payload.length) {
+      return (
+        <div className="p-3 shadow-md rounded-md border border-gray-200 bg-base-100">
+          <p className="font-semibold">{`Frequency: ${label}Hz`}</p>
+          <p className="text-sm text-info">
+            {`Gain: ${payload[0].value.toFixed(2)}`}
+          </p>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  // Consolidated input handler
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setAttenuationDetails(prev => ({ ...prev, [name]: Number(value) }));
+    setIsCalculated(false);
   };
 
   return (
@@ -270,12 +299,9 @@ export default function AttenuationCalculator() {
                     type="number"
                     value={attenuationDetails.attenuationType === 'voltage' ? attenuationDetails.inputVoltage : 
                            attenuationDetails.attenuationType === 'power' ? attenuationDetails.inputPower : attenuationDetails.distance}
-                    onChange={(e) => setAttenuationDetails({ 
-                      ...attenuationDetails, 
-                      inputVoltage: attenuationDetails.attenuationType === 'voltage' ? Number(e.target.value) : attenuationDetails.inputVoltage,
-                      inputPower: attenuationDetails.attenuationType === 'power' ? Number(e.target.value) : attenuationDetails.inputPower,
-                      distance: attenuationDetails.attenuationType === 'distance' ? Number(e.target.value) : attenuationDetails.distance
-                    })}
+                    onChange={handleInputChange}
+                    name={attenuationDetails.attenuationType === 'voltage' ? 'inputVoltage' : 
+                          attenuationDetails.attenuationType === 'power' ? 'inputPower' : 'distance'}
                     placeholder={`Enter ${attenuationDetails.attenuationType === 'voltage' ? 'input voltage' : 
                                 attenuationDetails.attenuationType === 'power' ? 'input power' : 'distance'}`}
                     className="input input-bordered w-full"
@@ -305,11 +331,9 @@ export default function AttenuationCalculator() {
                     type="number"
                     value={attenuationDetails.attenuationType === 'voltage' ? attenuationDetails.outputVoltage : 
                            attenuationDetails.attenuationType === 'power' ? attenuationDetails.outputPower : 100}
-                    onChange={(e) => setAttenuationDetails({ 
-                      ...attenuationDetails, 
-                      outputVoltage: attenuationDetails.attenuationType === 'voltage' ? Number(e.target.value) : attenuationDetails.outputVoltage,
-                      outputPower: attenuationDetails.attenuationType === 'power' ? Number(e.target.value) : attenuationDetails.outputPower
-                    })}
+                    onChange={handleInputChange}
+                    name={attenuationDetails.attenuationType === 'voltage' ? 'outputVoltage' : 
+                          attenuationDetails.attenuationType === 'power' ? 'outputPower' : 'distance'}
                     placeholder={`Enter ${attenuationDetails.attenuationType === 'voltage' ? 'output voltage' : 
                                 attenuationDetails.attenuationType === 'power' ? 'output power' : 'reference distance'}`}
                     className="input input-bordered w-full"
@@ -336,7 +360,8 @@ export default function AttenuationCalculator() {
               <input
                 type="number"
                 value={attenuationDetails.frequency}
-                onChange={(e) => setAttenuationDetails({ ...attenuationDetails, frequency: Number(e.target.value) })}
+                onChange={handleInputChange}
+                name="frequency"
                 placeholder="Enter frequency"
                 className="input input-bordered w-full"
                 min="0"
@@ -531,7 +556,7 @@ export default function AttenuationCalculator() {
                     <div className="flex items-center justify-center h-full">
                       <div className="text-center text-base-content/60">
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                         </svg>
                         <p>Calculate attenuation to view chart</p>
                       </div>
@@ -544,7 +569,7 @@ export default function AttenuationCalculator() {
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="frequency" />
                         <YAxis />
-                        <Tooltip />
+                        <Tooltip content={<GainTooltip />} />
                         <Line type="monotone" dataKey="gain" stroke="#00C49F" strokeWidth={2} />
                         <Legend />
                       </LineChart>
@@ -555,7 +580,7 @@ export default function AttenuationCalculator() {
                     <div className="flex items-center justify-center h-full">
                       <div className="text-center text-base-content/60">
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                         </svg>
                         <p>Calculate attenuation to view gain chart</p>
                       </div>
@@ -576,7 +601,7 @@ export default function AttenuationCalculator() {
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="frequency" />
                         <YAxis />
-                        <Tooltip content={<FrequencyTooltip />} />
+                        <Tooltip content={<AttenuationTooltip />} />
                         <Area type="monotone" dataKey="attenuation" stackId="1" stroke="#0088FE" fill="#0088FE" />
                         <Area type="monotone" dataKey="gain" stackId="1" stroke="#FF8042" fill="#FF8042" />
                         <Legend />
@@ -588,7 +613,7 @@ export default function AttenuationCalculator() {
                     <div className="flex items-center justify-center h-full">
                       <div className="text-center text-base-content/60">
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                         </svg>
                         <p>Calculate attenuation to view frequency response</p>
                       </div>
@@ -624,7 +649,7 @@ export default function AttenuationCalculator() {
                     <div className="flex items-center justify-center h-full">
                       <div className="text-center text-base-content/60">
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                         </svg>
                         <p>Calculate attenuation to view comparison</p>
                       </div>
@@ -697,7 +722,6 @@ export default function AttenuationCalculator() {
           </div>
         </div>
       )}
-
     </div>
   );
 }

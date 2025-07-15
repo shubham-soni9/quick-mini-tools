@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Line, LineChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis, BarChart, Bar, PieChart, Pie, Cell } from 'recharts';
 
 interface BuoyancyInputs {
   objectVolume: number; // m³
@@ -92,6 +92,19 @@ const BuoyancyCalculator = ({
       return "Sinks (Fully Submerged)";
     }
   }
+
+  // Consolidated typed input handler
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    
+    setInputs(prev => ({
+      ...prev,
+      [name]: name === 'objectVolume' || name === 'objectDensity' || 
+              name === 'fluidDensity' || name === 'objectMass'
+        ? Number(value)
+        : value
+    }));
+  };
 
   // Handle calculation
   function handleCalculate() {
@@ -217,36 +230,46 @@ const BuoyancyCalculator = ({
   const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
 
   // Custom tooltips
-  const ForceTooltip = ({ active, payload, label }: {
+  const ForceTooltip = ({ 
+    active, 
+    payload, 
+    label 
+  }: {
     active?: boolean;
-    payload?: Array<{ value: number }>;
+    payload?: Array<{ value: number; name: string }>;
     label?: string;
   }) => {
     if (active && payload && payload.length) {
+      const buoyantValue = payload.find(p => p.name === 'buoyant')?.value ?? 0;
+      const weightValue = payload.find(p => p.name === 'weight')?.value ?? 0;
+      
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
-          <p className="font-semibold">{label}</p>
-          <p className="text-sm">
-            Force: <span className="font-medium">{payload[0].value.toFixed(2)} N</span>
-          </p>
+          <p className="font-semibold">Volume: {label} L</p>
+          <p className="text-sm">Buoyant Force: <span className="font-medium">{buoyantValue.toFixed(2)} N</span></p>
+          <p className="text-sm">Weight: <span className="font-medium">{weightValue.toFixed(2)} N</span></p>
         </div>
       );
     }
     return null;
   };
 
-  const DensityTooltip = ({ active, payload, label }: {
+  const DensityTooltip = ({ 
+    active, 
+    payload, 
+    label 
+  }: {
     active?: boolean;
     payload?: Array<{ value: number }>;
     label?: string;
   }) => {
     if (active && payload && payload.length) {
+      const value = payload[0].value ?? 0;
+      
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
           <p className="font-semibold">Density: {label} kg/m³</p>
-          <p className="text-sm">
-            Net Force: <span className="font-medium">{payload[0].value.toFixed(1)} × 10 N</span>
-          </p>
+          <p className="text-sm">Net Force: <span className="font-medium">{value.toFixed(2)} N</span></p>
         </div>
       );
     }
@@ -268,9 +291,10 @@ const BuoyancyCalculator = ({
                 <span className="label-text font-medium">Input Mode</span>
               </label>
               <select
-                className="select select-bordered w-full"
+                name="mode"
                 value={inputs.mode}
-                onChange={e => setInputs({ ...inputs, mode: e.target.value as "volume_density" | "mass_volume" })}
+                onChange={handleInputChange}
+                className="select select-bordered w-full"
               >
                 <option value="volume_density">Volume & Density</option>
                 <option value="mass_volume">Mass & Volume</option>
@@ -284,11 +308,12 @@ const BuoyancyCalculator = ({
               </label>
               <input
                 type="number"
-                className="input input-bordered w-full"
+                name="fluidDensity"
                 value={inputs.fluidDensity}
+                onChange={handleInputChange}
+                className="input input-bordered w-full"
                 min={1}
                 step={1}
-                onChange={e => setInputs({ ...inputs, fluidDensity: Number(e.target.value) })}
               />
               <div className="mt-2 text-sm text-base-content/50">
                 <span className="block sm:inline">
@@ -304,11 +329,12 @@ const BuoyancyCalculator = ({
               </label>
               <input
                 type="number"
-                className="input input-bordered w-full"
+                name="objectVolume"
                 value={inputs.objectVolume}
-                min={1e-6}
-                step={0.001}
-                onChange={e => setInputs({ ...inputs, objectVolume: Number(e.target.value) })}
+                onChange={handleInputChange}
+                className="input input-bordered w-full"
+                min="0.0001"
+                step="0.0001"
               />
               <div className="mt-2 text-sm text-base-content/50">
                 <span className="block sm:inline">
@@ -325,11 +351,12 @@ const BuoyancyCalculator = ({
                 </label>
                 <input
                   type="number"
-                  className="input input-bordered w-full"
+                  name="objectDensity"
                   value={inputs.objectDensity}
-                  min={1}
-                  step={1}
-                  onChange={e => setInputs({ ...inputs, objectDensity: Number(e.target.value) })}
+                  onChange={handleInputChange}
+                  className="input input-bordered w-full"
+                  min="0.1"
+                  step="0.1"
                 />
                 <div className="mt-2 text-sm text-base-content/50">
                   <span className="block sm:inline">
@@ -345,11 +372,12 @@ const BuoyancyCalculator = ({
                 </label>
                 <input
                   type="number"
-                  className="input input-bordered w-full"
+                  name="objectMass"
                   value={inputs.objectMass}
-                  min={1e-6}
-                  step={0.1}
-                  onChange={e => setInputs({ ...inputs, objectMass: Number(e.target.value) })}
+                  onChange={handleInputChange}
+                  className="input input-bordered w-full"
+                  min="0.1"
+                  step="0.1"
                 />
                 <div className="mt-2 text-sm text-base-content/50">
                   <span className="block sm:inline">
