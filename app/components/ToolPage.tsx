@@ -3,9 +3,11 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getToolById } from '@/app/components/constants';
-import { getToolComponent, getToolAboutComponent, getToolFaqData } from '@/app/components/utils/toolComponentRegistry';
 import AdSlot from './AdSlot';
 import GenericFAQ from '@/app/components/tools/helper/GenericFAQ';
+import { getToolComponent } from './utils/toolListRegistry';
+import { getToolAboutComponent } from './utils/aboutRegistry';
+import { getToolFaqData } from './utils/faqRegistry';
 
 interface ToolPageProps {
   categorySlug: string;
