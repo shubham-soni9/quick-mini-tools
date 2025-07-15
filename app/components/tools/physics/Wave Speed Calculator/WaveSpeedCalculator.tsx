@@ -54,7 +54,6 @@ export default function WaveSpeedCalculator() {
   });
 
   const [history, setHistory] = useState<CalculationHistory[]>([]);
-  const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
   const [activeChart, setActiveChart] = useState<'speed' | 'frequency' | 'wavelength' | 'comparison'>('speed');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);
@@ -149,10 +148,8 @@ export default function WaveSpeedCalculator() {
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'history') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   // Clear all
@@ -374,8 +371,7 @@ export default function WaveSpeedCalculator() {
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
-                  `Wave Type: ${details.waveType}\nMedium: ${details.medium}\nFrequency: ${details.frequency} Hz\nWavelength: ${details.wavelength} m\nWave Speed: ${details.waveSpeed} m/s`,
-                  'summary'
+                  `Wave Type: ${details.waveType}\nMedium: ${details.medium}\nFrequency: ${details.frequency} Hz\nWavelength: ${details.wavelength} m\nWave Speed: ${details.waveSpeed} m/s`
                 )}
                 disabled={!isCalculated}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -662,8 +658,7 @@ export default function WaveSpeedCalculator() {
                 onClick={() => copyToClipboard(
                   history.map(calc => 
                     `${calc.waveType}: f=${calc.frequency}Hz, λ=${calc.wavelength}m, v=${calc.waveSpeed}m/s (${calc.medium})`
-                  ).join('\n'),
-                  'history'
+                  ).join('\n')
                 )}
                 className="btn btn-outline btn-sm"
               >

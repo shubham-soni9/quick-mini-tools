@@ -65,7 +65,6 @@ export default function ThinLensCalculator() {
   });
 
   const [isCalculated, setIsCalculated] = useState(false);
-  const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
   const [activeChart, setActiveChart] = useState<'lens' | 'magnification' | 'image' | 'comparison'>('lens');
   const [calculationHistory, setCalculationHistory] = useState<CalculationHistory[]>([]);
   const [showAdvanced, setShowAdvanced] = useState(false);
@@ -145,10 +144,8 @@ export default function ThinLensCalculator() {
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'history') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   // Clear all
@@ -319,8 +316,7 @@ export default function ThinLensCalculator() {
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
-                  `Object Distance: ${lensData.objectDistance} cm\nFocal Length: ${lensData.focalLength} cm\nObject Height: ${lensData.objectHeight} cm\nImage Distance: ${lensData.imageDistance} cm\nImage Height: ${lensData.imageHeight} cm\nMagnification: ${lensData.magnification}x\nLens Type: ${lensData.lensType}\nImage Type: ${lensData.imageType}\nImage Orientation: ${lensData.imageOrientation}\nLens Power: ${lensData.power} D`,
-                  'summary'
+                  `Object Distance: ${lensData.objectDistance} cm\nFocal Length: ${lensData.focalLength} cm\nObject Height: ${lensData.objectHeight} cm\nImage Distance: ${lensData.imageDistance} cm\nImage Height: ${lensData.imageHeight} cm\nMagnification: ${lensData.magnification}x\nLens Type: ${lensData.lensType}\nImage Type: ${lensData.imageType}\nImage Orientation: ${lensData.imageOrientation}\nLens Power: ${lensData.power} D`
                 )}
                 disabled={!isCalculated}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -578,8 +574,7 @@ export default function ThinLensCalculator() {
                 onClick={() => copyToClipboard(
                   calculationHistory.map(h => 
                     `Object: ${h.objectDistance}cm, Focal: ${h.focalLength}cm, Image: ${h.imageDistance}cm, Magnification: ${h.magnification}x`
-                  ).join('\n'),
-                  'history'
+                  ).join('\n')
                 )}
                 className="btn btn-outline btn-sm"
               >
