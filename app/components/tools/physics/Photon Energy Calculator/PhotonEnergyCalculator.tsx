@@ -6,16 +6,11 @@ import {
   Line,
   BarChart,
   Bar,
-  PieChart,
-  Pie,
-  Cell,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
-  ResponsiveContainer,
-  AreaChart,
-  Area
+  ResponsiveContainer
 } from "recharts";
 
 interface PhotonInputs {
@@ -32,6 +27,16 @@ interface CalculationResult {
   waveNumber: number;
   energyEV: number;
   colorName: string;
+}
+
+interface TooltipProps {
+  active: boolean;
+  payload: Array<{
+    value: number;
+    dataKey: string;
+    payload: any;
+  }>;
+  label: string;
 }
 
 export default function PhotonEnergyCalculator() {
@@ -213,36 +218,27 @@ export default function PhotonEnergyCalculator() {
   const COLORS = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7'];
 
   // Custom tooltips
-  const WavelengthTooltip = ({ active, payload, label }: any) => {
-    if (active && payload && payload.length) {
-      return (
-        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
-          <p className="font-semibold">Wavelength: {label} nm</p>
-          <p className="text-sm">
-            Energy: <span className="font-medium">{payload[0].value.toFixed(2)} eV</span>
-          </p>
-          <p className="text-sm">
-            Color: <span className="font-medium">{payload[0].payload.color}</span>
-          </p>
-        </div>
-      );
-    }
-    return null;
-  };
+  function WavelengthTooltip({ active = false, payload = [], label = "" }: Partial<TooltipProps>) {
+    if (!active || !payload || payload.length === 0) return null;
+    
+    return (
+      <div className="bg-white p-2 border border-gray-200 rounded shadow">
+        <p className="font-bold">{`Wavelength: ${label} nm`}</p>
+        <p>{`Energy: ${payload[0].value.toFixed(2)} eV`}</p>
+      </div>
+    );
+  }
 
-  const FrequencyTooltip = ({ active, payload, label }: any) => {
-    if (active && payload && payload.length) {
-      return (
-        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
-          <p className="font-semibold">Frequency: {label} × 10¹⁴ Hz</p>
-          <p className="text-sm">
-            Energy: <span className="font-medium">{payload[0].value.toFixed(2)} eV</span>
-          </p>
-        </div>
-      );
-    }
-    return null;
-  };
+  function FrequencyTooltip({ active = false, payload = [], label = "" }: Partial<TooltipProps>) {
+    if (!active || !payload || payload.length === 0) return null;
+    
+    return (
+      <div className="bg-white p-2 border border-gray-200 rounded shadow">
+        <p className="font-bold">{`Frequency: ${(Number(label) * 1e-14).toFixed(2)} × 10¹⁴ Hz`}</p>
+        <p>{`Energy: ${payload[0].value.toFixed(2)} eV`}</p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-3">

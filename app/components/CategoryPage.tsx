@@ -15,7 +15,6 @@ export default function CategoryPage({
   description
 }: CategoryPageProps) {
   const categoryData = categories.find(cat => cat.slug === categorySlug);
-  const tools = getToolsByCategory(categorySlug);
   const subcategories = getSubcategoriesForCategory(categorySlug);
 
   if (!categoryData) {

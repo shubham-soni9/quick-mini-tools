@@ -6,10 +6,30 @@ interface AmountInWordsProps {
   className?: string;
 }
 
+interface CurrencyConfig {
+  localeCode: string;
+  converterOptions: {
+    currency: boolean;
+    ignoreDecimal: boolean;
+    ignoreZeroCurrency: boolean;
+    doNotAddOnly: boolean;
+    currencyOptions: {
+      name: string;
+      plural: string;
+      symbol: string;
+      fractionalUnit: {
+        name: string;
+        plural: string;
+        symbol: string;
+      };
+    };
+  };
+}
+
 const AmountInWords = ({ amount, currency = 'INR', className = "text-xs text-base-content/60 mt-1" }: AmountInWordsProps) => {
   // Get currency configuration based on currency code
-  const getCurrencyConfig = (currencyCode: string) => {
-    const configs: { [key: string]: any } = {
+  const getCurrencyConfig = (currencyCode: string): CurrencyConfig => {
+    const configs: { [key: string]: CurrencyConfig } = {
       'INR': {
         localeCode: 'en-IN',
         converterOptions: {
@@ -103,7 +123,7 @@ const AmountInWords = ({ amount, currency = 'INR', className = "text-xs text-bas
         {words}
       </p>
     );
-  } catch (error) {
+  } catch {
     return null;
   }
 };
