@@ -45,7 +45,7 @@ interface TooltipProps {
   payload?: {
     value: number;
     name: string;
-    payload: any;
+    payload: Record<string, unknown>;
   }[];
   label?: string;
 }
@@ -234,10 +234,6 @@ const DensityCalculator = ({
   const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
 
   // Custom tooltips
-  const formatTooltip = (value: number, name: string) => {
-    return [`${value.toFixed(2)} kg/m³`, name];
-  };
-
   const DensityTooltip = ({ active, payload, label }: TooltipProps) => {
     if (active && payload && payload.length) {
       return (
@@ -429,7 +425,7 @@ const DensityCalculator = ({
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
-                  `Density: ${result?.density.toFixed(2)} kg/m³\nMass: ${result?.mass.toFixed(2)} kg\nVolume: ${(result?.volume! * 1000).toFixed(1)} L\nSpecific Gravity: ${result?.specificGravity.toFixed(3)}`,
+                  `Density: ${result?.density.toFixed(2)} kg/m³\nMass: ${result?.mass.toFixed(2)} kg\nVolume: ${result?.volume ? (result.volume * 1000).toFixed(1) : '0.0'} L\nSpecific Gravity: ${result?.specificGravity.toFixed(3)}`,
                   'summary'
                 )}
                 disabled={!result}
