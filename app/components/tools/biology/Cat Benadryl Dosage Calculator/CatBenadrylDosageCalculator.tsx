@@ -8,13 +8,11 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   ResponsiveContainer,
   Cell
 } from 'recharts';
 
 // --- Constants ---
-const LBS_TO_KG = 0.453592;
 const KG_TO_LBS = 2.20462;
 
 // Standard Dosage: 1 mg per pound of body weight
@@ -107,7 +105,7 @@ export default function CatBenadrylDosageCalculator() {
               <label className="label"><span className="label-text font-medium">Cat's Weight</span></label>
               <div className="flex gap-2">
                 <input type="number" value={catWeight} onChange={(e) => setCatWeight(Number(e.target.value))} className="input input-bordered flex-1" />
-                <select value={weightUnit} onChange={(e) => setWeightUnit(e.target.value as any)} className="select select-bordered">
+                <select value={weightUnit} onChange={(e) => setWeightUnit(e.target.value as 'lbs' | 'kg')} className="select select-bordered">
                   <option value="lbs">lbs</option>
                   <option value="kg">kg</option>
                 </select>

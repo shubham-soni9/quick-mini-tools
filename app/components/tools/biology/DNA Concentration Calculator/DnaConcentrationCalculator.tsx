@@ -96,7 +96,7 @@ export default function DnaConcentrationCalculator() {
       name: type,
       concentration: parseFloat((absorbance260 * factor).toFixed(2)),
     }));
-  }, [isCalculated, absorbance260]);
+  }, [isCalculated, absorbance260, CONVERSION_FACTORS]);
 
 
   // --- UI Helper Functions ---

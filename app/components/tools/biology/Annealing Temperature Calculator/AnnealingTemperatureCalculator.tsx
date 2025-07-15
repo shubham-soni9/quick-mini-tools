@@ -242,7 +242,7 @@ export default function AnnealingTempCalculator() {
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="gcContent" unit="%" label={{ value: 'GC Content (%)', position: 'insideBottom', offset: -10 }}/>
                         <YAxis domain={['dataMin - 5', 'dataMax + 5']} unit="°C"/>
-                        <Tooltip formatter={(value, name) => [`${value}°C`, 'Melting Temp']}/>
+                        <Tooltip formatter={(value) => [`${value}°C`, 'Melting Temp']}/>
                         <Legend verticalAlign="top" />
                         <Line type="monotone" dataKey="meltingTemp" name={`Tm for a ${results.length}bp Primer`} stroke="hsl(var(--s))" strokeWidth={2} dot={{ r: 4 }} activeDot={{ r: 6 }} />
                       </LineChart>

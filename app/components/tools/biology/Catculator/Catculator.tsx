@@ -1,17 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
-  Cell
-} from 'recharts';
+import { useState } from 'react';
 
 // Define the personality types
 type PersonalityKey = 'sovereign' | 'gremlin' | 'lapFungus' | 'shadow' | 'explorer';

@@ -65,7 +65,7 @@ const CurrencySelector = ({ selectedCurrency, onCurrencyChange, className = "" }
             onCurrencyChange(countryCurrency.code);
           }
         }
-      } catch (error) {
+      } catch {
         console.log('Could not detect user country, using default INR');
       }
     };
@@ -75,7 +75,6 @@ const CurrencySelector = ({ selectedCurrency, onCurrencyChange, className = "" }
     }
   }, [currencies, selectedCurrency, onCurrencyChange]);
 
-  // Get country name from country code
   const getCountryName = (countryCode: string): string => {
     const countryData = (countries as any)[countryCode.toUpperCase()];
     return countryData?.name?.toLowerCase() || countryCode;

@@ -140,7 +140,7 @@ export default function CellDoublingTimeCalculator() {
               <label className="label"><span className="label-text font-medium">Time Duration (t)</span></label>
               <div className="flex gap-2">
                 <input type="number" value={duration} onChange={(e) => setDuration(Number(e.target.value))} className="input input-bordered flex-1" />
-                <select value={timeUnit} onChange={(e) => setTimeUnit(e.target.value as any)} className="select select-bordered">
+                <select value={timeUnit} onChange={(e) => setTimeUnit(e.target.value as 'hours' | 'days')} className="select select-bordered">
                   <option value="hours">Hours</option>
                   <option value="days">Days</option>
                 </select>

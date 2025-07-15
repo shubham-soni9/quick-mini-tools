@@ -8,7 +8,6 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   ResponsiveContainer,
   Cell
 } from 'recharts';
@@ -134,7 +133,7 @@ export default function DogOnionToxicityCalculator() {
               <label className="label"><span className="label-text font-medium">Dog's Weight</span></label>
               <div className="flex gap-2">
                 <input type="number" value={dogWeight} onChange={(e) => setDogWeight(Number(e.target.value))} className="input input-bordered flex-1" />
-                <select value={weightUnit} onChange={(e) => setWeightUnit(e.target.value as any)} className="select select-bordered">
+                <select value={weightUnit} onChange={(e) => setWeightUnit(e.target.value as 'lbs' | 'kg')} className="select select-bordered">
                   <option value="lbs">lbs</option>
                   <option value="kg">kg</option>
                 </select>
@@ -145,7 +144,7 @@ export default function DogOnionToxicityCalculator() {
               <label className="label"><span className="label-text font-medium">Amount of Onion Consumed</span></label>
               <div className="flex gap-2">
                 <input type="number" value={onionAmount} onChange={(e) => setOnionAmount(Number(e.target.value))} className="input input-bordered flex-1" />
-                <select value={onionUnit} onChange={(e) => setOnionUnit(e.target.value as any)} className="select select-bordered">
+                <select value={onionUnit} onChange={(e) => setOnionUnit(e.target.value as 'oz' | 'g')} className="select select-bordered">
                   <option value="g">grams (g)</option>
                   <option value="oz">ounces (oz)</option>
                 </select>

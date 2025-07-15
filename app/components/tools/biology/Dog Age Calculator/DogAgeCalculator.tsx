@@ -148,7 +148,7 @@ export default function DogAgeCalculator() {
             
              <div className="form-control">
               <label className="label"><span className="label-text font-medium">Dog's Size Category</span></label>
-              <select value={dogSize} onChange={(e) => setDogSize(e.target.value as any)} className="select select-bordered w-full">
+              <select value={dogSize} onChange={(e) => setDogSize(e.target.value as 'small' | 'medium' | 'large' | 'giant')} className="select select-bordered w-full">
                 <option value="small">Small (0-20 lbs)</option>
                 <option value="medium">Medium (21-50 lbs)</option>
                 <option value="large">Large (51-90 lbs)</option>

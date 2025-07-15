@@ -134,7 +134,7 @@ export default function DogFoodCalculator() {
                   <label className="label"><span className="label-text font-medium">Dog's Weight</span></label>
                   <div className="flex gap-2">
                     <input type="number" value={weight} onChange={(e) => setWeight(Number(e.target.value))} className="input input-bordered flex-1" />
-                    <select value={weightUnit} onChange={(e) => setWeightUnit(e.target.value as any)} className="select select-bordered">
+                    <select value={weightUnit} onChange={(e) => setWeightUnit(e.target.value as 'lbs' | 'kg')} className="select select-bordered">
                       <option value="lbs">lbs</option>
                       <option value="kg">kg</option>
                     </select>
@@ -143,7 +143,7 @@ export default function DogFoodCalculator() {
 
                 <div className="form-control">
                   <label className="label"><span className="label-text font-medium">Age</span></label>
-                  <select value={age} onChange={(e) => setAge(e.target.value as any)} className="select select-bordered w-full">
+                  <select value={age} onChange={(e) => setAge(e.target.value as 'puppy_young' | 'puppy_older' | 'adult')} className="select select-bordered w-full">
                     <option value="adult">Adult (1+ year)</option>
                     <option value="puppy_older">Puppy (4-12 months)</option>
                     <option value="puppy_young">Puppy (0-4 months)</option>
@@ -153,7 +153,7 @@ export default function DogFoodCalculator() {
                 <div className={`space-y-4 mt-4 transition-opacity ${isPuppy ? 'opacity-50' : 'opacity-100'}`}>
                   <div className="form-control">
                     <label className="label"><span className="label-text font-medium">Neutered Status</span></label>
-                    <select value={neuteredStatus} onChange={(e) => setNeuteredStatus(e.target.value as any)} className="select select-bordered w-full" disabled={isPuppy}>
+                    <select value={neuteredStatus} onChange={(e) => setNeuteredStatus(e.target.value as 'neutered' | 'intact')} className="select select-bordered w-full" disabled={isPuppy}>
                       <option value="neutered">Neutered / Spayed</option>
                       <option value="intact">Intact</option>
                     </select>
@@ -161,7 +161,7 @@ export default function DogFoodCalculator() {
 
                   <div className="form-control">
                     <label className="label"><span className="label-text font-medium">Activity Level</span></label>
-                    <select value={activityLevel} onChange={(e) => setActivityLevel(e.target.value as any)} className="select select-bordered w-full" disabled={isPuppy}>
+                    <select value={activityLevel} onChange={(e) => setActivityLevel(e.target.value as 'inactive' | 'typical' | 'active')} className="select select-bordered w-full" disabled={isPuppy}>
                       <option value="typical">Typical (walks, playtime)</option>
                       <option value="inactive">Inactive / Senior</option>
                       <option value="active">Active / Working Dog</option>

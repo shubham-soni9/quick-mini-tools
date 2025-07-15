@@ -133,7 +133,7 @@ export default function CatChocolateToxicityCalculator() {
               <label className="label"><span className="label-text font-medium">Cat's Weight</span></label>
               <div className="flex gap-2">
                 <input type="number" value={catWeight} onChange={(e) => setCatWeight(Number(e.target.value))} className="input input-bordered flex-1" />
-                <select value={weightUnit} onChange={(e) => setWeightUnit(e.target.value as any)} className="select select-bordered">
+                <select value={weightUnit} onChange={(e) => setWeightUnit(e.target.value as 'lbs' | 'kg')} className="select select-bordered">
                   <option value="lbs">lbs</option>
                   <option value="kg">kg</option>
                 </select>
@@ -153,7 +153,7 @@ export default function CatChocolateToxicityCalculator() {
               <label className="label"><span className="label-text font-medium">Amount Consumed</span></label>
               <div className="flex gap-2">
                 <input type="number" value={chocolateAmount} onChange={(e) => setChocolateAmount(Number(e.target.value))} className="input input-bordered flex-1" />
-                <select value={chocolateUnit} onChange={(e) => setChocolateUnit(e.target.value as any)} className="select select-bordered">
+                <select value={chocolateUnit} onChange={(e) => setChocolateUnit(e.target.value as 'oz' | 'g')} className="select select-bordered">
                   <option value="oz">ounces (oz)</option>
                   <option value="g">grams (g)</option>
                 </select>

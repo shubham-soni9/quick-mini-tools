@@ -8,7 +8,6 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   ResponsiveContainer,
   Cell
 } from 'recharts';
@@ -71,7 +70,7 @@ export default function CatQualityOfLifeCalculator() {
       name: c.label,
       score: scores[c.key as keyof typeof scores]
     }));
-  }, [isCalculated, scores]);
+  }, [isCalculated, scores, criteria]);
 
   return (
     <div className="space-y-4">

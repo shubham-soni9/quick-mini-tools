@@ -10,8 +10,7 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-  Cell,
-  Label
+  Cell
 } from 'recharts';
 
 // Main Component for the Benadryl Dosage Calculator
@@ -114,7 +113,7 @@ export default function BenadrylDosageCalculator() {
               <label className="label"><span className="label-text font-medium">Dog's Weight</span></label>
               <div className="flex gap-2">
                 <input type="number" value={dogWeight} onChange={(e) => setDogWeight(Number(e.target.value))} className="input input-bordered flex-1" />
-                <select value={weightUnit} onChange={(e) => setWeightUnit(e.target.value as any)} className="select select-bordered">
+                <select value={weightUnit} onChange={(e) => setWeightUnit(e.target.value as 'lbs' | 'kg')} className="select select-bordered">
                   <option value="lbs">lbs (pounds)</option>
                   <option value="kg">kg (kilograms)</option>
                 </select>
@@ -123,7 +122,7 @@ export default function BenadrylDosageCalculator() {
             
              <div className="form-control">
               <label className="label"><span className="label-text font-medium">Benadryl Formulation</span></label>
-              <select value={formulation} onChange={(e) => setFormulation(e.target.value as any)} className="select select-bordered w-full">
+              <select value={formulation} onChange={(e) => setFormulation(e.target.value as 'tablets25' | 'liquid12_5')} className="select select-bordered w-full">
                 <option value="tablets25">Tablets (25 mg)</option>
                 <option value="liquid12_5">Liquid (12.5 mg / 5 mL)</option>
               </select>

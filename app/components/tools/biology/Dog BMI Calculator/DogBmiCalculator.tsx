@@ -8,7 +8,6 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   ResponsiveContainer,
   ReferenceDot
 } from 'recharts';
@@ -251,7 +250,7 @@ export default function DogBmiCalculator() {
                             <CartesianGrid strokeDasharray="3 3" />
                             <XAxis type="number" domain={['dataMin - 5', 'dataMax + 5']} unit=" kg"/>
                             <YAxis type="category" dataKey="name" hide />
-                            <Tooltip formatter={(value, name) => [`${value} kg`, typeof name === 'string' ? name.charAt(0).toUpperCase() + name.slice(1) : name]}/>
+                            <Tooltip formatter={(value) => `${value} kg`}/>
                             <Legend />
                             <Bar dataKey="min" name="Ideal Min" stackId="a" fill="#a5f3fc" />
                             <Bar dataKey="max" name="Ideal Max" stackId="a" fill="#67e8f9" />

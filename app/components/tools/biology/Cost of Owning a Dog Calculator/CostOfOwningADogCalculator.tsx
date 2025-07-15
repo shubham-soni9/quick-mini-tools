@@ -50,7 +50,7 @@ export default function DogCostCalculator() {
     const totalAnnual = Object.values(annualCosts).reduce((acc, val) => acc + Number(val || 0), 0);
     const firstYearTotal = totalInitial + totalAnnual;
     return { totalInitial, totalAnnual, firstYearTotal };
-  }, [initialCosts, annualCosts, isCalculated]);
+  }, [initialCosts, annualCosts]);
   
   const chartData = useMemo(() => {
     if(!isCalculated) return [];

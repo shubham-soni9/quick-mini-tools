@@ -8,7 +8,6 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   ResponsiveContainer,
   Cell
 } from 'recharts';
@@ -130,7 +129,7 @@ export default function AlleleFrequencyCalculator() {
             {/* Inheritance Pattern */}
              <div className="form-control">
               <label className="label"><span className="label-text font-medium">Inheritance Pattern</span></label>
-              <select value={inheritance} onChange={(e) => setInheritance(e.target.value as any)} className="select select-bordered w-full">
+              <select value={inheritance} onChange={(e) => setInheritance(e.target.value as 'recessive' | 'dominant')} className="select select-bordered w-full">
                 <option value="recessive">Autosomal Recessive</option>
                 <option value="dominant">Autosomal Dominant</option>
               </select>

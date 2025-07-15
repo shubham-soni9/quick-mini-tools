@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from 'react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 // Main Component for the Fish Oil Dosage Calculator
 export default function FishOilDosageCalculator() {
@@ -66,7 +66,7 @@ export default function FishOilDosageCalculator() {
               <label className="label"><span className="label-text font-medium">Cat's Weight</span></label>
               <div className="flex gap-2">
                 <input type="number" value={catWeight} onChange={(e) => setCatWeight(Number(e.target.value))} className="input input-bordered flex-1" />
-                <select value={weightUnit} onChange={(e) => setWeightUnit(e.target.value as any)} className="select select-bordered mr-2">
+                <select value={weightUnit} onChange={(e) => setWeightUnit(e.target.value as 'kg' | 'lbs')} className="select select-bordered mr-2">
                   <option value="kg">kg</option>
                   <option value="lbs">lbs</option>
                 </select>
@@ -75,7 +75,7 @@ export default function FishOilDosageCalculator() {
 
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Fish Oil Unit</span></label>
-              <select value={unitType} onChange={(e) => setUnitType(e.target.value as any)} className="select select-bordered w-full">
+              <select value={unitType} onChange={(e) => setUnitType(e.target.value as 'mL' | 'capsule')} className="select select-bordered w-full">
                 <option value="mL">per mL (Liquid)</option>
                 <option value="capsule">per Capsule</option>
               </select>

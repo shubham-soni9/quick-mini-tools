@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { categories, getToolsByCategory, getSubcategoriesForCategory, getToolsByCategoryAndSubcategory } from '@/app/components/constants';
+import { categories, getSubcategoriesForCategory, getToolsByCategoryAndSubcategory } from '@/app/components/constants';
 import { toTitleCase } from '@/lib/utils';
 
 interface CategoryPageProps {

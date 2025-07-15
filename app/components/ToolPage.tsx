@@ -17,8 +17,7 @@ interface ToolPageProps {
 export default function ToolPage({ 
   categorySlug, 
   toolSlug, 
-  categoryTitle,
-  commonTools = []
+  categoryTitle
 }: ToolPageProps) {
   const toolId = toolSlug;
   const toolData = getToolById(toolId);

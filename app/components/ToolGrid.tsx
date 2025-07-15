@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { categories, tools, getToolCountByCategory, getSubcategoriesForCategory } from "./constants";
+import { getToolCountByCategory, getSubcategoriesForCategory } from "./constants";
 
 interface FeatureHighlight {
   text: string;

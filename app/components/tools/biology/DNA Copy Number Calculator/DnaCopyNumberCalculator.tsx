@@ -130,7 +130,7 @@ export default function DnaCopyNumberCalculator() {
 
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Nucleic Acid Type</span></label>
-              <select value={nucleicAcidType} onChange={(e) => setNucleicAcidType(e.target.value as any)} className="select select-bordered w-full">
+              <select value={nucleicAcidType} onChange={(e) => setNucleicAcidType(e.target.value as 'dsDNA' | 'ssDNA' | 'ssRNA')} className="select select-bordered w-full">
                 <option value="dsDNA">Double-Stranded DNA (dsDNA)</option>
                 <option value="ssDNA">Single-Stranded DNA (ssDNA)</option>
                 <option value="ssRNA">Single-Stranded RNA (ssRNA)</option>

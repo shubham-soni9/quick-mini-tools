@@ -118,7 +118,7 @@ export default function CatCalorieCalculator() {
               <label className="label"><span className="label-text font-medium">Cat's Weight</span></label>
               <div className="flex gap-2">
                 <input type="number" value={catWeight} onChange={(e) => setCatWeight(Number(e.target.value))} className="input input-bordered flex-1" />
-                <select value={weightUnit} onChange={(e) => setWeightUnit(e.target.value as any)} className="select select-bordered">
+                <select value={weightUnit} onChange={(e) => setWeightUnit(e.target.value as 'lbs' | 'kg')} className="select select-bordered">
                   <option value="lbs">lbs (pounds)</option>
                   <option value="kg">kg (kilograms)</option>
                 </select>
@@ -127,7 +127,7 @@ export default function CatCalorieCalculator() {
             
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Cat's Condition</span></label>
-              <select value={catCondition} onChange={(e) => setCatCondition(e.target.value as any)} className="select select-bordered w-full">
+              <select value={catCondition} onChange={(e) => setCatCondition(e.target.value as keyof typeof DER_MULTIPLIERS)} className="select select-bordered w-full">
                 <option value="ideal_neutered">Neutered Adult</option>
                 <option value="ideal_intact">Intact Adult</option>
                 <option value="overweight_loss">Overweight (for weight loss)</option>

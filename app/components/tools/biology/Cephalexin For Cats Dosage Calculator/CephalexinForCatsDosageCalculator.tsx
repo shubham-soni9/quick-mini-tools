@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from 'react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
 // Main Component for the Cephalexin Dosage Calculator
 export default function CephalexinDosageCalculator() {
@@ -72,7 +72,7 @@ export default function CephalexinDosageCalculator() {
               <label className="label"><span className="label-text font-medium">Cat's Weight</span></label>
               <div className="flex gap-2">
                 <input type="number" value={catWeight} onChange={(e) => setCatWeight(Number(e.target.value))} className="input input-bordered flex-1" />
-                <select value={weightUnit} onChange={(e) => setWeightUnit(e.target.value as any)} className="select select-bordered mr-2">
+                <select value={weightUnit} onChange={(e) => setWeightUnit(e.target.value as 'kg' | 'lbs')} className="select select-bordered mr-2">
                   <option value="kg">kg</option>
                   <option value="lbs">lbs</option>
                 </select>
@@ -81,7 +81,7 @@ export default function CephalexinDosageCalculator() {
 
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Medication Form</span></label>
-              <select value={medicationForm} onChange={(e) => setMedicationForm(e.target.value as any)} className="select select-bordered w-full">
+              <select value={medicationForm} onChange={(e) => setMedicationForm(e.target.value as 'liquid' | 'tablet')} className="select select-bordered w-full">
                 <option value="liquid">Liquid Suspension</option>
                 <option value="tablet">Tablets</option>
               </select>

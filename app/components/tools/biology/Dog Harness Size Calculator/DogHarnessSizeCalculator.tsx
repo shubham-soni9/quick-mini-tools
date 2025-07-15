@@ -116,7 +116,7 @@ export default function DogHarnessSizeCalculator() {
             
              <div className="form-control">
               <label className="label"><span className="label-text font-medium">Measurement Units</span></label>
-              <select value={unitSystem} onChange={(e) => setUnitSystem(e.target.value as any)} className="select select-bordered w-full">
+              <select value={unitSystem} onChange={(e) => setUnitSystem(e.target.value as 'imperial' | 'metric')} className="select select-bordered w-full">
                 <option value="imperial">in (inches)</option>
                 <option value="metric">cm (centimeters)</option>
               </select>
