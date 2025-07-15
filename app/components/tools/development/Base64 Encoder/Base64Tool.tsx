@@ -1,8 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
-
-import { getToolById } from '@/app/components/constants';
+import { useState } from 'react';
 
 export default function Base64Tool() {
   const [input, setInput] = useState('');

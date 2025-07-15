@@ -1,12 +1,9 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { getToolById } from '@/app/components/tools-categories';
 import {
   BarChart,
-  Bar,
-  LineChart,
-  Line,
+  Bar,  
   PieChart,
   Pie,
   Cell,
@@ -16,8 +13,6 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-  AreaChart,
-  Area
 } from 'recharts';
 
 interface HashResult {

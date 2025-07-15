@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { HexColorPicker } from 'react-colorful';
 
 export default function ColorConverterTool() {
