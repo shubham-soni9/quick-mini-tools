@@ -97,7 +97,7 @@ export default function ColorConverterTool() {
     if (!history.includes(color)) {
       setHistory(prev => [color, ...prev.slice(0, 9)]);
     }
-  }, [color]);
+  }, [color, history]);
 
   const colorValues = getColorValues(color);
   const palette = generatePalette();

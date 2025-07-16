@@ -220,12 +220,12 @@ export default function HashGenerator() {
   // Clear results when input text changes
   useEffect(() => {
     clearResults();
-  }, [inputText]);
+  }, [inputText, clearResults]);
 
   // Clear results when selected algorithms change
   useEffect(() => {
     clearResults();
-  }, [selectedAlgorithms]);
+  }, [selectedAlgorithms, clearResults]);
 
   // Select all algorithms
   const selectAllAlgorithms = () => {
@@ -258,7 +258,13 @@ export default function HashGenerator() {
   const COLORS = ['#0088FE', '#FF8042', '#FFBB28', '#00C49F', '#FF6B6B'];
 
   // Custom tooltip for performance chart
-  const PerformanceTooltip = ({ active, payload, label }: any) => {
+  interface PerformanceTooltipProps {
+    active?: boolean;
+    payload?: Array<{value: number, name: string}>;
+    label?: string;
+  }
+
+  const PerformanceTooltip = ({ active, payload, label }: PerformanceTooltipProps) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">

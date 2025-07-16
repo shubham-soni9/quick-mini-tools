@@ -74,10 +74,10 @@ export default function UrlEncoder() {
     
     try {
       return decodeURIComponent(text);
-    } catch (error) {
+    } catch {
       try {
         return decodeURI(text);
-      } catch (error) {
+      } catch {
         return 'Error: Invalid encoded URL';
       }
     }
@@ -173,7 +173,7 @@ export default function UrlEncoder() {
     } else {
       setIsProcessed(false);
     }
-  }, [inputText, operation, encodingType]);
+  }, [inputText, operation, encodingType, processUrl]);
 
   // Copy to clipboard
   const copyToClipboard = (content: string, type: 'encoded' | 'decoded') => {

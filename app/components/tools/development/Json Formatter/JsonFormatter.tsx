@@ -36,6 +36,11 @@ interface ValidationResult {
   warnings: string[];
 }
 
+type JsonPrimitive = string | number | boolean | null;
+type JsonObject = { [key: string]: JsonValue };
+type JsonArray = JsonValue[];
+type JsonValue = JsonPrimitive | JsonObject | JsonArray;
+
 export default function JsonFormatter() {
   const [inputJson, setInputJson] = useState<string>('{"name": "John Doe", "age": 30, "city": "New York", "active": true}');
   const [formattedJson, setFormattedJson] = useState<string>('');
@@ -68,21 +73,21 @@ export default function JsonFormatter() {
         formattedSize: 0
       };
 
-      const analyzeNode = (node: any, depth: number = 0, path: string = ''): void => {
+      const analyzeNode = (node: JsonValue, depth: number = 0, path: string = ''): void => {
         stats.maxDepth = Math.max(stats.maxDepth, depth);
         
         if (Array.isArray(node)) {
           stats.arrays++;
           stats.totalValues++;
-          node.forEach((item, index) => {
+          node.forEach((item: JsonValue, index: number) => {
             analyzeNode(item, depth + 1, `${path}[${index}]`);
           });
-        } else if (node !== null && typeof node === 'object') {
+        } else if (node && typeof node === 'object' && !Array.isArray(node)) {
           stats.nestedObjects++;
           stats.totalValues++;
           Object.keys(node).forEach(key => {
             stats.totalKeys++;
-            analyzeNode(node[key], depth + 1, `${path}.${key}`);
+            analyzeNode(node[key], depth + 1, path ? `${path}.${key}` : key);
           });
         } else {
           stats.totalValues++;
@@ -98,7 +103,7 @@ export default function JsonFormatter() {
       stats.formattedSize = new Blob([JSON.stringify(parsed, null, indentSize)]).size;
 
       return stats;
-    } catch (error) {
+    } catch {
       return null;
     }
   };
@@ -139,24 +144,24 @@ export default function JsonFormatter() {
         result.warnings.push('Deep nesting detected (>10 levels). Consider flattening for better performance.');
       }
 
-    } catch (error) {
-      result.errors.push(`Invalid JSON: ${error instanceof Error ? error.message : 'Unknown error'}`);
+    } catch {
+      result.errors.push('Invalid JSON');
     }
 
     return result;
   };
 
   // Get maximum depth of JSON structure
-  const getMaxDepth = (obj: any, depth: number = 0): number => {
+  const getMaxDepth = (obj: JsonValue, depth: number = 0): number => {
     if (obj === null || typeof obj !== 'object') return depth;
     
     let maxDepth = depth;
     if (Array.isArray(obj)) {
-      obj.forEach(item => {
+      obj.forEach((item: JsonValue) => {
         maxDepth = Math.max(maxDepth, getMaxDepth(item, depth + 1));
       });
     } else {
-      Object.values(obj).forEach(value => {
+      Object.values(obj).forEach((value: JsonValue) => {
         maxDepth = Math.max(maxDepth, getMaxDepth(value, depth + 1));
       });
     }
@@ -193,7 +198,7 @@ export default function JsonFormatter() {
       // Always run analysis when format button is clicked
       const stats = analyzeJson(inputJson);
       setJsonStats(stats);
-    } catch (error) {
+    } catch {
       setFormattedJson('');
       setJsonStats(null);
     }
@@ -213,7 +218,7 @@ export default function JsonFormatter() {
         // Clear analysis data until user clicks format
         setJsonStats(null);
         setValidationResult(null);
-      } catch (error) {
+      } catch {
         setFormattedJson('');
         setJsonStats(null);
         setValidationResult(null);
@@ -466,7 +471,7 @@ export default function JsonFormatter() {
                 disabled={!inputJson.trim()}
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
                 Format JSON

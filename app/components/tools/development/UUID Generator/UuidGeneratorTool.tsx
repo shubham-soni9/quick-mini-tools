@@ -155,7 +155,7 @@ export default function UuidGeneratorTool() {
     if (uuidConfig.count > 0) {
       generateUuids();
     }
-  }, [uuidConfig, namespace, name]);
+  }, [uuidConfig, namespace, name, generateUuids]);
 
   // Clear all generated UUIDs
   const clearAll = () => {
@@ -304,7 +304,7 @@ export default function UuidGeneratorTool() {
                 </label>
                 <select
                   value={uuidConfig.format}
-                  onChange={(e) => setUuidConfig({ ...uuidConfig, format: e.target.value as any })}
+                  onChange={(e) => setUuidConfig({ ...uuidConfig, format: e.target.value as 'standard' | 'braced' | 'urn' | 'base64' | 'binary' })}
                   className="select select-bordered select-sm w-full"
                 >
                   <option value="standard">Standard (8-4-4-4-12)</option>
