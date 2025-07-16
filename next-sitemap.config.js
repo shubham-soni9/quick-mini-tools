@@ -64,12 +64,12 @@ module.exports = {
   additionalPaths: async (config) => {
     const result = [];
     
-    // Import tools from JavaScript data file
-    const { tools } = require('./scripts/tools-data.js');
+    // Import tools from index.js
+    const { tools, getToolReadyStatus } = require('./app/components/tools-categories/index.js');
     
     // Utility functions
-    const getToolById = (id) => tools.find(tool => tool.id === id && tool.ready === true);
-    const getAllToolIds = () => tools.filter(tool => tool.ready === true).map(tool => tool.id);
+    const getToolById = (id) => tools.find(tool => tool.id === id && getToolReadyStatus(tool));
+    const getAllToolIds = () => tools.filter(tool => getToolReadyStatus(tool)).map(tool => tool.id);
     
     // Get all ready tool IDs
     const toolIds = getAllToolIds();
@@ -77,7 +77,7 @@ module.exports = {
     // Generate entries for all tool pages with their actual updatedAt dates
     for (const toolId of toolIds) {
       const tool = getToolById(toolId);
-      if (tool && tool.ready === true) {
+      if (tool && getToolReadyStatus(tool)) {
         // Use the updatedAt Date object directly from TypeScript definitions
         const lastmod = tool.updatedAt ? tool.updatedAt.toISOString() : new Date().toISOString();
         result.push({
@@ -159,8 +159,8 @@ module.exports = {
         const [category, toolId] = pathParts;
         
         try {
-          const { tools } = require('./scripts/tools-data.js');
-          const tool = tools.find(t => t.id === toolId && t.category === category && t.ready === true);
+          const { tools, getToolReadyStatus } = require('./app/components/tools-categories/index.js');
+          const tool = tools.find(t => t.id === toolId && t.category === category && getToolReadyStatus(t));
           
           if (tool) {
             // Use the updatedAt Date object directly from TypeScript definitions
