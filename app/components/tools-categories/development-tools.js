@@ -8,7 +8,7 @@ export const developmentTools = [
     category: "development",
     subcategory: "encoding",
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-17")
   },
 
   // Development Tools - Color Converter
@@ -20,7 +20,7 @@ export const developmentTools = [
     category: "development",
     subcategory: "design",
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-17")
   },
 
   // Development Tools - Hash Generator
@@ -32,7 +32,7 @@ export const developmentTools = [
     category: "development",
     subcategory: "security",
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-17")
   },
 
   // Development Tools - JSON Formatter
@@ -44,7 +44,7 @@ export const developmentTools = [
     category: "development",
     subcategory: "data",
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-17")
   },
 
   // Development Tools - JSON to CSV Converter
@@ -56,7 +56,7 @@ export const developmentTools = [
     category: "development",
     subcategory: "data",
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-17")
   },
 
   // Development Tools - JWT Debugger
@@ -68,7 +68,7 @@ export const developmentTools = [
     category: "development",
     subcategory: "security",
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-17")
   },
 
   // Development Tools - Text Diff Checker
@@ -80,7 +80,7 @@ export const developmentTools = [
     category: "development",
     subcategory: "text",
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-17")
   },
 
   // Development Tools - URL Encoder
@@ -92,7 +92,7 @@ export const developmentTools = [
     category: "development",
     subcategory: "encoding",
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-17")
   },
 
   // Development Tools - UUID Generator
@@ -104,6 +104,6 @@ export const developmentTools = [
     category: "development",
     subcategory: "utilities",
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-17")
   }
 ]; 
