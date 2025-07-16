@@ -1,7 +1,7 @@
 export const developmentTools = [
   // Development Tools - Base64 Encoder
   {
-    id: "base64-encoder",
+    id: "base64-encoder-decoder",
     name: "Base64 Encoder",
     description: "Encode and decode Base64 strings with support for text, files, and URLs.",
     icon: "🔐",
@@ -85,7 +85,7 @@ export const developmentTools = [
 
   // Development Tools - URL Encoder
   {
-    id: "url-encoder",
+    id: "url-encoder-decoder",
     name: "URL Encoder",
     description: "Encode and decode URLs with support for special characters and parameters.",
     icon: "🔗",

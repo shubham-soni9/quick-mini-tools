@@ -238,7 +238,7 @@ export default function UrlEncoder() {
                 <span className="label-text font-medium text-base-content">Operation</span>
                 <span className="label-text-alt text-base-content/60">Required</span>
               </label>
-              <div className="flex gap-2">
+              <div className="flex gap-2 mt-2">
                 <button
                   onClick={() => setOperation('encode')}
                   className={`btn flex-1 ${operation === 'encode' ? 'btn-primary' : 'btn-outline'}`}
@@ -272,7 +272,7 @@ export default function UrlEncoder() {
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
                 placeholder={operation === 'encode' ? 'Enter text to encode...' : 'Enter URL to decode...'}
-                className="textarea textarea-bordered w-full h-32"
+                className="textarea textarea-bordered w-full h-32 mt-2"
                 rows={6}
               />
               <div className="mt-2 text-sm text-base-content/50">
