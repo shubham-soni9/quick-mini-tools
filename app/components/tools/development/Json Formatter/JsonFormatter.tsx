@@ -305,7 +305,13 @@ export default function JsonFormatter() {
   ] : [];
 
   // Custom tooltip for charts
-  const CustomTooltip = ({ active, payload, label }: { active?: boolean, payload?: Array<{ name: string, value: any, color: string }>, label?: string }) => {
+  type CustomTooltipProps = {
+    active?: boolean;
+    payload?: Array<{ name: string; value: string | number; color: string }>;
+    label?: string;
+  };
+
+  const CustomTooltip = ({ active, payload, label }: CustomTooltipProps) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
