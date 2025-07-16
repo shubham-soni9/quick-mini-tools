@@ -64,8 +64,8 @@ module.exports = {
   additionalPaths: async (config) => {
     const result = [];
     
-    // Import tools from index.js
-    const { tools, getToolReadyStatus } = require('./app/components/tools-categories/index.js');
+    // Import tools from index.cjs
+    const { tools, getToolReadyStatus } = require('./app/components/tools-categories/index.cjs');
     
     // Utility functions
     const getToolById = (id) => tools.find(tool => tool.id === id && getToolReadyStatus(tool));
@@ -159,7 +159,7 @@ module.exports = {
         const [category, toolId] = pathParts;
         
         try {
-          const { tools, getToolReadyStatus } = require('./app/components/tools-categories/index.js');
+          const { tools, getToolReadyStatus } = require('./app/components/tools-categories/index.cjs');
           const tool = tools.find(t => t.id === toolId && t.category === category && getToolReadyStatus(t));
           
           if (tool) {
