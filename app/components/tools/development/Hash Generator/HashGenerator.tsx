@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import {
   BarChart,
   Bar,  
@@ -194,7 +194,7 @@ export default function HashGenerator() {
   };
 
   // Clear results when input or algorithms change
-  const clearResults = () => {
+  const clearResults = useCallback(() => {
     if (isCalculated) {
       setHashResults([]);
       setIsCalculated(false);
@@ -206,7 +206,7 @@ export default function HashGenerator() {
         mostCommonLength: 0
       });
     }
-  };
+  }, [isCalculated]);
 
   // Toggle algorithm selection
   const toggleAlgorithm = (algorithm: string) => {

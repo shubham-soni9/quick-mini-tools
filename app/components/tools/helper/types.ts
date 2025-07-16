@@ -101,4 +101,10 @@ export type SectionContent = {
   subtitle?: string;
   blocks: ContentBlock[];
   className?: string;
-}; 
+};
+
+interface PerformanceTooltipProps {
+  active?: boolean;
+  payload?: Array<{value: number, name: string}>;
+  label?: string;
+}

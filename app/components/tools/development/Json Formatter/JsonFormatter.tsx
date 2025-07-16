@@ -321,6 +321,14 @@ export default function JsonFormatter() {
     return null;
   };
 
+  const handleIndentChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    setIndentSize(Number(e.target.value));
+  };
+
+  const handleFormatChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    setIsMinified(e.target.value === 'minified');
+  };
+
   return (
     <div className="space-y-3">
       {/* Main Formatter Section */}
@@ -360,7 +368,7 @@ export default function JsonFormatter() {
                   </label>
                   <select
                     value={indentSize}
-                    onChange={(e) => setIndentSize(Number(e.target.value))}
+                    onChange={handleIndentChange}
                     className="select select-bordered w-full"
                     disabled={isMinified}
                   >
@@ -376,7 +384,7 @@ export default function JsonFormatter() {
                   </label>
                   <select
                     value={isMinified ? 'minified' : 'formatted'}
-                    onChange={(e) => setIsMinified(e.target.value === 'minified')}
+                    onChange={handleFormatChange}
                     className="select select-bordered w-full"
                   >
                     <option value="formatted">Formatted</option>

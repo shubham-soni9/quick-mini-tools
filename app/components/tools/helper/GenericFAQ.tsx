@@ -5,13 +5,11 @@ interface FAQItem {
 
 interface GenericFAQProps {
   faqs: FAQItem[];
-  title?: string;
   accordionName?: string;
 }
 
 export default function GenericFAQ({ 
   faqs, 
-  title = "Frequently Asked Questions",
   accordionName = "faq-accordion"
 }: GenericFAQProps) {
   return (

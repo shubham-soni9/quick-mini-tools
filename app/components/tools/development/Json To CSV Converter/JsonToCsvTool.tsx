@@ -33,7 +33,7 @@ export default function JsonToCsvTool() {
       } else {
         setError('Please provide a valid array of objects');
       }
-    } catch (err) {
+    } catch {
       setError('Invalid JSON format');
     }
   };
