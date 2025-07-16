@@ -5,10 +5,9 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
-    "generate:tools": "ts-node --compiler-options '{\"module\":\"commonjs\"}' scripts/generate-tools-json.ts",
-    "postbuild": "npm run generate:tools && next-sitemap",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "sitemap": "next-sitemap"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",

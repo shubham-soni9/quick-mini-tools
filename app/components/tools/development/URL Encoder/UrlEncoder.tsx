@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import {
   BarChart,
   Bar,
@@ -51,7 +51,7 @@ export default function UrlEncoder() {
   const [encodingStats, setEncodingStats] = useState<EncodingStats[]>([]);
 
   // URL Encode function
-  const encodeUrl = (text: string, type: 'url' | 'uri' | 'component'): string => {
+  const encodeUrl = useCallback((text: string, type: 'url' | 'uri' | 'component'): string => {
     if (!text) return '';
     
     switch (type) {
@@ -66,10 +66,10 @@ export default function UrlEncoder() {
       default:
         return encodeURI(text);
     }
-  };
+  }, []);
 
   // URL Decode function
-  const decodeUrl = (text: string): string => {
+  const decodeUrl = useCallback((text: string): string => {
     if (!text) return '';
     
     try {
@@ -81,10 +81,10 @@ export default function UrlEncoder() {
         return 'Error: Invalid encoded URL';
       }
     }
-  };
+  }, []);
 
   // Analyze URL encoding
-  const analyzeUrl = (original: string, encoded: string): UrlAnalysis => {
+  const analyzeUrl = useCallback((original: string, encoded: string): UrlAnalysis => {
     const originalLength = original.length;
     const encodedLength = encoded.length;
     const compressionRatio = originalLength > 0 ? ((encodedLength - originalLength) / originalLength) * 100 : 0;
@@ -108,10 +108,10 @@ export default function UrlEncoder() {
       encodedCharacters,
       encodingEfficiency: efficiency
     };
-  };
+  }, []);
 
   // Generate encoding statistics
-  const generateEncodingStats = (original: string, encoded: string): EncodingStats[] => {
+  const generateEncodingStats = useCallback((original: string, encoded: string): EncodingStats[] => {
     const charMap = new Map<string, number>();
     const encodedMap = new Map<string, string>();
     
@@ -131,10 +131,10 @@ export default function UrlEncoder() {
       frequency: freq,
       encodedValue: encodedMap.get(char) || ''
     })).sort((a, b) => b.frequency - a.frequency);
-  };
+  }, []);
 
   // Process URL encoding/decoding
-  const processUrl = () => {
+  const processUrl = useCallback(() => {
     if (!inputText.trim()) {
       setIsProcessed(false);
       return;
@@ -164,7 +164,7 @@ export default function UrlEncoder() {
     }
     
     setIsProcessed(true);
-  };
+  }, [inputText, operation, encodingType, encodeUrl, decodeUrl, analyzeUrl, generateEncodingStats]);
 
   // Auto-process when inputs change
   useEffect(() => {
@@ -173,7 +173,7 @@ export default function UrlEncoder() {
     } else {
       setIsProcessed(false);
     }
-  }, [inputText, operation, encodingType, processUrl]);
+  }, [processUrl, inputText]);
 
   // Copy to clipboard
   const copyToClipboard = (content: string, type: 'encoded' | 'decoded') => {

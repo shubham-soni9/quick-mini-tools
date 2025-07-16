@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 interface DiffResult {
   lineDifferences: Array<{
@@ -20,7 +20,7 @@ export default function TextDiffChecker() {
   const [isCalculated, setIsCalculated] = useState(false);
 
   // Character-by-character comparison function
-  const compareCharacters = (str1: string, str2: string) => {
+  const compareCharacters = useCallback((str1: string, str2: string) => {
     const chars1: Array<{ char: string; type: 'unchanged' | 'removed' }> = [];
     const chars2: Array<{ char: string; type: 'unchanged' | 'added' }> = [];
     
@@ -40,10 +40,10 @@ export default function TextDiffChecker() {
     }
     
     return { originalChars: chars1, newChars: chars2 };
-  };
+  }, []);
 
   // Calculate text differences
-  const calculateDiff = () => {
+  const calculateDiff = useCallback(() => {
     if (!originalText.trim() || !newText.trim()) {
       setIsCalculated(false);
       return;
@@ -114,7 +114,7 @@ export default function TextDiffChecker() {
 
     setDiffResult(result);
     setIsCalculated(true);
-  };
+  }, [originalText, newText, compareCharacters]);
 
   // Auto-calculate when inputs change
   useEffect(() => {
@@ -123,15 +123,15 @@ export default function TextDiffChecker() {
     } else {
       setIsCalculated(false);
     }
-  }, [originalText, newText]);
+  }, [originalText, newText, calculateDiff]);
 
   // Clear all
-  const clearAll = () => {
+  const clearAll = useCallback(() => {
     setOriginalText('');
     setNewText('');
     setDiffResult(null);
     setIsCalculated(false);
-  };
+  }, []);
 
   // Render character with highlighting
   const renderCharacters = (chars: Array<{ char: string; type: 'unchanged' | 'removed' | 'added' }>, isOriginal: boolean) => {
@@ -163,6 +163,7 @@ export default function TextDiffChecker() {
               <div className="form-control">
                 <label className="label">
                   <span className="label-text font-medium text-base-content">Original Text</span>
+                  <button onClick={clearAll} className="btn btn-ghost btn-xs">Clear</button>
                   <span className="label-text-alt text-base-content/60">Required</span>
                 </label>
                 <textarea

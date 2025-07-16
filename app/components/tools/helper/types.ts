@@ -92,7 +92,7 @@ export type FAQItemProps = {
 // Generic content types for other use cases
 export type ContentBlock = {
   type: "text" | "list" | "code" | "table" | "image";
-  content: any;
+  content: unknown;
   className?: string;
 };
 
@@ -102,9 +102,3 @@ export type SectionContent = {
   blocks: ContentBlock[];
   className?: string;
 };
-
-interface PerformanceTooltipProps {
-  active?: boolean;
-  payload?: Array<{value: number, name: string}>;
-  label?: string;
-}

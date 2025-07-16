@@ -14,15 +14,15 @@ export interface ElementProperties {
   
   // Physical Properties (Essential)
   density: number; // g/cm³
-  meltingPoint: number; // K
+  meltingPoint: number | null; // K
   boilingPoint: number | null; // K
   phaseAtSTP: string; // "Solid", "Liquid", "Gas"
   
   // Atomic Properties (Key)
-  atomicRadius: number; // pm
-  covalentRadius: number; // pm
+  atomicRadius: number | null; // pm
+  covalentRadius: number | null; // pm
   ionizationEnergy: number[]; // kJ/mol, array for multiple ionization energies
-  electronAffinity: number; // kJ/mol
+  electronAffinity: number | null; // kJ/mol
   electronegativityPauling: number | null;
   oxidationStates: number[];
   
@@ -33,10 +33,10 @@ export interface ElementProperties {
   // Additional Physical Properties
   color?: string;
   crystalStructure?: string;
-  thermalConductivity?: number;
-  electricalConductivity?: number;
+  thermalConductivity?: number | null;
+  electricalConductivity?: number | null;
   magneticType?: string;
-  molarVolume?: number;
+  molarVolume?: number | null;
   refractiveIndex?: number | null;
   speedOfSound?: number | null;
   youngsModulus?: number | null;
@@ -46,8 +46,8 @@ export interface ElementProperties {
   mohsHardness?: number | null;
   vickersHardness?: number | null;
   brinellHardness?: number | null;
-  densityAtSTP?: number;
-  triplePoint?: number;
+  densityAtSTP?: number | null;
+  triplePoint?: number | null;
   criticalPoint?: number | null;
   heatOfFusion?: number | null;
   heatOfVaporization?: number | null;
@@ -68,8 +68,8 @@ export interface ElementProperties {
   poissonRatioAtSTP?: number | null;
   thermalDiffusivity?: number | null;
   thermalExpansionCoefficient?: number | null;
-  electricalConductivityAtSTP?: number;
-  thermalConductivityAtSTP?: number;
+  electricalConductivityAtSTP?: number | null;
+  thermalConductivityAtSTP?: number | null;
   magneticSusceptibility?: number | null;
   volumeMagneticSusceptibility?: number | null;
   massMagneticSusceptibility?: number | null;
@@ -81,26 +81,26 @@ export interface ElementProperties {
   stateAtRoomTemperature?: string;
   halfLife?: string | null;
   decayMode?: string | null;
-  neutronCrossSection?: number;
-  neutronMassAbsorption?: number;
+  neutronCrossSection?: number | null;
+  neutronMassAbsorption?: number | null;
   quantumNumbers?: string;
   casNumber?: string;
-  pubchemCID?: number;
-  chemSpiderID?: number;
-  atomicRadiusCalculated?: number;
-  covalentRadiusCalculated?: number;
-  vanDerWaalsRadius?: number;
-  crystalStructureType?: string;
-  spaceGroup?: string;
-  latticeConstants?: { a: number; b: number; c: number; alpha: number; beta: number; gamma: number };
-  atomicVolume?: number;
-  atomicWeight?: number;
+  pubchemCID?: number | null;
+  chemSpiderID?: number | null;
+  atomicRadiusCalculated?: number | null;
+  covalentRadiusCalculated?: number | null;
+  vanDerWaalsRadius?: number | null;
+  crystalStructureType?: string | null;
+  spaceGroup?: string | null;
+  latticeConstants?: { a: number; b: number; c: number; alpha: number; beta: number; gamma: number } | null;
+  atomicVolume?: number | null;
+  atomicWeight?: number | null;
   atomicWeightUncertainty?: number | null;
-  abundanceInUniverse?: number;
-  abundanceInSun?: number;
-  abundanceInMeteorites?: number;
-  abundanceInOcean?: number;
-  abundanceInHumanBody?: number;
+  abundanceInUniverse?: number | null;
+  abundanceInSun?: number | null;
+  abundanceInMeteorites?: number | null;
+  abundanceInOcean?: number | null;
+  abundanceInHumanBody?: number | null;
   discoveryCountry?: string;
   discoverer?: string;
   namedAfter?: string;
@@ -122,7 +122,7 @@ export interface ElementProperties {
   researchApplications?: string[];
   safetyPrecautions?: string[];
   regulatoryStatus?: string;
-  costPerGram?: number;
+  costPerGram?: number | null;
   availability?: string;
   productionMethod?: string;
   purificationMethod?: string;

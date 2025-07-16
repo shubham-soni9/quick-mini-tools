@@ -1,8 +1,14 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
-import { getToolById } from "@/tools-categories";
+// Sample namespaces for v3/v5 UUIDs
+const sampleNamespaces = {
+  'dns': '6ba7b810-9dad-11d1-80b4-00c04fd430c8',
+  'url': '6ba7b811-9dad-11d1-80b4-00c04fd430c8',
+  'oid': '6ba7b812-9dad-11d1-80b4-00c04fd430c8',
+  'x500': '6ba7b814-9dad-11d1-80b4-00c04fd430c8'
+} as const;
 
 interface UuidConfig {
   version: 'v4' | 'v1' | 'v3' | 'v5';
@@ -25,25 +31,17 @@ export default function UuidGeneratorTool() {
   const [namespace, setNamespace] = useState('');
   const [name, setName] = useState('');
 
-  // Sample namespaces for v3/v5 UUIDs
-  const sampleNamespaces = {
-    'dns': '6ba7b810-9dad-11d1-80b4-00c04fd430c8',
-    'url': '6ba7b811-9dad-11d1-80b4-00c04fd430c8',
-    'oid': '6ba7b812-9dad-11d1-80b4-00c04fd430c8',
-    'x500': '6ba7b814-9dad-11d1-80b4-00c04fd430c8'
-  } as const;
-
   // Generate a random UUID v4
-  const generateUuidV4 = (): string => {
+  const generateUuidV4 = useCallback((): string => {
     return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
       const r = Math.random() * 16 | 0;
       const v = c === 'x' ? r : (r & 0x3 | 0x8);
       return v.toString(16);
     });
-  };
+  }, []);
 
   // Generate a UUID v1 (time-based)
-  const generateUuidV1 = (): string => {
+  const generateUuidV1 = useCallback((): string => {
     const now = Date.now();
     const timeLow = (now & 0xffffffff) >>> 0;
     const timeMid = ((now / 0x100000000) & 0xffff) >>> 0;
@@ -59,10 +57,10 @@ export default function UuidGeneratorTool() {
       (clockSeq | 0x8000).toString(16).padStart(4, '0'),
       node.toString(16).padStart(12, '0')
     ].join('-');
-  };
+  }, []);
 
   // Simple hash function for v3/v5
-  const simpleHash = (str: string): string => {
+  const simpleHash = useCallback((str: string): string => {
     let hash = 0;
     for (let i = 0; i < str.length; i++) {
       const char = str.charCodeAt(i);
@@ -70,10 +68,10 @@ export default function UuidGeneratorTool() {
       hash = hash & hash; // Convert to 32-bit integer
     }
     return Math.abs(hash).toString(16);
-  };
+  }, []);
 
   // Generate a UUID v3/v5 (name-based)
-  const generateUuidV3V5 = (version: 'v3' | 'v5'): string => {
+  const generateUuidV3V5 = useCallback((version: 'v3' | 'v5'): string => {
     if (!namespace || !name) return generateUuidV4();
     
     const namespaceUuid = sampleNamespaces[namespace as keyof typeof sampleNamespaces] || namespace;
@@ -90,10 +88,10 @@ export default function UuidGeneratorTool() {
     ].join('-');
     
     return uuid;
-  };
+  }, [namespace, name, simpleHash, generateUuidV4]);
 
   // Format UUID based on selected format
-  const formatUuid = (uuid: string, format: string, uppercase: boolean): string => {
+  const formatUuid = useCallback((uuid: string, format: string, uppercase: boolean): string => {
     let formatted = uuid;
     
     switch (format) {
@@ -121,47 +119,44 @@ export default function UuidGeneratorTool() {
     }
     
     return uppercase ? formatted.toUpperCase() : formatted;
-  };
+  }, []);
 
   // Generate UUIDs based on configuration
-  const generateUuids = () => {
+  const generateUuids = useCallback(() => {
     const uuids: string[] = [];
     
     for (let i = 0; i < uuidConfig.count; i++) {
-      let uuid: string;
-      
+      let newUuid = '';
       switch (uuidConfig.version) {
         case 'v1':
-          uuid = generateUuidV1();
+          newUuid = generateUuidV1();
           break;
         case 'v3':
-          uuid = generateUuidV3V5('v3');
-          break;
         case 'v5':
-          uuid = generateUuidV3V5('v5');
+          newUuid = generateUuidV3V5(uuidConfig.version);
           break;
+        case 'v4':
         default:
-          uuid = generateUuidV4();
+          newUuid = generateUuidV4();
+          break;
       }
-      
-      uuids.push(formatUuid(uuid, uuidConfig.format, uuidConfig.uppercase));
+      uuids.push(formatUuid(newUuid, uuidConfig.format, uuidConfig.uppercase));
     }
     
     setGeneratedUuids(uuids);
-  };
+  }, [uuidConfig, generateUuidV4, generateUuidV1, generateUuidV3V5, formatUuid]);
 
   // Auto-generate when config changes
   useEffect(() => {
     if (uuidConfig.count > 0) {
       generateUuids();
     }
-  }, [uuidConfig, namespace, name, generateUuids]);
+  }, [generateUuids, uuidConfig.count]);
 
   // Clear all generated UUIDs
   const clearAll = () => {
     setGeneratedUuids([]);
     setNamespace('');
-    setName('');
   };
 
   // Copy to clipboard
@@ -190,11 +185,9 @@ export default function UuidGeneratorTool() {
   };
 
   // Load sample namespace
-  const loadSampleNamespace = (ns: keyof typeof sampleNamespaces) => {
+  const loadSampleNamespace = useCallback((ns: keyof typeof sampleNamespaces) => {
     setNamespace(sampleNamespaces[ns]);
-  };
-
-  const tool = getToolById('uuid-generator-online-tool');
+  }, []);
 
   return (
     <div className="space-y-3 mx-auto">
@@ -257,21 +250,12 @@ export default function UuidGeneratorTool() {
                     <span className="label-text font-medium text-base-content">Namespace</span>
                   </label>
                   <div className="flex gap-2">
-                    <select
-                      onChange={(e) => {
-                        if (e.target.value) {
-                          setNamespace(sampleNamespaces[e.target.value as keyof typeof sampleNamespaces]);
-                        }
-                      }}
-                      className="select select-bordered select-sm flex-1"
-                      defaultValue=""
-                    >
-                      <option value="">Select Sample</option>
-                      <option value="dns">DNS</option>
-                      <option value="url">URL</option>
-                      <option value="oid">OID</option>
-                      <option value="x500">X.500 DN</option>
-                    </select>
+                    <div className="flex gap-1">
+                      <button onClick={() => loadSampleNamespace('dns')} className="btn btn-xs btn-ghost">DNS</button>
+                      <button onClick={() => loadSampleNamespace('url')} className="btn btn-xs btn-ghost">URL</button>
+                      <button onClick={() => loadSampleNamespace('oid')} className="btn btn-xs btn-ghost">OID</button>
+                      <button onClick={() => loadSampleNamespace('x500')} className="btn btn-xs btn-ghost">X500</button>
+                    </div>
                   </div>
                   <input
                     type="text"

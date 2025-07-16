@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+"use client";
+
+import { useState, useEffect, useCallback } from 'react';
 import { Base64 } from 'js-base64';
-import { getToolById } from '@/app/components/constants';
 
 
 export default function JwtDebuggerTool() {
@@ -18,22 +19,7 @@ export default function JwtDebuggerTool() {
   const [expiryInfo, setExpiryInfo] = useState('');
   const [copied, setCopied] = useState<null | 'header' | 'payload' | 'signature'>(null);
 
-  // Try to decode JWT automatically when input changes
-  useEffect(() => {
-    if (jwtInput.trim()) {
-      decodeJwt();
-    } else {
-      // Clear all states when input is empty
-      setError('');
-      setIsValid(null);
-      setExpiryInfo('');
-      setHeader('');
-      setPayload('');
-      setSignature('');
-    }
-  }, [jwtInput]);
-
-  const decodeJwt = () => {
+  const decodeJwt = useCallback(() => {
     try {
       setError('');
       setIsValid(null);
@@ -82,7 +68,22 @@ export default function JwtDebuggerTool() {
       setSignature('');
       setIsValid(false);
     }
-  };
+  }, [jwtInput]);
+
+  // Try to decode JWT automatically when input changes
+  useEffect(() => {
+    if (jwtInput.trim()) {
+      decodeJwt();
+    } else {
+      // Clear all states when input is empty
+      setError('');
+      setIsValid(null);
+      setExpiryInfo('');
+      setHeader('');
+      setPayload('');
+      setSignature('');
+    }
+  }, [jwtInput, decodeJwt]);
 
   const clearAll = () => {
     setJwtInput('');

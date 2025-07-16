@@ -13,7 +13,7 @@ import { biologyTools } from './biology-tools';
 import { ecologyTools } from './ecology-tools';
 import { constructionTools } from './construction-tools';
 
-// Re-export all tool arrays
+// Re-export all tool arrays and utility functions
 export { 
   converterTools,
   developmentTools,
@@ -25,7 +25,8 @@ export {
   physicsTools,
   biologyTools,
   ecologyTools,
-  constructionTools
+  constructionTools,
+  getToolReadyStatus
 };
 
 // Combine all tools into a single array
