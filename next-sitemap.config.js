@@ -85,7 +85,6 @@ module.exports = {
           lastmod: lastmod,
           changefreq: 'monthly',
           priority: 0.8,
-          // Add image sitemap data for tools that might have images
           alternateRefs: [
             {
               href: `https://quickminitools.com/${tool.category}/${toolId}`,
@@ -170,16 +169,6 @@ module.exports = {
               lastmod: lastmod,
               changefreq: 'monthly',
               priority: 0.8,
-              // Add image sitemap data if tool has images
-              ...(tool.icon && {
-                images: [
-                  {
-                    loc: tool.icon,
-                    title: tool.name,
-                    caption: tool.description,
-                  },
-                ],
-              }),
             };
           }
         } catch (error) {
