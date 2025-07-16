@@ -15,7 +15,7 @@ export interface ElementProperties {
   // Physical Properties (Essential)
   density: number; // g/cm³
   meltingPoint: number; // K
-  boilingPoint: number; // K
+  boilingPoint: number | null; // K
   phaseAtSTP: string; // "Solid", "Liquid", "Gas"
   
   // Atomic Properties (Key)
@@ -38,7 +38,7 @@ export interface ElementProperties {
   magneticType?: string;
   molarVolume?: number;
   refractiveIndex?: number | null;
-  speedOfSound?: number;
+  speedOfSound?: number | null;
   youngsModulus?: number | null;
   shearModulus?: number | null;
   bulkModulus?: number | null;
@@ -48,11 +48,11 @@ export interface ElementProperties {
   brinellHardness?: number | null;
   densityAtSTP?: number;
   triplePoint?: number;
-  criticalPoint?: number;
-  heatOfFusion?: number;
-  heatOfVaporization?: number;
-  specificHeatCapacity?: number;
-  molarHeatCapacity?: number;
+  criticalPoint?: number | null;
+  heatOfFusion?: number | null;
+  heatOfVaporization?: number | null;
+  specificHeatCapacity?: number | null;
+  molarHeatCapacity?: number | null;
   thermalExpansion?: number | null;
   electricalResistivity?: number | null;
   superconductingPoint?: number | null;
@@ -70,10 +70,10 @@ export interface ElementProperties {
   thermalExpansionCoefficient?: number | null;
   electricalConductivityAtSTP?: number;
   thermalConductivityAtSTP?: number;
-  magneticSusceptibility?: number;
-  volumeMagneticSusceptibility?: number;
-  massMagneticSusceptibility?: number;
-  molarMagneticSusceptibility?: number;
+  magneticSusceptibility?: number | null;
+  volumeMagneticSusceptibility?: number | null;
+  massMagneticSusceptibility?: number | null;
+  molarMagneticSusceptibility?: number | null;
   electricalType?: string;
   resistivity?: number | null;
   superconductingPointTemperature?: number | null;
@@ -95,7 +95,7 @@ export interface ElementProperties {
   latticeConstants?: { a: number; b: number; c: number; alpha: number; beta: number; gamma: number };
   atomicVolume?: number;
   atomicWeight?: number;
-  atomicWeightUncertainty?: number;
+  atomicWeightUncertainty?: number | null;
   abundanceInUniverse?: number;
   abundanceInSun?: number;
   abundanceInMeteorites?: number;

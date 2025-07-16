@@ -57,9 +57,10 @@ export default function Base64Tool() {
           } catch (uriError) {
             // If URI decoding fails, just use the raw decoded string
             setOutput(decoded);
+            setError(`Warning: ${uriError instanceof Error ? uriError.message : 'Failed to decode as UTF-8, showing raw output'}`);
           }
         } catch (base64Error) {
-          throw new Error('Invalid Base64 string. Please check your input.');
+          throw new Error(`Invalid Base64 string: ${base64Error instanceof Error ? base64Error.message : 'Please check your input'}`);
         }
       }
     } catch (err) {
@@ -214,9 +215,8 @@ export default function Base64Tool() {
                   ? 'Enter text to encode to Base64...' 
                   : 'Enter Base64 text to decode...'}
                 className="textarea mt-1 textarea-bordered w-full h-30 font-mono text-sm bg-base-200/50 focus:bg-base-100 transition-colors duration-200 resize-none focus:outline-none focus:ring-2 focus:ring-primary/20"
-                style={{ 
-                  fontFamily: 'ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace'
-                }}
+                spellCheck={false}
+                rows={8}
               />
               <div className="mt-2 text-sm text-base-content/50 leading-relaxed">
                 <span className="block sm:inline">
@@ -280,7 +280,7 @@ export default function Base64Tool() {
                       title="Download output"
                     >
                       <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l-3 3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                       </svg>
                     </button>
                   </div>
@@ -340,6 +340,6 @@ export default function Base64Tool() {
           </div>
         </div>
       </div>
-</div>
+    </div>
   );
 }
