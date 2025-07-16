@@ -1,5 +1,3 @@
-import { Tool } from '@/app/components/constants';
-
 export const physicsTools = [
   // Kinematics calculators — How things move ⏱️
   {

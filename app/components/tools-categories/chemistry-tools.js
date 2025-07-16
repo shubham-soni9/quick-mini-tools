@@ -1,4 +1,3 @@
-import { Tool } from '@/app/components/constants';
 
 export const chemistryTools = [
   // Chemistry Tools - General Chemistry

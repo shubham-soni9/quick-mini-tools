@@ -1,5 +1,3 @@
-import { Tool } from '@/app/components/constants';
-
 export const ecologyTools = [
   // Ecology Tools - Population Ecology 📈
   {

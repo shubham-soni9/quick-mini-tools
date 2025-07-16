@@ -7,6 +7,7 @@ export const developmentTools = [
     icon: "🔐",
     category: "development",
     subcategory: "encoding",
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -18,6 +19,7 @@ export const developmentTools = [
     icon: "🎨",
     category: "development",
     subcategory: "design",
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -29,6 +31,7 @@ export const developmentTools = [
     icon: "🔒",
     category: "development",
     subcategory: "security",
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -40,6 +43,7 @@ export const developmentTools = [
     icon: "📄",
     category: "development",
     subcategory: "data",
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -51,6 +55,7 @@ export const developmentTools = [
     icon: "📊",
     category: "development",
     subcategory: "data",
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -62,6 +67,7 @@ export const developmentTools = [
     icon: "🔍",
     category: "development",
     subcategory: "security",
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -73,6 +79,7 @@ export const developmentTools = [
     icon: "📝",
     category: "development",
     subcategory: "text",
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -84,6 +91,7 @@ export const developmentTools = [
     icon: "🔗",
     category: "development",
     subcategory: "encoding",
+    ready: true,
     updatedAt: new Date("2025-04-07")
   },
 
@@ -95,6 +103,7 @@ export const developmentTools = [
     icon: "🆔",
     category: "development",
     subcategory: "utilities",
+    ready: true,
     updatedAt: new Date("2025-04-07")
   }
 ]; 

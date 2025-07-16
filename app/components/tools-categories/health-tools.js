@@ -1,5 +1,3 @@
-import { Tool } from '@/app/components/constants';
-
 export const healthTools = [
   // Health Tools - Body & Fitness Calculators
   {

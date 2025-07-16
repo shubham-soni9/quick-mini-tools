@@ -1,5 +1,3 @@
-import { Tool } from '@/app/components/constants';
-
 export const networkTools = [
   // Network Tools - IP, DNS & Domain
   {

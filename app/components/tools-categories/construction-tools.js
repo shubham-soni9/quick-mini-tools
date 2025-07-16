@@ -1,4 +1,3 @@
-import { Tool } from '@/app/components/constants';
 
 export const constructionTools = [
   // Construction Tools - Area & Volume Calculators 📐

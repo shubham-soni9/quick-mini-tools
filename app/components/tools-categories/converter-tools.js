@@ -1,4 +1,3 @@
-import { Tool } from '../constants';
 
 export const converterTools = [
   // Converter Tools - Numerical & System Converters

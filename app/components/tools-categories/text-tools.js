@@ -1,5 +1,3 @@
-import { Tool } from '@/app/components/constants';
-
 export const textTools = [
   // Text Processing Tools
   {
