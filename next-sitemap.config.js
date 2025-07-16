@@ -85,12 +85,6 @@ module.exports = {
           lastmod: lastmod,
           changefreq: 'monthly',
           priority: 0.8,
-          alternateRefs: [
-            {
-              href: `https://quickminitools.com/${tool.category}/${toolId}`,
-              hreflang: 'en',
-            },
-          ],
         });
       }
     }
@@ -116,12 +110,6 @@ module.exports = {
         lastmod: new Date().toISOString(),
         changefreq: 'monthly',
         priority: 0.9,
-        alternateRefs: [
-          {
-            href: `https://quickminitools.com/${category}`,
-            hreflang: 'en',
-          },
-        ],
       });
     }
     
@@ -137,12 +125,6 @@ module.exports = {
         lastmod: new Date().toISOString(),
         changefreq: page.changefreq,
         priority: page.priority,
-        alternateRefs: [
-          {
-            href: `https://quickminitools.com${page.path}`,
-            hreflang: 'en',
-          },
-        ],
       });
     }
     
