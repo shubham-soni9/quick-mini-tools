@@ -64,12 +64,12 @@ module.exports = {
   additionalPaths: async (config) => {
     const result = [];
     
-    // Read tools from JSON file
-    const allTools = require('./public/tools.json');
+    // Import tools from JavaScript data file
+    const { tools } = require('./scripts/tools-data.js');
     
     // Utility functions
-    const getToolById = (id) => allTools.find(tool => tool.id === id && tool.ready === true);
-    const getAllToolIds = () => allTools.filter(tool => tool.ready === true).map(tool => tool.id);
+    const getToolById = (id) => tools.find(tool => tool.id === id && tool.ready === true);
+    const getAllToolIds = () => tools.filter(tool => tool.ready === true).map(tool => tool.id);
     
     // Get all ready tool IDs
     const toolIds = getAllToolIds();
@@ -78,9 +78,11 @@ module.exports = {
     for (const toolId of toolIds) {
       const tool = getToolById(toolId);
       if (tool && tool.ready === true) {
+        // Use the updatedAt Date object directly from TypeScript definitions
+        const lastmod = tool.updatedAt ? tool.updatedAt.toISOString() : new Date().toISOString();
         result.push({
           loc: `/${tool.category}/${toolId}`,
-          lastmod: tool.updatedAt || new Date().toISOString(),
+          lastmod: lastmod,
           changefreq: 'monthly',
           priority: 0.8,
           // Add image sitemap data for tools that might have images
@@ -113,7 +115,7 @@ module.exports = {
       result.push({
         loc: `/${category}`,
         lastmod: new Date().toISOString(),
-        changefreq: 'weekly',
+        changefreq: 'monthly',
         priority: 0.9,
         alternateRefs: [
           {
@@ -157,13 +159,15 @@ module.exports = {
         const [category, toolId] = pathParts;
         
         try {
-          const allTools = require('./public/tools.json');
-          const tool = allTools.find(t => t.id === toolId && t.category === category && t.ready === true);
+          const { tools } = require('./scripts/tools-data.js');
+          const tool = tools.find(t => t.id === toolId && t.category === category && t.ready === true);
           
           if (tool) {
+            // Use the updatedAt Date object directly from TypeScript definitions
+            const lastmod = tool.updatedAt ? tool.updatedAt.toISOString() : new Date().toISOString();
             return {
               loc: path,
-              lastmod: tool.updatedAt || new Date().toISOString(),
+              lastmod: lastmod,
               changefreq: 'monthly',
               priority: 0.8,
               // Add image sitemap data if tool has images
@@ -187,7 +191,7 @@ module.exports = {
     return {
       loc: path,
       lastmod: new Date().toISOString(),
-      changefreq: 'weekly',
+      changefreq: 'monthly',
       priority: 1.0,
     };
   },

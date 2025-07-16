@@ -1,6 +1,6 @@
 import { Tool } from '@/app/components/constants';
 
-export const physicsTools: Tool[] = [
+export const physicsTools = [
   // Kinematics calculators — How things move ⏱️
   {
     id: 'arrow-speed-calculator',

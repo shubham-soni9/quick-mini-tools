@@ -1,4 +1,4 @@
-import { Tool, getToolReadyStatus } from '@/app/components/constants';
+import { getToolReadyStatus } from '@/app/components/constants';
 
 // Import all tool arrays from their respective category directories
 import { converterTools } from './converter-tools';
@@ -30,7 +30,7 @@ export {
 };
 
 // Combine all tools into a single array
-export const tools: Tool[] = [
+export const tools = [
   ...converterTools,
   ...developmentTools,
   ...healthTools,
@@ -45,19 +45,19 @@ export const tools: Tool[] = [
 ];
 
 // Utility functions
-export const getToolById = (id: string): Tool | undefined => {
+export const getToolById = (id) => {
   return tools.find(tool => tool.id === id && getToolReadyStatus(tool));
 };
 
-export const getAllToolIds = (): string[] => {
+export const getAllToolIds = () => {
   return tools.filter(tool => getToolReadyStatus(tool)).map(tool => tool.id);
 };
 
-export const getToolsByCategory = (category: string): Tool[] => {
+export const getToolsByCategory = (category) => {
   return tools.filter(tool => tool.category === category && getToolReadyStatus(tool));
 };
 
-export const getToolsBySubcategory = (subcategories: string[] | string): Tool[] => {
+export const getToolsBySubcategory = (subcategories) => {
   const subcategoriesArray = Array.isArray(subcategories) ? subcategories : [subcategories];
   return tools.filter(tool => {
     if (!tool.subcategory || !getToolReadyStatus(tool)) return false;
@@ -65,7 +65,7 @@ export const getToolsBySubcategory = (subcategories: string[] | string): Tool[] 
   });
 };
 
-export const getToolsByCategoryAndSubcategory = (category: string, subcategory: string): Tool[] => {
+export const getToolsByCategoryAndSubcategory = (category, subcategory) => {
   return tools.filter(tool => {
     if (tool.category !== category || !getToolReadyStatus(tool)) return false;
     if (!tool.subcategory) return false;
@@ -73,9 +73,9 @@ export const getToolsByCategoryAndSubcategory = (category: string, subcategory: 
   });
 };
 
-export const getSubcategoriesForCategory = (category: string): string[] => {
+export const getSubcategoriesForCategory = (category) => {
   const categoryTools = getToolsByCategory(category);
-  const subcategories = new Set<string>();
+  const subcategories = new Set();
   
   categoryTools.forEach(tool => {
     if (tool.subcategory) {
@@ -86,16 +86,16 @@ export const getSubcategoriesForCategory = (category: string): string[] => {
   return Array.from(subcategories);
 };
 
-export const getToolCount = (): number => {
+export const getToolCount = () => {
   return tools.filter(tool => getToolReadyStatus(tool)).length;
 };
 
-export const getToolCountByCategory = (category: string): number => {
+export const getToolCountByCategory = (category) => {
   return getToolsByCategory(category).length;
 };
 
-export const getToolCountsByCategory = (): Record<string, number> => {
-  const counts: Record<string, number> = {};
+export const getToolCountsByCategory = () => {
+  const counts = {};
   
   // Get unique categories from ready tools only
   const readyTools = tools.filter(tool => getToolReadyStatus(tool));

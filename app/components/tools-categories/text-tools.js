@@ -1,6 +1,6 @@
 import { Tool } from '@/app/components/constants';
 
-export const textTools: Tool[] = [
+export const textTools = [
   // Text Processing Tools
   {
     id: "text-diff-checker-online-tool",

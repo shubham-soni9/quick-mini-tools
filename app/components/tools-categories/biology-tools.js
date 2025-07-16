@@ -1,6 +1,6 @@
 import { Tool } from '@/app/components/constants';
 
-export const biologyTools: Tool[] = [
+export const biologyTools = [
   // Biology Tools - Bio Laboratory Calculators 🔬
   {
     id: "annealing-temperature-calculator",

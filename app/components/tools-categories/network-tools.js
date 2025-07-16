@@ -1,6 +1,6 @@
 import { Tool } from '@/app/components/constants';
 
-export const networkTools: Tool[] = [
+export const networkTools = [
   // Network Tools - IP, DNS & Domain
   {
     id: "what-is-my-ip-address-checker",

@@ -1,6 +1,6 @@
 import { Tool } from '@/app/components/constants';
 
-export const financeTools: Tool[] = [
+export const financeTools = [
   // Finance Tools - Loans & Debt
   {
     id: "personal-loan-calculator",

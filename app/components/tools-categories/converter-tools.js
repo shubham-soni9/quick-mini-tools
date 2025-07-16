@@ -1,6 +1,6 @@
 import { Tool } from '../constants';
 
-export const converterTools: Tool[] = [
+export const converterTools = [
   // Converter Tools - Numerical & System Converters
   {
     id: "binary-decimal-converter",

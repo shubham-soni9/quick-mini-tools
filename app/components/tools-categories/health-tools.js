@@ -1,6 +1,6 @@
 import { Tool } from '@/app/components/constants';
 
-export const healthTools: Tool[] = [
+export const healthTools = [
   // Health Tools - Body & Fitness Calculators
   {
     id: "bmi-calculator",

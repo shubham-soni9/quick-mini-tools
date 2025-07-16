@@ -1,6 +1,6 @@
 import { Tool } from '@/app/components/constants';
 
-export const chemistryTools: Tool[] = [
+export const chemistryTools = [
   // Chemistry Tools - General Chemistry
   {
     id: "atom-calculator",

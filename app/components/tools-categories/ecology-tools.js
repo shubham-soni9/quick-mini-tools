@@ -1,6 +1,6 @@
 import { Tool } from '@/app/components/constants';
 
-export const ecologyTools: Tool[] = [
+export const ecologyTools = [
   // Ecology Tools - Population Ecology 📈
   {
     id: 'population-growth-calculator',
