@@ -1,12 +1,10 @@
 "use client";
 
-import HeroSection from "./components/HeroSection";
-import ToolGrid from "./components/ToolGrid";
+import ToolGrid from "@/components/ToolGrid";
 
 export default function Home() {
   return (
     <main>
-      <HeroSection />
       <ToolGrid />
     </main>
   );

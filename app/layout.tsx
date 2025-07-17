@@ -1,11 +1,11 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import Header from "./components/Header";
-import Footer from "./components/Footer";
-import GoogleAnalytics from "./components/GoogleAnalytics";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 
 export const metadata: Metadata = {
-  title: "Tiny Tools - Free Online Tools, Converters, Calculators & More",
+  title: "Quick Mini Tools - Free Online Tools, Converters, Calculators & More",
   description: "A growing collection of free, fast, and easy-to-use online tools, converters, calculators, and generators. Organized by category for productivity, AI, finance, and more.",
   keywords: [
     "tools",
@@ -22,17 +22,17 @@ export const metadata: Metadata = {
     "random data generator",
   ],
   openGraph: {
-    title: "Tiny Tools - Free Online Tools, Converters, Calculators & More",
+    title: "Quick Mini Tools - Free Online Tools, Converters, Calculators & More",
     description:
       "A growing collection of free, fast, and easy-to-use online tools, converters, calculators, and generators. Organized by category for productivity, AI, finance, and more.",
     url: "https://quickminitools.com",
-    siteName: "Tiny Tools",
+    siteName: "Quick Mini Tools",
     images: [
       {
         url: "/home.svg",
         width: 64,
         height: 64,
-        alt: "Tiny Tools Logo",
+        alt: "Quick Mini Tools Logo",
       },
     ],
     locale: "en_US",
