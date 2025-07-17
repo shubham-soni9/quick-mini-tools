@@ -8,6 +8,11 @@ import ColorConverterAbout from '@/components/tools/development/Color Converter/
 import JsonFormatterAbout from '@/components/tools/development/Json Formatter/JsonFormatterAbout';
 import UrlEncoderAbout from '@/components/tools/development/URL Encoder/UrlEncoderAbout';
 
+// Finance Tools About Components
+import AutoLoanCalculatorAbout from '@/components/tools/finance/Auto Loan Calculator/AutoLoanCalculatorAbout';
+import CreditCardPayoffCalculatorAbout from '@/components/tools/finance/Credit Card Payoff Calculator/CreditCardPayoffCalculatorAbout';
+import BusinessLoanCalculatorAbout from '@/components/tools/finance/Business Loan Calculator/BusinessLoanCalculatorAbout';
+
 const aboutRegistry: Record<string, React.ComponentType> = {
   "base64-encoder-decoder": Base64EncoderAbout,
   "uuid-generator": UUIDGeneratorAbout,
@@ -17,6 +22,11 @@ const aboutRegistry: Record<string, React.ComponentType> = {
   "color-converter": ColorConverterAbout,
   "json-formatter": JsonFormatterAbout,
   "url-encoder-decoder": UrlEncoderAbout,
+  
+  // Finance Tools
+  "auto-loan-calculator": AutoLoanCalculatorAbout,
+  "credit-card-payoff-calculator": CreditCardPayoffCalculatorAbout,
+  "business-loan-calculator": BusinessLoanCalculatorAbout,
 };
 
 export const getToolAboutComponent = (toolId: string): React.ComponentType | null => {

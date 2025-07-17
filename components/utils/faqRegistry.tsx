@@ -7,6 +7,11 @@ import { colorConverterFAQs } from '@/components/tools/development/Color Convert
 import { jsonFormatterFAQs } from '@/components/tools/development/Json Formatter/JsonFormatterFaqs';
 import { urlEncoderFAQs } from '@/components/tools/development/URL Encoder/urlEncoderFaqs';
 
+// Finance Tools FAQ Data
+import { autoLoanCalculatorFAQs } from '@/components/tools/finance/Auto Loan Calculator/autoLoanCalculatorFAQs';
+import { creditCardPayoffCalculatorFAQs } from '@/components/tools/finance/Credit Card Payoff Calculator/CreditCardPayoffCalculatorFaqs';
+import { businessLoanCalculatorFAQs } from '@/components/tools/finance/Business Loan Calculator/BusinessLoanCalculatorFaqs';
+
 const faqRegistry: Record<string, Array<{ question: string; answer: string }>> = {
   "base64-encoder-decoder": base64ToolFAQs,
   "uuid-generator": uuidGeneratorFAQs,
@@ -16,6 +21,11 @@ const faqRegistry: Record<string, Array<{ question: string; answer: string }>> =
   "color-converter": colorConverterFAQs,
   "json-formatter": jsonFormatterFAQs,
   "url-encoder-decoder": urlEncoderFAQs,
+  
+  // Finance Tools
+  "auto-loan-calculator": autoLoanCalculatorFAQs,
+  "credit-card-payoff-calculator": creditCardPayoffCalculatorFAQs,
+  "business-loan-calculator": businessLoanCalculatorFAQs,
 };
 
 export const getToolFaqData = (toolId: string): Array<{ question: string; answer: string }> | null => {
