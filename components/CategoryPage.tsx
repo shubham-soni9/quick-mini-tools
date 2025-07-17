@@ -1,5 +1,8 @@
+'use client';
+
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import { useState, useMemo } from 'react';
 import { categories, getSubcategoriesForCategory, getToolsByCategoryAndSubcategory } from '@/components/constants';
 import { toTitleCase } from '@/lib/utils';
 
@@ -14,6 +17,7 @@ export default function CategoryPage({
   title, 
   description
 }: CategoryPageProps) {
+  const [searchQuery, setSearchQuery] = useState('');
   const categoryData = categories.find(cat => cat.slug === categorySlug);
   const subcategories = getSubcategoriesForCategory(categorySlug);
 
@@ -26,6 +30,45 @@ export default function CategoryPage({
     const subcategoryTools = getToolsByCategoryAndSubcategory(categorySlug, subcategory);
     return subcategoryTools.length > 0;
   });
+
+  // Filter tools based on search query
+  const filteredSubcategories = useMemo(() => {
+    if (!searchQuery.trim()) {
+      return subcategoriesWithReadyTools;
+    }
+
+    const query = searchQuery.toLowerCase();
+    return subcategoriesWithReadyTools.filter(subcategory => {
+      const subcategoryTools = getToolsByCategoryAndSubcategory(categorySlug, subcategory);
+      const subcategoryData = categoryData.subcategories?.find(s => s.slug === subcategory);
+      
+      // Check if subcategory name matches
+      const subcategoryName = subcategoryData?.name || toTitleCase(subcategory);
+      if (subcategoryName.toLowerCase().includes(query)) {
+        return true;
+      }
+      
+      // Check if any tool in this subcategory matches
+      return subcategoryTools.some(tool => 
+        tool.name.toLowerCase().includes(query) ||
+        tool.description?.toLowerCase().includes(query)
+      );
+    });
+  }, [searchQuery, subcategoriesWithReadyTools, categorySlug, categoryData]);
+
+  // Filter tools within each subcategory based on search query
+  const getFilteredTools = (subcategory: string) => {
+    const tools = getToolsByCategoryAndSubcategory(categorySlug, subcategory);
+    if (!searchQuery.trim()) {
+      return tools;
+    }
+    
+    const query = searchQuery.toLowerCase();
+    return tools.filter(tool => 
+      tool.name.toLowerCase().includes(query) ||
+      tool.description?.toLowerCase().includes(query)
+    );
+  };
 
   // If no subcategories have ready tools, show coming soon page
   if (subcategoriesWithReadyTools.length === 0) {
@@ -133,68 +176,136 @@ export default function CategoryPage({
         </p>
       </div>
 
+      {/* Search Section */}
+      <div className="mb-8">
+        <div className="max-w-md mx-auto">
+          <div className="form-control">
+            <div className="input-group">
+              <input
+                type="text"
+                placeholder="Search tools..."
+                className="input input-bordered w-full"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+              <button className="btn btn-square btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          
+          {/* Search Results Summary */}
+          {searchQuery.trim() && (
+            <div className="mt-4 text-center">
+              <p className="text-sm text-base-content/70">
+                {filteredSubcategories.length === 0 ? (
+                  <span className="text-error">No tools found for "{searchQuery}"</span>
+                ) : (
+                  <span>Found {filteredSubcategories.length} subcategory{filteredSubcategories.length !== 1 ? 's' : ''} with matching tools</span>
+                )}
+              </p>
+              {searchQuery.trim() && (
+                <button
+                  onClick={() => setSearchQuery('')}
+                  className="btn btn-ghost btn-sm mt-2"
+                >
+                  Clear search
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
       {/* Subcategories Section */}
       <div className="mb-12">
-        <h2 className="text-2xl font-bold text-base-content mb-8 text-center">Subcategories</h2>
+        <h2 className="text-2xl font-bold text-base-content mb-8 text-center">
+          {searchQuery.trim() ? 'Search Results' : 'Subcategories'}
+        </h2>
         
-        {subcategoriesWithReadyTools.map((subcategory) => {
-          const subcategoryTools = getToolsByCategoryAndSubcategory(categorySlug, subcategory);
-          const subcategoryData = categoryData.subcategories?.find(s => s.slug === subcategory);
-          
-          return (
-            <div key={subcategory} className="mb-8">
-              {/* Subcategory Header */}
-              <div className="flex items-center space-x-3 mb-4">
-                {subcategoryData?.icon && <span className="text-2xl">{subcategoryData.icon}</span>}
-                <h3 className="text-xl font-semibold text-base-content">
-                  {subcategoryData?.name || toTitleCase(subcategory)}
-                </h3>
-                <span className="text-sm text-base-content/50 font-medium">
-                  ({subcategoryTools.length} tools)
-                </span>
-              </div>
-              
-              {/* Tools List */}
-              <div className="ml-8 space-y-2 md:hidden">
-                {subcategoryTools.map((tool, index) => (
-                  <div key={tool.id} className="flex items-center space-x-3">
-                    <span className="text-base-content/60 font-medium min-w-[2rem]">
-                      {index + 1}.
-                    </span>
+        {filteredSubcategories.length === 0 && searchQuery.trim() ? (
+          <div className="text-center py-12">
+            <div className="text-6xl mb-4">🔍</div>
+            <h3 className="text-xl font-semibold text-base-content mb-2">
+              No tools found
+            </h3>
+            <p className="text-base-content/70 mb-4">
+              Try searching with different keywords or browse all available tools.
+            </p>
+            <button
+              onClick={() => setSearchQuery('')}
+              className="btn btn-primary"
+            >
+              Show all tools
+            </button>
+          </div>
+        ) : (
+          filteredSubcategories.map((subcategory) => {
+            const subcategoryTools = getFilteredTools(subcategory);
+            const subcategoryData = categoryData.subcategories?.find(s => s.slug === subcategory);
+            
+            // Don't show subcategory if no tools match the search
+            if (subcategoryTools.length === 0) {
+              return null;
+            }
+            
+            return (
+              <div key={subcategory} className="mb-8">
+                {/* Subcategory Header */}
+                <div className="flex items-center space-x-3 mb-4">
+                  {subcategoryData?.icon && <span className="text-2xl">{subcategoryData.icon}</span>}
+                  <h3 className="text-xl font-semibold text-base-content">
+                    {subcategoryData?.name || toTitleCase(subcategory)}
+                  </h3>
+                  <span className="text-sm text-base-content/50 font-medium">
+                    ({subcategoryTools.length} tools)
+                  </span>
+                </div>
+                
+                {/* Tools List */}
+                <div className="ml-8 space-y-2 md:hidden">
+                  {subcategoryTools.map((tool, index) => (
+                    <div key={tool.id} className="flex items-center space-x-3">
+                      <span className="text-base-content/60 font-medium min-w-[2rem]">
+                        {index + 1}.
+                      </span>
+                      <Link 
+                        href={`/${categorySlug}/${tool.id}`}
+                        className="flex items-center space-x-3 hover:text-primary transition-colors duration-200"
+                      >
+                        <span className="text-lg">{tool.icon}</span>
+                        <span className="font-medium text-base-content hover:text-primary">
+                          {tool.name}
+                        </span>
+                      </Link>
+                    </div>
+                  ))}
+                </div>
+                
+                {/* Tools Grid for Desktop/Laptop */}
+                <div className="hidden md:grid md:grid-cols-2 2xl:grid-cols-3 lg:gap-4 md:ml-8">
+                  {subcategoryTools.map((tool, index) => (
                     <Link 
+                      key={tool.id}
                       href={`/${categorySlug}/${tool.id}`}
-                      className="flex items-center space-x-3 hover:text-primary transition-colors duration-200"
+                      className="flex items-center space-x-3 p-3 rounded-lg hover:bg-base-200 transition-all duration-200 hover:scale-105"
                     >
+                      <span className="text-base-content/60 font-medium min-w-[2rem]">
+                        {index + 1}.
+                      </span>
                       <span className="text-lg">{tool.icon}</span>
                       <span className="font-medium text-base-content hover:text-primary">
                         {tool.name}
                       </span>
                     </Link>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-              
-              {/* Tools Grid for Desktop/Laptop */}
-              <div className="hidden md:grid md:grid-cols-2 2xl:grid-cols-3 lg:gap-4 md:ml-8">
-                {subcategoryTools.map((tool, index) => (
-                  <Link 
-                    key={tool.id}
-                    href={`/${categorySlug}/${tool.id}`}
-                    className="flex items-center space-x-3 p-3 rounded-lg hover:bg-base-200 transition-all duration-200 hover:scale-105"
-                  >
-                    <span className="text-base-content/60 font-medium min-w-[2rem]">
-                      {index + 1}.
-                    </span>
-                    <span className="text-lg">{tool.icon}</span>
-                    <span className="font-medium text-base-content hover:text-primary">
-                      {tool.name}
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          );
-        })}
+            );
+          })
+        )}
       </div>
 
       {/* Back to Home */}
