@@ -166,12 +166,12 @@ export default function CategoryPage({
       {/* Category Header */}
       <div className="text-center space-y-6 mb-12">
         <div className="flex items-center justify-center space-x-4 mb-4">
-          <div className="text-5xl">{categoryData.icon}</div>
-          <h1 className="text-4xl font-bold text-base-content">
+          <div className="text-2xl md:text-5xl">{categoryData.icon}</div>
+          <h1 className="text-2xl lg:text-4xl font-bold text-base-content">
             {title}
           </h1>
         </div>
-        <p className="text-xl text-base-content/70 max-w-3xl mx-auto">
+        <p className="text-md md:text-xl text-base-content/70 max-w-3xl mx-auto">
           {description}
         </p>
       </div>
@@ -187,24 +187,20 @@ export default function CategoryPage({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
-            {searchQuery.trim() && (
-              <button 
-                onClick={() => setSearchQuery('')}
-                className="absolute right-12 top-1/2 transform -translate-y-1/2 p-1 text-gray-400 hover:text-gray-600 transition-colors"
-                type="button"
-              >
+            <button 
+              onClick={() => searchQuery.trim() ? setSearchQuery('') : null}
+              className="absolute right-2 top-1/2 transform -translate-y-1/2 p-2 bg-blue-500 hover:bg-blue-600 text-white rounded-md transition-all duration-200"
+              type="button"
+            >
+              {searchQuery.trim() ? (
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
-              </button>
-            )}
-            <button 
-              className="absolute right-2 top-1/2 transform -translate-y-1/2 p-2 bg-blue-500 hover:bg-blue-600 text-white rounded-md transition-colors"
-              type="button"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
+              ) : (
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              )}
             </button>
           </div>
           
