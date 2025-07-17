@@ -46,19 +46,6 @@ export const developmentTools = [
     ready: true,
     updatedAt: new Date("2025-07-17")
   },
-
-  // Development Tools - JSON to CSV Converter
-  {
-    id: "json-to-csv-converter",
-    name: "JSON to CSV Converter",
-    description: "Convert JSON data to CSV format with customizable options.",
-    icon: "📊",
-    category: "development",
-    subcategory: "data",
-    ready: true,
-    updatedAt: new Date("2025-07-17")
-  },
-
   // Development Tools - JWT Debugger
   {
     id: "jwt-debugger",

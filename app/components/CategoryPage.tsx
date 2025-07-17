@@ -155,7 +155,7 @@ export default function CategoryPage({
               </div>
               
               {/* Tools List */}
-              <div className="ml-8 space-y-2 lg:hidden">
+              <div className="ml-8 space-y-2 md:hidden">
                 {subcategoryTools.map((tool, index) => (
                   <div key={tool.id} className="flex items-center space-x-3">
                     <span className="text-base-content/60 font-medium min-w-[2rem]">
@@ -175,7 +175,7 @@ export default function CategoryPage({
               </div>
               
               {/* Tools Grid for Desktop/Laptop */}
-              <div className="hidden lg:grid lg:grid-cols-2 2xl:grid-cols-3 lg:gap-4 lg:ml-8">
+              <div className="hidden md:grid md:grid-cols-2 2xl:grid-cols-3 lg:gap-4 md:ml-8">
                 {subcategoryTools.map((tool, index) => (
                   <Link 
                     key={tool.id}
