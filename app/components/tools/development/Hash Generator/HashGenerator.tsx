@@ -1,12 +1,9 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { getToolById } from '@/app/components/tools-categories';
 import {
   BarChart,
   Bar,
-  LineChart,
-  Line,
   PieChart,
   Pie,
   Cell,
@@ -16,8 +13,7 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-  AreaChart,
-  Area
+  TooltipProps,
 } from 'recharts';
 
 interface HashResult {
@@ -263,7 +259,7 @@ export default function HashGenerator() {
   const COLORS = ['#0088FE', '#FF8042', '#FFBB28', '#00C49F', '#FF6B6B'];
 
   // Custom tooltip for performance chart
-  const PerformanceTooltip = ({ active, payload, label }: any) => {
+  const PerformanceTooltip = ({ active, payload, label }: TooltipProps<number, string>) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -272,7 +268,7 @@ export default function HashGenerator() {
             Time: <span className="font-medium">{payload[0].value}μs</span>
           </p>
           <p className="text-sm">
-            Length: <span className="font-medium">{payload[1]?.value || 0} chars</span>
+            Length: <span className="font-medium">{`${payload[1]?.value || 0} chars`}</span>
           </p>
         </div>
       );
