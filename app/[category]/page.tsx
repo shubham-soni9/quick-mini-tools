@@ -1,8 +1,8 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import CategoryPage from '@/app/components/CategoryPage';
-import { generateCategoryMetadata } from '@/app/components/utils/metadataUtils';
-import { categories } from '@/app/components/constants';
+import CategoryPage from '@/components/CategoryPage';
+import { generateCategoryMetadata } from '@/components/utils/metadataUtils';
+import { categories } from '@/components/constants';
 
 interface PageProps {
   params: Promise<{

@@ -1,8 +1,8 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import Header from "./components/Header";
-import Footer from "./components/Footer";
-import GoogleAnalytics from "./components/GoogleAnalytics";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 
 export const metadata: Metadata = {
   title: "Quick Mini Tools - Free Online Tools, Converters, Calculators & More",

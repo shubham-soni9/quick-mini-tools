@@ -1,12 +1,12 @@
 import React from 'react';
-import Base64EncoderAbout from '../tools/development/Base64 Encoder/Base64EncoderAbout';
-import UUIDGeneratorAbout from '../tools/development/UUID Generator/UUIDGeneratorAbout';
-import JwtDebuggerAbout from '../tools/development/JWT Debugger/JwtDebuggerAbout';
-import HashGeneratorAbout from '../tools/development/Hash Generator/HashGeneratorAbout';
-import TextDiffCheckerAbout from '../tools/development/Text Diff Checker/TextDiffCheckerAbout';
-import ColorConverterAbout from '../tools/development/Color Converter/ColorConverterAbout';
-import JsonFormatterAbout from '../tools/development/Json Formatter/JsonFormatterAbout';
-import UrlEncoderAbout from '../tools/development/URL Encoder/UrlEncoderAbout';
+import Base64EncoderAbout from '@/components/tools/development/Base64 Encoder/Base64EncoderAbout';
+import UUIDGeneratorAbout from '@/components/tools/development/UUID Generator/UUIDGeneratorAbout';
+import JwtDebuggerAbout from '@/components/tools/development/JWT Debugger/JwtDebuggerAbout';
+import HashGeneratorAbout from '@/components/tools/development/Hash Generator/HashGeneratorAbout';
+import TextDiffCheckerAbout from '@/components/tools/development/Text Diff Checker/TextDiffCheckerAbout';
+import ColorConverterAbout from '@/components/tools/development/Color Converter/ColorConverterAbout';
+import JsonFormatterAbout from '@/components/tools/development/Json Formatter/JsonFormatterAbout';
+import UrlEncoderAbout from '@/components/tools/development/URL Encoder/UrlEncoderAbout';
 
 const aboutRegistry: Record<string, React.ComponentType> = {
   "base64-encoder-decoder": Base64EncoderAbout,

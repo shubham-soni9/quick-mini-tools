@@ -2,9 +2,9 @@
 
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { getToolById } from '@/app/components/constants';
+import { getToolById } from '@/components/constants';
 import AdSlot from './AdSlot';
-import GenericFAQ from '@/app/components/tools/helper/GenericFAQ';
+import GenericFAQ from '@/components/tools/helper/GenericFAQ';
 import { getToolComponent } from './utils/toolListRegistry';
 import { getToolAboutComponent } from './utils/aboutRegistry';
 import { getToolFaqData } from './utils/faqRegistry';

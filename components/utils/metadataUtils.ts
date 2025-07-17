@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { getToolById, categories, Category } from '@/app/components/constants';
+import { getToolById, categories, Category } from '@/components/constants';
 
 export interface ToolMetadataParams {
   categorySlug: string;

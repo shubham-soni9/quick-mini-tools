@@ -1,4 +1,4 @@
-import { getToolReadyStatus } from '@/app/components/constants';
+import { getToolReadyStatus } from '@/components/constants';
 
 // Import all tool arrays from their respective category directories
 import { converterTools } from './converter-tools';

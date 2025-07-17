@@ -1,10 +1,10 @@
-import { base64ToolFAQs } from '@/tools/development/Base64 Encoder/base64ToolFAQs';
-import { uuidGeneratorFAQs } from '@/tools/development/UUID Generator/uuidGeneratorFAQs';
-import { jwtDebuggerFAQs } from '@/tools/development/JWT Debugger/jwtDebuggerFAQs';
-import { hashGeneratorFAQs } from '@/tools/development/Hash Generator/HashGeneratorFaq';
-import { textDiffCheckerFAQs } from '@/tools/development/Text Diff Checker/textDiffCheckerFaqs';
-import { colorConverterFAQs } from '@/tools/development/Color Converter/ColorConverterFAQs';
-import { jsonFormatterFAQs } from '@/tools/development/Json Formatter/JsonFormatterFaqs';
+import { base64ToolFAQs } from '@/components/tools/development/Base64 Encoder/base64ToolFAQs';
+import { uuidGeneratorFAQs } from '@/components/tools/development/UUID Generator/uuidGeneratorFAQs';
+import { jwtDebuggerFAQs } from '@/components/tools/development/JWT Debugger/jwtDebuggerFAQs';
+import { hashGeneratorFAQs } from '@/components/tools/development/Hash Generator/HashGeneratorFaq';
+import { textDiffCheckerFAQs } from '@/components/tools/development/Text Diff Checker/textDiffCheckerFaqs';
+import { colorConverterFAQs } from '@/components/tools/development/Color Converter/ColorConverterFAQs';
+import { jsonFormatterFAQs } from '@/components/tools/development/Json Formatter/JsonFormatterFaqs';
 import { urlEncoderFAQs } from '@/components/tools/development/URL Encoder/urlEncoderFaqs';
 
 const faqRegistry: Record<string, Array<{ question: string; answer: string }>> = {
