@@ -2,22 +2,7 @@
 
 import { useState, useEffect } from 'react';
 
-import { getToolById } from "@/tools-categories";
-import {
-  BarChart,
-  Bar,
-  LineChart,
-  Line,
-  PieChart,
-  Pie,
-  Cell,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer
-} from 'recharts';
+import { getToolById } from "@/components/constants";
 
 interface CreditFactors {
   paymentHistory: number;

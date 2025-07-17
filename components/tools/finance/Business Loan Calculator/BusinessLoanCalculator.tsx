@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
-import { getToolById } from '@/app/components/tools-categories';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -17,11 +16,12 @@ import {
   Legend,
   ResponsiveContainer,
   AreaChart,
-  Area
+  Area,
+  TooltipProps
 } from 'recharts';
-import AmountInWords from '@/app/components/AmountInWords';
-import CurrencySelector from '@/app/components/CurrencySelector';
-import { getCurrencySymbol } from '@/app/components/utils/currencyUtils';
+import AmountInWords from '@/components/AmountInWords';
+import CurrencySelector from '@/components/CurrencySelector';
+import { getCurrencySymbol } from '@/components/utils/currencyUtils';
 
 interface LoanDetails {
   principal: number;
@@ -43,6 +43,39 @@ interface AmortizationRow {
   principal: number;
   interest: number;
   remainingBalance: number;
+}
+
+interface BreakdownData {
+  name: string;
+  value: number;
+}
+
+interface PaymentCompositionData {
+  month: number;
+  principal: number;
+  interest: number;
+}
+
+interface BalanceData {
+  month: number;
+  balance: number;
+}
+
+interface YearlyBreakdownData {
+  year: string;
+  principal: number;
+  interest: number;
+  total: number;
+}
+
+interface CustomTooltipProps extends TooltipProps<number, string> {
+  active?: boolean;
+  payload?: Array<{
+    dataKey: string;
+    value: number;
+    payload: any;
+  }>;
+  label?: string;
 }
 
 export default function BusinessLoanCalculator() {
@@ -152,22 +185,22 @@ export default function BusinessLoanCalculator() {
   };
 
   // Prepare data for charts
-  const breakdownData = [
+  const breakdownData: BreakdownData[] = [
     { name: 'Principal', value: loanDetails.principal },
     { name: 'Interest', value: loanDetails.totalInterest },
     { name: 'Processing Fee', value: loanDetails.processingFeeAmount }
   ];
   const COLORS = ['#0088FE', '#FF8042', '#FFBB28'];
-  const paymentCompositionData = amortizationSchedule.map(row => ({
+  const paymentCompositionData: PaymentCompositionData[] = amortizationSchedule.map(row => ({
     month: row.month,
     principal: row.principal,
     interest: row.interest
   }));
-  const balanceData = amortizationSchedule.map(row => ({
+  const balanceData: BalanceData[] = amortizationSchedule.map(row => ({
     month: row.month,
     balance: row.remainingBalance
   }));
-  const yearlyBreakdown = [];
+  const yearlyBreakdown: YearlyBreakdownData[] = [];
   if (amortizationSchedule.length > 0) {
     const totalYears = Math.ceil(amortizationSchedule.length / 12);
     for (let year = 1; year <= totalYears; year++) {
@@ -187,12 +220,13 @@ export default function BusinessLoanCalculator() {
       });
     }
   }
+  
   // Custom tooltips
-  const PaymentTooltip = ({ active, payload, label }: any) => {
+  const PaymentTooltip = ({ active, payload, label }: CustomTooltipProps) => {
     if (active && payload && payload.length) {
-      const principal = payload.find((item: any) => item.dataKey === 'principal')?.value;
-      const interest = payload.find((item: any) => item.dataKey === 'interest')?.value;
-      const total = principal + interest;
+      const principal = payload.find((item) => item.dataKey === 'principal')?.value;
+      const interest = payload.find((item) => item.dataKey === 'interest')?.value;
+      const total = (principal || 0) + (interest || 0);
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
           <p className="font-semibold">Month {label}</p>
@@ -212,7 +246,8 @@ export default function BusinessLoanCalculator() {
     }
     return null;
   };
-  const BalanceTooltip = ({ active, payload, label }: any) => {
+  
+  const BalanceTooltip = ({ active, payload, label }: CustomTooltipProps) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -225,11 +260,12 @@ export default function BusinessLoanCalculator() {
     }
     return null;
   };
-  const YearlyTooltip = ({ active, payload, label }: any) => {
+  
+  const YearlyTooltip = ({ active, payload, label }: CustomTooltipProps) => {
     if (active && payload && payload.length) {
-      const principal = payload.find((item: any) => item.dataKey === 'principal')?.value;
-      const interest = payload.find((item: any) => item.dataKey === 'interest')?.value;
-      const total = principal + interest;
+      const principal = payload.find((item) => item.dataKey === 'principal')?.value;
+      const interest = payload.find((item) => item.dataKey === 'interest')?.value;
+      const total = (principal || 0) + (interest || 0);
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
           <p className="font-semibold">{label}</p>
@@ -249,12 +285,14 @@ export default function BusinessLoanCalculator() {
     }
     return null;
   };
+  
   // Copy to clipboard
   const copyToClipboard = (content: string, type: 'summary' | 'schedule') => {
     navigator.clipboard.writeText(content);
     setCopied(type);
     setTimeout(() => setCopied(null), 1000);
   };
+  
   // Download as CSV
   const downloadCSV = () => {
     const headers = 'Month,EMI,Principal,Interest,Remaining Balance\n';
@@ -269,6 +307,7 @@ export default function BusinessLoanCalculator() {
     a.click();
     URL.revokeObjectURL(url);
   };
+  
   // Download as Excel (XLSX)
   const downloadExcel = () => {
     const excelContent = `

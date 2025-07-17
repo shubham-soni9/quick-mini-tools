@@ -48,6 +48,17 @@ interface AmortizationRow {
   remainingBalance: number;
 }
 
+interface TooltipPayload {
+  dataKey: string;
+  value: number;
+}
+
+interface TooltipProps {
+  active?: boolean;
+  payload?: TooltipPayload[];
+  label?: string;
+}
+
 export default function AutoLoanCalculator() {
   const [loanDetails, setLoanDetails] = useState<LoanDetails>({
     carPrice: 1500000, // 15 lakh - typical car price
@@ -324,10 +335,10 @@ export default function AutoLoanCalculator() {
   }
 
   // Custom tooltip for payment composition chart
-  const PaymentTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number }>; label?: string }) => {
+  const PaymentTooltip = ({ active, payload, label }: TooltipProps) => {
     if (active && payload && payload.length) {
-      const principal = payload.find((item: any) => item.dataKey === 'principal')?.value || 0;
-      const interest = payload.find((item: any) => item.dataKey === 'interest')?.value || 0;
+      const principal = payload.find((item: TooltipPayload) => item.dataKey === 'principal')?.value || 0;
+      const interest = payload.find((item: TooltipPayload) => item.dataKey === 'interest')?.value || 0;
       const total = principal + interest;
       
       return (
@@ -351,7 +362,7 @@ export default function AutoLoanCalculator() {
   };
 
   // Custom tooltip for balance chart
-  const BalanceTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number }>; label?: string }) => {
+  const BalanceTooltip = ({ active, payload, label }: TooltipProps) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -366,10 +377,10 @@ export default function AutoLoanCalculator() {
   };
 
   // Custom tooltip for yearly breakdown
-  const YearlyTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number }>; label?: string }) => {
+  const YearlyTooltip = ({ active, payload, label }: TooltipProps) => {
     if (active && payload && payload.length) {
-      const principal = payload.find((item: any) => item.dataKey === 'principal')?.value || 0;
-      const interest = payload.find((item: any) => item.dataKey === 'interest')?.value || 0;
+      const principal = payload.find((item: TooltipPayload) => item.dataKey === 'principal')?.value || 0;
+      const interest = payload.find((item: TooltipPayload) => item.dataKey === 'interest')?.value || 0;
       const total = principal + interest;
       
       return (

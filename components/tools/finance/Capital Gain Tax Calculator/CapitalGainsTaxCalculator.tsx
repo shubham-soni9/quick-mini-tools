@@ -2,8 +2,6 @@
 
 import { useState, useEffect } from 'react';
 
-import { getToolById } from '@/app/components/tools-categories';
-
 interface CapitalGainsDetails {
   assetType: 'stocks' | 'crypto' | 'property' | 'mutual-funds' | 'bonds' | 'gold';
   buyPrice: number;
