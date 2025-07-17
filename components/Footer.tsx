@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { APP_VERSION, APP_NAME } from '../util/constants';
 
 export default function Footer() {
   return (
@@ -17,7 +18,7 @@ export default function Footer() {
 
           {/* Copyright */}
           <p className="text-sm text-gray-500 dark:text-gray-400">
-            © {new Date().getFullYear()} Quick Mini Tools
+            v{APP_VERSION} {new Date().getFullYear()} {APP_NAME} 
           </p>
           <p className="text-sm text-gray-500 dark:text-gray-400">
             Made with ❤️ for developers
