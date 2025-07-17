@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 
-import { getToolById } from "@/components/constants";
+// Removed unused import: getToolById
 import {
   BarChart,
   Bar,
@@ -129,7 +129,6 @@ export default function BalanceTransferCalculator() {
       newAPR,
       transferFee,
       transferFeeType,
-      promotionalPeriod,
       monthlyPayment,
       payoffStrategy
     } = transfer;
@@ -253,7 +252,7 @@ export default function BalanceTransferCalculator() {
     { name: 'Transfer Fee', value: transfer.totalFees, fill: '#f59e0b' },
   ];
 
-  const tool = getToolById('balance-transfer-calculator');
+  // Removed unused variable: tool
 
   const getRecommendation = () => {
     if (transfer.totalSavings > 0 && transfer.breakEvenMonths <= 6) {

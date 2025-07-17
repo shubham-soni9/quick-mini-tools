@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 
-import { getToolById } from "@/tools-categories";
 import {
   BarChart,
   Bar,
@@ -93,7 +92,7 @@ export default function CDCalculator() {
     Interest: item.interest,
   }));
 
-  const tool = getToolById('cd-calculator-certificate-of-deposit');
+  // Removed unused variable: tool
 
   return (
     <div className="space-y-3 mx-auto">

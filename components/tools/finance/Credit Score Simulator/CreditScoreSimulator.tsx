@@ -2,8 +2,6 @@
 
 import { useState, useEffect } from 'react';
 
-import { getToolById } from "@/components/constants";
-
 interface CreditFactors {
   paymentHistory: number;
   creditUtilization: number;
@@ -47,8 +45,7 @@ export default function CreditScoreSimulator() {
 
   const [scoreBreakdown, setScoreBreakdown] = useState<ScoreBreakdown[]>([]);
   const [copied, setCopied] = useState<null | 'summary' | 'breakdown'>(null);
-  const [activeChart, setActiveChart] = useState<'factors' | 'impact' | 'breakdown'>('factors');
-  const [showAdvanced, setShowAdvanced] = useState(false);
+  // Removed unused state variables: activeChart, setActiveChart, showAdvanced, setShowAdvanced
   const [selectedAction, setSelectedAction] = useState<string>('');
 
   const creditWeights = {
@@ -57,14 +54,6 @@ export default function CreditScoreSimulator() {
     creditAge: 0.15,
     creditMix: 0.10,
     newCredit: 0.10
-  };
-
-  const scoreRanges = {
-    'excellent': { min: 800, max: 850, color: '#10b981' },
-    'good': { min: 670, max: 799, color: '#3b82f6' },
-    'fair': { min: 580, max: 669, color: '#f59e0b' },
-    'poor': { min: 300, max: 579, color: '#ef4444' },
-    'very-poor': { min: 300, max: 579, color: '#dc2626' }
   };
 
   const creditActions: CreditAction[] = [
@@ -118,9 +107,7 @@ export default function CreditScoreSimulator() {
     }
   ];
 
-  const formatNumber = (num: number): string => {
-    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  };
+  // Removed unused function: formatNumber
 
   const calculateCreditScore = (factors: CreditFactors): number => {
     const weightedScore = 
@@ -306,26 +293,7 @@ export default function CreditScoreSimulator() {
     setTimeout(() => setCopied(null), 1000);
   };
 
-  const factorsChartData = [
-    { name: 'Payment History', score: factors.paymentHistory, weight: creditWeights.paymentHistory * 100 },
-    { name: 'Credit Utilization', score: factors.creditUtilization, weight: creditWeights.creditUtilization * 100 },
-    { name: 'Credit Age', score: factors.creditAge, weight: creditWeights.creditAge * 100 },
-    { name: 'Credit Mix', score: factors.creditMix, weight: creditWeights.creditMix * 100 },
-    { name: 'New Credit', score: factors.newCredit, weight: creditWeights.newCredit * 100 },
-  ];
-
-  const impactChartData = [
-    { name: 'Current Score', score: factors.currentScore },
-    { name: 'Simulated Score', score: factors.simulatedScore },
-  ];
-
-  const breakdownChartData = scoreBreakdown.map(item => ({
-    name: item.factor,
-    value: item.impact,
-    fill: scoreRanges[factors.scoreCategory].color
-  }));
-
-  const tool = getToolById('credit-score-simulator-online');
+  // Removed unused chart data variables: factorsChartData, impactChartData, breakdownChartData, tool
 
   const getScoreColor = (score: number) => {
     if (score >= 800) return 'text-success';

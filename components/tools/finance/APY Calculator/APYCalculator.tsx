@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 
-import { getToolById } from "@/components/constants";
+// Removed unused import: getToolById
 import {
   BarChart,
   Bar,
@@ -214,20 +214,7 @@ export default function APYCalculator() {
     { name: 'Interest Earned', value: calculation.totalInterest, fill: '#82ca9d' },
   ];
 
-  const tool = getToolById('apy-calculator-annual-percentage-yield');
-
-  const getFrequencyMultiplier = (frequency: string): number => {
-    switch (frequency) {
-      case 'annually': return 1;
-      case 'semi-annually': return 2;
-      case 'quarterly': return 4;
-      case 'monthly': return 12;
-      case 'weekly': return 52;
-      case 'daily': return 365;
-      case 'continuously': return Infinity;
-      default: return 1;
-    }
-  };
+  // Removed unused variables: tool and getFrequencyMultiplier
 
   const getAdvice = () => {
     if (calculation.difference > 0.5) {

@@ -18,9 +18,9 @@ import {
   AreaChart,
   Area
 } from 'recharts';
-import AmountInWords from '@/app/components/AmountInWords';
-import CurrencySelector from '@/app/components/CurrencySelector';
-import { getCurrencySymbol } from '@/app/components/utils/currencyUtils';
+import AmountInWords from '@/components/AmountInWords';
+import CurrencySelector from '@/components/CurrencySelector';
+import { getCurrencySymbol } from '@/components/utils/currencyUtils';
 
 interface CreditCard {
   id: string;
@@ -66,7 +66,6 @@ export default function CreditCardPayoffCalculator() {
   const [selectedStrategy, setSelectedStrategy] = useState<'avalanche' | 'snowball' | 'custom'>('avalanche');
   const [results, setResults] = useState<PayoffStrategy[]>([]);
   const [selectedResult, setSelectedResult] = useState<PayoffStrategy | null>(null);
-  const [copied, setCopied] = useState<null | 'summary' | 'schedule'>(null);
   const [activeChart, setActiveChart] = useState<'breakdown' | 'progress' | 'interest' | 'comparison'>('breakdown');
   const [isCalculated, setIsCalculated] = useState(false);
   const [displayedMonths, setDisplayedMonths] = useState(12);
@@ -106,7 +105,7 @@ export default function CreditCardPayoffCalculator() {
   };
 
   // Update card
-  const updateCard = (id: string, field: keyof CreditCard, value: any) => {
+  const updateCard = (id: string, field: keyof CreditCard, value: string | number) => {
     setCards(cards.map(card => 
       card.id === id ? { ...card, [field]: value } : card
     ));
@@ -116,7 +115,7 @@ export default function CreditCardPayoffCalculator() {
   const calculateAvalancheMethod = (): PayoffStrategy => {
     const sortedCards = [...cards].sort((a, b) => b.interestRate - a.interestRate);
     const schedule: PaymentSchedule[] = [];
-    let remainingBalances = { ...Object.fromEntries(cards.map(card => [card.id, card.balance])) };
+    const remainingBalances = { ...Object.fromEntries(cards.map(card => [card.id, card.balance])) };
     let month = 1;
     let totalInterest = 0;
 
@@ -195,7 +194,7 @@ export default function CreditCardPayoffCalculator() {
   const calculateSnowballMethod = (): PayoffStrategy => {
     const sortedCards = [...cards].sort((a, b) => a.balance - b.balance);
     const schedule: PaymentSchedule[] = [];
-    let remainingBalances = { ...Object.fromEntries(cards.map(card => [card.id, card.balance])) };
+    const remainingBalances = { ...Object.fromEntries(cards.map(card => [card.id, card.balance])) };
     let month = 1;
     let totalInterest = 0;
 
@@ -273,7 +272,7 @@ export default function CreditCardPayoffCalculator() {
   // Calculate payoff using custom method (proportional to balance)
   const calculateCustomMethod = (): PayoffStrategy => {
     const schedule: PaymentSchedule[] = [];
-    let remainingBalances = { ...Object.fromEntries(cards.map(card => [card.id, card.balance])) };
+    const remainingBalances = { ...Object.fromEntries(cards.map(card => [card.id, card.balance])) };
     let month = 1;
     let totalInterest = 0;
 
@@ -363,13 +362,6 @@ export default function CreditCardPayoffCalculator() {
     setDisplayedMonths(12);
   };
 
-  // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'schedule') => {
-    navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
-  };
-
   // Clear all
   const clearAll = () => {
     setCards([{
@@ -438,12 +430,12 @@ export default function CreditCardPayoffCalculator() {
 
   const InterestTooltip = ({ active, payload, label }: {
     active?: boolean;
-    payload?: Array<{value: number, name: string, color: string}>;
+    payload?: Array<{value: number, name: string, color: string, dataKey?: string}>;
     label?: string;
   }) => {
     if (active && payload && payload.length) {
-      const principal = payload.find((item: any) => item.dataKey === 'principal')?.value;
-      const interest = payload.find((item: any) => item.dataKey === 'interest')?.value;
+      const principal = payload.find((item) => item.name === 'principal')?.value;
+      const interest = payload.find((item) => item.name === 'interest')?.value;
       
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -476,7 +468,7 @@ export default function CreditCardPayoffCalculator() {
             <div>
               <h3 className="text-lg font-semibold mb-3">Credit Cards</h3>
               <div className="space-y-3">
-                {cards.map((card, index) => (
+                {cards.map((card) => (
                   <div key={card.id} className="p-4 border border-base-300 rounded-lg">
                     <div className="flex justify-between items-center mb-3">
                       <h4 className="font-medium">{card.name}</h4>
@@ -630,10 +622,11 @@ export default function CreditCardPayoffCalculator() {
             {/* Action buttons */}
             <div className="flex justify-end gap-2">
               <button
-                onClick={() => copyToClipboard(
-                  `Total Balance: ${getCurrencySymbol(selectedCurrency)}${totalBalance.toLocaleString()}\nMonthly Payment: ${getCurrencySymbol(selectedCurrency)}${monthlyPayment.toLocaleString()}\nStrategy: ${selectedStrategy}`,
-                  'summary'
-                )}
+                onClick={() => {
+                  const summary = `Total Balance: ${getCurrencySymbol(selectedCurrency)}${totalBalance.toLocaleString()}\nMonthly Payment: ${getCurrencySymbol(selectedCurrency)}${monthlyPayment.toLocaleString()}\nStrategy: ${selectedStrategy}`;
+                  navigator.clipboard.writeText(summary);
+                  alert('Summary copied to clipboard!');
+                }}
                 disabled={!isCalculated}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
               >
@@ -684,7 +677,7 @@ export default function CreditCardPayoffCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Strategy Comparison</h3>
                 <div className="space-y-2">
-                  {results.map((result, index) => (
+                  {results.map((result) => (
                     <div
                       key={result.name}
                       className={`p-3 rounded-lg border cursor-pointer transition-all ${

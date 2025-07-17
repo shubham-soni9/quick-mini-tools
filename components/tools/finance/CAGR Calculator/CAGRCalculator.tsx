@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 
-import { getToolById } from "@/tools-categories";
+// Removed unused import: getToolById
 import {
   BarChart,
   Bar,
@@ -159,7 +159,7 @@ export default function CAGRCalculator() {
     { name: 'Total Growth', value: calculation.totalGrowth, fill: '#82ca9d' },
   ];
 
-  const tool = getToolById('cagr-calculator-compound-annual-growth-rate');
+  // Removed unused variable: tool
 
   const getCAGRAdvice = () => {
     if (calculation.cagr > 15) {
