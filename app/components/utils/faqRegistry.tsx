@@ -5,7 +5,7 @@ import { hashGeneratorFAQs } from '@/tools/development/Hash Generator/HashGenera
 import { textDiffCheckerFAQs } from '@/tools/development/Text Diff Checker/textDiffCheckerFaqs';
 import { colorConverterFAQs } from '@/tools/development/Color Converter/ColorConverterFAQs';
 import { jsonFormatterFAQs } from '@/tools/development/Json Formatter/JsonFormatterFaqs';
-import { urlEncoderFAQs } from '@/tools/development/URL Encoder/urlEncoderFaqs';
+import { urlEncoderFAQs } from '@/components/tools/development/URL Encoder/urlEncoderFaqs';
 
 const faqRegistry: Record<string, Array<{ question: string; answer: string }>> = {
   "base64-encoder-decoder": base64ToolFAQs,
