@@ -1,9 +1,12 @@
 "use client";
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
+import { getToolById } from '@/app/components/tools-categories';
 import {
   BarChart,
-  Bar,  
+  Bar,
+  LineChart,
+  Line,
   PieChart,
   Pie,
   Cell,
@@ -13,6 +16,8 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
+  AreaChart,
+  Area
 } from 'recharts';
 
 interface HashResult {
@@ -194,7 +199,7 @@ export default function HashGenerator() {
   };
 
   // Clear results when input or algorithms change
-  const clearResults = useCallback(() => {
+  const clearResults = () => {
     if (isCalculated) {
       setHashResults([]);
       setIsCalculated(false);
@@ -206,7 +211,7 @@ export default function HashGenerator() {
         mostCommonLength: 0
       });
     }
-  }, [isCalculated]);
+  };
 
   // Toggle algorithm selection
   const toggleAlgorithm = (algorithm: string) => {
@@ -220,12 +225,12 @@ export default function HashGenerator() {
   // Clear results when input text changes
   useEffect(() => {
     clearResults();
-  }, [inputText, clearResults]);
+  }, [inputText]);
 
   // Clear results when selected algorithms change
   useEffect(() => {
     clearResults();
-  }, [selectedAlgorithms, clearResults]);
+  }, [selectedAlgorithms]);
 
   // Select all algorithms
   const selectAllAlgorithms = () => {
@@ -258,13 +263,7 @@ export default function HashGenerator() {
   const COLORS = ['#0088FE', '#FF8042', '#FFBB28', '#00C49F', '#FF6B6B'];
 
   // Custom tooltip for performance chart
-  interface PerformanceTooltipProps {
-    active?: boolean;
-    payload?: Array<{value: number, name: string}>;
-    label?: string;
-  }
-
-  const PerformanceTooltip = ({ active, payload, label }: PerformanceTooltipProps) => {
+  const PerformanceTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
