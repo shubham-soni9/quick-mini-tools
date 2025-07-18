@@ -470,57 +470,41 @@ export default function PersonalLoanCalculator() {
               </div>
             </div>
 
-            {/* Advanced Options */}
+            {/* Processing Fee */}
             <div className="form-control">
-              <button
-                onClick={() => setShowAdvanced(!showAdvanced)}
-                className="btn btn-ghost btn-sm justify-start"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-                Advanced Options
-              </button>
+              <label className="label">
+                <span className="label-text font-medium text-base-content">Processing Fee</span>
+                <span className="label-text-alt text-base-content/60">Optional</span>
+              </label>
+              <div className="flex gap-2">
+                <input
+                  type="number"
+                  name="processingFee"
+                  value={loanDetails.processingFee}
+                  onChange={handleInputChange}
+                  className="input input-bordered flex-1"
+                  min="0"
+                  step="0.1"
+                  placeholder="Processing fee"
+                />
+                <select
+                  name="processingFeeType"
+                  value={loanDetails.processingFeeType}
+                  onChange={handleSelectChange}
+                  className="select select-bordered"
+                >
+                  <option value="percentage">%</option>
+                  <option value="fixed">₹</option>
+                </select>
+              </div>
+              <div className="mt-2 text-sm text-base-content/50">
+                <span className="block sm:inline">
+                  One-time processing fee charged by the lender
+                </span>
+              </div>
             </div>
 
-            {showAdvanced && (
-              <div className="space-y-4 p-4 bg-base-200/50 rounded-lg">
-                {/* Processing Fee */}
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-medium text-base-content">Processing Fee</span>
-                  </label>
-                  <div className="flex gap-2">
-                    <input
-                      type="number"
-                      name="processingFee"
-                      value={loanDetails.processingFee}
-                      onChange={handleInputChange}
-                      className="input input-bordered flex-1"
-                      min="0"
-                      step="0.1"
-                      placeholder="Processing fee"
-                    />
-                    <select
-                      name="processingFeeType"
-                      value={loanDetails.processingFeeType}
-                      onChange={handleSelectChange}
-                      className="select select-bordered"
-                    >
-                      <option value="percentage">%</option>
-                      <option value="fixed">₹</option>
-                    </select>
-                  </div>
-                  <div className="mt-2 text-sm text-base-content/50">
-                    <span className="block sm:inline">
-                      One-time processing fee charged by the lender
-                    </span>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Action buttons - positioned after Advanced Options */}
+            {/* Action buttons */}
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
