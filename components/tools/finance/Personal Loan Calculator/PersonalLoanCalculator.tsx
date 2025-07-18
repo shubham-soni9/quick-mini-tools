@@ -537,17 +537,44 @@ export default function PersonalLoanCalculator() {
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                   </svg>
-                  EMI Calculation Formula
+                  Calculation Formulas
                 </h3>
-                <div className="text-sm text-base-content/70 space-y-2">
-                  <div className="font-mono bg-base-100 p-3 rounded border text-center">
-                    <div className="text-base font-semibold mb-1">EMI = P × r × (1 + r)ⁿ / [(1 + r)ⁿ - 1]</div>
+                <div className="text-sm text-base-content/70 space-y-3">
+                  {/* EMI Formula */}
+                  <div>
+                    <div className="font-semibold text-xs text-base-content/80 mb-1">Monthly EMI:</div>
+                    <div className="font-mono bg-base-100 p-3 rounded border text-center">
+                      <div className="text-base font-semibold mb-1">EMI = P × r × (1 + r)ⁿ / [(1 + r)ⁿ - 1]</div>
+                      <div className="text-xs text-base-content/60 mt-1">if r ≠ 0, else EMI = P / n</div>
+                    </div>
                   </div>
+                  
+                  {/* Processing Fee Formula */}
+                  <div>
+                    <div className="font-semibold text-xs text-base-content/80 mb-1">Processing Fee:</div>
+                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
+                      <div className="text-sm font-semibold">
+                        {loanDetails.processingFeeType === 'percentage' ? 'Fee = P × (Fee%) / 100' : 'Fee = Fixed Amount'}
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {/* Effective Rate Formula */}
+                  <div>
+                    <div className="font-semibold text-xs text-base-content/80 mb-1">Effective Rate (including processing fee):</div>
+                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
+                      <div className="text-sm font-semibold">Effective Rate = [(Total Interest + Processing Fee) / P] × (12 / n) × 100</div>
+                    </div>
+                  </div>
+                  
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                     <div><strong>P</strong> = Principal loan amount</div>
-                    <div><strong>r</strong> = Monthly interest rate (Annual rate ÷ 12)</div>
+                    <div><strong>r</strong> = Monthly interest rate (Annual rate ÷ 12 ÷ 100)</div>
                     <div><strong>n</strong> = Total number of months</div>
                     <div><strong>EMI</strong> = Equated Monthly Installment</div>
+                  </div>
+                  <div className="text-xs text-base-content/60 mt-2 p-2 bg-base-100 rounded border">
+                    <strong>Note:</strong> Processing fee is a one-time charge and is not included in the monthly EMI calculation. It affects the effective interest rate.
                   </div>
                 </div>
               </div>

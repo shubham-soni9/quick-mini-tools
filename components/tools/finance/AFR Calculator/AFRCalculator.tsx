@@ -541,16 +541,46 @@ export default function AFRCalculator() {
                   </svg>
                   About AFR (Applicable Federal Rate)
                 </h3>
-                <div className="text-sm text-base-content/70 space-y-2">
+                <div className="text-sm text-base-content/70 space-y-3">
                   <p>
                     The AFR is the minimum interest rate that the IRS allows for private loans. 
                     If you charge less than the AFR, the IRS may impute interest income.
                   </p>
+                  
+                  {/* Payment Formula */}
+                  <div>
+                    <div className="font-semibold text-xs text-base-content/80 mb-1">Payment Calculation:</div>
+                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
+                      <div className="text-sm font-semibold">P = L[c(1 + c)^n]/[(1 + c)^n - 1]</div>
+                      <div className="text-xs text-base-content/60 mt-1">if c ≠ 0, else P = L / n</div>
+                    </div>
+                  </div>
+                  
+                  {/* Imputed Interest Formula */}
+                  <div>
+                    <div className="font-semibold text-xs text-base-content/80 mb-1">Imputed Interest:</div>
+                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
+                      <div className="text-sm font-semibold">Imputed Interest = (AFR Total - Actual Total)</div>
+                    </div>
+                  </div>
+                  
+                  {/* Tax Implications Formula */}
+                  <div>
+                    <div className="font-semibold text-xs text-base-content/80 mb-1">Tax Implications:</div>
+                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
+                      <div className="text-sm font-semibold">Tax = Imputed Interest × 0.37 (37% tax bracket)</div>
+                    </div>
+                  </div>
+                  
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                     <div><strong>Below AFR:</strong> May trigger imputed interest</div>
                     <div><strong>Above AFR:</strong> Generally acceptable</div>
                     <div><strong>Imputed Interest:</strong> Taxable income to lender</div>
                     <div><strong>Tax Implications:</strong> Based on marginal tax rate</div>
+                  </div>
+                  
+                  <div className="text-xs text-base-content/60 mt-2 p-2 bg-base-100 rounded border">
+                    <strong>Variables:</strong> L = Loan amount, c = Periodic rate (rate/100), n = Total periods
                   </div>
                 </div>
               </div>
