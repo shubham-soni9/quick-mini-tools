@@ -297,7 +297,7 @@ export const financeTools = [
 
   // Finance Tools - Taxes & Accounting
   {
-    id: "capital-gains-tax-calculator",
+    id: "capital-gain-tax-calculator",
     name: "Capital Gains Tax Calculator",
     description: "Calculate tax on capital gains from investments, property, and asset sales.",
     icon: "🧾",

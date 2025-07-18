@@ -63,7 +63,7 @@ export default function APYCalculator() {
 
   // Consistent number formatting function
   const formatNumber = (num: number): string => {
-    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return num.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   };
 
   // Set current date after component mounts
@@ -166,12 +166,12 @@ export default function APYCalculator() {
 
     setCalculation(prev => ({
       ...prev,
-      apy: Math.round(apy * 100) / 100,
-      effectiveRate: Math.round(effectiveRate * 100) / 100,
-      totalInterest: Math.round(totalInterest * 100) / 100,
-      finalAmount: Math.round(finalAmount * 100) / 100,
-      difference: Math.round(difference * 100) / 100,
-      comparisonRate: Math.round(comparisonRate * 100) / 100,
+      apy: Number(apy.toFixed(2)),
+      effectiveRate: Number(effectiveRate.toFixed(2)),
+      totalInterest: Number(totalInterest.toFixed(2)),
+      finalAmount: Number(finalAmount.toFixed(2)),
+      difference: Number(difference.toFixed(2)),
+      comparisonRate: Number(comparisonRate.toFixed(2)),
     }));
     setYearlyBreakdown(breakdown);
   };
@@ -255,7 +255,7 @@ export default function APYCalculator() {
               </h2>
               <button
                 onClick={() => copyToClipboard(
-                  `APY Analysis Summary\nPrincipal: ₹${formatNumber(calculation.principal)}\nNominal Rate: ${calculation.nominalRate}%\nCompounding: ${calculation.compoundingFrequency}\nAPY: ${calculation.apy}%\nFinal Amount: ₹${formatNumber(calculation.finalAmount)}\nTotal Interest: ₹${formatNumber(calculation.totalInterest)}`,
+                  `APY Analysis Summary\nPrincipal: ₹${formatNumber(calculation.principal)}\nNominal Rate: ${calculation.nominalRate}%\nCompounding: ${calculation.compoundingFrequency}\nAPY: ${calculation.apy.toFixed(2)}%\nFinal Amount: ₹${formatNumber(calculation.finalAmount)}\nTotal Interest: ₹${formatNumber(calculation.totalInterest)}`,
                   'summary'
                 )}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -390,7 +390,7 @@ export default function APYCalculator() {
                   {advice.reason}
                 </p>
                 <div className="text-lg font-semibold">
-                  APY: {calculation.apy}%
+                  APY: {calculation.apy.toFixed(2)}%
                 </div>
               </div>
             </div>
@@ -430,11 +430,11 @@ export default function APYCalculator() {
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
                       <span>Annual Percentage Yield:</span>
-                      <span className="font-mono font-bold text-success">{calculation.apy}%</span>
+                      <span className="font-mono font-bold text-success">{calculation.apy.toFixed(2)}%</span>
                     </div>
                     <div className="flex justify-between">
                       <span>Effective Rate:</span>
-                      <span className="font-mono">{calculation.effectiveRate}%</span>
+                      <span className="font-mono">{calculation.effectiveRate.toFixed(2)}%</span>
                     </div>
                     <div className="flex justify-between">
                       <span>Total Interest:</span>
@@ -447,7 +447,7 @@ export default function APYCalculator() {
                     <div className="flex justify-between">
                       <span>Rate Difference:</span>
                       <span className={`font-mono ${calculation.difference > 0 ? 'text-success' : 'text-base-content'}`}>
-                        +{calculation.difference}%
+                        +{calculation.difference.toFixed(2)}%
                       </span>
                     </div>
                   </div>
@@ -548,7 +548,7 @@ export default function APYCalculator() {
               <button
                 onClick={() => copyToClipboard(
                   yearlyBreakdown.map(item => 
-                    `Year ${item.year}: Principal ₹${formatNumber(item.principal)}, Interest ₹${formatNumber(item.interest)}, Balance ₹${formatNumber(item.balance)}, APY ${item.apy}%`
+                    `Year ${item.year}: Principal ₹${formatNumber(item.principal)}, Interest ₹${formatNumber(item.interest)}, Balance ₹${formatNumber(item.balance)}, APY ${item.apy.toFixed(2)}%`
                   ).join('\n'),
                   'breakdown'
                 )}
@@ -575,7 +575,7 @@ export default function APYCalculator() {
                       <td className="font-mono">₹{formatNumber(item.principal)}</td>
                       <td className="font-mono text-success">₹{formatNumber(item.interest)}</td>
                       <td className="font-mono font-bold">₹{formatNumber(item.balance)}</td>
-                      <td className="font-mono">{item.apy}%</td>
+                      <td className="font-mono">{item.apy.toFixed(2)}%</td>
                     </tr>
                   ))}
                 </tbody>

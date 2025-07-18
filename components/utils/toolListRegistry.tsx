@@ -36,7 +36,7 @@ const toolListRegistry: Record<string, React.ComponentType> = {
   "credit-card-payoff-calculator": CreditCardPayoffCalculator,
   "business-loan-calculator": BusinessLoanCalculator,
   "cagr-calculator": CAGRCalculator,
-  "capital-gains-tax-calculator": CapitalGainsTaxCalculator,
+  "capital-gain-tax-calculator": CapitalGainsTaxCalculator,
   "balance-transfer-calculator": BalanceTransferCalculator,
   "applicable-federal-rate-calculator": AFRCalculator,
   "annual-percentage-yield-calculator": APYCalculator,

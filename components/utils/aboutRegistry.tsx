@@ -13,6 +13,13 @@ import AutoLoanCalculatorAbout from '@/components/tools/finance/Auto Loan Calcul
 import CreditCardPayoffCalculatorAbout from '@/components/tools/finance/Credit Card Payoff Calculator/CreditCardPayoffCalculatorAbout';
 import BusinessLoanCalculatorAbout from '@/components/tools/finance/Business Loan Calculator/BusinessLoanCalculatorAbout';
 import PersonalLoanCalculatorAbout from '../tools/finance/Personal Loan Calculator/PersonalLoanCalculatorAbout';
+import AFRCalculatorAbout from '../tools/finance/AFR Calculator/AFRCalculatorAbout';
+import APYCalculatorAbout from '../tools/finance/APY Calculator/APYCalculatorAbout';
+import CAGRCalculatorAbout from '../tools/finance/CAGR Calculator/CAGRCalculatorAbout';
+import CDCalculatorAbout from '../tools/finance/CD Calculator/CDCalculatorAbout';
+import CapitalGainsTaxCalculatorAbout from '../tools/finance/Capital Gain Tax Calculator/CapitalGainsTaxCalculatorAbout';
+import CreditScoreSimulatorAbout from '../tools/finance/Credit Score Simulator/CreditScoreSimulatorAbout';
+import BalanceTransferCalculatorAbout from '../tools/finance/Balance Transfer Calculator/BalanceTransferCalculatorAbout';
 
 const aboutRegistry: Record<string, React.ComponentType> = {
   "base64-encoder-decoder": Base64EncoderAbout,
@@ -29,6 +36,13 @@ const aboutRegistry: Record<string, React.ComponentType> = {
   "credit-card-payoff-calculator": CreditCardPayoffCalculatorAbout,
   "business-loan-calculator": BusinessLoanCalculatorAbout,
   "personal-loan-calculator": PersonalLoanCalculatorAbout,
+  "applicable-federal-rate-calculator": AFRCalculatorAbout,
+  "annual-percentage-yield-calculator": APYCalculatorAbout,
+  "cagr-calculator": CAGRCalculatorAbout,
+  "certificate-of-deposit-calculator": CDCalculatorAbout,
+  "capital-gain-tax-calculator": CapitalGainsTaxCalculatorAbout,
+  "credit-score-simulator": CreditScoreSimulatorAbout,
+  "balance-transfer-calculator": BalanceTransferCalculatorAbout
 };
 
 export const getToolAboutComponent = (toolId: string): React.ComponentType | null => {

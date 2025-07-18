@@ -45,7 +45,6 @@ export default function CreditScoreSimulator() {
 
   const [scoreBreakdown, setScoreBreakdown] = useState<ScoreBreakdown[]>([]);
   const [copied, setCopied] = useState<null | 'summary' | 'breakdown'>(null);
-  // Removed unused state variables: activeChart, setActiveChart, showAdvanced, setShowAdvanced
   const [selectedAction, setSelectedAction] = useState<string>('');
 
   const creditWeights = {
@@ -106,8 +105,6 @@ export default function CreditScoreSimulator() {
       timeframe: "1-2 months"
     }
   ];
-
-  // Removed unused function: formatNumber
 
   const calculateCreditScore = (factors: CreditFactors): number => {
     const weightedScore = 
@@ -293,8 +290,6 @@ export default function CreditScoreSimulator() {
     setTimeout(() => setCopied(null), 1000);
   };
 
-  // Removed unused chart data variables: factorsChartData, impactChartData, breakdownChartData, tool
-
   const getScoreColor = (score: number) => {
     if (score >= 800) return 'text-success';
     if (score >= 670) return 'text-primary';
@@ -312,175 +307,182 @@ export default function CreditScoreSimulator() {
     }
   };
 
+  const getProgressColor = (score: number) => {
+    if (score >= 80) return 'bg-success';
+    if (score >= 60) return 'bg-primary';
+    if (score >= 40) return 'bg-warning';
+    return 'bg-error';
+  };
+
   return (
-    <div className="space-y-3 mx-auto">
-      <div className="flex flex-col lg:flex-row gap-2">
-        <div className="card bg-base-100 shadow-xs h-fit">
-          <div className="card-body space-y-4">
-            <div className="flex justify-between items-start gap-4">
-              <h2 className="card-title text-md md:text-xl font-bold text-base-content">
-                Credit Score Simulator
-              </h2>
-              <button
-                onClick={() => copyToClipboard(
-                  `Credit Score Analysis\nCurrent Score: ${factors.currentScore} (${factors.scoreCategory})\nPayment History: ${factors.paymentHistory}%\nCredit Utilization: ${factors.creditUtilization}%\nCredit Age: ${factors.creditAge}%\nCredit Mix: ${factors.creditMix}%\nNew Credit: ${factors.newCredit}%`,
-                  'summary'
-                )}
-                className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
-              >
-                {copied === "summary" ? "Copied!" : "Copy Summary"}
-              </button>
-            </div>
-            <p className="text-sm text-base-content/70">
-              Simulate how different financial actions affect your credit score
-            </p>
-            
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium text-base-content">Payment History (%)</span>
-                <span className="label-text-alt">{factors.paymentHistory}%</span>
-              </label>
-              <input
-                type="range"
-                min="0"
-                max="100"
-                value={factors.paymentHistory}
-                onChange={(e) => setFactors({ ...factors, paymentHistory: Number(e.target.value) })}
-                className="range range-primary"
-                step="5"
-              />
-              <div className="flex justify-between text-xs text-base-content/60 mt-1">
-                <span>Poor (0%)</span>
-                <span>Excellent (100%)</span>
-              </div>
-            </div>
+    <div className="max-w-7xl space-y-6 p-4">
 
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium text-base-content">Credit Utilization (%)</span>
-                <span className="label-text-alt">{factors.creditUtilization}%</span>
-              </label>
-              <input
-                type="range"
-                min="0"
-                max="100"
-                value={factors.creditUtilization}
-                onChange={(e) => setFactors({ ...factors, creditUtilization: Number(e.target.value) })}
-                className="range range-primary"
-                step="5"
-              />
-              <div className="flex justify-between text-xs text-base-content/60 mt-1">
-                <span>High (0%)</span>
-                <span>Low (100%)</span>
-              </div>
-            </div>
 
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium text-base-content">Credit Age (%)</span>
-                <span className="label-text-alt">{factors.creditAge}%</span>
-              </label>
-              <input
-                type="range"
-                min="0"
-                max="100"
-                value={factors.creditAge}
-                onChange={(e) => setFactors({ ...factors, creditAge: Number(e.target.value) })}
-                className="range range-primary"
-                step="5"
-              />
-              <div className="flex justify-between text-xs text-base-content/60 mt-1">
-                <span>New (0%)</span>
-                <span>Old (100%)</span>
-              </div>
-            </div>
+      {/* Main Content Grid */}
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+        {/* Input Controls */}
+        <div className="xl:col-span-2 space-y-4">
+          <div className="card bg-base-100 shadow-lg border border-base-300">
+            <div className="card-body p-4">
+              <h2 className="card-title text-lg mb-4">Credit Factors</h2>
+              
+              <div className="space-y-4">
+                {/* Payment History */}
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center">
+                    <label className="label-text font-medium text-base-content text-sm">Payment History</label>
+                    <span className="badge badge-primary badge-sm font-mono text-xs">{factors.paymentHistory}%</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value={factors.paymentHistory}
+                    onChange={(e) => setFactors({ ...factors, paymentHistory: Number(e.target.value) })}
+                    className="range range-primary range-sm"
+                    step="5"
+                  />
+                  <div className="flex justify-between text-xs text-base-content/60">
+                    <span>Poor (0%)</span>
+                    <span>Excellent (100%)</span>
+                  </div>
+                </div>
 
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium text-base-content">Credit Mix (%)</span>
-                <span className="label-text-alt">{factors.creditMix}%</span>
-              </label>
-              <input
-                type="range"
-                min="0"
-                max="100"
-                value={factors.creditMix}
-                onChange={(e) => setFactors({ ...factors, creditMix: Number(e.target.value) })}
-                className="range range-primary"
-                step="5"
-              />
-              <div className="flex justify-between text-xs text-base-content/60 mt-1">
-                <span>Limited (0%)</span>
-                <span>Diverse (100%)</span>
-              </div>
-            </div>
+                {/* Credit Utilization */}
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center">
+                    <label className="label-text font-medium text-base-content text-sm">Credit Utilization</label>
+                    <span className="badge badge-primary badge-sm font-mono text-xs">{factors.creditUtilization}%</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value={factors.creditUtilization}
+                    onChange={(e) => setFactors({ ...factors, creditUtilization: Number(e.target.value) })}
+                    className="range range-primary range-sm"
+                    step="5"
+                  />
+                  <div className="flex justify-between text-xs text-base-content/60">
+                    <span>High (0%)</span>
+                    <span>Low (100%)</span>
+                  </div>
+                </div>
 
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium text-base-content">New Credit (%)</span>
-                <span className="label-text-alt">{factors.newCredit}%</span>
-              </label>
-              <input
-                type="range"
-                min="0"
-                max="100"
-                value={factors.newCredit}
-                onChange={(e) => setFactors({ ...factors, newCredit: Number(e.target.value) })}
-                className="range range-primary"
-                step="5"
-              />
-              <div className="flex justify-between text-xs text-base-content/60 mt-1">
-                <span>Many (0%)</span>
-                <span>Few (100%)</span>
-              </div>
-            </div>
+                {/* Credit Age */}
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center">
+                    <label className="label-text font-medium text-base-content text-sm">Credit Age</label>
+                    <span className="badge badge-primary badge-sm font-mono text-xs">{factors.creditAge}%</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value={factors.creditAge}
+                    onChange={(e) => setFactors({ ...factors, creditAge: Number(e.target.value) })}
+                    className="range range-primary range-sm"
+                    step="5"
+                  />
+                  <div className="flex justify-between text-xs text-base-content/60">
+                    <span>New (0%)</span>
+                    <span>Old (100%)</span>
+                  </div>
+                </div>
 
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium text-base-content">Simulate Credit Action</span>
-              </label>
-              <select
-                value={selectedAction}
-                onChange={(e) => setSelectedAction(e.target.value)}
-                className="select select-bordered w-full"
-              >
-                <option value="">Select an action to simulate...</option>
-                {creditActions.map((action) => (
-                  <option key={action.action} value={action.action}>
-                    {action.action} (+{action.impact} points)
-                  </option>
-                ))}
-              </select>
+                {/* Credit Mix */}
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center">
+                    <label className="label-text font-medium text-base-content text-sm">Credit Mix</label>
+                    <span className="badge badge-primary badge-sm font-mono text-xs">{factors.creditMix}%</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value={factors.creditMix}
+                    onChange={(e) => setFactors({ ...factors, creditMix: Number(e.target.value) })}
+                    className="range range-primary range-sm"
+                    step="5"
+                  />
+                  <div className="flex justify-between text-xs text-base-content/60">
+                    <span>Limited (0%)</span>
+                    <span>Diverse (100%)</span>
+                  </div>
+                </div>
+
+                {/* New Credit */}
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center">
+                    <label className="label-text font-medium text-base-content text-sm">New Credit</label>
+                    <span className="badge badge-primary badge-sm font-mono text-xs">{factors.newCredit}%</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value={factors.newCredit}
+                    onChange={(e) => setFactors({ ...factors, newCredit: Number(e.target.value) })}
+                    className="range range-primary range-sm"
+                    step="5"
+                  />
+                  <div className="flex justify-between text-xs text-base-content/60">
+                    <span>Many (0%)</span>
+                    <span>Few (100%)</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Simulator */}
+              <div className="divider my-3"></div>
+              <div className="space-y-2">
+                <label className="label-text font-medium text-base-content text-sm">Simulate Credit Action</label>
+                <select
+                  value={selectedAction}
+                  onChange={(e) => setSelectedAction(e.target.value)}
+                  className="select select-bordered select-sm w-full"
+                >
+                  <option value="">Select an action to simulate...</option>
+                  {creditActions.map((action) => (
+                    <option key={action.action} value={action.action}>
+                      {action.action} (+{action.impact} points)
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
           </div>
         </div>
-        
-        <div className="space-y-3 flex-1">
-          <div className="card bg-base-100 shadow-xs">
-            <div className="card-body">
-              <h3 className="card-title text-base">Current Credit Score</h3>
-              <div className="text-center space-y-3">
-                <div className="text-4xl">{getScoreEmoji(factors.scoreCategory)}</div>
-                <div className={`text-3xl font-bold ${getScoreColor(factors.currentScore)}`}>
+
+        {/* Score Display */}
+        <div className="space-y-6">
+          {/* Current Score */}
+          <div className="card bg-base-100 shadow-lg border border-base-300">
+            <div className="card-body p-6 text-center">
+              <h3 className="card-title text-lg mb-4">Current Credit Score</h3>
+              <div className="space-y-4">
+                <div className="text-5xl">{getScoreEmoji(factors.scoreCategory)}</div>
+                <div className={`text-4xl md:text-5xl font-bold ${getScoreColor(factors.currentScore)}`}>
                   {factors.currentScore}
                 </div>
-                <div className="text-lg font-semibold capitalize">
+                <div className="text-xl font-semibold capitalize badge badge-outline badge-lg">
                   {factors.scoreCategory}
                 </div>
               </div>
             </div>
           </div>
 
+          {/* Simulated Score */}
           {selectedAction && (
-            <div className="card bg-base-100 shadow-xs">
-              <div className="card-body">
-                <h3 className="card-title text-base">Simulated Score</h3>
-                <div className="text-center space-y-3">
-                  <div className="text-4xl">🎯</div>
-                  <div className={`text-3xl font-bold ${getScoreColor(factors.simulatedScore)}`}>
+            <div className="card bg-base-100 shadow-lg border border-base-300">
+              <div className="card-body p-6 text-center">
+                <h3 className="card-title text-lg mb-4">Simulated Score</h3>
+                <div className="space-y-4">
+                  <div className="text-5xl">🎯</div>
+                  <div className={`text-4xl md:text-5xl font-bold ${getScoreColor(factors.simulatedScore)}`}>
                     {factors.simulatedScore}
                   </div>
-                  <div className={`text-lg font-semibold ${factors.scoreChange > 0 ? 'text-success' : 'text-error'}`}>
+                  <div className={`text-xl font-semibold ${factors.scoreChange > 0 ? 'text-success' : 'text-error'}`}>
                     {factors.scoreChange > 0 ? '+' : ''}{factors.scoreChange} points
                   </div>
                 </div>
@@ -488,21 +490,25 @@ export default function CreditScoreSimulator() {
             </div>
           )}
 
-          <div className="card bg-base-100 shadow-xs">
-            <div className="card-body">
-              <h3 className="card-title text-base">Score Breakdown</h3>
-              <div className="space-y-3">
+          {/* Score Breakdown */}
+          <div className="card bg-base-100 shadow-lg border border-base-300">
+            <div className="card-body p-6">
+              <h3 className="card-title text-lg mb-4">Score Breakdown</h3>
+              <div className="space-y-4">
                 {scoreBreakdown.map((item) => (
                   <div key={item.factor} className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span>{item.factor}</span>
-                      <span className="font-mono">{item.score}%</span>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm font-medium">{item.factor}</span>
+                      <span className="badge badge-outline font-mono">{item.score}%</span>
                     </div>
-                    <div className="w-full bg-base-200 rounded-full h-2">
+                    <div className="w-full bg-base-200 rounded-full h-3 shadow-inner">
                       <div 
-                        className="bg-primary h-2 rounded-full transition-all duration-300"
+                        className={`h-3 rounded-full transition-all duration-500 shadow-sm ${getProgressColor(item.score)}`}
                         style={{ width: `${item.score}%` }}
                       ></div>
+                    </div>
+                    <div className="text-xs text-base-content/60">
+                      Weight: {item.weight.toFixed(0)}%
                     </div>
                   </div>
                 ))}
@@ -512,45 +518,47 @@ export default function CreditScoreSimulator() {
         </div>
       </div>
 
-      <div className="card bg-base-100 shadow-xs">
-        <div className="card-body">
-          <h3 className="card-title text-base">Recommendations</h3>
-          <div className="space-y-3">
+      {/* Recommendations */}
+      <div className="card bg-base-100 shadow-lg border border-base-300">
+        <div className="card-body p-6">
+          <h3 className="card-title text-xl mb-4">Recommendations</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {factors.recommendations.map((recommendation, index) => (
-              <div key={index} className="flex items-start gap-3 p-3 bg-base-200/50 rounded-lg">
-                <div className="text-primary text-lg">💡</div>
-                <p className="text-sm">{recommendation}</p>
+              <div key={index} className="flex items-start gap-3 p-4 bg-base-200/50 rounded-lg border border-base-300">
+                <div className="text-primary text-xl mt-1">💡</div>
+                <p className="text-sm leading-relaxed">{recommendation}</p>
               </div>
             ))}
           </div>
         </div>
       </div>
 
-      <div className="card bg-base-100 shadow-xs">
-        <div className="card-body">
-          <h3 className="card-title text-base">Credit Improvement Actions</h3>
+      {/* Credit Improvement Actions */}
+      <div className="card bg-base-100 shadow-lg border border-base-300">
+        <div className="card-body p-6">
+          <h3 className="card-title text-xl mb-4">Credit Improvement Actions</h3>
           <div className="overflow-x-auto">
             <table className="table table-zebra w-full">
               <thead>
                 <tr>
-                  <th>Action</th>
-                  <th>Impact</th>
-                  <th>Description</th>
-                  <th>Timeframe</th>
-                  <th>Apply</th>
+                  <th className="text-base font-semibold">Action</th>
+                  <th className="text-base font-semibold">Impact</th>
+                  <th className="text-base font-semibold">Description</th>
+                  <th className="text-base font-semibold">Timeframe</th>
+                  <th className="text-base font-semibold">Apply</th>
                 </tr>
               </thead>
               <tbody>
                 {creditActions.map((action) => (
-                  <tr key={action.action}>
-                    <td className="font-medium">{action.action}</td>
-                    <td className="font-mono text-success">+{action.impact}</td>
+                  <tr key={action.action} className="hover:bg-base-200/50">
+                    <td className="font-medium text-sm">{action.action}</td>
+                    <td className="font-mono text-success font-bold">+{action.impact}</td>
                     <td className="text-sm">{action.description}</td>
                     <td className="text-sm">{action.timeframe}</td>
                     <td>
                       <button
                         onClick={() => applyCreditAction(action)}
-                        className="btn btn-primary btn-xs"
+                        className="btn btn-primary btn-sm shadow-md hover:shadow-lg transition-all duration-200"
                       >
                         Apply
                       </button>
@@ -561,6 +569,7 @@ export default function CreditScoreSimulator() {
             </table>
           </div>
         </div>
-      </div></div>
+      </div>
+    </div>
   );
 }

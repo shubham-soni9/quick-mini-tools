@@ -1,8 +1,6 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-
-// Removed unused import: getToolById
 import {
   BarChart,
   Bar,
@@ -18,6 +16,9 @@ import {
   Legend,
   ResponsiveContainer
 } from 'recharts';
+import AmountInWords from '@/components/AmountInWords';
+import CurrencySelector from '@/components/CurrencySelector';
+import { getCurrencySymbol } from '@/components/utils/currencyUtils';
 
 interface CAGRCalculation {
   initialValue: number;
@@ -30,8 +31,6 @@ interface CAGRCalculation {
   annualizedGrowth: number;
   inflationRate: number;
   realCAGR: number;
-  startDate: string;
-  endDate: string;
 }
 
 interface YearlyBreakdown {
@@ -51,23 +50,17 @@ export default function CAGRCalculator() {
     totalGrowth: 0,
     totalGrowthPercentage: 0,
     annualizedGrowth: 0,
-    inflationRate: 6,
+    inflationRate: 0,
     realCAGR: 0,
-    startDate: new Date().toISOString().split('T')[0],
-    endDate: new Date(Date.now() + 5 * 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
   });
 
   const [breakdown, setBreakdown] = useState<YearlyBreakdown[]>([]);
   const [copied, setCopied] = useState<null | 'summary' | 'breakdown'>(null);
-  const [activeChart, setActiveChart] = useState<'growth' | 'comparison' | 'breakdown'>('growth');
-  const [showAdvanced, setShowAdvanced] = useState(false);
+  const [activeChart, setActiveChart] = useState<'growth' | 'comparison' | 'breakdown' | 'projection'>('growth');
+  const [isCalculated, setIsCalculated] = useState(false);
+  const [selectedCurrency, setSelectedCurrency] = useState('INR');
 
-  // Consistent number formatting function to prevent locale-based hydration issues
-  const formatNumber = (num: number): string => {
-    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  };
-
-  // Calculate CAGR
+  // Calculate CAGR using the formula: CAGR = (Final Value / Initial Value)^(1/n) - 1
   const calculateCAGR = () => {
     const {
       initialValue,
@@ -100,30 +93,31 @@ export default function CAGRCalculator() {
       const yearGrowth = yearValue - initialValue;
       const yearGrowthPercentage = (yearGrowth / initialValue) * 100;
 
-      const yearStartDate = new Date(calculation.startDate);
-      yearStartDate.setFullYear(yearStartDate.getFullYear() + year - 1);
-
       yearlyBreakdown.push({
-        year: yearStartDate.getFullYear(),
-        value: yearValue,
-        growth: yearGrowth,
-        growthPercentage: yearGrowthPercentage
+        year: year,
+        value: Number(yearValue.toFixed(2)),
+        growth: Number(yearGrowth.toFixed(2)),
+        growthPercentage: Number(yearGrowthPercentage.toFixed(2))
       });
     }
 
     setCalculation(prev => ({
       ...prev,
-      cagr: Math.round(cagr * 100) / 100,
-      totalGrowth: Math.round(totalGrowth * 100) / 100,
-      totalGrowthPercentage: Math.round(totalGrowthPercentage * 100) / 100,
-      annualizedGrowth: Math.round(annualizedGrowth * 100) / 100,
-      realCAGR: Math.round(realCAGR * 100) / 100,
+      cagr: Number(cagr.toFixed(2)),
+      totalGrowth: Number(totalGrowth.toFixed(2)),
+      totalGrowthPercentage: Number(totalGrowthPercentage.toFixed(2)),
+      annualizedGrowth: Number(annualizedGrowth.toFixed(2)),
+      realCAGR: Number(realCAGR.toFixed(2)),
     }));
     setBreakdown(yearlyBreakdown);
+    setIsCalculated(true);
   };
 
+  // Auto-calculate when inputs change
   useEffect(() => {
-    calculateCAGR();
+    if (calculation.initialValue > 0 && calculation.finalValue > 0 && calculation.timePeriod > 0) {
+      calculateCAGR();
+    }
   }, [
     calculation.initialValue,
     calculation.finalValue,
@@ -132,10 +126,29 @@ export default function CAGRCalculator() {
     calculation.inflationRate
   ]);
 
+  // Copy to clipboard
   const copyToClipboard = (content: string, type: 'summary' | 'breakdown') => {
     navigator.clipboard.writeText(content);
     setCopied(type);
     setTimeout(() => setCopied(null), 1000);
+  };
+
+  // Clear all
+  const clearAll = () => {
+    setCalculation({
+      initialValue: 0,
+      finalValue: 0,
+      timePeriod: 1,
+      timeUnit: 'years',
+      cagr: 0,
+      totalGrowth: 0,
+      totalGrowthPercentage: 0,
+      annualizedGrowth: 0,
+      inflationRate: 0,
+      realCAGR: 0,
+    });
+    setBreakdown([]);
+    setIsCalculated(false);
   };
 
   // Recharts data format
@@ -159,7 +172,18 @@ export default function CAGRCalculator() {
     { name: 'Total Growth', value: calculation.totalGrowth, fill: '#82ca9d' },
   ];
 
-  // Removed unused variable: tool
+  // Projection data for future years
+  const projectionData = [];
+  if (calculation.cagr > 0) {
+    for (let year = 1; year <= 10; year++) {
+      const projectedValue = calculation.finalValue * Math.pow(1 + calculation.cagr / 100, year);
+      projectionData.push({
+        year: `Year +${year}`,
+        'Projected Value': Number(projectedValue.toFixed(2)),
+        'Growth': Number((projectedValue - calculation.finalValue).toFixed(2)),
+      });
+    }
+  }
 
   const getCAGRAdvice = () => {
     if (calculation.cagr > 15) {
@@ -202,83 +226,149 @@ export default function CAGRCalculator() {
 
   const cagrAdvice = getCAGRAdvice();
 
+  // Custom tooltip for growth chart
+  const GrowthTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number }>; label?: string }) => {
+    if (active && payload && payload.length) {
+      const value = payload.find((item) => item.dataKey === 'Value')?.value ?? 0;
+      const growth = payload.find((item) => item.dataKey === 'Growth')?.value ?? 0;
+      
+      return (
+        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
+          <p className="font-semibold">{label}</p>
+          <p className="text-sm">Value: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span></p>
+          <p className="text-sm">Growth: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{growth.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span></p>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  // Custom tooltip for projection chart
+  const ProjectionTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number }>; label?: string }) => {
+    if (active && payload && payload.length) {
+      const value = payload.find((item) => item.dataKey === 'Projected Value')?.value ?? 0;
+      const growth = payload.find((item) => item.dataKey === 'Growth')?.value ?? 0;
+      
+      return (
+        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
+          <p className="font-semibold">{label}</p>
+          <p className="text-sm">Projected: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span></p>
+          <p className="text-sm">Growth: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{growth.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span></p>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  // Typed input change handler
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setCalculation(prev => ({
+      ...prev,
+      [name]: name === 'initialValue' || name === 'finalValue' || name === 'timePeriod' || name === 'inflationRate' 
+        ? Number(value) 
+        : value
+    }));
+  };
+
+  // Typed select change handler
+  const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setCalculation(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
   return (
-    <div className="space-y-3 mx-auto">
+    <div className="space-y-3">
+      {/* Main Calculator Section */}
       <div className="flex flex-col lg:flex-row gap-2">
-        {/* Input Section */}
-        <div className="card bg-base-100 shadow-xs h-fit">
+        {/* Input Section - Left Side */}
+        <div className="card bg-base-100 h-fit">
           <div className="card-body space-y-4">
-            <div className="flex justify-between items-start gap-4">
-              <h2 className="card-title text-md md:text-xl font-bold text-base-content">
-                CAGR Calculator
-              </h2>
-              <button
-                onClick={() => copyToClipboard(
-                  `CAGR Calculation Summary\nInitial Value: ₹${formatNumber(calculation.initialValue)}\nFinal Value: ₹${formatNumber(calculation.finalValue)}\nTime Period: ${calculation.timePeriod} ${calculation.timeUnit}\nCAGR: ${calculation.cagr}%\nTotal Growth: ${calculation.totalGrowthPercentage}%\nPerformance: ${cagrAdvice.recommendation}`,
-                  'summary'
-                )}
-                className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
-              >
-                {copied === "summary" ? "Copied!" : "Copy Summary"}
-              </button>
-            </div>
-            <p className="text-sm text-base-content/70">
-              Calculate the Compound Annual Growth Rate (CAGR) to measure investment performance over time
-            </p>
-            
-            {/* Initial Value */}
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium text-base-content">Initial Value (₹)</span>
-              </label>
-              <input
-                type="number"
-                value={calculation.initialValue}
-                onChange={(e) => setCalculation({ ...calculation, initialValue: Number(e.target.value) })}
-                className="input input-bordered w-full"
-                min="1"
-                step="1000"
-              />
-              <div className="mt-1 text-xs text-base-content/60">
-                Starting value of your investment
+            {/* Initial and Final Values - Side by side on larger screens */}
+            <div className="flex flex-col lg:flex-row gap-4">
+              {/* Initial Value */}
+              <div className="w-full lg:w-1/2">
+                <div className="form-control">
+                  <label className="label">
+                    <span className="label-text font-medium text-base-content">Initial Value</span>
+                    <span className="label-text-alt text-base-content/60">Required</span>
+                  </label>
+                  <input
+                    type="number"
+                    name="initialValue"
+                    value={calculation.initialValue}
+                    onChange={handleInputChange}
+                    className="input input-bordered w-full"
+                    min="1"
+                    step="1000"
+                    placeholder="Initial investment value"
+                  />
+                  <AmountInWords amount={calculation.initialValue} currency={selectedCurrency} />
+                  <div className="mt-2 text-sm text-base-content/50">
+                    <span className="block sm:inline">
+                      Starting value of your investment
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Final Value */}
+              <div className="w-full lg:w-1/2">
+                <div className="form-control">
+                  <label className="label">
+                    <span className="label-text font-medium text-base-content">Final Value</span>
+                    <span className="label-text-alt text-base-content/60">Required</span>
+                  </label>
+                  <input
+                    type="number"
+                    name="finalValue"
+                    value={calculation.finalValue}
+                    onChange={handleInputChange}
+                    className="input input-bordered w-full"
+                    min="1"
+                    step="1000"
+                    placeholder="Final investment value"
+                  />
+                  <AmountInWords amount={calculation.finalValue} currency={selectedCurrency} />
+                  <div className="mt-2 text-sm text-base-content/50">
+                    <span className="block sm:inline">
+                      Ending value of your investment
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Final Value */}
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium text-base-content">Final Value (₹)</span>
-              </label>
-              <input
-                type="number"
-                value={calculation.finalValue}
-                onChange={(e) => setCalculation({ ...calculation, finalValue: Number(e.target.value) })}
-                className="input input-bordered w-full"
-                min="1"
-                step="1000"
-              />
-              <div className="mt-1 text-xs text-base-content/60">
-                Ending value of your investment
-              </div>
-            </div>
+            {/* Currency Selector */}
+            <CurrencySelector
+              selectedCurrency={selectedCurrency}
+              onCurrencyChange={setSelectedCurrency}
+            />
 
             {/* Time Period */}
             <div className="form-control">
               <label className="label">
                 <span className="label-text font-medium text-base-content">Time Period</span>
+                <span className="label-text-alt text-base-content/60">Required</span>
               </label>
               <div className="flex gap-2">
                 <input
                   type="number"
+                  name="timePeriod"
                   value={calculation.timePeriod}
-                  onChange={(e) => setCalculation({ ...calculation, timePeriod: Number(e.target.value) })}
+                  onChange={handleInputChange}
                   className="input input-bordered flex-1"
                   min="1"
                   step="1"
+                  placeholder="Time period"
                 />
                 <select
+                  name="timeUnit"
                   value={calculation.timeUnit}
-                  onChange={(e) => setCalculation({ ...calculation, timeUnit: e.target.value as 'years' | 'months' | 'days' })}
+                  onChange={handleSelectChange}
                   className="select select-bordered"
                 >
                   <option value="years">Years</option>
@@ -286,243 +376,337 @@ export default function CAGRCalculator() {
                   <option value="days">Days</option>
                 </select>
               </div>
+              <div className="mt-2 text-sm text-base-content/50">
+                <span className="block sm:inline">
+                  Investment duration period
+                </span>
+              </div>
             </div>
 
-            {/* Start Date */}
+
+
+            {/* Inflation Rate */}
             <div className="form-control">
               <label className="label">
-                <span className="label-text font-medium text-base-content">Start Date</span>
+                <span className="label-text font-medium text-base-content">Inflation Rate (% per annum)</span>
+                <span className="label-text-alt text-base-content/60">Optional</span>
               </label>
               <input
-                type="date"
-                value={calculation.startDate}
-                onChange={(e) => setCalculation({ ...calculation, startDate: e.target.value })}
+                type="number"
+                name="inflationRate"
+                value={calculation.inflationRate}
+                onChange={handleInputChange}
                 className="input input-bordered w-full"
+                min="0"
+                max="15"
+                step="0.5"
+                placeholder="Inflation rate (default: 0)"
               />
+              <div className="mt-2 text-sm text-base-content/50">
+                <span className="block sm:inline">
+                  Used for real CAGR calculations (inflation-adjusted returns)
+                </span>
+              </div>
             </div>
 
-            {/* End Date */}
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium text-base-content">End Date</span>
-              </label>
-              <input
-                type="date"
-                value={calculation.endDate}
-                onChange={(e) => setCalculation({ ...calculation, endDate: e.target.value })}
-                className="input input-bordered w-full"
-              />
-            </div>
-
-            {/* Advanced Options */}
-            <div className="form-control">
+            {/* Action buttons */}
+            <div className="flex justify-end gap-2">
               <button
-                onClick={() => setShowAdvanced(!showAdvanced)}
-                className="btn btn-ghost btn-sm justify-start"
+                onClick={() => copyToClipboard(
+                  `CAGR Calculation Summary\nInitial Value: ${getCurrencySymbol(selectedCurrency)}${calculation.initialValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}\nFinal Value: ${getCurrencySymbol(selectedCurrency)}${calculation.finalValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}\nTime Period: ${calculation.timePeriod} ${calculation.timeUnit}\nCAGR: ${calculation.cagr.toFixed(2)}%\nTotal Growth: ${calculation.totalGrowthPercentage.toFixed(2)}%\nPerformance: ${cagrAdvice.recommendation}`,
+                  'summary'
+                )}
+                disabled={!isCalculated}
+                className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
               >
-                Advanced Options
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy Summary</span>
+              </button>
+              <button
+                onClick={clearAll}
+                className="btn btn-outline btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <span className="hidden sm:inline">Clear</span>
               </button>
             </div>
 
-            {showAdvanced && (
-              <div className="space-y-4 p-4 bg-base-200/50 rounded-lg">
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-medium text-base-content">Inflation Rate (% per annum)</span>
-                  </label>
-                  <input
-                    type="number"
-                    value={calculation.inflationRate}
-                    onChange={(e) => setCalculation({ ...calculation, inflationRate: Number(e.target.value) })}
-                    className="input input-bordered w-full"
-                    min="0"
-                    max="15"
-                    step="0.5"
-                  />
-                  <div className="mt-1 text-xs text-base-content/60">
-                    Used for real CAGR calculations
+            {/* CAGR Formula */}
+            <div className="card bg-base-200/30 border border-base-300/50">
+              <div className="card-body p-4">
+                <h3 className="card-title text-sm font-medium text-base-content/80 mb-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                  </svg>
+                  Calculation Formulas
+                </h3>
+                <div className="text-sm text-base-content/70 space-y-3">
+                  {/* CAGR Formula */}
+                  <div>
+                    <div className="font-semibold text-xs text-base-content/80 mb-1">Compound Annual Growth Rate:</div>
+                    <div className="font-mono bg-base-100 p-3 rounded border text-center">
+                      <div className="text-base font-semibold mb-1">CAGR = (Final Value / Initial Value)^(1/n) - 1</div>
+                      <div className="text-xs text-base-content/60 mt-1">Where n = number of years</div>
+                    </div>
+                  </div>
+                  
+                  {/* Total Growth Formula */}
+                  <div>
+                    <div className="font-semibold text-xs text-base-content/80 mb-1">Total Growth:</div>
+                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
+                      <div className="text-sm font-semibold">Total Growth = Final Value - Initial Value</div>
+                    </div>
+                  </div>
+                  
+                  {/* Real CAGR Formula */}
+                  <div>
+                    <div className="font-semibold text-xs text-base-content/80 mb-1">Real CAGR (inflation-adjusted):</div>
+                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
+                      <div className="text-sm font-semibold">Real CAGR = CAGR - Inflation Rate</div>
+                    </div>
+                  </div>
+                  
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                    <div><strong>CAGR</strong> = Compound Annual Growth Rate</div>
+                    <div><strong>n</strong> = Number of years</div>
+                    <div><strong>Real CAGR</strong> = Inflation-adjusted returns</div>
+                    <div><strong>Growth %</strong> = Total percentage growth</div>
+                  </div>
+                  <div className="text-xs text-base-content/60 mt-2 p-2 bg-base-100 rounded border">
+                    <strong>Note:</strong> CAGR smooths out volatility and provides a standardized way to compare investment performance over different time periods.
                   </div>
                 </div>
               </div>
-            )}
+            </div>
           </div>
         </div>
-        
-        {/* Results Section */}
-        <div className="space-y-3 flex-1">
-          {/* CAGR Analysis */}
-          <div className="card bg-base-100 shadow-xs">
-            <div className="card-body">
-              <h3 className="card-title text-base">CAGR Analysis</h3>
-              <div className="text-center space-y-3">
-                <div className="text-4xl">{cagrAdvice.icon}</div>
-                <div className={`text-xl font-bold ${cagrAdvice.color}`}>
-                  {cagrAdvice.recommendation}
-                </div>
-                <p className="text-sm text-base-content/70">
-                  {cagrAdvice.reason}
-                </p>
-                <div className="text-lg font-semibold">
-                  CAGR: {calculation.cagr}%
-                </div>
-              </div>
-            </div>
-          </div>
 
-          {/* Calculation Summary */}
-          <div className="card bg-base-100 shadow-xs">
-            <div className="card-body">
-              <h3 className="card-title text-base">Calculation Summary</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {/* Growth Details */}
-                <div className="space-y-3">
-                  <h4 className="font-semibold text-primary">Growth Details</h4>
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span>Initial Value:</span>
-                      <span className="font-mono">₹{formatNumber(calculation.initialValue)}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Final Value:</span>
-                      <span className="font-mono font-bold">₹{formatNumber(calculation.finalValue)}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Total Growth:</span>
-                      <span className="font-mono text-success">₹{formatNumber(calculation.totalGrowth)}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Growth %:</span>
-                      <span className="font-mono">{calculation.totalGrowthPercentage}%</span>
-                    </div>
+        {/* Results Section - Right Side */}
+        <div className="space-y-3">
+          {/* CAGR Analysis - Only show when calculated */}
+          {isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">CAGR Analysis</h3>
+                <div className="text-center space-y-3">
+                  <div className="text-4xl">{cagrAdvice.icon}</div>
+                  <div className={`text-xl font-bold ${cagrAdvice.color}`}>
+                    {cagrAdvice.recommendation}
                   </div>
-                </div>
-
-                {/* CAGR Metrics */}
-                <div className="space-y-3">
-                  <h4 className="font-semibold text-success">CAGR Metrics</h4>
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span>CAGR:</span>
-                      <span className="font-mono font-bold">{calculation.cagr}%</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Annualized Growth:</span>
-                      <span className="font-mono">₹{formatNumber(calculation.annualizedGrowth)}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Real CAGR:</span>
-                      <span className="font-mono">{calculation.realCAGR}%</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Time Period:</span>
-                      <span className="font-mono">{calculation.timePeriod} {calculation.timeUnit}</span>
-                    </div>
+                  <p className="text-sm text-base-content/70">
+                    {cagrAdvice.reason}
+                  </p>
+                  <div className="text-lg font-semibold text-primary">
+                    CAGR: {calculation.cagr.toFixed(2)}%
                   </div>
                 </div>
               </div>
             </div>
-          </div>
+          )}
 
-          {/* Charts Section */}
-          <div className="card bg-base-100 shadow-xs">
-            <div className="card-body">
-              <div className="flex justify-between items-center mb-4">
-                <h3 className="card-title text-base">Visual Analysis</h3>
-                <div className="flex gap-1">
-                  <button
-                    onClick={() => setActiveChart('growth')}
-                    className={`btn btn-xs ${activeChart === 'growth' ? 'btn-primary' : 'btn-ghost'}`}
-                  >
-                    Growth
-                  </button>
-                  <button
-                    onClick={() => setActiveChart('comparison')}
-                    className={`btn btn-xs ${activeChart === 'comparison' ? 'btn-primary' : 'btn-ghost'}`}
-                  >
-                    Comparison
-                  </button>
-                  <button
-                    onClick={() => setActiveChart('breakdown')}
-                    className={`btn btn-xs ${activeChart === 'breakdown' ? 'btn-primary' : 'btn-ghost'}`}
-                  >
-                    Breakdown
-                  </button>
+          {/* Calculation Summary - Only show when calculated */}
+          {isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Calculation Summary</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {/* Growth Details */}
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-primary">Growth Details</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>Initial Value:</span>
+                        <span className="font-mono">{getCurrencySymbol(selectedCurrency)}{calculation.initialValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Final Value:</span>
+                        <span className="font-mono font-bold">{getCurrencySymbol(selectedCurrency)}{calculation.finalValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Total Growth:</span>
+                        <span className="font-mono text-success">{getCurrencySymbol(selectedCurrency)}{calculation.totalGrowth.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Growth %:</span>
+                        <span className="font-mono">{calculation.totalGrowthPercentage.toFixed(2)}%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* CAGR Metrics */}
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-success">CAGR Metrics</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>CAGR:</span>
+                        <span className="font-mono font-bold">{calculation.cagr.toFixed(2)}%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Annualized Growth:</span>
+                        <span className="font-mono">{getCurrencySymbol(selectedCurrency)}{calculation.annualizedGrowth.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Real CAGR:</span>
+                        <span className="font-mono">{calculation.realCAGR.toFixed(2)}%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Time Period:</span>
+                        <span className="font-mono">{calculation.timePeriod} {calculation.timeUnit}</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
-              
-              <div className="h-64">
-                {activeChart === 'growth' && (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={growthChartData}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="year" />
-                      <YAxis />
-                      <Tooltip formatter={(value) => `₹${formatNumber(Number(value))}`} />
-                      <Legend />
-                      <Line type="monotone" dataKey="Value" stroke="#8884d8" activeDot={{ r: 8 }} />
-                      <Line type="monotone" dataKey="Growth" stroke="#82ca9d" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
-                )}
-                {activeChart === 'comparison' && (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={comparisonChartData}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="name" />
-                      <YAxis />
-                      <Tooltip formatter={(value) => `${value}%`} />
-                      <Legend />
-                      <Bar dataKey="Total Growth %" fill="#8884d8" />
-                      <Bar dataKey="CAGR %" fill="#82ca9d" />
-                      <Bar dataKey="Real CAGR %" fill="#ffc658" />
-                    </BarChart>
-                  </ResponsiveContainer>
-                )}
-                {activeChart === 'breakdown' && (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={breakdownChartData}
-                        cx="50%"
-                        cy="50%"
-                        labelLine={false}
-                        outerRadius={80}
-                        fill="#8884d8"
-                        dataKey="value"
-                        label={({ name, value }) => `${name}: ₹${formatNumber(value)}`}
-                      >
-                        {breakdownChartData.map((entry, index) => (
-                          <Cell key={`cell-${index}`} fill={entry.fill} />
-                        ))}
-                      </Pie>
-                      <Tooltip formatter={(value) => `₹${formatNumber(Number(value))}`} />
-                    </PieChart>
-                  </ResponsiveContainer>
-                )}
+            </div>
+          )}
+
+          {/* Charts Section - Only show when calculated */}
+          {isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <div className="flex justify-between items-center mb-4">
+                  <h3 className="card-title text-base">Visual Analysis</h3>
+                  <div className="flex gap-1">
+                    <button
+                      onClick={() => setActiveChart('growth')}
+                      className={`btn btn-xs ${activeChart === 'growth' ? 'btn-primary' : 'btn-ghost'}`}
+                    >
+                      Growth
+                    </button>
+                    <button
+                      onClick={() => setActiveChart('comparison')}
+                      className={`btn btn-xs ${activeChart === 'comparison' ? 'btn-primary' : 'btn-ghost'}`}
+                    >
+                      Comparison
+                    </button>
+                    <button
+                      onClick={() => setActiveChart('breakdown')}
+                      className={`btn btn-xs ${activeChart === 'breakdown' ? 'btn-primary' : 'btn-ghost'}`}
+                    >
+                      Breakdown
+                    </button>
+                    <button
+                      onClick={() => setActiveChart('projection')}
+                      className={`btn btn-xs ${activeChart === 'projection' ? 'btn-primary' : 'btn-ghost'}`}
+                    >
+                      Projection
+                    </button>
+                  </div>
+                </div>
+                
+                <div className="h-64">
+                  {activeChart === 'growth' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={growthChartData}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="year" />
+                        <YAxis 
+                          tickFormatter={(value) => `${getCurrencySymbol(selectedCurrency)}${(value / 1000).toFixed(0)}k`}
+                        />
+                        <Tooltip content={<GrowthTooltip />} />
+                        <Legend />
+                        <Line type="monotone" dataKey="Value" stroke="#8884d8" activeDot={{ r: 8 }} />
+                        <Line type="monotone" dataKey="Growth" stroke="#82ca9d" activeDot={{ r: 8 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  )}
+                  
+                  {activeChart === 'comparison' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={comparisonChartData}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="name" />
+                        <YAxis />
+                        <Tooltip formatter={(value) => `${value}%`} />
+                        <Legend />
+                        <Bar dataKey="Total Growth %" fill="#8884d8" />
+                        <Bar dataKey="CAGR %" fill="#82ca9d" />
+                        <Bar dataKey="Real CAGR %" fill="#ffc658" />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  )}
+                  
+                  {activeChart === 'breakdown' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart>
+                        <Pie
+                          data={breakdownChartData}
+                          cx="50%"
+                          cy="50%"
+                          labelLine={false}
+                          outerRadius={80}
+                          fill="#8884d8"
+                          dataKey="value"
+                          label={({ name, value }) => `${name}: ${getCurrencySymbol(selectedCurrency)}${(value / 1000).toFixed(0)}k`}
+                        >
+                          {breakdownChartData.map((entry, index) => (
+                            <Cell key={`cell-${index}`} fill={entry.fill} />
+                          ))}
+                        </Pie>
+                        <Tooltip formatter={(value) => `${getCurrencySymbol(selectedCurrency)}${Number(value).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} />
+                      </PieChart>
+                    </ResponsiveContainer>
+                  )}
+                  
+                  {activeChart === 'projection' && (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={projectionData}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="year" />
+                        <YAxis 
+                          tickFormatter={(value) => `${getCurrencySymbol(selectedCurrency)}${(value / 100000).toFixed(1)}L`}
+                        />
+                        <Tooltip content={<ProjectionTooltip />} />
+                        <Legend />
+                        <Line type="monotone" dataKey="Projected Value" stroke="#8884d8" activeDot={{ r: 8 }} />
+                        <Line type="monotone" dataKey="Growth" stroke="#82ca9d" activeDot={{ r: 8 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
+          )}
+
+          {/* Quick Actions - Only show when calculated */}
+          {isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Quick Actions</h3>
+                <div className="space-y-2">
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      onClick={() => copyToClipboard(
+                        breakdown.map(item => 
+                          `Year ${item.year}: Value ${getCurrencySymbol(selectedCurrency)}${item.value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}, Growth ${getCurrencySymbol(selectedCurrency)}${item.growth.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}, Growth ${item.growthPercentage.toFixed(2)}%`
+                        ).join('\n'),
+                        'breakdown'
+                      )}
+                      disabled={breakdown.length === 0}
+                      className="btn btn-outline btn-sm"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                      </svg>
+                      Copy Breakdown
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Year Breakdown Table */}
-      {breakdown.length > 0 && (
+      {/* Year Breakdown Table - Only show when calculated */}
+      {isCalculated && breakdown.length > 0 && (
         <div className="card bg-base-100 shadow-xs">
           <div className="card-body">
-            <div className="flex justify-between items-center mb-4">
-              <h3 className="card-title text-base">Year-wise Breakdown</h3>
-              <button
-                onClick={() => copyToClipboard(
-                  breakdown.map(item => 
-                    `Year ${item.year}: Value ₹${formatNumber(item.value)}, Growth ₹${formatNumber(item.growth)}, Growth ${item.growthPercentage}%`
-                  ).join('\n'),
-                  'breakdown'
-                )}
-                className="btn btn-outline btn-sm"
-              >
-                {copied === "breakdown" ? "Copied!" : "Copy Breakdown"}
-              </button>
-            </div>
+            <h3 className="card-title text-base">Year-wise Breakdown</h3>
             <div className="overflow-x-auto">
               <table className="table table-zebra w-full">
                 <thead>
@@ -537,11 +721,11 @@ export default function CAGRCalculator() {
                   {breakdown.map((item) => (
                     <tr key={item.year}>
                       <td className="font-mono">{item.year}</td>
-                      <td className="font-mono">₹{formatNumber(item.value)}</td>
-                      <td className="font-mono text-success">₹{formatNumber(item.growth)}</td>
-                      <td className={`font-mono font-bold ${item.growthPercentage > 0 ? 'text-success' : 'text-error'}`}>
-                        {item.growthPercentage}%
-                      </td>
+                                        <td className="font-mono">{getCurrencySymbol(selectedCurrency)}{item.value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                  <td className="font-mono text-success">{getCurrencySymbol(selectedCurrency)}{item.growth.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                  <td className={`font-mono font-bold ${item.growthPercentage > 0 ? 'text-success' : 'text-error'}`}>
+                    {item.growthPercentage.toFixed(2)}%
+                  </td>
                     </tr>
                   ))}
                 </tbody>
@@ -561,14 +745,6 @@ export default function CAGRCalculator() {
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <h4 className="font-medium mb-2">CAGR Formula:</h4>
-                <div className="text-xs font-mono bg-base-200 p-2 rounded">
-                  CAGR = (Final Value / Initial Value)^(1/n) - 1
-                  <br />
-                  Where n = number of years
-                </div>
-              </div>
-              <div>
                 <h4 className="font-medium mb-2">Key Benefits:</h4>
                 <ul className="space-y-1 text-xs">
                   <li>• Smooths out volatility</li>
@@ -577,11 +753,19 @@ export default function CAGRCalculator() {
                   <li>• Standardized performance metric</li>
                 </ul>
               </div>
+              <div>
+                <h4 className="font-medium mb-2">Use Cases:</h4>
+                <ul className="space-y-1 text-xs">
+                  <li>• Investment portfolio analysis</li>
+                  <li>• Business growth measurement</li>
+                  <li>• Fund performance comparison</li>
+                  <li>• Long-term financial planning</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
       </div>
-      
-      {/* FAQ Section */}</div>
+    </div>
   );
 } 

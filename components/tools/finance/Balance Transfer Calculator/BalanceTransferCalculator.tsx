@@ -76,7 +76,7 @@ export default function BalanceTransferCalculator() {
 
   // Consistent number formatting function
   const formatNumber = (num: number): string => {
-    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return num.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   };
 
   // Calculate minimum payment (typically 2-3% of balance)
@@ -300,7 +300,7 @@ export default function BalanceTransferCalculator() {
               </h2>
               <button
                 onClick={() => copyToClipboard(
-                  `Balance Transfer Analysis\nCurrent Balance: ₹${formatNumber(transfer.currentBalance)}\nCurrent APR: ${transfer.currentAPR}%\nNew APR: ${transfer.newAPR}%\nTransfer Fee: ₹${formatNumber(transfer.totalFees)}\nTotal Savings: ₹${formatNumber(transfer.totalSavings)}\nBreak-even: ${transfer.breakEvenMonths} months\nRecommendation: ${recommendation.recommendation}`,
+                  `Balance Transfer Analysis\nCurrent Balance: ₹${formatNumber(transfer.currentBalance)}\nCurrent APR: ${transfer.currentAPR.toFixed(2)}%\nNew APR: ${transfer.newAPR.toFixed(2)}%\nTransfer Fee: ₹${formatNumber(transfer.totalFees)}\nTotal Savings: ₹${formatNumber(transfer.totalSavings)}\nBreak-even: ${transfer.breakEvenMonths} months\nRecommendation: ${recommendation.recommendation}`,
                   'summary'
                 )}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -519,7 +519,7 @@ export default function BalanceTransferCalculator() {
                     </div>
                     <div className="flex justify-between">
                       <span>APR:</span>
-                      <span className="font-mono">{transfer.currentAPR}%</span>
+                      <span className="font-mono">{transfer.currentAPR.toFixed(2)}%</span>
                     </div>
                   </div>
                 </div>
@@ -542,7 +542,7 @@ export default function BalanceTransferCalculator() {
                     </div>
                     <div className="flex justify-between">
                       <span>APR:</span>
-                      <span className="font-mono">{transfer.newAPR}%</span>
+                      <span className="font-mono">{transfer.newAPR.toFixed(2)}%</span>
                     </div>
                   </div>
                 </div>

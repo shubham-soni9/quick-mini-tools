@@ -2,8 +2,6 @@
 
 import { useState } from 'react';
 import {
-  BarChart,
-  Bar,
   LineChart,
   Line,
   PieChart,
@@ -15,8 +13,8 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-  AreaChart,
-  Area
+  BarChart,
+  Bar
 } from 'recharts';
 import AmountInWords from '@/components/AmountInWords';
 import CurrencySelector from '@/components/CurrencySelector';
@@ -38,6 +36,8 @@ interface LoanDetails {
   processingFeeAmount: number;
   effectiveRate: number;
   totalCost: number;
+  downPaymentPercentage: number;
+  loanToValueRatio: number;
 }
 
 interface AmortizationRow {
@@ -46,17 +46,6 @@ interface AmortizationRow {
   principal: number;
   interest: number;
   remainingBalance: number;
-}
-
-interface TooltipPayload {
-  dataKey: string;
-  value: number;
-}
-
-interface TooltipProps {
-  active?: boolean;
-  payload?: TooltipPayload[];
-  label?: string;
 }
 
 export default function AutoLoanCalculator() {
@@ -75,7 +64,9 @@ export default function AutoLoanCalculator() {
     processingFeeType: 'percentage',
     processingFeeAmount: 0,
     effectiveRate: 0,
-    totalCost: 0
+    totalCost: 0,
+    downPaymentPercentage: 20,
+    loanToValueRatio: 80
   });
 
   const [amortizationSchedule, setAmortizationSchedule] = useState<AmortizationRow[]>([]);
@@ -136,6 +127,8 @@ export default function AutoLoanCalculator() {
   const calculateLoan = () => {
     // Calculate loan amount
     const loanAmount = loanDetails.carPrice - loanDetails.downPayment - loanDetails.tradeInValue;
+    const downPaymentPercentage = (loanDetails.downPayment / loanDetails.carPrice) * 100;
+    const loanToValueRatio = (loanAmount / loanDetails.carPrice) * 100;
     
     const tenureInMonths = loanDetails.tenureType === 'years' ? loanDetails.tenure * 12 : loanDetails.tenure;
     const emi = calculateEMI(loanAmount, loanDetails.interestRate, tenureInMonths);
@@ -159,18 +152,15 @@ export default function AutoLoanCalculator() {
       totalAmount,
       processingFeeAmount,
       effectiveRate,
-      totalCost
+      totalCost,
+      downPaymentPercentage,
+      loanToValueRatio
     }));
     
     setAmortizationSchedule(schedule);
     setIsCalculated(true);
     setDisplayedMonths(10); // Reset to show first 10 months
   };
-
-  // Auto-calculate when inputs change - REMOVED for performance
-  // useEffect(() => {
-  //   calculateLoan();
-  // }, [loanDetails.carPrice, loanDetails.downPayment, loanDetails.tradeInValue, loanDetails.interestRate, loanDetails.tenure, loanDetails.tenureType, loanDetails.processingFee, loanDetails.processingFeeType]);
 
   // Copy to clipboard
   const copyToClipboard = (content: string, type: 'summary' | 'schedule') => {
@@ -278,7 +268,9 @@ export default function AutoLoanCalculator() {
       processingFeeType: 'percentage',
       processingFeeAmount: 0,
       effectiveRate: 0,
-      totalCost: 0
+      totalCost: 0,
+      downPaymentPercentage: 0,
+      loanToValueRatio: 0
     });
     setAmortizationSchedule([]);
     setIsCalculated(false);
@@ -335,26 +327,17 @@ export default function AutoLoanCalculator() {
   }
 
   // Custom tooltip for payment composition chart
-  const PaymentTooltip = ({ active, payload, label }: TooltipProps) => {
+  const PaymentTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
-      const principal = payload.find((item: TooltipPayload) => item.dataKey === 'principal')?.value || 0;
-      const interest = payload.find((item: TooltipPayload) => item.dataKey === 'interest')?.value || 0;
-      const total = principal + interest;
+      const principal = payload.find((item) => item.dataKey === 'principal')?.value ?? 0;
+      const interest = payload.find((item) => item.dataKey === 'interest')?.value ?? 0;
       
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
           <p className="font-semibold">Month {label}</p>
-          <p className="text-sm">
-            <span className="inline-block w-3 h-3 bg-blue-500 mr-1"></span>
-            Principal: <span className="font-medium">₹{principal?.toLocaleString()}</span>
-          </p>
-          <p className="text-sm">
-            <span className="inline-block w-3 h-3 bg-orange-500 mr-1"></span>
-            Interest: <span className="font-medium">₹{interest?.toLocaleString()}</span>
-          </p>
-          <p className="text-sm mt-1">
-            Total Payment: <span className="font-medium">₹{total?.toLocaleString()}</span>
-          </p>
+          <p className="text-sm">Principal: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{principal.toLocaleString()}</span></p>
+          <p className="text-sm">Interest: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{interest.toLocaleString()}</span></p>
+          <p className="text-sm">Total: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{(principal + interest).toLocaleString()}</span></p>
         </div>
       );
     }
@@ -362,14 +345,14 @@ export default function AutoLoanCalculator() {
   };
 
   // Custom tooltip for balance chart
-  const BalanceTooltip = ({ active, payload, label }: TooltipProps) => {
+  const BalanceTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
+      const value = payload[0].value ?? 0;
+      
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
           <p className="font-semibold">Month {label}</p>
-          <p className="text-sm">
-            Remaining Balance: <span className="font-medium">₹{payload[0].value.toLocaleString()}</span>
-          </p>
+          <p className="text-sm">Remaining Balance: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{value.toLocaleString()}</span></p>
         </div>
       );
     }
@@ -377,30 +360,41 @@ export default function AutoLoanCalculator() {
   };
 
   // Custom tooltip for yearly breakdown
-  const YearlyTooltip = ({ active, payload, label }: TooltipProps) => {
+  const YearlyTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
-      const principal = payload.find((item: TooltipPayload) => item.dataKey === 'principal')?.value || 0;
-      const interest = payload.find((item: TooltipPayload) => item.dataKey === 'interest')?.value || 0;
-      const total = principal + interest;
+      const principal = payload.find((item) => item.dataKey === 'principal')?.value ?? 0;
+      const interest = payload.find((item) => item.dataKey === 'interest')?.value ?? 0;
       
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
-          <p className="font-semibold">{label}</p>
-          <p className="text-sm">
-            <span className="inline-block w-3 h-3 bg-blue-500 mr-1"></span>
-            Principal: <span className="font-medium">₹{principal?.toLocaleString()}</span>
-          </p>
-          <p className="text-sm">
-            <span className="inline-block w-3 h-3 bg-orange-500 mr-1"></span>
-            Interest: <span className="font-medium">₹{interest?.toLocaleString()}</span>
-          </p>
-          <p className="text-sm mt-1">
-            Total Payment: <span className="font-medium">₹{total?.toLocaleString()}</span>
-          </p>
+          <p className="font-semibold">Year {label}</p>
+          <p className="text-sm">Principal: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{principal.toLocaleString()}</span></p>
+          <p className="text-sm">Interest: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{interest.toLocaleString()}</span></p>
+          <p className="text-sm">Total: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{(principal + interest).toLocaleString()}</span></p>
         </div>
       );
     }
     return null;
+  };
+
+  // Typed input change handler
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setLoanDetails(prev => ({
+      ...prev,
+      [name]: ['carPrice', 'downPayment', 'tradeInValue', 'interestRate', 'tenure', 'processingFee'].includes(name) 
+        ? Number(value) 
+        : value
+    }));
+  };
+
+  // Typed select change handler
+  const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setLoanDetails(prev => ({
+      ...prev,
+      [name]: value
+    }));
   };
 
   return (
@@ -410,24 +404,57 @@ export default function AutoLoanCalculator() {
         {/* Input Section - Left Side */}
         <div className="card bg-base-100 h-fit">
           <div className="card-body space-y-4">
-            {/* Car Price */}
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium text-base-content">Car Price</span>
-                <span className="label-text-alt text-base-content/60">Required</span>
-              </label>
-              <input
-                type="text"
-                value={loanDetails.carPrice || ''}
-                onChange={(e) => setLoanDetails({ ...loanDetails, carPrice: Number(e.target.value) || 0 })}
-                placeholder="Enter car price"
-                className="input input-bordered w-full"
-              />
-              <AmountInWords amount={loanDetails.carPrice} currency={selectedCurrency} />
-              <div className="mt-2 text-sm text-base-content/50">
-                <span className="block sm:inline">
-                  Total cost of the vehicle including taxes and fees
-                </span>
+            {/* Car Price and Interest Rate - Side by side on larger screens */}
+            <div className="flex flex-col lg:flex-row gap-4">
+              {/* Car Price - Takes more space on large screens */}
+              <div className="w-full lg:w-3/4">
+                <div className="form-control">
+                  <label className="label">
+                    <span className="label-text font-medium text-base-content">Car Price</span>
+                    <span className="label-text-alt text-base-content/60">Required</span>
+                  </label>
+                  <input
+                    type="number"
+                    name="carPrice"
+                    value={loanDetails.carPrice}
+                    onChange={handleInputChange}
+                    className="input input-bordered w-full"
+                    min="100000"
+                    step="10000"
+                    placeholder="Car price"
+                  />
+                  <AmountInWords amount={loanDetails.carPrice} currency={selectedCurrency} />
+                  <div className="mt-2 text-sm text-base-content/50">
+                    <span className="block sm:inline">
+                      Total cost of the vehicle including taxes and fees
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Interest Rate - Takes less space on large screens */}
+              <div className="w-full lg:w-1/4">
+                <div className="form-control">
+                  <label className="label">
+                    <span className="label-text font-medium text-base-content">Interest Rate (% per annum)</span>
+                    <span className="label-text-alt text-base-content/60">Required</span>
+                  </label>
+                  <input
+                    type="number"
+                    name="interestRate"
+                    value={loanDetails.interestRate}
+                    onChange={handleInputChange}
+                    className="input input-bordered w-full"
+                    min="0"
+                    step="0.1"
+                    placeholder="Interest rate"
+                  />
+                  <div className="mt-2 text-sm text-base-content/50">
+                    <span className="block sm:inline">
+                      Annual interest rate charged by the lender
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -437,9 +464,8 @@ export default function AutoLoanCalculator() {
               onCurrencyChange={setSelectedCurrency}
             />
 
-            {/* Down Payment and Trade-in Value - Side by side */}
+            {/* Down Payment and Trade-in Value */}
             <div className="flex flex-col lg:flex-row gap-4">
-              {/* Down Payment */}
               <div className="w-full lg:w-1/2">
                 <div className="form-control">
                   <label className="label">
@@ -447,11 +473,14 @@ export default function AutoLoanCalculator() {
                     <span className="label-text-alt text-base-content/60">Required</span>
                   </label>
                   <input
-                    type="text"
-                    value={loanDetails.downPayment || ''}
-                    onChange={(e) => setLoanDetails({ ...loanDetails, downPayment: Number(e.target.value) || 0 })}
-                    placeholder="Enter down payment"
+                    type="number"
+                    name="downPayment"
+                    value={loanDetails.downPayment}
+                    onChange={handleInputChange}
                     className="input input-bordered w-full"
+                    min="0"
+                    step="10000"
+                    placeholder="Down payment"
                   />
                   <div className="mt-2 text-sm text-base-content/50">
                     <span className="block sm:inline">
@@ -461,7 +490,6 @@ export default function AutoLoanCalculator() {
                 </div>
               </div>
 
-              {/* Trade-in Value */}
               <div className="w-full lg:w-1/2">
                 <div className="form-control">
                   <label className="label">
@@ -469,11 +497,14 @@ export default function AutoLoanCalculator() {
                     <span className="label-text-alt text-base-content/60">Optional</span>
                   </label>
                   <input
-                    type="text"
-                    value={loanDetails.tradeInValue || ''}
-                    onChange={(e) => setLoanDetails({ ...loanDetails, tradeInValue: Number(e.target.value) || 0 })}
-                    placeholder="Enter trade-in value"
+                    type="number"
+                    name="tradeInValue"
+                    value={loanDetails.tradeInValue}
+                    onChange={handleInputChange}
                     className="input input-bordered w-full"
+                    min="0"
+                    step="10000"
+                    placeholder="Trade-in value"
                   />
                   <div className="mt-2 text-sm text-base-content/50">
                     <span className="block sm:inline">
@@ -484,60 +515,71 @@ export default function AutoLoanCalculator() {
               </div>
             </div>
 
-            {/* Interest Rate and Tenure - Side by side */}
-            <div className="flex flex-col lg:flex-row gap-4">
-              {/* Interest Rate */}
-              <div className="w-full lg:w-1/2">
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-medium text-base-content">Interest Rate (% per annum)</span>
-                    <span className="label-text-alt text-base-content/60">Required</span>
-                  </label>
-                  <input
-                    type="text"
-                    value={loanDetails.interestRate || ''}
-                    onChange={(e) => setLoanDetails({ ...loanDetails, interestRate: Number(e.target.value) || 0 })}
-                    placeholder="Enter interest rate"
-                    className="input input-bordered w-full"
-                  />
-                  <div className="mt-2 text-sm text-base-content/50">
-                    <span className="block sm:inline">
-                      Annual interest rate charged by the lender
-                    </span>
-                  </div>
-                </div>
+            {/* Tenure */}
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium text-base-content">Loan Tenure</span>
+                <span className="label-text-alt text-base-content/60">Required</span>
+              </label>
+              <div className="flex gap-2">
+                <input
+                  type="number"
+                  name="tenure"
+                  value={loanDetails.tenure}
+                  onChange={handleInputChange}
+                  className="input input-bordered flex-1"
+                  min="1"
+                  step="1"
+                  placeholder="Tenure"
+                />
+                <select
+                  name="tenureType"
+                  value={loanDetails.tenureType}
+                  onChange={handleSelectChange}
+                  className="select select-bordered"
+                >
+                  <option value="years">Years</option>
+                  <option value="months">Months</option>
+                </select>
               </div>
+              <div className="mt-2 text-sm text-base-content/50">
+                <span className="block sm:inline">
+                  Loan repayment period (typically 3-7 years)
+                </span>
+              </div>
+            </div>
 
-              {/* Tenure */}
-              <div className="w-full lg:w-1/2">
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-medium text-base-content">Loan Tenure</span>
-                    <span className="label-text-alt text-base-content/60">Required</span>
-                  </label>
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={loanDetails.tenure || ''}
-                      onChange={(e) => setLoanDetails({ ...loanDetails, tenure: Number(e.target.value) || 0 })}
-                      placeholder="Enter tenure"
-                      className="input input-bordered flex-1"
-                    />
-                    <select
-                      value={loanDetails.tenureType}
-                      onChange={(e) => setLoanDetails({ ...loanDetails, tenureType: e.target.value as 'years' | 'months' })}
-                      className="select select-bordered"
-                    >
-                      <option value="years">Years</option>
-                      <option value="months">Months</option>
-                    </select>
-                  </div>
-                  <div className="mt-2 text-sm text-base-content/50">
-                    <span className="block sm:inline">
-                      Loan repayment period (typically 3-7 years)
-                    </span>
-                  </div>
-                </div>
+            {/* Processing Fee */}
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium text-base-content">Processing Fee</span>
+                <span className="label-text-alt text-base-content/60">Optional</span>
+              </label>
+              <div className="flex gap-2">
+                <input
+                  type="number"
+                  name="processingFee"
+                  value={loanDetails.processingFee}
+                  onChange={handleInputChange}
+                  className="input input-bordered flex-1"
+                  min="0"
+                  step="0.1"
+                  placeholder="Processing fee"
+                />
+                <select
+                  name="processingFeeType"
+                  value={loanDetails.processingFeeType}
+                  onChange={handleSelectChange}
+                  className="select select-bordered"
+                >
+                  <option value="percentage">%</option>
+                  <option value="fixed">₹</option>
+                </select>
+              </div>
+              <div className="mt-2 text-sm text-base-content/50">
+                <span className="block sm:inline">
+                  One-time processing fee charged by the lender
+                </span>
               </div>
             </div>
 
@@ -545,7 +587,7 @@ export default function AutoLoanCalculator() {
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
-                  `Car Price: ₹${loanDetails.carPrice.toLocaleString()}\nDown Payment: ₹${loanDetails.downPayment.toLocaleString()}\nTrade-in: ₹${loanDetails.tradeInValue.toLocaleString()}\nLoan Amount: ₹${loanDetails.loanAmount.toLocaleString()}\nEMI: ₹${loanDetails.emi.toLocaleString()}\nTotal Interest: ₹${loanDetails.totalInterest.toLocaleString()}\nTotal Cost: ₹${loanDetails.totalCost.toLocaleString()}`,
+                  `Car Price: ${getCurrencySymbol(selectedCurrency)}${loanDetails.carPrice.toLocaleString()}\nDown Payment: ${getCurrencySymbol(selectedCurrency)}${loanDetails.downPayment.toLocaleString()}\nTrade-in: ${getCurrencySymbol(selectedCurrency)}${loanDetails.tradeInValue.toLocaleString()}\nLoan Amount: ${getCurrencySymbol(selectedCurrency)}${loanDetails.loanAmount.toLocaleString()}\nEMI: ${getCurrencySymbol(selectedCurrency)}${loanDetails.emi.toLocaleString()}\nTotal Interest: ${getCurrencySymbol(selectedCurrency)}${loanDetails.totalInterest.toLocaleString()}\nTotal Cost: ${getCurrencySymbol(selectedCurrency)}${loanDetails.totalCost.toLocaleString()}`,
                   'summary'
                 )}
                 disabled={loanDetails.emi === 0}
@@ -554,7 +596,7 @@ export default function AutoLoanCalculator() {
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                 </svg>
-                <span>{copied === "summary" ? "Copied!" : "Copy Summary"}</span>
+                <span>Copy Summary</span>
               </button>
               <button
                 onClick={clearAll}
@@ -567,51 +609,63 @@ export default function AutoLoanCalculator() {
               </button>
             </div>
 
-            {/* Advanced Options */}
-            <div className="form-control">
-              <button
-                onClick={() => setShowAdvanced(!showAdvanced)}
-                className="btn btn-ghost btn-sm justify-start"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-                Advanced Options
-              </button>
-            </div>
-
-            {showAdvanced && (
-              <div className="space-y-4 p-4 bg-base-200/50 rounded-lg">
-                {/* Processing Fee */}
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-medium text-base-content">Processing Fee</span>
-                  </label>
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={loanDetails.processingFee || ''}
-                      onChange={(e) => setLoanDetails({ ...loanDetails, processingFee: Number(e.target.value) || 0 })}
-                      placeholder="Enter processing fee"
-                      className="input input-bordered flex-1"
-                    />
-                    <select
-                      value={loanDetails.processingFeeType}
-                      onChange={(e) => setLoanDetails({ ...loanDetails, processingFeeType: e.target.value as 'percentage' | 'fixed' })}
-                      className="select select-bordered"
-                    >
-                      <option value="percentage">%</option>
-                      <option value="fixed">₹</option>
-                    </select>
+            {/* Auto Loan Formula */}
+            <div className="card bg-base-200/30 border border-base-300/50">
+              <div className="card-body p-4">
+                <h3 className="card-title text-sm font-medium text-base-content/80 mb-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                  </svg>
+                  Auto Loan Calculation Formulas
+                </h3>
+                <div className="text-sm text-base-content/70 space-y-3">
+                  {/* Loan Amount Formula */}
+                  <div>
+                    <div className="font-semibold text-xs text-base-content/80 mb-1">Loan Amount:</div>
+                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
+                      <div className="text-sm font-semibold">Loan Amount = Car Price - Down Payment - Trade-in Value</div>
+                    </div>
                   </div>
-                  <div className="mt-2 text-sm text-base-content/50">
-                    <span className="block sm:inline">
-                      One-time processing fee charged by the lender
-                    </span>
+                  
+                  {/* EMI Formula */}
+                  <div>
+                    <div className="font-semibold text-xs text-base-content/80 mb-1">Monthly EMI:</div>
+                    <div className="font-mono bg-base-100 p-3 rounded border text-center">
+                      <div className="text-base font-semibold mb-1">EMI = P × r × (1 + r)ⁿ / [(1 + r)ⁿ - 1]</div>
+                      <div className="text-xs text-base-content/60 mt-1">if r ≠ 0, else EMI = P / n</div>
+                    </div>
+                  </div>
+                  
+                  {/* Processing Fee Formula */}
+                  <div>
+                    <div className="font-semibold text-xs text-base-content/80 mb-1">Processing Fee:</div>
+                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
+                      <div className="text-sm font-semibold">
+                        {loanDetails.processingFeeType === 'percentage' ? 'Fee = Loan Amount × (Fee%) / 100' : 'Fee = Fixed Amount'}
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {/* Effective Rate Formula */}
+                  <div>
+                    <div className="font-semibold text-xs text-base-content/80 mb-1">Effective Rate (including processing fee):</div>
+                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
+                      <div className="text-sm font-semibold">Effective Rate = [(Total Interest + Processing Fee) / Loan Amount] × (12 / n) × 100</div>
+                    </div>
+                  </div>
+                  
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                    <div><strong>P</strong> = Loan amount</div>
+                    <div><strong>r</strong> = Monthly interest rate (Annual rate ÷ 12 ÷ 100)</div>
+                    <div><strong>n</strong> = Total number of months</div>
+                    <div><strong>EMI</strong> = Equated Monthly Installment</div>
+                  </div>
+                  <div className="text-xs text-base-content/60 mt-2 p-2 bg-base-100 rounded border">
+                    <strong>Auto Loan Features:</strong> Includes down payment, trade-in value, and processing fees. Higher interest rates than home loans due to vehicle depreciation.
                   </div>
                 </div>
               </div>
-            )}
+            </div>
           </div>
         </div>
 
@@ -755,7 +809,7 @@ export default function AutoLoanCalculator() {
                   
                   {activeChart === 'payment' && (
                     <ResponsiveContainer width="100%" height="100%">
-                      <AreaChart
+                      <LineChart
                         data={paymentCompositionData}
                         margin={{
                           top: 10,
@@ -770,10 +824,10 @@ export default function AutoLoanCalculator() {
                           tickFormatter={(value) => `₹${(value / 1000).toFixed(0)}k`}
                         />
                         <Tooltip content={<PaymentTooltip />} />
-                        <Area type="monotone" dataKey="principal" stackId="1" stroke="#0088FE" fill="#0088FE" />
-                        <Area type="monotone" dataKey="interest" stackId="1" stroke="#FF8042" fill="#FF8042" />
+                        <Line type="monotone" dataKey="principal" stackId="1" stroke="#0088FE" fill="#0088FE" />
+                        <Line type="monotone" dataKey="interest" stackId="1" stroke="#FF8042" fill="#FF8042" />
                         <Legend />
-                      </AreaChart>
+                      </LineChart>
                     </ResponsiveContainer>
                   )}
                   
