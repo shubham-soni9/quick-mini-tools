@@ -7,8 +7,8 @@ export const financeTools = [
     icon: "💳",
     category: "finance",
     subcategory: "loans-debt",
-
-    updatedAt: new Date("2025-04-07")
+    ready: true,
+    updatedAt: new Date("2025-07-19")
   },
   {
     id: "auto-loan-calculator",
@@ -17,8 +17,8 @@ export const financeTools = [
     icon: "🚗",
     category: "finance",
     subcategory: "loans-debt",
-
-    updatedAt: new Date("2025-04-07")
+    ready: true,
+    updatedAt: new Date("2025-07-19")
   },
   {
     id: "student-loan-calculator",
@@ -67,8 +67,8 @@ export const financeTools = [
     icon: "💳",
     category: "finance",
     subcategory: "loans-debt",
-
-    updatedAt: new Date("2025-04-07")
+    ready: true,
+    updatedAt: new Date("2025-07-19")
   },
   {
     id: "business-loan-calculator",
@@ -77,8 +77,8 @@ export const financeTools = [
     icon: "🏢",
     category: "finance",
     subcategory: "loans-debt",
-
-    updatedAt: new Date("2025-04-07")
+    ready: true,
+    updatedAt: new Date("2025-07-19")
   },
   {
     id: "debt-to-income-calculator",
@@ -235,14 +235,14 @@ export const financeTools = [
     updatedAt: new Date("2025-04-07")
   },
   {
-    id: "cagr-calculator-compound-annual-growth-rate",
+    id: "cagr-calculator",
     name: "CAGR Calculator (Compound Annual Growth Rate)",
     description: "Determine the annual growth rate of investments over a specific time period.",
     icon: "📊",
     category: "finance",
     subcategory: "investments-wealth",
-
-    updatedAt: new Date("2025-04-07")
+    ready: true,
+    updatedAt: new Date("2025-07-19")
   },
   {
     id: "dividend-reinvestment-calculator-drip",
@@ -297,15 +297,15 @@ export const financeTools = [
 
   // Finance Tools - Taxes & Accounting
   {
-    id: "capital-gains-tax-calculator",
+    id: "capital-gain-tax-calculator",
     name: "Capital Gains Tax Calculator",
     description: "Calculate tax on capital gains from investments, property, and asset sales.",
     icon: "🧾",
     category: "finance",
     subcategory: "taxes-accounting",
-
-    updatedAt: new Date("2025-04-07")
-  },
+    ready: true,
+    updatedAt: new Date("2025-07-19")
+    },
   {
     id: "gst-calculator-tax-add-remove",
     name: "GST Calculator",
@@ -407,38 +407,38 @@ export const financeTools = [
     icon: "💳",
     category: "finance",
     subcategory: "currency-crypto",
-
-    updatedAt: new Date("2025-04-07")
+    ready: true,
+    updatedAt: new Date("2025-07-19")
   },
   {
-    id: "afr-calculator-applicable-federal-rate",
+    id: "applicable-federal-rate-calculator",
     name: "AFR Calculator (Applicable Federal Rate)",
     description: "Calculate applicable federal rates for loans and interest calculations.",
     icon: "🏛️",
     category: "finance",
     subcategory: "currency-crypto",
-
-    updatedAt: new Date("2025-04-07")
+    ready: true,
+    updatedAt: new Date("2025-07-19")
   },
   {
-    id: "apy-calculator-annual-percentage-yield",
+    id: "annual-percentage-yield-calculator",
     name: "APY Calculator (Annual Percentage Yield)",
     description: "Calculate annual percentage yield for savings accounts and investments.",
     icon: "📊",
     category: "finance",
     subcategory: "currency-crypto",
-
-    updatedAt: new Date("2025-04-07")
+    ready: true,
+    updatedAt: new Date("2025-07-19")
   },
   {
-    id: "cd-calculator-certificate-of-deposit",
+    id: "certificate-of-deposit-calculator",
     name: "CD Calculator (Certificate of Deposit)",
     description: "Calculate returns on certificate of deposit investments with different terms.",
     icon: "🏦",
     category: "finance",
     subcategory: "currency-crypto",
-
-    updatedAt: new Date("2025-04-07")
+    ready: true,
+    updatedAt: new Date("2025-07-19")
   },
   {
     id: "credit-score-simulator",
@@ -447,7 +447,7 @@ export const financeTools = [
     icon: "📊",
     category: "finance",
     subcategory: "currency-crypto",
-
-    updatedAt: new Date("2025-04-07")
+    ready: true,
+    updatedAt: new Date("2025-07-19")
   }
 ]; 
