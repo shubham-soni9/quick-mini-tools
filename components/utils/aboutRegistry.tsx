@@ -12,6 +12,7 @@ import UrlEncoderAbout from '@/components/tools/development/URL Encoder/UrlEncod
 import AutoLoanCalculatorAbout from '@/components/tools/finance/Auto Loan Calculator/AutoLoanCalculatorAbout';
 import CreditCardPayoffCalculatorAbout from '@/components/tools/finance/Credit Card Payoff Calculator/CreditCardPayoffCalculatorAbout';
 import BusinessLoanCalculatorAbout from '@/components/tools/finance/Business Loan Calculator/BusinessLoanCalculatorAbout';
+import PersonalLoanCalculatorAbout from '../tools/finance/Personal Loan Calculator/PersonalLoanCalculatorAbout';
 
 const aboutRegistry: Record<string, React.ComponentType> = {
   "base64-encoder-decoder": Base64EncoderAbout,
@@ -27,6 +28,7 @@ const aboutRegistry: Record<string, React.ComponentType> = {
   "auto-loan-calculator": AutoLoanCalculatorAbout,
   "credit-card-payoff-calculator": CreditCardPayoffCalculatorAbout,
   "business-loan-calculator": BusinessLoanCalculatorAbout,
+  "personal-loan-calculator": PersonalLoanCalculatorAbout,
 };
 
 export const getToolAboutComponent = (toolId: string): React.ComponentType | null => {

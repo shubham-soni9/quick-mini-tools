@@ -7,8 +7,8 @@ export const financeTools = [
     icon: "💳",
     category: "finance",
     subcategory: "loans-debt",
-
-    updatedAt: new Date("2025-04-07")
+    ready: true,
+    updatedAt: new Date("2025-07-19")
   },
   {
     id: "auto-loan-calculator",

@@ -19,6 +19,7 @@ import AFRCalculator from '@/components/tools/finance/AFR Calculator/AFRCalculat
 import APYCalculator from '@/components/tools/finance/APY Calculator/APYCalculator';
 import CDCalculator from '@/components/tools/finance/CD Calculator/CDCalculator';
 import CreditScoreSimulator from '@/components/tools/finance/Credit Score Simulator/CreditScoreSimulator';
+import PersonalLoanCalculator from '../tools/finance/Personal Loan Calculator/PersonalLoanCalculator';
 
 const toolListRegistry: Record<string, React.ComponentType> = {
   "base64-encoder-decoder": Base64Tool,
@@ -41,6 +42,7 @@ const toolListRegistry: Record<string, React.ComponentType> = {
   "annual-percentage-yield-calculator": APYCalculator,
   "certificate-of-deposit-calculator": CDCalculator,
   "credit-score-simulator": CreditScoreSimulator,
+  "personal-loan-calculator": PersonalLoanCalculator,
 };
 
 export const getToolComponent = (toolId: string): React.ComponentType | null => {
