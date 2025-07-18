@@ -61,9 +61,7 @@ export default function AFRCalculator() {
   });
 
   const [paymentSchedule, setPaymentSchedule] = useState<PaymentSchedule[]>([]);
-  const [copied, setCopied] = useState<null | 'summary' | 'schedule'>(null);
   const [activeChart, setActiveChart] = useState<'breakdown' | 'comparison' | 'balance' | 'tax'>('breakdown');
-  const [showAdvanced, setShowAdvanced] = useState(false);
   const [showDownloadOptions, setShowDownloadOptions] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);
   const [displayedPeriods, setDisplayedPeriods] = useState(12);
@@ -105,16 +103,6 @@ export default function AFRCalculator() {
     }
     
     return schedule;
-  };
-
-  // Calculate imputed interest (difference between AFR and actual rate)
-  const calculateImputedInterest = (principal: number, afrRate: number, actualRate: number, periods: number): number => {
-    const afrPayment = calculatePayment(principal, afrRate, periods);
-    const actualPayment = calculatePayment(principal, actualRate, periods);
-    const afrTotal = afrPayment * periods;
-    const actualTotal = actualPayment * periods;
-    
-    return Math.round((afrTotal - actualTotal) * 100) / 100;
   };
 
   // Process AFR calculation
@@ -160,10 +148,8 @@ export default function AFRCalculator() {
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'schedule') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   // Download as CSV
@@ -315,20 +301,6 @@ export default function AFRCalculator() {
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
           <p className="font-semibold">Period {label}</p>
           <p className="text-sm">Remaining Balance: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{value.toLocaleString()}</span></p>
-        </div>
-      );
-    }
-    return null;
-  };
-
-  const TaxTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number }>; label?: string }) => {
-    if (active && payload && payload.length) {
-      const value = payload[0].value ?? 0;
-      
-      return (
-        <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
-          <p className="font-semibold">{label}</p>
-          <p className="text-sm">Amount: <span className="font-medium">{getCurrencySymbol(selectedCurrency)}{value.toLocaleString()}</span></p>
         </div>
       );
     }
@@ -511,7 +483,6 @@ export default function AFRCalculator() {
               <button
                 onClick={() => copyToClipboard(
                   `Loan Amount: ${getCurrencySymbol(selectedCurrency)}${afrDetails.loanAmount.toLocaleString()}\nAFR Rate: ${afrDetails.afrRate}%\nActual Rate: ${afrDetails.actualRate}%\nImputed Interest: ${getCurrencySymbol(selectedCurrency)}${afrDetails.imputedInterest.toLocaleString()}\nTax Implications: ${getCurrencySymbol(selectedCurrency)}${afrDetails.taxImplications.toLocaleString()}`,
-                  'summary'
                 )}
                 disabled={afrDetails.imputedInterest === 0}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -841,8 +812,7 @@ export default function AFRCalculator() {
                       onClick={() => copyToClipboard(
                         paymentSchedule.map(row => 
                           `Period ${row.period}: Payment ${getCurrencySymbol(selectedCurrency)}${row.payment}, Principal ${getCurrencySymbol(selectedCurrency)}${row.principal}, Interest ${getCurrencySymbol(selectedCurrency)}${row.interest}, Imputed Interest ${getCurrencySymbol(selectedCurrency)}${row.imputedInterest}, Balance ${getCurrencySymbol(selectedCurrency)}${row.remainingBalance}`
-                        ).join('\n'),
-                        'schedule'
+                        ).join('\n')
                       )}
                       disabled={paymentSchedule.length === 0}
                       className="btn btn-outline btn-sm"

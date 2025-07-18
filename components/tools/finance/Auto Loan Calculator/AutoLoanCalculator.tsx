@@ -72,7 +72,6 @@ export default function AutoLoanCalculator() {
   const [amortizationSchedule, setAmortizationSchedule] = useState<AmortizationRow[]>([]);
   const [copied, setCopied] = useState<null | 'summary' | 'schedule'>(null);
   const [activeChart, setActiveChart] = useState<'breakdown' | 'payment' | 'balance' | 'yearly'>('breakdown');
-  const [showAdvanced, setShowAdvanced] = useState(false);
   const [showDownloadOptions, setShowDownloadOptions] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);
   const [displayedMonths, setDisplayedMonths] = useState(10);
@@ -824,8 +823,8 @@ export default function AutoLoanCalculator() {
                           tickFormatter={(value) => `₹${(value / 1000).toFixed(0)}k`}
                         />
                         <Tooltip content={<PaymentTooltip />} />
-                        <Line type="monotone" dataKey="principal" stackId="1" stroke="#0088FE" fill="#0088FE" />
-                        <Line type="monotone" dataKey="interest" stackId="1" stroke="#FF8042" fill="#FF8042" />
+                        <Line type="monotone" dataKey="principal" stroke="#0088FE" fill="#0088FE" name="Principal" />
+                        <Line type="monotone" dataKey="interest" stroke="#FF8042" fill="#FF8042" name="Interest" />
                         <Legend />
                       </LineChart>
                     </ResponsiveContainer>

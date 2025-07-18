@@ -66,7 +66,6 @@ export default function BusinessLoanCalculator() {
   });
 
   const [amortizationSchedule, setAmortizationSchedule] = useState<AmortizationRow[]>([]);
-  const [copied, setCopied] = useState<null | 'summary' | 'schedule'>(null);
   const [activeChart, setActiveChart] = useState<'breakdown' | 'payment' | 'balance' | 'yearly'>('breakdown');
   const [isCalculated, setIsCalculated] = useState(false);
   const [displayedMonths, setDisplayedMonths] = useState(10);
@@ -167,10 +166,8 @@ export default function BusinessLoanCalculator() {
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'schedule') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   // Download as CSV
@@ -610,7 +607,7 @@ export default function BusinessLoanCalculator() {
               <button
                 onClick={() => copyToClipboard(
                   `Business Loan: ${getCurrencySymbol(selectedCurrency)}${loanDetails.principal.toLocaleString()}\nEMI: ${getCurrencySymbol(selectedCurrency)}${loanDetails.emi.toLocaleString()}\nTotal Interest: ${getCurrencySymbol(selectedCurrency)}${loanDetails.totalInterest.toLocaleString()}\nTotal Amount: ${getCurrencySymbol(selectedCurrency)}${loanDetails.totalAmount.toLocaleString()}`,
-                  'summary'
+            
                 )}
                 disabled={loanDetails.emi === 0}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -920,8 +917,7 @@ export default function BusinessLoanCalculator() {
                       onClick={() => copyToClipboard(
                         amortizationSchedule.map(row => 
                           `Month ${row.month}: EMI ${getCurrencySymbol(selectedCurrency)}${row.emi}, Principal ${getCurrencySymbol(selectedCurrency)}${row.principal}, Interest ${getCurrencySymbol(selectedCurrency)}${row.interest}, Balance ${getCurrencySymbol(selectedCurrency)}${row.remainingBalance}`
-                        ).join('\n'),
-                        'schedule'
+                        ).join('\n')
                       )}
                       disabled={amortizationSchedule.length === 0}
                       className="btn btn-outline btn-sm"

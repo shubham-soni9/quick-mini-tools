@@ -55,7 +55,6 @@ export default function CAGRCalculator() {
   });
 
   const [breakdown, setBreakdown] = useState<YearlyBreakdown[]>([]);
-  const [copied, setCopied] = useState<null | 'summary' | 'breakdown'>(null);
   const [activeChart, setActiveChart] = useState<'growth' | 'comparison' | 'breakdown' | 'projection'>('growth');
   const [isCalculated, setIsCalculated] = useState(false);
   const [selectedCurrency, setSelectedCurrency] = useState('INR');
@@ -127,10 +126,8 @@ export default function CAGRCalculator() {
   ]);
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'breakdown') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   // Clear all
@@ -414,7 +411,7 @@ export default function CAGRCalculator() {
               <button
                 onClick={() => copyToClipboard(
                   `CAGR Calculation Summary\nInitial Value: ${getCurrencySymbol(selectedCurrency)}${calculation.initialValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}\nFinal Value: ${getCurrencySymbol(selectedCurrency)}${calculation.finalValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}\nTime Period: ${calculation.timePeriod} ${calculation.timeUnit}\nCAGR: ${calculation.cagr.toFixed(2)}%\nTotal Growth: ${calculation.totalGrowthPercentage.toFixed(2)}%\nPerformance: ${cagrAdvice.recommendation}`,
-                  'summary'
+                  
                 )}
                 disabled={!isCalculated}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -683,8 +680,7 @@ export default function CAGRCalculator() {
                       onClick={() => copyToClipboard(
                         breakdown.map(item => 
                           `Year ${item.year}: Value ${getCurrencySymbol(selectedCurrency)}${item.value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}, Growth ${getCurrencySymbol(selectedCurrency)}${item.growth.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}, Growth ${item.growthPercentage.toFixed(2)}%`
-                        ).join('\n'),
-                        'breakdown'
+                        ).join('\n')
                       )}
                       disabled={breakdown.length === 0}
                       className="btn btn-outline btn-sm"

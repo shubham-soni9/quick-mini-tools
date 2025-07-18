@@ -44,7 +44,6 @@ export default function CreditScoreSimulator() {
   });
 
   const [scoreBreakdown, setScoreBreakdown] = useState<ScoreBreakdown[]>([]);
-  const [copied, setCopied] = useState<null | 'summary' | 'breakdown'>(null);
   const [selectedAction, setSelectedAction] = useState<string>('');
 
   const creditWeights = {
@@ -283,12 +282,6 @@ export default function CreditScoreSimulator() {
       }));
     }
   }, [selectedAction, factors]);
-
-  const copyToClipboard = (content: string, type: 'summary' | 'breakdown') => {
-    navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
-  };
 
   const getScoreColor = (score: number) => {
     if (score >= 800) return 'text-success';

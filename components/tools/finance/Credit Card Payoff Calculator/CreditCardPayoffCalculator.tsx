@@ -70,7 +70,6 @@ export default function CreditCardPayoffCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [displayedMonths, setDisplayedMonths] = useState(12);
   const [selectedCurrency, setSelectedCurrency] = useState('INR');
-  const [copied, setCopied] = useState<null | 'summary' | 'schedule'>(null);
 
   // Calculate minimum payment for a card
   const calculateMinimumPayment = (card: CreditCard): number => {
@@ -405,10 +404,8 @@ export default function CreditCardPayoffCalculator() {
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'schedule') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   // Download as CSV
@@ -741,7 +738,7 @@ export default function CreditCardPayoffCalculator() {
               <button
                 onClick={() => copyToClipboard(
                   `Total Balance: ${getCurrencySymbol(selectedCurrency)}${totalBalance.toLocaleString()}\nMonthly Payment: ${getCurrencySymbol(selectedCurrency)}${monthlyPayment.toLocaleString()}\nStrategy: ${selectedStrategy}`,
-                  'summary'
+              
                 )}
                 disabled={!isCalculated}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -1075,8 +1072,7 @@ export default function CreditCardPayoffCalculator() {
                       onClick={() => copyToClipboard(
                         selectedResult.schedule.map(row => 
                           `Month ${row.month}: Payment ${getCurrencySymbol(selectedCurrency)}${row.payment}, Principal ${getCurrencySymbol(selectedCurrency)}${row.principal}, Interest ${getCurrencySymbol(selectedCurrency)}${row.interest}, Balance ${getCurrencySymbol(selectedCurrency)}${row.remainingBalance}`
-                        ).join('\n'),
-                        'schedule'
+                        ).join('\n')
                       )}
                       disabled={selectedResult.schedule.length === 0}
                       className="btn btn-outline btn-sm"
