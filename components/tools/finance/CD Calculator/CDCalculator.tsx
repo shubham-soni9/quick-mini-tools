@@ -50,12 +50,48 @@ export default function CDCalculator() {
   const [breakdown, setBreakdown] = useState<YearBreakdown[]>([]);
   const [copied, setCopied] = useState<null | 'summary' | 'breakdown'>(null);
   const [activeChart, setActiveChart] = useState<'growth' | 'breakdown'>('growth');
+  const [isChartLoading, setIsChartLoading] = useState(false);
+  const [chartData, setChartData] = useState<{
+    growth: Array<{ year: string; Balance: number; Interest: number }>;
+    breakdown: Array<{ year: string; Balance: number; Interest: number }>;
+  }>({
+    growth: [],
+    breakdown: []
+  });
 
   const formatNumber = (num: number): string => {
     return num.toLocaleString('en-IN', { maximumFractionDigits: 2 });
   };
 
-  const calculateCD = () => {
+  // Prepare chart data in background
+  const prepareChartData = async (breakdown: YearBreakdown[]) => {
+    return new Promise<{
+      growth: Array<{ year: string; Balance: number; Interest: number }>;
+      breakdown: Array<{ year: string; Balance: number; Interest: number }>;
+    }>((resolve) => {
+      // Use setTimeout to move to next tick and avoid blocking UI
+      setTimeout(() => {
+        const growthData = breakdown.map(item => ({
+          year: `Year ${item.year}`,
+          Balance: item.balance,
+          Interest: item.interest,
+        }));
+
+        const breakdownData = breakdown.map(item => ({
+          year: `Year ${item.year}`,
+          Balance: item.balance,
+          Interest: item.interest,
+        }));
+
+        resolve({
+          growth: growthData,
+          breakdown: breakdownData
+        });
+      }, 0);
+    });
+  };
+
+  const calculateCD = async () => {
     const { principal, interestRate, term, compounding } = details;
     const n = compoundingMap[compounding];
     const r = interestRate / 100;
@@ -74,6 +110,17 @@ export default function CDCalculator() {
     }
     setDetails(prev => ({ ...prev, maturityAmount, totalInterest }));
     setBreakdown(yearly);
+
+    // Prepare chart data in background
+    setIsChartLoading(true);
+    try {
+      const data = await prepareChartData(yearly);
+      setChartData(data);
+    } catch (error) {
+      console.error('Error preparing chart data:', error);
+    } finally {
+      setIsChartLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -86,11 +133,18 @@ export default function CDCalculator() {
     setTimeout(() => setCopied(null), 1000);
   };
 
-  const growthChartData = breakdown.map(item => ({
-    year: `Year ${item.year}`,
-    Balance: item.balance,
-    Interest: item.interest,
-  }));
+  // Handle chart switching with background processing
+  const handleChartSwitch = async (chartType: 'growth' | 'breakdown') => {
+    if (activeChart === chartType) return;
+    
+    setIsChartLoading(true);
+    setActiveChart(chartType);
+    
+    // Simulate processing time for chart data preparation
+    setTimeout(() => {
+      setIsChartLoading(false);
+    }, 300);
+  };
 
   // Removed unused variable: tool
 
@@ -225,45 +279,58 @@ export default function CDCalculator() {
                 <h3 className="card-title text-base">Growth Chart</h3>
                 <div className="flex gap-1">
                   <button
-                    onClick={() => setActiveChart('growth')}
+                    onClick={() => handleChartSwitch('growth')}
                     className={`btn btn-xs ${activeChart === 'growth' ? 'btn-primary' : 'btn-ghost'}`}
+                    disabled={isChartLoading}
                   >
                     Growth
                   </button>
                   <button
-                    onClick={() => setActiveChart('breakdown')}
+                    onClick={() => handleChartSwitch('breakdown')}
                     className={`btn btn-xs ${activeChart === 'breakdown' ? 'btn-primary' : 'btn-ghost'}`}
+                    disabled={isChartLoading}
                   >
                     Breakdown
                   </button>
                 </div>
               </div>
               <div className="h-64">
-                {activeChart === 'growth' && (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={growthChartData}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="year" />
-                      <YAxis />
-                      <Tooltip formatter={(value) => `₹${formatNumber(Number(value))}`} />
-                      <Legend />
-                      <Line type="monotone" dataKey="Balance" stroke="#8884d8" activeDot={{ r: 8 }} />
-                      <Line type="monotone" dataKey="Interest" stroke="#10b981" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
-                )}
-                {activeChart === 'breakdown' && (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={growthChartData}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="year" />
-                      <YAxis />
-                      <Tooltip formatter={(value) => `₹${formatNumber(Number(value))}`} />
-                      <Legend />
-                      <Bar dataKey="Balance" fill="#8884d8" />
-                      <Bar dataKey="Interest" fill="#10b981" />
-                    </BarChart>
-                  </ResponsiveContainer>
+                {isChartLoading ? (
+                  <div className="flex items-center justify-center h-full">
+                    <div className="text-center">
+                      <div className="loading loading-spinner loading-lg text-primary mb-2"></div>
+                      <p className="text-sm text-base-content/60">Preparing chart...</p>
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    {activeChart === 'growth' && chartData.growth.length > 0 && (
+                      <ResponsiveContainer width="100%" height="100%">
+                        <LineChart data={chartData.growth}>
+                          <CartesianGrid strokeDasharray="3 3" />
+                          <XAxis dataKey="year" />
+                          <YAxis />
+                          <Tooltip formatter={(value) => `₹${formatNumber(Number(value))}`} />
+                          <Legend />
+                          <Line type="monotone" dataKey="Balance" stroke="#8884d8" activeDot={{ r: 8 }} />
+                          <Line type="monotone" dataKey="Interest" stroke="#10b981" activeDot={{ r: 8 }} />
+                        </LineChart>
+                      </ResponsiveContainer>
+                    )}
+                    {activeChart === 'breakdown' && chartData.breakdown.length > 0 && (
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={chartData.breakdown}>
+                          <CartesianGrid strokeDasharray="3 3" />
+                          <XAxis dataKey="year" />
+                          <YAxis />
+                          <Tooltip formatter={(value) => `₹${formatNumber(Number(value))}`} />
+                          <Legend />
+                          <Bar dataKey="Balance" fill="#8884d8" />
+                          <Bar dataKey="Interest" fill="#10b981" />
+                        </BarChart>
+                      </ResponsiveContainer>
+                    )}
+                  </>
                 )}
               </div>
             </div>

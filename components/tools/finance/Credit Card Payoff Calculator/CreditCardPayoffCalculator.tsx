@@ -70,6 +70,18 @@ export default function CreditCardPayoffCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [displayedMonths, setDisplayedMonths] = useState(12);
   const [selectedCurrency, setSelectedCurrency] = useState('INR');
+  const [isChartLoading, setIsChartLoading] = useState(false);
+  const [chartData, setChartData] = useState<{
+    breakdown: Array<{ name: string; value: number; fill: string }>;
+    progress: Array<{ month: number; balance: number }>;
+    interest: Array<{ month: number; principal: number; interest: number }>;
+    comparison: Array<{ name: string; 'Total Interest': number; 'Months to Payoff': number; 'Total Payments': number }>;
+  }>({
+    breakdown: [],
+    progress: [],
+    interest: [],
+    comparison: []
+  });
 
   // Calculate minimum payment for a card
   const calculateMinimumPayment = (card: CreditCard): number => {
@@ -392,15 +404,27 @@ export default function CreditCardPayoffCalculator() {
   };
 
   // Calculate all strategies
-  const calculatePayoff = () => {
+  const calculatePayoff = async () => {
     const avalanche = calculateAvalancheMethod();
     const snowball = calculateSnowballMethod();
     const custom = calculateCustomMethod();
     
-    setResults([avalanche, snowball, custom]);
+    const allResults = [avalanche, snowball, custom];
+    setResults(allResults);
     setSelectedResult(avalanche);
     setIsCalculated(true);
     setDisplayedMonths(12);
+    
+    // Prepare chart data in background
+    setIsChartLoading(true);
+    try {
+      const data = await prepareChartData(avalanche, allResults);
+      setChartData(data);
+    } catch (error) {
+      console.error('Error preparing chart data:', error);
+    } finally {
+      setIsChartLoading(false);
+    }
   };
 
   // Copy to clipboard
@@ -505,36 +529,57 @@ export default function CreditCardPayoffCalculator() {
     setSelectedResult(null);
     setIsCalculated(false);
     setDisplayedMonths(12);
+    setChartData({
+      breakdown: [],
+      progress: [],
+      interest: [],
+      comparison: []
+    });
+    setIsChartLoading(false);
   };
 
-  // Prepare data for charts
-  const breakdownData = selectedResult ? [
-    { name: 'Principal', value: selectedResult.totalPayments - selectedResult.totalInterest },
-    { name: 'Interest', value: selectedResult.totalInterest }
-  ] : [];
+  // Prepare chart data in background
+  const prepareChartData = async (selectedResult: PayoffStrategy | null, results: PayoffStrategy[]) => {
+    return new Promise<{
+      breakdown: Array<{ name: string; value: number; fill: string }>;
+      progress: Array<{ month: number; balance: number }>;
+      interest: Array<{ month: number; principal: number; interest: number }>;
+      comparison: Array<{ name: string; 'Total Interest': number; 'Months to Payoff': number; 'Total Payments': number }>;
+    }>((resolve) => {
+      // Use setTimeout to move to next tick and avoid blocking UI
+      setTimeout(() => {
+        const breakdownData = selectedResult ? [
+          { name: 'Principal', value: selectedResult.totalPayments - selectedResult.totalInterest, fill: '#0088FE' },
+          { name: 'Interest', value: selectedResult.totalInterest, fill: '#FF8042' }
+        ] : [];
 
-  const COLORS = ['#0088FE', '#FF8042'];
+        const progressData = selectedResult?.schedule.map(row => ({
+          month: row.month,
+          balance: row.remainingBalance
+        })) || [];
 
-  // Prepare progress data
-  const progressData = selectedResult?.schedule.map(row => ({
-    month: row.month,
-    balance: row.remainingBalance
-  })) || [];
+        const interestData = selectedResult?.schedule.map(row => ({
+          month: row.month,
+          principal: row.principal,
+          interest: row.interest
+        })) || [];
 
-  // Prepare interest data
-  const interestData = selectedResult?.schedule.map(row => ({
-    month: row.month,
-    interest: row.interest,
-    principal: row.principal
-  })) || [];
+        const comparisonData = results.map(result => ({
+          name: result.name,
+          'Total Interest': result.totalInterest,
+          'Months to Payoff': result.monthsToPayoff,
+          'Total Payments': result.totalPayments
+        }));
 
-  // Prepare comparison data
-  const comparisonData = results.map(result => ({
-    method: result.name,
-    months: result.monthsToPayoff,
-    interest: result.totalInterest,
-    savings: result.interestSavings
-  }));
+        resolve({
+          breakdown: breakdownData,
+          progress: progressData,
+          interest: interestData,
+          comparison: comparisonData
+        });
+      }, 0);
+    });
+  };
 
   // Custom tooltips
   const ProgressTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number }>; label?: string }) => {
@@ -566,6 +611,19 @@ export default function CreditCardPayoffCalculator() {
       );
     }
     return null;
+  };
+
+  // Handle chart switching with background processing
+  const handleChartSwitch = async (chartType: 'breakdown' | 'progress' | 'interest' | 'comparison') => {
+    if (activeChart === chartType) return;
+    
+    setIsChartLoading(true);
+    setActiveChart(chartType);
+    
+    // Simulate processing time for chart data preparation
+    setTimeout(() => {
+      setIsChartLoading(false);
+    }, 300);
   };
 
   const totalBalance = cards.reduce((sum, card) => sum + card.balance, 0);
@@ -758,59 +816,6 @@ export default function CreditCardPayoffCalculator() {
                 <span className="hidden sm:inline">Clear</span>
               </button>
             </div>
-
-            {/* Credit Card Payoff Formula */}
-            <div className="card bg-base-200/30 border border-base-300/50">
-              <div className="card-body p-4">
-                <h3 className="card-title text-sm font-medium text-base-content/80 mb-2">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                  </svg>
-                  Credit Card Payoff Formulas
-                </h3>
-                <div className="text-sm text-base-content/70 space-y-3">
-                  {/* Minimum Payment Formula */}
-                  <div>
-                    <div className="font-semibold text-xs text-base-content/80 mb-1">Minimum Payment:</div>
-                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
-                      <div className="text-sm font-semibold">
-                        {cards[0]?.minimumPaymentType === 'percentage' ? 'Min Payment = Balance × (Min%) / 100' : 'Min Payment = Fixed Amount'}
-                      </div>
-                    </div>
-                  </div>
-                  
-                  {/* Interest Calculation Formula */}
-                  <div>
-                    <div className="font-semibold text-xs text-base-content/80 mb-1">Monthly Interest:</div>
-                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
-                      <div className="text-sm font-semibold">Interest = Balance × (Annual Rate ÷ 12 ÷ 100)</div>
-                    </div>
-                  </div>
-                  
-                  {/* Payoff Strategy Formulas */}
-                  <div>
-                    <div className="font-semibold text-xs text-base-content/80 mb-1">Payoff Strategies:</div>
-                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
-                      <div className="text-sm font-semibold">
-                        Avalanche: Pay highest interest first<br/>
-                        Snowball: Pay lowest balance first<br/>
-                        Custom: Distribute proportionally
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                    <div><strong>Balance</strong> = Current card balance</div>
-                    <div><strong>Rate</strong> = Annual interest rate</div>
-                    <div><strong>Min%</strong> = Minimum payment percentage</div>
-                    <div><strong>Payment</strong> = Monthly payment amount</div>
-                  </div>
-                  <div className="text-xs text-base-content/60 mt-2 p-2 bg-base-100 rounded border">
-                    <strong>Credit Card Features:</strong> High interest rates (15-25%), compound interest, minimum payments often only cover interest. Payoff strategies can save thousands in interest.
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -936,26 +941,30 @@ export default function CreditCardPayoffCalculator() {
                   <h3 className="card-title text-base">Visual Analysis</h3>
                   <div className="flex gap-1">
                     <button
-                      onClick={() => setActiveChart('breakdown')}
+                      onClick={() => handleChartSwitch('breakdown')}
                       className={`btn btn-xs ${activeChart === 'breakdown' ? 'btn-primary' : 'btn-ghost'}`}
+                      disabled={isChartLoading}
                     >
                       Breakdown
                     </button>
                     <button
-                      onClick={() => setActiveChart('progress')}
+                      onClick={() => handleChartSwitch('progress')}
                       className={`btn btn-xs ${activeChart === 'progress' ? 'btn-primary' : 'btn-ghost'}`}
+                      disabled={isChartLoading}
                     >
                       Progress
                     </button>
                     <button
-                      onClick={() => setActiveChart('interest')}
+                      onClick={() => handleChartSwitch('interest')}
                       className={`btn btn-xs ${activeChart === 'interest' ? 'btn-primary' : 'btn-ghost'}`}
+                      disabled={isChartLoading}
                     >
                       Interest
                     </button>
                     <button
-                      onClick={() => setActiveChart('comparison')}
+                      onClick={() => handleChartSwitch('comparison')}
                       className={`btn btn-xs ${activeChart === 'comparison' ? 'btn-primary' : 'btn-ghost'}`}
+                      disabled={isChartLoading}
                     >
                       Compare
                     </button>
@@ -963,98 +972,109 @@ export default function CreditCardPayoffCalculator() {
                 </div>
                 
                 <div className="h-64">
-                  {activeChart === 'breakdown' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <PieChart>
-                        <Pie
-                          data={breakdownData}
-                          cx="50%"
-                          cy="50%"
-                          labelLine={false}
-                          outerRadius={80}
-                          fill="#8884d8"
-                          dataKey="value"
-                          label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(1)}%`}
-                        >
-                          {breakdownData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                          ))}
-                        </Pie>
-                        <Tooltip 
-                          formatter={(value) => [`${getCurrencySymbol(selectedCurrency)}${Number(value).toLocaleString()}`, '']}
-                        />
-                        <Legend />
-                      </PieChart>
-                    </ResponsiveContainer>
-                  )}
-                  
-                  {activeChart === 'progress' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <LineChart
-                        data={progressData}
-                        margin={{
-                          top: 10,
-                          right: 30,
-                          left: 0,
-                          bottom: 0,
-                        }}
-                      >
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="month" />
-                        <YAxis 
-                          tickFormatter={(value) => `${getCurrencySymbol(selectedCurrency)}${(value / 1000).toFixed(0)}k`}
-                        />
-                        <Tooltip content={<ProgressTooltip />} />
-                        <Line type="monotone" dataKey="balance" stroke="#8884d8" strokeWidth={2} dot={false} />
-                        <Legend />
-                      </LineChart>
-                    </ResponsiveContainer>
-                  )}
-                  
-                  {activeChart === 'interest' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <LineChart
-                        data={interestData}
-                        margin={{
-                          top: 10,
-                          right: 30,
-                          left: 0,
-                          bottom: 0,
-                        }}
-                      >
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="month" />
-                        <YAxis 
-                          tickFormatter={(value) => `${getCurrencySymbol(selectedCurrency)}${(value / 1000).toFixed(0)}k`}
-                        />
-                        <Tooltip content={<InterestTooltip />} />
-                        <Line type="monotone" dataKey="principal" stroke="#0088FE" strokeWidth={2} dot={false} />
-                        <Line type="monotone" dataKey="interest" stroke="#FF8042" strokeWidth={2} dot={false} />
-                        <Legend />
-                      </LineChart>
-                    </ResponsiveContainer>
-                  )}
-                  
-                  {activeChart === 'comparison' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart
-                        data={comparisonData}
-                        margin={{
-                          top: 10,
-                          right: 30,
-                          left: 0,
-                          bottom: 0,
-                        }}
-                      >
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="method" />
-                        <YAxis />
-                        <Tooltip />
-                        <Legend />
-                        <Bar dataKey="months" fill="#0088FE" name="Months" />
-                        <Bar dataKey="interest" fill="#FF8042" name="Interest" />
-                      </BarChart>
-                    </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex justify-center items-center h-full">
+                      <svg className="animate-spin h-10 w-10 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                      </svg>
+                    </div>
+                  ) : (
+                    <>
+                      {activeChart === 'breakdown' && (
+                        <ResponsiveContainer width="100%" height="100%">
+                          <PieChart>
+                            <Pie
+                              data={chartData.breakdown}
+                              cx="50%"
+                              cy="50%"
+                              labelLine={false}
+                              outerRadius={80}
+                              fill="#8884d8"
+                              dataKey="value"
+                              label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(1)}%`}
+                            >
+                              {chartData.breakdown.map((entry, index) => (
+                                <Cell key={`cell-${index}`} fill={entry.fill} />
+                              ))}
+                            </Pie>
+                            <Tooltip 
+                              formatter={(value) => [`${getCurrencySymbol(selectedCurrency)}${Number(value).toLocaleString()}`, '']}
+                            />
+                            <Legend />
+                          </PieChart>
+                        </ResponsiveContainer>
+                      )}
+                      
+                      {activeChart === 'progress' && (
+                        <ResponsiveContainer width="100%" height="100%">
+                          <LineChart
+                            data={chartData.progress}
+                            margin={{
+                              top: 10,
+                              right: 30,
+                              left: 0,
+                              bottom: 0,
+                            }}
+                          >
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="month" />
+                            <YAxis 
+                              tickFormatter={(value) => `${getCurrencySymbol(selectedCurrency)}${(value / 1000).toFixed(0)}k`}
+                            />
+                            <Tooltip content={<ProgressTooltip />} />
+                            <Line type="monotone" dataKey="balance" stroke="#8884d8" strokeWidth={2} dot={false} />
+                            <Legend />
+                          </LineChart>
+                        </ResponsiveContainer>
+                      )}
+                      
+                      {activeChart === 'interest' && (
+                        <ResponsiveContainer width="100%" height="100%">
+                          <LineChart
+                            data={chartData.interest}
+                            margin={{
+                              top: 10,
+                              right: 30,
+                              left: 0,
+                              bottom: 0,
+                            }}
+                          >
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="month" />
+                            <YAxis 
+                              tickFormatter={(value) => `${getCurrencySymbol(selectedCurrency)}${(value / 1000).toFixed(0)}k`}
+                            />
+                            <Tooltip content={<InterestTooltip />} />
+                            <Line type="monotone" dataKey="principal" stroke="#0088FE" strokeWidth={2} dot={false} />
+                            <Line type="monotone" dataKey="interest" stroke="#FF8042" strokeWidth={2} dot={false} />
+                            <Legend />
+                          </LineChart>
+                        </ResponsiveContainer>
+                      )}
+                      
+                      {activeChart === 'comparison' && (
+                        <ResponsiveContainer width="100%" height="100%">
+                          <BarChart
+                            data={chartData.comparison}
+                            margin={{
+                              top: 10,
+                              right: 30,
+                              left: 0,
+                              bottom: 0,
+                            }}
+                          >
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="name" />
+                            <YAxis />
+                            <Tooltip />
+                            <Legend />
+                            <Bar dataKey="Months to Payoff" fill="#0088FE" name="Months" />
+                            <Bar dataKey="Total Interest" fill="#FF8042" name="Interest" />
+                          </BarChart>
+                        </ResponsiveContainer>
+                      )}
+                    </>
                   )}
                 </div>
               </div>
@@ -1163,6 +1183,59 @@ export default function CreditCardPayoffCalculator() {
           </div>
         </div>
       )}
+
+         {/* Credit Card Payoff Formula */}
+         <div className="card bg-base-200/30 border border-base-300/50">
+              <div className="card-body p-4">
+                <h3 className="card-title text-sm font-medium text-base-content/80 mb-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                  </svg>
+                  Credit Card Payoff Formulas
+                </h3>
+                <div className="text-sm text-base-content/70 space-y-3">
+                  {/* Minimum Payment Formula */}
+                  <div>
+                    <div className="font-semibold text-xs text-base-content/80 mb-1">Minimum Payment:</div>
+                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
+                      <div className="text-sm font-semibold">
+                        {cards[0]?.minimumPaymentType === 'percentage' ? 'Min Payment = Balance × (Min%) / 100' : 'Min Payment = Fixed Amount'}
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {/* Interest Calculation Formula */}
+                  <div>
+                    <div className="font-semibold text-xs text-base-content/80 mb-1">Monthly Interest:</div>
+                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
+                      <div className="text-sm font-semibold">Interest = Balance × (Annual Rate ÷ 12 ÷ 100)</div>
+                    </div>
+                  </div>
+                  
+                  {/* Payoff Strategy Formulas */}
+                  <div>
+                    <div className="font-semibold text-xs text-base-content/80 mb-1">Payoff Strategies:</div>
+                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
+                      <div className="text-sm font-semibold">
+                        Avalanche: Pay highest interest first<br/>
+                        Snowball: Pay lowest balance first<br/>
+                        Custom: Distribute proportionally
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                    <div><strong>Balance</strong> = Current card balance</div>
+                    <div><strong>Rate</strong> = Annual interest rate</div>
+                    <div><strong>Min%</strong> = Minimum payment percentage</div>
+                    <div><strong>Payment</strong> = Monthly payment amount</div>
+                  </div>
+                  <div className="text-xs text-base-content/60 mt-2 p-2 bg-base-100 rounded border">
+                    <strong>Credit Card Features:</strong> High interest rates (15-25%), compound interest, minimum payments often only cover interest. Payoff strategies can save thousands in interest.
+                  </div>
+                </div>
+              </div>
+            </div>
     </div>
   );
 }
