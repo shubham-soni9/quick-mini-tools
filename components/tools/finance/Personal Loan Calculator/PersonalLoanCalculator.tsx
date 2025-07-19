@@ -422,10 +422,10 @@ export default function PersonalLoanCalculator() {
     setIsChartLoading(true);
     setActiveChart(chartType);
     
-    // Use setTimeout to ensure UI update happens before heavy processing
+    // Simulate processing time for chart data preparation
     setTimeout(() => {
       setIsChartLoading(false);
-    }, 50);
+    }, 300);
   };
 
   return (
