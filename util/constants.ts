@@ -2,7 +2,7 @@
  * Application constants
  */
 
-export const APP_VERSION = '0.0.3';
+export const APP_VERSION = '0.0.4';
 
 export const APP_NAME = 'Quick Mini Tools';
 
