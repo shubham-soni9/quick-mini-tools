@@ -3,39 +3,14 @@
 This document lists all FAQ files in the physics folder that contain less than 10 questions in their array.
 
 ## Summary
-- **Total files found**: 59
+- **Total files found**: 54
 - **Location**: `components/tools/physics/`
 - **Criteria**: Files ending with `Faqs.ts` containing less than 10 questions
-- **Note**: This file was updated to include all 59 files (previously had only 54)
+- **Note**: Angular Frequency Calculator, Angular Momentum Calculator, Arrow Speed Calculator, Bernoulli Equation Calculator, and Buoyancy Calculator have been updated to 50 questions
 
 ## Files List
 
-### 3 Questions Each (59 files)
-
-1. **Angular Frequency Calculator**
-   - File: `angularfrequencycalculatorFaqs.ts`
-   - Path: `components/tools/physics/Angular Frequency Calculator/angularfrequencycalculatorFaqs.ts`
-   - Size: 480 bytes
-
-2. **Angular Momentum Calculator**
-   - File: `angularmomentumcalculatorFaqs.ts`
-   - Path: `components/tools/physics/Angular Momentum Calculator/angularmomentumcalculatorFaqs.ts`
-   - Size: 483 bytes
-
-3. **Arrow Speed Calculator**
-   - File: `arrowspeedcalculatorFaqs.ts`
-   - Path: `components/tools/physics/Arrow Speed Calculator/arrowspeedcalculatorFaqs.ts`
-   - Size: 475 bytes
-
-4. **Bernoulli Equation Calculator**
-   - File: `bernoulliequationcalculatorFaqs.ts`
-   - Path: `components/tools/physics/Bernoulli Equation Calculator/bernoulliequationcalculatorFaqs.ts`
-   - Size: 482 bytes
-
-5. **Buoyancy Calculator**
-   - File: `buoyancycalculatorFaqs.ts`
-   - Path: `components/tools/physics/Buoyancy Calculator/buoyancycalculatorFaqs.ts`
-   - Size: 449 bytes
+### 3 Questions Each (54 files)
 
 6. **Bullet Energy Calculator**
    - File: `bulletenergycalculatorFaqs.ts`
