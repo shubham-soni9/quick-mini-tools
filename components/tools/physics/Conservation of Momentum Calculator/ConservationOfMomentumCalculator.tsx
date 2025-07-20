@@ -49,6 +49,7 @@ export default function MomentumCalculator() {
 
   const [isCalculated, setIsCalculated] = useState(false);
   const [results, setResults] = useState<CalculationResult | null>(null);
+  const [copied, setCopied] = useState<'summary' | 'table' | null>(null);
 
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -263,7 +264,7 @@ export default function MomentumCalculator() {
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                 </svg>
-                <span>Copy Summary</span>
+                <span>{copied === 'summary' ? 'Copied!' : 'Copy Summary'}</span>
               </button>
               <button 
                 onClick={clearAll}
@@ -286,7 +287,7 @@ export default function MomentumCalculator() {
               <button
                 onClick={calculateMomentum}
                 className="btn btn-primary w-full btn-lg"
-                disabled={Object.values(system).filter((val, key) => key !== 'variableToSolve' && system.variableToSolve !== Object.keys(system)[key]).some(val => !val || val === '')}
+                disabled={Object.entries(system).filter(([key]) => key !== 'variableToSolve' && system.variableToSolve !== key).some(([, val]) => !val || val === '')}
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
@@ -426,7 +427,7 @@ export default function MomentumCalculator() {
                       <div className="flex flex-wrap gap-2">
                         <button
                           onClick={downloadCSV}
-                          disabled={!results || results.errorMessage}
+                          disabled={!results || !!results.errorMessage}
                           className="btn btn-outline btn-sm"
                         >
                           <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -439,13 +440,13 @@ export default function MomentumCalculator() {
                             `Object 1: Mass ${system.mass1}kg, Initial Velocity ${system.initialVelocity1}m/s, Final Velocity ${system.finalVelocity1}m/s\nObject 2: Mass ${system.mass2}kg, Initial Velocity ${system.initialVelocity2}m/s, Final Velocity ${system.finalVelocity2}m/s\nTotal Initial Momentum: ${results?.totalInitialMomentum.toFixed(2)} kg·m/s\nTotal Final Momentum: ${results?.totalFinalMomentum.toFixed(2)} kg·m/s`,
                             'table'
                           )}
-                          disabled={!results || results.errorMessage}
+                          disabled={!results || !!results.errorMessage}
                           className="btn btn-outline btn-sm"
                         >
                           <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                           </svg>
-                          Copy Results
+                          {copied === 'table' ? 'Copied!' : 'Copy Results'}
                         </button>
                       </div>
                     </div>

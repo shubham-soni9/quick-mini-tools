@@ -589,8 +589,7 @@ export default function RefractionCalculator() {
                 onClick={() => copyToClipboard(
                   calculationHistory.map(h => 
                     `Incident: ${h.incidentAngle}°, n₁: ${h.refractiveIndex1}, n₂: ${h.refractiveIndex2}, Refracted: ${h.refractedAngle}°`
-                  ).join('\n'),
-                  'history'
+                  ).join('\n')
                 )}
                 className="btn btn-outline btn-sm"
               >

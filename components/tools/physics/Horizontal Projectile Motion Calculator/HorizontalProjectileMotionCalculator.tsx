@@ -134,7 +134,7 @@ export default function HorizontalProjectileMotionCalculator({
           <p className="font-semibold">Time: {Number(label).toFixed(2)} s</p>
           {payload.map((entry, index: number) => (
             <p key={index} style={{ color: entry.color }}>
-              {`${entry.name}: ${entry.value.toFixed(2)} ${entry.unit || ''}`}
+              {`${entry.name}: ${entry.value.toFixed(2)}`}
             </p>
           ))}
         </div>
@@ -473,8 +473,7 @@ export default function HorizontalProjectileMotionCalculator({
                           onClick={() => copyToClipboard(
                             summaryData.map(row => 
                               `${row.name}: ${row.value.toFixed(2)}${row.unit}`
-                            ).join('\n'),
-                            'data'
+                            ).join('\n')
                           )}
                           disabled={summaryData.length === 0}
                           className="btn btn-outline btn-sm"

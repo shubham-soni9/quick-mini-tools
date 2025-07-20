@@ -233,7 +233,7 @@ export default function ImpactEnergyCalculator({
                            <CartesianGrid strokeDasharray="3 3" />
                            <XAxis type="number" tickFormatter={(value) => new Intl.NumberFormat('en-US', { notation: 'compact', compactDisplay: 'short' }).format(value)}/>
                            <YAxis type="category" dataKey="name" width={100}/>
-                           <Tooltip formatter={(value: number, props) => [`${value.toLocaleString()} ${props.payload.unit}`]}/>
+                           <Tooltip formatter={(value: number, name) => [`${value.toLocaleString()} ${comparisonData.find(item => item.name === name)?.unit || ''}`]}/>
                            <Legend />
                            <Bar dataKey="value" name="Calculated Value">
                                {comparisonData.map((entry, index) => (

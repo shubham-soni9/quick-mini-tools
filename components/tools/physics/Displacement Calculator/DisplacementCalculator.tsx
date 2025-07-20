@@ -52,6 +52,7 @@ export default function DisplacementCalculator({
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'displacement' | 'velocity'>('displacement');
   const [displayedRows, setDisplayedRows] = useState(10);
+  const [copied, setCopied] = useState<'summary' | 'table' | null>(null);
 
 
   // --- Core Calculation Logic ---
@@ -134,7 +135,7 @@ export default function DisplacementCalculator({
   // --- Custom Chart Tooltips for better UX ---
   const CustomTooltip = ({ active, payload, label }: {
     active?: boolean;
-    payload?: Array<{ value: number; name?: string }>;
+    payload?: Array<{ value: number; name?: string; payload?: MotionDataPoint }>;
     label?: string;
   }) => {
     if (active && payload && payload.length) {
@@ -143,10 +144,10 @@ export default function DisplacementCalculator({
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
           <p className="font-semibold">{`Time: ${label} ${units.time}`}</p>
           <p className="text-sm">
-            {`Displacement: ${data.displacement} ${units.distance}`}
+            {`Displacement: ${data?.displacement || 0} ${units.distance}`}
           </p>
           <p className="text-sm">
-            {`Velocity: ${data.velocity} ${units.distance}/${units.time}`}
+            {`Velocity: ${data?.velocity || 0} ${units.distance}/${units.time}`}
           </p>
         </div>
       );
@@ -279,7 +280,7 @@ export default function DisplacementCalculator({
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                 </svg>
-                <span>Copy Summary</span>
+                <span>{copied === 'summary' ? 'Copied!' : 'Copy Summary'}</span>
               </button>
               <button 
                 onClick={handleClear}
@@ -431,7 +432,7 @@ export default function DisplacementCalculator({
                           <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                           </svg>
-                          Copy Data
+                          {copied === 'table' ? 'Copied!' : 'Copy Data'}
                         </button>
                       </div>
                     </div>

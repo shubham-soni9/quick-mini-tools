@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import {
   LineChart,
   Line,
@@ -696,7 +696,7 @@ export default function ResistanceCalculator() {
                         <YAxis 
                           tickFormatter={(value) => `${value.toFixed(0)}Ω`}
                         />
-                        <Tooltip formatter={(value) => [`${value.toFixed(2)}`, '']} />
+                        <Tooltip formatter={(value) => [`${Number(value).toFixed(2)}`, '']} />
                         <Line type="monotone" dataKey="resistance" stroke="#8884d8" strokeWidth={2} dot={false} />
                         <Legend />
                       </LineChart>
@@ -742,8 +742,7 @@ export default function ResistanceCalculator() {
                 onClick={() => copyToClipboard(
                   calculationHistory.map(calc => 
                     `V: ${calc.voltage}V, I: ${calc.current}A, R: ${calc.resistance.toFixed(2)}Ω, P: ${calc.power.toFixed(2)}W`
-                  ).join('\n'),
-                  'history'
+                  ).join('\n')
                 )}
                 className="btn btn-outline btn-sm"
               >

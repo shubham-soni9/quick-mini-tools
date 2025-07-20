@@ -266,8 +266,7 @@ export default function FrictionCalculator({
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
-                  `Mass: ${inputs.mass.toFixed(2)}kg\nCoefficient: ${inputs.coefficientOfFriction.toFixed(2)}\nApplied Force: ${inputs.appliedForce.toFixed(2)}N\nAngle: ${inputs.angle.toFixed(2)}°\nGravity: ${inputs.gravity.toFixed(2)}m/s²\nNormal Force: ${results?.normalForce.toFixed(2)}N\nFrictional Force: ${results?.frictionalForce.toFixed(2)}N\nNet Force: ${results?.netForce.toFixed(2)}N\nAcceleration: ${results?.acceleration.toFixed(2)}m/s²`,
-                  'summary'
+                  `Mass: ${inputs.mass.toFixed(2)}kg\nCoefficient: ${inputs.coefficientOfFriction.toFixed(2)}\nApplied Force: ${inputs.appliedForce.toFixed(2)}N\nAngle: ${inputs.angle.toFixed(2)}°\nGravity: ${inputs.gravity.toFixed(2)}m/s²\nNormal Force: ${results?.normalForce.toFixed(2)}N\nFrictional Force: ${results?.frictionalForce.toFixed(2)}N\nNet Force: ${results?.netForce.toFixed(2)}N\nAcceleration: ${results?.acceleration.toFixed(2)}m/s²`
                 )}
                 disabled={!isCalculated}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -435,8 +434,7 @@ export default function FrictionCalculator({
                           onClick={() => copyToClipboard(
                             forcesData.map(row => 
                               `${row.name}: ${row.value.toFixed(2)}N`
-                            ).join('\n'),
-                            'data'
+                            ).join('\n')
                           )}
                           disabled={forcesData.length === 0}
                           className="btn btn-outline btn-sm"

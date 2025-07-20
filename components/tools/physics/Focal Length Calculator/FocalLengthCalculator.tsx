@@ -249,8 +249,7 @@ export default function FocalLengthCalculator() {
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
-                  `Object Distance: ${focalData.objectDistance} cm\nImage Distance: ${focalData.imageDistance} cm\nFocal Length: ${focalData.focalLength} cm\nMagnification: ${focalData.magnification}x\nLens Power: ${focalData.power} D`,
-                  'summary'
+                  `Object Distance: ${focalData.objectDistance} cm\nImage Distance: ${focalData.imageDistance} cm\nFocal Length: ${focalData.focalLength} cm\nMagnification: ${focalData.magnification}x\nLens Power: ${focalData.power} D`
                 )}
                 disabled={!isCalculated}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -479,10 +478,9 @@ export default function FocalLengthCalculator() {
               <button
                 onClick={() => copyToClipboard(
                   calculationHistory.map(h => 
-                    `Object: ${h.objectDistance}cm, Image: ${h.imageDistance}cm, Focal: ${h.focalLength}cm, Magnification: ${h.magnification}x`
-                  ).join('\n'),
-                  'history'
-                )}
+                                      `Object: ${h.objectDistance}cm, Image: ${h.imageDistance}cm, Focal: ${h.focalLength}cm, Magnification: ${h.magnification}x`
+                ).join('\n')
+              )}
                 className="btn btn-outline btn-sm"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

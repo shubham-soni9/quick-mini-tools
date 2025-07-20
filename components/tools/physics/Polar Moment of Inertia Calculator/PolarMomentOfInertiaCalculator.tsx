@@ -496,7 +496,7 @@ Radius of Gyration: ${inertiaData.radiusOfGyration} mm`;
                       label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(1)}%`}
                     >
                       {generateComparisonData().map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                        <Cell key={`cell-${index}`} fill={entry.color} />
                       ))}
                     </Pie>
                     <Tooltip content={<ComparisonTooltip />} />

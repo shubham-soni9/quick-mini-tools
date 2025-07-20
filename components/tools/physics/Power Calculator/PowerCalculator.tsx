@@ -611,7 +611,7 @@ export default function PowerCalculator() {
                         <YAxis 
                           tickFormatter={(value) => `${value.toFixed(0)}W`}
                         />
-                        <Tooltip formatter={(value) => [`${value.toFixed(2)}`, '']} />
+                        <Tooltip formatter={(value) => [`${Number(value).toFixed(2)}`, '']} />
                         <Line type="monotone" dataKey="power" stroke="#8884d8" strokeWidth={2} dot={false} />
                         <Legend />
                       </LineChart>

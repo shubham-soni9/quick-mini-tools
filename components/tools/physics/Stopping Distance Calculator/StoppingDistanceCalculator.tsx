@@ -18,6 +18,13 @@ import {
 type VelocityUnit = 'kph' | 'mph';
 type RoadCondition = 'dry' | 'wet' | 'icy';
 
+interface TooltipPayload {
+  payload?: {
+    reaction: number;
+    braking: number;
+  };
+}
+
 // --- Constants ---
 const VELOCITY_CONVERSIONS = { kph: 1 / 3.6, mph: 0.44704 }; // to m/s
 const DISTANCE_CONVERSIONS = { m: 1, ft: 3.28084 }; // from meters
@@ -253,7 +260,7 @@ export default function StoppingDistanceCalculator() {
                                <CartesianGrid strokeDasharray="3 3" />
                                <XAxis type="number" hide={true} />
                                <YAxis type="category" dataKey="name" hide={true} />
-                               <Tooltip formatter={(value:number, _name: string, props: unknown) => [`${value} ${outputUnit} (${Math.round((value / (props.payload.reaction + props.payload.braking)) * 100)}%)`]}/>
+                               <Tooltip formatter={(value:number, _name: string, props: TooltipPayload) => [`${value} ${outputUnit} (${props?.payload ? Math.round((value / (props.payload.reaction + props.payload.braking)) * 100) : 0}%)`]}/>
                                <Legend verticalAlign="top"/>
                                <Bar dataKey="reaction" name="Reaction Distance" stackId="a" fill="#8884d8" />
                                <Bar dataKey="braking" name="Braking Distance" stackId="a" fill="#82ca9d" />

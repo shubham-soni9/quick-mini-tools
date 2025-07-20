@@ -237,7 +237,13 @@ export default function TimeDilationCalculator() {
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
           <p className="font-semibold">Velocity: {label}c</p>
           <p className="text-sm">
-            Dilated Time: <span className="font-medium">{payload[0].value.toFixed(2)} s</span>
+            Dilated Time:{" "}
+            <span className="font-medium">
+              {payload && payload[0] && typeof payload[0].value === "number"
+                ? payload[0].value.toFixed(2)
+                : "--"}{" "}
+              s
+            </span>
           </p>
         </div>
       );
@@ -251,7 +257,12 @@ export default function TimeDilationCalculator() {
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
           <p className="font-semibold">Velocity: {label}c</p>
           <p className="text-sm">
-            Lorentz Factor: <span className="font-medium">{payload[0].value.toFixed(2)}</span>
+            Lorentz Factor:{" "}
+            <span className="font-medium">
+              {payload && payload[0] && typeof payload[0].value === "number"
+                ? payload[0].value.toFixed(2)
+                : "--"}
+            </span>
           </p>
         </div>
       );

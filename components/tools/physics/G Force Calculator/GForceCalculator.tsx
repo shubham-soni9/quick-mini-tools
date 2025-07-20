@@ -468,8 +468,7 @@ export default function GForceCalculator() {
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
-                  `G-Force: ${gForceDetails.gForce.toFixed(3)} g\nCentripetal Force: ${gForceDetails.centripetalForce.toFixed(2)} N\nAngular Velocity: ${gForceDetails.angularVelocity.toFixed(3)} rad/s\nFrequency: ${gForceDetails.frequency.toFixed(3)} Hz`,
-                  'summary'
+                  `G-Force: ${gForceDetails.gForce.toFixed(3)} g\nCentripetal Force: ${gForceDetails.centripetalForce.toFixed(2)} N\nAngular Velocity: ${gForceDetails.angularVelocity.toFixed(3)} rad/s\nFrequency: ${gForceDetails.frequency.toFixed(3)} Hz`
                 )}
                 disabled={gForceDetails.gForce === 0}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -760,8 +759,7 @@ export default function GForceCalculator() {
                       onClick={() => copyToClipboard(
                         timeAnalysis.map(item => 
                           `Time: ${item.time} s, Velocity: ${item.velocity.toFixed(2)} m/s, Acceleration: ${item.acceleration.toFixed(2)} m/s², G-Force: ${item.gForce.toFixed(3)} g, Centripetal Force: ${item.centripetalForce.toFixed(2)} N`
-                        ).join('\n'),
-                        'analysis'
+                        ).join('\n')
                       )}
                       disabled={timeAnalysis.length === 0}
                       className="btn btn-outline btn-sm"

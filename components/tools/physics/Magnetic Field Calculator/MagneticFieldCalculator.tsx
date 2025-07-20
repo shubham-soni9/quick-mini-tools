@@ -613,7 +613,7 @@ export default function MagneticFieldCalculator() {
                         <YAxis 
                           tickFormatter={(value) => `${value.toExponential(1)}`}
                         />
-                        <Tooltip formatter={(value) => [`${value.toExponential(2)}`, '']} />
+                        <Tooltip formatter={(value) => [`${Number(value).toExponential(2)}`, '']} />
                         <Line type="monotone" dataKey="field" stroke="#8884d8" strokeWidth={2} dot={false} />
                         <Legend />
                       </LineChart>

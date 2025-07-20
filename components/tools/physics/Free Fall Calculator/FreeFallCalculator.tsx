@@ -266,8 +266,7 @@ export default function FreeFallCalculator() {
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
-                  `Initial Height: ${fallDetails.initialHeight}m\nInitial Velocity: ${fallDetails.initialVelocity}m/s\nGravity: ${fallDetails.gravity}m/s²\nTime to Ground: ${fallDetails.timeToGround.toFixed(2)}s\nImpact Velocity: ${Math.abs(fallDetails.impactVelocity).toFixed(2)}m/s`,
-                  'summary'
+                  `Initial Height: ${fallDetails.initialHeight}m\nInitial Velocity: ${fallDetails.initialVelocity}m/s\nGravity: ${fallDetails.gravity}m/s²\nTime to Ground: ${fallDetails.timeToGround.toFixed(2)}s\nImpact Velocity: ${Math.abs(fallDetails.impactVelocity).toFixed(2)}m/s`
                 )}
                 disabled={!isCalculated}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -417,8 +416,7 @@ export default function FreeFallCalculator() {
                       onClick={() => copyToClipboard(
                         timeSeriesData.map(row => 
                           `Time: ${row.time}s, Height: ${row.height}m, Velocity: ${row.velocity}m/s`
-                        ).join('\n'),
-                        'data'
+                        ).join('\n')
                       )}
                       disabled={timeSeriesData.length === 0}
                       className="btn btn-outline btn-sm"
