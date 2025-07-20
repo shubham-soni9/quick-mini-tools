@@ -133,12 +133,10 @@ export default function AngularMomentumCalculator({
 
   const RelationTooltip = ({
     active,
-    payload,
-    label
+    payload
   }: {
     active?: boolean;
     payload?: Array<{value: number, payload: {velocity: number}}>;
-    label?: string;
   }) => {
     if (active && payload && payload.length) {
       return (

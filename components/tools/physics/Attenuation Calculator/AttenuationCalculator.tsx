@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -52,7 +52,6 @@ export default function AttenuationCalculator() {
   });
 
   const [frequencyResponse, setFrequencyResponse] = useState<FrequencyResponse[]>([]);
-  const [copied, setCopied] = useState<null | 'summary' | 'response'>(null);
   const [activeChart, setActiveChart] = useState<'attenuation' | 'gain' | 'frequency' | 'comparison'>('attenuation');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);
@@ -153,10 +152,8 @@ export default function AttenuationCalculator() {
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'response') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   // Clear all
@@ -185,7 +182,7 @@ export default function AttenuationCalculator() {
     { name: 'Loss', value: (attenuationDetails.attenuationType === 'voltage' ? attenuationDetails.inputVoltage : attenuationDetails.inputPower) - (attenuationDetails.attenuationType === 'voltage' ? attenuationDetails.outputVoltage : attenuationDetails.outputPower) }
   ] : [];
 
-  const COLORS = ['#0088FE', '#00C49F', '#FF8042'];
+
 
   // Prepare frequency response data
   const frequencyData = frequencyResponse.map(item => ({

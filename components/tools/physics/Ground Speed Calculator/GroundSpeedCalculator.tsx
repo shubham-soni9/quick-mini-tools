@@ -376,8 +376,8 @@ export default function GroundSpeedCalculator() {
                     <div className="divider"></div>
                     <div className="flex justify-between items-center">
                       <span className="text-base-content/70">Headwind/Tailwind:</span>
-                      <span className={`font-semibold ${results?.headwind < 0 ? 'text-success' : 'text-error'}`}>
-                        {results?.headwind.toFixed(2)} kts
+                      <span className={`font-semibold ${results?.headwind !== undefined && results.headwind < 0 ? 'text-success' : 'text-error'}`}>
+                        {results?.headwind !== undefined ? results.headwind.toFixed(2) : '--'} kts
                       </span>
                     </div>
                     <div className="flex justify-between items-center">

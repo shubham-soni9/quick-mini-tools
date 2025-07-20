@@ -243,8 +243,9 @@ export default function AccelerationCalculator() {
       setError(null);
       setIsCalculated(true);
 
-    } catch (e: any) {
-        setError(e.message || "An error occurred during calculation. Check your inputs.");
+    } catch (e: unknown) {
+        const errorMessage = e instanceof Error ? e.message : "An error occurred during calculation. Check your inputs.";
+        setError(errorMessage);
         setResult(null);
         setIsCalculated(false);
     }

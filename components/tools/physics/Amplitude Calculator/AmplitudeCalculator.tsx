@@ -183,7 +183,7 @@ export default function AmplitudeCalculator() {
               </label>
               <select
                 value={inputType}
-                onChange={(e) => setInputType(e.target.value as any)}
+                onChange={(e) => setInputType(e.target.value as 'peak' | 'peakToPeak' | 'rms' | 'average')}
                 className="select select-bordered"
               >
                 <option value="peak">Peak (Vp)</option>

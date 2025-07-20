@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
+import { CustomTooltipProps } from '../../../lib/types';
 import {
   LineChart,
   Line,
@@ -249,7 +250,12 @@ export default function BallisticCoefficientCalculator() {
     URL.revokeObjectURL(url);
   };
 
-  const CustomTooltip = ({ active, payload, label, unit }: any) => {
+  const CustomTooltip = ({ 
+    active, 
+    payload, 
+    label, 
+    unit 
+  }: CustomTooltipProps) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">

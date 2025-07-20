@@ -49,7 +49,7 @@ const AngleOfBankingCalculatorAbout = () => {
               <div>
                 <h3 className="text-xl font-medium mb-2">2. Normal Force (N)</h3>
                 <p className="text-sm text-base-content/70 mb-3">
-                  The Normal Force is the support force from the road surface, acting perpendicular (at a 90° angle) to the road itself. Because the road is banked at an angle `θ`, the Normal Force is also tilted at that same angle `θ` from the vertical.
+                  The Normal Force is the support force from the road surface, acting perpendicular (at a 90° angle) to the road itself. Because the road is banked at an angle θ, the Normal Force is also tilted at that same angle θ from the vertical.
                 </p>
               </div>
             </div>
