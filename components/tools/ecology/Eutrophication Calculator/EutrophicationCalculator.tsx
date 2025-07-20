@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -24,11 +24,14 @@ export default function EutrophicationCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
+  const [chartData, setChartData] = useState<Array<{nitrogenLoad: number, eutrophicationIndex: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
-  const calculateEutrophication = () => {
+  const calculateEutrophication = async () => {
     if (nitrogenLoad < 0 || phosphorusLoad < 0 || waterBodyVolume <= 0) {
       setError('Nutrient loads must be non-negative. Water body volume must be positive.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -39,6 +42,17 @@ export default function EutrophicationCalculator() {
     const index = (nitrogenLoad + (phosphorusLoad * 10)) / waterBodyVolume * 1000;
     setEutrophicationIndex(parseFloat(index.toFixed(2)));
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    setTimeout(() => {
+      const data = [];
+      for (let i = 0; i <= 500; i += 50) {
+        const simulatedIndex = (i + (phosphorusLoad * 10)) / waterBodyVolume * 1000;
+        data.push({ nitrogenLoad: i, eutrophicationIndex: parseFloat(simulatedIndex.toFixed(2)) });
+      }
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -48,17 +62,9 @@ export default function EutrophicationCalculator() {
     setEutrophicationIndex(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
-
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const data = [];
-    for (let i = 0; i <= 500; i += 50) {
-      const simulatedIndex = (i + (phosphorusLoad * 10)) / waterBodyVolume * 1000;
-      data.push({ nitrogenLoad: i, eutrophicationIndex: parseFloat(simulatedIndex.toFixed(2)) });
-    }
-    return data;
-  }, [isCalculated, phosphorusLoad, waterBodyVolume]);
 
   return (
     <div className="space-y-4">
@@ -135,16 +141,26 @@ export default function EutrophicationCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Eutrophication Index vs. Nitrogen Load</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="nitrogenLoad" label={{ value: "Annual Nitrogen Load (kg/year)", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Eutrophication Index", angle: -90, position: "insideLeft" }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line type="monotone" dataKey="eutrophicationIndex" stroke="#10b981" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="nitrogenLoad" label={{ value: "Annual Nitrogen Load (kg/year)", position: "insideBottom", offset: 0 }} />
+                        <YAxis label={{ value: "Eutrophication Index", angle: -90, position: "insideLeft" }} />
+                        <Tooltip />
+                        <Legend />
+                        <Line type="monotone" dataKey="eutrophicationIndex" stroke="#10b981" activeDot={{ r: 8 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

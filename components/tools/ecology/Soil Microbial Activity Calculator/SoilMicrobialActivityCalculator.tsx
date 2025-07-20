@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -33,13 +33,17 @@ export default function SoilMicrobialActivityCalculator() {
   // UI State
   const [isCalculated, setIsCalculated] = useState(false);
   const [showAbout, setShowAbout] = useState(true);
+  const [respirationData, setRespirationData] = useState<Array<{name: string, value: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic (Simplified for Demonstration) ---
-  const calculateMicrobialActivity = () => {
+  const calculateMicrobialActivity = async () => {
     // Validate inputs
     if (co2Evolved <= 0 || soilMass <= 0 || incubationTime <= 0) {
       setError('CO2 Evolved, Soil Mass, and Incubation Time must be positive numbers.');
       setIsCalculated(false);
+      setRespirationData([]);
+      setIsChartLoading(false);
       return;
     }
     setError('');
@@ -67,15 +71,16 @@ export default function SoilMicrobialActivityCalculator() {
       activityLevel: activityLevel,
     });
     setIsCalculated(true);
-  };
+    setIsChartLoading(true);
+    setRespirationData([]);
 
-  // --- Data for Charts (Memoized) ---
-  const respirationData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Microbial Respiration Rate', value: results.microbialRespirationRate }
-    ];
-  }, [isCalculated, results.microbialRespirationRate]);
+    setTimeout(() => {
+      setRespirationData([
+        { name: 'Microbial Respiration Rate', value: parseFloat(microbialRespirationRate.toFixed(2)) }
+      ]);
+      setIsChartLoading(false);
+    }, 0);
+  };
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -87,6 +92,8 @@ export default function SoilMicrobialActivityCalculator() {
     setResults({ microbialRespirationRate: 0, activityLevel: 'Low' });
     setIsCalculated(false);
     setError('');
+    setRespirationData([]);
+    setIsChartLoading(false);
   };
 
   const getActivityLevelColor = (level: string) => {
@@ -222,18 +229,28 @@ export default function SoilMicrobialActivityCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={respirationData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
-                       <CartesianGrid strokeDasharray="3 3" />
-                       <XAxis dataKey="name" />
-                       <YAxis>
-                           <Label value="Rate (mg CO2-C / kg soil / day)" angle={-90} position="insideLeft" style={{ textAnchor: 'middle' }} />
-                       </YAxis>
-                       <Tooltip />
-                       <Legend />
-                       <Bar dataKey="value" name="Microbial Respiration Rate" fill="#10b981" />
-                    </BarChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : respirationData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={respirationData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
+                         <CartesianGrid strokeDasharray="3 3" />
+                         <XAxis dataKey="name" />
+                         <YAxis>
+                             <Label value="Rate (mg CO2-C / kg soil / day)" angle={-90} position="insideLeft" style={{ textAnchor: 'middle' }} />
+                         </YAxis>
+                         <Tooltip />
+                         <Legend />
+                         <Bar dataKey="value" name="Microbial Respiration Rate" fill="#10b981" />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

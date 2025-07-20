@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -33,18 +33,27 @@ export default function WaterStressCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'stress' | 'availability'>('stress');
   const [showAbout, setShowAbout] = useState(true);
+  const [stressIndexData, setStressIndexData] = useState<Array<{name: string, value: number}>>([]);
+  const [availabilityData, setAvailabilityData] = useState<Array<{name: string, value: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic ---
-  const calculateWaterStress = () => {
+  const calculateWaterStress = async () => {
     // Validate inputs
     if (totalWaterWithdrawal <= 0 || availableRenewableWater <= 0 || population <= 0) {
       setError('All input values must be positive numbers.');
       setIsCalculated(false);
+      setStressIndexData([]);
+      setAvailabilityData([]);
+      setIsChartLoading(false);
       return;
     }
     if (totalWaterWithdrawal > availableRenewableWater) {
         setError('Total Water Withdrawal cannot exceed Available Renewable Water.');
         setIsCalculated(false);
+        setStressIndexData([]);
+        setAvailabilityData([]);
+        setIsChartLoading(false);
         return;
     }
     setError('');
@@ -70,22 +79,20 @@ export default function WaterStressCalculator() {
       stressLevel: stressLevel,
     });
     setIsCalculated(true);
+    setIsChartLoading(true);
+    setStressIndexData([]);
+    setAvailabilityData([]);
+
+    setTimeout(() => {
+      setStressIndexData([
+        { name: 'Water Stress Index', value: parseFloat(waterStressIndex.toFixed(2)) }
+      ]);
+      setAvailabilityData([
+        { name: 'Per Capita Availability', value: parseFloat(perCapitaAvailability.toFixed(2)) }
+      ]);
+      setIsChartLoading(false);
+    }, 0);
   };
-
-  // --- Data for Charts (Memoized) ---
-  const stressIndexData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Water Stress Index', value: results.waterStressIndex }
-    ];
-  }, [isCalculated, results.waterStressIndex]);
-
-  const availabilityData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Per Capita Availability', value: results.perCapitaAvailability }
-    ];
-  }, [isCalculated, results.perCapitaAvailability]);
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -95,6 +102,9 @@ export default function WaterStressCalculator() {
     setResults({ waterStressIndex: 0, perCapitaAvailability: 0, stressLevel: 'Low' });
     setIsCalculated(false);
     setError('');
+    setStressIndexData([]);
+    setAvailabilityData([]);
+    setIsChartLoading(false);
   };
 
   const getStressLevelColor = (level: string) => {
@@ -217,7 +227,11 @@ export default function WaterStressCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {activeChart === 'stress' && (
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : activeChart === 'stress' && stressIndexData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={stressIndexData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -230,9 +244,7 @@ export default function WaterStressCalculator() {
                            <Bar dataKey="value" name="Water Stress Index" fill="#10b981" />
                         </BarChart>
                      </ResponsiveContainer>
-                  )}
-
-                   {activeChart === 'availability' && (
+                  ) : activeChart === 'availability' && availabilityData.length > 0 ? (
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={availabilityData} layout="vertical" margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
                         <CartesianGrid strokeDasharray="3 3" />
@@ -242,6 +254,10 @@ export default function WaterStressCalculator() {
                         <Bar dataKey="value" name="Per Capita Availability" barSize={40} fill="hsl(var(--su))" />
                       </BarChart>
                     </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
                   )}
                 </div>
               </div>

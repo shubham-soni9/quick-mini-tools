@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -40,13 +40,19 @@ export default function SedimentTransportCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'shear' | 'transport'>('shear');
   const [showAbout, setShowAbout] = useState(true);
+  const [shearStressData, setShearStressData] = useState<Array<{name: string, value: number}>>([]);
+  const [transportRateData, setTransportRateData] = useState<Array<{name: string, value: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic (Simplified for Demonstration) ---
-  const calculateSedimentTransport = () => {
+  const calculateSedimentTransport = async () => {
     // Validate inputs
     if (flowVelocity <= 0 || particleDiameter <= 0 || waterDepth <= 0 || channelSlope <= 0) {
       setError('All input values must be positive numbers.');
       setIsCalculated(false);
+      setShearStressData([]);
+      setTransportRateData([]);
+      setIsChartLoading(false);
       return;
     }
     setError('');
@@ -81,23 +87,21 @@ export default function SedimentTransportCalculator() {
       transportOccurs: transportOccurs,
     });
     setIsCalculated(true);
+    setIsChartLoading(true);
+    setShearStressData([]);
+    setTransportRateData([]);
+
+    setTimeout(() => {
+      setShearStressData([
+        { name: 'Actual Shear Stress', value: parseFloat(actualShearStress.toFixed(4)) },
+        { name: 'Critical Shear Stress', value: parseFloat(criticalShearStress.toFixed(4)) }
+      ]);
+      setTransportRateData([
+        { name: 'Sediment Transport Rate', value: parseFloat(transportRate.toFixed(2)) }
+      ]);
+      setIsChartLoading(false);
+    }, 0);
   };
-
-  // --- Data for Charts (Memoized) ---
-  const shearStressData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Actual Shear Stress', value: results.actualShearStress },
-      { name: 'Critical Shear Stress', value: results.criticalShearStress }
-    ];
-  }, [isCalculated, results.actualShearStress, results.criticalShearStress]);
-
-  const transportRateData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Sediment Transport Rate', value: results.transportRate }
-    ];
-  }, [isCalculated, results.transportRate]);
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -108,6 +112,9 @@ export default function SedimentTransportCalculator() {
     setResults({ actualShearStress: 0, criticalShearStress: 0, transportRate: 0, transportOccurs: false });
     setIsCalculated(false);
     setError('');
+    setShearStressData([]);
+    setTransportRateData([]);
+    setIsChartLoading(false);
   };
 
   return (
@@ -247,7 +254,11 @@ export default function SedimentTransportCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {activeChart === 'shear' && (
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : activeChart === 'shear' && shearStressData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={shearStressData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -263,9 +274,7 @@ export default function SedimentTransportCalculator() {
                            </Bar>
                         </BarChart>
                      </ResponsiveContainer>
-                  )}
-
-                   {activeChart === 'transport' && (
+                  ) : activeChart === 'transport' && transportRateData.length > 0 ? (
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={transportRateData} layout="vertical" margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
                         <CartesianGrid strokeDasharray="3 3" />
@@ -275,6 +284,10 @@ export default function SedimentTransportCalculator() {
                         <Bar dataKey="value" name="Sediment Transport Rate" barSize={40} fill="hsl(var(--in))" />
                       </BarChart>
                     </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
                   )}
                 </div>
               </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -33,23 +33,35 @@ export default function RecyclingEfficiencyCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'rates' | 'efficiency'>('rates');
   const [showAbout, setShowAbout] = useState(true);
+  const [ratesData, setRatesData] = useState<Array<{name: string, value: number}>>([]);
+  const [efficiencyData, setEfficiencyData] = useState<Array<{name: string, value: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic ---
-  const calculateRecyclingEfficiency = () => {
+  const calculateRecyclingEfficiency = async () => {
     // Validate inputs
     if (totalWasteGenerated <= 0 || totalRecycledMaterial < 0 || recoverableMaterial < 0) {
       setError('Total Waste Generated must be positive. Other inputs must be non-negative.');
       setIsCalculated(false);
+      setRatesData([]);
+      setEfficiencyData([]);
+      setIsChartLoading(false);
       return;
     }
     if (totalRecycledMaterial > totalWasteGenerated) {
       setError('Total Recycled Material cannot exceed Total Waste Generated.');
       setIsCalculated(false);
+      setRatesData([]);
+      setEfficiencyData([]);
+      setIsChartLoading(false);
       return;
     }
     if (recoverableMaterial > totalRecycledMaterial) {
       setError('Recoverable Material cannot exceed Total Recycled Material.');
       setIsCalculated(false);
+      setRatesData([]);
+      setEfficiencyData([]);
+      setIsChartLoading(false);
       return;
     }
     setError('');
@@ -69,23 +81,21 @@ export default function RecyclingEfficiencyCalculator() {
       overallEfficiency: parseFloat(overallEfficiency.toFixed(2)),
     });
     setIsCalculated(true);
+    setIsChartLoading(true);
+    setRatesData([]);
+    setEfficiencyData([]);
+
+    setTimeout(() => {
+      setRatesData([
+        { name: 'Recycling Rate', value: parseFloat(recyclingRate.toFixed(2)) },
+        { name: 'Overall Efficiency', value: parseFloat(overallEfficiency.toFixed(2)) }
+      ]);
+      setEfficiencyData([
+        { name: 'Recovery Efficiency', value: parseFloat(recoveryEfficiency.toFixed(2)) }
+      ]);
+      setIsChartLoading(false);
+    }, 0);
   };
-
-  // --- Data for Charts (Memoized) ---
-  const ratesData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Recycling Rate', value: results.recyclingRate },
-      { name: 'Overall Efficiency', value: results.overallEfficiency }
-    ];
-  }, [isCalculated, results.recyclingRate, results.overallEfficiency]);
-
-  const efficiencyData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Recovery Efficiency', value: results.recoveryEfficiency }
-    ];
-  }, [isCalculated, results.recoveryEfficiency]);
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -95,6 +105,9 @@ export default function RecyclingEfficiencyCalculator() {
     setResults({ recyclingRate: 0, recoveryEfficiency: 0, overallEfficiency: 0 });
     setIsCalculated(false);
     setError('');
+    setRatesData([]);
+    setEfficiencyData([]);
+    setIsChartLoading(false);
   };
 
   return (
@@ -208,7 +221,11 @@ export default function RecyclingEfficiencyCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {activeChart === 'rates' && (
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : activeChart === 'rates' && ratesData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={ratesData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -224,9 +241,7 @@ export default function RecyclingEfficiencyCalculator() {
                            </Bar>
                         </BarChart>
                      </ResponsiveContainer>
-                  )}
-
-                   {activeChart === 'efficiency' && (
+                  ) : activeChart === 'efficiency' && efficiencyData.length > 0 ? (
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={efficiencyData} layout="vertical" margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
                         <CartesianGrid strokeDasharray="3 3" />
@@ -236,6 +251,10 @@ export default function RecyclingEfficiencyCalculator() {
                         <Bar dataKey="value" name="Recovery Efficiency" barSize={40} fill="hsl(var(--ac))" />
                       </BarChart>
                     </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
                   )}
                 </div>
               </div>

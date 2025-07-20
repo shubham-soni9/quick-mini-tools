@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -32,6 +32,8 @@ export default function SoilErosionCalculator() {
   // UI State
   const [isCalculated, setIsCalculated] = useState(false);
   const [showAbout, setShowAbout] = useState(true);
+  const [soilLossData, setSoilLossData] = useState<Array<{name: string, value: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic (Universal Soil Loss Equation - USLE) ---
   // A = R * K * LS * C * P
@@ -41,11 +43,13 @@ export default function SoilErosionCalculator() {
   // LS = Slope length-steepness factor
   // C = Cover-management factor
   // P = Support practice factor
-  const calculateSoilErosion = () => {
+  const calculateSoilErosion = async () => {
     // Validate inputs
     if (rainfallErosivity <= 0 || soilErodibility <= 0 || slopeLengthSteepness <= 0 || coverManagement < 0 || supportPractice < 0) {
       setError('All input values must be positive numbers (except C and P which can be 0).');
       setIsCalculated(false);
+      setSoilLossData([]);
+      setIsChartLoading(false);
       return;
     }
     setError('');
@@ -56,15 +60,16 @@ export default function SoilErosionCalculator() {
       predictedSoilLoss: parseFloat(predictedSoilLoss.toFixed(2)),
     });
     setIsCalculated(true);
-  };
+    setIsChartLoading(true);
+    setSoilLossData([]);
 
-  // --- Data for Charts (Memoized) ---
-  const soilLossData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Predicted Soil Loss', value: results.predictedSoilLoss }
-    ];
-  }, [isCalculated, results.predictedSoilLoss]);
+    setTimeout(() => {
+      setSoilLossData([
+        { name: 'Predicted Soil Loss', value: parseFloat(predictedSoilLoss.toFixed(2)) }
+      ]);
+      setIsChartLoading(false);
+    }, 0);
+  };
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -76,6 +81,8 @@ export default function SoilErosionCalculator() {
     setResults({ predictedSoilLoss: 0 });
     setIsCalculated(false);
     setError('');
+    setSoilLossData([]);
+    setIsChartLoading(false);
   };
 
   return (
@@ -203,18 +210,28 @@ export default function SoilErosionCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={soilLossData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
-                       <CartesianGrid strokeDasharray="3 3" />
-                       <XAxis dataKey="name" />
-                       <YAxis>
-                           <Label value="Soil Loss (tonnes/ha/year)" angle={-90} position="insideLeft" style={{ textAnchor: 'middle' }} />
-                       </YAxis>
-                       <Tooltip />
-                       <Legend />
-                       <Bar dataKey="value" name="Predicted Soil Loss" fill="#10b981" />
-                    </BarChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : soilLossData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={soilLossData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
+                         <CartesianGrid strokeDasharray="3 3" />
+                         <XAxis dataKey="name" />
+                         <YAxis>
+                             <Label value="Soil Loss (tonnes/ha/year)" angle={-90} position="insideLeft" style={{ textAnchor: 'middle' }} />
+                         </YAxis>
+                         <Tooltip />
+                         <Legend />
+                         <Bar dataKey="value" name="Predicted Soil Loss" fill="#10b981" />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

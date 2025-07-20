@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -20,11 +20,14 @@ export default function AquaticToxicityCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
+  const [chartData, setChartData] = useState<Array<{concentration: number, toxicityUnit: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
-  const calculateAquaticToxicity = () => {
+  const calculateAquaticToxicity = async () => {
     if (concentration <= 0 || lc50 <= 0) {
       setError('Concentration and LC50 must be positive numbers.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -35,6 +38,18 @@ export default function AquaticToxicityCalculator() {
     setToxicityUnit(parseFloat(tu.toFixed(2)));
     setHazardQuotient(parseFloat(hq.toFixed(2)));
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    setTimeout(() => {
+      const data = [];
+      for (let i = 1; i <= 200; i += 10) {
+        const currentConcentration = i;
+        const tu = currentConcentration / lc50;
+        data.push({ concentration: currentConcentration, toxicityUnit: parseFloat(tu.toFixed(2)) });
+      }
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -44,18 +59,9 @@ export default function AquaticToxicityCalculator() {
     setHazardQuotient(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
-
-  const chartData = useMemo(() => {
-    if (lc50 <= 0) return [];
-    const data = [];
-    for (let i = 1; i <= 200; i += 10) {
-      const currentConcentration = i;
-      const tu = currentConcentration / lc50;
-      data.push({ concentration: currentConcentration, toxicityUnit: parseFloat(tu.toFixed(2)) });
-    }
-    return data;
-  }, [lc50]);
 
   return (
     <div className="space-y-4">
@@ -132,16 +138,26 @@ export default function AquaticToxicityCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Toxicity Unit vs. Concentration</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="concentration" label={{ value: "Concentration (e.g., mg/L)", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Toxicity Unit (TU)", angle: -90, position: "insideLeft" }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line type="monotone" dataKey="toxicityUnit" stroke="#3b82f6" activeDot={{ r: 8 }} strokeWidth={3} />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="concentration" label={{ value: "Concentration (e.g., mg/L)", position: "insideBottom", offset: 0 }} />
+                        <YAxis label={{ value: "Toxicity Unit (TU)", angle: -90, position: "insideLeft" }} />
+                        <Tooltip />
+                        <Legend />
+                        <Line type="monotone" dataKey="toxicityUnit" stroke="#3b82f6" activeDot={{ r: 8 }} strokeWidth={3} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

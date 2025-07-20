@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -32,13 +32,19 @@ export default function WetlandFunctionCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'scores' | 'values'>('scores');
   const [showAbout, setShowAbout] = useState(true);
+  const [functionScoreData, setFunctionScoreData] = useState<Array<{name: string, value: number}>>([]);
+  const [ecosystemValueData, setEcosystemValueData] = useState<Array<{name: string, value: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic ---
-  const calculateWetlandFunctions = () => {
+  const calculateWetlandFunctions = async () => {
     // Validate inputs
     if (wetlandArea <= 0 || waterQualityIndex < 0 || waterQualityIndex > 100 || biodiversityIndex < 0 || biodiversityIndex > 1) {
       setError('Please enter valid positive numbers for Wetland Area, Water Quality Index (0-100), and Biodiversity Index (0-1).');
       setIsCalculated(false);
+      setFunctionScoreData([]);
+      setEcosystemValueData([]);
+      setIsChartLoading(false);
       return;
     }
     setError('');
@@ -55,22 +61,20 @@ export default function WetlandFunctionCalculator() {
       ecosystemServicesValue: parseFloat(ecosystemServicesValue.toFixed(2)),
     });
     setIsCalculated(true);
+    setIsChartLoading(true);
+    setFunctionScoreData([]);
+    setEcosystemValueData([]);
+
+    setTimeout(() => {
+      setFunctionScoreData([
+        { name: 'Function Score', value: parseFloat(functionScore.toFixed(2)) }
+      ]);
+      setEcosystemValueData([
+        { name: 'Ecosystem Services Value', value: parseFloat(ecosystemServicesValue.toFixed(2)) }
+      ]);
+      setIsChartLoading(false);
+    }, 0);
   };
-
-  // --- Data for Charts (Memoized) ---
-  const functionScoreData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Function Score', value: results.functionScore }
-    ];
-  }, [isCalculated, results.functionScore]);
-
-  const ecosystemValueData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Ecosystem Services Value', value: results.ecosystemServicesValue }
-    ];
-  }, [isCalculated, results.ecosystemServicesValue]);
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -80,6 +84,9 @@ export default function WetlandFunctionCalculator() {
     setResults({ functionScore: 0, ecosystemServicesValue: 0 });
     setIsCalculated(false);
     setError('');
+    setFunctionScoreData([]);
+    setEcosystemValueData([]);
+    setIsChartLoading(false);
   };
 
   return (
@@ -187,7 +194,11 @@ export default function WetlandFunctionCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {activeChart === 'scores' && (
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : activeChart === 'scores' && functionScoreData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={functionScoreData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -200,9 +211,7 @@ export default function WetlandFunctionCalculator() {
                            <Bar dataKey="value" name="Function Score" fill="#10b981" />
                         </BarChart>
                      </ResponsiveContainer>
-                  )}
-
-                   {activeChart === 'values' && (
+                  ) : activeChart === 'values' && ecosystemValueData.length > 0 ? (
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={ecosystemValueData} layout="vertical" margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
                         <CartesianGrid strokeDasharray="3 3" />
@@ -212,6 +221,10 @@ export default function WetlandFunctionCalculator() {
                         <Bar dataKey="value" name="Ecosystem Services Value" barSize={40} fill="hsl(var(--su))" />
                       </BarChart>
                     </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
                   )}
                 </div>
               </div>

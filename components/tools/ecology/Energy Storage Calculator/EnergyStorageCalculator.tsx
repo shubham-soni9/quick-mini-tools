@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -16,54 +16,109 @@ import {
   Label
 } from 'recharts';
 
+interface EnergyStorageResults {
+  totalStoredEnergy: number;
+  roundTripEfficiency: number;
+  energyLoss: number;
+  costEfficiency: number;
+  environmentalImpact: number;
+  storageCapacity: number;
+}
+
 export default function EnergyStorageCalculator() {
   const [capacity, setCapacity] = useState<number>(100); // kWh
   const [chargeEfficiency, setChargeEfficiency] = useState<number>(0.9); // 0-1
   const [dischargeEfficiency, setDischargeEfficiency] = useState<number>(0.9); // 0-1
-  const [totalStoredEnergy, setTotalStoredEnergy] = useState<number>(0);
-  const [roundTripEfficiency, setRoundTripEfficiency] = useState<number>(0);
-  const [isCalculated, setIsCalculated] = useState(false);
-  const [error, setError] = useState('');
-  const [showAbout, setShowAbout] = useState(true);
+  const [isCalculated, setIsCalculated] = useState<boolean>(false);
+  const [results, setResults] = useState<EnergyStorageResults | null>(null);
+  const [error, setError] = useState<string>('');
+  const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
+  const [isChartLoading, setIsChartLoading] = useState<boolean>(false);
+  const [storageData, setStorageData] = useState<any[]>([]);
+  const [efficiencyData, setEfficiencyData] = useState<any[]>([]);
+  const [comparisonData, setComparisonData] = useState<any[]>([]);
 
-  const calculateEnergyStorage = () => {
+  const calculateEnergyStorage = async () => {
     if (capacity <= 0 || chargeEfficiency <= 0 || chargeEfficiency > 1 || dischargeEfficiency <= 0 || dischargeEfficiency > 1) {
       setError('Capacity must be positive. Efficiencies must be between 0 and 1.');
       setIsCalculated(false);
+      setStorageData([]);
+      setEfficiencyData([]);
+      setComparisonData([]);
+      setIsChartLoading(false);
       return;
     }
     setError('');
 
-    // Total Stored Energy = Capacity * Charge Efficiency
-    const calculatedTotalStoredEnergy = capacity * chargeEfficiency;
-    setTotalStoredEnergy(parseFloat(calculatedTotalStoredEnergy.toFixed(2)));
+    // Calculate energy storage metrics
+    const totalStoredEnergy = capacity * chargeEfficiency;
+    const roundTripEfficiency = chargeEfficiency * dischargeEfficiency;
+    const energyLoss = capacity - totalStoredEnergy;
+    const costEfficiency = roundTripEfficiency * 100; // Cost efficiency percentage
+    const environmentalImpact = energyLoss * 0.5; // CO2 equivalent
+    const storageCapacity = capacity;
 
-    // Round-Trip Efficiency = Charge Efficiency * Discharge Efficiency
-    const calculatedRoundTripEfficiency = chargeEfficiency * dischargeEfficiency;
-    setRoundTripEfficiency(parseFloat(calculatedRoundTripEfficiency.toFixed(2)));
+    const calculatedResults: EnergyStorageResults = {
+      totalStoredEnergy: parseFloat(totalStoredEnergy.toFixed(2)),
+      roundTripEfficiency: parseFloat(roundTripEfficiency.toFixed(2)),
+      energyLoss: parseFloat(energyLoss.toFixed(2)),
+      costEfficiency: parseFloat(costEfficiency.toFixed(2)),
+      environmentalImpact: parseFloat(environmentalImpact.toFixed(2)),
+      storageCapacity: parseFloat(storageCapacity.toFixed(2))
+    };
 
+    setResults(calculatedResults);
     setIsCalculated(true);
+    setIsChartLoading(true);
+    setStorageData([]);
+    setEfficiencyData([]);
+    setComparisonData([]);
+
+    // Generate chart data asynchronously
+    setTimeout(() => {
+      // Storage capacity vs stored energy
+      const storageSimulation = [];
+      for (let i = 10; i <= 500; i += 50) {
+        const simulatedStoredEnergy = i * chargeEfficiency;
+        storageSimulation.push({ 
+          capacity: i, 
+          storedEnergy: parseFloat(simulatedStoredEnergy.toFixed(2)) 
+        });
+      }
+      setStorageData(storageSimulation);
+
+      // Efficiency comparison
+      const efficiency = [
+        { metric: 'Charge Efficiency', value: chargeEfficiency * 100, color: '#3b82f6' },
+        { metric: 'Discharge Efficiency', value: dischargeEfficiency * 100, color: '#10b981' },
+        { metric: 'Round-Trip Efficiency', value: roundTripEfficiency * 100, color: '#f59e0b' }
+      ];
+      setEfficiencyData(efficiency);
+
+      // Storage system comparison
+      const comparison = [
+        { system: 'Current System', efficiency: roundTripEfficiency * 100, color: '#ef4444' },
+        { system: 'High Efficiency', efficiency: Math.min(95, roundTripEfficiency * 120), color: '#10b981' },
+        { system: 'Standard System', efficiency: 70, color: '#6b7280' }
+      ];
+      setComparisonData(comparison);
+
+      setIsChartLoading(false);
+    }, 0);
   };
 
-  const clearAll = () => {
+  const resetCalculator = () => {
     setCapacity(100);
     setChargeEfficiency(0.9);
     setDischargeEfficiency(0.9);
-    setTotalStoredEnergy(0);
-    setRoundTripEfficiency(0);
     setIsCalculated(false);
+    setResults(null);
     setError('');
+    setStorageData([]);
+    setEfficiencyData([]);
+    setComparisonData([]);
+    setIsChartLoading(false);
   };
-
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const data = [];
-    for (let i = 10; i <= 500; i += 50) {
-      const simulatedStoredEnergy = i * chargeEfficiency;
-      data.push({ capacity: i, storedEnergy: parseFloat(simulatedStoredEnergy.toFixed(2)) });
-    }
-    return data;
-  }, [isCalculated, chargeEfficiency]);
 
   return (
     <div className="space-y-4">
@@ -93,78 +148,154 @@ export default function EnergyStorageCalculator() {
               </label>
             </div>
             
-            <div className="flex justify-end">
-                <button onClick={clearAll} className="btn btn-outline btn-sm gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
-                    Clear All
-                </button>
+            <div className="flex gap-2">
+              <button onClick={calculateEnergyStorage} className="btn btn-primary flex-1">
+                Calculate Storage
+              </button>
+              <button onClick={resetCalculator} className="btn btn-outline">
+                Reset
+              </button>
             </div>
 
-            <div className="py-2">
-                <button onClick={() => setShowAbout(!showAbout)} className="btn btn-ghost btn-sm justify-start px-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 transition-transform" style={{ transform: showAbout ? 'rotate(0deg)' : 'rotate(-90deg)' }} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
-                    About this tool
-                </button>
-                {showAbout && (
-                    <div className="text-sm text-base-content/70 p-2 space-y-2">
-                        <p>The Energy Storage Calculator estimates the actual energy stored in a system and its overall round-trip efficiency, based on its rated capacity and charging/discharging efficiencies.</p>
-                        <p>Energy storage is the capture of energy produced at one time for use at a later time. It is crucial for integrating intermittent renewable energy sources like solar and wind into the grid.</p>
-                        <p className="font-mono text-xs bg-base-200 p-2 rounded-md">Total Stored Energy = Rated Capacity * Charge Efficiency</p>
-                        <p className="font-mono text-xs bg-base-200 p-2 rounded-md">Round-Trip Efficiency = Charge Efficiency * Discharge Efficiency</p>
+            {error && (
+              <div className="alert alert-error">
+                <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                <span>{error}</span>
+              </div>
+            )}
+
+            {results && (
+              <div className="card bg-base-200">
+                <div className="card-body">
+                  <h3 className="card-title text-lg">Storage Results</h3>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="stat">
+                      <div className="stat-title">Stored Energy</div>
+                      <div className="stat-value text-primary">{results.totalStoredEnergy} kWh</div>
                     </div>
-                )}
+                    <div className="stat">
+                      <div className="stat-title">Round-Trip Efficiency</div>
+                      <div className="stat-value text-secondary">{results.roundTripEfficiency * 100}%</div>
+                    </div>
+                    <div className="stat">
+                      <div className="stat-title">Energy Loss</div>
+                      <div className="stat-value text-accent">{results.energyLoss} kWh</div>
+                    </div>
+                    <div className="stat">
+                      <div className="stat-title">Cost Efficiency</div>
+                      <div className="stat-value text-info">{results.costEfficiency}%</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div className="py-2">
+              <button onClick={() => setShowAdvanced(!showAdvanced)} className="btn btn-ghost btn-sm justify-start px-2">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 transition-transform" style={{ transform: showAdvanced ? 'rotate(0deg)' : 'rotate(-90deg)' }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                </svg>
+                About this tool
+              </button>
+              {showAdvanced && (
+                <div className="mt-2 p-4 bg-base-200 rounded-lg text-sm">
+                  <p className="mb-2">
+                    <strong>Energy Storage</strong> calculates the actual energy that can be stored and retrieved from a storage system.
+                  </p>
+                  <p className="mb-2">
+                    <strong>Total Stored Energy:</strong> Capacity × Charge Efficiency
+                  </p>
+                  <p className="mb-2">
+                    <strong>Round-Trip Efficiency:</strong> Charge Efficiency × Discharge Efficiency
+                  </p>
+                  <p>
+                    <strong>Applications:</strong> Battery systems, pumped hydro storage, thermal storage, grid energy storage analysis.
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col lg:flex-row flex-1 space-y-4 lg:pl-4">
-          <div className="card bg-base-100">
-            <div className="card-body">
-              <button onClick={calculateEnergyStorage} className="btn btn-primary w-full btn-lg">
-                 Calculate Storage Metrics
-              </button>
-              {error && <p className="text-sm text-error text-center mt-2">{error}</p>}
-              {!isCalculated && !error && <p className="text-sm text-base-content/60 text-center mt-2">Enter values to estimate energy storage metrics</p>}
-            </div>
-          </div>
-
-          {isCalculated && (
-            <div className="card bg-base-100 shadow-xs">
-              <div className="card-body">
-                <h3 className="card-title text-base">Energy Storage Results</h3>
-                <div className="space-y-3 mt-2">
-                  <div className="flex justify-between items-center text-lg">
-                    <span className="text-base-content/70">Total Stored Energy:</span>
-                    <span className="font-bold text-primary">{totalStoredEnergy} kWh</span>
-                  </div>
-                  <div className="flex justify-between items-center text-lg">
-                    <span className="text-base-content/70">Round-Trip Efficiency:</span>
-                    <span className="font-bold text-accent">{roundTripEfficiency * 100}%</span>
-                  </div>
-                </div>
+        <div className="card bg-base-100 flex-1">
+          <div className="card-body">
+            <h3 className="card-title">Energy Storage Analysis</h3>
+            
+            {isChartLoading && (
+              <div className="flex items-center justify-center h-64">
+                <span className="loading loading-spinner loading-lg"></span>
+                <span className="ml-2">Generating charts...</span>
               </div>
-            </div>
-          )}
+            )}
 
-          {isCalculated && (
-            <div className="card bg-base-100 shadow-xs">
-              <div className="card-body">
-                <h3 className="card-title text-base">Total Stored Energy vs. Rated Capacity</h3>
-                <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+            {!isChartLoading && isCalculated && (
+              <div className="space-y-6">
+                {/* Storage Capacity vs Stored Energy Chart */}
+                <div>
+                  <h4 className="text-lg font-semibold mb-4">Storage Capacity vs Stored Energy</h4>
+                  <ResponsiveContainer width="100%" height={300}>
+                    <LineChart data={storageData}>
                       <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="capacity" label={{ value: "Rated Capacity (kWh)", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Total Stored Energy (kWh)", angle: -90, position: "insideLeft" }} />
+                      <XAxis dataKey="capacity" label={{ value: 'Storage Capacity (kWh)', position: 'insideBottom', offset: -10 }} />
+                      <YAxis label={{ value: 'Stored Energy (kWh)', angle: -90, position: 'insideLeft' }} />
                       <Tooltip />
                       <Legend />
-                      <Line type="monotone" dataKey="storedEnergy" stroke="#10b981" activeDot={{ r: 8 }} />
+                      <Line type="monotone" dataKey="storedEnergy" stroke="#3b82f6" strokeWidth={2} dot={false} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
+
+                {/* Efficiency Comparison Chart */}
+                <div>
+                  <h4 className="text-lg font-semibold mb-4">Efficiency Comparison</h4>
+                  <ResponsiveContainer width="100%" height={300}>
+                    <BarChart data={efficiencyData}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="metric" />
+                      <YAxis label={{ value: 'Efficiency (%)', angle: -90, position: 'insideLeft' }} />
+                      <Tooltip formatter={(value) => [`${value}%`, 'Efficiency']} />
+                      <Legend />
+                      <Bar dataKey="value" fill="#8884d8">
+                        {efficiencyData.map((entry, index) => (
+                          <Cell key={`cell-${index}`} fill={entry.color} />
+                        ))}
+                      </Bar>
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+
+                {/* System Comparison Chart */}
+                <div>
+                  <h4 className="text-lg font-semibold mb-4">Storage System Comparison</h4>
+                  <ResponsiveContainer width="100%" height={300}>
+                    <BarChart data={comparisonData}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="system" />
+                      <YAxis label={{ value: 'Efficiency (%)', angle: -90, position: 'insideLeft' }} />
+                      <Tooltip formatter={(value) => [`${value}%`, 'Efficiency']} />
+                      <Legend />
+                      <Bar dataKey="efficiency" fill="#8884d8">
+                        {comparisonData.map((entry, index) => (
+                          <Cell key={`cell-${index}`} fill={entry.color} />
+                        ))}
+                      </Bar>
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
               </div>
-            </div>
-          )}
+            )}
+
+            {!isCalculated && !isChartLoading && (
+              <div className="flex items-center justify-center h-64 text-base-content/50">
+                <div className="text-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 mx-auto mb-4 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                  <p>Enter storage capacity and efficiency values, then click Calculate to see storage analysis</p>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>

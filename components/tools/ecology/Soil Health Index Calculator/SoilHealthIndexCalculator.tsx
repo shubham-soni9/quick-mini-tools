@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   RadarChart,
   PolarGrid,
@@ -24,6 +24,8 @@ export default function SoilHealthIndexCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [showAbout, setShowAbout] = useState(true);
   const [error, setError] = useState('');
+  const [chartData, setChartData] = useState<Array<{subject: string, value: number, fullMark: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -31,17 +33,21 @@ export default function SoilHealthIndexCalculator() {
   };
 
   // --- Calculation Logic ---
-  const calculateSoilHealth = () => {
+  const calculateSoilHealth = async () => {
     const { organicMatter, ph, infiltration, earthworms } = inputs;
 
     if (organicMatter < 0 || ph < 0 || infiltration < 0 || earthworms < 0) {
       setError('All input values must be non-negative.');
       setIsCalculated(false);
+      setChartData([]);
+      setIsChartLoading(false);
       return;
     }
      if (ph > 14) {
       setError('pH value cannot exceed 14.');
       setIsCalculated(false);
+      setChartData([]);
+      setIsChartLoading(false);
       return;
     }
     setError('');
@@ -61,23 +67,19 @@ export default function SoilHealthIndexCalculator() {
       
     setSoilHealthIndex(parseFloat(index.toFixed(2)));
     setIsCalculated(true);
-  };
+    setIsChartLoading(true);
+    setChartData([]);
 
-  // --- Data for Chart ---
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const omScore = Math.max(0, Math.min((inputs.organicMatter / 5) * 10, 10));
-    const phScore = Math.max(0, 10 - Math.abs(inputs.ph - 6.8) * 2.5);
-    const infiltrationScore = Math.max(0, Math.min((inputs.infiltration / 10) * 10, 10));
-    const earthwormScore = Math.max(0, Math.min((inputs.earthworms / 10) * 10, 10));
-    
-    return [
-      { subject: 'Organic Matter', value: parseFloat(omScore.toFixed(2)), fullMark: 10 },
-      { subject: 'pH Level', value: parseFloat(phScore.toFixed(2)), fullMark: 10 },
-      { subject: 'Infiltration', value: parseFloat(infiltrationScore.toFixed(2)), fullMark: 10 },
-      { subject: 'Earthworms', value: parseFloat(earthwormScore.toFixed(2)), fullMark: 10 },
-    ];
-  }, [isCalculated, inputs]);
+    setTimeout(() => {
+      setChartData([
+        { subject: 'Organic Matter', value: parseFloat(omScore.toFixed(2)), fullMark: 10 },
+        { subject: 'pH Level', value: parseFloat(phScore.toFixed(2)), fullMark: 10 },
+        { subject: 'Infiltration', value: parseFloat(infiltrationScore.toFixed(2)), fullMark: 10 },
+        { subject: 'Earthworms', value: parseFloat(earthwormScore.toFixed(2)), fullMark: 10 },
+      ]);
+      setIsChartLoading(false);
+    }, 0);
+  };
 
   const getHealthLevel = () => {
     if (soilHealthIndex >= 8) return { text: "Excellent", color: "text-success" };
@@ -91,6 +93,8 @@ export default function SoilHealthIndexCalculator() {
     setSoilHealthIndex(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
 
   return (
@@ -172,15 +176,25 @@ export default function SoilHealthIndexCalculator() {
                 <div className="card-body">
                   <h3 className="card-title text-base mb-4">Soil Health Profile</h3>
                   <div className="h-80">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <RadarChart cx="50%" cy="50%" outerRadius="80%" data={chartData}>
-                        <PolarGrid />
-                        <PolarAngleAxis dataKey="subject" />
-                        <PolarRadiusAxis angle={30} domain={[0, 10]} />
-                        <Radar name="Indicator Score" dataKey="value" stroke="#10b981" fill="#10b981" fillOpacity={0.6} />
-                        <Tooltip />
-                      </RadarChart>
-                    </ResponsiveContainer>
+                    {isChartLoading ? (
+                      <div className="flex items-center justify-center h-full">
+                        <span className="loading loading-spinner loading-lg text-primary"></span>
+                      </div>
+                    ) : chartData.length > 0 ? (
+                      <ResponsiveContainer width="100%" height="100%">
+                        <RadarChart cx="50%" cy="50%" outerRadius="80%" data={chartData}>
+                          <PolarGrid />
+                          <PolarAngleAxis dataKey="subject" />
+                          <PolarRadiusAxis angle={30} domain={[0, 10]} />
+                          <Radar name="Indicator Score" dataKey="value" stroke="#10b981" fill="#10b981" fillOpacity={0.6} />
+                          <Tooltip />
+                        </RadarChart>
+                      </ResponsiveContainer>
+                    ) : (
+                      <div className="flex items-center justify-center h-full text-base-content/60">
+                        Click calculate to generate chart
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

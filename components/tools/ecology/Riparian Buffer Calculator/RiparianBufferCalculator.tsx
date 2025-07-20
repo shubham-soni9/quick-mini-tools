@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -34,13 +34,19 @@ export default function RiparianBufferCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'width' | 'functions'>('width');
   const [showAbout, setShowAbout] = useState(true);
+  const [widthData, setWidthData] = useState<Array<{name: string, value: number}>>([]);
+  const [functionsData, setFunctionsData] = useState<Array<{name: string, value: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic (Simplified for Demonstration) ---
-  const calculateBuffer = () => {
+  const calculateBuffer = async () => {
     // Validate inputs
     if (streamWidth <= 0 || slope < 0 || slope > 100 || vegetationDensity < 0 || vegetationDensity > 1) {
       setError('Please enter valid positive numbers for Stream Width, Slope (0-100%), and Vegetation Density (0-1).');
       setIsCalculated(false);
+      setWidthData([]);
+      setFunctionsData([]);
+      setIsChartLoading(false);
       return;
     }
     setError('');
@@ -70,23 +76,21 @@ export default function RiparianBufferCalculator() {
       bankStabilityScore: parseFloat(bankStabilityScore.toFixed(2)),
     });
     setIsCalculated(true);
+    setIsChartLoading(true);
+    setWidthData([]);
+    setFunctionsData([]);
+
+    setTimeout(() => {
+      setWidthData([
+        { name: 'Recommended Buffer Width', value: parseFloat(recommendedBufferWidth.toFixed(2)) }
+      ]);
+      setFunctionsData([
+        { name: 'Filtration Efficiency', value: parseFloat(filtrationEfficiency.toFixed(2)) },
+        { name: 'Bank Stability Score', value: parseFloat(bankStabilityScore.toFixed(2)) }
+      ]);
+      setIsChartLoading(false);
+    }, 0);
   };
-
-  // --- Data for Charts (Memoized) ---
-  const widthData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Recommended Buffer Width', value: results.recommendedBufferWidth }
-    ];
-  }, [isCalculated, results.recommendedBufferWidth]);
-
-  const functionsData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Filtration Efficiency', value: results.filtrationEfficiency },
-      { name: 'Bank Stability Score', value: results.bankStabilityScore }
-    ];
-  }, [isCalculated, results.filtrationEfficiency, results.bankStabilityScore]);
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -97,6 +101,9 @@ export default function RiparianBufferCalculator() {
     setResults({ recommendedBufferWidth: 0, filtrationEfficiency: 0, bankStabilityScore: 0 });
     setIsCalculated(false);
     setError('');
+    setWidthData([]);
+    setFunctionsData([]);
+    setIsChartLoading(false);
   };
 
   return (
@@ -223,7 +230,11 @@ export default function RiparianBufferCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {activeChart === 'width' && (
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : activeChart === 'width' && widthData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={widthData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -236,9 +247,7 @@ export default function RiparianBufferCalculator() {
                            <Bar dataKey="value" name="Recommended Buffer Width" fill="#10b981" />
                         </BarChart>
                      </ResponsiveContainer>
-                  )}
-
-                   {activeChart === 'functions' && (
+                  ) : activeChart === 'functions' && functionsData.length > 0 ? (
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={functionsData} margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
                         <CartesianGrid strokeDasharray="3 3" />
@@ -254,6 +263,10 @@ export default function RiparianBufferCalculator() {
                         </Bar>
                       </BarChart>
                     </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
                   )}
                 </div>
               </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -33,23 +33,35 @@ export default function SoilCompactionCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'porosity' | 'compaction'>('porosity');
   const [showAbout, setShowAbout] = useState(true);
+  const [porosityData, setPorosityData] = useState<Array<{name: string, value: number}>>([]);
+  const [compactionData, setCompactionData] = useState<Array<{name: string, value: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic ---
-  const calculateCompaction = () => {
+  const calculateCompaction = async () => {
     // Validate inputs
     if (currentBulkDensity <= 0 || particleDensity <= 0 || optimalBulkDensity <= 0) {
       setError('All density values must be positive numbers.');
       setIsCalculated(false);
+      setPorosityData([]);
+      setCompactionData([]);
+      setIsChartLoading(false);
       return;
     }
     if (currentBulkDensity >= particleDensity) {
         setError('Current Bulk Density must be less than Particle Density.');
         setIsCalculated(false);
+        setPorosityData([]);
+        setCompactionData([]);
+        setIsChartLoading(false);
         return;
     }
     if (optimalBulkDensity >= particleDensity) {
         setError('Optimal Bulk Density must be less than Particle Density.');
         setIsCalculated(false);
+        setPorosityData([]);
+        setCompactionData([]);
+        setIsChartLoading(false);
         return;
     }
     setError('');
@@ -75,22 +87,20 @@ export default function SoilCompactionCalculator() {
       compactionLevel: compactionLevel,
     });
     setIsCalculated(true);
+    setIsChartLoading(true);
+    setPorosityData([]);
+    setCompactionData([]);
+
+    setTimeout(() => {
+      setPorosityData([
+        { name: 'Total Porosity', value: parseFloat(totalPorosity.toFixed(2)) }
+      ]);
+      setCompactionData([
+        { name: 'Compaction Index', value: parseFloat(compactionIndex.toFixed(2)) }
+      ]);
+      setIsChartLoading(false);
+    }, 0);
   };
-
-  // --- Data for Charts (Memoized) ---
-  const porosityData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Total Porosity', value: results.totalPorosity }
-    ];
-  }, [isCalculated, results.totalPorosity]);
-
-  const compactionData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Compaction Index', value: results.compactionIndex }
-    ];
-  }, [isCalculated, results.compactionIndex]);
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -100,6 +110,9 @@ export default function SoilCompactionCalculator() {
     setResults({ totalPorosity: 0, compactionIndex: 0, compactionLevel: 'Optimal' });
     setIsCalculated(false);
     setError('');
+    setPorosityData([]);
+    setCompactionData([]);
+    setIsChartLoading(false);
   };
 
   const getCompactionLevelColor = (level: string) => {
@@ -222,7 +235,11 @@ export default function SoilCompactionCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {activeChart === 'porosity' && (
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : activeChart === 'porosity' && porosityData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={porosityData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -235,9 +252,7 @@ export default function SoilCompactionCalculator() {
                            <Bar dataKey="value" name="Total Porosity" fill="hsl(var(--p))" />
                         </BarChart>
                      </ResponsiveContainer>
-                  )}
-
-                   {activeChart === 'compaction' && (
+                  ) : activeChart === 'compaction' && compactionData.length > 0 ? (
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={compactionData} layout="vertical" margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
                         <CartesianGrid strokeDasharray="3 3" />
@@ -247,6 +262,10 @@ export default function SoilCompactionCalculator() {
                         <Bar dataKey="value" name="Compaction Index" barSize={40} fill="hsl(var(--ac))" />
                       </BarChart>
                     </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
                   )}
                 </div>
               </div>

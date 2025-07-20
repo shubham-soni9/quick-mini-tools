@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   PieChart,
   Pie,
@@ -45,13 +45,19 @@ export default function WasteGenerationCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'composition' | 'total'>('composition');
   const [showAbout, setShowAbout] = useState(true);
+  const [wasteCompositionData, setWasteCompositionData] = useState<Array<{name: string, value: number, color: string}>>([]);
+  const [totalWasteData, setTotalWasteData] = useState<Array<{name: string, value: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic ---
-  const calculateWasteGeneration = () => {
+  const calculateWasteGeneration = async () => {
     // Validate inputs
     if (population <= 0 || wastePerCapita <= 0 || calculationPeriod <= 0) {
       setError('Population, Waste per Capita, and Calculation Period must be positive numbers.');
       setIsCalculated(false);
+      setWasteCompositionData([]);
+      setTotalWasteData([]);
+      setIsChartLoading(false);
       return;
     }
 
@@ -59,6 +65,9 @@ export default function WasteGenerationCalculator() {
     if (totalPercentage !== 100) {
       setError(`Waste composition percentages must sum to 100%. Currently: ${totalPercentage}%`);
       setIsCalculated(false);
+      setWasteCompositionData([]);
+      setTotalWasteData([]);
+      setIsChartLoading(false);
       return;
     }
     setError('');
@@ -84,27 +93,25 @@ export default function WasteGenerationCalculator() {
       otherWasteMass: parseFloat(otherWasteMass.toFixed(2)),
     });
     setIsCalculated(true);
+    setIsChartLoading(true);
+    setWasteCompositionData([]);
+    setTotalWasteData([]);
+
+    setTimeout(() => {
+      setWasteCompositionData([
+        { name: 'Organic', value: parseFloat(organicWasteMass.toFixed(2)), color: '#8884d8' },
+        { name: 'Paper', value: parseFloat(paperWasteMass.toFixed(2)), color: '#82ca9d' },
+        { name: 'Plastic', value: parseFloat(plasticWasteMass.toFixed(2)), color: '#ffc658' },
+        { name: 'Glass', value: parseFloat(glassWasteMass.toFixed(2)), color: '#ff7300' },
+        { name: 'Metal', value: parseFloat(metalWasteMass.toFixed(2)), color: '#0088FE' },
+        { name: 'Other', value: parseFloat(otherWasteMass.toFixed(2)), color: '#FF8042' },
+      ]);
+      setTotalWasteData([
+        { name: 'Total Waste Generated', value: parseFloat(totalWasteGenerated.toFixed(2)) }
+      ]);
+      setIsChartLoading(false);
+    }, 0);
   };
-
-  // --- Data for Charts (Memoized) ---
-  const wasteCompositionData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Organic', value: results.organicWasteMass, color: '#8884d8' },
-      { name: 'Paper', value: results.paperWasteMass, color: '#82ca9d' },
-      { name: 'Plastic', value: results.plasticWasteMass, color: '#ffc658' },
-      { name: 'Glass', value: results.glassWasteMass, color: '#ff7300' },
-      { name: 'Metal', value: results.metalWasteMass, color: '#0088FE' },
-      { name: 'Other', value: results.otherWasteMass, color: '#FF8042' },
-    ];
-  }, [isCalculated, results]);
-
-  const totalWasteData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Total Waste Generated', value: results.totalWasteGenerated }
-    ];
-  }, [isCalculated, results.totalWasteGenerated]);
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -128,6 +135,9 @@ export default function WasteGenerationCalculator() {
     });
     setIsCalculated(false);
     setError('');
+    setWasteCompositionData([]);
+    setTotalWasteData([]);
+    setIsChartLoading(false);
   };
 
   return (
@@ -296,7 +306,11 @@ export default function WasteGenerationCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {activeChart === 'composition' && (
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : activeChart === 'composition' && wasteCompositionData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <PieChart>
                            <Pie
@@ -317,9 +331,7 @@ export default function WasteGenerationCalculator() {
                            <Legend />
                         </PieChart>
                      </ResponsiveContainer>
-                  )}
-
-                   {activeChart === 'total' && (
+                  ) : activeChart === 'total' && totalWasteData.length > 0 ? (
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={totalWasteData} layout="vertical" margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
                         <CartesianGrid strokeDasharray="3 3" />
@@ -329,6 +341,10 @@ export default function WasteGenerationCalculator() {
                         <Bar dataKey="value" name="Total Waste Generated" barSize={40} fill="#10b981" />
                       </BarChart>
                     </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
                   )}
                 </div>
               </div>

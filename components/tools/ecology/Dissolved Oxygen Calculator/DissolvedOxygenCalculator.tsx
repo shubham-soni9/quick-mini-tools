@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -24,11 +24,14 @@ export default function DissolvedOxygenCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
+  const [chartData, setChartData] = useState<Array<{temperature: number, theoreticalDO: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
-  const calculateDOSaturation = () => {
+  const calculateDOSaturation = async () => {
     if (measuredDO < 0 || temperature < -5 || temperature > 40 || salinity < 0) {
       setError('Measured DO must be non-negative. Temperature between -5 and 40°C. Salinity non-negative.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -42,6 +45,18 @@ export default function DissolvedOxygenCalculator() {
     const saturationPercentage = (measuredDO / theoreticalSaturationDO) * 100;
     setDoSaturation(parseFloat(saturationPercentage.toFixed(2)));
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    setTimeout(() => {
+      const data = [];
+      for (let t = 0; t <= 30; t += 2) {
+        let theoreticalDO = 14.652 - (0.41022 * t) + (0.007991 * t * t) - (0.00007777 * t * t * t);
+        theoreticalDO = theoreticalDO * (1 - 0.000975 * salinity);
+        data.push({ temperature: t, theoreticalDO: parseFloat(theoreticalDO.toFixed(2)) });
+      }
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -51,18 +66,9 @@ export default function DissolvedOxygenCalculator() {
     setDoSaturation(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
-
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const data = [];
-    for (let t = 0; t <= 30; t += 2) {
-      let theoreticalDO = 14.652 - (0.41022 * t) + (0.007991 * t * t) - (0.00007777 * t * t * t);
-      theoreticalDO = theoreticalDO * (1 - 0.000975 * salinity);
-      data.push({ temperature: t, theoreticalDO: parseFloat(theoreticalDO.toFixed(2)) });
-    }
-    return data;
-  }, [isCalculated, salinity]);
 
   return (
     <div className="space-y-4">
@@ -140,16 +146,26 @@ export default function DissolvedOxygenCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Theoretical Saturated DO vs. Temperature</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="temperature" label={{ value: "Water Temperature (°C)", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Theoretical Saturated DO (mg/L)", angle: -90, position: "insideLeft" }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line type="monotone" dataKey="theoreticalDO" stroke="#10b981" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="temperature" label={{ value: "Water Temperature (°C)", position: "insideBottom", offset: 0 }} />
+                        <YAxis label={{ value: "Theoretical Saturated DO (mg/L)", angle: -90, position: "insideLeft" }} />
+                        <Tooltip />
+                        <Legend />
+                        <Line type="monotone" dataKey="theoreticalDO" stroke="#10b981" activeDot={{ r: 8 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

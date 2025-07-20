@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -16,57 +16,115 @@ import {
   Label
 } from 'recharts';
 
+interface EnergyEfficiencyResults {
+  energyEfficiency: number;
+  energySaved: number;
+  efficiencyPercentage: number;
+  wastePercentage: number;
+  costSavings: number;
+  carbonReduction: number;
+}
+
 export default function EnergyEfficiencyCalculator() {
   const [energyInput, setEnergyInput] = useState<number>(100); // units of energy
   const [usefulEnergyOutput, setUsefulEnergyOutput] = useState<number>(70); // units of energy
-  const [energyEfficiency, setEnergyEfficiency] = useState<number>(0);
-  const [energySaved, setEnergySaved] = useState<number>(0);
-  const [isCalculated, setIsCalculated] = useState(false);
-  const [error, setError] = useState('');
-  const [showAbout, setShowAbout] = useState(true);
+  const [isCalculated, setIsCalculated] = useState<boolean>(false);
+  const [results, setResults] = useState<EnergyEfficiencyResults | null>(null);
+  const [error, setError] = useState<string>('');
+  const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
+  const [isChartLoading, setIsChartLoading] = useState<boolean>(false);
+  const [efficiencyData, setEfficiencyData] = useState<any[]>([]);
+  const [comparisonData, setComparisonData] = useState<any[]>([]);
+  const [breakdownData, setBreakdownData] = useState<any[]>([]);
 
-  const calculateEfficiency = () => {
+  const calculateEfficiency = async () => {
     if (energyInput <= 0 || usefulEnergyOutput < 0) {
       setError('Energy input must be positive. Useful energy output must be non-negative.');
       setIsCalculated(false);
+      setEfficiencyData([]);
+      setComparisonData([]);
+      setBreakdownData([]);
+      setIsChartLoading(false);
       return;
     }
     if (usefulEnergyOutput > energyInput) {
       setError('Useful energy output cannot exceed energy input.');
       setIsCalculated(false);
+      setEfficiencyData([]);
+      setComparisonData([]);
+      setBreakdownData([]);
+      setIsChartLoading(false);
       return;
     }
     setError('');
 
-    // Energy Efficiency = (Useful Energy Output / Energy Input) * 100
-    const calculatedEfficiency = (usefulEnergyOutput / energyInput) * 100;
-    setEnergyEfficiency(parseFloat(calculatedEfficiency.toFixed(2)));
+    // Calculate energy efficiency metrics
+    const energyEfficiency = (usefulEnergyOutput / energyInput) * 100;
+    const energySaved = energyInput - usefulEnergyOutput;
+    const efficiencyPercentage = energyEfficiency;
+    const wastePercentage = 100 - efficiencyPercentage;
+    const costSavings = energySaved * 0.1; // $0.1 per unit saved
+    const carbonReduction = energySaved * 0.5; // CO2 equivalent
 
-    // Energy Saved = Energy Input - Useful Energy Output (or wasted energy)
-    const calculatedEnergySaved = energyInput - usefulEnergyOutput;
-    setEnergySaved(parseFloat(calculatedEnergySaved.toFixed(2)));
+    const calculatedResults: EnergyEfficiencyResults = {
+      energyEfficiency: parseFloat(energyEfficiency.toFixed(2)),
+      energySaved: parseFloat(energySaved.toFixed(2)),
+      efficiencyPercentage: parseFloat(efficiencyPercentage.toFixed(2)),
+      wastePercentage: parseFloat(wastePercentage.toFixed(2)),
+      costSavings: parseFloat(costSavings.toFixed(2)),
+      carbonReduction: parseFloat(carbonReduction.toFixed(2))
+    };
 
+    setResults(calculatedResults);
     setIsCalculated(true);
+    setIsChartLoading(true);
+    setEfficiencyData([]);
+    setComparisonData([]);
+    setBreakdownData([]);
+
+    // Generate chart data asynchronously
+    setTimeout(() => {
+      // Efficiency vs output simulation
+      const efficiencySimulation = [];
+      for (let i = 0; i <= energyInput; i += Math.max(1, Math.floor(energyInput / 10))) {
+        const simulatedEfficiency = (i / energyInput) * 100;
+        efficiencySimulation.push({ 
+          output: i, 
+          efficiency: parseFloat(simulatedEfficiency.toFixed(2)) 
+        });
+      }
+      setEfficiencyData(efficiencySimulation);
+
+      // Energy breakdown comparison
+      const breakdown = [
+        { component: 'Useful Energy', value: usefulEnergyOutput, color: '#10b981' },
+        { component: 'Wasted Energy', value: energySaved, color: '#ef4444' }
+      ];
+      setBreakdownData(breakdown);
+
+      // Efficiency comparison with different scenarios
+      const comparison = [
+        { scenario: 'Current', efficiency: efficiencyPercentage, color: '#3b82f6' },
+        { scenario: 'High Efficiency', efficiency: Math.min(95, efficiencyPercentage * 1.2), color: '#10b981' },
+        { scenario: 'Low Efficiency', efficiency: Math.max(20, efficiencyPercentage * 0.8), color: '#f59e0b' }
+      ];
+      setComparisonData(comparison);
+
+      setIsChartLoading(false);
+    }, 0);
   };
 
-  const clearAll = () => {
+  const resetCalculator = () => {
     setEnergyInput(100);
     setUsefulEnergyOutput(70);
-    setEnergyEfficiency(0);
-    setEnergySaved(0);
     setIsCalculated(false);
+    setResults(null);
     setError('');
+    setEfficiencyData([]);
+    setComparisonData([]);
+    setBreakdownData([]);
+    setIsChartLoading(false);
   };
-
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const data = [];
-    for (let i = 0; i <= energyInput; i += Math.max(1, Math.floor(energyInput / 10))) {
-      const simulatedEfficiency = (i / energyInput) * 100;
-      data.push({ output: i, efficiency: parseFloat(simulatedEfficiency.toFixed(2)) });
-    }
-    return data;
-  }, [isCalculated, energyInput]);
 
   return (
     <div className="space-y-4">
@@ -85,78 +143,154 @@ export default function EnergyEfficiencyCalculator() {
               <input type="number" value={usefulEnergyOutput} onChange={(e) => setUsefulEnergyOutput(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 70" />
             </div>
             
-            <div className="flex justify-end">
-                <button onClick={clearAll} className="btn btn-outline btn-sm gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
-                    Clear All
-                </button>
+            <div className="flex gap-2">
+              <button onClick={calculateEfficiency} className="btn btn-primary flex-1">
+                Calculate Efficiency
+              </button>
+              <button onClick={resetCalculator} className="btn btn-outline">
+                Reset
+              </button>
             </div>
 
-            <div className="py-2">
-                <button onClick={() => setShowAbout(!showAbout)} className="btn btn-ghost btn-sm justify-start px-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 transition-transform" style={{ transform: showAbout ? 'rotate(0deg)' : 'rotate(-90deg)' }} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
-                    About this tool
-                </button>
-                {showAbout && (
-                    <div className="text-sm text-base-content/70 p-2 space-y-2">
-                        <p>The Energy Efficiency Calculator determines the efficiency of an energy conversion process or system by comparing the useful energy output to the total energy input. It also calculates the amount of energy saved or wasted.</p>
-                        <p>Energy efficiency means using less energy to perform the same task, or to get the same result. It is a key strategy for reducing energy consumption and environmental impact.</p>
-                        <p className="font-mono text-xs bg-base-200 p-2 rounded-md">Energy Efficiency (%) = (Useful Energy Output / Total Energy Input) * 100</p>
-                        <p className="font-mono text-xs bg-base-200 p-2 rounded-md">Energy Saved (Wasted) = Total Energy Input - Useful Energy Output</p>
+            {error && (
+              <div className="alert alert-error">
+                <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                <span>{error}</span>
+              </div>
+            )}
+
+            {results && (
+              <div className="card bg-base-200">
+                <div className="card-body">
+                  <h3 className="card-title text-lg">Efficiency Results</h3>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="stat">
+                      <div className="stat-title">Energy Efficiency</div>
+                      <div className="stat-value text-primary">{results.efficiencyPercentage}%</div>
                     </div>
-                )}
+                    <div className="stat">
+                      <div className="stat-title">Energy Saved</div>
+                      <div className="stat-value text-secondary">{results.energySaved}</div>
+                    </div>
+                    <div className="stat">
+                      <div className="stat-title">Cost Savings</div>
+                      <div className="stat-value text-accent">${results.costSavings}</div>
+                    </div>
+                    <div className="stat">
+                      <div className="stat-title">Carbon Reduction</div>
+                      <div className="stat-value text-info">{results.carbonReduction} CO₂</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div className="py-2">
+              <button onClick={() => setShowAdvanced(!showAdvanced)} className="btn btn-ghost btn-sm justify-start px-2">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 transition-transform" style={{ transform: showAdvanced ? 'rotate(0deg)' : 'rotate(-90deg)' }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                </svg>
+                About this tool
+              </button>
+              {showAdvanced && (
+                <div className="mt-2 p-4 bg-base-200 rounded-lg text-sm">
+                  <p className="mb-2">
+                    <strong>Energy Efficiency</strong> measures how effectively energy is converted from input to useful output.
+                  </p>
+                  <p className="mb-2">
+                    <strong>Formula:</strong> Efficiency (%) = (Useful Energy Output / Total Energy Input) × 100
+                  </p>
+                  <p className="mb-2">
+                    <strong>Energy Saved</strong> represents the difference between input and useful output (wasted energy).
+                  </p>
+                  <p>
+                    <strong>Applications:</strong> Industrial processes, power generation, heating systems, transportation efficiency analysis.
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col lg:flex-row flex-1 space-y-4 lg:pl-4">
-          <div className="card bg-base-100">
-            <div className="card-body">
-              <button onClick={calculateEfficiency} className="btn btn-primary w-full btn-lg">
-                 Calculate Efficiency
-              </button>
-              {error && <p className="text-sm text-error text-center mt-2">{error}</p>}
-              {!isCalculated && !error && <p className="text-sm text-base-content/60 text-center mt-2">Enter values to calculate energy efficiency</p>}
-            </div>
-          </div>
-
-          {isCalculated && (
-            <div className="card bg-base-100 shadow-xs">
-              <div className="card-body">
-                <h3 className="card-title text-base">Energy Efficiency Results</h3>
-                <div className="space-y-3 mt-2">
-                  <div className="flex justify-between items-center text-lg">
-                    <span className="text-base-content/70">Energy Efficiency:</span>
-                    <span className="font-bold text-primary">{energyEfficiency}%</span>
-                  </div>
-                  <div className="flex justify-between items-center text-lg">
-                    <span className="text-base-content/70">Energy Saved (Wasted):</span>
-                    <span className="font-bold text-accent">{energySaved}</span>
-                  </div>
-                </div>
+        <div className="card bg-base-100 flex-1">
+          <div className="card-body">
+            <h3 className="card-title">Energy Efficiency Analysis</h3>
+            
+            {isChartLoading && (
+              <div className="flex items-center justify-center h-64">
+                <span className="loading loading-spinner loading-lg"></span>
+                <span className="ml-2">Generating charts...</span>
               </div>
-            </div>
-          )}
+            )}
 
-          {isCalculated && (
-            <div className="card bg-base-100 shadow-xs">
-              <div className="card-body">
-                <h3 className="card-title text-base">Energy Efficiency vs. Useful Energy Output</h3>
-                <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+            {!isChartLoading && isCalculated && (
+              <div className="space-y-6">
+                {/* Efficiency vs Output Chart */}
+                <div>
+                  <h4 className="text-lg font-semibold mb-4">Efficiency vs Energy Output</h4>
+                  <ResponsiveContainer width="100%" height={300}>
+                    <LineChart data={efficiencyData}>
                       <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="output" label={{ value: "Useful Energy Output", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Energy Efficiency (%)", angle: -90, position: "insideLeft" }} />
-                      <Tooltip />
+                      <XAxis dataKey="output" label={{ value: 'Energy Output', position: 'insideBottom', offset: -10 }} />
+                      <YAxis label={{ value: 'Efficiency (%)', angle: -90, position: 'insideLeft' }} />
+                      <Tooltip formatter={(value) => [`${value}%`, 'Efficiency']} />
                       <Legend />
-                      <Line type="monotone" dataKey="efficiency" stroke="#10b981" activeDot={{ r: 8 }} />
+                      <Line type="monotone" dataKey="efficiency" stroke="#3b82f6" strokeWidth={2} dot={false} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
+
+                {/* Energy Breakdown Chart */}
+                <div>
+                  <h4 className="text-lg font-semibold mb-4">Energy Breakdown</h4>
+                  <ResponsiveContainer width="100%" height={300}>
+                    <BarChart data={breakdownData}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="component" />
+                      <YAxis label={{ value: 'Energy (units)', angle: -90, position: 'insideLeft' }} />
+                      <Tooltip />
+                      <Legend />
+                      <Bar dataKey="value" fill="#8884d8">
+                        {breakdownData.map((entry, index) => (
+                          <Cell key={`cell-${index}`} fill={entry.color} />
+                        ))}
+                      </Bar>
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+
+                {/* Efficiency Comparison Chart */}
+                <div>
+                  <h4 className="text-lg font-semibold mb-4">Efficiency Scenarios Comparison</h4>
+                  <ResponsiveContainer width="100%" height={300}>
+                    <BarChart data={comparisonData}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="scenario" />
+                      <YAxis label={{ value: 'Efficiency (%)', angle: -90, position: 'insideLeft' }} />
+                      <Tooltip formatter={(value) => [`${value}%`, 'Efficiency']} />
+                      <Legend />
+                      <Bar dataKey="efficiency" fill="#8884d8">
+                        {comparisonData.map((entry, index) => (
+                          <Cell key={`cell-${index}`} fill={entry.color} />
+                        ))}
+                      </Bar>
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
               </div>
-            </div>
-          )}
+            )}
+
+            {!isCalculated && !isChartLoading && (
+              <div className="flex items-center justify-center h-64 text-base-content/50">
+                <div className="text-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 mx-auto mb-4 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                  </svg>
+                  <p>Enter energy input and output values, then click Calculate to see efficiency analysis</p>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>

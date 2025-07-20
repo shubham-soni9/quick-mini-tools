@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -33,18 +33,27 @@ export default function SoilOrganicMatterCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'percentage' | 'storage'>('percentage');
   const [showAbout, setShowAbout] = useState(true);
+  const [percentageData, setPercentageData] = useState<Array<{name: string, value: number}>>([]);
+  const [storageData, setStorageData] = useState<Array<{name: string, value: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic ---
-  const calculateSOM = () => {
+  const calculateSOM = async () => {
     // Validate inputs
     if (organicCarbonPercentage <= 0 || bulkDensity <= 0 || soilDepth <= 0) {
       setError('All input values must be positive numbers.');
       setIsCalculated(false);
+      setPercentageData([]);
+      setStorageData([]);
+      setIsChartLoading(false);
       return;
     }
     if (organicCarbonPercentage > 100) {
         setError('Organic Carbon Percentage cannot exceed 100%.');
         setIsCalculated(false);
+        setPercentageData([]);
+        setStorageData([]);
+        setIsChartLoading(false);
         return;
     }
     setError('');
@@ -72,24 +81,22 @@ export default function SoilOrganicMatterCalculator() {
       soilOrganicMatterStorage: parseFloat(somStorage.toFixed(2)),
     });
     setIsCalculated(true);
+    setIsChartLoading(true);
+    setPercentageData([]);
+    setStorageData([]);
+
+    setTimeout(() => {
+      setPercentageData([
+        { name: 'Organic Carbon', value: organicCarbonPercentage },
+        { name: 'Soil Organic Matter', value: parseFloat(somPercentage.toFixed(2)) }
+      ]);
+      setStorageData([
+        { name: 'Organic Carbon Storage', value: parseFloat(ocStorage.toFixed(2)) },
+        { name: 'Soil Organic Matter Storage', value: parseFloat(somStorage.toFixed(2)) }
+      ]);
+      setIsChartLoading(false);
+    }, 0);
   };
-
-  // --- Data for Charts (Memoized) ---
-  const percentageData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Organic Carbon', value: organicCarbonPercentage },
-      { name: 'Soil Organic Matter', value: results.soilOrganicMatterPercentage }
-    ];
-  }, [isCalculated, organicCarbonPercentage, results.soilOrganicMatterPercentage]);
-
-  const storageData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Organic Carbon Storage', value: results.organicCarbonStorage },
-      { name: 'Soil Organic Matter Storage', value: results.soilOrganicMatterStorage }
-    ];
-  }, [isCalculated, results.organicCarbonStorage, results.soilOrganicMatterStorage]);
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -99,6 +106,9 @@ export default function SoilOrganicMatterCalculator() {
     setResults({ soilOrganicMatterPercentage: 0, organicCarbonStorage: 0, soilOrganicMatterStorage: 0 });
     setIsCalculated(false);
     setError('');
+    setPercentageData([]);
+    setStorageData([]);
+    setIsChartLoading(false);
   };
 
   return (
@@ -213,7 +223,11 @@ export default function SoilOrganicMatterCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {activeChart === 'percentage' && (
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : activeChart === 'percentage' && percentageData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={percentageData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -229,9 +243,7 @@ export default function SoilOrganicMatterCalculator() {
                            </Bar>
                         </BarChart>
                      </ResponsiveContainer>
-                  )}
-
-                   {activeChart === 'storage' && (
+                  ) : activeChart === 'storage' && storageData.length > 0 ? (
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={storageData} layout="vertical" margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
                         <CartesianGrid strokeDasharray="3 3" />
@@ -244,6 +256,10 @@ export default function SoilOrganicMatterCalculator() {
                         </Bar>
                       </BarChart>
                     </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
                   )}
                 </div>
               </div>

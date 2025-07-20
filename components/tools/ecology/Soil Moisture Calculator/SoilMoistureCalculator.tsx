@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -36,23 +36,35 @@ export default function SoilMoistureCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'moisture' | 'paw'>('moisture');
   const [showAbout, setShowAbout] = useState(true);
+  const [moistureData, setMoistureData] = useState<Array<{name: string, value: number}>>([]);
+  const [pawData, setPawData] = useState<Array<{name: string, value: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic ---
-  const calculateSoilMoisture = () => {
+  const calculateSoilMoisture = async () => {
     // Validate inputs
     if (wetSoilWeight <= 0 || drySoilWeight <= 0 || bulkDensity <= 0 || fieldCapacity < 0 || wiltingPoint < 0 || soilDepth <= 0) {
       setError('All input values must be positive numbers. Field Capacity and Wilting Point can be zero.');
       setIsCalculated(false);
+      setMoistureData([]);
+      setPawData([]);
+      setIsChartLoading(false);
       return;
     }
     if (drySoilWeight >= wetSoilWeight) {
       setError('Dry Soil Weight must be less than Wet Soil Weight.');
       setIsCalculated(false);
+      setMoistureData([]);
+      setPawData([]);
+      setIsChartLoading(false);
       return;
     }
     if (wiltingPoint >= fieldCapacity) {
         setError('Wilting Point must be less than Field Capacity.');
         setIsCalculated(false);
+        setMoistureData([]);
+        setPawData([]);
+        setIsChartLoading(false);
         return;
     }
     setError('');
@@ -74,23 +86,21 @@ export default function SoilMoistureCalculator() {
       plantAvailableWater: parseFloat(plantAvailableWater.toFixed(2)),
     });
     setIsCalculated(true);
+    setIsChartLoading(true);
+    setMoistureData([]);
+    setPawData([]);
+
+    setTimeout(() => {
+      setMoistureData([
+        { name: 'Gravimetric Moisture', value: parseFloat(gravimetricMoisture.toFixed(2)) },
+        { name: 'Volumetric Moisture', value: parseFloat(volumetricMoisture.toFixed(2)) }
+      ]);
+      setPawData([
+        { name: 'Plant Available Water', value: parseFloat(plantAvailableWater.toFixed(2)) }
+      ]);
+      setIsChartLoading(false);
+    }, 0);
   };
-
-  // --- Data for Charts (Memoized) ---
-  const moistureData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Gravimetric Moisture', value: results.gravimetricMoisture },
-      { name: 'Volumetric Moisture', value: results.volumetricMoisture }
-    ];
-  }, [isCalculated, results.gravimetricMoisture, results.volumetricMoisture]);
-
-  const pawData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Plant Available Water', value: results.plantAvailableWater }
-    ];
-  }, [isCalculated, results.plantAvailableWater]);
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -103,6 +113,9 @@ export default function SoilMoistureCalculator() {
     setResults({ gravimetricMoisture: 0, volumetricMoisture: 0, plantAvailableWater: 0 });
     setIsCalculated(false);
     setError('');
+    setMoistureData([]);
+    setPawData([]);
+    setIsChartLoading(false);
   };
 
   return (
@@ -245,7 +258,11 @@ export default function SoilMoistureCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {activeChart === 'moisture' && (
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : activeChart === 'moisture' && moistureData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={moistureData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -261,9 +278,7 @@ export default function SoilMoistureCalculator() {
                            </Bar>
                         </BarChart>
                      </ResponsiveContainer>
-                  )}
-
-                   {activeChart === 'paw' && (
+                  ) : activeChart === 'paw' && pawData.length > 0 ? (
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={pawData} layout="vertical" margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
                         <CartesianGrid strokeDasharray="3 3" />
@@ -273,6 +288,10 @@ export default function SoilMoistureCalculator() {
                         <Bar dataKey="value" name="Plant Available Water" barSize={40} fill="hsl(var(--su))" />
                       </BarChart>
                     </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
                   )}
                 </div>
               </div>

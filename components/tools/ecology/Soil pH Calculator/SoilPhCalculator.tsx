@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -33,6 +33,9 @@ export default function SoilPhCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'lime' | 'phchange'>('lime');
   const [showAbout, setShowAbout] = useState(true);
+  const [limeData, setLimeData] = useState<Array<{name: string, value: number}>>([]);
+  const [pHChangeData, setPHChangeData] = useState<Array<{name: string, value: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Constants for Calculation (Simplified Model) ---
   const BASE_LIME_REQUIREMENT_PER_UNIT_PH_CHANGE_LOAM = 2.5; // tonnes/ha for 1 unit pH change in loamy soil
@@ -52,16 +55,22 @@ export default function SoilPhCalculator() {
   };
 
   // --- Calculation Logic ---
-  const calculateSoilpH = () => {
+  const calculateSoilpH = async () => {
     // Validate inputs
     if (currentpH < 0 || currentpH > 14 || targetpH < 0 || targetpH > 14) {
       setError('pH values must be between 0 and 14.');
       setIsCalculated(false);
+      setLimeData([]);
+      setPHChangeData([]);
+      setIsChartLoading(false);
       return;
     }
     if (targetpH <= currentpH) {
       setError('Target pH must be greater than Current pH for liming.');
       setIsCalculated(false);
+      setLimeData([]);
+      setPHChangeData([]);
+      setIsChartLoading(false);
       return;
     }
     setError('');
@@ -78,22 +87,20 @@ export default function SoilPhCalculator() {
       pHChangeNeeded: parseFloat(pH_difference.toFixed(2)),
     });
     setIsCalculated(true);
+    setIsChartLoading(true);
+    setLimeData([]);
+    setPHChangeData([]);
+
+    setTimeout(() => {
+      setLimeData([
+        { name: 'Lime Requirement', value: parseFloat(limeRequirement.toFixed(2)) }
+      ]);
+      setPHChangeData([
+        { name: 'pH Change Needed', value: parseFloat(pH_difference.toFixed(2)) }
+      ]);
+      setIsChartLoading(false);
+    }, 0);
   };
-
-  // --- Data for Charts (Memoized) ---
-  const limeData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Lime Requirement', value: results.limeRequirement }
-    ];
-  }, [isCalculated, results.limeRequirement]);
-
-  const pHChangeData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'pH Change Needed', value: results.pHChangeNeeded }
-    ];
-  }, [isCalculated, results.pHChangeNeeded]);
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -104,6 +111,9 @@ export default function SoilPhCalculator() {
     setResults({ limeRequirement: 0, pHChangeNeeded: 0 });
     setIsCalculated(false);
     setError('');
+    setLimeData([]);
+    setPHChangeData([]);
+    setIsChartLoading(false);
   };
 
   const getpHLevelColor = (pH: number) => {
@@ -245,7 +255,11 @@ export default function SoilPhCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {activeChart === 'lime' && (
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : activeChart === 'lime' && limeData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={limeData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -258,9 +272,7 @@ export default function SoilPhCalculator() {
                            <Bar dataKey="value" name="Lime Requirement" fill="#10b981" />
                         </BarChart>
                      </ResponsiveContainer>
-                  )}
-
-                   {activeChart === 'phchange' && (
+                  ) : activeChart === 'phchange' && pHChangeData.length > 0 ? (
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={pHChangeData} layout="vertical" margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
                         <CartesianGrid strokeDasharray="3 3" />
@@ -270,6 +282,10 @@ export default function SoilPhCalculator() {
                         <Bar dataKey="value" name="pH Change Needed" barSize={40} fill="hsl(var(--su))" />
                       </BarChart>
                     </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
                   )}
                 </div>
               </div>

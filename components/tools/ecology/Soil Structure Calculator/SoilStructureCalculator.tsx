@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -31,15 +31,19 @@ export default function SoilStructureCalculator() {
   // UI State
   const [isCalculated, setIsCalculated] = useState(false);
   const [showAbout, setShowAbout] = useState(true);
+  const [structureData, setStructureData] = useState<Array<{name: string, value: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic (Simplified Model) ---
-  const calculateSoilStructure = () => {
+  const calculateSoilStructure = async () => {
     // Validate inputs
     if (stableAggregatesPercentage < 0 || stableAggregatesPercentage > 100 ||
         organicMatterPercentage < 0 || organicMatterPercentage > 100 ||
         clayContentPercentage < 0 || clayContentPercentage > 100) {
       setError('All percentage values must be between 0 and 100.');
       setIsCalculated(false);
+      setStructureData([]);
+      setIsChartLoading(false);
       return;
     }
     setError('');
@@ -66,15 +70,16 @@ export default function SoilStructureCalculator() {
       soilStructureQuality: soilStructureQuality,
     });
     setIsCalculated(true);
-  };
+    setIsChartLoading(true);
+    setStructureData([]);
 
-  // --- Data for Charts (Memoized) ---
-  const structureData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Aggregate Stability Index', value: results.aggregateStabilityIndex }
-    ];
-  }, [isCalculated, results.aggregateStabilityIndex]);
+    setTimeout(() => {
+      setStructureData([
+        { name: 'Aggregate Stability Index', value: parseFloat(aggregateStabilityIndex.toFixed(2)) }
+      ]);
+      setIsChartLoading(false);
+    }, 0);
+  };
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -84,6 +89,8 @@ export default function SoilStructureCalculator() {
     setResults({ aggregateStabilityIndex: 0, soilStructureQuality: 'Good' });
     setIsCalculated(false);
     setError('');
+    setStructureData([]);
+    setIsChartLoading(false);
   };
 
   const getQualityColor = (quality: string) => {
@@ -200,18 +207,28 @@ export default function SoilStructureCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={structureData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
-                       <CartesianGrid strokeDasharray="3 3" />
-                       <XAxis dataKey="name" />
-                       <YAxis domain={[0, (dataMax: number) => Math.max(dataMax * 1.2, 100)]}>
-                           <Label value="Index Value" angle={-90} position="insideLeft" style={{ textAnchor: 'middle' }} />
-                       </YAxis>
-                       <Tooltip />
-                       <Legend />
-                       <Bar dataKey="value" name="Aggregate Stability Index" fill="#10b981" />
-                    </BarChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : structureData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={structureData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
+                         <CartesianGrid strokeDasharray="3 3" />
+                         <XAxis dataKey="name" />
+                         <YAxis domain={[0, (dataMax: number) => Math.max(dataMax * 1.2, 100)]}>
+                             <Label value="Index Value" angle={-90} position="insideLeft" style={{ textAnchor: 'middle' }} />
+                         </YAxis>
+                         <Tooltip />
+                         <Legend />
+                         <Bar dataKey="value" name="Aggregate Stability Index" fill="#10b981" />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

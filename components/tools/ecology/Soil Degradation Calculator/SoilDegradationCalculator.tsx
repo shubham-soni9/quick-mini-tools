@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -33,14 +33,18 @@ export default function SoilDegradationCalculator() {
   // UI State
   const [isCalculated, setIsCalculated] = useState(false);
   const [showAbout, setShowAbout] = useState(true);
+  const [degradationData, setDegradationData] = useState<Array<{name: string, value: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic (Simplified Model) ---
-  const calculateSoilDegradation = () => {
+  const calculateSoilDegradation = async () => {
     // Validate inputs
     if (erosionRate < 0 || organicMatterContent < 0 || organicMatterContent > 100 ||
         salinityLevel < 0 || compactionLevel < 0 || biodiversityIndex < 0 || biodiversityIndex > 1) {
       setError('Please enter valid non-negative numbers for all inputs. Percentages should be 0-100, Biodiversity Index 0-1.');
       setIsCalculated(false);
+      setDegradationData([]);
+      setIsChartLoading(false);
       return;
     }
     setError('');
@@ -69,15 +73,16 @@ export default function SoilDegradationCalculator() {
       degradationLevel: degradationLevel,
     });
     setIsCalculated(true);
-  };
+    setIsChartLoading(true);
+    setDegradationData([]);
 
-  // --- Data for Charts (Memoized) ---
-  const degradationData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Soil Degradation Index', value: results.soilDegradationIndex }
-    ];
-  }, [isCalculated, results.soilDegradationIndex]);
+    setTimeout(() => {
+      setDegradationData([
+        { name: 'Soil Degradation Index', value: parseFloat(degradationIndex.toFixed(2)) }
+      ]);
+      setIsChartLoading(false);
+    }, 0);
+  };
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -89,6 +94,8 @@ export default function SoilDegradationCalculator() {
     setResults({ soilDegradationIndex: 0, degradationLevel: 'Low' });
     setIsCalculated(false);
     setError('');
+    setDegradationData([]);
+    setIsChartLoading(false);
   };
 
   const getDegradationLevelColor = (level: string) => {
@@ -223,18 +230,28 @@ export default function SoilDegradationCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={degradationData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
-                       <CartesianGrid strokeDasharray="3 3" />
-                       <XAxis dataKey="name" />
-                       <YAxis domain={[0, (dataMax: number) => Math.max(dataMax * 1.2, 250)]}>
-                           <Label value="Degradation Index Value" angle={-90} position="insideLeft" style={{ textAnchor: 'middle' }} />
-                       </YAxis>
-                       <Tooltip />
-                       <Legend />
-                       <Bar dataKey="value" name="Soil Degradation Index" fill="#10b981" />
-                    </BarChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : degradationData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={degradationData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
+                         <CartesianGrid strokeDasharray="3 3" />
+                         <XAxis dataKey="name" />
+                         <YAxis domain={[0, (dataMax: number) => Math.max(dataMax * 1.2, 250)]}>
+                             <Label value="Degradation Index Value" angle={-90} position="insideLeft" style={{ textAnchor: 'middle' }} />
+                         </YAxis>
+                         <Tooltip />
+                         <Legend />
+                         <Bar dataKey="value" name="Soil Degradation Index" fill="#10b981" />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

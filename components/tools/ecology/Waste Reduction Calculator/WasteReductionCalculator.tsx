@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -35,20 +35,29 @@ export default function WasteReductionCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'wasteComparison' | 'diversionPotential'>('wasteComparison');
   const [showAbout, setShowAbout] = useState(true);
+  const [wasteComparisonData, setWasteComparisonData] = useState<Array<{name: string, value: number}>>([]);
+  const [diversionPotentialData, setDiversionPotentialData] = useState<Array<{name: string, value: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic ---
-  const calculateWasteReduction = () => {
+  const calculateWasteReduction = async () => {
     // Validate inputs
     if (initialWasteGenerated <= 0 || targetReductionPercentage < 0 || targetReductionPercentage > 100 ||
         currentRecyclingRate < 0 || currentRecyclingRate > 100 ||
         currentCompostingRate < 0 || currentCompostingRate > 100) {
       setError('Please enter valid non-negative numbers. Percentages should be between 0 and 100.');
       setIsCalculated(false);
+      setWasteComparisonData([]);
+      setDiversionPotentialData([]);
+      setIsChartLoading(false);
       return;
     }
     if (currentRecyclingRate + currentCompostingRate > 100) {
         setError('Current Recycling Rate and Composting Rate cannot sum to more than 100%.');
         setIsCalculated(false);
+        setWasteComparisonData([]);
+        setDiversionPotentialData([]);
+        setIsChartLoading(false);
         return;
     }
     setError('');
@@ -95,26 +104,24 @@ export default function WasteReductionCalculator() {
       totalReductionAchieved: parseFloat(totalReductionAchieved.toFixed(2)),
     });
     setIsCalculated(true);
+    setIsChartLoading(true);
+    setWasteComparisonData([]);
+    setDiversionPotentialData([]);
+
+    setTimeout(() => {
+      setWasteComparisonData([
+        { name: 'Initial Waste', value: initialWasteGenerated },
+        { name: 'Target Waste', value: parseFloat(targetWasteGenerated.toFixed(2)) }
+      ]);
+      setDiversionPotentialData([
+        { name: 'Current Recycling', value: parseFloat((initialWasteGenerated * (currentRecyclingRate / 100)).toFixed(2)) },
+        { name: 'Current Composting', value: parseFloat((initialWasteGenerated * (currentCompostingRate / 100)).toFixed(2)) },
+        { name: 'Potential Recycling Increase', value: parseFloat(potentialRecyclingIncrease.toFixed(2)) },
+        { name: 'Potential Composting Increase', value: parseFloat(potentialCompostingIncrease.toFixed(2)) },
+      ]);
+      setIsChartLoading(false);
+    }, 0);
   };
-
-  // --- Data for Charts (Memoized) ---
-  const wasteComparisonData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Initial Waste', value: initialWasteGenerated },
-      { name: 'Target Waste', value: results.targetWasteGenerated }
-    ];
-  }, [isCalculated, initialWasteGenerated, results.targetWasteGenerated]);
-
-  const diversionPotentialData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Current Recycling', value: initialWasteGenerated * (currentRecyclingRate / 100) },
-      { name: 'Current Composting', value: initialWasteGenerated * (currentCompostingRate / 100) },
-      { name: 'Potential Recycling Increase', value: results.potentialRecyclingIncrease },
-      { name: 'Potential Composting Increase', value: results.potentialCompostingIncrease },
-    ];
-  }, [isCalculated, initialWasteGenerated, currentRecyclingRate, currentCompostingRate, results.potentialRecyclingIncrease, results.potentialCompostingIncrease]);
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -125,6 +132,9 @@ export default function WasteReductionCalculator() {
     setResults({ targetWasteGenerated: 0, potentialRecyclingIncrease: 0, potentialCompostingIncrease: 0, totalReductionAchieved: 0 });
     setIsCalculated(false);
     setError('');
+    setWasteComparisonData([]);
+    setDiversionPotentialData([]);
+    setIsChartLoading(false);
   };
 
   return (
@@ -257,7 +267,11 @@ export default function WasteReductionCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {activeChart === 'wasteComparison' && (
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : activeChart === 'wasteComparison' && wasteComparisonData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={wasteComparisonData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -273,9 +287,7 @@ export default function WasteReductionCalculator() {
                            </Bar>
                         </BarChart>
                      </ResponsiveContainer>
-                  )}
-
-                   {activeChart === 'diversionPotential' && (
+                  ) : activeChart === 'diversionPotential' && diversionPotentialData.length > 0 ? (
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={diversionPotentialData} margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
                         <CartesianGrid strokeDasharray="3 3" />
@@ -293,6 +305,10 @@ export default function WasteReductionCalculator() {
                         </Bar>
                       </BarChart>
                     </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
                   )}
                 </div>
               </div>

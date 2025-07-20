@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -35,13 +35,19 @@ export default function WaterFlowCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'flow' | 'geometry'>('flow');
   const [showAbout, setShowAbout] = useState(true);
+  const [flowRateData, setFlowRateData] = useState<Array<{name: string, value: number}>>([]);
+  const [geometryData, setGeometryData] = useState<Array<{name: string, value: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic (Manning's Equation for Rectangular Channel) ---
-  const calculateWaterFlow = () => {
+  const calculateWaterFlow = async () => {
     // Validate inputs
     if (channelWidth <= 0 || flowDepth <= 0 || channelSlope <= 0 || manningN <= 0) {
       setError('All input values must be positive numbers.');
       setIsCalculated(false);
+      setFlowRateData([]);
+      setGeometryData([]);
+      setIsChartLoading(false);
       return;
     }
     setError('');
@@ -66,24 +72,22 @@ export default function WaterFlowCalculator() {
       hydraulicRadius: parseFloat(R.toFixed(2)),
     });
     setIsCalculated(true);
+    setIsChartLoading(true);
+    setFlowRateData([]);
+    setGeometryData([]);
+
+    setTimeout(() => {
+      setFlowRateData([
+        { name: 'Flow Rate', value: parseFloat(Q.toFixed(2)) }
+      ]);
+      setGeometryData([
+        { name: 'Area', value: parseFloat(A.toFixed(2)) },
+        { name: 'Perimeter', value: parseFloat(P.toFixed(2)) },
+        { name: 'Hydraulic Radius', value: parseFloat(R.toFixed(2)) }
+      ]);
+      setIsChartLoading(false);
+    }, 0);
   };
-
-  // --- Data for Charts (Memoized) ---
-  const flowRateData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Flow Rate', value: results.flowRate }
-    ];
-  }, [isCalculated, results.flowRate]);
-
-  const geometryData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Area', value: results.crossSectionalArea },
-      { name: 'Perimeter', value: results.wettedPerimeter },
-      { name: 'Hydraulic Radius', value: results.hydraulicRadius }
-    ];
-  }, [isCalculated, results.crossSectionalArea, results.wettedPerimeter, results.hydraulicRadius]);
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -94,6 +98,9 @@ export default function WaterFlowCalculator() {
     setResults({ flowRate: 0, crossSectionalArea: 0, wettedPerimeter: 0, hydraulicRadius: 0 });
     setIsCalculated(false);
     setError('');
+    setFlowRateData([]);
+    setGeometryData([]);
+    setIsChartLoading(false);
   };
 
   return (
@@ -225,7 +232,11 @@ export default function WaterFlowCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {activeChart === 'flow' && (
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : activeChart === 'flow' && flowRateData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={flowRateData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -238,9 +249,7 @@ export default function WaterFlowCalculator() {
                            <Bar dataKey="value" name="Flow Rate" fill="#10b981" />
                         </BarChart>
                      </ResponsiveContainer>
-                  )}
-
-                   {activeChart === 'geometry' && (
+                  ) : activeChart === 'geometry' && geometryData.length > 0 ? (
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={geometryData} margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
                         <CartesianGrid strokeDasharray="3 3" />
@@ -257,6 +266,10 @@ export default function WaterFlowCalculator() {
                         </Bar>
                       </BarChart>
                     </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
                   )}
                 </div>
               </div>

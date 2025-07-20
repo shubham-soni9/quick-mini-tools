@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -11,22 +11,44 @@ import {
   Legend,
   ResponsiveContainer,
   Cell,
-  Label
+  Label,
+  PieChart,
+  Pie,
+  LineChart,
+  Line
 } from 'recharts';
+
+interface EnergyFootprintResults {
+  totalEnergyFootprint: number;
+  electricityFootprint: number;
+  transportationFootprint: number;
+  foodFootprint: number;
+  carbonEquivalent: number;
+  costEquivalent: number;
+  sustainabilityScore: number;
+}
 
 export default function EnergyFootprintCalculator() {
   const [electricityConsumption, setElectricityConsumption] = useState<number>(1000); // kWh/year
   const [transportationFuel, setTransportationFuel] = useState<number>(500); // liters/year
   const [foodEnergyConsumption, setFoodEnergyConsumption] = useState<number>(2500); // kcal/day
-  const [totalEnergyFootprint, setTotalEnergyFootprint] = useState<number>(0);
-  const [isCalculated, setIsCalculated] = useState(false);
-  const [error, setError] = useState('');
-  const [showAbout, setShowAbout] = useState(true);
+  const [isCalculated, setIsCalculated] = useState<boolean>(false);
+  const [results, setResults] = useState<EnergyFootprintResults | null>(null);
+  const [error, setError] = useState<string>('');
+  const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
+  const [isChartLoading, setIsChartLoading] = useState<boolean>(false);
+  const [footprintData, setFootprintData] = useState<any[]>([]);
+  const [comparisonData, setComparisonData] = useState<any[]>([]);
+  const [trendData, setTrendData] = useState<any[]>([]);
 
-  const calculateEnergyFootprint = () => {
+  const calculateEnergyFootprint = async () => {
     if (electricityConsumption < 0 || transportationFuel < 0 || foodEnergyConsumption < 0) {
       setError('All input values must be non-negative.');
       setIsCalculated(false);
+      setFootprintData([]);
+      setComparisonData([]);
+      setTrendData([]);
+      setIsChartLoading(false);
       return;
     }
     setError('');
@@ -41,31 +63,74 @@ export default function EnergyFootprintCalculator() {
     const foodMJ = foodEnergyConsumption * 365 * 0.004184; // kcal/day to MJ/year
 
     const calculatedTotalFootprint = electricityMJ + transportationMJ + foodMJ;
-    setTotalEnergyFootprint(parseFloat(calculatedTotalFootprint.toFixed(2)));
+    const carbonEquivalent = calculatedTotalFootprint * 0.5; // CO2 equivalent
+    const costEquivalent = calculatedTotalFootprint * 0.1; // $0.1 per MJ
+    const sustainabilityScore = Math.max(0, 100 - (calculatedTotalFootprint / 100)); // Lower footprint = higher score
+
+    const calculatedResults: EnergyFootprintResults = {
+      totalEnergyFootprint: parseFloat(calculatedTotalFootprint.toFixed(2)),
+      electricityFootprint: parseFloat(electricityMJ.toFixed(2)),
+      transportationFootprint: parseFloat(transportationMJ.toFixed(2)),
+      foodFootprint: parseFloat(foodMJ.toFixed(2)),
+      carbonEquivalent: parseFloat(carbonEquivalent.toFixed(2)),
+      costEquivalent: parseFloat(costEquivalent.toFixed(2)),
+      sustainabilityScore: parseFloat(sustainabilityScore.toFixed(2))
+    };
+
+    setResults(calculatedResults);
     setIsCalculated(true);
+    setIsChartLoading(true);
+    setFootprintData([]);
+    setComparisonData([]);
+    setTrendData([]);
+
+    // Generate chart data asynchronously
+    setTimeout(() => {
+      // Energy footprint breakdown
+      const footprint = [
+        { category: 'Electricity', value: parseFloat(electricityMJ.toFixed(2)), color: '#3b82f6' },
+        { category: 'Transportation', value: parseFloat(transportationMJ.toFixed(2)), color: '#10b981' },
+        { category: 'Food', value: parseFloat(foodMJ.toFixed(2)), color: '#f59e0b' }
+      ];
+      setFootprintData(footprint);
+
+      // Comparison with average footprints
+      const comparison = [
+        { category: 'Your Footprint', value: calculatedTotalFootprint, color: '#ef4444' },
+        { category: 'Average Household', value: 15000, color: '#6b7280' },
+        { category: 'Sustainable Target', value: 8000, color: '#10b981' }
+      ];
+      setComparisonData(comparison);
+
+      // Trend analysis over time
+      const trend = [];
+      for (let i = 0; i <= 10; i++) {
+        const year = 2020 + i;
+        const reductionFactor = 1 - (i * 0.05); // 5% reduction per year
+        trend.push({
+          year,
+          footprint: parseFloat((calculatedTotalFootprint * reductionFactor).toFixed(2)),
+          target: 8000
+        });
+      }
+      setTrendData(trend);
+
+      setIsChartLoading(false);
+    }, 0);
   };
 
-  const clearAll = () => {
+  const resetCalculator = () => {
     setElectricityConsumption(1000);
     setTransportationFuel(500);
     setFoodEnergyConsumption(2500);
-    setTotalEnergyFootprint(0);
     setIsCalculated(false);
+    setResults(null);
     setError('');
+    setFootprintData([]);
+    setComparisonData([]);
+    setTrendData([]);
+    setIsChartLoading(false);
   };
-
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const electricityF = electricityConsumption * 3.6;
-    const transportationF = transportationFuel * 32;
-    const foodF = foodEnergyConsumption * 365 * 0.004184;
-
-    return [
-      { name: 'Electricity', value: parseFloat(electricityF.toFixed(2)), fill: 'hsl(var(--p))' },
-      { name: 'Transportation', value: parseFloat(transportationF.toFixed(2)), fill: 'hsl(var(--a))' },
-      { name: 'Food', value: parseFloat(foodF.toFixed(2)), fill: 'hsl(var(--su))' },
-    ];
-  }, [isCalculated, electricityConsumption, transportationFuel, foodEnergyConsumption]);
 
   return (
     <div className="space-y-4">
@@ -89,77 +154,155 @@ export default function EnergyFootprintCalculator() {
               <input type="number" value={foodEnergyConsumption} onChange={(e) => setFoodEnergyConsumption(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 2500" />
             </div>
             
-            <div className="flex justify-end">
-                <button onClick={clearAll} className="btn btn-outline btn-sm gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
-                    Clear All
-                </button>
+            <div className="flex gap-2">
+              <button onClick={calculateEnergyFootprint} className="btn btn-primary flex-1">
+                Calculate Footprint
+              </button>
+              <button onClick={resetCalculator} className="btn btn-outline">
+                Reset
+              </button>
             </div>
 
-            <div className="py-2">
-                <button onClick={() => setShowAbout(!showAbout)} className="btn btn-ghost btn-sm justify-start px-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 transition-transform" style={{ transform: showAbout ? 'rotate(0deg)' : 'rotate(-90deg)' }} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
-                    About this tool
-                </button>
-                {showAbout && (
-                    <div className="text-sm text-base-content/70 p-2 space-y-2">
-                        <p>The Energy Footprint Calculator estimates the total energy consumed by an individual or entity across various activities, including electricity, transportation, and food consumption.</p>
-                        <p>An energy footprint is a measure of the total energy consumed directly and indirectly to support the activities and lifestyle of an individual, organization, or country.</p>
-                        <p className="font-mono text-xs bg-base-200 p-2 rounded-md">Total Energy Footprint (MJ/year) = (Electricity kWh * 3.6) + (Transportation Liters * 32) + (Food kcal/day * 365 * 0.004184)</p>
+            {error && (
+              <div className="alert alert-error">
+                <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                <span>{error}</span>
+              </div>
+            )}
+
+            {results && (
+              <div className="card bg-base-200">
+                <div className="card-body">
+                  <h3 className="card-title text-lg">Footprint Results</h3>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="stat">
+                      <div className="stat-title">Total Footprint</div>
+                      <div className="stat-value text-primary">{results.totalEnergyFootprint} MJ</div>
                     </div>
-                )}
+                    <div className="stat">
+                      <div className="stat-title">Carbon Equivalent</div>
+                      <div className="stat-value text-secondary">{results.carbonEquivalent} CO₂</div>
+                    </div>
+                    <div className="stat">
+                      <div className="stat-title">Cost Equivalent</div>
+                      <div className="stat-value text-accent">${results.costEquivalent}</div>
+                    </div>
+                    <div className="stat">
+                      <div className="stat-title">Sustainability Score</div>
+                      <div className="stat-value text-info">{results.sustainabilityScore}%</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div className="py-2">
+              <button onClick={() => setShowAdvanced(!showAdvanced)} className="btn btn-ghost btn-sm justify-start px-2">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 transition-transform" style={{ transform: showAdvanced ? 'rotate(0deg)' : 'rotate(-90deg)' }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                </svg>
+                About this tool
+              </button>
+              {showAdvanced && (
+                <div className="mt-2 p-4 bg-base-200 rounded-lg text-sm">
+                  <p className="mb-2">
+                    <strong>Energy Footprint</strong> measures the total energy consumption across different life areas.
+                  </p>
+                  <p className="mb-2">
+                    <strong>Conversion Factors:</strong> 1 kWh = 3.6 MJ, 1 liter fuel = 32 MJ, 1 kcal = 0.004184 MJ
+                  </p>
+                  <p className="mb-2">
+                    <strong>Sustainability Score:</strong> Higher scores indicate lower environmental impact.
+                  </p>
+                  <p>
+                    <strong>Applications:</strong> Personal environmental impact assessment, lifestyle sustainability analysis, carbon footprint calculations.
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col lg:flex-row flex-1 space-y-4 lg:pl-4">
-          <div className="card bg-base-100">
-            <div className="card-body">
-              <button onClick={calculateEnergyFootprint} className="btn btn-primary w-full btn-lg">
-                 Calculate Energy Footprint
-              </button>
-              {error && <p className="text-sm text-error text-center mt-2">{error}</p>}
-              {!isCalculated && !error && <p className="text-sm text-base-content/60 text-center mt-2">Enter values to estimate your energy footprint</p>}
-            </div>
-          </div>
-
-          {isCalculated && (
-            <div className="card bg-base-100 shadow-xs">
-              <div className="card-body">
-                <h3 className="card-title text-base">Estimated Total Energy Footprint</h3>
-                <div className="space-y-3 mt-2">
-                  <div className="flex justify-between items-center text-lg">
-                    <span className="text-base-content/70">Total Energy Footprint:</span>
-                    <span className="font-bold text-primary">{totalEnergyFootprint} MJ/year</span>
-                  </div>
-                </div>
+        <div className="card bg-base-100 flex-1">
+          <div className="card-body">
+            <h3 className="card-title">Energy Footprint Analysis</h3>
+            
+            {isChartLoading && (
+              <div className="flex items-center justify-center h-64">
+                <span className="loading loading-spinner loading-lg"></span>
+                <span className="ml-2">Generating charts...</span>
               </div>
-            </div>
-          )}
+            )}
 
-          {isCalculated && (
-            <div className="card bg-base-100 shadow-xs">
-              <div className="card-body">
-                <h3 className="card-title text-base">Energy Footprint Breakdown</h3>
-                <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+            {!isChartLoading && isCalculated && (
+              <div className="space-y-6">
+                {/* Footprint Breakdown Chart */}
+                <div>
+                  <h4 className="text-lg font-semibold mb-4">Energy Footprint Breakdown</h4>
+                  <ResponsiveContainer width="100%" height={300}>
+                    <BarChart data={footprintData}>
                       <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis type="number" label={{ value: "Energy (MJ/year)", position: "insideBottom", offset: 0 }} />
-                      <YAxis type="category" dataKey="name" width={100} />
+                      <XAxis dataKey="category" />
+                      <YAxis label={{ value: 'Energy (MJ)', angle: -90, position: 'insideLeft' }} />
                       <Tooltip />
                       <Legend />
-                      <Bar dataKey="value">
-                        {chartData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={entry.fill} />
+                      <Bar dataKey="value" fill="#8884d8">
+                        {footprintData.map((entry, index) => (
+                          <Cell key={`cell-${index}`} fill={entry.color} />
                         ))}
                       </Bar>
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
+
+                {/* Comparison Chart */}
+                <div>
+                  <h4 className="text-lg font-semibold mb-4">Footprint Comparison</h4>
+                  <ResponsiveContainer width="100%" height={300}>
+                    <BarChart data={comparisonData}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="category" />
+                      <YAxis label={{ value: 'Energy (MJ)', angle: -90, position: 'insideLeft' }} />
+                      <Tooltip />
+                      <Legend />
+                      <Bar dataKey="value" fill="#8884d8">
+                        {comparisonData.map((entry, index) => (
+                          <Cell key={`cell-${index}`} fill={entry.color} />
+                        ))}
+                      </Bar>
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+
+                {/* Trend Analysis Chart */}
+                <div>
+                  <h4 className="text-lg font-semibold mb-4">Projected Footprint Trend</h4>
+                  <ResponsiveContainer width="100%" height={300}>
+                    <LineChart data={trendData}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="year" />
+                      <YAxis label={{ value: 'Energy (MJ)', angle: -90, position: 'insideLeft' }} />
+                      <Tooltip />
+                      <Legend />
+                      <Line type="monotone" dataKey="footprint" stroke="#ef4444" strokeWidth={2} name="Your Footprint" />
+                      <Line type="monotone" dataKey="target" stroke="#10b981" strokeWidth={2} strokeDasharray="5 5" name="Sustainable Target" />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
               </div>
-            </div>
-          )}
+            )}
+
+            {!isCalculated && !isChartLoading && (
+              <div className="flex items-center justify-center h-64 text-base-content/50">
+                <div className="text-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 mx-auto mb-4 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  </svg>
+                  <p>Enter your energy consumption data, then click Calculate to see your energy footprint analysis</p>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>

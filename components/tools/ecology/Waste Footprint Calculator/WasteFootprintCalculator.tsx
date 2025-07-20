@@ -1,70 +1,70 @@
 "use client";
 
-import { useState, useMemo } from 'react';
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
-  Cell,
-  Label
-} from 'recharts';
+import React, { useState } from 'react';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell, Label, PieChart, Pie } from 'recharts';
 
-export default function WasteFootprintCalculator() {
-  // --- State Management ---
-  // Inputs
-  const [weeklyWasteGenerated, setWeeklyWasteGenerated] = useState<number>(10); // kg/week
-  const [recyclingRate, setRecyclingRate] = useState<number>(30); // %
-  const [compostingRate, setCompostingRate] = useState<number>(10); // %
-  const [dietType, setDietType] = useState<string>('average'); // meat_heavy, average, vegetarian, vegan
-  const [consumptionLevel, setConsumptionLevel] = useState<string>('medium'); // high, medium, low
+interface WasteFootprintResults {
+  totalWasteFootprint: number;
+  landfillWaste: number;
+  divertedWaste: number;
+  wasteFootprintCategory: string;
+  landfillCO2e: number;
+  dietCO2e: number;
+  consumptionCO2e: number;
+  annualWasteGenerated: number;
+  diversionRate: number;
+}
 
-  // Outputs
-  const [results, setResults] = useState({
-    totalWasteFootprint: 0,
-    landfillWaste: 0,
-    divertedWaste: 0,
-    wasteFootprintCategory: 'Medium',
-  });
-  const [error, setError] = useState('');
+const WasteFootprintCalculator: React.FC = () => {
+  const [weeklyWasteGenerated, setWeeklyWasteGenerated] = useState<number>(10);
+  const [recyclingRate, setRecyclingRate] = useState<number>(30);
+  const [compostingRate, setCompostingRate] = useState<number>(10);
+  const [dietType, setDietType] = useState<string>('average');
+  const [consumptionLevel, setConsumptionLevel] = useState<string>('medium');
+  const [isCalculated, setIsCalculated] = useState<boolean>(false);
+  const [results, setResults] = useState<WasteFootprintResults | null>(null);
+  const [error, setError] = useState<string>('');
+  const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
+  const [isChartLoading, setIsChartLoading] = useState<boolean>(false);
+  const [wasteBreakdownData, setWasteBreakdownData] = useState<any[]>([]);
+  const [footprintImpactData, setFootprintImpactData] = useState<any[]>([]);
+  const [categoryComparisonData, setCategoryComparisonData] = useState<any[]>([]);
 
-  // UI State
-  const [isCalculated, setIsCalculated] = useState(false);
-  const [activeChart, setActiveChart] = useState<'wasteBreakdown' | 'footprintImpact'>('wasteBreakdown');
-  const [showAbout, setShowAbout] = useState(true);
-
-  // --- Constants for Conceptual Calculation ---
-  const CO2E_PER_KG_LANDFILL_WASTE = 2; // Conceptual kg CO2e per kg of landfill waste (due to methane)
+  // Constants for calculation
+  const CO2E_PER_KG_LANDFILL_WASTE = 2;
   const DIET_CO2E_ANNUAL: { [key: string]: number } = {
-    meat_heavy: 1500, // kg CO2e/year
+    meat_heavy: 1500,
     average: 1000,
     vegetarian: 700,
     vegan: 500,
   };
   const CONSUMPTION_CO2E_ANNUAL: { [key: string]: number } = {
-    high: 1200, // kg CO2e/year from product lifecycle, packaging, etc.
+    high: 1200,
     medium: 800,
     low: 400,
   };
 
-  // --- Calculation Logic (Simplified for Demonstration) ---
-  const calculateWasteFootprint = () => {
-    // Validate inputs
+  const calculateWasteFootprint = async () => {
     if (weeklyWasteGenerated < 0 || recyclingRate < 0 || recyclingRate > 100 ||
         compostingRate < 0 || compostingRate > 100) {
       setError('Please enter valid non-negative numbers. Percentages should be between 0 and 100.');
       setIsCalculated(false);
+      setWasteBreakdownData([]);
+      setFootprintImpactData([]);
+      setCategoryComparisonData([]);
+      setIsChartLoading(false);
       return;
     }
     if (recyclingRate + compostingRate > 100) {
-        setError('Recycling Rate and Composting Rate cannot sum to more than 100%.');
-        setIsCalculated(false);
-        return;
+      setError('Recycling Rate and Composting Rate cannot sum to more than 100%.');
+      setIsCalculated(false);
+      setWasteBreakdownData([]);
+      setFootprintImpactData([]);
+      setCategoryComparisonData([]);
+      setIsChartLoading(false);
+      return;
     }
+
     setError('');
 
     // Calculate landfill and diverted waste
@@ -73,7 +73,7 @@ export default function WasteFootprintCalculator() {
     const divertedWaste = weeklyWasteGenerated - landfillWaste;
 
     // Calculate CO2e from landfill waste (annualized)
-    const landfillCO2e = landfillWaste * 52 * CO2E_PER_KG_LANDFILL_WASTE; // 52 weeks in a year
+    const landfillCO2e = landfillWaste * 52 * CO2E_PER_KG_LANDFILL_WASTE;
 
     // Add CO2e from diet and consumption
     const dietCO2e = DIET_CO2E_ANNUAL[dietType] || 0;
@@ -88,41 +88,68 @@ export default function WasteFootprintCalculator() {
       wasteFootprintCategory = 'Medium';
     }
 
-    setResults({
-      totalWasteFootprint: parseFloat(totalWasteFootprint.toFixed(2)),
-      landfillWaste: parseFloat(landfillWaste.toFixed(2)),
-      divertedWaste: parseFloat(divertedWaste.toFixed(2)),
-      wasteFootprintCategory: wasteFootprintCategory,
-    });
+    const annualWasteGenerated = weeklyWasteGenerated * 52;
+    const diversionRate = recyclingRate + compostingRate;
+
+    const calculatedResults: WasteFootprintResults = {
+      totalWasteFootprint,
+      landfillWaste,
+      divertedWaste,
+      wasteFootprintCategory,
+      landfillCO2e,
+      dietCO2e,
+      consumptionCO2e,
+      annualWasteGenerated,
+      diversionRate
+    };
+
+    setResults(calculatedResults);
     setIsCalculated(true);
+    setIsChartLoading(true);
+    setWasteBreakdownData([]);
+    setFootprintImpactData([]);
+    setCategoryComparisonData([]);
+
+    // Generate chart data asynchronously
+    setTimeout(() => {
+      // Waste breakdown data
+      const breakdown = [
+        { name: 'Landfill Waste', value: landfillWaste, color: '#ef4444' },
+        { name: 'Diverted Waste', value: divertedWaste, color: '#10b981' }
+      ];
+      setWasteBreakdownData(breakdown);
+
+      // Footprint impact data
+      const impact = [
+        { name: 'Total Waste Footprint', value: totalWasteFootprint, color: '#8b5cf6' }
+      ];
+      setFootprintImpactData(impact);
+
+      // Category comparison data
+      const comparison = [
+        { category: 'Landfill CO₂e', value: landfillCO2e, color: '#ef4444' },
+        { category: 'Diet CO₂e', value: dietCO2e, color: '#f59e0b' },
+        { category: 'Consumption CO₂e', value: consumptionCO2e, color: '#3b82f6' }
+      ];
+      setCategoryComparisonData(comparison);
+
+      setIsChartLoading(false);
+    }, 0);
   };
 
-  // --- Data for Charts (Memoized) ---
-  const wasteBreakdownData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Landfill Waste', value: results.landfillWaste },
-      { name: 'Diverted Waste', value: results.divertedWaste }
-    ];
-  }, [isCalculated, results.landfillWaste, results.divertedWaste]);
-
-  const footprintImpactData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Total Waste Footprint', value: results.totalWasteFootprint }
-    ];
-  }, [isCalculated, results.totalWasteFootprint]);
-
-  // --- UI Helper Functions ---
-  const clearAll = () => {
+  const resetCalculator = () => {
     setWeeklyWasteGenerated(10);
     setRecyclingRate(30);
     setCompostingRate(10);
     setDietType('average');
     setConsumptionLevel('medium');
-    setResults({ totalWasteFootprint: 0, landfillWaste: 0, divertedWaste: 0, wasteFootprintCategory: 'Medium' });
     setIsCalculated(false);
+    setResults(null);
     setError('');
+    setWasteBreakdownData([]);
+    setFootprintImpactData([]);
+    setCategoryComparisonData([]);
+    setIsChartLoading(false);
   };
 
   const getFootprintColor = (category: string) => {
@@ -134,182 +161,302 @@ export default function WasteFootprintCalculator() {
     }
   };
 
+  const COLORS = ['#ef4444', '#10b981', '#f59e0b', '#3b82f6', '#8b5cf6'];
+
   return (
-    <div className="space-y-4">
-      {/* Main Grid Layout */}
-      <div className="flex flex-col lg:flex-row">
-
-        {/* Left Side: Input & About */}
-        <div className="card bg-base-100 h-fit w-full lg:w-2/5">
-          <div className="card-body space-y-4">
-            <h2 className="card-title">Waste & Lifestyle Parameters</h2>
-            
-            {/* Weekly Waste Generated */}
-            <div className="form-control">
-              <label className="label"><span className="label-text font-medium">Weekly Waste Generated (kg)</span></label>
-              <input type="number" value={weeklyWasteGenerated} onChange={(e) => setWeeklyWasteGenerated(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 10" step="0.1" min="0" />
-              <label className="label">
-                <span className="label-text-alt">Total mass of waste generated per week before recycling/composting.</span>
-              </label>
-            </div>
-            
-            {/* Recycling Rate */}
-            <div className="form-control">
-              <label className="label"><span className="label-text font-medium">Recycling Rate (%)</span></label>
-              <input type="number" value={recyclingRate} onChange={(e) => setRecyclingRate(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 30" step="1" min="0" max="100" />
-               <label className="label">
-                <span className="label-text-alt">Percentage of waste diverted to recycling.</span>
-              </label>
-            </div>
-
-            {/* Composting Rate */}
-            <div className="form-control">
-              <label className="label"><span className="label-text font-medium">Composting Rate (%)</span></label>
-              <input type="number" value={compostingRate} onChange={(e) => setCompostingRate(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 10" step="1" min="0" max="100" />
-               <label className="label">
-                <span className="label-text-alt">Percentage of waste diverted to composting.</span>
-              </label>
-            </div>
-
-            {/* Diet Type */}
-            <div className="form-control">
-              <label className="label"><span className="label-text font-medium">Diet Type</span></label>
-              <select value={dietType} onChange={(e) => setDietType(e.target.value)} className="select select-bordered w-full">
-                <option value="meat_heavy">Meat Heavy</option>
-                <option value="average">Average</option>
-                <option value="vegetarian">Vegetarian</option>
-                <option value="vegan">Vegan</option>
-              </select>
-               <label className="label">
-                <span className="label-text-alt">Your typical dietary habits (influences food-related waste footprint).</span>
-              </label>
-            </div>
-
-            {/* Consumption Level */}
-            <div className="form-control">
-              <label className="label"><span className="label-text font-medium">Consumption Level</span></label>
-              <select value={consumptionLevel} onChange={(e) => setConsumptionLevel(e.target.value)} className="select select-bordered w-full">
-                <option value="high">High (frequent new purchases, disposables)</option>
-                <option value="medium">Medium (balanced)</option>
-                <option value="low">Low (minimal new purchases, reusables)</option>
-              </select>
-               <label className="label">
-                <span className="label-text-alt">Your general consumption habits (influences product/packaging waste footprint).</span>
-              </label>
-            </div>
-            
-            {/* Action Buttons */}
-            <div className="flex justify-end">
-                <button onClick={clearAll} className="btn btn-outline btn-sm gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
-                    Clear All
-                </button>
-            </div>
-
-            {/* About Section */}
-            <div className="py-2">
-                <button onClick={() => setShowAbout(!showAbout)} className="btn btn-ghost btn-sm justify-start px-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 transition-transform" style={{ transform: showAbout ? 'rotate(0deg)' : 'rotate(-90deg)' }} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
-                    About this tool
-                </button>
-                {showAbout && (
-                    <div className="text-sm text-base-content/70 p-2 space-y-2">
-                        <p>This calculator provides a simplified conceptual estimate of your waste footprint, expressed in terms of CO2 equivalent emissions. It considers direct waste generation, recycling/composting efforts, and indirect impacts from diet and consumption habits.</p>
-                        <p>A waste footprint is a measure of the environmental impact associated with the waste we generate, including greenhouse gas emissions from landfills and the energy/resources consumed in producing and disposing of goods.</p>
-                        <p className="font-mono text-xs bg-base-200 p-2 rounded-md">Landfill Waste (kg/week) = Weekly Waste Generated * (1 - (Recycling Rate + Composting Rate) / 100)</p>
-                        <p className="font-mono text-xs bg-base-200 p-2 rounded-md">Total Waste Footprint (kg CO2e/year) = (Landfill Waste * 52 * 2) + Diet CO2e + Consumption CO2e</p>
-                        <p className="text-sm text-warning mt-2">Note: This is a highly simplified conceptual model for educational purposes. Actual waste footprint calculation is complex and requires detailed life cycle assessments. The CO2e values are illustrative estimates.</p>
-                    </div>
-                )}
-            </div>
-          </div>
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-100 p-4">
+      <div className="max-w-6xl mx-auto">
+        <div className="text-center mb-8">
+          <h1 className="text-4xl font-bold text-gray-800 mb-4">Waste Footprint Calculator</h1>
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+            Calculate your personal waste footprint and understand the environmental impact of your 
+            waste generation, recycling efforts, and lifestyle choices.
+          </p>
         </div>
 
-        {/* Right Side: Results & Charts */}
-        <div className="flex-1 space-y-4 lg:pl-4">
-          {/* Calculate Button */}
-          <div className="card bg-base-100">
-            <div className="card-body">
-              <button onClick={calculateWasteFootprint} className="btn btn-primary w-full btn-lg">
-                 Calculate Waste Footprint
-              </button>
-              {error && <p className="text-sm text-error text-center mt-2">{error}</p>}
-              {!isCalculated && !error && <p className="text-sm text-base-content/60 text-center mt-2">Enter parameters to estimate your waste footprint.</p>}
+        <div className="grid lg:grid-cols-3 gap-8">
+          {/* Input Panel */}
+          <div className="lg:col-span-1">
+            <div className="bg-white rounded-2xl shadow-xl p-6 sticky top-4">
+              <h2 className="text-2xl font-bold text-gray-800 mb-6">Input Parameters</h2>
+              
+              <div className="space-y-6">
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Weekly Waste Generated (kg)
+                  </label>
+                  <input
+                    type="number"
+                    value={weeklyWasteGenerated}
+                    onChange={(e) => setWeeklyWasteGenerated(Number(e.target.value))}
+                    className="input input-bordered w-full"
+                    placeholder="Enter weekly waste"
+                    step="0.1"
+                    min="0"
+                  />
+                  <label className="label">
+                    <span className="label-text-alt">Total waste before recycling/composting</span>
+                  </label>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Recycling Rate (%)
+                  </label>
+                  <input
+                    type="number"
+                    value={recyclingRate}
+                    onChange={(e) => setRecyclingRate(Number(e.target.value))}
+                    className="input input-bordered w-full"
+                    placeholder="Enter recycling rate"
+                    step="1"
+                    min="0"
+                    max="100"
+                  />
+                  <label className="label">
+                    <span className="label-text-alt">Percentage diverted to recycling</span>
+                  </label>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Composting Rate (%)
+                  </label>
+                  <input
+                    type="number"
+                    value={compostingRate}
+                    onChange={(e) => setCompostingRate(Number(e.target.value))}
+                    className="input input-bordered w-full"
+                    placeholder="Enter composting rate"
+                    step="1"
+                    min="0"
+                    max="100"
+                  />
+                  <label className="label">
+                    <span className="label-text-alt">Percentage diverted to composting</span>
+                  </label>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Diet Type
+                  </label>
+                  <select
+                    value={dietType}
+                    onChange={(e) => setDietType(e.target.value)}
+                    className="select select-bordered w-full"
+                  >
+                    <option value="meat_heavy">Meat Heavy</option>
+                    <option value="average">Average</option>
+                    <option value="vegetarian">Vegetarian</option>
+                    <option value="vegan">Vegan</option>
+                  </select>
+                  <label className="label">
+                    <span className="label-text-alt">Your dietary habits</span>
+                  </label>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Consumption Level
+                  </label>
+                  <select
+                    value={consumptionLevel}
+                    onChange={(e) => setConsumptionLevel(e.target.value)}
+                    className="select select-bordered w-full"
+                  >
+                    <option value="high">High (frequent purchases)</option>
+                    <option value="medium">Medium (balanced)</option>
+                    <option value="low">Low (minimal purchases)</option>
+                  </select>
+                  <label className="label">
+                    <span className="label-text-alt">Your consumption habits</span>
+                  </label>
+                </div>
+
+                <div className="flex gap-4">
+                  <button
+                    onClick={calculateWasteFootprint}
+                    className="btn btn-primary flex-1"
+                  >
+                    Calculate
+                  </button>
+                  <button
+                    onClick={resetCalculator}
+                    className="btn btn-outline flex-1"
+                  >
+                    Reset
+                  </button>
+                </div>
+
+                {error && (
+                  <div className="alert alert-error">
+                    <span>{error}</span>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
 
-          {/* Results Summary */}
-          {isCalculated && (
-            <div className="card bg-base-100 shadow-xs">
-              <div className="card-body">
-                <h3 className="card-title text-base">Your Estimated Waste Footprint</h3>
-                <div className="space-y-3 mt-2">
-                  <div className="flex justify-between items-center text-lg">
-                    <span className="text-base-content/70">Total Waste Footprint:</span>
-                    <span className="font-bold text-primary">{results.totalWasteFootprint} kg CO2e/year</span>
+          {/* Results Panel */}
+          <div className="lg:col-span-2 space-y-6">
+            {isCalculated && results && (
+              <>
+                {/* Key Results */}
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <div className="stat bg-white rounded-2xl shadow-lg">
+                    <div className="stat-title text-gray-600">Total Footprint</div>
+                    <div className="stat-value text-primary">{results.totalWasteFootprint.toFixed(0)} kg CO₂e</div>
+                    <div className="stat-desc">Annual impact</div>
                   </div>
-                  <div className="flex justify-between items-center text-lg">
-                    <span className="text-base-content/70">Landfill Waste:</span>
-                    <span className="font-bold text-accent">{results.landfillWaste} kg/week</span>
+                  
+                  <div className="stat bg-white rounded-2xl shadow-lg">
+                    <div className="stat-title text-gray-600">Footprint Category</div>
+                    <div className={`stat-value ${getFootprintColor(results.wasteFootprintCategory)}`}>
+                      {results.wasteFootprintCategory}
+                    </div>
+                    <div className="stat-desc">Impact level</div>
                   </div>
-                  <div className="flex justify-between items-center text-lg">
-                    <span className="text-base-content/70">Diverted Waste:</span>
-                    <span className="font-bold text-info">{results.divertedWaste} kg/week</span>
+                  
+                  <div className="stat bg-white rounded-2xl shadow-lg">
+                    <div className="stat-title text-gray-600">Diversion Rate</div>
+                    <div className="stat-value text-success">{results.diversionRate.toFixed(0)}%</div>
+                    <div className="stat-desc">Waste diverted</div>
                   </div>
-                  <div className="flex justify-between items-center text-lg">
-                    <span className="text-base-content/70">Footprint Category:</span>
-                    <span className={`font-bold ${getFootprintColor(results.wasteFootprintCategory)}`}>{results.wasteFootprintCategory}</span>
+                  
+                  <div className="stat bg-white rounded-2xl shadow-lg">
+                    <div className="stat-title text-gray-600">Landfill Waste</div>
+                    <div className="stat-value text-error">{results.landfillWaste.toFixed(1)} kg/week</div>
+                    <div className="stat-desc">To landfill</div>
+                  </div>
+                  
+                  <div className="stat bg-white rounded-2xl shadow-lg">
+                    <div className="stat-title text-gray-600">Annual Waste</div>
+                    <div className="stat-value text-warning">{results.annualWasteGenerated.toFixed(0)} kg/year</div>
+                    <div className="stat-desc">Total generated</div>
+                  </div>
+                  
+                  <div className="stat bg-white rounded-2xl shadow-lg">
+                    <div className="stat-title text-gray-600">Landfill CO₂e</div>
+                    <div className="stat-value text-accent">{results.landfillCO2e.toFixed(0)} kg/year</div>
+                    <div className="stat-desc">Methane impact</div>
                   </div>
                 </div>
-              </div>
-            </div>
-          )}
 
-          {/* Charts Section */}
-          {isCalculated && (
-            <div className="card bg-base-100 shadow-xs">
-              <div className="card-body">
-                 <div className="tabs tabs-boxed">
-                    <a className={`tab ${activeChart === 'wasteBreakdown' ? 'tab-active' : ''}`} onClick={() => setActiveChart('wasteBreakdown')}>Waste Breakdown</a> 
-                    <a className={`tab ${activeChart === 'footprintImpact' ? 'tab-active' : ''}`} onClick={() => setActiveChart('footprintImpact')}>Footprint Impact</a>
-                  </div>
-                
-                <div className="h-72 mt-4">
-                  {activeChart === 'wasteBreakdown' && (
-                     <ResponsiveContainer width="100%" height="100%">
-                        <BarChart data={wasteBreakdownData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
-                           <CartesianGrid strokeDasharray="3 3" />
-                           <XAxis dataKey="name" />
-                           <YAxis>
-                               <Label value="Mass (kg/week)" angle={-90} position="insideLeft" style={{ textAnchor: 'middle' }} />
-                           </YAxis>
-                           <Tooltip formatter={(value: number) => `${value.toFixed(2)} kg`} />
-                           <Legend />
-                           <Bar dataKey="value" name="Waste Mass" >
-                               <Cell fill="hsl(var(--er))" />
-                               <Cell fill="hsl(var(--su))" />
-                           </Bar>
+                {/* Charts */}
+                <div className="grid lg:grid-cols-2 gap-6">
+                  {/* Waste Breakdown Chart */}
+                  <div className="bg-white rounded-2xl shadow-xl p-6">
+                    <h3 className="text-xl font-bold text-gray-800 mb-4">Waste Breakdown</h3>
+                    {isChartLoading ? (
+                      <div className="flex justify-center items-center h-64">
+                        <span className="loading loading-spinner loading-lg text-primary"></span>
+                      </div>
+                    ) : wasteBreakdownData.length > 0 ? (
+                      <ResponsiveContainer width="100%" height={300}>
+                        <BarChart data={wasteBreakdownData}>
+                          <CartesianGrid strokeDasharray="3 3" />
+                          <XAxis dataKey="name" />
+                          <YAxis />
+                          <Tooltip formatter={(value: number) => `${value.toFixed(2)} kg`} />
+                          <Bar dataKey="value">
+                            {wasteBreakdownData.map((entry, index) => (
+                              <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                            ))}
+                          </Bar>
                         </BarChart>
-                     </ResponsiveContainer>
-                  )}
+                      </ResponsiveContainer>
+                    ) : (
+                      <div className="flex justify-center items-center h-64 text-gray-500">
+                        Click Calculate to generate chart
+                      </div>
+                    )}
+                  </div>
 
-                   {activeChart === 'footprintImpact' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={footprintImpactData} layout="vertical" margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
+                  {/* Footprint Impact Chart */}
+                  <div className="bg-white rounded-2xl shadow-xl p-6">
+                    <h3 className="text-xl font-bold text-gray-800 mb-4">Total Footprint Impact</h3>
+                    {isChartLoading ? (
+                      <div className="flex justify-center items-center h-64">
+                        <span className="loading loading-spinner loading-lg text-primary"></span>
+                      </div>
+                    ) : footprintImpactData.length > 0 ? (
+                      <ResponsiveContainer width="100%" height={300}>
+                        <BarChart data={footprintImpactData} layout="vertical">
+                          <CartesianGrid strokeDasharray="3 3" />
+                          <XAxis type="number" />
+                          <YAxis type="category" dataKey="name" width={120} />
+                          <Tooltip formatter={(value: number) => `${value.toFixed(2)} kg CO₂e`} />
+                          <Bar dataKey="value" fill="#8b5cf6" />
+                        </BarChart>
+                      </ResponsiveContainer>
+                    ) : (
+                      <div className="flex justify-center items-center h-64 text-gray-500">
+                        Click Calculate to generate chart
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Category Comparison Chart */}
+                <div className="bg-white rounded-2xl shadow-xl p-6">
+                  <h3 className="text-xl font-bold text-gray-800 mb-4">Footprint Components</h3>
+                  {isChartLoading ? (
+                    <div className="flex justify-center items-center h-64">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : categoryComparisonData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height={300}>
+                      <BarChart data={categoryComparisonData}>
                         <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis type="number" domain={[0, (dataMax: number) => dataMax * 1.2]}/>
-                        <YAxis type="category" dataKey="name" width={100} />
-                        <Tooltip formatter={(value: number) => `${value.toFixed(2)} kg CO2e`} />
-                        <Bar dataKey="value" name="Total Waste Footprint" barSize={40} fill="#10b981" />
+                        <XAxis dataKey="category" />
+                        <YAxis />
+                        <Tooltip formatter={(value: number) => `${value.toFixed(0)} kg CO₂e`} />
+                        <Bar dataKey="value">
+                          {categoryComparisonData.map((entry, index) => (
+                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                          ))}
+                        </Bar>
                       </BarChart>
                     </ResponsiveContainer>
+                  ) : (
+                    <div className="flex justify-center items-center h-64 text-gray-500">
+                      Click Calculate to generate chart
+                    </div>
                   )}
                 </div>
+              </>
+            )}
+
+            {!isCalculated && (
+              <div className="bg-white rounded-2xl shadow-xl p-12 text-center">
+                <div className="text-6xl mb-4">🌍</div>
+                <h3 className="text-2xl font-bold text-gray-800 mb-4">Ready to Calculate</h3>
+                <p className="text-gray-600 mb-6">
+                  Enter your waste and lifestyle parameters and click Calculate to see your personal 
+                  waste footprint and environmental impact analysis.
+                </p>
+                <div className="grid md:grid-cols-3 gap-4 text-left max-w-2xl mx-auto">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-3 h-3 bg-primary rounded-full"></div>
+                    <span className="text-sm text-gray-600">Waste footprint</span>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <div className="w-3 h-3 bg-success rounded-full"></div>
+                    <span className="text-sm text-gray-600">Diversion analysis</span>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <div className="w-3 h-3 bg-info rounded-full"></div>
+                    <span className="text-sm text-gray-600">Lifestyle impact</span>
+                  </div>
+                </div>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
     </div>
   );
-}
+};
+
+export default WasteFootprintCalculator;

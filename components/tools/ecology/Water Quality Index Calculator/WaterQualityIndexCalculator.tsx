@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -35,12 +35,16 @@ export default function WaterQualityIndexCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'scores'>('scores');
   const [showAbout, setShowAbout] = useState(true);
+  const [chartData, setChartData] = useState<Array<{name: string, score: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic ---
-  const calculateWaterQualityIndex = () => {
+  const calculateWaterQualityIndex = async () => {
     setError('');
     setIsCalculated(false);
     setResults(null);
+    setChartData([]);
+    setIsChartLoading(false);
 
     // Input validation
     if (ph < 0 || ph > 14 || dissolvedOxygen < 0 || turbidity < 0 || nitrates < 0 || phosphates < 0) {
@@ -115,13 +119,13 @@ export default function WaterQualityIndexCalculator() {
       overallStatus,
     });
     setIsCalculated(true);
-  };
+    setIsChartLoading(true);
 
-  // --- Data for Charts (Memoized) ---
-  const chartData = useMemo(() => {
-    if (!results) return [];
-    return results.parameterScores.map(p => ({ name: p.name, score: p.score }));
-  }, [results]);
+    setTimeout(() => {
+      setChartData(results.parameterScores.map(p => ({ name: p.name, score: p.score })));
+      setIsChartLoading(false);
+    }, 0);
+  };
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -133,6 +137,8 @@ export default function WaterQualityIndexCalculator() {
     setResults(null);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
   
   const getStatusColor = (status: string) => {
@@ -298,7 +304,11 @@ export default function WaterQualityIndexCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {activeChart === 'scores' && (
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : chartData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={chartData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -315,6 +325,10 @@ export default function WaterQualityIndexCalculator() {
                            </Bar>
                         </BarChart>
                      </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
                   )}
                 </div>
               </div>
