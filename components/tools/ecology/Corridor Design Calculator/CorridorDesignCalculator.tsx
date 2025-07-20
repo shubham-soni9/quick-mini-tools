@@ -1,0 +1,157 @@
+"use client";
+
+import { useState, useMemo } from 'react';
+import {
+  LineChart,
+  Line,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  Cell,
+  Label
+} from 'recharts';
+
+export default function CorridorDesignCalculator() {
+  const [corridorWidth, setCorridorWidth] = useState<number>(100); // meters
+  const [corridorLength, setCorridorLength] = useState<number>(1000); // meters
+  const [matrixPermeability, setMatrixPermeability] = useState<number>(0.5); // 0-1
+  const [connectivityScore, setConnectivityScore] = useState<number>(0);
+  const [isCalculated, setIsCalculated] = useState(false);
+  const [error, setError] = useState('');
+  const [showAbout, setShowAbout] = useState(true);
+
+  const calculateConnectivity = () => {
+    if (corridorWidth <= 0 || corridorLength <= 0 || matrixPermeability < 0 || matrixPermeability > 1) {
+      setError('Corridor width and length must be positive. Matrix permeability must be between 0 and 1.');
+      setIsCalculated(false);
+      return;
+    }
+    setError('');
+
+    // Simplified Connectivity Score: (Corridor Width * Matrix Permeability) / Corridor Length
+    const score = (corridorWidth * matrixPermeability) / corridorLength;
+    setConnectivityScore(parseFloat(score.toFixed(4)));
+    setIsCalculated(true);
+  };
+
+  const clearAll = () => {
+    setCorridorWidth(100);
+    setCorridorLength(1000);
+    setMatrixPermeability(0.5);
+    setConnectivityScore(0);
+    setIsCalculated(false);
+    setError('');
+  };
+
+  const chartData = useMemo(() => {
+    if (!isCalculated) return [];
+    const data = [];
+    for (let i = 10; i <= 500; i += 50) {
+      const simulatedScore = (i * matrixPermeability) / corridorLength;
+      data.push({ width: i, connectivity: parseFloat(simulatedScore.toFixed(4)) });
+    }
+    return data;
+  }, [isCalculated, corridorLength, matrixPermeability]);
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-col lg:flex-row">
+        <div className="card bg-base-100 h-fit w-full lg:w-2/5">
+          <div className="card-body space-y-4">
+            <h2 className="card-title">Corridor Design Inputs</h2>
+            
+            <div className="form-control">
+              <label className="label"><span className="label-text font-medium">Corridor Width (meters)</span></label>
+              <input type="number" value={corridorWidth} onChange={(e) => setCorridorWidth(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 100" />
+            </div>
+            
+            <div className="form-control">
+              <label className="label"><span className="label-text font-medium">Corridor Length (meters)</span></label>
+              <input type="number" value={corridorLength} onChange={(e) => setCorridorLength(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 1000" />
+            </div>
+
+            <div className="form-control">
+              <label className="label"><span className="label-text font-medium">Matrix Permeability (0-1, 1=Highly Permeable)</span></label>
+              <input type="number" value={matrixPermeability} onChange={(e) => setMatrixPermeability(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 0.5" step="0.01" min="0" max="1" />
+              <label className="label">
+                <span className="label-text-alt">How easily species can move through the surrounding landscape.</span>
+              </label>
+            </div>
+            
+            <div className="flex justify-end">
+                <button onClick={clearAll} className="btn btn-outline btn-sm gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+                    Clear All
+                </button>
+            </div>
+
+            <div className="py-2">
+                <button onClick={() => setShowAbout(!showAbout)} className="btn btn-ghost btn-sm justify-start px-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 transition-transform" style={{ transform: showAbout ? 'rotate(0deg)' : 'rotate(-90deg)' }} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
+                    About this tool
+                </button>
+                {showAbout && (
+                    <div className="text-sm text-base-content/70 p-2 space-y-2">
+                        <p>The Corridor Design Calculator helps evaluate the effectiveness of wildlife corridors in connecting fragmented habitats. It provides a simplified 'Connectivity Score' based on corridor dimensions and the permeability of the surrounding landscape.</p>
+                        <p>Wildlife corridors are linear habitats that connect isolated patches of natural habitat, allowing animals to move safely between them, facilitating gene flow and access to resources.</p>
+                        <p className="font-mono text-xs bg-base-200 p-2 rounded-md">Connectivity Score = (Corridor Width * Matrix Permeability) / Corridor Length</p>
+                    </div>
+                )}
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-col lg:flex-row flex-1 space-y-4 lg:pl-4">
+          <div className="card bg-base-100">
+            <div className="card-body">
+              <button onClick={calculateConnectivity} className="btn btn-primary w-full btn-lg">
+                 Calculate Connectivity
+              </button>
+              {error && <p className="text-sm text-error text-center mt-2">{error}</p>}
+              {!isCalculated && !error && <p className="text-sm text-base-content/60 text-center mt-2">Enter values to estimate corridor effectiveness</p>}
+            </div>
+          </div>
+
+          {isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Estimated Connectivity Score</h3>
+                <div className="space-y-3 mt-2">
+                  <div className="flex justify-between items-center text-lg">
+                    <span className="text-base-content/70">Connectivity Score:</span>
+                    <span className="font-bold text-primary">{connectivityScore}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {isCalculated && (
+            <div className="card bg-base-100 shadow-xs">
+              <div className="card-body">
+                <h3 className="card-title text-base">Connectivity vs. Corridor Width</h3>
+                <div className="h-72 mt-4">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="width" label={{ value: "Corridor Width (meters)", position: "insideBottom", offset: 0 }} />
+                      <YAxis label={{ value: "Connectivity Score", angle: -90, position: "insideLeft" }} />
+                      <Tooltip />
+                      <Legend />
+                      <Line type="monotone" dataKey="connectivity" stroke="hsl(var(--p))" activeDot={{ r: 8 }} />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
