@@ -60,6 +60,16 @@ export default function APYCalculator() {
   const [copied, setCopied] = useState<null | 'summary' | 'breakdown'>(null);
   const [activeChart, setActiveChart] = useState<'comparison' | 'growth' | 'breakdown'>('comparison');
   const [showAdvanced, setShowAdvanced] = useState(false);
+  const [isChartLoading, setIsChartLoading] = useState(false);
+  const [chartData, setChartData] = useState<{
+    comparison: Array<{ name: string; 'Nominal Rate': number; 'APY': number; 'Effective Rate': number }>;
+    growth: Array<{ year: number; Principal: number; Interest: number; 'Total Balance': number }>;
+    breakdown: Array<{ name: string; value: number; fill: string }>;
+  }>({
+    comparison: [],
+    growth: [],
+    breakdown: []
+  });
 
   // Consistent number formatting function
   const formatNumber = (num: number): string => {
@@ -110,8 +120,50 @@ export default function APYCalculator() {
     return principal * (Math.pow(1 + r / n, n * time) - 1);
   };
 
+  // Prepare chart data in background
+  const prepareChartData = async (calculation: APYCalculation, breakdown: YearlyBreakdown[]) => {
+    return new Promise<{
+      comparison: Array<{ name: string; 'Nominal Rate': number; 'APY': number; 'Effective Rate': number }>;
+      growth: Array<{ year: number; Principal: number; Interest: number; 'Total Balance': number }>;
+      breakdown: Array<{ name: string; value: number; fill: string }>;
+    }>((resolve) => {
+      // Use setTimeout to move to next tick and avoid blocking UI
+      setTimeout(() => {
+        // Comparison chart data
+        const comparisonData = [
+          {
+            name: 'Rate Comparison',
+            'Nominal Rate': calculation.nominalRate,
+            'APY': calculation.apy,
+            'Effective Rate': calculation.effectiveRate,
+          }
+        ];
+
+        // Growth chart data
+        const growthData = breakdown.map(item => ({
+          year: item.year,
+          Principal: item.principal,
+          Interest: item.interest,
+          'Total Balance': item.balance,
+        }));
+
+        // Breakdown chart data
+        const breakdownData = [
+          { name: 'Principal', value: calculation.principal, fill: '#0088FE' },
+          { name: 'Interest', value: calculation.totalInterest, fill: '#00C49F' },
+        ];
+
+        resolve({
+          comparison: comparisonData,
+          growth: growthData,
+          breakdown: breakdownData
+        });
+      }, 0);
+    });
+  };
+
   // Calculate APY and related metrics
-  const calculateAPYAnalysis = () => {
+  const calculateAPYAnalysis = async () => {
     const {
       principal,
       nominalRate,
@@ -174,6 +226,17 @@ export default function APYCalculator() {
       comparisonRate: Number(comparisonRate.toFixed(2)),
     }));
     setYearlyBreakdown(breakdown);
+
+    // Prepare chart data in background
+    setIsChartLoading(true);
+    try {
+      const data = await prepareChartData(calculation, breakdown);
+      setChartData(data);
+    } catch (error) {
+      console.error('Error preparing chart data:', error);
+    } finally {
+      setIsChartLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -192,51 +255,49 @@ export default function APYCalculator() {
     setTimeout(() => setCopied(null), 1000);
   };
 
-  // Recharts data format
-  const comparisonChartData = [
-    {
-      name: 'Rate Comparison',
-      'Nominal Rate': calculation.nominalRate,
-      'APY': calculation.apy,
-      'Effective Rate': calculation.effectiveRate,
-    }
-  ];
+  // Handle chart switching with background processing
+  const handleChartSwitch = async (chartType: 'comparison' | 'growth' | 'breakdown') => {
+    if (activeChart === chartType) return;
+    
+    setIsChartLoading(true);
+    setActiveChart(chartType);
+    
+    // Simulate processing time for chart data preparation
+    setTimeout(() => {
+      setIsChartLoading(false);
+    }, 300);
+  };
 
-  const growthChartData = yearlyBreakdown.map(item => ({
-    year: `Year ${item.year}`,
-    'Principal': item.principal,
-    'Interest': item.interest,
-    'Total Balance': item.balance,
-  }));
-
-  const breakdownChartData = [
-    { name: 'Principal', value: calculation.principal, fill: '#8884d8' },
-    { name: 'Interest Earned', value: calculation.totalInterest, fill: '#82ca9d' },
-  ];
-
-  // Removed unused variables: tool and getFrequencyMultiplier
+  // Removed unused variable: tool
 
   const getAdvice = () => {
-    if (calculation.difference > 0.5) {
+    if (calculation.difference > 1) {
       return {
-        recommendation: 'High Compounding Benefit',
-        reason: 'Frequent compounding significantly increases your effective return.',
-        icon: '📈',
-        color: 'text-success'
+        advice: 'Excellent compounding frequency!',
+        description: 'Your chosen compounding frequency significantly increases your effective return.',
+        color: 'text-success',
+        icon: '🚀'
+      };
+    } else if (calculation.difference > 0.5) {
+      return {
+        advice: 'Good compounding frequency',
+        description: 'Your compounding frequency provides a decent boost to your returns.',
+        color: 'text-primary',
+        icon: '👍'
       };
     } else if (calculation.difference > 0.1) {
       return {
-        recommendation: 'Moderate Compounding Benefit',
-        reason: 'Compounding provides a reasonable boost to your returns.',
-        icon: '📊',
-        color: 'text-primary'
+        advice: 'Moderate compounding benefit',
+        description: 'Some benefit from compounding, but consider more frequent compounding.',
+        color: 'text-warning',
+        icon: '🤔'
       };
     } else {
       return {
-        recommendation: 'Low Compounding Benefit',
-        reason: 'Compounding frequency has minimal impact on returns.',
-        icon: '📉',
-        color: 'text-warning'
+        advice: 'Minimal compounding benefit',
+        description: 'Consider more frequent compounding to maximize your returns.',
+        color: 'text-error',
+        icon: '⚠️'
       };
     }
   };
@@ -251,11 +312,11 @@ export default function APYCalculator() {
           <div className="card-body space-y-4">
             <div className="flex justify-between items-start gap-4">
               <h2 className="card-title text-md md:text-xl font-bold text-base-content">
-                APY Calculator
+                APY Calculator (Annual Percentage Yield)
               </h2>
               <button
                 onClick={() => copyToClipboard(
-                  `APY Analysis Summary\nPrincipal: ₹${formatNumber(calculation.principal)}\nNominal Rate: ${calculation.nominalRate}%\nCompounding: ${calculation.compoundingFrequency}\nAPY: ${calculation.apy.toFixed(2)}%\nFinal Amount: ₹${formatNumber(calculation.finalAmount)}\nTotal Interest: ₹${formatNumber(calculation.totalInterest)}`,
+                  `APY Analysis\nPrincipal: ₹${formatNumber(calculation.principal)}\nNominal Rate: ${calculation.nominalRate}%\nAPY: ${calculation.apy.toFixed(2)}%\nEffective Rate: ${calculation.effectiveRate.toFixed(2)}%\nTotal Interest: ₹${formatNumber(calculation.totalInterest)}\nFinal Amount: ₹${formatNumber(calculation.finalAmount)}`,
                   'summary'
                 )}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -264,10 +325,10 @@ export default function APYCalculator() {
               </button>
             </div>
             <p className="text-sm text-base-content/70">
-              Compare savings or deposit account returns considering compound interest
+              Calculate the true annual yield including compound interest effects
             </p>
             
-            {/* Principal Amount */}
+            {/* Principal */}
             <div className="form-control">
               <label className="label">
                 <span className="label-text font-medium text-base-content">Principal Amount (₹)</span>
@@ -280,15 +341,12 @@ export default function APYCalculator() {
                 min="100"
                 step="100"
               />
-              <div className="mt-1 text-xs text-base-content/60">
-                Initial investment amount
-              </div>
             </div>
 
             {/* Nominal Rate */}
             <div className="form-control">
               <label className="label">
-                <span className="label-text font-medium text-base-content">Nominal Interest Rate (% per annum)</span>
+                <span className="label-text font-medium text-base-content">Nominal Rate (% p.a.)</span>
               </label>
               <input
                 type="number"
@@ -299,9 +357,6 @@ export default function APYCalculator() {
                 max="50"
                 step="0.01"
               />
-              <div className="mt-1 text-xs text-base-content/60">
-                Stated annual interest rate
-              </div>
             </div>
 
             {/* Compounding Frequency */}
@@ -311,7 +366,7 @@ export default function APYCalculator() {
               </label>
               <select
                 value={calculation.compoundingFrequency}
-                onChange={(e) => setCalculation({ ...calculation, compoundingFrequency: e.target.value as 'annually' | 'semi-annually' | 'quarterly' | 'monthly' | 'weekly' | 'daily' | 'continuously' })}
+                onChange={(e) => setCalculation({ ...calculation, compoundingFrequency: e.target.value as APYCalculation['compoundingFrequency'] })}
                 className="select select-bordered w-full"
               >
                 <option value="annually">Annually</option>
@@ -322,9 +377,6 @@ export default function APYCalculator() {
                 <option value="daily">Daily</option>
                 <option value="continuously">Continuously</option>
               </select>
-              <div className="mt-1 text-xs text-base-content/60">
-                How often interest is compounded
-              </div>
             </div>
 
             {/* Time Period */}
@@ -339,7 +391,6 @@ export default function APYCalculator() {
                   onChange={(e) => setCalculation({ ...calculation, timePeriod: Number(e.target.value) })}
                   className="input input-bordered flex-1"
                   min="0.01"
-                  max="50"
                   step="0.01"
                 />
                 <select
@@ -367,8 +418,13 @@ export default function APYCalculator() {
             {showAdvanced && (
               <div className="space-y-4 p-4 bg-base-200/50 rounded-lg">
                 <div className="text-sm text-base-content/70">
-                  <p>APY = (1 + r/n)^n - 1, where r is nominal rate and n is compounding frequency.</p>
-                  <p className="mt-2">For continuous compounding: APY = e^r - 1</p>
+                  <p><strong>APY vs Nominal Rate:</strong></p>
+                  <ul className="mt-2 space-y-1 text-xs">
+                    <li>• APY includes compound interest effects</li>
+                    <li>• Nominal rate is the stated rate</li>
+                    <li>• APY is always ≥ nominal rate</li>
+                    <li>• Higher frequency = higher APY</li>
+                  </ul>
                 </div>
               </div>
             )}
@@ -377,25 +433,6 @@ export default function APYCalculator() {
         
         {/* Results Section */}
         <div className="space-y-3 flex-1">
-          {/* Compounding Benefit */}
-          <div className="card bg-base-100 shadow-xs">
-            <div className="card-body">
-              <h3 className="card-title text-base">Compounding Benefit</h3>
-              <div className="text-center space-y-3">
-                <div className="text-4xl">{advice.icon}</div>
-                <div className={`text-xl font-bold ${advice.color}`}>
-                  {advice.recommendation}
-                </div>
-                <p className="text-sm text-base-content/70">
-                  {advice.reason}
-                </p>
-                <div className="text-lg font-semibold">
-                  APY: {calculation.apy.toFixed(2)}%
-                </div>
-              </div>
-            </div>
-          </div>
-
           {/* APY Analysis Summary */}
           <div className="card bg-base-100 shadow-xs">
             <div className="card-body">
@@ -456,6 +493,22 @@ export default function APYCalculator() {
             </div>
           </div>
 
+          {/* Advice */}
+          <div className="card bg-base-100 shadow-xs">
+            <div className="card-body">
+              <h3 className="card-title text-base">Investment Advice</h3>
+              <div className="text-center space-y-3">
+                <div className="text-4xl">{advice.icon}</div>
+                <div className={`text-xl font-bold ${advice.color}`}>
+                  {advice.advice}
+                </div>
+                <p className="text-sm text-base-content/70">
+                  {advice.description}
+                </p>
+              </div>
+            </div>
+          </div>
+
           {/* Charts Section */}
           <div className="card bg-base-100 shadow-xs">
             <div className="card-body">
@@ -463,20 +516,23 @@ export default function APYCalculator() {
                 <h3 className="card-title text-base">Visual Analysis</h3>
                 <div className="flex gap-1">
                   <button
-                    onClick={() => setActiveChart('comparison')}
+                    onClick={() => handleChartSwitch('comparison')}
                     className={`btn btn-xs ${activeChart === 'comparison' ? 'btn-primary' : 'btn-ghost'}`}
+                    disabled={isChartLoading}
                   >
                     Comparison
                   </button>
                   <button
-                    onClick={() => setActiveChart('growth')}
+                    onClick={() => handleChartSwitch('growth')}
                     className={`btn btn-xs ${activeChart === 'growth' ? 'btn-primary' : 'btn-ghost'}`}
+                    disabled={isChartLoading}
                   >
                     Growth
                   </button>
                   <button
-                    onClick={() => setActiveChart('breakdown')}
+                    onClick={() => handleChartSwitch('breakdown')}
                     className={`btn btn-xs ${activeChart === 'breakdown' ? 'btn-primary' : 'btn-ghost'}`}
+                    disabled={isChartLoading}
                   >
                     Breakdown
                   </button>
@@ -484,54 +540,65 @@ export default function APYCalculator() {
               </div>
               
               <div className="h-64">
-                {activeChart === 'comparison' && (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={comparisonChartData}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="name" />
-                      <YAxis />
-                      <Tooltip formatter={(value) => `${Number(value).toFixed(2)}%`} />
-                      <Legend />
-                      <Bar dataKey="Nominal Rate" fill="#8884d8" />
-                      <Bar dataKey="APY" fill="#82ca9d" />
-                      <Bar dataKey="Effective Rate" fill="#ffc658" />
-                    </BarChart>
-                  </ResponsiveContainer>
-                )}
-                {activeChart === 'growth' && (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={growthChartData}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="year" />
-                      <YAxis />
-                      <Tooltip formatter={(value) => `₹${formatNumber(Number(value))}`} />
-                      <Legend />
-                      <Line type="monotone" dataKey="Principal" stroke="#8884d8" activeDot={{ r: 8 }} />
-                      <Line type="monotone" dataKey="Interest" stroke="#82ca9d" activeDot={{ r: 8 }} />
-                      <Line type="monotone" dataKey="Total Balance" stroke="#ffc658" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
-                )}
-                {activeChart === 'breakdown' && (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={breakdownChartData}
-                        cx="50%"
-                        cy="50%"
-                        labelLine={false}
-                        outerRadius={80}
-                        fill="#8884d8"
-                        dataKey="value"
-                        label={({ name, value }) => `${name}: ₹${formatNumber(value)}`}
-                      >
-                        {breakdownChartData.map((entry, index) => (
-                          <Cell key={`cell-${index}`} fill={entry.fill} />
-                        ))}
-                      </Pie>
-                      <Tooltip formatter={(value) => `₹${formatNumber(Number(value))}`} />
-                    </PieChart>
-                  </ResponsiveContainer>
+                {isChartLoading ? (
+                  <div className="flex items-center justify-center h-full">
+                    <div className="text-center">
+                      <div className="loading loading-spinner loading-lg text-primary mb-2"></div>
+                      <p className="text-sm text-base-content/60">Preparing chart...</p>
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    {activeChart === 'comparison' && chartData.comparison.length > 0 && (
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={chartData.comparison}>
+                          <CartesianGrid strokeDasharray="3 3" />
+                          <XAxis dataKey="name" />
+                          <YAxis />
+                          <Tooltip formatter={(value) => `${Number(value).toFixed(2)}%`} />
+                          <Legend />
+                          <Bar dataKey="Nominal Rate" fill="#8884d8" />
+                          <Bar dataKey="APY" fill="#82ca9d" />
+                          <Bar dataKey="Effective Rate" fill="#ffc658" />
+                        </BarChart>
+                      </ResponsiveContainer>
+                    )}
+                    {activeChart === 'growth' && chartData.growth.length > 0 && (
+                      <ResponsiveContainer width="100%" height="100%">
+                        <LineChart data={chartData.growth}>
+                          <CartesianGrid strokeDasharray="3 3" />
+                          <XAxis dataKey="year" />
+                          <YAxis />
+                          <Tooltip formatter={(value) => `₹${formatNumber(Number(value))}`} />
+                          <Legend />
+                          <Line type="monotone" dataKey="Principal" stroke="#8884d8" activeDot={{ r: 8 }} />
+                          <Line type="monotone" dataKey="Interest" stroke="#82ca9d" activeDot={{ r: 8 }} />
+                          <Line type="monotone" dataKey="Total Balance" stroke="#ffc658" activeDot={{ r: 8 }} />
+                        </LineChart>
+                      </ResponsiveContainer>
+                    )}
+                    {activeChart === 'breakdown' && chartData.breakdown.length > 0 && (
+                      <ResponsiveContainer width="100%" height="100%">
+                        <PieChart>
+                          <Pie
+                            data={chartData.breakdown}
+                            cx="50%"
+                            cy="50%"
+                            labelLine={false}
+                            outerRadius={80}
+                            fill="#8884d8"
+                            dataKey="value"
+                            label={({ name, value }) => `${name}: ₹${formatNumber(value)}`}
+                          >
+                            {chartData.breakdown.map((entry, index) => (
+                              <Cell key={`cell-${index}`} fill={entry.fill} />
+                            ))}
+                          </Pie>
+                          <Tooltip formatter={(value) => `₹${formatNumber(Number(value))}`} />
+                        </PieChart>
+                      </ResponsiveContainer>
+                    )}
+                  </>
                 )}
               </div>
             </div>

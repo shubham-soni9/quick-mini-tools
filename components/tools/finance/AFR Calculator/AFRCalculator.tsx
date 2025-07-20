@@ -66,6 +66,18 @@ export default function AFRCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [displayedPeriods, setDisplayedPeriods] = useState(12);
   const [selectedCurrency, setSelectedCurrency] = useState('USD');
+  const [isChartLoading, setIsChartLoading] = useState(false);
+  const [chartData, setChartData] = useState<{
+    breakdown: Array<{ name: string; value: number }>;
+    comparison: Array<{ rate: string; value: number }>;
+    balance: Array<{ period: number; balance: number }>;
+    tax: Array<{ name: string; value: number }>;
+  }>({
+    breakdown: [],
+    comparison: [],
+    balance: [],
+    tax: []
+  });
 
   // Calculate payment using the formula: P = L[c(1 + c)^n]/[(1 + c)^n - 1]
   const calculatePayment = (principal: number, rate: number, periods: number): number => {
@@ -105,8 +117,53 @@ export default function AFRCalculator() {
     return schedule;
   };
 
+  // Prepare chart data in background
+  const prepareChartData = async (afrDetails: AFRDetails, schedule: PaymentSchedule[]) => {
+    return new Promise<{
+      breakdown: Array<{ name: string; value: number }>;
+      comparison: Array<{ rate: string; value: number }>;
+      balance: Array<{ period: number; balance: number }>;
+      tax: Array<{ name: string; value: number }>;
+    }>((resolve) => {
+      // Use setTimeout to move to next tick and avoid blocking UI
+      setTimeout(() => {
+        // Breakdown data
+        const breakdownData = [
+          { name: 'Principal', value: afrDetails.loanAmount },
+          { name: 'Interest', value: afrDetails.totalInterest },
+          { name: 'Imputed Interest', value: afrDetails.imputedInterest }
+        ];
+
+        // Comparison data
+        const comparisonData = [
+          { rate: 'AFR Rate', value: afrDetails.afrRate },
+          { rate: 'Actual Rate', value: afrDetails.actualRate }
+        ];
+
+        // Balance data
+        const balanceData = schedule.map(row => ({
+          period: row.period,
+          balance: row.remainingBalance
+        }));
+
+        // Tax data
+        const taxData = [
+          { name: 'Imputed Interest', value: afrDetails.imputedInterest },
+          { name: 'Tax Liability', value: afrDetails.taxImplications }
+        ];
+
+        resolve({
+          breakdown: breakdownData,
+          comparison: comparisonData,
+          balance: balanceData,
+          tax: taxData
+        });
+      }, 0);
+    });
+  };
+
   // Process AFR calculation
-  const calculateAFR = () => {
+  const calculateAFR = async () => {
     const periods = afrDetails.termType === 'years' ? afrDetails.loanTerm * 12 : afrDetails.loanTerm;
     const adjustedPeriods = afrDetails.paymentFrequency === 'monthly' ? periods : 
                            afrDetails.paymentFrequency === 'quarterly' ? periods / 3 : periods / 12;
@@ -145,6 +202,17 @@ export default function AFRCalculator() {
     setPaymentSchedule(updatedSchedule);
     setIsCalculated(true);
     setDisplayedPeriods(12);
+
+    // Prepare chart data in background
+    setIsChartLoading(true);
+    try {
+      const data = await prepareChartData(afrDetails, updatedSchedule);
+      setChartData(data);
+    } catch (error) {
+      console.error('Error preparing chart data:', error);
+    } finally {
+      setIsChartLoading(false);
+    }
   };
 
   // Copy to clipboard
@@ -251,48 +319,33 @@ export default function AFRCalculator() {
     setPaymentSchedule([]);
     setIsCalculated(false);
     setDisplayedPeriods(12);
+    setChartData({
+      breakdown: [],
+      comparison: [],
+      balance: [],
+      tax: []
+    });
+    setIsChartLoading(false);
   };
-
-  // Prepare data for charts
-  const breakdownData = [
-    { name: 'Principal', value: afrDetails.loanAmount },
-    { name: 'Actual Interest', value: afrDetails.totalInterest },
-    { name: 'Imputed Interest', value: afrDetails.imputedInterest }
-  ];
 
   const COLORS = ['#0088FE', '#FF8042', '#FFBB28'];
 
-  // Prepare comparison data
-  const comparisonData = [
-    { rate: 'AFR Rate', value: afrDetails.afrRate, color: '#FF8042' },
-    { rate: 'Actual Rate', value: afrDetails.actualRate, color: '#0088FE' }
-  ];
-
-  // Prepare balance data
-  const balanceData = paymentSchedule.map(row => ({
-    period: row.period,
-    balance: row.remainingBalance
-  }));
-
-  // Prepare tax implications data
-  const taxData = [
-    { name: 'Imputed Interest', value: afrDetails.imputedInterest },
-    { name: 'Tax Liability', value: afrDetails.taxImplications }
-  ];
-
-  // Custom tooltips
+  // Custom tooltip for comparison chart
   const ComparisonTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
+      const value = payload[0].value ?? 0;
+      
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
           <p className="font-semibold">{label}</p>
-          <p className="text-sm">Rate: <span className="font-medium">{payload[0].value}%</span></p>
+          <p className="text-sm">Rate: <span className="font-medium">{value.toFixed(2)}%</span></p>
         </div>
       );
     }
     return null;
   };
 
+  // Custom tooltip for balance chart
   const BalanceTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
       const value = payload[0].value ?? 0;
@@ -307,23 +360,37 @@ export default function AFRCalculator() {
     return null;
   };
 
-  // Input change handlers
+  // Typed input change handler
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setAfrDetails(prev => ({
       ...prev,
-      [name]: ['loanAmount', 'afrRate', 'actualRate', 'loanTerm'].includes(name) 
+      [name]: name === 'loanAmount' || name === 'afrRate' || name === 'actualRate' || name === 'loanTerm' 
         ? Number(value) 
         : value
     }));
   };
 
+  // Typed select change handler
   const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const { name, value } = e.target;
     setAfrDetails(prev => ({
       ...prev,
       [name]: value
     }));
+  };
+
+  // Handle chart switching with background processing
+  const handleChartSwitch = async (chartType: 'breakdown' | 'comparison' | 'balance' | 'tax') => {
+    if (activeChart === chartType) return;
+    
+    setIsChartLoading(true);
+    setActiveChart(chartType);
+    
+    // Simulate processing time for chart data preparation
+    setTimeout(() => {
+      setIsChartLoading(false);
+    }, 300);
   };
 
   return (
@@ -365,7 +432,7 @@ export default function AFRCalculator() {
               <div className="w-full lg:w-1/4">
                 <div className="form-control">
                   <label className="label">
-                    <span className="label-text font-medium text-base-content">AFR Rate (%)</span>
+                    <span className="label-text font-medium text-base-content">AFR Rate (% per annum)</span>
                     <span className="label-text-alt text-base-content/60">Required</span>
                   </label>
                   <input
@@ -380,7 +447,7 @@ export default function AFRCalculator() {
                   />
                   <div className="mt-2 text-sm text-base-content/50">
                     <span className="block sm:inline">
-                      Applicable Federal Rate for the loan term
+                      Applicable Federal Rate (AFR)
                     </span>
                   </div>
                 </div>
@@ -393,65 +460,60 @@ export default function AFRCalculator() {
               onCurrencyChange={setSelectedCurrency}
             />
 
-            {/* Actual Rate and Loan Term */}
-            <div className="flex flex-col lg:flex-row gap-4">
-              <div className="w-full lg:w-1/2">
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-medium text-base-content">Actual Interest Rate (%)</span>
-                    <span className="label-text-alt text-base-content/60">Required</span>
-                  </label>
-                  <input
-                    type="number"
-                    name="actualRate"
-                    value={afrDetails.actualRate}
-                    onChange={handleInputChange}
-                    className="input input-bordered w-full"
-                    min="0"
-                    step="0.1"
-                    placeholder="Actual rate"
-                  />
-                  <div className="mt-2 text-sm text-base-content/50">
-                    <span className="block sm:inline">
-                      The actual interest rate charged on the loan
-                    </span>
-                  </div>
-                </div>
+            {/* Actual Rate */}
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium text-base-content">Actual Rate (% per annum)</span>
+                <span className="label-text-alt text-base-content/60">Required</span>
+              </label>
+              <input
+                type="number"
+                name="actualRate"
+                value={afrDetails.actualRate}
+                onChange={handleInputChange}
+                className="input input-bordered w-full"
+                min="0"
+                step="0.1"
+                placeholder="Actual rate"
+              />
+              <div className="mt-2 text-sm text-base-content/50">
+                <span className="block sm:inline">
+                  The actual interest rate charged on the loan
+                </span>
               </div>
+            </div>
 
-              <div className="w-full lg:w-1/2">
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-medium text-base-content">Loan Term</span>
-                    <span className="label-text-alt text-base-content/60">Required</span>
-                  </label>
-                  <div className="flex gap-2">
-                    <input
-                      type="number"
-                      name="loanTerm"
-                      value={afrDetails.loanTerm}
-                      onChange={handleInputChange}
-                      className="input input-bordered flex-1"
-                      min="1"
-                      step="1"
-                      placeholder="Term"
-                    />
-                    <select
-                      name="termType"
-                      value={afrDetails.termType}
-                      onChange={handleSelectChange}
-                      className="select select-bordered"
-                    >
-                      <option value="years">Years</option>
-                      <option value="months">Months</option>
-                    </select>
-                  </div>
-                  <div className="mt-2 text-sm text-base-content/50">
-                    <span className="block sm:inline">
-                      Duration of the loan
-                    </span>
-                  </div>
-                </div>
+            {/* Loan Term */}
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium text-base-content">Loan Term</span>
+                <span className="label-text-alt text-base-content/60">Required</span>
+              </label>
+              <div className="flex gap-2">
+                <input
+                  type="number"
+                  name="loanTerm"
+                  value={afrDetails.loanTerm}
+                  onChange={handleInputChange}
+                  className="input input-bordered flex-1"
+                  min="1"
+                  step="1"
+                  placeholder="Term"
+                />
+                <select
+                  name="termType"
+                  value={afrDetails.termType}
+                  onChange={handleSelectChange}
+                  className="select select-bordered"
+                >
+                  <option value="years">Years</option>
+                  <option value="months">Months</option>
+                </select>
+              </div>
+              <div className="mt-2 text-sm text-base-content/50">
+                <span className="block sm:inline">
+                  Loan repayment period in years or months
+                </span>
               </div>
             </div>
 
@@ -482,7 +544,7 @@ export default function AFRCalculator() {
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
-                  `Loan Amount: ${getCurrencySymbol(selectedCurrency)}${afrDetails.loanAmount.toLocaleString()}\nAFR Rate: ${afrDetails.afrRate}%\nActual Rate: ${afrDetails.actualRate}%\nImputed Interest: ${getCurrencySymbol(selectedCurrency)}${afrDetails.imputedInterest.toLocaleString()}\nTax Implications: ${getCurrencySymbol(selectedCurrency)}${afrDetails.taxImplications.toLocaleString()}`,
+                  `Loan Amount: ${getCurrencySymbol(selectedCurrency)}${afrDetails.loanAmount.toLocaleString()}\nAFR Rate: ${afrDetails.afrRate}%\nActual Rate: ${afrDetails.actualRate}%\nImputed Interest: ${getCurrencySymbol(selectedCurrency)}${afrDetails.imputedInterest.toLocaleString()}\nTax Implications: ${getCurrencySymbol(selectedCurrency)}${afrDetails.taxImplications.toLocaleString()}`
                 )}
                 disabled={afrDetails.imputedInterest === 0}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -502,60 +564,6 @@ export default function AFRCalculator() {
                 <span className="hidden sm:inline">Clear</span>
               </button>
             </div>
-
-            {/* AFR Information */}
-            <div className="card bg-base-200/30 border border-base-300/50">
-              <div className="card-body p-4">
-                <h3 className="card-title text-sm font-medium text-base-content/80 mb-2">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  About AFR (Applicable Federal Rate)
-                </h3>
-                <div className="text-sm text-base-content/70 space-y-3">
-                  <p>
-                    The AFR is the minimum interest rate that the IRS allows for private loans. 
-                    If you charge less than the AFR, the IRS may impute interest income.
-                  </p>
-                  
-                  {/* Payment Formula */}
-                  <div>
-                    <div className="font-semibold text-xs text-base-content/80 mb-1">Payment Calculation:</div>
-                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
-                      <div className="text-sm font-semibold">P = L[c(1 + c)^n]/[(1 + c)^n - 1]</div>
-                      <div className="text-xs text-base-content/60 mt-1">if c ≠ 0, else P = L / n</div>
-                    </div>
-                  </div>
-                  
-                  {/* Imputed Interest Formula */}
-                  <div>
-                    <div className="font-semibold text-xs text-base-content/80 mb-1">Imputed Interest:</div>
-                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
-                      <div className="text-sm font-semibold">Imputed Interest = (AFR Total - Actual Total)</div>
-                    </div>
-                  </div>
-                  
-                  {/* Tax Implications Formula */}
-                  <div>
-                    <div className="font-semibold text-xs text-base-content/80 mb-1">Tax Implications:</div>
-                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
-                      <div className="text-sm font-semibold">Tax = Imputed Interest × 0.37 (37% tax bracket)</div>
-                    </div>
-                  </div>
-                  
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                    <div><strong>Below AFR:</strong> May trigger imputed interest</div>
-                    <div><strong>Above AFR:</strong> Generally acceptable</div>
-                    <div><strong>Imputed Interest:</strong> Taxable income to lender</div>
-                    <div><strong>Tax Implications:</strong> Based on marginal tax rate</div>
-                  </div>
-                  
-                  <div className="text-xs text-base-content/60 mt-2 p-2 bg-base-100 rounded border">
-                    <strong>Variables:</strong> L = Loan amount, c = Periodic rate (rate/100), n = Total periods
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -567,16 +575,16 @@ export default function AFRCalculator() {
               <button
                 onClick={calculateAFR}
                 className="btn btn-primary w-full btn-lg"
-                disabled={afrDetails.loanAmount <= 0 || afrDetails.afrRate <= 0 || afrDetails.actualRate < 0 || afrDetails.loanTerm <= 0}
+                disabled={afrDetails.loanAmount <= 0 || afrDetails.afrRate <= 0 || afrDetails.actualRate <= 0 || afrDetails.loanTerm <= 0}
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                 </svg>
-                Calculate AFR Analysis
+                Calculate AFR
               </button>
               {!isCalculated && (
                 <p className="text-sm text-base-content/60 text-center mt-2">
-                  Enter loan details and click Calculate to see AFR analysis
+                  Enter loan details and click Calculate to see results
                 </p>
               )}
             </div>
@@ -588,68 +596,46 @@ export default function AFRCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">AFR Analysis Summary</h3>
                 <div className="space-y-3">
-                  <div className={`alert ${afrDetails.isBelowAFR ? 'alert-warning' : 'alert-success'}`}>
-                    <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span>
-                      {afrDetails.isBelowAFR 
-                        ? `Rate is ${afrDetails.rateDifference.toFixed(2)}% below AFR - Imputed interest applies`
-                        : `Rate is ${Math.abs(afrDetails.rateDifference).toFixed(2)}% above AFR - No imputed interest`
-                      }
-                    </span>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Loan Amount:</span>
+                    <span className="font-bold text-lg text-primary">{getCurrencySymbol(selectedCurrency)}{afrDetails.loanAmount.toLocaleString()}</span>
                   </div>
-                  
+                  <AmountInWords amount={afrDetails.loanAmount} currency={selectedCurrency} />
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">AFR Rate:</span>
+                    <span className="font-semibold">{afrDetails.afrRate}%</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-base-content/70">Actual Rate:</span>
+                    <span className="font-semibold">{afrDetails.actualRate}%</span>
+                  </div>
                   <div className="flex justify-between items-center">
                     <span className="text-base-content/70">Rate Difference:</span>
-                    <span className={`font-semibold ${afrDetails.isBelowAFR ? 'text-warning' : 'text-success'}`}>
-                      {afrDetails.rateDifference.toFixed(2)}%
+                    <span className={`font-semibold ${afrDetails.rateDifference > 0 ? 'text-warning' : 'text-success'}`}>
+                      {afrDetails.rateDifference > 0 ? '+' : ''}{afrDetails.rateDifference}%
                     </span>
                   </div>
-                  
                   <div className="flex justify-between items-center">
                     <span className="text-base-content/70">Imputed Interest:</span>
-                    <span className="font-semibold text-warning">
-                      {getCurrencySymbol(selectedCurrency)}{afrDetails.imputedInterest.toLocaleString()}
-                    </span>
+                    <span className="font-semibold text-warning">{getCurrencySymbol(selectedCurrency)}{afrDetails.imputedInterest.toLocaleString()}</span>
                   </div>
-                  
                   <div className="flex justify-between items-center">
                     <span className="text-base-content/70">Tax Implications:</span>
-                    <span className="font-semibold text-error">
-                      {getCurrencySymbol(selectedCurrency)}{afrDetails.taxImplications.toLocaleString()}
-                    </span>
+                    <span className="font-semibold text-error">{getCurrencySymbol(selectedCurrency)}{afrDetails.taxImplications.toLocaleString()}</span>
                   </div>
-                  
+                  <div className="divider"></div>
                   <div className="flex justify-between items-center">
                     <span className="text-base-content/70">Total Payments:</span>
-                    <span className="font-semibold">
-                      {getCurrencySymbol(selectedCurrency)}{afrDetails.totalPayments.toLocaleString()}
-                    </span>
+                    <span className="font-semibold">{getCurrencySymbol(selectedCurrency)}{afrDetails.totalPayments.toLocaleString()}</span>
                   </div>
-                  
                   <div className="flex justify-between items-center">
                     <span className="text-base-content/70">Total Interest:</span>
-                    <span className="font-semibold">
-                      {getCurrencySymbol(selectedCurrency)}{afrDetails.totalInterest.toLocaleString()}
-                    </span>
+                    <span className="font-semibold">{getCurrencySymbol(selectedCurrency)}{afrDetails.totalInterest.toLocaleString()}</span>
                   </div>
-                  
-                  <div className="divider"></div>
-                  
                   <div className="flex justify-between items-center">
-                    <span className="text-base-content/70">Loan Term:</span>
-                    <span className="font-semibold">
-                      {afrDetails.loanTerm} {afrDetails.termType}
-                      {afrDetails.termType === 'years' && afrDetails.loanTerm > 1 ? 's' : ''}
-                      {afrDetails.termType === 'months' && afrDetails.loanTerm > 1 ? 's' : ''}
-                    </span>
-                  </div>
-                  
-                  <div className="flex justify-between items-center">
-                    <span className="text-base-content/70">Payment Frequency:</span>
-                    <span className="font-semibold capitalize">
-                      {afrDetails.paymentFrequency}
+                    <span className="text-base-content/70">Below AFR:</span>
+                    <span className={`font-semibold ${afrDetails.isBelowAFR ? 'text-warning' : 'text-success'}`}>
+                      {afrDetails.isBelowAFR ? 'Yes' : 'No'}
                     </span>
                   </div>
                 </div>
@@ -665,26 +651,30 @@ export default function AFRCalculator() {
                   <h3 className="card-title text-base">Visual Analysis</h3>
                   <div className="flex gap-1">
                     <button
-                      onClick={() => setActiveChart('breakdown')}
+                      onClick={() => handleChartSwitch('breakdown')}
                       className={`btn btn-xs ${activeChart === 'breakdown' ? 'btn-primary' : 'btn-ghost'}`}
+                      disabled={isChartLoading}
                     >
                       Breakdown
                     </button>
                     <button
-                      onClick={() => setActiveChart('comparison')}
+                      onClick={() => handleChartSwitch('comparison')}
                       className={`btn btn-xs ${activeChart === 'comparison' ? 'btn-primary' : 'btn-ghost'}`}
+                      disabled={isChartLoading}
                     >
-                      Rates
+                      Comparison
                     </button>
                     <button
-                      onClick={() => setActiveChart('balance')}
+                      onClick={() => handleChartSwitch('balance')}
                       className={`btn btn-xs ${activeChart === 'balance' ? 'btn-primary' : 'btn-ghost'}`}
+                      disabled={isChartLoading}
                     >
                       Balance
                     </button>
                     <button
-                      onClick={() => setActiveChart('tax')}
+                      onClick={() => handleChartSwitch('tax')}
                       className={`btn btn-xs ${activeChart === 'tax' ? 'btn-primary' : 'btn-ghost'}`}
+                      disabled={isChartLoading}
                     >
                       Tax
                     </button>
@@ -692,99 +682,110 @@ export default function AFRCalculator() {
                 </div>
                 
                 <div className="h-64">
-                  {activeChart === 'breakdown' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <PieChart>
-                        <Pie
-                          data={breakdownData}
-                          cx="50%"
-                          cy="50%"
-                          labelLine={false}
-                          outerRadius={80}
-                          fill="#8884d8"
-                          dataKey="value"
-                          label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(1)}%`}
-                        >
-                          {breakdownData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                          ))}
-                        </Pie>
-                        <Tooltip 
-                          formatter={(value) => [`${getCurrencySymbol(selectedCurrency)}${Number(value).toLocaleString()}`, '']}
-                        />
-                        <Legend />
-                      </PieChart>
-                    </ResponsiveContainer>
-                  )}
-                  
-                  {activeChart === 'comparison' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart
-                        data={comparisonData}
-                        margin={{
-                          top: 10,
-                          right: 30,
-                          left: 0,
-                          bottom: 0,
-                        }}
-                      >
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="rate" />
-                        <YAxis 
-                          tickFormatter={(value) => `${value}%`}
-                        />
-                        <Tooltip content={<ComparisonTooltip />} />
-                        <Bar dataKey="value" fill="#8884d8" />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  )}
-                  
-                  {activeChart === 'balance' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <LineChart
-                        data={balanceData}
-                        margin={{
-                          top: 10,
-                          right: 30,
-                          left: 0,
-                          bottom: 0,
-                        }}
-                      >
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="period" />
-                        <YAxis 
-                          tickFormatter={(value) => `${getCurrencySymbol(selectedCurrency)}${(value / 1000).toFixed(0)}k`}
-                        />
-                        <Tooltip content={<BalanceTooltip />} />
-                        <Line type="monotone" dataKey="balance" stroke="#8884d8" strokeWidth={2} dot={false} />
-                        <Legend />
-                      </LineChart>
-                    </ResponsiveContainer>
-                  )}
-                  
-                  {activeChart === 'tax' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <PieChart>
-                        <Pie
-                          data={taxData}
-                          cx="50%"
-                          cy="50%"
-                          labelLine={false}
-                          outerRadius={80}
-                          fill="#8884d8"
-                          dataKey="value"
-                          label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(1)}%`}
-                        >
-                          {taxData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={index === 0 ? '#FF8042' : '#FF0000'} />
-                          ))}
-                        </Pie>
-                        <Tooltip 
-                          formatter={(value) => [`${getCurrencySymbol(selectedCurrency)}${Number(value).toLocaleString()}`, '']}
-                        />
-                        <Legend />
-                      </PieChart>
-                    </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <div className="text-center">
+                        <div className="loading loading-spinner loading-lg text-primary mb-2"></div>
+                        <p className="text-sm text-base-content/60">Preparing chart...</p>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      {activeChart === 'breakdown' && chartData.breakdown.length > 0 && (
+                        <ResponsiveContainer width="100%" height="100%">
+                          <PieChart>
+                            <Pie
+                              data={chartData.breakdown}
+                              cx="50%"
+                              cy="50%"
+                              labelLine={false}
+                              outerRadius={80}
+                              fill="#8884d8"
+                              dataKey="value"
+                              label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(1)}%`}
+                            >
+                              {chartData.breakdown.map((entry, index) => (
+                                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                              ))}
+                            </Pie>
+                            <Tooltip 
+                              formatter={(value) => [`${getCurrencySymbol(selectedCurrency)}${Number(value).toLocaleString()}`, '']}
+                            />
+                            <Legend />
+                          </PieChart>
+                        </ResponsiveContainer>
+                      )}
+                      
+                      {activeChart === 'comparison' && chartData.comparison.length > 0 && (
+                        <ResponsiveContainer width="100%" height="100%">
+                          <BarChart
+                            data={chartData.comparison}
+                            margin={{
+                              top: 10,
+                              right: 30,
+                              left: 0,
+                              bottom: 0,
+                            }}
+                          >
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="rate" />
+                            <YAxis 
+                              tickFormatter={(value) => `${value}%`}
+                            />
+                            <Tooltip content={<ComparisonTooltip />} />
+                            <Bar dataKey="value" fill="#8884d8" />
+                          </BarChart>
+                        </ResponsiveContainer>
+                      )}
+                      
+                      {activeChart === 'balance' && chartData.balance.length > 0 && (
+                        <ResponsiveContainer width="100%" height="100%">
+                          <LineChart
+                            data={chartData.balance}
+                            margin={{
+                              top: 10,
+                              right: 30,
+                              left: 0,
+                              bottom: 0,
+                            }}
+                          >
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="period" />
+                            <YAxis 
+                              tickFormatter={(value) => `${getCurrencySymbol(selectedCurrency)}${(value / 1000).toFixed(0)}k`}
+                            />
+                            <Tooltip content={<BalanceTooltip />} />
+                            <Line type="monotone" dataKey="balance" stroke="#8884d8" strokeWidth={2} dot={false} />
+                            <Legend />
+                          </LineChart>
+                        </ResponsiveContainer>
+                      )}
+                      
+                      {activeChart === 'tax' && chartData.tax.length > 0 && (
+                        <ResponsiveContainer width="100%" height="100%">
+                          <PieChart>
+                            <Pie
+                              data={chartData.tax}
+                              cx="50%"
+                              cy="50%"
+                              labelLine={false}
+                              outerRadius={80}
+                              fill="#8884d8"
+                              dataKey="value"
+                              label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(1)}%`}
+                            >
+                              {chartData.tax.map((entry, index) => (
+                                <Cell key={`cell-${index}`} fill={index === 0 ? '#FF8042' : '#FF0000'} />
+                              ))}
+                            </Pie>
+                            <Tooltip 
+                              formatter={(value) => [`${getCurrencySymbol(selectedCurrency)}${Number(value).toLocaleString()}`, '']}
+                            />
+                            <Legend />
+                          </PieChart>
+                        </ResponsiveContainer>
+                      )}
+                    </>
                   )}
                 </div>
               </div>

@@ -37,6 +37,7 @@ export default function UrlEncoder() {
   const [operation, setOperation] = useState<'encode' | 'decode'>('encode');
   const [copied, setCopied] = useState<null | 'encoded' | 'decoded'>(null);
   const [activeChart, setActiveChart] = useState<'analysis' | 'efficiency' | 'comparison'>('analysis');
+  const [isChartLoading, setIsChartLoading] = useState(false);
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [encodingType, setEncodingType] = useState<'url' | 'uri' | 'component'>('url');
   const [isProcessed, setIsProcessed] = useState(false);
@@ -197,6 +198,7 @@ export default function UrlEncoder() {
       encodingEfficiency: 0
     });
     setEncodingStats([]);
+    setIsChartLoading(false);
   };
 
   // Prepare data for charts
@@ -223,6 +225,18 @@ export default function UrlEncoder() {
     { type: 'Compression %', value: Math.abs(Math.round(urlAnalysis.compressionRatio)) }
   ];
 
+  // Handle chart switching with background processing
+  const handleChartSwitch = async (chartType: 'analysis' | 'efficiency' | 'comparison') => {
+    if (activeChart === chartType) return;
+    
+    setIsChartLoading(true);
+    setActiveChart(chartType);
+    
+    // Simulate processing time for chart data preparation
+    setTimeout(() => {
+      setIsChartLoading(false);
+    }, 300);
+  };
 
 
   return (
@@ -451,93 +465,105 @@ export default function UrlEncoder() {
                 <div className="flex justify-between items-center mb-4">
                   <h3 className="card-title text-base">Visual Analysis</h3>
                   <div className="flex gap-1">
-                    <button
-                      onClick={() => setActiveChart('analysis')}
-                      className={`btn btn-xs ${activeChart === 'analysis' ? 'btn-primary' : 'btn-ghost'}`}
-                    >
-                      Analysis
-                    </button>
-                    <button
-                      onClick={() => setActiveChart('efficiency')}
-                      className={`btn btn-xs ${activeChart === 'efficiency' ? 'btn-primary' : 'btn-ghost'}`}
-                    >
-                      Efficiency
-                    </button>
-                    <button
-                      onClick={() => setActiveChart('comparison')}
-                      className={`btn btn-xs ${activeChart === 'comparison' ? 'btn-primary' : 'btn-ghost'}`}
-                    >
-                      Comparison
-                    </button>
+                                          <button
+                        onClick={() => handleChartSwitch('analysis')}
+                        className={`btn btn-xs ${activeChart === 'analysis' ? 'btn-primary' : 'btn-ghost'}`}
+                        disabled={isChartLoading}
+                      >
+                        Analysis
+                      </button>
+                      <button
+                        onClick={() => handleChartSwitch('efficiency')}
+                        className={`btn btn-xs ${activeChart === 'efficiency' ? 'btn-primary' : 'btn-ghost'}`}
+                        disabled={isChartLoading}
+                      >
+                        Efficiency
+                      </button>
+                      <button
+                        onClick={() => handleChartSwitch('comparison')}
+                        className={`btn btn-xs ${activeChart === 'comparison' ? 'btn-primary' : 'btn-ghost'}`}
+                        disabled={isChartLoading}
+                      >
+                        Comparison
+                      </button>
                   </div>
                 </div>
                 
                 <div className="h-64">
-                  {activeChart === 'analysis' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <PieChart>
-                        <Pie
-                          data={analysisData}
-                          cx="50%"
-                          cy="50%"
-                          labelLine={false}
-                          outerRadius={80}
-                          fill="#8884d8"
-                          dataKey="value"
-                          label={({ name, value }) => `${name}: ${value}`}
-                        >
-                          {analysisData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                          ))}
-                        </Pie>
-                        <Tooltip />
-                        <Legend />
-                      </PieChart>
-                    </ResponsiveContainer>
-                  )}
-                  
-
-                  
-                  {activeChart === 'efficiency' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart
-                        data={efficiencyData}
-                        margin={{
-                          top: 10,
-                          right: 30,
-                          left: 0,
-                          bottom: 0,
-                        }}
-                      >
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="metric" />
-                        <YAxis />
-                        <Tooltip />
-                        <Bar dataKey="value" fill="#FF8042" />
-                        <Legend />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  )}
-                  
-                  {activeChart === 'comparison' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart
-                        data={comparisonData}
-                        margin={{
-                          top: 10,
-                          right: 30,
-                          left: 0,
-                          bottom: 0,
-                        }}
-                      >
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="type" />
-                        <YAxis />
-                        <Tooltip />
-                        <Bar dataKey="value" fill="#00C49F" />
-                        <Legend />
-                      </BarChart>
-                    </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <div className="text-center">
+                        <div className="loading loading-spinner loading-lg text-primary mb-2"></div>
+                        <p className="text-sm text-base-content/60">Preparing chart...</p>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      {activeChart === 'analysis' && (
+                        <ResponsiveContainer width="100%" height="100%">
+                          <PieChart>
+                            <Pie
+                              data={analysisData}
+                              cx="50%"
+                              cy="50%"
+                              labelLine={false}
+                              outerRadius={80}
+                              fill="#8884d8"
+                              dataKey="value"
+                              label={({ name, value }) => `${name}: ${value}`}
+                            >
+                              {analysisData.map((entry, index) => (
+                                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                              ))}
+                            </Pie>
+                            <Tooltip />
+                            <Legend />
+                          </PieChart>
+                        </ResponsiveContainer>
+                      )}
+                      
+                      {activeChart === 'efficiency' && (
+                        <ResponsiveContainer width="100%" height="100%">
+                          <BarChart
+                            data={efficiencyData}
+                            margin={{
+                              top: 10,
+                              right: 30,
+                              left: 0,
+                              bottom: 0,
+                            }}
+                          >
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="metric" />
+                            <YAxis />
+                            <Tooltip />
+                            <Bar dataKey="value" fill="#FF8042" />
+                            <Legend />
+                          </BarChart>
+                        </ResponsiveContainer>
+                      )}
+                      
+                      {activeChart === 'comparison' && (
+                        <ResponsiveContainer width="100%" height="100%">
+                          <BarChart
+                            data={comparisonData}
+                            margin={{
+                              top: 10,
+                              right: 30,
+                              left: 0,
+                              bottom: 0,
+                            }}
+                          >
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="type" />
+                            <YAxis />
+                            <Tooltip />
+                            <Bar dataKey="value" fill="#00C49F" />
+                            <Legend />
+                          </BarChart>
+                        </ResponsiveContainer>
+                      )}
+                    </>
                   )}
                 </div>
               </div>

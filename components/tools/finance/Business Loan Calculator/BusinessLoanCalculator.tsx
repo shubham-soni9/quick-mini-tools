@@ -70,6 +70,18 @@ export default function BusinessLoanCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [displayedMonths, setDisplayedMonths] = useState(10);
   const [selectedCurrency, setSelectedCurrency] = useState('INR');
+  const [isChartLoading, setIsChartLoading] = useState(false);
+  const [chartData, setChartData] = useState<{
+    breakdown: Array<{ name: string; value: number }>;
+    payment: Array<{ month: number; principal: number; interest: number }>;
+    balance: Array<{ month: number; balance: number }>;
+    yearly: Array<{ year: string; principal: number; interest: number; total: number }>;
+  }>({
+    breakdown: [],
+    payment: [],
+    balance: [],
+    yearly: []
+  });
 
   // Calculate EMI using the formula: EMI = P × r × (1 + r)^n / ((1 + r)^n - 1)
   const calculateEMI = (principal: number, rate: number, tenure: number): number => {
@@ -134,8 +146,73 @@ export default function BusinessLoanCalculator() {
     return info[type as keyof typeof info] || info.expansion;
   };
 
+  // Prepare chart data in background
+  const prepareChartData = async (schedule: AmortizationRow[], principal: number, totalInterest: number, processingFee: number) => {
+    return new Promise<{
+      breakdown: Array<{ name: string; value: number }>;
+      payment: Array<{ month: number; principal: number; interest: number }>;
+      balance: Array<{ month: number; balance: number }>;
+      yearly: Array<{ year: string; principal: number; interest: number; total: number }>;
+    }>((resolve) => {
+      // Use setTimeout to move to next tick and avoid blocking UI
+      setTimeout(() => {
+        // Breakdown data
+        const breakdownData = [
+          { name: 'Principal', value: principal },
+          { name: 'Interest', value: totalInterest },
+          { name: 'Processing Fee', value: processingFee }
+        ];
+
+        // Payment composition data
+        const paymentCompositionData = schedule.map(row => ({
+          month: row.month,
+          principal: row.principal,
+          interest: row.interest
+        }));
+
+        // Balance data
+        const balanceData = schedule.map(row => ({
+          month: row.month,
+          balance: row.remainingBalance
+        }));
+
+        // Yearly breakdown data
+        const yearlyBreakdown = [];
+        if (schedule.length > 0) {
+          const totalYears = Math.ceil(schedule.length / 12);
+          for (let year = 1; year <= totalYears; year++) {
+            const startMonth = (year - 1) * 12;
+            const endMonth = Math.min(year * 12, schedule.length);
+            
+            let principal = 0;
+            let interest = 0;
+            
+            for (let i = startMonth; i < endMonth; i++) {
+              principal += schedule[i].principal;
+              interest += schedule[i].interest;
+            }
+            
+            yearlyBreakdown.push({
+              year: `Year ${year}`,
+              principal: Math.round(principal),
+              interest: Math.round(interest),
+              total: Math.round(principal + interest)
+            });
+          }
+        }
+
+        resolve({
+          breakdown: breakdownData,
+          payment: paymentCompositionData,
+          balance: balanceData,
+          yearly: yearlyBreakdown
+        });
+      }, 0);
+    });
+  };
+
   // Process loan calculation
-  const calculateLoan = () => {
+  const calculateLoan = async () => {
     const tenureInMonths = loanDetails.tenureType === 'years' ? loanDetails.tenure * 12 : loanDetails.tenure;
     const emi = calculateEMI(loanDetails.principal, loanDetails.interestRate, tenureInMonths);
     const totalAmount = emi * tenureInMonths;
@@ -163,6 +240,17 @@ export default function BusinessLoanCalculator() {
     setAmortizationSchedule(schedule);
     setIsCalculated(true);
     setDisplayedMonths(10);
+
+    // Prepare chart data in background
+    setIsChartLoading(true);
+    try {
+      const data = await prepareChartData(schedule, loanDetails.principal, totalInterest, processingFeeAmount);
+      setChartData(data);
+    } catch (error) {
+      console.error('Error preparing chart data:', error);
+    } finally {
+      setIsChartLoading(false);
+    }
   };
 
   // Copy to clipboard
@@ -272,54 +360,16 @@ export default function BusinessLoanCalculator() {
     setAmortizationSchedule([]);
     setIsCalculated(false);
     setDisplayedMonths(10);
+    setChartData({
+      breakdown: [],
+      payment: [],
+      balance: [],
+      yearly: []
+    });
+    setIsChartLoading(false);
   };
 
-  // Prepare data for charts
-  const breakdownData = [
-    { name: 'Principal', value: loanDetails.principal },
-    { name: 'Interest', value: loanDetails.totalInterest },
-    { name: 'Processing Fee', value: loanDetails.processingFeeAmount }
-  ];
-
   const COLORS = ['#0088FE', '#FF8042', '#FFBB28'];
-
-  // Prepare payment composition data for all months
-  const paymentCompositionData = amortizationSchedule.map(row => ({
-    month: row.month,
-    principal: row.principal,
-    interest: row.interest
-  }));
-
-  // Prepare balance data for all months
-  const balanceData = amortizationSchedule.map(row => ({
-    month: row.month,
-    balance: row.remainingBalance
-  }));
-
-  // Prepare yearly breakdown data
-  const yearlyBreakdown = [];
-  if (amortizationSchedule.length > 0) {
-    const totalYears = Math.ceil(amortizationSchedule.length / 12);
-    for (let year = 1; year <= totalYears; year++) {
-      const startMonth = (year - 1) * 12;
-      const endMonth = Math.min(year * 12, amortizationSchedule.length);
-      
-      let principal = 0;
-      let interest = 0;
-      
-      for (let i = startMonth; i < endMonth; i++) {
-        principal += amortizationSchedule[i].principal;
-        interest += amortizationSchedule[i].interest;
-      }
-      
-      yearlyBreakdown.push({
-        year: `Year ${year}`,
-        principal: Math.round(principal),
-        interest: Math.round(interest),
-        total: Math.round(principal + interest)
-      });
-    }
-  }
 
   // Custom tooltip for payment composition chart
   const PaymentTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey: string; value: number }>; label?: string }) => {
@@ -390,6 +440,19 @@ export default function BusinessLoanCalculator() {
       ...prev,
       [name]: value
     }));
+  };
+
+  // Handle chart switching with background processing
+  const handleChartSwitch = async (chartType: 'breakdown' | 'payment' | 'balance' | 'yearly') => {
+    if (activeChart === chartType) return;
+    
+    setIsChartLoading(true);
+    setActiveChart(chartType);
+    
+    // Simulate processing time for chart data preparation
+    setTimeout(() => {
+      setIsChartLoading(false);
+    }, 300);
   };
 
   const businessTypeInfo = getBusinessTypeInfo(loanDetails.businessType);
@@ -627,64 +690,6 @@ export default function BusinessLoanCalculator() {
                 <span className="hidden sm:inline">Clear</span>
               </button>
             </div>
-
-            {/* Business Loan Formula */}
-            <div className="card bg-base-200/30 border border-base-300/50">
-              <div className="card-body p-4">
-                <h3 className="card-title text-sm font-medium text-base-content/80 mb-2">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                  </svg>
-                  Business Loan Calculation Formulas
-                </h3>
-                <div className="text-sm text-base-content/70 space-y-3">
-                  {/* EMI Formula */}
-                  <div>
-                    <div className="font-semibold text-xs text-base-content/80 mb-1">Monthly EMI:</div>
-                    <div className="font-mono bg-base-100 p-3 rounded border text-center">
-                      <div className="text-base font-semibold mb-1">EMI = P × r × (1 + r)ⁿ / [(1 + r)ⁿ - 1]</div>
-                      <div className="text-xs text-base-content/60 mt-1">if r ≠ 0, else EMI = P / n</div>
-                    </div>
-                  </div>
-                  
-                  {/* LTV Formula */}
-                  <div>
-                    <div className="font-semibold text-xs text-base-content/80 mb-1">Loan-to-Value (LTV) Ratio:</div>
-                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
-                      <div className="text-sm font-semibold">LTV = (Loan Amount / Collateral Value) × 100</div>
-                    </div>
-                  </div>
-                  
-                  {/* Processing Fee Formula */}
-                  <div>
-                    <div className="font-semibold text-xs text-base-content/80 mb-1">Processing Fee:</div>
-                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
-                      <div className="text-sm font-semibold">
-                        {loanDetails.processingFeeType === 'percentage' ? 'Fee = P × (Fee%) / 100' : 'Fee = Fixed Amount'}
-                      </div>
-                    </div>
-                  </div>
-                  
-                  {/* Effective Rate Formula */}
-                  <div>
-                    <div className="font-semibold text-xs text-base-content/80 mb-1">Effective Rate (including processing fee):</div>
-                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
-                      <div className="text-sm font-semibold">Effective Rate = [(Total Interest + Processing Fee) / P] × (12 / n) × 100</div>
-                    </div>
-                  </div>
-                  
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                    <div><strong>P</strong> = Principal loan amount</div>
-                    <div><strong>r</strong> = Monthly interest rate (Annual rate ÷ 12 ÷ 100)</div>
-                    <div><strong>n</strong> = Total number of months</div>
-                    <div><strong>LTV</strong> = Loan-to-Value ratio</div>
-                  </div>
-                  <div className="text-xs text-base-content/60 mt-2 p-2 bg-base-100 rounded border">
-                    <strong>Business Loan Features:</strong> Higher loan amounts, longer tenures, collateral requirements, business-specific rates and terms. LTV ratios vary by business type and collateral quality.
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
         {/* Results Section - Right Side */}
@@ -779,26 +784,30 @@ export default function BusinessLoanCalculator() {
                   <h3 className="card-title text-base">Visual Analysis</h3>
                   <div className="flex gap-1">
                     <button
-                      onClick={() => setActiveChart('breakdown')}
+                      onClick={() => handleChartSwitch('breakdown')}
                       className={`btn btn-xs ${activeChart === 'breakdown' ? 'btn-primary' : 'btn-ghost'}`}
+                      disabled={isChartLoading}
                     >
                       Breakdown
                     </button>
                     <button
-                      onClick={() => setActiveChart('payment')}
+                      onClick={() => handleChartSwitch('payment')}
                       className={`btn btn-xs ${activeChart === 'payment' ? 'btn-primary' : 'btn-ghost'}`}
+                      disabled={isChartLoading}
                     >
                       Payments
                     </button>
                     <button
-                      onClick={() => setActiveChart('balance')}
+                      onClick={() => handleChartSwitch('balance')}
                       className={`btn btn-xs ${activeChart === 'balance' ? 'btn-primary' : 'btn-ghost'}`}
+                      disabled={isChartLoading}
                     >
                       Balance
                     </button>
                     <button
-                      onClick={() => setActiveChart('yearly')}
+                      onClick={() => handleChartSwitch('yearly')}
                       className={`btn btn-xs ${activeChart === 'yearly' ? 'btn-primary' : 'btn-ghost'}`}
+                      disabled={isChartLoading}
                     >
                       Yearly
                     </button>
@@ -806,100 +815,111 @@ export default function BusinessLoanCalculator() {
                 </div>
                 
                 <div className="h-64">
-                  {activeChart === 'breakdown' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <PieChart>
-                        <Pie
-                          data={breakdownData}
-                          cx="50%"
-                          cy="50%"
-                          labelLine={false}
-                          outerRadius={80}
-                          fill="#8884d8"
-                          dataKey="value"
-                          label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(1)}%`}
-                        >
-                          {breakdownData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                          ))}
-                        </Pie>
-                        <Tooltip 
-                          formatter={(value) => [`${getCurrencySymbol(selectedCurrency)}${Number(value).toLocaleString()}`, '']}
-                        />
-                        <Legend />
-                      </PieChart>
-                    </ResponsiveContainer>
-                  )}
-                  
-                  {activeChart === 'payment' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <LineChart
-                        data={paymentCompositionData}
-                        margin={{
-                          top: 10,
-                          right: 30,
-                          left: 0,
-                          bottom: 0,
-                        }}
-                      >
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="month" />
-                        <YAxis 
-                          tickFormatter={(value) => `${getCurrencySymbol(selectedCurrency)}${(value / 1000).toFixed(0)}k`}
-                        />
-                        <Tooltip content={<PaymentTooltip />} />
-                        <Line type="monotone" dataKey="principal" stroke="#0088FE" fill="#0088FE" />
-                        <Line type="monotone" dataKey="interest" stroke="#FF8042" fill="#FF8042" />
-                        <Legend />
-                      </LineChart>
-                    </ResponsiveContainer>
-                  )}
-                  
-                  {activeChart === 'balance' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <LineChart
-                        data={balanceData}
-                        margin={{
-                          top: 10,
-                          right: 30,
-                          left: 0,
-                          bottom: 0,
-                        }}
-                      >
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="month" />
-                        <YAxis 
-                          tickFormatter={(value) => `${getCurrencySymbol(selectedCurrency)}${(value / 100000).toFixed(1)}L`}
-                        />
-                        <Tooltip content={<BalanceTooltip />} />
-                        <Line type="monotone" dataKey="balance" stroke="#8884d8" strokeWidth={2} dot={false} />
-                        <Legend />
-                      </LineChart>
-                    </ResponsiveContainer>
-                  )}
-                  
-                  {activeChart === 'yearly' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart
-                        data={yearlyBreakdown}
-                        margin={{
-                          top: 10,
-                          right: 30,
-                          left: 0,
-                          bottom: 0,
-                        }}
-                      >
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="year" />
-                        <YAxis 
-                          tickFormatter={(value) => `${getCurrencySymbol(selectedCurrency)}${(value / 100000).toFixed(1)}L`}
-                        />
-                        <Tooltip content={<YearlyTooltip />} />
-                        <Legend />
-                        <Bar dataKey="principal" stackId="a" fill="#0088FE" name="Principal" />
-                        <Bar dataKey="interest" stackId="a" fill="#FF8042" name="Interest" />
-                      </BarChart>
-                    </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <div className="text-center">
+                        <div className="loading loading-spinner loading-lg text-primary mb-2"></div>
+                        <p className="text-sm text-base-content/60">Preparing chart...</p>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      {activeChart === 'breakdown' && chartData.breakdown.length > 0 && (
+                        <ResponsiveContainer width="100%" height="100%">
+                          <PieChart>
+                            <Pie
+                              data={chartData.breakdown}
+                              cx="50%"
+                              cy="50%"
+                              labelLine={false}
+                              outerRadius={80}
+                              fill="#8884d8"
+                              dataKey="value"
+                              label={({ name, percent }: { name: string; percent: number }) => `${name}: ${(percent * 100).toFixed(1)}%`}
+                            >
+                              {chartData.breakdown.map((entry, index) => (
+                                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                              ))}
+                            </Pie>
+                            <Tooltip 
+                              formatter={(value) => [`${getCurrencySymbol(selectedCurrency)}${Number(value).toLocaleString()}`, '']}
+                            />
+                            <Legend />
+                          </PieChart>
+                        </ResponsiveContainer>
+                      )}
+                      
+                      {activeChart === 'payment' && chartData.payment.length > 0 && (
+                        <ResponsiveContainer width="100%" height="100%">
+                          <LineChart
+                            data={chartData.payment}
+                            margin={{
+                              top: 10,
+                              right: 30,
+                              left: 0,
+                              bottom: 0,
+                            }}
+                          >
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="month" />
+                            <YAxis 
+                              tickFormatter={(value) => `${getCurrencySymbol(selectedCurrency)}${(value / 1000).toFixed(0)}k`}
+                            />
+                            <Tooltip content={<PaymentTooltip />} />
+                            <Line type="monotone" dataKey="principal" stroke="#0088FE" fill="#0088FE" />
+                            <Line type="monotone" dataKey="interest" stroke="#FF8042" fill="#FF8042" />
+                            <Legend />
+                          </LineChart>
+                        </ResponsiveContainer>
+                      )}
+                      
+                      {activeChart === 'balance' && chartData.balance.length > 0 && (
+                        <ResponsiveContainer width="100%" height="100%">
+                          <LineChart
+                            data={chartData.balance}
+                            margin={{
+                              top: 10,
+                              right: 30,
+                              left: 0,
+                              bottom: 0,
+                            }}
+                          >
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="month" />
+                            <YAxis 
+                              tickFormatter={(value) => `${getCurrencySymbol(selectedCurrency)}${(value / 100000).toFixed(1)}L`}
+                            />
+                            <Tooltip content={<BalanceTooltip />} />
+                            <Line type="monotone" dataKey="balance" stroke="#8884d8" strokeWidth={2} dot={false} />
+                            <Legend />
+                          </LineChart>
+                        </ResponsiveContainer>
+                      )}
+                      
+                      {activeChart === 'yearly' && chartData.yearly.length > 0 && (
+                        <ResponsiveContainer width="100%" height="100%">
+                          <BarChart
+                            data={chartData.yearly}
+                            margin={{
+                              top: 10,
+                              right: 30,
+                              left: 0,
+                              bottom: 0,
+                            }}
+                          >
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="year" />
+                            <YAxis 
+                              tickFormatter={(value) => `${getCurrencySymbol(selectedCurrency)}${(value / 100000).toFixed(1)}L`}
+                            />
+                            <Tooltip content={<YearlyTooltip />} />
+                            <Legend />
+                            <Bar dataKey="principal" stackId="a" fill="#0088FE" name="Principal" />
+                            <Bar dataKey="interest" stackId="a" fill="#FF8042" name="Interest" />
+                          </BarChart>
+                        </ResponsiveContainer>
+                      )}
+                    </>
                   )}
                 </div>
               </div>
@@ -1007,6 +1027,64 @@ export default function BusinessLoanCalculator() {
           </div>
         </div>
       )}
+
+           {/* Business Loan Formula */}
+           <div className="card bg-base-200/30 border border-base-300/50">
+              <div className="card-body p-4">
+                <h3 className="card-title text-sm font-medium text-base-content/80 mb-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                  </svg>
+                  Business Loan Calculation Formulas
+                </h3>
+                <div className="text-sm text-base-content/70 space-y-3">
+                  {/* EMI Formula */}
+                  <div>
+                    <div className="font-semibold text-xs text-base-content/80 mb-1">Monthly EMI:</div>
+                    <div className="font-mono bg-base-100 p-3 rounded border text-center">
+                      <div className="text-base font-semibold mb-1">EMI = P × r × (1 + r)ⁿ / [(1 + r)ⁿ - 1]</div>
+                      <div className="text-xs text-base-content/60 mt-1">if r ≠ 0, else EMI = P / n</div>
+                    </div>
+                  </div>
+                  
+                  {/* LTV Formula */}
+                  <div>
+                    <div className="font-semibold text-xs text-base-content/80 mb-1">Loan-to-Value (LTV) Ratio:</div>
+                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
+                      <div className="text-sm font-semibold">LTV = (Loan Amount / Collateral Value) × 100</div>
+                    </div>
+                  </div>
+                  
+                  {/* Processing Fee Formula */}
+                  <div>
+                    <div className="font-semibold text-xs text-base-content/80 mb-1">Processing Fee:</div>
+                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
+                      <div className="text-sm font-semibold">
+                        {loanDetails.processingFeeType === 'percentage' ? 'Fee = P × (Fee%) / 100' : 'Fee = Fixed Amount'}
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {/* Effective Rate Formula */}
+                  <div>
+                    <div className="font-semibold text-xs text-base-content/80 mb-1">Effective Rate (including processing fee):</div>
+                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
+                      <div className="text-sm font-semibold">Effective Rate = [(Total Interest + Processing Fee) / P] × (12 / n) × 100</div>
+                    </div>
+                  </div>
+                  
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                    <div><strong>P</strong> = Principal loan amount</div>
+                    <div><strong>r</strong> = Monthly interest rate (Annual rate ÷ 12 ÷ 100)</div>
+                    <div><strong>n</strong> = Total number of months</div>
+                    <div><strong>LTV</strong> = Loan-to-Value ratio</div>
+                  </div>
+                  <div className="text-xs text-base-content/60 mt-2 p-2 bg-base-100 rounded border">
+                    <strong>Business Loan Features:</strong> Higher loan amounts, longer tenures, collateral requirements, business-specific rates and terms. LTV ratios vary by business type and collateral quality.
+                  </div>
+                </div>
+              </div>
+            </div>
     </div>
   );
 }

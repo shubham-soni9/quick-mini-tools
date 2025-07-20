@@ -73,6 +73,16 @@ export default function BalanceTransferCalculator() {
   const [copied, setCopied] = useState<null | 'summary' | 'breakdown'>(null);
   const [activeChart, setActiveChart] = useState<'comparison' | 'savings' | 'breakdown'>('comparison');
   const [showAdvanced, setShowAdvanced] = useState(false);
+  const [isChartLoading, setIsChartLoading] = useState(false);
+  const [chartData, setChartData] = useState<{
+    comparison: Array<{ name: string; 'Total Interest': number; 'Payoff Time': number }>;
+    savings: Array<{ month: string; 'Current Interest': number; 'New Interest': number; 'Monthly Savings': number }>;
+    breakdown: Array<{ name: string; value: number; fill: string }>;
+  }>({
+    comparison: [],
+    savings: [],
+    breakdown: []
+  });
 
   // Consistent number formatting function
   const formatNumber = (num: number): string => {
@@ -121,8 +131,55 @@ export default function BalanceTransferCalculator() {
     return Math.ceil(transferFeeAmount / monthlySavings);
   };
 
+  // Prepare chart data in background
+  const prepareChartData = async (transfer: BalanceTransfer, breakdown: MonthlyBreakdown[]) => {
+    return new Promise<{
+      comparison: Array<{ name: string; 'Total Interest': number; 'Payoff Time': number }>;
+      savings: Array<{ month: string; 'Current Interest': number; 'New Interest': number; 'Monthly Savings': number }>;
+      breakdown: Array<{ name: string; value: number; fill: string }>;
+    }>((resolve) => {
+      // Use setTimeout to move to next tick and avoid blocking UI
+      setTimeout(() => {
+        // Comparison chart data
+        const comparisonData = [
+          {
+            name: 'Current Card',
+            'Total Interest': transfer.totalInterestCurrent,
+            'Payoff Time': transfer.payoffTimeCurrent,
+          },
+          {
+            name: 'New Card',
+            'Total Interest': transfer.totalInterestNew,
+            'Payoff Time': transfer.payoffTimeNew,
+          }
+        ];
+
+        // Savings chart data
+        const savingsData = breakdown.slice(0, 60).map(item => ({
+          month: `Month ${item.month}`,
+          'Current Interest': item.currentInterest,
+          'New Interest': item.newInterest,
+          'Monthly Savings': item.savings,
+        }));
+
+        // Breakdown chart data
+        const breakdownData = [
+          { name: 'Current Interest', value: transfer.totalInterestCurrent, fill: '#ef4444' },
+          { name: 'New Interest', value: transfer.totalInterestNew, fill: '#10b981' },
+          { name: 'Transfer Fee', value: transfer.totalFees, fill: '#f59e0b' },
+        ];
+
+        resolve({
+          comparison: comparisonData,
+          savings: savingsData,
+          breakdown: breakdownData
+        });
+      }, 0);
+    });
+  };
+
   // Calculate balance transfer analysis
-  const calculateBalanceTransfer = () => {
+  const calculateBalanceTransfer = async () => {
     const {
       currentBalance,
       currentAPR,
@@ -204,6 +261,17 @@ export default function BalanceTransferCalculator() {
       breakEvenMonths: breakEvenMonths === Infinity ? 0 : breakEvenMonths,
     }));
     setMonthlyBreakdown(breakdown);
+
+    // Prepare chart data in background
+    setIsChartLoading(true);
+    try {
+      const data = await prepareChartData(transfer, breakdown);
+      setChartData(data);
+    } catch (error) {
+      console.error('Error preparing chart data:', error);
+    } finally {
+      setIsChartLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -225,32 +293,18 @@ export default function BalanceTransferCalculator() {
     setTimeout(() => setCopied(null), 1000);
   };
 
-  // Recharts data format
-  const comparisonChartData = [
-    {
-      name: 'Current Card',
-      'Total Interest': transfer.totalInterestCurrent,
-      'Payoff Time': transfer.payoffTimeCurrent,
-    },
-    {
-      name: 'New Card',
-      'Total Interest': transfer.totalInterestNew,
-      'Payoff Time': transfer.payoffTimeNew,
-    }
-  ];
-
-  const savingsChartData = monthlyBreakdown.slice(0, 60).map(item => ({
-    month: `Month ${item.month}`,
-    'Current Interest': item.currentInterest,
-    'New Interest': item.newInterest,
-    'Monthly Savings': item.savings,
-  }));
-
-  const breakdownChartData = [
-    { name: 'Current Interest', value: transfer.totalInterestCurrent, fill: '#ef4444' },
-    { name: 'New Interest', value: transfer.totalInterestNew, fill: '#10b981' },
-    { name: 'Transfer Fee', value: transfer.totalFees, fill: '#f59e0b' },
-  ];
+  // Handle chart switching with background processing
+  const handleChartSwitch = async (chartType: 'comparison' | 'savings' | 'breakdown') => {
+    if (activeChart === chartType) return;
+    
+    setIsChartLoading(true);
+    setActiveChart(chartType);
+    
+    // Simulate processing time for chart data preparation
+    setTimeout(() => {
+      setIsChartLoading(false);
+    }, 300);
+  };
 
   // Removed unused variable: tool
 
@@ -571,20 +625,23 @@ export default function BalanceTransferCalculator() {
                 <h3 className="card-title text-base">Visual Analysis</h3>
                 <div className="flex gap-1">
                   <button
-                    onClick={() => setActiveChart('comparison')}
+                    onClick={() => handleChartSwitch('comparison')}
                     className={`btn btn-xs ${activeChart === 'comparison' ? 'btn-primary' : 'btn-ghost'}`}
+                    disabled={isChartLoading}
                   >
                     Comparison
                   </button>
                   <button
-                    onClick={() => setActiveChart('savings')}
+                    onClick={() => handleChartSwitch('savings')}
                     className={`btn btn-xs ${activeChart === 'savings' ? 'btn-primary' : 'btn-ghost'}`}
+                    disabled={isChartLoading}
                   >
                     Savings
                   </button>
                   <button
-                    onClick={() => setActiveChart('breakdown')}
+                    onClick={() => handleChartSwitch('breakdown')}
                     className={`btn btn-xs ${activeChart === 'breakdown' ? 'btn-primary' : 'btn-ghost'}`}
+                    disabled={isChartLoading}
                   >
                     Breakdown
                   </button>
@@ -592,56 +649,67 @@ export default function BalanceTransferCalculator() {
               </div>
               
               <div className="h-64">
-                {activeChart === 'comparison' && (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={comparisonChartData}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="name" />
-                      <YAxis />
-                      <Tooltip formatter={(value, name) => [
-                        name === 'Total Interest' ? `₹${formatNumber(Number(value))}` : `${value} months`,
-                        name
-                      ]} />
-                      <Legend />
-                      <Bar dataKey="Total Interest" fill="#8884d8" />
-                      <Bar dataKey="Payoff Time" fill="#82ca9d" />
-                    </BarChart>
-                  </ResponsiveContainer>
-                )}
-                {activeChart === 'savings' && (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={savingsChartData}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="month" />
-                      <YAxis />
-                      <Tooltip formatter={(value) => `₹${formatNumber(Number(value))}`} />
-                      <Legend />
-                      <Line type="monotone" dataKey="Current Interest" stroke="#ef4444" activeDot={{ r: 8 }} />
-                      <Line type="monotone" dataKey="New Interest" stroke="#10b981" activeDot={{ r: 8 }} />
-                      <Line type="monotone" dataKey="Monthly Savings" stroke="#3b82f6" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
-                )}
-                {activeChart === 'breakdown' && (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={breakdownChartData}
-                        cx="50%"
-                        cy="50%"
-                        labelLine={false}
-                        outerRadius={80}
-                        fill="#8884d8"
-                        dataKey="value"
-                        label={({ name, value }) => `${name}: ₹${formatNumber(value)}`}
-                      >
-                        {breakdownChartData.map((entry, index) => (
-                          <Cell key={`cell-${index}`} fill={entry.fill} />
-                        ))}
-                      </Pie>
-                      <Tooltip formatter={(value) => `₹${formatNumber(Number(value))}`} />
-                    </PieChart>
-                  </ResponsiveContainer>
+                {isChartLoading ? (
+                  <div className="flex items-center justify-center h-full">
+                    <div className="text-center">
+                      <div className="loading loading-spinner loading-lg text-primary mb-2"></div>
+                      <p className="text-sm text-base-content/60">Preparing chart...</p>
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    {activeChart === 'comparison' && chartData.comparison.length > 0 && (
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={chartData.comparison}>
+                          <CartesianGrid strokeDasharray="3 3" />
+                          <XAxis dataKey="name" />
+                          <YAxis />
+                          <Tooltip formatter={(value, name) => [
+                            name === 'Total Interest' ? `₹${formatNumber(Number(value))}` : `${value} months`,
+                            name
+                          ]} />
+                          <Legend />
+                          <Bar dataKey="Total Interest" fill="#8884d8" />
+                          <Bar dataKey="Payoff Time" fill="#82ca9d" />
+                        </BarChart>
+                      </ResponsiveContainer>
+                    )}
+                    {activeChart === 'savings' && chartData.savings.length > 0 && (
+                      <ResponsiveContainer width="100%" height="100%">
+                        <LineChart data={chartData.savings}>
+                          <CartesianGrid strokeDasharray="3 3" />
+                          <XAxis dataKey="month" />
+                          <YAxis />
+                          <Tooltip formatter={(value) => `₹${formatNumber(Number(value))}`} />
+                          <Legend />
+                          <Line type="monotone" dataKey="Current Interest" stroke="#ef4444" activeDot={{ r: 8 }} />
+                          <Line type="monotone" dataKey="New Interest" stroke="#10b981" activeDot={{ r: 8 }} />
+                          <Line type="monotone" dataKey="Monthly Savings" stroke="#3b82f6" activeDot={{ r: 8 }} />
+                        </LineChart>
+                      </ResponsiveContainer>
+                    )}
+                    {activeChart === 'breakdown' && chartData.breakdown.length > 0 && (
+                      <ResponsiveContainer width="100%" height="100%">
+                        <PieChart>
+                          <Pie
+                            data={chartData.breakdown}
+                            cx="50%"
+                            cy="50%"
+                            labelLine={false}
+                            outerRadius={80}
+                            fill="#8884d8"
+                            dataKey="value"
+                            label={({ name, value }) => `${name}: ₹${formatNumber(value)}`}
+                          >
+                            {chartData.breakdown.map((entry, index) => (
+                              <Cell key={`cell-${index}`} fill={entry.fill} />
+                            ))}
+                          </Pie>
+                          <Tooltip formatter={(value) => `₹${formatNumber(Number(value))}`} />
+                        </PieChart>
+                      </ResponsiveContainer>
+                    )}
+                  </>
                 )}
               </div>
             </div>

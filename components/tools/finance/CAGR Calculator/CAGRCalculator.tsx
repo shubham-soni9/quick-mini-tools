@@ -58,9 +58,77 @@ export default function CAGRCalculator() {
   const [activeChart, setActiveChart] = useState<'growth' | 'comparison' | 'breakdown' | 'projection'>('growth');
   const [isCalculated, setIsCalculated] = useState(false);
   const [selectedCurrency, setSelectedCurrency] = useState('INR');
+  const [isChartLoading, setIsChartLoading] = useState(false);
+  const [chartData, setChartData] = useState<{
+    growth: Array<{ year: string; Value: number; Growth: number }>;
+    comparison: Array<{ name: string; 'Total Growth %': number; 'CAGR %': number; 'Real CAGR %': number }>;
+    breakdown: Array<{ name: string; value: number; fill: string }>;
+    projection: Array<{ year: string; 'Projected Value': number; Growth: number }>;
+  }>({
+    growth: [],
+    comparison: [],
+    breakdown: [],
+    projection: []
+  });
+
+  // Prepare chart data in background
+  const prepareChartData = async (breakdown: YearlyBreakdown[], calculation: CAGRCalculation) => {
+    return new Promise<{
+      growth: Array<{ year: string; Value: number; Growth: number }>;
+      comparison: Array<{ name: string; 'Total Growth %': number; 'CAGR %': number; 'Real CAGR %': number }>;
+      breakdown: Array<{ name: string; value: number; fill: string }>;
+      projection: Array<{ year: string; 'Projected Value': number; Growth: number }>;
+    }>((resolve) => {
+      // Use setTimeout to move to next tick and avoid blocking UI
+      setTimeout(() => {
+        // Growth chart data
+        const growthChartData = breakdown.map(item => ({
+          year: `Year ${item.year}`,
+          'Value': item.value,
+          'Growth': item.growth,
+        }));
+
+        // Comparison chart data
+        const comparisonChartData = [
+          {
+            name: 'Growth Comparison',
+            'Total Growth %': calculation.totalGrowthPercentage,
+            'CAGR %': calculation.cagr,
+            'Real CAGR %': calculation.realCAGR,
+          }
+        ];
+
+        // Breakdown chart data
+        const breakdownChartData = [
+          { name: 'Initial Value', value: calculation.initialValue, fill: '#8884d8' },
+          { name: 'Total Growth', value: calculation.totalGrowth, fill: '#82ca9d' },
+        ];
+
+        // Projection data for future years
+        const projectionData = [];
+        if (calculation.cagr > 0) {
+          for (let year = 1; year <= 10; year++) {
+            const projectedValue = calculation.finalValue * Math.pow(1 + calculation.cagr / 100, year);
+            projectionData.push({
+              year: `Year +${year}`,
+              'Projected Value': Number(projectedValue.toFixed(2)),
+              'Growth': Number((projectedValue - calculation.finalValue).toFixed(2)),
+            });
+          }
+        }
+
+        resolve({
+          growth: growthChartData,
+          comparison: comparisonChartData,
+          breakdown: breakdownChartData,
+          projection: projectionData
+        });
+      }, 0);
+    });
+  };
 
   // Calculate CAGR using the formula: CAGR = (Final Value / Initial Value)^(1/n) - 1
-  const calculateCAGR = () => {
+  const calculateCAGR = async () => {
     const {
       initialValue,
       finalValue,
@@ -100,16 +168,29 @@ export default function CAGRCalculator() {
       });
     }
 
-    setCalculation(prev => ({
-      ...prev,
+    const updatedCalculation = {
+      ...calculation,
       cagr: Number(cagr.toFixed(2)),
       totalGrowth: Number(totalGrowth.toFixed(2)),
       totalGrowthPercentage: Number(totalGrowthPercentage.toFixed(2)),
       annualizedGrowth: Number(annualizedGrowth.toFixed(2)),
       realCAGR: Number(realCAGR.toFixed(2)),
-    }));
+    };
+
+    setCalculation(updatedCalculation);
     setBreakdown(yearlyBreakdown);
     setIsCalculated(true);
+
+    // Prepare chart data in background
+    setIsChartLoading(true);
+    try {
+      const data = await prepareChartData(yearlyBreakdown, updatedCalculation);
+      setChartData(data);
+    } catch (error) {
+      console.error('Error preparing chart data:', error);
+    } finally {
+      setIsChartLoading(false);
+    }
   };
 
   // Auto-calculate when inputs change
@@ -146,41 +227,16 @@ export default function CAGRCalculator() {
     });
     setBreakdown([]);
     setIsCalculated(false);
+    setChartData({
+      growth: [],
+      comparison: [],
+      breakdown: [],
+      projection: []
+    });
+    setIsChartLoading(false);
   };
 
-  // Recharts data format
-  const growthChartData = breakdown.map(item => ({
-    year: `Year ${item.year}`,
-    'Value': item.value,
-    'Growth': item.growth,
-  }));
 
-  const comparisonChartData = [
-    {
-      name: 'Growth Comparison',
-      'Total Growth %': calculation.totalGrowthPercentage,
-      'CAGR %': calculation.cagr,
-      'Real CAGR %': calculation.realCAGR,
-    }
-  ];
-
-  const breakdownChartData = [
-    { name: 'Initial Value', value: calculation.initialValue, fill: '#8884d8' },
-    { name: 'Total Growth', value: calculation.totalGrowth, fill: '#82ca9d' },
-  ];
-
-  // Projection data for future years
-  const projectionData = [];
-  if (calculation.cagr > 0) {
-    for (let year = 1; year <= 10; year++) {
-      const projectedValue = calculation.finalValue * Math.pow(1 + calculation.cagr / 100, year);
-      projectionData.push({
-        year: `Year +${year}`,
-        'Projected Value': Number(projectedValue.toFixed(2)),
-        'Growth': Number((projectedValue - calculation.finalValue).toFixed(2)),
-      });
-    }
-  }
 
   const getCAGRAdvice = () => {
     if (calculation.cagr > 15) {
@@ -275,6 +331,19 @@ export default function CAGRCalculator() {
       ...prev,
       [name]: value
     }));
+  };
+
+  // Handle chart switching with background processing
+  const handleChartSwitch = async (chartType: 'growth' | 'comparison' | 'breakdown' | 'projection') => {
+    if (activeChart === chartType) return;
+    
+    setIsChartLoading(true);
+    setActiveChart(chartType);
+    
+    // Simulate processing time for chart data preparation
+    setTimeout(() => {
+      setIsChartLoading(false);
+    }, 300);
   };
 
   return (
@@ -431,54 +500,6 @@ export default function CAGRCalculator() {
                 <span className="hidden sm:inline">Clear</span>
               </button>
             </div>
-
-            {/* CAGR Formula */}
-            <div className="card bg-base-200/30 border border-base-300/50">
-              <div className="card-body p-4">
-                <h3 className="card-title text-sm font-medium text-base-content/80 mb-2">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                  </svg>
-                  Calculation Formulas
-                </h3>
-                <div className="text-sm text-base-content/70 space-y-3">
-                  {/* CAGR Formula */}
-                  <div>
-                    <div className="font-semibold text-xs text-base-content/80 mb-1">Compound Annual Growth Rate:</div>
-                    <div className="font-mono bg-base-100 p-3 rounded border text-center">
-                      <div className="text-base font-semibold mb-1">CAGR = (Final Value / Initial Value)^(1/n) - 1</div>
-                      <div className="text-xs text-base-content/60 mt-1">Where n = number of years</div>
-                    </div>
-                  </div>
-                  
-                  {/* Total Growth Formula */}
-                  <div>
-                    <div className="font-semibold text-xs text-base-content/80 mb-1">Total Growth:</div>
-                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
-                      <div className="text-sm font-semibold">Total Growth = Final Value - Initial Value</div>
-                    </div>
-                  </div>
-                  
-                  {/* Real CAGR Formula */}
-                  <div>
-                    <div className="font-semibold text-xs text-base-content/80 mb-1">Real CAGR (inflation-adjusted):</div>
-                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
-                      <div className="text-sm font-semibold">Real CAGR = CAGR - Inflation Rate</div>
-                    </div>
-                  </div>
-                  
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                    <div><strong>CAGR</strong> = Compound Annual Growth Rate</div>
-                    <div><strong>n</strong> = Number of years</div>
-                    <div><strong>Real CAGR</strong> = Inflation-adjusted returns</div>
-                    <div><strong>Growth %</strong> = Total percentage growth</div>
-                  </div>
-                  <div className="text-xs text-base-content/60 mt-2 p-2 bg-base-100 rounded border">
-                    <strong>Note:</strong> CAGR smooths out volatility and provides a standardized way to compare investment performance over different time periods.
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -569,26 +590,30 @@ export default function CAGRCalculator() {
                   <h3 className="card-title text-base">Visual Analysis</h3>
                   <div className="flex gap-1">
                     <button
-                      onClick={() => setActiveChart('growth')}
+                      onClick={() => handleChartSwitch('growth')}
                       className={`btn btn-xs ${activeChart === 'growth' ? 'btn-primary' : 'btn-ghost'}`}
+                      disabled={isChartLoading}
                     >
                       Growth
                     </button>
                     <button
-                      onClick={() => setActiveChart('comparison')}
+                      onClick={() => handleChartSwitch('comparison')}
                       className={`btn btn-xs ${activeChart === 'comparison' ? 'btn-primary' : 'btn-ghost'}`}
+                      disabled={isChartLoading}
                     >
                       Comparison
                     </button>
                     <button
-                      onClick={() => setActiveChart('breakdown')}
+                      onClick={() => handleChartSwitch('breakdown')}
                       className={`btn btn-xs ${activeChart === 'breakdown' ? 'btn-primary' : 'btn-ghost'}`}
+                      disabled={isChartLoading}
                     >
                       Breakdown
                     </button>
                     <button
-                      onClick={() => setActiveChart('projection')}
+                      onClick={() => handleChartSwitch('projection')}
                       className={`btn btn-xs ${activeChart === 'projection' ? 'btn-primary' : 'btn-ghost'}`}
+                      disabled={isChartLoading}
                     >
                       Projection
                     </button>
@@ -596,73 +621,84 @@ export default function CAGRCalculator() {
                 </div>
                 
                 <div className="h-64">
-                  {activeChart === 'growth' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <LineChart data={growthChartData}>
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="year" />
-                        <YAxis 
-                          tickFormatter={(value) => `${getCurrencySymbol(selectedCurrency)}${(value / 1000).toFixed(0)}k`}
-                        />
-                        <Tooltip content={<GrowthTooltip />} />
-                        <Legend />
-                        <Line type="monotone" dataKey="Value" stroke="#8884d8" activeDot={{ r: 8 }} />
-                        <Line type="monotone" dataKey="Growth" stroke="#82ca9d" activeDot={{ r: 8 }} />
-                      </LineChart>
-                    </ResponsiveContainer>
-                  )}
-                  
-                  {activeChart === 'comparison' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={comparisonChartData}>
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="name" />
-                        <YAxis />
-                        <Tooltip formatter={(value) => `${value}%`} />
-                        <Legend />
-                        <Bar dataKey="Total Growth %" fill="#8884d8" />
-                        <Bar dataKey="CAGR %" fill="#82ca9d" />
-                        <Bar dataKey="Real CAGR %" fill="#ffc658" />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  )}
-                  
-                  {activeChart === 'breakdown' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <PieChart>
-                        <Pie
-                          data={breakdownChartData}
-                          cx="50%"
-                          cy="50%"
-                          labelLine={false}
-                          outerRadius={80}
-                          fill="#8884d8"
-                          dataKey="value"
-                          label={({ name, value }) => `${name}: ${getCurrencySymbol(selectedCurrency)}${(value / 1000).toFixed(0)}k`}
-                        >
-                          {breakdownChartData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={entry.fill} />
-                          ))}
-                        </Pie>
-                        <Tooltip formatter={(value) => `${getCurrencySymbol(selectedCurrency)}${Number(value).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} />
-                      </PieChart>
-                    </ResponsiveContainer>
-                  )}
-                  
-                  {activeChart === 'projection' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <LineChart data={projectionData}>
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="year" />
-                        <YAxis 
-                          tickFormatter={(value) => `${getCurrencySymbol(selectedCurrency)}${(value / 100000).toFixed(1)}L`}
-                        />
-                        <Tooltip content={<ProjectionTooltip />} />
-                        <Legend />
-                        <Line type="monotone" dataKey="Projected Value" stroke="#8884d8" activeDot={{ r: 8 }} />
-                        <Line type="monotone" dataKey="Growth" stroke="#82ca9d" activeDot={{ r: 8 }} />
-                      </LineChart>
-                    </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <div className="text-center">
+                        <div className="loading loading-spinner loading-lg text-primary mb-2"></div>
+                        <p className="text-sm text-base-content/60">Preparing chart...</p>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      {activeChart === 'growth' && chartData.growth.length > 0 && (
+                        <ResponsiveContainer width="100%" height="100%">
+                          <LineChart data={chartData.growth}>
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="year" />
+                            <YAxis 
+                              tickFormatter={(value) => `${getCurrencySymbol(selectedCurrency)}${(value / 1000).toFixed(0)}k`}
+                            />
+                            <Tooltip content={<GrowthTooltip />} />
+                            <Legend />
+                            <Line type="monotone" dataKey="Value" stroke="#8884d8" activeDot={{ r: 8 }} />
+                            <Line type="monotone" dataKey="Growth" stroke="#82ca9d" activeDot={{ r: 8 }} />
+                          </LineChart>
+                        </ResponsiveContainer>
+                      )}
+                      
+                      {activeChart === 'comparison' && chartData.comparison.length > 0 && (
+                        <ResponsiveContainer width="100%" height="100%">
+                          <BarChart data={chartData.comparison}>
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="name" />
+                            <YAxis />
+                            <Tooltip formatter={(value) => `${value}%`} />
+                            <Legend />
+                            <Bar dataKey="Total Growth %" fill="#8884d8" />
+                            <Bar dataKey="CAGR %" fill="#82ca9d" />
+                            <Bar dataKey="Real CAGR %" fill="#ffc658" />
+                          </BarChart>
+                        </ResponsiveContainer>
+                      )}
+                      
+                      {activeChart === 'breakdown' && chartData.breakdown.length > 0 && (
+                        <ResponsiveContainer width="100%" height="100%">
+                          <PieChart>
+                            <Pie
+                              data={chartData.breakdown}
+                              cx="50%"
+                              cy="50%"
+                              labelLine={false}
+                              outerRadius={80}
+                              fill="#8884d8"
+                              dataKey="value"
+                              label={({ name, value }: { name: string; value: number }) => `${name}: ${getCurrencySymbol(selectedCurrency)}${(value / 1000).toFixed(0)}k`}
+                            >
+                              {chartData.breakdown.map((entry, index) => (
+                                <Cell key={`cell-${index}`} fill={entry.fill} />
+                              ))}
+                            </Pie>
+                            <Tooltip formatter={(value) => `${getCurrencySymbol(selectedCurrency)}${Number(value).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} />
+                          </PieChart>
+                        </ResponsiveContainer>
+                      )}
+                      
+                      {activeChart === 'projection' && chartData.projection.length > 0 && (
+                        <ResponsiveContainer width="100%" height="100%">
+                          <LineChart data={chartData.projection}>
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="year" />
+                            <YAxis 
+                              tickFormatter={(value) => `${getCurrencySymbol(selectedCurrency)}${(value / 100000).toFixed(1)}L`}
+                            />
+                            <Tooltip content={<ProjectionTooltip />} />
+                            <Legend />
+                            <Line type="monotone" dataKey="Projected Value" stroke="#8884d8" activeDot={{ r: 8 }} />
+                            <Line type="monotone" dataKey="Growth" stroke="#82ca9d" activeDot={{ r: 8 }} />
+                          </LineChart>
+                        </ResponsiveContainer>
+                      )}
+                    </>
                   )}
                 </div>
               </div>
@@ -762,6 +798,54 @@ export default function CAGRCalculator() {
           </div>
         </div>
       </div>
+
+                {/* CAGR Formula */}
+                <div className="card bg-base-200/30 border border-base-300/50">
+              <div className="card-body p-4">
+                <h3 className="card-title text-sm font-medium text-base-content/80 mb-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                  </svg>
+                  Calculation Formulas
+                </h3>
+                <div className="text-sm text-base-content/70 space-y-3">
+                  {/* CAGR Formula */}
+                  <div>
+                    <div className="font-semibold text-xs text-base-content/80 mb-1">Compound Annual Growth Rate:</div>
+                    <div className="font-mono bg-base-100 p-3 rounded border text-center">
+                      <div className="text-base font-semibold mb-1">CAGR = (Final Value / Initial Value)^(1/n) - 1</div>
+                      <div className="text-xs text-base-content/60 mt-1">Where n = number of years</div>
+                    </div>
+                  </div>
+                  
+                  {/* Total Growth Formula */}
+                  <div>
+                    <div className="font-semibold text-xs text-base-content/80 mb-1">Total Growth:</div>
+                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
+                      <div className="text-sm font-semibold">Total Growth = Final Value - Initial Value</div>
+                    </div>
+                  </div>
+                  
+                  {/* Real CAGR Formula */}
+                  <div>
+                    <div className="font-semibold text-xs text-base-content/80 mb-1">Real CAGR (inflation-adjusted):</div>
+                    <div className="font-mono bg-base-100 p-2 rounded border text-center">
+                      <div className="text-sm font-semibold">Real CAGR = CAGR - Inflation Rate</div>
+                    </div>
+                  </div>
+                  
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                    <div><strong>CAGR</strong> = Compound Annual Growth Rate</div>
+                    <div><strong>n</strong> = Number of years</div>
+                    <div><strong>Real CAGR</strong> = Inflation-adjusted returns</div>
+                    <div><strong>Growth %</strong> = Total percentage growth</div>
+                  </div>
+                  <div className="text-xs text-base-content/60 mt-2 p-2 bg-base-100 rounded border">
+                    <strong>Note:</strong> CAGR smooths out volatility and provides a standardized way to compare investment performance over different time periods.
+                  </div>
+                </div>
+              </div>
+            </div>
     </div>
   );
 } 
