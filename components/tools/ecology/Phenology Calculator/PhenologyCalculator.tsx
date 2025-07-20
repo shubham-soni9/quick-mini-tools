@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -25,11 +25,14 @@ export default function PhenologyCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
+  const [chartData, setChartData] = useState<Array<{tempChange: number, eventDay: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
-  const calculatePhenology = () => {
+  const calculatePhenology = async () => {
     if (baselineEventDay <= 0 || temperatureChange === 0 || sensitivityToTemp < 0) {
       setError('Baseline event day must be positive. Temperature change cannot be zero. Sensitivity must be non-negative.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -43,6 +46,17 @@ export default function PhenologyCalculator() {
     setShiftInDays(parseFloat(calculatedShiftInDays.toFixed(0)));
 
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    setTimeout(() => {
+      const data = [];
+      for (let i = -2; i <= 2; i += 0.5) {
+        const simulatedNewDay = baselineEventDay - (i * sensitivityToTemp);
+        data.push({ tempChange: i, eventDay: parseFloat(simulatedNewDay.toFixed(0)) });
+      }
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -53,17 +67,9 @@ export default function PhenologyCalculator() {
     setShiftInDays(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
-
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const data = [];
-    for (let i = -2; i <= 2; i += 0.5) {
-      const simulatedNewDay = baselineEventDay - (i * sensitivityToTemp);
-      data.push({ tempChange: i, eventDay: parseFloat(simulatedNewDay.toFixed(0)) });
-    }
-    return data;
-  }, [isCalculated, baselineEventDay, sensitivityToTemp]);
 
   return (
     <div className="space-y-4">
@@ -145,16 +151,26 @@ export default function PhenologyCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Event Day vs. Temperature Change</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="tempChange" label={{ value: "Temperature Change (°C)", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Event Day (Day of Year)", angle: -90, position: "insideLeft" }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line type="monotone" dataKey="eventDay" stroke="#10b981" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="tempChange" label={{ value: "Temperature Change (°C)", position: "insideBottom", offset: 0 }} />
+                        <YAxis label={{ value: "Event Day (Day of Year)", angle: -90, position: "insideLeft" }} />
+                        <Tooltip />
+                        <Legend />
+                        <Line type="monotone" dataKey="eventDay" stroke="#10b981" activeDot={{ r: 8 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

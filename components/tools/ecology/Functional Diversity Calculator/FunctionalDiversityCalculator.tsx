@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -22,11 +22,14 @@ export default function FunctionalDiversityCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
+  const [chartData, setChartData] = useState<Array<{name: string, value: number, fill: string}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
-  const calculateFunctionalDiversity = () => {
+  const calculateFunctionalDiversity = async () => {
     if (numberOfSpecies <= 0 || numberOfFunctionalTraits <= 0 || averageTraitDissimilarity < 0 || averageTraitDissimilarity > 1) {
       setError('Number of species and traits must be positive. Trait dissimilarity must be between 0 and 1.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -35,6 +38,16 @@ export default function FunctionalDiversityCalculator() {
     const index = numberOfSpecies * numberOfFunctionalTraits * averageTraitDissimilarity;
     setFunctionalDiversityIndex(parseFloat(index.toFixed(2)));
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    setTimeout(() => {
+      setChartData([
+        { name: 'Number of Species', value: numberOfSpecies, fill: 'hsl(var(--p))' },
+        { name: 'Number of Traits', value: numberOfFunctionalTraits, fill: 'hsl(var(--a))' },
+        { name: 'Trait Dissimilarity', value: averageTraitDissimilarity * 10, fill: 'hsl(var(--su))' }, // Scale for visualization
+      ]);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -44,16 +57,9 @@ export default function FunctionalDiversityCalculator() {
     setFunctionalDiversityIndex(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
-
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Number of Species', value: numberOfSpecies, fill: 'hsl(var(--p))' },
-      { name: 'Number of Traits', value: numberOfFunctionalTraits, fill: 'hsl(var(--a))' },
-      { name: 'Trait Dissimilarity', value: averageTraitDissimilarity * 10, fill: 'hsl(var(--su))' }, // Scale for visualization
-    ];
-  }, [isCalculated, numberOfSpecies, numberOfFunctionalTraits, averageTraitDissimilarity]);
 
   return (
     <div className="space-y-4">
@@ -133,20 +139,30 @@ export default function FunctionalDiversityCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Contribution to Functional Diversity</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis type="number" label={{ value: "Contribution to Index", position: "insideBottom", offset: 0 }} />
-                      <YAxis type="category" dataKey="name" width={100} />
-                      <Tooltip />
-                      <Legend />
-                      <Bar dataKey="value">
-                        {chartData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={entry.fill} />
-                        ))}
-                      </Bar>
-                    </BarChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis type="number" label={{ value: "Contribution to Index", position: "insideBottom", offset: 0 }} />
+                        <YAxis type="category" dataKey="name" width={100} />
+                        <Tooltip />
+                        <Legend />
+                        <Bar dataKey="value">
+                          {chartData.map((entry, index) => (
+                              <Cell key={`cell-${index}`} fill={entry.fill} />
+                          ))}
+                        </Bar>
+                      </BarChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

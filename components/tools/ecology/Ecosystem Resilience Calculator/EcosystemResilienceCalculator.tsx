@@ -31,7 +31,7 @@ export default function EcosystemResilienceCalculator() {
   };
 
   // --- Calculation Logic ---
-  const calculateResilience = () => {
+  const calculateResilience = async () => {
     const { biodiversity, connectivity, redundancy, recovery } = scores;
     
     // Weighted average to calculate the index
@@ -43,17 +43,23 @@ export default function EcosystemResilienceCalculator() {
       
     setResilienceIndex(parseFloat(weightedIndex.toFixed(2)));
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    // Calculate chart data asynchronously to prevent UI blocking
+    setTimeout(() => {
+      const data = [
+        { subject: 'Biodiversity', value: biodiversity, fullMark: 10 },
+        { subject: 'Connectivity', value: connectivity, fullMark: 10 },
+        { subject: 'Redundancy', value: redundancy, fullMark: 10 },
+        { subject: 'Recovery Rate', value: recovery, fullMark: 10 },
+      ];
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
-  // --- Data for Chart ---
-  const chartData = useMemo(() => {
-    return [
-      { subject: 'Biodiversity', value: scores.biodiversity, fullMark: 10 },
-      { subject: 'Connectivity', value: scores.connectivity, fullMark: 10 },
-      { subject: 'Redundancy', value: scores.redundancy, fullMark: 10 },
-      { subject: 'Recovery Rate', value: scores.recovery, fullMark: 10 },
-    ];
-  }, [scores]);
+  const [chartData, setChartData] = useState<Array<{subject: string, value: number, fullMark: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   const getResilienceLevel = () => {
     if (resilienceIndex >= 8) return { text: "Very High Resilience", color: "text-success" };
@@ -66,6 +72,8 @@ export default function EcosystemResilienceCalculator() {
     setScores({ biodiversity: 5, connectivity: 5, redundancy: 5, recovery: 5 });
     setResilienceIndex(0);
     setIsCalculated(false);
+    setChartData([]);
+    setIsChartLoading(false);
   };
 
   return (
@@ -150,16 +158,27 @@ export default function EcosystemResilienceCalculator() {
                 <div className="card-body">
                   <h3 className="card-title text-base mb-4">Resilience Profile</h3>
                   <div className="h-80">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <RadarChart cx="50%" cy="50%" outerRadius="80%" data={chartData}>
-                        <PolarGrid />
-                        <PolarAngleAxis dataKey="subject" />
-                        <PolarRadiusAxis angle={30} domain={[0, 10]} />
-                        <Radar name="Ecosystem Score" dataKey="value" stroke="hsl(var(--p))" fill="hsl(var(--p))" fillOpacity={0.6} />
-                        <Tooltip />
-                        <Legend />
-                      </RadarChart>
-                    </ResponsiveContainer>
+                    {isChartLoading ? (
+                      <div className="flex items-center justify-center h-full">
+                        <span className="loading loading-spinner loading-lg text-primary"></span>
+                        <span className="ml-2 text-base-content/70">Generating chart...</span>
+                      </div>
+                    ) : chartData.length > 0 ? (
+                      <ResponsiveContainer width="100%" height="100%">
+                        <RadarChart cx="50%" cy="50%" outerRadius="80%" data={chartData}>
+                          <PolarGrid />
+                          <PolarAngleAxis dataKey="subject" />
+                          <PolarRadiusAxis angle={30} domain={[0, 10]} />
+                          <Radar name="Ecosystem Score" dataKey="value" stroke="hsl(var(--p))" fill="hsl(var(--p))" fillOpacity={0.6} />
+                          <Tooltip />
+                          <Legend />
+                        </RadarChart>
+                      </ResponsiveContainer>
+                    ) : (
+                      <div className="flex items-center justify-center h-full text-base-content/60">
+                        Click "Calculate Resilience Index" to generate chart
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

@@ -49,12 +49,13 @@ export default function CarbonFootprintCalculator() {
   };
 
   // --- Calculation Logic ---
-  const calculateCarbonFootprint = () => {
+  const calculateCarbonFootprint = async () => {
     const { electricity, naturalGas, gasoline, waste } = inputs;
 
     if (electricity < 0 || naturalGas < 0 || gasoline < 0 || waste < 0) {
       setError('All input values must be non-negative.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -76,24 +77,31 @@ export default function CarbonFootprintCalculator() {
       }
     });
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    // Calculate chart data asynchronously to prevent UI blocking
+    setTimeout(() => {
+      const data = [
+        { name: 'Electricity', value: parseFloat((electricityFootprint / 1000).toFixed(2)), fill: 'hsl(var(--p))' },
+        { name: 'Natural Gas', value: parseFloat((naturalGasFootprint / 1000).toFixed(2)), fill: 'hsl(var(--a))' },
+        { name: 'Transportation', value: parseFloat((transportationFootprint / 1000).toFixed(2)), fill: 'hsl(var(--su))' },
+        { name: 'Waste', value: parseFloat((wasteFootprint / 1000).toFixed(2)), fill: 'hsl(var(--wa))' },
+      ];
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
-  // --- Data for Chart ---
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Electricity', value: results.breakdown.electricity, fill: 'hsl(var(--p))' },
-      { name: 'Natural Gas', value: results.breakdown.naturalGas, fill: 'hsl(var(--a))' },
-      { name: 'Transportation', value: results.breakdown.transportation, fill: 'hsl(var(--su))' },
-      { name: 'Waste', value: results.breakdown.waste, fill: 'hsl(var(--wa))' },
-    ];
-  }, [isCalculated, results.breakdown]);
+  const [chartData, setChartData] = useState<Array<{name: string, value: number, fill: string}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   const clearAll = () => {
     setInputs({ electricity: 1100, naturalGas: 50, gasoline: 40, waste: 15 });
     setResults({ total: 0, breakdown: { electricity: 0, naturalGas: 0, transportation: 0, waste: 0 } });
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
 
   return (
@@ -173,21 +181,32 @@ export default function CarbonFootprintCalculator() {
                 <div className="card-body">
                   <h3 className="card-title text-base mb-4">Emissions Breakdown</h3>
                   <div className="h-80">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis type="number">
-                           <Label value="Metric Tons of CO2e" position="insideBottom" offset={-5} />
-                        </XAxis>
-                        <YAxis type="category" dataKey="name" width={100} />
-                        <Tooltip formatter={(value: number) => `${value.toFixed(2)} tons`} />
-                        <Bar dataKey="value" name="CO2e Emissions">
-                            {chartData.map((entry, index) => (
-                                <Cell key={`cell-${index}`} fill={entry.fill} />
-                            ))}
-                        </Bar>
-                      </BarChart>
-                    </ResponsiveContainer>
+                    {isChartLoading ? (
+                      <div className="flex items-center justify-center h-full">
+                        <span className="loading loading-spinner loading-lg text-primary"></span>
+                        <span className="ml-2 text-base-content/70">Generating chart...</span>
+                      </div>
+                    ) : chartData.length > 0 ? (
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                          <CartesianGrid strokeDasharray="3 3" />
+                          <XAxis type="number">
+                             <Label value="Metric Tons of CO2e" position="insideBottom" offset={-5} />
+                          </XAxis>
+                          <YAxis type="category" dataKey="name" width={100} />
+                          <Tooltip formatter={(value: number) => `${value.toFixed(2)} tons`} />
+                          <Bar dataKey="value" name="CO2e Emissions">
+                              {chartData.map((entry, index) => (
+                                  <Cell key={`cell-${index}`} fill={entry.fill} />
+                              ))}
+                          </Bar>
+                        </BarChart>
+                      </ResponsiveContainer>
+                    ) : (
+                      <div className="flex items-center justify-center h-full text-base-content/60">
+                        Click "Calculate Footprint" to generate chart
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

@@ -25,10 +25,11 @@ export default function EcosystemServicesCalculator() {
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
 
-  const calculateEcosystemServices = () => {
+  const calculateEcosystemServices = async () => {
     if (ecosystemArea <= 0 || annualValuePerHectare < 0 || durationYears <= 0) {
       setError('Ecosystem area and duration must be positive. Annual value must be non-negative.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -37,6 +38,18 @@ export default function EcosystemServicesCalculator() {
     const calculatedTotalValue = ecosystemArea * annualValuePerHectare * durationYears;
     setTotalEcosystemServicesValue(parseFloat(calculatedTotalValue.toFixed(2)));
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    // Calculate chart data asynchronously to prevent UI blocking
+    setTimeout(() => {
+      const data = [];
+      for (let i = 0; i <= durationYears; i++) {
+        const cumulativeValue = ecosystemArea * annualValuePerHectare * i;
+        data.push({ year: i, cumulativeValue: parseFloat(cumulativeValue.toFixed(2)) });
+      }
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -46,17 +59,12 @@ export default function EcosystemServicesCalculator() {
     setTotalEcosystemServicesValue(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
 
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const data = [];
-    for (let i = 0; i <= durationYears; i++) {
-      const cumulativeValue = ecosystemArea * annualValuePerHectare * i;
-      data.push({ year: i, cumulativeValue: parseFloat(cumulativeValue.toFixed(2)) });
-    }
-    return data;
-  }, [isCalculated, ecosystemArea, annualValuePerHectare, durationYears]);
+  const [chartData, setChartData] = useState<Array<{year: number, cumulativeValue: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   return (
     <div className="space-y-4">
@@ -133,16 +141,27 @@ export default function EcosystemServicesCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Cumulative Ecosystem Services Value Over Time</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="year" label={{ value: "Year", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Cumulative Value ($)", angle: -90, position: "insideLeft" }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line type="monotone" dataKey="cumulativeValue" stroke="#10b981" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                      <span className="ml-2 text-base-content/70">Generating chart...</span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="year" label={{ value: "Year", position: "insideBottom", offset: 0 }} />
+                        <YAxis label={{ value: "Cumulative Value ($)", angle: -90, position: "insideLeft" }} />
+                        <Tooltip />
+                        <Legend />
+                        <Line type="monotone" dataKey="cumulativeValue" stroke="#10b981" activeDot={{ r: 8 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click "Calculate Ecosystem Services Value" to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -32,11 +32,16 @@ export default function SimpsonDiversityCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'diversity' | 'abundance'>('diversity');
   const [showAbout, setShowAbout] = useState(true);
+  const [diversityChartData, setDiversityChartData] = useState<Array<{name: string, value: number}>>([]);
+  const [abundanceChartData, setAbundanceChartData] = useState<Array<{name: string, count: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic ---
-  const calculateSimpsonDiversity = () => {
+  const calculateSimpsonDiversity = async () => {
     setError('');
     setIsCalculated(false);
+    setDiversityChartData([]);
+    setAbundanceChartData([]);
 
     if (!speciesData.trim()) {
       setError('Please enter species abundance data.');
@@ -67,7 +72,7 @@ export default function SimpsonDiversityCalculator() {
         speciesNames.push(`Species ${abundances.length + 1}`); // Assign generic name if only count is provided
         abundances.push(count);
       } else {
-        setError('Invalid data format. Please enter species name and abundance (e.g., \"Oak 10\" or \"Oak,10\").');
+        setError('Invalid data format. Please enter species name and abundance (e.g., "Oak 10" or "Oak,10").');
         return;
       }
     }
@@ -101,32 +106,32 @@ export default function SimpsonDiversityCalculator() {
       speciesCount: speciesCount,
     });
     setIsCalculated(true);
-  };
+    setIsChartLoading(true);
 
-  // --- Data for Charts (Memoized) ---
-  const diversityChartData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Simpson Index (D)', value: results.simpsonIndexD },
-      { name: 'Inverse Simpson Index (1/D)', value: results.simpsonIndexInv },
-      { name: 'Simpson Evenness (E)', value: results.simpsonEvenness }
-    ];
-  }, [isCalculated, results.simpsonIndexD, results.simpsonIndexInv, results.simpsonEvenness]);
+    setTimeout(() => {
+      // Generate diversity chart data
+      const diversityData = [
+        { name: 'Simpson Index (D)', value: parseFloat(simpsonIndexD.toFixed(4)) },
+        { name: 'Inverse Simpson Index (1/D)', value: parseFloat(simpsonIndexInv.toFixed(4)) },
+        { name: 'Simpson Evenness (E)', value: parseFloat(simpsonEvenness.toFixed(4)) }
+      ];
+      setDiversityChartData(diversityData);
 
-  const abundanceChartData = useMemo(() => {
-    if (!isCalculated || !speciesData.trim()) return [];
-    const lines = speciesData.split(/\n/).map(line => line.trim()).filter(line => line !== '');
-    const data = [];
-    for (const line of lines) {
-      const parts = line.split(/\s*,\s*|\s+/);
-      if (parts.length === 2) {
-        data.push({ name: parts[0], count: parseFloat(parts[1]) });
-      } else if (parts.length === 1) {
-        data.push({ name: `Species ${data.length + 1}`, count: parseFloat(parts[0]) });
+      // Generate abundance chart data
+      const abundanceData = [];
+      for (let i = 0; i < lines.length; i++) {
+        const parts = lines[i].split(/\s*,\s*|\s+/);
+        if (parts.length === 2) {
+          abundanceData.push({ name: parts[0], count: parseFloat(parts[1]) });
+        } else if (parts.length === 1) {
+          abundanceData.push({ name: `Species ${abundanceData.length + 1}`, count: parseFloat(parts[0]) });
+        }
       }
-    }
-    return data.sort((a, b) => b.count - a.count);
-  }, [isCalculated, speciesData]);
+      setAbundanceChartData(abundanceData.sort((a, b) => b.count - a.count));
+      
+      setIsChartLoading(false);
+    }, 0);
+  };
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -134,6 +139,9 @@ export default function SimpsonDiversityCalculator() {
     setResults({ simpsonIndexD: 0, simpsonIndexInv: 0, simpsonEvenness: 0, speciesCount: 0 });
     setIsCalculated(false);
     setError('');
+    setDiversityChartData([]);
+    setAbundanceChartData([]);
+    setIsChartLoading(false);
   };
   
   const getDiversityLevel = () => {
@@ -253,7 +261,11 @@ export default function SimpsonDiversityCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {activeChart === 'diversity' && (
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : activeChart === 'diversity' && diversityChartData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={diversityChartData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -270,9 +282,7 @@ export default function SimpsonDiversityCalculator() {
                            </Bar>
                         </BarChart>
                      </ResponsiveContainer>
-                  )}
-
-                   {activeChart === 'abundance' && (
+                  ) : activeChart === 'abundance' && abundanceChartData.length > 0 ? (
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={abundanceChartData} layout="vertical" margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
                         <CartesianGrid strokeDasharray="3 3" />
@@ -282,6 +292,10 @@ export default function SimpsonDiversityCalculator() {
                         <Bar dataKey="count" name="Individuals" barSize={40} fill="hsl(var(--in))" /> {/* Info */}
                       </BarChart>
                     </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
                   )}
                 </div>
               </div>

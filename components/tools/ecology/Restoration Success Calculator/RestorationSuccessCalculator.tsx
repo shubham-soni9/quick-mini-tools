@@ -34,26 +34,34 @@ export default function RestorationSuccessCalculator() {
   const [showAbout, setShowAbout] = useState(true);
 
   // --- Calculation Logic ---
-  const calculateRestorationSuccess = () => {
+  const calculateRestorationSuccess = async () => {
     // Validate inputs
     if (baselineIndex < 0 || postRestorationIndex < 0 || targetIndex < 0) {
       setError('All index values must be non-negative.');
       setIsCalculated(false);
+      setIndexComparisonData([]);
+      setProgressChartData([]);
       return;
     }
     if (postRestorationIndex < baselineIndex) {
       setError('Post-Restoration Index must be greater than or equal to Baseline Index for success.');
       setIsCalculated(false);
+      setIndexComparisonData([]);
+      setProgressChartData([]);
       return;
     }
     if (targetIndex < baselineIndex) {
       setError('Target Index must be greater than or equal to Baseline Index.');
       setIsCalculated(false);
+      setIndexComparisonData([]);
+      setProgressChartData([]);
       return;
     }
     if (targetIndex === baselineIndex && postRestorationIndex > baselineIndex) {
         setError('If Target Index is same as Baseline, Post-Restoration cannot exceed it.');
         setIsCalculated(false);
+        setIndexComparisonData([]);
+        setProgressChartData([]);
         return;
     }
     setError('');
@@ -78,24 +86,27 @@ export default function RestorationSuccessCalculator() {
       progressToTarget: parseFloat(progressToTarget.toFixed(2)),
     });
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    // Calculate chart data asynchronously to prevent UI blocking
+    setTimeout(() => {
+      const indexData = [
+        { name: 'Baseline', value: baselineIndex },
+        { name: 'Post-Restoration', value: postRestorationIndex },
+        { name: 'Target', value: targetIndex }
+      ];
+      const progressData = [
+        { name: 'Progress to Target', value: parseFloat(progressToTarget.toFixed(2)) }
+      ];
+      setIndexComparisonData(indexData);
+      setProgressChartData(progressData);
+      setIsChartLoading(false);
+    }, 0);
   };
 
-  // --- Data for Charts (Memoized) ---
-  const indexComparisonData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Baseline', value: baselineIndex },
-      { name: 'Post-Restoration', value: postRestorationIndex },
-      { name: 'Target', value: targetIndex }
-    ];
-  }, [isCalculated, baselineIndex, postRestorationIndex, targetIndex]);
-
-  const progressChartData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Progress to Target', value: results.progressToTarget }
-    ];
-  }, [isCalculated, results.progressToTarget]);
+  const [indexComparisonData, setIndexComparisonData] = useState<Array<{name: string, value: number}>>([]);
+  const [progressChartData, setProgressChartData] = useState<Array<{name: string, value: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -105,6 +116,9 @@ export default function RestorationSuccessCalculator() {
     setResults({ restorationSuccessScore: 0, progressToTarget: 0 });
     setIsCalculated(false);
     setError('');
+    setIndexComparisonData([]);
+    setProgressChartData([]);
+    setIsChartLoading(false);
   };
   
   const getSuccessLevel = () => {
@@ -225,7 +239,12 @@ export default function RestorationSuccessCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {activeChart === 'indices' && (
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                      <span className="ml-2 text-base-content/70">Generating chart...</span>
+                    </div>
+                  ) : (activeChart === 'indices' && indexComparisonData.length > 0) ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={indexComparisonData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -242,9 +261,7 @@ export default function RestorationSuccessCalculator() {
                            </Bar>
                         </BarChart>
                      </ResponsiveContainer>
-                  )}
-
-                   {activeChart === 'progress' && (
+                  ) : (activeChart === 'progress' && progressChartData.length > 0) ? (
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={progressChartData} layout="vertical" margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
                         <CartesianGrid strokeDasharray="3 3" />
@@ -254,6 +271,10 @@ export default function RestorationSuccessCalculator() {
                         <Bar dataKey="value" name="Progress" barSize={40} fill="hsl(var(--a))" /> {/* Accent */}
                       </BarChart>
                     </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click "Calculate Restoration Success" to generate chart
+                    </div>
                   )}
                 </div>
               </div>

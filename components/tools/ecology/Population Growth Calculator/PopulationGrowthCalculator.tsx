@@ -22,10 +22,11 @@ export default function PopulationGrowthCalculator() {
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
 
-  const calculateGrowth = () => {
+  const calculateGrowth = async () => {
     if (initialPopulation <= 0 || growthRate <= 0 || timePeriods <= 0) {
       setError('All input values must be positive numbers.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -39,6 +40,21 @@ export default function PopulationGrowthCalculator() {
     setDoublingTime(parseFloat(doublingTimeValue.toFixed(2)));
 
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    // Calculate chart data asynchronously to prevent UI blocking
+    setTimeout(() => {
+      const data = [];
+      for (let t = 0; t <= timePeriods; t++) {
+        const population = initialPopulation * Math.pow(1 + growthRate, t);
+        data.push({ 
+          time: t, 
+          population: parseFloat(population.toFixed(2))
+        });
+      }
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -49,20 +65,12 @@ export default function PopulationGrowthCalculator() {
     setDoublingTime(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
 
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const data = [];
-    for (let t = 0; t <= timePeriods; t++) {
-      const population = initialPopulation * Math.pow(1 + growthRate, t);
-      data.push({ 
-        time: t, 
-        population: parseFloat(population.toFixed(2))
-      });
-    }
-    return data;
-  }, [isCalculated, initialPopulation, growthRate, timePeriods]);
+  const [chartData, setChartData] = useState<Array<{time: number, population: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   const totalGrowth = isCalculated ? ((finalPopulation - initialPopulation) / initialPopulation * 100) : 0;
   const absoluteGrowth = isCalculated ? finalPopulation - initialPopulation : 0;
@@ -178,11 +186,11 @@ export default function PopulationGrowthCalculator() {
                   </div>
                   <div className="flex justify-between items-center text-lg">
                     <span className="text-base-content/70">Growth Rate:</span>
-                    <span className="font-bold text-secondary">{(growthRate * 100).toFixed(1)}%</span>
+                    <span className="font-bold text-primary">{(growthRate * 100).toFixed(1)}%</span>
                   </div>
                   <div className="flex justify-between items-center text-lg">
                     <span className="text-base-content/70">Doubling Time:</span>
-                    <span className="font-bold text-accent">{doublingTime} years</span>
+                    <span className="font-bold text-primary">{doublingTime} years</span>
                   </div>
                   <div className="flex justify-between items-center text-lg">
                     <span className="text-base-content/70">Total Growth:</span>
@@ -202,6 +210,12 @@ export default function PopulationGrowthCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Population Growth Over Time (Exponential)</h3>
                 <div className="h-72 mt-4">
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                      <span className="ml-2 text-base-content/70">Generating chart...</span>
+                    </div>
+                  ) : chartData.length > 0 ? (
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
                       <CartesianGrid strokeDasharray="3 3" />
@@ -230,6 +244,11 @@ export default function PopulationGrowthCalculator() {
                       />
                     </LineChart>
                   </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click "Calculate Population Growth" to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

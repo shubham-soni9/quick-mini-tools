@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -30,11 +30,16 @@ export default function SpeciesRichnessCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'richness' | 'abundance'>('richness');
   const [showAbout, setShowAbout] = useState(true);
+  const [richnessChartData, setRichnessChartData] = useState<Array<{name: string, value: number}>>([]);
+  const [abundanceChartData, setAbundanceChartData] = useState<Array<{name: string, count: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic ---
-  const calculateSpeciesRichness = () => {
+  const calculateSpeciesRichness = async () => {
     setError('');
     setIsCalculated(false);
+    setRichnessChartData([]);
+    setAbundanceChartData([]);
 
     if (!speciesList.trim()) {
       setError('Please enter a list of species.');
@@ -49,26 +54,27 @@ export default function SpeciesRichnessCalculator() {
       uniqueSpeciesCount: uniqueSpecies.size,
     });
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    setTimeout(() => {
+      // Generate richness chart data
+      const richnessData = [
+        { name: 'Total Species Observed', value: speciesArray.length },
+        { name: 'Unique Species (Richness)', value: uniqueSpecies.size }
+      ];
+      setRichnessChartData(richnessData);
+
+      // Generate abundance chart data
+      const abundanceMap = new Map<string, number>();
+      speciesArray.forEach(species => {
+        abundanceMap.set(species, (abundanceMap.get(species) || 0) + 1);
+      });
+      const abundanceData = Array.from(abundanceMap.entries()).map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count);
+      setAbundanceChartData(abundanceData);
+      
+      setIsChartLoading(false);
+    }, 0);
   };
-
-  // --- Data for Charts (Memoized) ---
-  const richnessChartData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Total Species Observed', value: results.speciesCount },
-      { name: 'Unique Species (Richness)', value: results.uniqueSpeciesCount }
-    ];
-  }, [isCalculated, results.speciesCount, results.uniqueSpeciesCount]);
-
-  const abundanceChartData = useMemo(() => {
-    if (!isCalculated || !speciesList.trim()) return [];
-    const speciesArray = speciesList.split(/\n|,/).map(s => s.trim()).filter(s => s !== '');
-    const abundanceMap = new Map<string, number>();
-    speciesArray.forEach(species => {
-      abundanceMap.set(species, (abundanceMap.get(species) || 0) + 1);
-    });
-    return Array.from(abundanceMap.entries()).map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count);
-  }, [isCalculated, speciesList]);
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -76,6 +82,9 @@ export default function SpeciesRichnessCalculator() {
     setResults({ speciesCount: 0, uniqueSpeciesCount: 0 });
     setIsCalculated(false);
     setError('');
+    setRichnessChartData([]);
+    setAbundanceChartData([]);
+    setIsChartLoading(false);
   };
   
   return (
@@ -176,7 +185,11 @@ export default function SpeciesRichnessCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {activeChart === 'richness' && (
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : activeChart === 'richness' && richnessChartData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={richnessChartData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -192,9 +205,7 @@ export default function SpeciesRichnessCalculator() {
                            </Bar>
                         </BarChart>
                      </ResponsiveContainer>
-                  )}
-
-                   {activeChart === 'abundance' && (
+                  ) : activeChart === 'abundance' && abundanceChartData.length > 0 ? (
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={abundanceChartData} layout="vertical" margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
                         <CartesianGrid strokeDasharray="3 3" />
@@ -204,6 +215,10 @@ export default function SpeciesRichnessCalculator() {
                         <Bar dataKey="count" name="Observations" barSize={40} fill="hsl(var(--a))" /> {/* Accent */}
                       </BarChart>
                     </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
                   )}
                 </div>
               </div>

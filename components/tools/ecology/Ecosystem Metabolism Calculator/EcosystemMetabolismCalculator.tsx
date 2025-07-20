@@ -24,10 +24,11 @@ export default function EcosystemMetabolismCalculator() {
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
 
-  const calculateMetabolism = () => {
+  const calculateMetabolism = async () => {
     if (grossPrimaryProduction < 0 || ecosystemRespiration < 0) {
       setError('GPP and Respiration must be non-negative numbers.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -36,6 +37,18 @@ export default function EcosystemMetabolismCalculator() {
     const calculatedNEP = grossPrimaryProduction - ecosystemRespiration;
     setNetEcosystemProduction(parseFloat(calculatedNEP.toFixed(2)));
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    // Calculate chart data asynchronously to prevent UI blocking
+    setTimeout(() => {
+      const data = [];
+      for (let i = 500; i <= 1500; i += 100) {
+        const simulatedNEP = i - ecosystemRespiration;
+        data.push({ gpp: i, nep: parseFloat(simulatedNEP.toFixed(2)) });
+      }
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -44,17 +57,12 @@ export default function EcosystemMetabolismCalculator() {
     setNetEcosystemProduction(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
 
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const data = [];
-    for (let i = 500; i <= 1500; i += 100) {
-      const simulatedNEP = i - ecosystemRespiration;
-      data.push({ gpp: i, nep: parseFloat(simulatedNEP.toFixed(2)) });
-    }
-    return data;
-  }, [isCalculated, ecosystemRespiration]);
+  const [chartData, setChartData] = useState<Array<{gpp: number, nep: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   return (
     <div className="space-y-4">
@@ -126,16 +134,27 @@ export default function EcosystemMetabolismCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Net Ecosystem Production vs. Gross Primary Production</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="gpp" label={{ value: "Gross Primary Production (g C/m²/year)", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Net Ecosystem Production (g C/m²/year)", angle: -90, position: "insideLeft" }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line type="monotone" dataKey="nep" stroke="#10b981" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                      <span className="ml-2 text-base-content/70">Generating chart...</span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="gpp" label={{ value: "Gross Primary Production (g C/m²/year)", position: "insideBottom", offset: 0 }} />
+                        <YAxis label={{ value: "Net Ecosystem Production (g C/m²/year)", angle: -90, position: "insideLeft" }} />
+                        <Tooltip />
+                        <Legend />
+                        <Line type="monotone" dataKey="nep" stroke="#10b981" activeDot={{ r: 8 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click "Calculate Metabolism" to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

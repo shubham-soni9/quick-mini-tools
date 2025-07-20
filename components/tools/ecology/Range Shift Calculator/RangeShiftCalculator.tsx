@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   ScatterChart,
   Scatter,
@@ -38,15 +38,19 @@ export default function RangeShiftCalculator() {
   const [showAbout, setShowAbout] = useState(true);
   const [activeChart, setActiveChart] = useState('map');
   
+  const [shiftData, setShiftData] = useState<Array<{x: number, y: number, name: string}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // Constants for Haversine formula (simplified for small distances, or use a library for accuracy)
   const R = 6371; // Radius of Earth in kilometers
 
   // --- Calculation Logic ---
-  const calculateRangeShift = () => {
+  const calculateRangeShift = async () => {
     setError('');
     setIsCalculated(false);
     setResults(null);
+    setShiftData([]);
+    setIsChartLoading(false);
 
     if (isNaN(initialLat) || isNaN(initialLon) || isNaN(finalLat) || isNaN(finalLon)) {
       setError('Please enter valid numerical coordinates.');
@@ -89,16 +93,24 @@ export default function RangeShiftCalculator() {
       lonChange: parseFloat(lonDiff.toFixed(2)),
     });
     setIsCalculated(true);
+    setIsChartLoading(true);
+    setTimeout(() => {
+      setShiftData([
+        { x: initialLon, y: initialLat, name: 'Initial Range Centroid' },
+        { x: finalLon, y: finalLat, name: 'Final Range Centroid' }
+      ]);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   // --- Data for Charts (Memoized) ---
-  const shiftData = useMemo(() => {
-    if (!isCalculated || !results) return [];
-    return [
-      { x: initialLon, y: initialLat, name: 'Initial Range Centroid' },
-      { x: finalLon, y: finalLat, name: 'Final Range Centroid' }
-    ];
-  }, [isCalculated, initialLat, initialLon, finalLat, finalLon, results]);
+  // const shiftData = useMemo(() => {
+  //   if (!isCalculated || !results) return [];
+  //   return [
+  //     { x: initialLon, y: initialLat, name: 'Initial Range Centroid' },
+  //     { x: finalLon, y: finalLat, name: 'Final Range Centroid' }
+  //   ];
+  // }, [isCalculated, initialLat, initialLon, finalLat, finalLon, results]);
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -109,6 +121,8 @@ export default function RangeShiftCalculator() {
     setResults(null);
     setIsCalculated(false);
     setError('');
+    setShiftData([]);
+    setIsChartLoading(false);
   };
   
   return (
@@ -229,9 +243,12 @@ export default function RangeShiftCalculator() {
                  <div className="tabs tabs-boxed">
                     <a className={`tab ${activeChart === 'map' ? 'tab-active' : ''}`} onClick={() => setActiveChart('map')}>Range Shift Map</a> 
                   </div>
-                
                 <div className="h-72 mt-4">
-                  {/* Scatter plot for range shift */}
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : shiftData.length > 0 ? (
                   <ResponsiveContainer width="100%" height="100%">
                     <ScatterChart
                       margin={{
@@ -269,6 +286,11 @@ export default function RangeShiftCalculator() {
                       )}
                     </ScatterChart>
                   </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

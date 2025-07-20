@@ -25,10 +25,11 @@ export default function EnergyFlowCalculator() {
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
 
-  const calculateEnergyFlow = () => {
+  const calculateEnergyFlow = async () => {
     if (producerEnergy <= 0 || trophicLevels <= 0 || transferEfficiency <= 0 || transferEfficiency > 100) {
       setError('Producer energy must be positive. Trophic levels must be positive. Transfer efficiency must be between 1 and 100.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -43,6 +44,17 @@ export default function EnergyFlowCalculator() {
     }
     setEnergyAtEachLevel(energyLevels.map(e => parseFloat(e.toFixed(2))));
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    // Calculate chart data asynchronously to prevent UI blocking
+    setTimeout(() => {
+      const data = energyLevels.map((energy, index) => ({
+        name: `Level ${index + 1}`,
+        energy: parseFloat(energy.toFixed(2)),
+      }));
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -52,15 +64,12 @@ export default function EnergyFlowCalculator() {
     setEnergyAtEachLevel([]);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
 
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    return energyAtEachLevel.map((energy, index) => ({
-      name: `Level ${index + 1}`,
-      energy: energy,
-    }));
-  }, [isCalculated, energyAtEachLevel]);
+  const [chartData, setChartData] = useState<Array<{name: string, energy: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   return (
     <div className="space-y-4">
@@ -142,16 +151,27 @@ export default function EnergyFlowCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Energy Pyramid</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis type="number" label={{ value: "Energy (units)", position: "insideBottom", offset: 0 }} />
-                      <YAxis type="category" dataKey="name" width={100} />
-                      <Tooltip />
-                      <Legend />
-                      <Bar dataKey="energy" fill="#10b981" />
-                    </BarChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                      <span className="ml-2 text-base-content/70">Generating chart...</span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis type="number" label={{ value: "Energy (units)", position: "insideBottom", offset: 0 }} />
+                        <YAxis type="category" dataKey="name" width={100} />
+                        <Tooltip />
+                        <Legend />
+                        <Bar dataKey="energy" fill="#10b981" />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click "Calculate Energy Flow" to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

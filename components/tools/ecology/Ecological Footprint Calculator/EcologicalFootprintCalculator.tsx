@@ -24,10 +24,11 @@ export default function EcologicalFootprintCalculator() {
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
 
-  const calculateFootprint = () => {
+  const calculateFootprint = async () => {
     if (electricityConsumption < 0 || meatConsumption < 0 || carMileage < 0 || wasteGenerated < 0) {
       setError('All input values must be non-negative.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -42,6 +43,19 @@ export default function EcologicalFootprintCalculator() {
     const calculatedTotalFootprint = electricityFootprint + meatFootprint + carFootprint + wasteFootprint;
     setTotalFootprint(parseFloat(calculatedTotalFootprint.toFixed(2)));
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    // Calculate chart data asynchronously to prevent UI blocking
+    setTimeout(() => {
+      const data = [
+        { name: 'Electricity', value: parseFloat(electricityFootprint.toFixed(2)), fill: 'hsl(var(--p))' },
+        { name: 'Meat Consumption', value: parseFloat(meatFootprint.toFixed(2)), fill: 'hsl(var(--a))' },
+        { name: 'Car Mileage', value: parseFloat(carFootprint.toFixed(2)), fill: 'hsl(var(--su))' },
+        { name: 'Waste Generated', value: parseFloat(wasteFootprint.toFixed(2)), fill: 'hsl(var(--wa))' },
+      ];
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -52,22 +66,12 @@ export default function EcologicalFootprintCalculator() {
     setTotalFootprint(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
 
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const electricityF = electricityConsumption * 0.0005;
-    const meatF = meatConsumption * 0.05;
-    const carF = carMileage * 0.00005;
-    const wasteF = wasteGenerated * 0.001;
-
-    return [
-      { name: 'Electricity', value: parseFloat(electricityF.toFixed(2)), fill: 'hsl(var(--p))' },
-      { name: 'Meat Consumption', value: parseFloat(meatF.toFixed(2)), fill: 'hsl(var(--a))' },
-      { name: 'Car Mileage', value: parseFloat(carF.toFixed(2)), fill: 'hsl(var(--su))' },
-      { name: 'Waste Generated', value: parseFloat(wasteF.toFixed(2)), fill: 'hsl(var(--wa))' },
-    ];
-  }, [isCalculated, electricityConsumption, meatConsumption, carMileage, wasteGenerated]);
+  const [chartData, setChartData] = useState<Array<{name: string, value: number, fill: string}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   return (
     <div className="space-y-4">
@@ -150,20 +154,31 @@ export default function EcologicalFootprintCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Footprint Breakdown by Category</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis type="number" label={{ value: "Ecological Footprint (gha)", position: "insideBottom", offset: 0 }} />
-                      <YAxis type="category" dataKey="name" width={100} />
-                      <Tooltip />
-                      <Legend />
-                      <Bar dataKey="value">
-                        {chartData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={entry.fill} />
-                        ))}
-                      </Bar>
-                    </BarChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                      <span className="ml-2 text-base-content/70">Generating chart...</span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis type="number" label={{ value: "Ecological Footprint (gha)", position: "insideBottom", offset: 0 }} />
+                        <YAxis type="category" dataKey="name" width={100} />
+                        <Tooltip />
+                        <Legend />
+                        <Bar dataKey="value">
+                          {chartData.map((entry, index) => (
+                              <Cell key={`cell-${index}`} fill={entry.fill} />
+                          ))}
+                        </Bar>
+                      </BarChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click "Calculate Ecological Footprint" to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

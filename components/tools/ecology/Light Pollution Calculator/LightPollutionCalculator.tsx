@@ -25,10 +25,11 @@ export default function LightPollutionCalculator() {
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
 
-  const calculateLightPollution = () => {
+  const calculateLightPollution = async () => {
     if (lightIntensity <= 0 || durationHours <= 0 || distanceFromSource <= 0) {
       setError('All input values must be positive numbers.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -37,6 +38,18 @@ export default function LightPollutionCalculator() {
     const index = (lightIntensity * durationHours) / distanceFromSource;
     setLightPollutionIndex(parseFloat(index.toFixed(2)));
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    // Calculate chart data asynchronously to prevent UI blocking
+    setTimeout(() => {
+      const data = [];
+      for (let i = 10; i <= 500; i += 50) {
+        const simulatedIndex = (lightIntensity * durationHours) / i;
+        data.push({ distance: i, pollutionIndex: parseFloat(simulatedIndex.toFixed(2)) });
+      }
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -46,17 +59,12 @@ export default function LightPollutionCalculator() {
     setLightPollutionIndex(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
 
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const data = [];
-    for (let i = 10; i <= 500; i += 50) {
-      const simulatedIndex = (lightIntensity * durationHours) / i;
-      data.push({ distance: i, pollutionIndex: parseFloat(simulatedIndex.toFixed(2)) });
-    }
-    return data;
-  }, [isCalculated, lightIntensity, durationHours]);
+  const [chartData, setChartData] = useState<Array<{distance: number, pollutionIndex: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   return (
     <div className="space-y-4">
@@ -133,16 +141,27 @@ export default function LightPollutionCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Light Pollution Index vs. Distance From Source</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="distance" label={{ value: "Distance From Light Source (meters)", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Light Pollution Index", angle: -90, position: "insideLeft" }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line type="monotone" dataKey="pollutionIndex" stroke="#10b981" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                      <span className="ml-2 text-base-content/70">Generating chart...</span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="distance" label={{ value: "Distance From Light Source (meters)", position: "insideBottom", offset: 0 }} />
+                        <YAxis label={{ value: "Light Pollution Index", angle: -90, position: "insideLeft" }} />
+                        <Tooltip />
+                        <Legend />
+                        <Line type="monotone" dataKey="pollutionIndex" stroke="#10b981" activeDot={{ r: 8 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click "Calculate Light Pollution" to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

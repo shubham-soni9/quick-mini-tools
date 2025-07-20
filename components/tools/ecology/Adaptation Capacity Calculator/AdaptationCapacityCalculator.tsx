@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -24,11 +24,14 @@ export default function AdaptationCapacityCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
+  const [chartData, setChartData] = useState<Array<{stress: string, score: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
-  const calculateAdaptationCapacity = () => {
+  const calculateAdaptationCapacity = async () => {
     if (currentPopulationSize <= 0 || growthRate <= 0 || environmentalStressFactor < 0) {
       setError('Please enter valid positive numbers for Population Size and Growth Rate, and a non-negative number for Environmental Stress Factor.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -39,6 +42,18 @@ export default function AdaptationCapacityCalculator() {
     const score = (currentPopulationSize * growthRate) / effectiveEnvironmentalStressFactor;
     setAdaptationCapacityScore(parseFloat(score.toFixed(2)));
     setIsCalculated(true);
+    setIsChartLoading(true);
+    setTimeout(() => {
+      const data = [];
+      for (let i = 0; i <= 1; i += 0.1) {
+        const stress = parseFloat(i.toFixed(1));
+        const effectiveStress = stress === 0 ? 0.001 : stress;
+        const score = (currentPopulationSize * growthRate) / effectiveStress;
+        data.push({ stress: stress.toFixed(1), score: parseFloat(score.toFixed(2)) });
+      }
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -48,19 +63,9 @@ export default function AdaptationCapacityCalculator() {
     setAdaptationCapacityScore(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
-
-  const chartData = useMemo(() => {
-    if (currentPopulationSize <= 0 || growthRate <= 0) return [];
-    const data = [];
-    for (let i = 0; i <= 1; i += 0.1) {
-      const stress = parseFloat(i.toFixed(1));
-      const effectiveStress = stress === 0 ? 0.001 : stress;
-      const score = (currentPopulationSize * growthRate) / effectiveStress;
-      data.push({ stress: stress.toFixed(1), score: parseFloat(score.toFixed(2)) });
-    }
-    return data;
-  }, [currentPopulationSize, growthRate]);
 
   return (
     <div className="space-y-4">
@@ -132,21 +137,31 @@ export default function AdaptationCapacityCalculator() {
             </div>
           )}
 
-          {chartData.length > 0 && (
+          {isCalculated && chartData.length > 0 && (
             <div className="card bg-base-100 shadow-xs">
               <div className="card-body">
                 <h3 className="card-title text-base">Adaptation Capacity vs. Environmental Stress</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="stress" label={{ value: "Environmental Stress Factor", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Adaptation Capacity Score", angle: -90, position: "insideLeft" }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line type="monotone" dataKey="score" stroke="#3b82f6" activeDot={{ r: 8 }} strokeWidth={3} />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="stress" label={{ value: "Environmental Stress Factor", position: "insideBottom", offset: 0 }} />
+                        <YAxis label={{ value: "Adaptation Capacity Score", angle: -90, position: "insideLeft" }} />
+                        <Tooltip />
+                        <Legend />
+                        <Line type="monotone" dataKey="score" stroke="#3b82f6" activeDot={{ r: 8 }} strokeWidth={3} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

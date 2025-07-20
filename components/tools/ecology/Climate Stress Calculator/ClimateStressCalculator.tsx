@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -24,11 +24,14 @@ export default function ClimateStressCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
+  const [chartData, setChartData] = useState<Array<{tempAnomaly: number, stressIndex: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
-  const calculateClimateStress = () => {
+  const calculateClimateStress = async () => {
     if (extremeEventIntensity < 0) {
       setError('Extreme event intensity must be non-negative.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -37,6 +40,16 @@ export default function ClimateStressCalculator() {
     const stressIndex = (Math.abs(temperatureAnomaly) * 3) + (Math.abs(precipitationAnomaly) * 0.5) + (extremeEventIntensity * 2);
     setClimateStressIndex(parseFloat(stressIndex.toFixed(2)));
     setIsCalculated(true);
+    setIsChartLoading(true);
+    setTimeout(() => {
+      const data = [];
+      for (let i = 0; i <= 3; i += 0.5) {
+        const simulatedStressIndex = (i * 3) + (Math.abs(precipitationAnomaly) * 0.5) + (extremeEventIntensity * 2);
+        data.push({ tempAnomaly: i, stressIndex: parseFloat(simulatedStressIndex.toFixed(2)) });
+      }
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -46,17 +59,9 @@ export default function ClimateStressCalculator() {
     setClimateStressIndex(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
-
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const data = [];
-    for (let i = 0; i <= 3; i += 0.5) {
-      const simulatedStressIndex = (i * 3) + (Math.abs(precipitationAnomaly) * 0.5) + (extremeEventIntensity * 2);
-      data.push({ tempAnomaly: i, stressIndex: parseFloat(simulatedStressIndex.toFixed(2)) });
-    }
-    return data;
-  }, [isCalculated, precipitationAnomaly, extremeEventIntensity]);
 
   return (
     <div className="space-y-4">
@@ -133,16 +138,26 @@ export default function ClimateStressCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Climate Stress vs. Temperature Anomaly</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="tempAnomaly" label={{ value: "Temperature Anomaly (°C)", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Climate Stress Index", angle: -90, position: "insideLeft" }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line type="monotone" dataKey="stressIndex" stroke="#10b981" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="tempAnomaly" label={{ value: "Temperature Anomaly (°C)", position: "insideBottom", offset: 0 }} />
+                        <YAxis label={{ value: "Climate Stress Index", angle: -90, position: "insideLeft" }} />
+                        <Tooltip />
+                        <Legend />
+                        <Line type="monotone" dataKey="stressIndex" stroke="#10b981" activeDot={{ r: 8 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

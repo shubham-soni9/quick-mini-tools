@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -24,11 +24,14 @@ export default function ClimateResilienceCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
+  const [chartData, setChartData] = useState<Array<{biodiversity: number, resilience: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
-  const calculateResilience = () => {
+  const calculateResilience = async () => {
     if (biodiversityLevel < 1 || biodiversityLevel > 10 || ecosystemHealth < 1 || ecosystemHealth > 10 || adaptiveCapacity < 1 || adaptiveCapacity > 10) {
       setError('All input values must be between 1 and 10.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -37,6 +40,16 @@ export default function ClimateResilienceCalculator() {
     const score = (biodiversityLevel * 0.4) + (ecosystemHealth * 0.3) + (adaptiveCapacity * 0.3);
     setResilienceScore(parseFloat(score.toFixed(2)));
     setIsCalculated(true);
+    setIsChartLoading(true);
+    setTimeout(() => {
+      const data = [];
+      for (let i = 1; i <= 10; i += 1) {
+        const simulatedScore = (i * 0.4) + (ecosystemHealth * 0.3) + (adaptiveCapacity * 0.3);
+        data.push({ biodiversity: i, resilience: parseFloat(simulatedScore.toFixed(2)) });
+      }
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -46,17 +59,9 @@ export default function ClimateResilienceCalculator() {
     setResilienceScore(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
-
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const data = [];
-    for (let i = 1; i <= 10; i += 1) {
-      const simulatedScore = (i * 0.4) + (ecosystemHealth * 0.3) + (adaptiveCapacity * 0.3);
-      data.push({ biodiversity: i, resilience: parseFloat(simulatedScore.toFixed(2)) });
-    }
-    return data;
-  }, [isCalculated, ecosystemHealth, adaptiveCapacity]);
 
   return (
     <div className="space-y-4">
@@ -133,16 +138,26 @@ export default function ClimateResilienceCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Resilience vs. Biodiversity Level</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="biodiversity" label={{ value: "Biodiversity Level (1-10)", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Resilience Score", angle: -90, position: "insideLeft" }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line type="monotone" dataKey="resilience" stroke="#10b981" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="biodiversity" label={{ value: "Biodiversity Level (1-10)", position: "insideBottom", offset: 0 }} />
+                        <YAxis label={{ value: "Resilience Score", angle: -90, position: "insideLeft" }} />
+                        <Tooltip />
+                        <Legend />
+                        <Line type="monotone" dataKey="resilience" stroke="#10b981" activeDot={{ r: 8 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

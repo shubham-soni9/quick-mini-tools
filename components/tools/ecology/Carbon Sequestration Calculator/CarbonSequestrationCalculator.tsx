@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -24,11 +24,14 @@ export default function CarbonSequestrationCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
+  const [chartData, setChartData] = useState<Array<{year: number, cumulativeCarbon: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
-  const calculateCarbonSequestration = () => {
+  const calculateCarbonSequestration = async () => {
     if (area <= 0 || sequestrationRate <= 0 || duration <= 0) {
       setError('All input values must be positive numbers.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -37,6 +40,17 @@ export default function CarbonSequestrationCalculator() {
     const calculatedCarbonSequestered = area * sequestrationRate * duration;
     setTotalCarbonSequestered(parseFloat(calculatedCarbonSequestered.toFixed(2)));
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    setTimeout(() => {
+      const data = [];
+      for (let i = 1; i <= duration; i += 1) {
+        const cumulativeSequestration = area * sequestrationRate * i;
+        data.push({ year: i, cumulativeCarbon: parseFloat(cumulativeSequestration.toFixed(2)) });
+      }
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -46,17 +60,9 @@ export default function CarbonSequestrationCalculator() {
     setTotalCarbonSequestered(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
-
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const data = [];
-    for (let i = 1; i <= duration; i += 1) {
-      const cumulativeSequestration = area * sequestrationRate * i;
-      data.push({ year: i, cumulativeCarbon: parseFloat(cumulativeSequestration.toFixed(2)) });
-    }
-    return data;
-  }, [isCalculated, area, sequestrationRate, duration]);
 
   return (
     <div className="space-y-4">
@@ -133,16 +139,26 @@ export default function CarbonSequestrationCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Cumulative Carbon Sequestration Over Time</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="year" label={{ value: "Year", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Cumulative CO2 Sequestered (tonnes)", angle: -90, position: "insideLeft" }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line type="monotone" dataKey="cumulativeCarbon" stroke="#10b981" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="year" label={{ value: "Year", position: "insideBottom", offset: 0 }} />
+                        <YAxis label={{ value: "Cumulative CO2 Sequestered (tonnes)", angle: -90, position: "insideLeft" }} />
+                        <Tooltip />
+                        <Legend />
+                        <Line type="monotone" dataKey="cumulativeCarbon" stroke="#10b981" activeDot={{ r: 8 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

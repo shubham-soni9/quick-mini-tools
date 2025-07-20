@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -22,14 +22,17 @@ export default function BetaDiversityCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
+  const [chartData, setChartData] = useState<Array<{name: string, value: number, color: string, description: string}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
-  const calculateBetaDiversity = () => {
+  const calculateBetaDiversity = async () => {
     const speciesA = new Set(siteA.split(',').map(s => s.trim()).filter(s => s !== ''));
     const speciesB = new Set(siteB.split(',').map(s => s.trim()).filter(s => s !== ''));
 
     if (speciesA.size === 0 || speciesB.size === 0) {
       setError('Please enter species for both sites.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -43,6 +46,26 @@ export default function BetaDiversityCalculator() {
     setJaccardIndex(parseFloat(jaccard.toFixed(2)));
     setSorensenIndex(parseFloat(sorensen.toFixed(2)));
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    setTimeout(() => {
+      const data = [
+        { 
+          name: 'Jaccard Index', 
+          value: parseFloat(jaccard.toFixed(2)), 
+          color: '#3b82f6',
+          description: 'Measures similarity based on shared species relative to total species pool'
+        },
+        { 
+          name: 'Sørensen Index', 
+          value: parseFloat(sorensen.toFixed(2)), 
+          color: '#8b5cf6',
+          description: 'Measures similarity with higher weight given to shared species'
+        },
+      ];
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -52,25 +75,9 @@ export default function BetaDiversityCalculator() {
     setSorensenIndex(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
-
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { 
-        name: 'Jaccard Index', 
-        value: jaccardIndex, 
-        color: '#3b82f6',
-        description: 'Measures similarity based on shared species relative to total species pool'
-      },
-      { 
-        name: 'Sørensen Index', 
-        value: sorensenIndex, 
-        color: '#8b5cf6',
-        description: 'Measures similarity with higher weight given to shared species'
-      },
-    ];
-  }, [isCalculated, jaccardIndex, sorensenIndex]);
 
   return (
     <div className="space-y-4">
@@ -168,61 +175,71 @@ export default function BetaDiversityCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Community Similarity Visualization</h3>
                 <div className="h-80 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart 
-                      data={chartData} 
-                      margin={{ top: 20, right: 30, left: 20, bottom: 60 }}
-                      barSize={60}
-                    >
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                      <XAxis 
-                        dataKey="name" 
-                        tick={{ fontSize: 12, fill: '#6b7280' }}
-                        tickLine={{ stroke: '#d1d5db' }}
-                        axisLine={{ stroke: '#d1d5db' }}
-                      />
-                      <YAxis 
-                        type="number" 
-                        domain={[0, 1]} 
-                        tick={{ fontSize: 12, fill: '#6b7280' }}
-                        tickLine={{ stroke: '#d1d5db' }}
-                        axisLine={{ stroke: '#d1d5db' }}
-                        label={{ 
-                          value: "Index Value (0-1)", 
-                          angle: -90, 
-                          position: "insideLeft",
-                          style: { textAnchor: 'middle', fill: '#374151', fontSize: 14 }
-                        }} 
-                      />
-                      <Tooltip 
-                        contentStyle={{
-                          backgroundColor: '#ffffff',
-                          border: '1px solid #d1d5db',
-                          borderRadius: '8px',
-                          boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
-                        }}
-                        formatter={(value: number, name: string, props: any) => [
-                          `${value.toFixed(3)}`,
-                          `${name}`
-                        ]}
-                        labelFormatter={(label) => `${label}`}
-                      />
-                      <Legend 
-                        verticalAlign="top" 
-                        height={36}
-                        wrapperStyle={{ paddingBottom: '10px' }}
-                      />
-                      <Bar 
-                        dataKey="value" 
-                        name="Index Value"
-                        radius={[4, 4, 0, 0]}
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart 
+                        data={chartData} 
+                        margin={{ top: 20, right: 30, left: 20, bottom: 60 }}
+                        barSize={60}
                       >
-                        {chartData.map((entry, index) => (
-                          <Cell key={`cell-${index}`} fill={entry.color} />
-                        ))}
-                      </Bar>
-                    </BarChart>
-                  </ResponsiveContainer>
+                        <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                        <XAxis 
+                          dataKey="name" 
+                          tick={{ fontSize: 12, fill: '#6b7280' }}
+                          tickLine={{ stroke: '#d1d5db' }}
+                          axisLine={{ stroke: '#d1d5db' }}
+                        />
+                        <YAxis 
+                          type="number" 
+                          domain={[0, 1]} 
+                          tick={{ fontSize: 12, fill: '#6b7280' }}
+                          tickLine={{ stroke: '#d1d5db' }}
+                          axisLine={{ stroke: '#d1d5db' }}
+                          label={{ 
+                            value: "Index Value (0-1)", 
+                            angle: -90, 
+                            position: "insideLeft",
+                            style: { textAnchor: 'middle', fill: '#374151', fontSize: 14 }
+                          }} 
+                        />
+                        <Tooltip 
+                          contentStyle={{
+                            backgroundColor: '#ffffff',
+                            border: '1px solid #d1d5db',
+                            borderRadius: '8px',
+                            boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+                          }}
+                          formatter={(value: number, name: string, props: any) => [
+                            `${value.toFixed(3)}`,
+                            `${name}`
+                          ]}
+                          labelFormatter={(label) => `${label}`}
+                        />
+                        <Legend 
+                          verticalAlign="top" 
+                          height={36}
+                          wrapperStyle={{ paddingBottom: '10px' }}
+                        />
+                        <Bar 
+                          dataKey="value" 
+                          name="Index Value"
+                          radius={[4, 4, 0, 0]}
+                        >
+                          {chartData.map((entry, index) => (
+                            <Cell key={`cell-${index}`} fill={entry.color} />
+                          ))}
+                        </Bar>
+                      </BarChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
+                  )}
                 </div>
                 <div className="mt-4 p-3 bg-base-200 rounded-lg">
                   <h4 className="font-semibold text-sm mb-2">Interpretation Guide:</h4>

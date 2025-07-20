@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -32,12 +32,17 @@ export default function SpeciesAbundanceCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'abundance' | 'relative'>('abundance');
   const [showAbout, setShowAbout] = useState(true);
+  const [abundanceChartData, setAbundanceChartData] = useState<Array<{name: string, count: number}>>([]);
+  const [relativeAbundanceChartData, setRelativeAbundanceChartData] = useState<Array<{name: string, relativeAbundance: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic ---
-  const calculateSpeciesAbundance = () => {
+  const calculateSpeciesAbundance = async () => {
     setError('');
     setIsCalculated(false);
     setResults(null);
+    setAbundanceChartData([]);
+    setRelativeAbundanceChartData([]);
 
     if (!speciesData.trim()) {
       setError('Please enter species abundance data.');
@@ -59,7 +64,7 @@ export default function SpeciesAbundanceCalculator() {
         count = parseFloat(parts[0]);
         name = `Species ${abundanceMap.size + 1}`; // Assign generic name if only count is provided
       } else {
-        setError('Invalid data format. Please enter species name and abundance (e.g., \"Oak 10\" or \"Oak,10\").');
+        setError('Invalid data format. Please enter species name and abundance (e.g., "Oak 10" or "Oak,10").');
         return;
       }
 
@@ -96,18 +101,20 @@ export default function SpeciesAbundanceCalculator() {
       dominantSpecies,
     });
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    setTimeout(() => {
+      // Generate abundance chart data
+      const abundanceData = speciesAbundances.map(s => ({ name: s.name, count: s.count }));
+      setAbundanceChartData(abundanceData);
+
+      // Generate relative abundance chart data
+      const relativeData = speciesAbundances.map(s => ({ name: s.name, relativeAbundance: s.relativeAbundance }));
+      setRelativeAbundanceChartData(relativeData);
+      
+      setIsChartLoading(false);
+    }, 0);
   };
-
-  // --- Data for Charts (Memoized) ---
-  const abundanceChartData = useMemo(() => {
-    if (!results) return [];
-    return results.speciesAbundances.map(s => ({ name: s.name, count: s.count }));
-  }, [results]);
-
-  const relativeAbundanceChartData = useMemo(() => {
-    if (!results) return [];
-    return results.speciesAbundances.map(s => ({ name: s.name, relativeAbundance: s.relativeAbundance }));
-  }, [results]);
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -115,6 +122,9 @@ export default function SpeciesAbundanceCalculator() {
     setResults(null);
     setIsCalculated(false);
     setError('');
+    setAbundanceChartData([]);
+    setRelativeAbundanceChartData([]);
+    setIsChartLoading(false);
   };
   
   return (
@@ -236,7 +246,11 @@ export default function SpeciesAbundanceCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {activeChart === 'abundance' && (
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : activeChart === 'abundance' && abundanceChartData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={abundanceChartData} layout="vertical" margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -247,9 +261,7 @@ export default function SpeciesAbundanceCalculator() {
                            <Bar dataKey="count" name="Individuals" barSize={40} fill="#10b981" /> {/* Primary */}
                         </BarChart>
                      </ResponsiveContainer>
-                  )}
-
-                   {activeChart === 'relative' && (
+                  ) : activeChart === 'relative' && relativeAbundanceChartData.length > 0 ? (
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={relativeAbundanceChartData} layout="vertical" margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
                         <CartesianGrid strokeDasharray="3 3" />
@@ -260,6 +272,10 @@ export default function SpeciesAbundanceCalculator() {
                         <Bar dataKey="relativeAbundance" name="Relative Abundance" barSize={40} fill="hsl(var(--a))" /> {/* Accent */}
                       </BarChart>
                     </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
                   )}
                 </div>
               </div>

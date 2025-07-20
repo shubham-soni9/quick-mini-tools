@@ -25,10 +25,11 @@ export default function ExtinctionRiskCalculator() {
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
 
-  const calculateExtinctionRisk = () => {
+  const calculateExtinctionRisk = async () => {
     if (populationSize <= 0 || habitatLossPercentage < 0 || habitatLossPercentage > 100 || threatIntensity < 1 || threatIntensity > 10) {
       setError('Population size must be positive. Habitat loss between 0 and 100. Threat intensity between 1 and 10.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -38,6 +39,18 @@ export default function ExtinctionRiskCalculator() {
     const score = (1 / populationSize) * (habitatLossPercentage / 100) * threatIntensity * 1000;
     setExtinctionRiskScore(parseFloat(score.toFixed(2)));
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    // Calculate chart data asynchronously to prevent UI blocking
+    setTimeout(() => {
+      const data = [];
+      for (let i = 100; i <= 2000; i += 100) {
+        const simulatedScore = (1 / i) * (habitatLossPercentage / 100) * threatIntensity * 1000;
+        data.push({ population: i, riskScore: parseFloat(simulatedScore.toFixed(2)) });
+      }
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -47,17 +60,12 @@ export default function ExtinctionRiskCalculator() {
     setExtinctionRiskScore(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
 
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const data = [];
-    for (let i = 100; i <= 2000; i += 100) {
-      const simulatedScore = (1 / i) * (habitatLossPercentage / 100) * threatIntensity * 1000;
-      data.push({ population: i, riskScore: parseFloat(simulatedScore.toFixed(2)) });
-    }
-    return data;
-  }, [isCalculated, habitatLossPercentage, threatIntensity]);
+  const [chartData, setChartData] = useState<Array<{population: number, riskScore: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   return (
     <div className="space-y-4">
@@ -134,16 +142,27 @@ export default function ExtinctionRiskCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Extinction Risk vs. Population Size</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="population" label={{ value: "Population Size", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Extinction Risk Score", angle: -90, position: "insideLeft" }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line type="monotone" dataKey="riskScore" stroke="#10b981" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                      <span className="ml-2 text-base-content/70">Generating chart...</span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="population" label={{ value: "Population Size", position: "insideBottom", offset: 0 }} />
+                        <YAxis label={{ value: "Extinction Risk Score", angle: -90, position: "insideLeft" }} />
+                        <Tooltip />
+                        <Legend />
+                        <Line type="monotone" dataKey="riskScore" stroke="#10b981" activeDot={{ r: 8 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click "Calculate Extinction Risk" to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

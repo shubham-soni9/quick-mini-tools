@@ -23,10 +23,11 @@ export default function EnvironmentalRiskCalculator() {
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
 
-  const calculateRisk = () => {
+  const calculateRisk = async () => {
     if (likelihood < 1 || likelihood > 10 || severity < 1 || severity > 10 || vulnerability < 1 || vulnerability > 10) {
       setError('All input values must be between 1 and 10.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -35,6 +36,18 @@ export default function EnvironmentalRiskCalculator() {
     const score = (likelihood * severity * vulnerability) / 100;
     setEnvironmentalRiskScore(parseFloat(score.toFixed(2)));
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    // Calculate chart data asynchronously to prevent UI blocking
+    setTimeout(() => {
+      const data = [
+        { name: 'Likelihood', value: likelihood, fill: 'hsl(var(--p))' },
+        { name: 'Severity', value: severity, fill: 'hsl(var(--a))' },
+        { name: 'Vulnerability', value: vulnerability, fill: 'hsl(var(--su))' },
+      ];
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -44,16 +57,12 @@ export default function EnvironmentalRiskCalculator() {
     setEnvironmentalRiskScore(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
 
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Likelihood', value: likelihood, fill: 'hsl(var(--p))' },
-      { name: 'Severity', value: severity, fill: 'hsl(var(--a))' },
-      { name: 'Vulnerability', value: vulnerability, fill: 'hsl(var(--su))' },
-    ];
-  }, [isCalculated, likelihood, severity, vulnerability]);
+  const [chartData, setChartData] = useState<Array<{name: string, value: number, fill: string}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   return (
     <div className="space-y-4">
@@ -130,20 +139,31 @@ export default function EnvironmentalRiskCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Risk Factor Contributions</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis type="number" label={{ value: "Score Contribution", position: "insideBottom", offset: 0 }} />
-                      <YAxis type="category" dataKey="name" width={100} />
-                      <Tooltip />
-                      <Legend />
-                      <Bar dataKey="value">
-                        {chartData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={entry.fill} />
-                        ))}
-                      </Bar>
-                    </BarChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                      <span className="ml-2 text-base-content/70">Generating chart...</span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis type="number" label={{ value: "Score Contribution", position: "insideBottom", offset: 0 }} />
+                        <YAxis type="category" dataKey="name" width={100} />
+                        <Tooltip />
+                        <Legend />
+                        <Bar dataKey="value">
+                          {chartData.map((entry, index) => (
+                              <Cell key={`cell-${index}`} fill={entry.fill} />
+                          ))}
+                        </Bar>
+                      </BarChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click "Calculate Environmental Risk" to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

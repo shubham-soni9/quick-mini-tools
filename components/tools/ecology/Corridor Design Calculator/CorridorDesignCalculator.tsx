@@ -25,10 +25,11 @@ export default function CorridorDesignCalculator() {
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
 
-  const calculateConnectivity = () => {
+  const calculateConnectivity = async () => {
     if (corridorWidth <= 0 || corridorLength <= 0 || matrixPermeability < 0 || matrixPermeability > 1) {
       setError('Corridor width and length must be positive. Matrix permeability must be between 0 and 1.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -37,6 +38,18 @@ export default function CorridorDesignCalculator() {
     const score = (corridorWidth * matrixPermeability) / corridorLength;
     setConnectivityScore(parseFloat(score.toFixed(4)));
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    // Calculate chart data asynchronously to prevent UI blocking
+    setTimeout(() => {
+      const data = [];
+      for (let i = 10; i <= 500; i += 50) {
+        const simulatedScore = (i * matrixPermeability) / corridorLength;
+        data.push({ width: i, connectivity: parseFloat(simulatedScore.toFixed(4)) });
+      }
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -46,17 +59,12 @@ export default function CorridorDesignCalculator() {
     setConnectivityScore(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
 
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const data = [];
-    for (let i = 10; i <= 500; i += 50) {
-      const simulatedScore = (i * matrixPermeability) / corridorLength;
-      data.push({ width: i, connectivity: parseFloat(simulatedScore.toFixed(4)) });
-    }
-    return data;
-  }, [isCalculated, corridorLength, matrixPermeability]);
+  const [chartData, setChartData] = useState<Array<{width: number, connectivity: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   return (
     <div className="space-y-4">
@@ -136,16 +144,27 @@ export default function CorridorDesignCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Connectivity vs. Corridor Width</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="width" label={{ value: "Corridor Width (meters)", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Connectivity Score", angle: -90, position: "insideLeft" }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line type="monotone" dataKey="connectivity" stroke="#10b981" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                      <span className="ml-2 text-base-content/70">Generating chart...</span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="width" label={{ value: "Corridor Width (meters)", position: "insideBottom", offset: 0 }} />
+                        <YAxis label={{ value: "Connectivity Score", angle: -90, position: "insideLeft" }} />
+                        <Tooltip />
+                        <Legend />
+                        <Line type="monotone" dataKey="connectivity" stroke="#10b981" activeDot={{ r: 8 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click "Calculate Connectivity" to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

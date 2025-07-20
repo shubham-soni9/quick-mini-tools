@@ -25,10 +25,11 @@ export default function MinimumViablePopulationCalculator() {
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
 
-  const calculateMVP = () => {
+  const calculateMVP = async () => {
     if (effectivePopulationSize <= 0 || extinctionProbability < 0 || extinctionProbability >= 1 || timeHorizon <= 0) {
       setError('Effective population size and time horizon must be positive. Extinction probability must be between 0 and 1 (exclusive).');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -39,6 +40,18 @@ export default function MinimumViablePopulationCalculator() {
     const calculatedMVP = effectivePopulationSize / (1 - extinctionProbability) * (timeHorizon / 100);
     setMinimumViablePopulation(parseFloat(calculatedMVP.toFixed(0)));
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    // Calculate chart data asynchronously to prevent UI blocking
+    setTimeout(() => {
+      const data = [];
+      for (let i = 0.01; i < 0.99; i += 0.05) {
+        const simulatedMVP = effectivePopulationSize / (1 - i) * (timeHorizon / 100);
+        data.push({ probability: parseFloat(i.toFixed(2)), mvp: parseFloat(simulatedMVP.toFixed(0)) });
+      }
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -48,17 +61,12 @@ export default function MinimumViablePopulationCalculator() {
     setMinimumViablePopulation(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
 
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const data = [];
-    for (let i = 0.01; i < 0.99; i += 0.05) {
-      const simulatedMVP = effectivePopulationSize / (1 - i) * (timeHorizon / 100);
-      data.push({ probability: parseFloat(i.toFixed(2)), mvp: parseFloat(simulatedMVP.toFixed(0)) });
-    }
-    return data;
-  }, [isCalculated, effectivePopulationSize, timeHorizon]);
+  const [chartData, setChartData] = useState<Array<{probability: number, mvp: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   return (
     <div className="space-y-4">
@@ -138,16 +146,27 @@ export default function MinimumViablePopulationCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">MVP vs. Acceptable Extinction Probability</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="probability" label={{ value: "Extinction Probability", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Minimum Viable Population", angle: -90, position: "insideLeft" }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line type="monotone" dataKey="mvp" stroke="#10b981" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                      <span className="ml-2 text-base-content/70">Generating chart...</span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="probability" label={{ value: "Extinction Probability", position: "insideBottom", offset: 0 }} />
+                        <YAxis label={{ value: "Minimum Viable Population", angle: -90, position: "insideLeft" }} />
+                        <Tooltip />
+                        <Legend />
+                        <Line type="monotone" dataKey="mvp" stroke="#10b981" activeDot={{ r: 8 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click "Calculate MVP" to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

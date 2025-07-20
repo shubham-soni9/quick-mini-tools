@@ -26,10 +26,11 @@ export default function NoisePollutionCalculator() {
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
 
-  const calculateNoiseImpact = () => {
+  const calculateNoiseImpact = async () => {
     if (sourceNoiseLevel < 0 || distance <= 0 || environmentalSensitivity < 1 || environmentalSensitivity > 10) {
       setError('Source noise level must be non-negative. Distance must be positive. Environmental sensitivity between 1 and 10.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -44,6 +45,18 @@ export default function NoisePollutionCalculator() {
     setImpactScore(parseFloat(calculatedImpact.toFixed(2)));
 
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    // Calculate chart data asynchronously to prevent UI blocking
+    setTimeout(() => {
+      const data = [];
+      for (let i = 1; i <= 500; i += 20) {
+        const simulatedPerceived = sourceNoiseLevel - (20 * Math.log10(i)) - (0.5 * i / 1000);
+        data.push({ distance: i, noiseLevel: parseFloat(simulatedPerceived.toFixed(2)) });
+      }
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -54,17 +67,12 @@ export default function NoisePollutionCalculator() {
     setImpactScore(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
 
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const data = [];
-    for (let i = 1; i <= 500; i += 20) {
-      const simulatedPerceived = sourceNoiseLevel - (20 * Math.log10(i)) - (0.5 * i / 1000);
-      data.push({ distance: i, noiseLevel: parseFloat(simulatedPerceived.toFixed(2)) });
-    }
-    return data;
-  }, [isCalculated, sourceNoiseLevel]);
+  const [chartData, setChartData] = useState<Array<{distance: number, noiseLevel: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   return (
     <div className="space-y-4">
@@ -149,16 +157,27 @@ export default function NoisePollutionCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Perceived Noise Level vs. Distance</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="distance" label={{ value: "Distance From Source (meters)", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Perceived Noise Level (dB)", angle: -90, position: "insideLeft" }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line type="monotone" dataKey="noiseLevel" stroke="#10b981" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                      <span className="ml-2 text-base-content/70">Generating chart...</span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="distance" label={{ value: "Distance From Source (meters)", position: "insideBottom", offset: 0 }} />
+                        <YAxis label={{ value: "Perceived Noise Level (dB)", angle: -90, position: "insideLeft" }} />
+                        <Tooltip />
+                        <Legend />
+                        <Line type="monotone" dataKey="noiseLevel" stroke="#10b981" activeDot={{ r: 8 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click "Calculate Noise Impact" to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

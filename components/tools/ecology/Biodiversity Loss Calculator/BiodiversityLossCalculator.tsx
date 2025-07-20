@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -23,16 +23,20 @@ export default function BiodiversityLossCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
+  const [chartData, setChartData] = useState<Array<{habitatLoss: number, speciesLoss: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
-  const calculateBiodiversityLoss = () => {
+  const calculateBiodiversityLoss = async () => {
     if (habitatLossPercentage < 0 || habitatLossPercentage > 100) {
       setError('Habitat loss percentage must be between 0 and 100.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     if (zValue <= 0) {
       setError('Z-value must be a positive number.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -49,6 +53,19 @@ export default function BiodiversityLossCalculator() {
 
     setSpeciesLossPercentage(parseFloat(calculatedSpeciesLoss.toFixed(2)));
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    setTimeout(() => {
+      const data = [];
+      for (let i = 0; i <= 100; i += 5) {
+        const remainingHabitatFraction = 1 - (i / 100);
+        const speciesRemainingFraction = Math.pow(remainingHabitatFraction, zValue);
+        const simulatedSpeciesLoss = (1 - speciesRemainingFraction) * 100;
+        data.push({ habitatLoss: i, speciesLoss: parseFloat(simulatedSpeciesLoss.toFixed(2)) });
+      }
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -57,19 +74,9 @@ export default function BiodiversityLossCalculator() {
     setSpeciesLossPercentage(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
-
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const data = [];
-    for (let i = 0; i <= 100; i += 5) {
-      const remainingHabitatFraction = 1 - (i / 100);
-      const speciesRemainingFraction = Math.pow(remainingHabitatFraction, zValue);
-      const simulatedSpeciesLoss = (1 - speciesRemainingFraction) * 100;
-      data.push({ habitatLoss: i, speciesLoss: parseFloat(simulatedSpeciesLoss.toFixed(2)) });
-    }
-    return data;
-  }, [isCalculated, zValue]);
 
   return (
     <div className="space-y-4">
@@ -146,16 +153,26 @@ export default function BiodiversityLossCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Species Loss vs. Habitat Loss</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="habitatLoss" label={{ value: "Habitat Loss (%)", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Species Loss (%)", angle: -90, position: "insideLeft" }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line type="monotone" dataKey="speciesLoss" stroke="#10b981" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="habitatLoss" label={{ value: "Habitat Loss (%)", position: "insideBottom", offset: 0 }} />
+                        <YAxis label={{ value: "Species Loss (%)", angle: -90, position: "insideLeft" }} />
+                        <Tooltip />
+                        <Legend />
+                        <Line type="monotone" dataKey="speciesLoss" stroke="#10b981" activeDot={{ r: 8 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

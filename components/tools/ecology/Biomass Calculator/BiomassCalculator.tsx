@@ -26,10 +26,11 @@ export default function BiomassCalculator() {
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
 
-  const calculateBiomass = () => {
+  const calculateBiomass = async () => {
     if (area <= 0 || biomassDensity <= 0 || carbonContentPercentage <= 0 || carbonContentPercentage > 1) {
       setError('Area and biomass density must be positive. Carbon content percentage must be between 0 and 1.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -43,6 +44,18 @@ export default function BiomassCalculator() {
     setCarbonStored(parseFloat(calculatedCarbonStored.toFixed(2)));
 
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    // Calculate chart data asynchronously to prevent UI blocking
+    setTimeout(() => {
+      const data = [];
+      for (let i = 10; i <= 1000; i += 50) {
+        const simulatedTotalBiomass = i * biomassDensity;
+        data.push({ area: i, totalBiomass: parseFloat(simulatedTotalBiomass.toFixed(2)) });
+      }
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -53,17 +66,12 @@ export default function BiomassCalculator() {
     setCarbonStored(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
 
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const data = [];
-    for (let i = 10; i <= 1000; i += 50) {
-      const simulatedTotalBiomass = i * biomassDensity;
-      data.push({ area: i, totalBiomass: parseFloat(simulatedTotalBiomass.toFixed(2)) });
-    }
-    return data;
-  }, [isCalculated, biomassDensity]);
+  const [chartData, setChartData] = useState<Array<{area: number, totalBiomass: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   return (
     <div className="space-y-4">
@@ -148,16 +156,27 @@ export default function BiomassCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Total Biomass vs. Area</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="area" label={{ value: "Area (e.g., hectares or m²)", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Total Biomass", angle: -90, position: "insideLeft" }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line type="monotone" dataKey="totalBiomass" stroke="#10b981" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                      <span className="ml-2 text-base-content/70">Generating chart...</span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="area" label={{ value: "Area (e.g., hectares or m²)", position: "insideBottom", offset: 0 }} />
+                        <YAxis label={{ value: "Total Biomass", angle: -90, position: "insideLeft" }} />
+                        <Tooltip />
+                        <Legend />
+                        <Line type="monotone" dataKey="totalBiomass" stroke="#10b981" activeDot={{ r: 8 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click "Calculate Biomass" to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

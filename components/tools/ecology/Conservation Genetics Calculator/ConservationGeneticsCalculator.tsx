@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -24,19 +24,23 @@ export default function ConservationGeneticsCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
+  const [chartData, setChartData] = useState<Array<{population: number, inbreeding: number, heterozygosity: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
-  const calculateGenetics = () => {
+  const calculateGenetics = async () => {
     const freqs = alleleFrequencies.split(',').map(Number).filter(f => !isNaN(f) && f >= 0 && f <= 1);
     const sumFreqs = freqs.reduce((sum, f) => sum + f, 0);
 
     if (freqs.length < 2 || Math.abs(sumFreqs - 1) > 0.01) {
       setError('Please enter at least two allele frequencies that sum approximately to 1.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     if (populationSize <= 0) {
       setError('Population size must be a positive number.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -52,6 +56,18 @@ export default function ConservationGeneticsCalculator() {
     setInbreedingCoefficient(parseFloat(f.toFixed(4)));
 
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    setTimeout(() => {
+      const data = [];
+      for (let i = 10; i <= 1000; i += 50) {
+        const simulatedF = 1 / (2 * i);
+        const simulatedHe = he; // Using calculated He value
+        data.push({ population: i, inbreeding: parseFloat(simulatedF.toFixed(4)), heterozygosity: parseFloat(simulatedHe.toFixed(4)) });
+      }
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -61,18 +77,9 @@ export default function ConservationGeneticsCalculator() {
     setInbreedingCoefficient(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
-
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const data = [];
-    for (let i = 10; i <= 1000; i += 50) {
-      const simulatedF = 1 / (2 * i);
-      const simulatedHe = expectedHeterozygosity; // Assuming He is constant for this chart
-      data.push({ population: i, inbreeding: parseFloat(simulatedF.toFixed(4)), heterozygosity: parseFloat(simulatedHe.toFixed(4)) });
-    }
-    return data;
-  }, [isCalculated, expectedHeterozygosity]);
 
   return (
     <div className="space-y-4">
@@ -152,16 +159,26 @@ export default function ConservationGeneticsCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Inbreeding Coefficient vs. Population Size</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="population" label={{ value: "Population Size (N)", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Inbreeding Coefficient (F)", angle: -90, position: "insideLeft" }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line type="monotone" dataKey="inbreeding" stroke="#10b981" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="population" label={{ value: "Population Size (N)", position: "insideBottom", offset: 0 }} />
+                        <YAxis label={{ value: "Inbreeding Coefficient (F)", angle: -90, position: "insideLeft" }} />
+                        <Tooltip />
+                        <Legend />
+                        <Line type="monotone" dataKey="inbreeding" stroke="#10b981" activeDot={{ r: 8 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

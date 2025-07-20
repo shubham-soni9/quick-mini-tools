@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -25,11 +25,14 @@ export default function MitigationPotentialCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
+  const [chartData, setChartData] = useState<Array<{year: number, cumulativePotential: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
-  const calculateMitigationPotential = () => {
+  const calculateMitigationPotential = async () => {
     if (area <= 0 || carbonSequestrationRate < 0 || avoidedEmissionsRate < 0 || years <= 0) {
       setError('Area and years must be positive. Sequestration and avoided emissions rates must be non-negative.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -38,6 +41,16 @@ export default function MitigationPotentialCalculator() {
     const calculatedTotalPotential = area * (carbonSequestrationRate + avoidedEmissionsRate) * years;
     setTotalMitigationPotential(parseFloat(calculatedTotalPotential.toFixed(2)));
     setIsCalculated(true);
+    setIsChartLoading(true);
+    setTimeout(() => {
+      const data = [];
+      for (let i = 0; i <= years; i++) {
+        const cumulativePotential = area * (carbonSequestrationRate + avoidedEmissionsRate) * i;
+        data.push({ year: i, cumulativePotential: parseFloat(cumulativePotential.toFixed(2)) });
+      }
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -48,17 +61,9 @@ export default function MitigationPotentialCalculator() {
     setTotalMitigationPotential(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
-
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const data = [];
-    for (let i = 0; i <= years; i++) {
-      const cumulativePotential = area * (carbonSequestrationRate + avoidedEmissionsRate) * i;
-      data.push({ year: i, cumulativePotential: parseFloat(cumulativePotential.toFixed(2)) });
-    }
-    return data;
-  }, [isCalculated, area, carbonSequestrationRate, avoidedEmissionsRate, years]);
 
   return (
     <div className="space-y-4">
@@ -140,16 +145,26 @@ export default function MitigationPotentialCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Cumulative Mitigation Potential Over Time</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="year" label={{ value: "Year", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Cumulative Mitigation (tonnes CO₂e)", angle: -90, position: "insideLeft" }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line type="monotone" dataKey="cumulativePotential" stroke="#10b981" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="year" label={{ value: "Year", position: "insideBottom", offset: 0 }} />
+                        <YAxis label={{ value: "Cumulative Mitigation (tonnes CO₂e)", angle: -90, position: "insideLeft" }} />
+                        <Tooltip />
+                        <Legend />
+                        <Line type="monotone" dataKey="cumulativePotential" stroke="#10b981" activeDot={{ r: 8 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

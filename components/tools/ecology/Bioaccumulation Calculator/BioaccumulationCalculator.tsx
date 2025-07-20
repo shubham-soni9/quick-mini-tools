@@ -26,10 +26,11 @@ export default function BioaccumulationCalculator() {
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
 
-  const calculateBioaccumulation = () => {
+  const calculateBioaccumulation = async () => {
     if (concentrationInWater <= 0 || concentrationInOrganism <= 0) {
       setError('Concentrations must be positive numbers.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -44,6 +45,20 @@ export default function BioaccumulationCalculator() {
     setBaf(parseFloat(calculatedBaf.toFixed(2)));
 
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    // Calculate chart data asynchronously to prevent UI blocking
+    setTimeout(() => {
+      const data = [];
+      // Simulate how organism concentration might increase with water concentration
+      for (let i = 1; i <= 10; i += 1) {
+        const simulatedWaterConc = i;
+        const simulatedOrganismConc = simulatedWaterConc * calculatedBcf; // Simple linear relationship for chart
+        data.push({ waterConcentration: simulatedWaterConc, organismConcentration: parseFloat(simulatedOrganismConc.toFixed(2)) });
+      }
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -54,19 +69,12 @@ export default function BioaccumulationCalculator() {
     setBaf(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
 
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const data = [];
-    // Simulate how organism concentration might increase with water concentration
-    for (let i = 1; i <= 10; i += 1) {
-      const simulatedWaterConc = i;
-      const simulatedOrganismConc = simulatedWaterConc * bcf; // Simple linear relationship for chart
-      data.push({ waterConcentration: simulatedWaterConc, organismConcentration: parseFloat(simulatedOrganismConc.toFixed(2)) });
-    }
-    return data;
-  }, [isCalculated, bcf]);
+  const [chartData, setChartData] = useState<Array<{waterConcentration: number, organismConcentration: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   return (
     <div className="space-y-4">
@@ -148,16 +156,27 @@ export default function BioaccumulationCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Organism Concentration vs. Water Concentration</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="waterConcentration" label={{ value: "Water Concentration (µg/L)", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Organism Concentration (µg/kg)", angle: -90, position: "insideLeft" }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line type="monotone" dataKey="organismConcentration" stroke="#10b981" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                      <span className="ml-2 text-base-content/70">Generating chart...</span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="waterConcentration" label={{ value: "Water Concentration (µg/L)", position: "insideBottom", offset: 0 }} />
+                        <YAxis label={{ value: "Organism Concentration (µg/kg)", angle: -90, position: "insideLeft" }} />
+                        <Tooltip />
+                        <Legend />
+                        <Line type="monotone" dataKey="organismConcentration" stroke="#10b981" activeDot={{ r: 8 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click "Calculate Bioaccumulation" to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

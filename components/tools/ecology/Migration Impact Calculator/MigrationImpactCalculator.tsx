@@ -26,10 +26,11 @@ export default function MigrationImpactCalculator() {
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
 
-  const calculateMigrationImpact = () => {
+  const calculateMigrationImpact = async () => {
     if (initialPopulation <= 0 || immigrants < 0 || emigrants < 0) {
       setError('Initial population must be positive. Immigrants and emigrants must be non-negative.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -43,6 +44,18 @@ export default function MigrationImpactCalculator() {
     setNetMigrationRate(parseFloat(calculatedNetMigrationRate.toFixed(2)));
 
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    // Calculate chart data asynchronously to prevent UI blocking
+    setTimeout(() => {
+      const data = [
+        { name: 'Immigrants', value: immigrants, fill: 'hsl(var(--p))' },
+        { name: 'Emigrants', value: emigrants, fill: 'hsl(var(--wa))' },
+        { name: 'Net Migration', value: calculatedNetMigration, fill: 'hsl(var(--su))' },
+      ];
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -53,16 +66,12 @@ export default function MigrationImpactCalculator() {
     setNetMigrationRate(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
 
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    return [
-      { name: 'Immigrants', value: immigrants, fill: 'hsl(var(--p))' },
-      { name: 'Emigrants', value: emigrants, fill: 'hsl(var(--wa))' },
-      { name: 'Net Migration', value: netMigration, fill: 'hsl(var(--su))' },
-    ];
-  }, [isCalculated, immigrants, emigrants, netMigration]);
+  const [chartData, setChartData] = useState<Array<{name: string, value: number, fill: string}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   return (
     <div className="space-y-4">
@@ -144,20 +153,31 @@ export default function MigrationImpactCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Migration Components</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis type="number" label={{ value: "Number of Individuals", position: "insideBottom", offset: 0 }} />
-                      <YAxis type="category" dataKey="name" width={100} />
-                      <Tooltip />
-                      <Legend />
-                      <Bar dataKey="value">
-                        {chartData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={entry.fill} />
-                        ))}
-                      </Bar>
-                    </BarChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                      <span className="ml-2 text-base-content/70">Generating chart...</span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis type="number" label={{ value: "Number of Individuals", position: "insideBottom", offset: 0 }} />
+                        <YAxis type="category" dataKey="name" width={100} />
+                        <Tooltip />
+                        <Legend />
+                        <Bar dataKey="value">
+                          {chartData.map((entry, index) => (
+                              <Cell key={`cell-${index}`} fill={entry.fill} />
+                          ))}
+                        </Bar>
+                      </BarChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click "Calculate Migration Impact" to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

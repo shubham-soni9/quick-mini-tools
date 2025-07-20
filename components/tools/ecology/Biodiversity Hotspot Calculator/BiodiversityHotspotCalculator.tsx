@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -26,16 +26,20 @@ export default function BiodiversityHotspotCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
+  const [chartData, setChartData] = useState<Array<{habitatLoss: number, hotspotScore: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
-  const calculateHotspot = () => {
+  const calculateHotspot = async () => {
     if (endemicSpecies <= 0 || threatenedSpecies < 0 || originalHabitatExtent <= 0 || remainingHabitatExtent < 0) {
       setError('Please enter valid positive numbers for endemic species, original habitat extent, and non-negative for threatened species and remaining habitat.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     if (remainingHabitatExtent > originalHabitatExtent) {
       setError('Remaining habitat cannot be greater than original habitat extent.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -48,6 +52,19 @@ export default function BiodiversityHotspotCalculator() {
     setHabitatLossPercentage(parseFloat(lossPercentage.toFixed(2)));
 
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    setTimeout(() => {
+      const data = [];
+      // Simulate hotspot score across different habitat loss percentages
+      for (let i = 0; i <= 90; i += 10) {
+        const currentRemainingHabitat = originalHabitatExtent * (1 - (i / 100));
+        const simulatedScore = (endemicSpecies * 0.6) + (threatenedSpecies * 0.4) / (currentRemainingHabitat / originalHabitatExtent);
+        data.push({ habitatLoss: i, hotspotScore: parseFloat(simulatedScore.toFixed(2)) });
+      }
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -59,19 +76,9 @@ export default function BiodiversityHotspotCalculator() {
     setHabitatLossPercentage(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
-
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const data = [];
-    // Simulate hotspot score across different habitat loss percentages
-    for (let i = 0; i <= 90; i += 10) {
-      const currentRemainingHabitat = originalHabitatExtent * (1 - (i / 100));
-      const simulatedScore = (endemicSpecies * 0.6) + (threatenedSpecies * 0.4) / (currentRemainingHabitat / originalHabitatExtent);
-      data.push({ habitatLoss: i, hotspotScore: parseFloat(simulatedScore.toFixed(2)) });
-    }
-    return data;
-  }, [isCalculated, endemicSpecies, threatenedSpecies, originalHabitatExtent]);
 
   return (
     <div className="space-y-4">
@@ -158,16 +165,26 @@ export default function BiodiversityHotspotCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Hotspot Score vs. Habitat Loss</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="habitatLoss" label={{ value: "Habitat Loss (%)", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Hotspot Score", angle: -90, position: "insideLeft" }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line type="monotone" dataKey="hotspotScore" stroke="#10b981" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="habitatLoss" label={{ value: "Habitat Loss (%)", position: "insideBottom", offset: 0 }} />
+                        <YAxis label={{ value: "Hotspot Score", angle: -90, position: "insideLeft" }} />
+                        <Tooltip />
+                        <Legend />
+                        <Line type="monotone" dataKey="hotspotScore" stroke="#10b981" activeDot={{ r: 8 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

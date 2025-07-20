@@ -25,10 +25,11 @@ export default function HabitatSuitabilityCalculator() {
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
 
-  const calculateSuitability = () => {
+  const calculateSuitability = async () => {
     if (temperatureSuitability < 1 || temperatureSuitability > 10 || precipitationSuitability < 1 || precipitationSuitability > 10 || vegetationCoverSuitability < 1 || vegetationCoverSuitability > 10) {
       setError('All input values must be between 1 and 10.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -37,6 +38,18 @@ export default function HabitatSuitabilityCalculator() {
     const score = (temperatureSuitability * 0.4) + (precipitationSuitability * 0.3) + (vegetationCoverSuitability * 0.3);
     setHabitatSuitabilityScore(parseFloat(score.toFixed(2)));
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    // Calculate chart data asynchronously to prevent UI blocking
+    setTimeout(() => {
+      const data = [];
+      for (let i = 1; i <= 10; i += 1) {
+        const simulatedScore = (i * 0.4) + (precipitationSuitability * 0.3) + (vegetationCoverSuitability * 0.3);
+        data.push({ temperature: i, suitability: parseFloat(simulatedScore.toFixed(2)) });
+      }
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -46,17 +59,12 @@ export default function HabitatSuitabilityCalculator() {
     setHabitatSuitabilityScore(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
 
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const data = [];
-    for (let i = 1; i <= 10; i += 1) {
-      const simulatedScore = (i * 0.4) + (precipitationSuitability * 0.3) + (vegetationCoverSuitability * 0.3);
-      data.push({ temperature: i, suitability: parseFloat(simulatedScore.toFixed(2)) });
-    }
-    return data;
-  }, [isCalculated, precipitationSuitability, vegetationCoverSuitability]);
+  const [chartData, setChartData] = useState<Array<{temperature: number, suitability: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   return (
     <div className="space-y-4">
@@ -133,16 +141,27 @@ export default function HabitatSuitabilityCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Habitat Suitability vs. Temperature Suitability</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="temperature" label={{ value: "Temperature Suitability (1-10)", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Habitat Suitability Score", angle: -90, position: "insideLeft" }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line type="monotone" dataKey="suitability" stroke="#10b981" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                      <span className="ml-2 text-base-content/70">Generating chart...</span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="temperature" label={{ value: "Temperature Suitability (1-10)", position: "insideBottom", offset: 0 }} />
+                        <YAxis label={{ value: "Habitat Suitability Score", angle: -90, position: "insideLeft" }} />
+                        <Tooltip />
+                        <Legend />
+                        <Line type="monotone" dataKey="suitability" stroke="#10b981" activeDot={{ r: 8 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click "Calculate Suitability" to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

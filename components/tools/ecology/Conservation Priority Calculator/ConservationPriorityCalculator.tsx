@@ -25,10 +25,11 @@ export default function ConservationPriorityCalculator() {
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
 
-  const calculatePriority = () => {
+  const calculatePriority = async () => {
     if (speciesEndemism < 1 || speciesEndemism > 10 || threatLevel < 1 || threatLevel > 10 || ecosystemServicesValue < 1 || ecosystemServicesValue > 10) {
       setError('All input values must be between 1 and 10.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -37,6 +38,18 @@ export default function ConservationPriorityCalculator() {
     const score = (speciesEndemism * 0.4) + (threatLevel * 0.4) + (ecosystemServicesValue * 0.2);
     setConservationPriorityScore(parseFloat(score.toFixed(2)));
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    // Calculate chart data asynchronously to prevent UI blocking
+    setTimeout(() => {
+      const data = [];
+      for (let i = 1; i <= 10; i += 1) {
+        const simulatedScore = (speciesEndemism * 0.4) + (i * 0.4) + (ecosystemServicesValue * 0.2);
+        data.push({ threatLevel: i, priorityScore: parseFloat(simulatedScore.toFixed(2)) });
+      }
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -46,17 +59,12 @@ export default function ConservationPriorityCalculator() {
     setConservationPriorityScore(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
 
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const data = [];
-    for (let i = 1; i <= 10; i += 1) {
-      const simulatedScore = (speciesEndemism * 0.4) + (i * 0.4) + (ecosystemServicesValue * 0.2);
-      data.push({ threatLevel: i, priorityScore: parseFloat(simulatedScore.toFixed(2)) });
-    }
-    return data;
-  }, [isCalculated, speciesEndemism, ecosystemServicesValue]);
+  const [chartData, setChartData] = useState<Array<{threatLevel: number, priorityScore: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   return (
     <div className="space-y-4">
@@ -133,16 +141,27 @@ export default function ConservationPriorityCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Priority Score vs. Threat Level</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="threatLevel" label={{ value: "Threat Level (1-10)", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Priority Score", angle: -90, position: "insideLeft" }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line type="monotone" dataKey="priorityScore" stroke="#10b981" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                      <span className="ml-2 text-base-content/70">Generating chart...</span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="threatLevel" label={{ value: "Threat Level (1-10)", position: "insideBottom", offset: 0 }} />
+                        <YAxis label={{ value: "Priority Score", angle: -90, position: "insideLeft" }} />
+                        <Tooltip />
+                        <Legend />
+                        <Line type="monotone" dataKey="priorityScore" stroke="#10b981" activeDot={{ r: 8 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click "Calculate Priority Score" to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

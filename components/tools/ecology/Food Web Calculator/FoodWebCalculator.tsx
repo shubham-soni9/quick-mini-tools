@@ -23,10 +23,11 @@ export default function FoodWebCalculator() {
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
 
-  const calculateFoodWeb = () => {
+  const calculateFoodWeb = async () => {
     if (producerBiomass <= 0 || trophicLevels <= 0 || transferEfficiency <= 0 || transferEfficiency > 100) {
       setError('Producer biomass must be positive. Trophic levels must be positive. Transfer efficiency must be between 1 and 100.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -41,6 +42,17 @@ export default function FoodWebCalculator() {
     }
     setBiomassAtEachLevel(biomassLevels.map(b => parseFloat(b.toFixed(2))));
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    // Calculate chart data asynchronously to prevent UI blocking
+    setTimeout(() => {
+      const data = biomassLevels.map((biomass, index) => ({
+        name: `Level ${index + 1}`,
+        biomass: parseFloat(biomass.toFixed(2)),
+      }));
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -50,15 +62,12 @@ export default function FoodWebCalculator() {
     setBiomassAtEachLevel([]);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
 
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    return biomassAtEachLevel.map((biomass, index) => ({
-      name: `Level ${index + 1}`,
-      biomass: biomass,
-    }));
-  }, [isCalculated, biomassAtEachLevel]);
+  const [chartData, setChartData] = useState<Array<{name: string, biomass: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   return (
     <div className="space-y-4">
@@ -140,16 +149,27 @@ export default function FoodWebCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Biomass Pyramid</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis type="number" label={{ value: "Biomass (kg)", position: "insideBottom", offset: 0 }} />
-                      <YAxis type="category" dataKey="name" width={100} />
-                      <Tooltip />
-                      <Legend />
-                      <Bar dataKey="biomass" fill="#10b981" />
-                    </BarChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                      <span className="ml-2 text-base-content/70">Generating chart...</span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis type="number" label={{ value: "Biomass (kg)", position: "insideBottom", offset: 0 }} />
+                        <YAxis type="category" dataKey="name" width={100} />
+                        <Tooltip />
+                        <Legend />
+                        <Bar dataKey="biomass" fill="#10b981" />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click "Calculate Food Web Biomass" to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

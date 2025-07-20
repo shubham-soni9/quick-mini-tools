@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -31,12 +31,15 @@ export default function PhylogeneticDiversityCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'contributions'>('contributions');
   const [showAbout, setShowAbout] = useState(true);
+  const [contributionsChartData, setContributionsChartData] = useState<Array<{name: string, contribution: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic ---
-  const calculatePhylogeneticDiversity = () => {
+  const calculatePhylogeneticDiversity = async () => {
     setError('');
     setIsCalculated(false);
     setResults(null);
+    setContributionsChartData([]);
 
     if (!speciesData.trim()) {
       setError('Please enter species data with evolutionary distinctness values.');
@@ -59,7 +62,7 @@ export default function PhylogeneticDiversityCalculator() {
         contribution = parseFloat(parts[0]);
         name = `Species ${speciesContributions.length + 1}`; // Assign generic name if only value is provided
       } else {
-        setError('Invalid data format. Please enter species name and evolutionary distinctness (e.g., \"SpeciesA 1.5\" or \"SpeciesA,1.5\").');
+        setError('Invalid data format. Please enter species name and evolutionary distinctness (e.g., "SpeciesA 1.5" or "SpeciesA,1.5").');
         return;
       }
 
@@ -82,13 +85,13 @@ export default function PhylogeneticDiversityCalculator() {
       speciesContributions: speciesContributions.sort((a, b) => b.contribution - a.contribution),
     });
     setIsCalculated(true);
-  };
+    setIsChartLoading(true);
 
-  // --- Data for Charts (Memoized) ---
-  const contributionsChartData = useMemo(() => {
-    if (!results) return [];
-    return results.speciesContributions.map(s => ({ name: s.name, contribution: s.contribution }));
-  }, [results]);
+    setTimeout(() => {
+      setContributionsChartData(speciesContributions.map(s => ({ name: s.name, contribution: s.contribution })));
+      setIsChartLoading(false);
+    }, 0);
+  };
 
   // --- UI Helper Functions ---
   const clearAll = () => {
@@ -96,6 +99,8 @@ export default function PhylogeneticDiversityCalculator() {
     setResults(null);
     setIsCalculated(false);
     setError('');
+    setContributionsChartData([]);
+    setIsChartLoading(false);
   };
   
   return (
@@ -208,7 +213,11 @@ export default function PhylogeneticDiversityCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {activeChart === 'contributions' && (
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : activeChart === 'contributions' && contributionsChartData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={contributionsChartData} layout="vertical" margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -219,6 +228,10 @@ export default function PhylogeneticDiversityCalculator() {
                            <Bar dataKey="contribution" name="Evolutionary Contribution" barSize={40} fill="#10b981" /> {/* Primary */}
                         </BarChart>
                      </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click calculate to generate chart
+                    </div>
                   )}
                 </div>
               </div>

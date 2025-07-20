@@ -27,10 +27,11 @@ export default function HabitatFragmentationCalculator() {
   const [error, setError] = useState('');
   const [showAbout, setShowAbout] = useState(true);
 
-  const calculateFragmentation = () => {
+  const calculateFragmentation = async () => {
     if (initialHabitatArea <= 0 || fragmentationEvents < 0 || edgeEffectFactor < 0 || edgeEffectFactor > 1) {
       setError('Initial habitat area must be positive. Fragmentation events non-negative. Edge effect factor between 0 and 1.');
       setIsCalculated(false);
+      setChartData([]);
       return;
     }
     setError('');
@@ -49,6 +50,19 @@ export default function HabitatFragmentationCalculator() {
     setEdgeEffectPercentage(parseFloat(calculatedEdgeEffectPercentage.toFixed(2)));
 
     setIsCalculated(true);
+    setIsChartLoading(true);
+
+    // Calculate chart data asynchronously to prevent UI blocking
+    setTimeout(() => {
+      const data = [];
+      for (let i = 0; i <= 10; i++) {
+        const simulatedNumPatches = i === 0 ? 1 : i * 2;
+        const simulatedAvgPatchSize = initialHabitatArea / simulatedNumPatches;
+        data.push({ fragmentationEvents: i, averagePatchSize: parseFloat(simulatedAvgPatchSize.toFixed(2)) });
+      }
+      setChartData(data);
+      setIsChartLoading(false);
+    }, 0);
   };
 
   const clearAll = () => {
@@ -60,18 +74,12 @@ export default function HabitatFragmentationCalculator() {
     setEdgeEffectPercentage(0);
     setIsCalculated(false);
     setError('');
+    setChartData([]);
+    setIsChartLoading(false);
   };
 
-  const chartData = useMemo(() => {
-    if (!isCalculated) return [];
-    const data = [];
-    for (let i = 0; i <= 10; i++) {
-      const simulatedNumPatches = i === 0 ? 1 : i * 2;
-      const simulatedAvgPatchSize = initialHabitatArea / simulatedNumPatches;
-      data.push({ fragmentationEvents: i, averagePatchSize: parseFloat(simulatedAvgPatchSize.toFixed(2)) });
-    }
-    return data;
-  }, [isCalculated, initialHabitatArea]);
+  const [chartData, setChartData] = useState<Array<{fragmentationEvents: number, averagePatchSize: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState(false);
 
   return (
     <div className="space-y-4">
@@ -160,16 +168,27 @@ export default function HabitatFragmentationCalculator() {
               <div className="card-body">
                 <h3 className="card-title text-base">Average Patch Size vs. Fragmentation Events</h3>
                 <div className="h-72 mt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="fragmentationEvents" label={{ value: "Number of Fragmentation Events", position: "insideBottom", offset: 0 }} />
-                      <YAxis label={{ value: "Average Patch Size (hectares)", angle: -90, position: "insideLeft" }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line type="monotone" dataKey="averagePatchSize" stroke="#10b981" activeDot={{ r: 8 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                      <span className="ml-2 text-base-content/70">Generating chart...</span>
+                    </div>
+                  ) : chartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="fragmentationEvents" label={{ value: "Number of Fragmentation Events", position: "insideBottom", offset: 0 }} />
+                        <YAxis label={{ value: "Average Patch Size (hectares)", angle: -90, position: "insideLeft" }} />
+                        <Tooltip />
+                        <Legend />
+                        <Line type="monotone" dataKey="averagePatchSize" stroke="#10b981" activeDot={{ r: 8 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-base-content/60">
+                      Click "Calculate Fragmentation Metrics" to generate chart
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
