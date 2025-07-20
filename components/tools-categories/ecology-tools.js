@@ -7,8 +7,8 @@ export const ecologyTools = [
     icon: '📈',
     category: 'ecology',
     subcategory: 'population-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'logistic-growth-calculator',
@@ -17,8 +17,8 @@ export const ecologyTools = [
     icon: '🔄',
     category: 'ecology',
     subcategory: 'population-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'exponential-growth-calculator',
@@ -27,8 +27,8 @@ export const ecologyTools = [
     icon: '📊',
     category: 'ecology',
     subcategory: 'population-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'population-density-calculator',
@@ -37,8 +37,8 @@ export const ecologyTools = [
     icon: '🗺️',
     category: 'ecology',
     subcategory: 'population-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'demographic-transition-calculator',
@@ -47,8 +47,8 @@ export const ecologyTools = [
     icon: '👥',
     category: 'ecology',
     subcategory: 'population-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'life-table-calculator',
@@ -57,8 +57,8 @@ export const ecologyTools = [
     icon: '📋',
     category: 'ecology',
     subcategory: 'population-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'reproductive-rate-calculator',
@@ -67,8 +67,8 @@ export const ecologyTools = [
     icon: '👶',
     category: 'ecology',
     subcategory: 'population-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'migration-impact-calculator',
@@ -77,8 +77,8 @@ export const ecologyTools = [
     icon: '🦅',
     category: 'ecology',
     subcategory: 'population-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
 
   // Ecology Tools - Ecosystem Ecology 🕸️
@@ -89,8 +89,8 @@ export const ecologyTools = [
     icon: '🕸️',
     category: 'ecology',
     subcategory: 'ecosystem-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'energy-flow-calculator',
@@ -99,8 +99,8 @@ export const ecologyTools = [
     icon: '⚡',
     category: 'ecology',
     subcategory: 'ecosystem-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'biomass-calculator',
@@ -109,8 +109,8 @@ export const ecologyTools = [
     icon: '🌱',
     category: 'ecology',
     subcategory: 'ecosystem-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'productivity-calculator',
@@ -119,8 +119,8 @@ export const ecologyTools = [
     icon: '📈',
     category: 'ecology',
     subcategory: 'ecosystem-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'nutrient-cycling-calculator',
@@ -129,8 +129,8 @@ export const ecologyTools = [
     icon: '🔄',
     category: 'ecology',
     subcategory: 'ecosystem-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'ecosystem-resilience-calculator',
@@ -139,8 +139,8 @@ export const ecologyTools = [
     icon: '🛡️',
     category: 'ecology',
     subcategory: 'ecosystem-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'succession-calculator',
@@ -149,8 +149,8 @@ export const ecologyTools = [
     icon: '🌳',
     category: 'ecology',
     subcategory: 'ecosystem-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'ecosystem-services-calculator',
@@ -159,8 +159,8 @@ export const ecologyTools = [
     icon: '💰',
     category: 'ecology',
     subcategory: 'ecosystem-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'habitat-fragmentation-calculator',
@@ -169,8 +169,8 @@ export const ecologyTools = [
     icon: '🧩',
     category: 'ecology',
     subcategory: 'ecosystem-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'ecosystem-metabolism-calculator',
@@ -179,8 +179,8 @@ export const ecologyTools = [
     icon: '🫁',
     category: 'ecology',
     subcategory: 'ecosystem-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
 
   // Ecology Tools - Environmental Ecology 🌍
@@ -191,8 +191,8 @@ export const ecologyTools = [
     icon: '🌍',
     category: 'ecology',
     subcategory: 'environmental-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'ecological-footprint-calculator',
@@ -201,8 +201,8 @@ export const ecologyTools = [
     icon: '👣',
     category: 'ecology',
     subcategory: 'environmental-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'pollution-dispersion-calculator',
@@ -211,8 +211,8 @@ export const ecologyTools = [
     icon: '☁️',
     category: 'ecology',
     subcategory: 'environmental-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'bioaccumulation-calculator',
@@ -221,8 +221,8 @@ export const ecologyTools = [
     icon: '🐟',
     category: 'ecology',
     subcategory: 'environmental-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'toxicity-assessment-calculator',
@@ -231,8 +231,8 @@ export const ecologyTools = [
     icon: '☠️',
     category: 'ecology',
     subcategory: 'environmental-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'environmental-impact-assessment',
@@ -241,8 +241,8 @@ export const ecologyTools = [
     icon: '📊',
     category: 'ecology',
     subcategory: 'environmental-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'noise-pollution-calculator',
@@ -251,8 +251,8 @@ export const ecologyTools = [
     icon: '🔊',
     category: 'ecology',
     subcategory: 'environmental-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'light-pollution-calculator',
@@ -261,8 +261,8 @@ export const ecologyTools = [
     icon: '💡',
     category: 'ecology',
     subcategory: 'environmental-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'thermal-pollution-calculator',
@@ -271,8 +271,8 @@ export const ecologyTools = [
     icon: '🌡️',
     category: 'ecology',
     subcategory: 'environmental-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'environmental-risk-calculator',
@@ -281,8 +281,8 @@ export const ecologyTools = [
     icon: '⚠️',
     category: 'ecology',
     subcategory: 'environmental-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
 
   // Ecology Tools - Conservation Ecology 🦁
@@ -293,8 +293,8 @@ export const ecologyTools = [
     icon: '🦁',
     category: 'ecology',
     subcategory: 'conservation-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'protected-area-calculator',
@@ -304,7 +304,8 @@ export const ecologyTools = [
     category: 'ecology',
     subcategory: 'conservation-ecology',
 
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'corridor-design-calculator',
@@ -313,8 +314,8 @@ export const ecologyTools = [
     icon: '🛤️',
     category: 'ecology',
     subcategory: 'conservation-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'extinction-risk-calculator',
@@ -323,8 +324,8 @@ export const ecologyTools = [
     icon: '⚠️',
     category: 'ecology',
     subcategory: 'conservation-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'habitat-suitability-calculator',
@@ -333,8 +334,8 @@ export const ecologyTools = [
     icon: '🏠',
     category: 'ecology',
     subcategory: 'conservation-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'conservation-priority-calculator',
@@ -343,8 +344,8 @@ export const ecologyTools = [
     icon: '🎯',
     category: 'ecology',
     subcategory: 'conservation-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'restoration-success-calculator',
@@ -353,8 +354,8 @@ export const ecologyTools = [
     icon: '🌱',
     category: 'ecology',
     subcategory: 'conservation-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'invasive-species-impact-calculator',
@@ -363,8 +364,8 @@ export const ecologyTools = [
     icon: '🚫',
     category: 'ecology',
     subcategory: 'conservation-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'conservation-genetics-calculator',
@@ -373,8 +374,8 @@ export const ecologyTools = [
     icon: '🧬',
     category: 'ecology',
     subcategory: 'conservation-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'ecosystem-restoration-calculator',
@@ -383,8 +384,8 @@ export const ecologyTools = [
     icon: '🔄',
     category: 'ecology',
     subcategory: 'conservation-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
 
   // Ecology Tools - Biodiversity Ecology 🦋
@@ -395,8 +396,8 @@ export const ecologyTools = [
     icon: '🦋',
     category: 'ecology',
     subcategory: 'biodiversity-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'shannon-diversity-calculator',
@@ -405,8 +406,8 @@ export const ecologyTools = [
     icon: '📊',
     category: 'ecology',
     subcategory: 'biodiversity-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'simpson-diversity-calculator',
@@ -415,8 +416,8 @@ export const ecologyTools = [
     icon: '📈',
     category: 'ecology',
     subcategory: 'biodiversity-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'beta-diversity-calculator',
@@ -425,8 +426,8 @@ export const ecologyTools = [
     icon: '🔄',
     category: 'ecology',
     subcategory: 'biodiversity-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'species-abundance-calculator',
@@ -435,8 +436,8 @@ export const ecologyTools = [
     icon: '📋',
     category: 'ecology',
     subcategory: 'biodiversity-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'biodiversity-hotspot-calculator',
@@ -445,8 +446,8 @@ export const ecologyTools = [
     icon: '🔥',
     category: 'ecology',
     subcategory: 'biodiversity-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'endemism-calculator',
@@ -455,8 +456,8 @@ export const ecologyTools = [
     icon: '📍',
     category: 'ecology',
     subcategory: 'biodiversity-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'phylogenetic-diversity-calculator',
@@ -465,8 +466,8 @@ export const ecologyTools = [
     icon: '🌳',
     category: 'ecology',
     subcategory: 'biodiversity-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'functional-diversity-calculator',
@@ -475,8 +476,8 @@ export const ecologyTools = [
     icon: '⚙️',
     category: 'ecology',
     subcategory: 'biodiversity-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'biodiversity-loss-calculator',
@@ -485,8 +486,8 @@ export const ecologyTools = [
     icon: '📉',
     category: 'ecology',
     subcategory: 'biodiversity-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
 
   // Ecology Tools - Climate Ecology 🌡️
@@ -497,8 +498,8 @@ export const ecologyTools = [
     icon: '🌡️',
     category: 'ecology',
     subcategory: 'climate-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'carbon-sequestration-calculator',
@@ -507,8 +508,8 @@ export const ecologyTools = [
     icon: '🌲',
     category: 'ecology',
     subcategory: 'climate-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'climate-refuge-calculator',
@@ -517,8 +518,8 @@ export const ecologyTools = [
     icon: '🏔️',
     category: 'ecology',
     subcategory: 'climate-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'phenology-calculator',
@@ -527,8 +528,8 @@ export const ecologyTools = [
     icon: '🌸',
     category: 'ecology',
     subcategory: 'climate-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'range-shift-calculator',
@@ -537,8 +538,8 @@ export const ecologyTools = [
     icon: '🗺️',
     category: 'ecology',
     subcategory: 'climate-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'climate-velocity-calculator',
@@ -547,8 +548,8 @@ export const ecologyTools = [
     icon: '🏃',
     category: 'ecology',
     subcategory: 'climate-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'adaptation-capacity-calculator',
@@ -557,8 +558,8 @@ export const ecologyTools = [
     icon: '🔄',
     category: 'ecology',
     subcategory: 'climate-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'climate-stress-calculator',
@@ -567,8 +568,8 @@ export const ecologyTools = [
     icon: '😰',
     category: 'ecology',
     subcategory: 'climate-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'mitigation-potential-calculator',
@@ -577,8 +578,8 @@ export const ecologyTools = [
     icon: '🌱',
     category: 'ecology',
     subcategory: 'climate-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'climate-resilience-calculator',
@@ -587,8 +588,8 @@ export const ecologyTools = [
     icon: '🛡️',
     category: 'ecology',
     subcategory: 'climate-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
 
   // Ecology Tools - Water Ecology 💧
@@ -599,8 +600,8 @@ export const ecologyTools = [
     icon: '💧',
     category: 'ecology',
     subcategory: 'water-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),  
+    ready: true
   },
   {
     id: 'dissolved-oxygen-calculator',
@@ -609,8 +610,8 @@ export const ecologyTools = [
     icon: '🫧',
     category: 'ecology',
     subcategory: 'water-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'eutrophication-calculator',
@@ -619,8 +620,8 @@ export const ecologyTools = [
     icon: '🌿',
     category: 'ecology',
     subcategory: 'water-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'stream-health-calculator',
@@ -629,8 +630,8 @@ export const ecologyTools = [
     icon: '🏞️',
     category: 'ecology',
     subcategory: 'water-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'wetland-function-calculator',
@@ -639,8 +640,8 @@ export const ecologyTools = [
     icon: '🦆',
     category: 'ecology',
     subcategory: 'water-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'aquatic-toxicity-calculator',
@@ -649,8 +650,8 @@ export const ecologyTools = [
     icon: '🐟',
     category: 'ecology',
     subcategory: 'water-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'water-flow-calculator',
@@ -659,8 +660,8 @@ export const ecologyTools = [
     icon: '🌊',
     category: 'ecology',
     subcategory: 'water-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'sediment-transport-calculator',
@@ -669,8 +670,8 @@ export const ecologyTools = [
     icon: '🏔️',
     category: 'ecology',
     subcategory: 'water-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'riparian-buffer-calculator',
@@ -679,8 +680,8 @@ export const ecologyTools = [
     icon: '🌳',
     category: 'ecology',
     subcategory: 'water-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'water-stress-calculator',
@@ -689,8 +690,8 @@ export const ecologyTools = [
     icon: '😰',
     category: 'ecology',
     subcategory: 'water-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
 
   // Ecology Tools - Soil Ecology 🌱
@@ -701,8 +702,8 @@ export const ecologyTools = [
     icon: '🌱',
     category: 'ecology',
     subcategory: 'soil-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'soil-organic-matter-calculator',
@@ -711,8 +712,8 @@ export const ecologyTools = [
     icon: '🍂',
     category: 'ecology',
     subcategory: 'soil-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'nutrient-cycling-calculator',
@@ -721,8 +722,8 @@ export const ecologyTools = [
     icon: '🔄',
     category: 'ecology',
     subcategory: 'soil-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'soil-erosion-calculator',
@@ -731,8 +732,8 @@ export const ecologyTools = [
     icon: '🏔️',
     category: 'ecology',
     subcategory: 'soil-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'soil-compaction-calculator',
@@ -741,8 +742,8 @@ export const ecologyTools = [
     icon: '🔨',
     category: 'ecology',
     subcategory: 'soil-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'soil-moisture-calculator',
@@ -751,8 +752,8 @@ export const ecologyTools = [
     icon: '💧',
     category: 'ecology',
     subcategory: 'soil-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'soil-ph-calculator',
@@ -761,8 +762,8 @@ export const ecologyTools = [
     icon: '🧪',
     category: 'ecology',
     subcategory: 'soil-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'soil-microbial-activity-calculator',
@@ -771,8 +772,8 @@ export const ecologyTools = [
     icon: '🦠',
     category: 'ecology',
     subcategory: 'soil-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'soil-structure-calculator',
@@ -781,8 +782,8 @@ export const ecologyTools = [
     icon: '🧱',
     category: 'ecology',
     subcategory: 'soil-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'soil-degradation-calculator',
@@ -791,8 +792,8 @@ export const ecologyTools = [
     icon: '📉',
     category: 'ecology',
     subcategory: 'soil-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
 
   // Ecology Tools - Waste Ecology 🗑️
@@ -803,8 +804,8 @@ export const ecologyTools = [
     icon: '🗑️',
     category: 'ecology',
     subcategory: 'waste-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'waste-reduction-calculator',
@@ -813,8 +814,8 @@ export const ecologyTools = [
     icon: '♻️',
     category: 'ecology',
     subcategory: 'waste-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'recycling-efficiency-calculator',
@@ -823,8 +824,8 @@ export const ecologyTools = [
     icon: '🔄',
     category: 'ecology',
     subcategory: 'waste-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'composting-calculator',
@@ -833,8 +834,8 @@ export const ecologyTools = [
     icon: '🌱',
     category: 'ecology',
     subcategory: 'waste-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'landfill-impact-calculator',
@@ -843,8 +844,8 @@ export const ecologyTools = [
     icon: '🏭',
     category: 'ecology',
     subcategory: 'waste-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'waste-to-energy-calculator',
@@ -853,8 +854,8 @@ export const ecologyTools = [
     icon: '⚡',
     category: 'ecology',
     subcategory: 'waste-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'circular-economy-calculator',
@@ -863,8 +864,8 @@ export const ecologyTools = [
     icon: '🔄',
     category: 'ecology',
     subcategory: 'waste-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'waste-footprint-calculator',
@@ -873,8 +874,8 @@ export const ecologyTools = [
     icon: '👣',
     category: 'ecology',
     subcategory: 'waste-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'waste-hierarchy-calculator',
@@ -883,8 +884,8 @@ export const ecologyTools = [
     icon: '📊',
     category: 'ecology',
     subcategory: 'waste-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'waste-prevention-calculator',
@@ -893,8 +894,8 @@ export const ecologyTools = [
     icon: '🚫',
     category: 'ecology',
     subcategory: 'waste-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
 
   // Ecology Tools - Energy Ecology ⚡
@@ -905,8 +906,8 @@ export const ecologyTools = [
     icon: '⚡',
     category: 'ecology',
     subcategory: 'energy-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'renewable-energy-potential-calculator',
@@ -915,8 +916,8 @@ export const ecologyTools = [
     icon: '🌞',
     category: 'ecology',
     subcategory: 'energy-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'energy-footprint-calculator',
@@ -925,8 +926,8 @@ export const ecologyTools = [
     icon: '👣',
     category: 'ecology',
     subcategory: 'energy-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'bioenergy-calculator',
@@ -935,8 +936,8 @@ export const ecologyTools = [
     icon: '🌿',
     category: 'ecology',
     subcategory: 'energy-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'energy-storage-calculator',
@@ -945,8 +946,8 @@ export const ecologyTools = [
     icon: '🔋',
     category: 'ecology',
     subcategory: 'energy-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'energy-transport-calculator',
@@ -955,8 +956,8 @@ export const ecologyTools = [
     icon: '🚚',
     category: 'ecology',
     subcategory: 'energy-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'energy-demand-calculator',
@@ -965,8 +966,8 @@ export const ecologyTools = [
     icon: '📊',
     category: 'ecology',
     subcategory: 'energy-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'energy-balance-calculator',
@@ -975,8 +976,8 @@ export const ecologyTools = [
     icon: '⚖️',
     category: 'ecology',
     subcategory: 'energy-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'energy-return-calculator',
@@ -985,8 +986,8 @@ export const ecologyTools = [
     icon: '📈',
     category: 'ecology',
     subcategory: 'energy-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   },
   {
     id: 'energy-transition-calculator',
@@ -995,7 +996,7 @@ export const ecologyTools = [
     icon: '🔄',
     category: 'ecology',
     subcategory: 'energy-ecology',
-
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-04-07"),
+    ready: true
   }
 ]; 
