@@ -8,7 +8,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'ballistic-coefficient-calculator',
@@ -18,7 +18,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'car-jump-distance-calculator',
@@ -28,7 +28,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'conservation-of-momentum-calculator',
@@ -38,7 +38,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'displacement-calculator',
@@ -48,7 +48,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'free-fall-calculator',
@@ -58,7 +58,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'free-fall-with-air-resistance-calculator',
@@ -68,7 +68,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'friction-calculator',
@@ -78,7 +78,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'ground-speed-calculator',
@@ -88,7 +88,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'horizontal-projectile-motion-calculator',
@@ -98,7 +98,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'impulse-and-momentum-calculator',
@@ -108,7 +108,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'inclined-plane-calculator',
@@ -118,7 +118,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'magnitude-of-acceleration-calculator',
@@ -128,7 +128,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'maximum-height-calculator',
@@ -138,7 +138,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'momentum-calculator',
@@ -148,7 +148,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'muzzle-velocity-calculator',
@@ -158,7 +158,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'polar-moment-of-inertia-calculator',
@@ -168,7 +168,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'projectile-motion-calculator',
@@ -178,7 +178,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'projectile-range-calculator',
@@ -188,7 +188,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'quarter-mile-calculator',
@@ -198,7 +198,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'resultant-velocity-calculator',
@@ -208,7 +208,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'rolling-resistance-calculator',
@@ -218,7 +218,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'sled-ride-calculator',
@@ -228,7 +228,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'suvat-calculator',
@@ -238,7 +238,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'terminal-velocity-calculator',
@@ -248,7 +248,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'time-of-flight-calculator',
@@ -258,7 +258,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'trajectory-calculator',
@@ -268,7 +268,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'velocity-calculator',
@@ -278,7 +278,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'kinematics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
 
   // Dynamics calculators — Why things move ➡️
@@ -290,7 +290,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'dynamics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'angle-of-banking-calculator',
@@ -300,7 +300,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'dynamics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'car-crash-calculator',
@@ -310,7 +310,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'dynamics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'force-calculator',
@@ -320,7 +320,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'dynamics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'gravitational-force-calculator',
@@ -330,7 +330,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'dynamics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'hookes-law-calculator',
@@ -340,7 +340,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'dynamics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'newtons-second-law-calculator',
@@ -350,7 +350,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'dynamics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'newtons-third-law-calculator',
@@ -360,7 +360,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'dynamics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'normal-force-calculator',
@@ -370,7 +370,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'dynamics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'net-force-calculator',
@@ -380,7 +380,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'dynamics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'stopping-distance-calculator',
@@ -390,7 +390,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'dynamics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'tension-calculator',
@@ -400,7 +400,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'dynamics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
 
   // Statics calculators — When things don't move ⚖️
@@ -412,7 +412,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'statics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'pressure-calculator',
@@ -422,7 +422,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'statics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'reduced-mass-calculator',
@@ -432,7 +432,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'statics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'weight-on-other-planets-calculator',
@@ -442,7 +442,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'statics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
 
   // Energy, work, and power calculators ⚡
@@ -454,7 +454,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'energy-work-power',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'eirp-calculator',
@@ -464,7 +464,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'energy-work-power',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'elastic-potential-energy-calculator',
@@ -474,7 +474,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'energy-work-power',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'impact-energy-calculator',
@@ -484,7 +484,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'energy-work-power',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'kinetic-energy-calculator',
@@ -494,7 +494,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'energy-work-power',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'potential-energy-calculator',
@@ -504,7 +504,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'energy-work-power',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'power-to-weight-ratio-calculator',
@@ -514,7 +514,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'energy-work-power',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'recoil-energy-calculator',
@@ -524,7 +524,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'energy-work-power',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'signal-to-noise-ratio-calculator',
@@ -534,7 +534,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'energy-work-power',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'tnt-equivalent-calculator',
@@ -544,7 +544,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'energy-work-power',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'watt-converter',
@@ -554,7 +554,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'energy-work-power',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'work-calculator',
@@ -564,7 +564,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'energy-work-power',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'work-and-power-calculator',
@@ -574,7 +574,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'energy-work-power',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
 
   // Rotational and periodic motion calculators 🌎
@@ -586,7 +586,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'angular-displacement-calculator',
@@ -596,7 +596,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'angular-frequency-calculator',
@@ -606,7 +606,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'angular-momentum-calculator',
@@ -616,7 +616,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'centripetal-force-calculator',
@@ -626,7 +626,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'frequency-calculator',
@@ -636,7 +636,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'moment-of-inertia-calculator',
@@ -646,7 +646,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'period-calculator',
@@ -656,7 +656,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'tangential-velocity-calculator',
@@ -666,7 +666,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'rotational-periodic-motion',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
 
   // Wave and oscillation calculators 🌊
@@ -678,7 +678,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'wave-oscillation',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'doppler-effect-calculator',
@@ -688,7 +688,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'wave-oscillation',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'harmonic-oscillator-calculator',
@@ -698,7 +698,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'wave-oscillation',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'pendulum-calculator',
@@ -708,7 +708,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'wave-oscillation',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'wave-speed-calculator',
@@ -718,7 +718,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'wave-oscillation',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'wavelength-calculator',
@@ -728,7 +728,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'wave-oscillation',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
 
   // Thermodynamics calculators 🌡️
@@ -740,7 +740,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'thermodynamics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'ideal-gas-law-calculator',
@@ -750,7 +750,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'thermodynamics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'latent-heat-calculator',
@@ -760,7 +760,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'thermodynamics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'thermal-expansion-calculator',
@@ -770,7 +770,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'thermodynamics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
 
   // Electromagnetism calculators ⚡
@@ -782,7 +782,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'electromagnetism',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'coulombs-law-calculator',
@@ -792,7 +792,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'electromagnetism',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'electric-field-calculator',
@@ -802,7 +802,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'electromagnetism',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'electric-potential-calculator',
@@ -812,7 +812,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'electromagnetism',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'magnetic-field-calculator',
@@ -822,7 +822,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'electromagnetism',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'ohms-law-calculator',
@@ -832,7 +832,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'electromagnetism',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'power-calculator',
@@ -842,7 +842,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'electromagnetism',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'resistance-calculator',
@@ -852,7 +852,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'electromagnetism',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
 
   // Optics calculators 👁️
@@ -864,7 +864,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'optics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'magnification-calculator',
@@ -874,7 +874,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'optics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'refraction-calculator',
@@ -884,7 +884,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'optics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'thin-lens-calculator',
@@ -894,7 +894,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'optics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
 
   // Fluid mechanics calculators 💧
@@ -906,7 +906,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'fluid-mechanics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'buoyancy-calculator',
@@ -916,7 +916,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'fluid-mechanics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'density-calculator',
@@ -926,7 +926,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'fluid-mechanics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'fluid-pressure-calculator',
@@ -936,7 +936,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'fluid-mechanics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'viscosity-calculator',
@@ -946,7 +946,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'fluid-mechanics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
 
   // Modern physics calculators ⚛️
@@ -958,7 +958,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'modern-physics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'einstein-mass-energy-calculator',
@@ -968,7 +968,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'modern-physics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'photon-energy-calculator',
@@ -978,7 +978,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'modern-physics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'relativistic-kinetic-energy-calculator',
@@ -988,7 +988,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'modern-physics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'time-dilation-calculator',
@@ -998,7 +998,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'modern-physics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
 
   // Other physics calculators 🔬
@@ -1010,7 +1010,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'other-physics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'blast-radius-calculator',
@@ -1020,7 +1020,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'other-physics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'g-force-calculator',
@@ -1030,7 +1030,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'other-physics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'reaction-time-calculator',
@@ -1040,7 +1040,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'other-physics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'surface-tension-calculator',
@@ -1050,7 +1050,7 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'other-physics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   },
   {
     id: 'warp-speed-calculator',
@@ -1060,6 +1060,6 @@ export const physicsTools = [
     category: 'physics',
     subcategory: 'other-physics',
     ready: true,
-    updatedAt: new Date("2025-04-07")
+    updatedAt: new Date("2025-07-20")
   }
 ]; 
