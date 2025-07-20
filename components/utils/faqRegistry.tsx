@@ -33,75 +33,75 @@ import { attenuationcalculatorFAQs } from '@/components/tools/physics/Attenuatio
 import { ballisticCoefficientCalculatorFAQs } from '@/components/tools/physics/Ballistic Coefficient Calculator/ballisticcoefficientcalculatorFaqs';
 import { bernoulliequationcalculatorFAQs } from '@/components/tools/physics/Bernoulli Equation Calculator/bernoulliequationcalculatorFaqs';
 import { blastradiuscalculatorFAQs } from '@/components/tools/physics/Blast Radius Calculator/blastradiuscalculatorFaqs';
-import { bulletenergycalculatorFAQs } from '@/components/tools/physics/Bullet Energy Calculator/bulletenergycalculatorFaqs';
+import { bulletEnergyCalculatorFAQs } from '@/components/tools/physics/Bullet Energy Calculator/bulletenergycalculatorFaqs';
 import { buoyancycalculatorFAQs } from '@/components/tools/physics/Buoyancy Calculator/buoyancycalculatorFaqs';
 import { capacitancecalculatorFAQs } from '@/components/tools/physics/Capacitance Calculator/capacitancecalculatorFaqs';
-import { carcenterofmasscalculatorFAQs } from '@/components/tools/physics/Car Center of Mass Calculator/carcenterofmasscalculatorFaqs';
+import { carCenterOfMassCalculatorFAQs } from '@/components/tools/physics/Car Center of Mass Calculator/carcenterofmasscalculatorFaqs';
 import { carcrashcalculatorFAQs } from '@/components/tools/physics/Car Crash Calculator/carcrashcalculatorFaqs';
-import { carjumpdistancecalculatorFAQs } from '@/components/tools/physics/Car Jump Distance Calculator/carjumpdistancecalculatorFaqs';
-import { centripetalforcecalculatorFAQs } from '@/components/tools/physics/Centripetal Force Calculator/centripetalforcecalculatorFaqs';
-import { conservationofmomentumcalculatorFAQs } from '@/components/tools/physics/Conservation of Momentum Calculator/conservationofmomentumcalculatorFaqs';
-import { coulombslawcalculatorFAQs } from '@/components/tools/physics/Coulombs Law Calculator/coulombslawcalculatorFaqs';
-import { deBroglieWavelengthCalculatorFAQs } from '@/components/tools/physics/De Broglie Wavelength Calculator/debrogliewavelengthcalculatorFaqs';
+import { carJumpDistanceCalculatorFAQs } from '@/components/tools/physics/Car Jump Distance Calculator/carjumpdistancecalculatorFaqs';
+import { centripetalForceCalculatorFAQs } from '@/components/tools/physics/Centripetal Force Calculator/centripetalforcecalculatorFaqs';
+import { conservationOfMomentumCalculatorFAQs } from '@/components/tools/physics/Conservation of Momentum Calculator/conservationofmomentumcalculatorFaqs';
+import { coulombsLawCalculatorFAQs } from '@/components/tools/physics/Coulombs Law Calculator/coulombslawcalculatorFaqs';
+import { debrogliewavelengthcalculatorFAQs } from '@/components/tools/physics/De Broglie Wavelength Calculator/debrogliewavelengthcalculatorFaqs';
 import { densitycalculatorFAQs } from '@/components/tools/physics/Density Calculator/densitycalculatorFaqs';
-import { displacementcalculatorFAQs } from '@/components/tools/physics/Displacement Calculator/displacementcalculatorFaqs';
-import { dopplereffectcalculatorFAQs } from '@/components/tools/physics/Doppler Effect Calculator/dopplereffectcalculatorFaqs';
-import { einsteinMassEnergyCalculatorFAQs } from '@/components/tools/physics/Einstein Mass Energy Calculator/einsteinmassenergycalculatorFaqs';
-import { eirpCalculatorFAQs } from '@/components/tools/physics/EIRP Calculator/eirpcalculatorFaqs';
+import { displacementCalculatorFAQs } from '@/components/tools/physics/Displacement Calculator/displacementcalculatorFaqs';
+import { dopplerEffectCalculatorFAQs } from '@/components/tools/physics/Doppler Effect Calculator/dopplereffectcalculatorFaqs';
+import { einsteinmassenergycalculatorFAQs } from '@/components/tools/physics/Einstein Mass Energy Calculator/einsteinmassenergycalculatorFaqs';
+import { eirpcalculatorFAQs } from '@/components/tools/physics/EIRP Calculator/eirpcalculatorFaqs';
 import { elasticPotentialEnergyCalculatorFAQs } from '@/components/tools/physics/Elastic Potential Energy Calculator/elasticpotentialenergycalculatorFaqs';
 import { electricfieldcalculatorFAQs } from '@/components/tools/physics/Electric Field Calculator/electricfieldcalculatorFaqs';
-import { electricpotentialcalculatorFAQs } from '@/components/tools/physics/Electric Potential Calculator/electricpotentialcalculatorFaqs';
+import { electricPotentialCalculatorFAQs } from '@/components/tools/physics/Electric Potential Calculator/electricpotentialcalculatorFaqs';
 import { fluidpressurecalculatorFAQs } from '@/components/tools/physics/Fluid Pressure Calculator/fluidpressurecalculatorFaqs';
-import { focallengthcalculatorFAQs } from '@/components/tools/physics/Focal Length Calculator/focallengthcalculatorFaqs';
-import { forcecalculatorFAQs } from '@/components/tools/physics/Force Calculator/forcecalculatorFaqs';
-import { freefallcalculatorFAQs } from '@/components/tools/physics/Free Fall Calculator/freefallcalculatorFaqs';
-import { freefallwithairresistancecalculatorFAQs } from '@/components/tools/physics/Free Fall with Air Resistance Calculator/freefallwithairresistancecalculatorFaqs';
-import { frequencycalculatorFAQs } from '@/components/tools/physics/Frequency Calculator/frequencycalculatorFaqs';
-import { frictioncalculatorFAQs } from '@/components/tools/physics/Friction Calculator/frictioncalculatorFaqs';
+import { focalLengthCalculatorFAQs } from '@/components/tools/physics/Focal Length Calculator/focallengthcalculatorFaqs';
+import { forceCalculatorFAQs } from '@/components/tools/physics/Force Calculator/forcecalculatorFaqs';
+import { freeFallCalculatorFAQs } from '@/components/tools/physics/Free Fall Calculator/freefallcalculatorFaqs';
+import { freeFallWithAirResistanceFAQs } from '@/components/tools/physics/Free Fall with Air Resistance Calculator/freefallwithairresistancecalculatorFaqs';
+import { frequencyCalculatorFAQs } from '@/components/tools/physics/Frequency Calculator/frequencycalculatorFaqs';
+import { frictionCalculatorFAQs } from '@/components/tools/physics/Friction Calculator/frictioncalculatorFaqs';
 import { gforcecalculatorFAQs } from '@/components/tools/physics/G Force Calculator/gforcecalculatorFaqs';
-import { gravitationalforcecalculatorFAQs } from '@/components/tools/physics/Gravitational Force Calculator/gravitationalforcecalculatorFaqs';
-import { groundspeedcalculatorFAQs } from '@/components/tools/physics/Ground Speed Calculator/groundspeedcalculatorFaqs';
+import { gravitationalForceCalculatorFAQs } from '@/components/tools/physics/Gravitational Force Calculator/gravitationalforcecalculatorFaqs';
+import { groundSpeedCalculatorFAQs } from '@/components/tools/physics/Ground Speed Calculator/groundspeedcalculatorFaqs';
 import { harmonicoscillatorcalculatorFAQs } from '@/components/tools/physics/Harmonic Oscillator Calculator/harmonicoscillatorcalculatorFaqs';
 import { heatcapacitycalculatorFAQs } from '@/components/tools/physics/Heat Capacity Calculator/heatcapacitycalculatorFaqs';
-import { hookeslawcalculatorFAQs } from '@/components/tools/physics/Hooks Law Calculator/hookeslawcalculatorFaqs';
+import { hooksLawCalculatorFAQs } from '@/components/tools/physics/Hooks Law Calculator/hooksLawCalculatorFaqs';
 import { horizontalprojectilemotioncalculatorFAQs } from '@/components/tools/physics/Horizontal Projectile Motion Calculator/horizontalprojectilemotioncalculatorFaqs';
-import { idealgaslawcalculatorFAQs } from '@/components/tools/physics/Ideal Gas Law Calculator/idealgaslawcalculatorFaqs';
-import { impactenergycalculatorFAQs } from '@/components/tools/physics/Impact Energy Calculator/impactenergycalculatorFaqs';
-import { impulseandmomentumcalculatorFAQs } from '@/components/tools/physics/Impulse and Momentum Calculator/impulseandmomentumcalculatorFaqs';
-import { inclinedplanecalculatorFAQs } from '@/components/tools/physics/Inclined Plane Calculator/inclinedplanecalculatorFaqs';
-import { kineticenergycalculatorFAQs } from '@/components/tools/physics/Kinetic Energy Calculator/kineticenergycalculatorFaqs';
+import { idealGasLawCalculatorFAQs } from '@/components/tools/physics/Ideal Gas Law Calculator/idealgaslawcalculatorFaqs';
+import { impactEnergyCalculatorFAQs } from '@/components/tools/physics/Impact Energy Calculator/impactenergycalculatorFaqs';
+import { impulseAndMomentumCalculatorFAQs } from '@/components/tools/physics/Impulse and Momentum Calculator/impulseandmomentumcalculatorFaqs';
+import { inclinedPlaneCalculatorFAQs } from '@/components/tools/physics/Inclined Plane Calculator/inclinedplanecalculatorFaqs';
+import { kineticEnergyCalculatorFAQs } from '@/components/tools/physics/Kinetic Energy Calculator/kineticenergycalculatorFaqs';
 import { latentheatcalculatorFAQs } from '@/components/tools/physics/Latent Heat Calculator/latentheatcalculatorFaqs';
 import { magneticfieldcalculatorFAQs } from '@/components/tools/physics/Magnetic Field Calculator/magneticfieldcalculatorFaqs';
-import { magnificationcalculatorFAQs } from '@/components/tools/physics/Magnification Calculator/magnificationcalculatorFaqs';
+import { magnificationCalculatorFAQs } from '@/components/tools/physics/Magnification Calculator/magnificationcalculatorFaqs';
 import { magnitudeofaccelerationcalculatorFAQs } from '@/components/tools/physics/Magnitude of Acceleration Calculator/magnitudeofaccelerationcalculatorFaqs';
 import { maximumheightcalculatorFAQs } from '@/components/tools/physics/Maximum Height Calculator/maximumheightcalculatorFaqs';
-import { momentofinertiacalculatorFAQs } from '@/components/tools/physics/Moment of Inertia Calculator/momentofinertiacalculatorFaqs';
-import { momentumcalculatorFAQs } from '@/components/tools/physics/Momentum Calculator/momentumcalculatorFaqs';
-import { muzzlevelocitycalculatorFAQs } from '@/components/tools/physics/Muzzle Velocity Calculator/muzzlevelocitycalculatorFaqs';
+import { momentOfInertiaCalculatorFAQs } from '@/components/tools/physics/Moment of Inertia Calculator/momentofinertiacalculatorFaqs';
+import { momentumCalculatorFAQs } from '@/components/tools/physics/Momentum Calculator/momentumcalculatorFaqs';
+import { muzzleVelocityCalculatorFAQs } from '@/components/tools/physics/Muzzle Velocity Calculator/muzzlevelocitycalculatorFaqs';
 import { netforcecalculatorFAQs } from '@/components/tools/physics/Net Force Calculator/netforcecalculatorFaqs';
-import { newtonssecondlawcalculatorFAQs } from '@/components/tools/physics/Newtons Second Law Calculator/newtonssecondlawcalculatorFaqs';
-import { newtonsthirdlawcalculatorFAQs } from '@/components/tools/physics/Newtons Third Law Calculator/newtonsthirdlawcalculatorFaqs';
+import { newtonsSecondLawCalculatorFAQs } from '@/components/tools/physics/Newtons Second Law Calculator/newtonssecondlawcalculatorFaqs';
+import { newtonsThirdLawCalculatorFAQs } from '@/components/tools/physics/Newtons Third Law Calculator/newtonsthirdlawcalculatorFaqs';
 import { normalforcecalculatorFAQs } from '@/components/tools/physics/Normal Force Calculator/normalforcecalculatorFaqs';
-import { ohmslawcalculatorFAQs } from '@/components/tools/physics/Ohms Law Calculator/ohmslawcalculatorFaqs';
+import { ohmsLawCalculatorFAQs } from '@/components/tools/physics/Ohms Law Calculator/ohmslawcalculatorFaqs';
 import { pendulumcalculatorFAQs } from '@/components/tools/physics/Pendulum Calculator/pendulumcalculatorFaqs';
 import { periodcalculatorFAQs } from '@/components/tools/physics/Period Calculator/periodcalculatorFaqs';
 import { photonenergycalculatorFAQs } from '@/components/tools/physics/Photon Energy Calculator/photonenergycalculatorFaqs';
-import { polarmomentofinertiacalculatorFAQs } from '@/components/tools/physics/Polar Moment of Inertia Calculator/polarmomentofinertiacalculatorFaqs';
+import { polarMomentOfInertiaCalculatorFAQs } from '@/components/tools/physics/Polar Moment of Inertia Calculator/polarmomentofinertiacalculatorFaqs';
 import { potentialenergycalculatorFAQs } from '@/components/tools/physics/Potential Energy Calculator/potentialenergycalculatorFaqs';
 import { powercalculatorFAQs } from '@/components/tools/physics/Power Calculator/powercalculatorFaqs';
 import { powertoweightratiocalculatorFAQs } from '@/components/tools/physics/Power To Weight Ratio Calculator/powertoweightratiocalculatorFaqs';
 import { pressurecalculatorFAQs } from '@/components/tools/physics/Pressure Calculator/pressurecalculatorFaqs';
-import { projectilemotioncalculatorFAQs } from '@/components/tools/physics/Projectile Motion Calculator/projectilemotioncalculatorFaqs';
-import { projectilerangecalculatorFAQs } from '@/components/tools/physics/Projectile Range Calculator/projectilerangecalculatorFaqs';
-import { quartermilecalculatorFAQs } from '@/components/tools/physics/Quarter Mile Calculator/quartermilecalculatorFaqs';
+import { projectileMotionCalculatorFAQs } from '@/components/tools/physics/Projectile Motion Calculator/projectilemotioncalculatorFaqs';
+import { projectileRangeCalculatorFAQs } from '@/components/tools/physics/Projectile Range Calculator/projectilerangecalculatorFaqs';
+import { quarterMileCalculatorFAQs } from '@/components/tools/physics/Quarter Mile Calculator/quartermilecalculatorFaqs';
 import { reactiontimecalculatorFAQs } from '@/components/tools/physics/Reaction Time Calculator/reactiontimecalculatorFaqs';
 import { recoilenergycalculatorFAQs } from '@/components/tools/physics/Recoil Energy Calculator/recoilenergycalculatorFaqs';
 import { reducedmasscalculatorFAQs } from '@/components/tools/physics/Reduced Mass Calculator/reducedmasscalculatorFaqs';
 import { refractioncalculatorFAQs } from '@/components/tools/physics/Refraction Calculator/refractioncalculatorFaqs';
 import { relativistickineticenergycalculatorFAQs } from '@/components/tools/physics/Relativistic Kinetic Energy Calculator/relativistickineticenergycalculatorFaqs';
 import { resistancecalculatorFAQs } from '@/components/tools/physics/Resistance Calculator/resistancecalculatorFaqs';
-import { resultantvelocitycalculatorFAQs } from '@/components/tools/physics/Resultant Velocity Calculator/resultantvelocitycalculatorFaqs';
-import { rollingresistancecalculatorFAQs } from '@/components/tools/physics/Rolling Resistance Calculator/rollingresistancecalculatorFaqs';
+import { resultantVelocityCalculatorFAQs } from '@/components/tools/physics/Resultant Velocity Calculator/resultantvelocitycalculatorFaqs';
+import { rollingResistanceCalculatorFAQs } from '@/components/tools/physics/Rolling Resistance Calculator/rollingresistancecalculatorFaqs';
 import { surfacetensioncalculatorFAQs } from '@/components/tools/physics/Surface Tension Calculator/surfacetensioncalculatorFaqs';
 import { tangentialvelocitycalculatorFAQs } from '@/components/tools/physics/Tangential Velocity Calculator/tangentialvelocitycalculatorFaqs';
 import { tensioncalculatorFAQs } from '@/components/tools/physics/Tension Calculator/tensioncalculatorFaqs';
@@ -110,7 +110,7 @@ import { thermalexpansioncalculatorFAQs } from '@/components/tools/physics/Therm
 import { thinlenscalculatorFAQs } from '@/components/tools/physics/Thin Lens Calculator/thinlenscalculatorFaqs';
 import { timedilationcalculatorFAQs } from '@/components/tools/physics/Time Dilation Calculator/timedilationcalculatorFaqs';
 import { timeofflightcalculatorFAQs } from '@/components/tools/physics/Time of Flight Calculator/timeofflightcalculatorFaqs';
-import { tntEquivalentCalculatorFAQs } from '@/components/tools/physics/TNT Equivalent Calculator/tntequivalentcalculatorFaqs';
+import { tntequivalentcalculatorFAQs } from '@/components/tools/physics/TNT Equivalent Calculator/tntequivalentcalculatorFaqs';
 import { trajectorycalculatorFAQs } from '@/components/tools/physics/Trajectory Calculator/trajectorycalculatorFaqs';
 import { velocitycalculatorFAQs } from '@/components/tools/physics/Velocity Calculator/velocitycalculatorFaqs';
 import { viscositycalculatorFAQs } from '@/components/tools/physics/Viscosity Calculator/viscositycalculatorFaqs';
@@ -158,75 +158,75 @@ const faqRegistry: Record<string, Array<{ question: string; answer: string }>> =
   "ballistic-coefficient-calculator": ballisticCoefficientCalculatorFAQs,
   "bernoulli-equation-calculator": bernoulliequationcalculatorFAQs,
   "blast-radius-calculator": blastradiuscalculatorFAQs,
-  "bullet-energy-calculator": bulletenergycalculatorFAQs,
+  "bullet-energy-calculator": bulletEnergyCalculatorFAQs,
   "buoyancy-calculator": buoyancycalculatorFAQs,
   "capacitance-calculator": capacitancecalculatorFAQs,
-  "car-center-of-mass-calculator": carcenterofmasscalculatorFAQs,
+  "car-center-of-mass-calculator": carCenterOfMassCalculatorFAQs,
   "car-crash-calculator": carcrashcalculatorFAQs,
-  "car-jump-distance-calculator": carjumpdistancecalculatorFAQs,
-  "centripetal-force-calculator": centripetalforcecalculatorFAQs,
-  "conservation-of-momentum-calculator": conservationofmomentumcalculatorFAQs,
-  "coulombs-law-calculator": coulombslawcalculatorFAQs,
-  "de-broglie-wavelength-calculator": deBroglieWavelengthCalculatorFAQs,
+  "car-jump-distance-calculator": carJumpDistanceCalculatorFAQs,
+  "centripetal-force-calculator": centripetalForceCalculatorFAQs,
+  "conservation-of-momentum-calculator": conservationOfMomentumCalculatorFAQs,
+  "coulombs-law-calculator": coulombsLawCalculatorFAQs,
+  "de-broglie-wavelength-calculator": debrogliewavelengthcalculatorFAQs,
   "density-calculator": densitycalculatorFAQs,
-  "displacement-calculator": displacementcalculatorFAQs,
-  "doppler-effect-calculator": dopplereffectcalculatorFAQs,
-  "einstein-mass-energy-calculator": einsteinMassEnergyCalculatorFAQs,
-  "eirp-calculator": eirpCalculatorFAQs,
+  "displacement-calculator": displacementCalculatorFAQs,
+  "doppler-effect-calculator": dopplerEffectCalculatorFAQs,
+  "einstein-mass-energy-calculator": einsteinmassenergycalculatorFAQs,
+  "eirp-calculator": eirpcalculatorFAQs,
   "elastic-potential-energy-calculator": elasticPotentialEnergyCalculatorFAQs,
   "electric-field-calculator": electricfieldcalculatorFAQs,
-  "electric-potential-calculator": electricpotentialcalculatorFAQs,
+  "electric-potential-calculator": electricPotentialCalculatorFAQs,
   "fluid-pressure-calculator": fluidpressurecalculatorFAQs,
-  "focal-length-calculator": focallengthcalculatorFAQs,
-  "force-calculator": forcecalculatorFAQs,
-  "free-fall-calculator": freefallcalculatorFAQs,
-  "free-fall-with-air-resistance-calculator": freefallwithairresistancecalculatorFAQs,
-  "frequency-calculator": frequencycalculatorFAQs,
-  "friction-calculator": frictioncalculatorFAQs,
+  "focal-length-calculator": focalLengthCalculatorFAQs,
+  "force-calculator": forceCalculatorFAQs,
+  "free-fall-calculator": freeFallCalculatorFAQs,
+  "free-fall-with-air-resistance-calculator": freeFallWithAirResistanceFAQs,
+  "frequency-calculator": frequencyCalculatorFAQs,
+  "friction-calculator": frictionCalculatorFAQs,
   "g-force-calculator": gforcecalculatorFAQs,
-  "gravitational-force-calculator": gravitationalforcecalculatorFAQs,
-  "ground-speed-calculator": groundspeedcalculatorFAQs,
+  "gravitational-force-calculator": gravitationalForceCalculatorFAQs,
+  "ground-speed-calculator": groundSpeedCalculatorFAQs,
   "harmonic-oscillator-calculator": harmonicoscillatorcalculatorFAQs,
   "heat-capacity-calculator": heatcapacitycalculatorFAQs,
-  "hookes-law-calculator": hookeslawcalculatorFAQs,
+  "hookes-law-calculator": hooksLawCalculatorFAQs,
   "horizontal-projectile-motion-calculator": horizontalprojectilemotioncalculatorFAQs,
-  "ideal-gas-law-calculator": idealgaslawcalculatorFAQs,
-  "impact-energy-calculator": impactenergycalculatorFAQs,
-  "impulse-and-momentum-calculator": impulseandmomentumcalculatorFAQs,
-  "inclined-plane-calculator": inclinedplanecalculatorFAQs,
-  "kinetic-energy-calculator": kineticenergycalculatorFAQs,
+  "ideal-gas-law-calculator": idealGasLawCalculatorFAQs,
+  "impact-energy-calculator": impactEnergyCalculatorFAQs,
+  "impulse-and-momentum-calculator": impulseAndMomentumCalculatorFAQs,
+  "inclined-plane-calculator": inclinedPlaneCalculatorFAQs,
+  "kinetic-energy-calculator": kineticEnergyCalculatorFAQs,
   "latent-heat-calculator": latentheatcalculatorFAQs,
   "magnetic-field-calculator": magneticfieldcalculatorFAQs,
-  "magnification-calculator": magnificationcalculatorFAQs,
+  "magnification-calculator": magnificationCalculatorFAQs,
   "magnitude-of-acceleration-calculator": magnitudeofaccelerationcalculatorFAQs,
   "maximum-height-calculator": maximumheightcalculatorFAQs,
-  "moment-of-inertia-calculator": momentofinertiacalculatorFAQs,
-  "momentum-calculator": momentumcalculatorFAQs,
-  "muzzle-velocity-calculator": muzzlevelocitycalculatorFAQs,
+  "moment-of-inertia-calculator": momentOfInertiaCalculatorFAQs,
+  "momentum-calculator": momentumCalculatorFAQs,
+  "muzzle-velocity-calculator": muzzleVelocityCalculatorFAQs,
   "net-force-calculator": netforcecalculatorFAQs,
-  "newtons-second-law-calculator": newtonssecondlawcalculatorFAQs,
-  "newtons-third-law-calculator": newtonsthirdlawcalculatorFAQs,
+  "newtons-second-law-calculator": newtonsSecondLawCalculatorFAQs,
+  "newtons-third-law-calculator": newtonsThirdLawCalculatorFAQs,
   "normal-force-calculator": normalforcecalculatorFAQs,
-  "ohms-law-calculator": ohmslawcalculatorFAQs,
+  "ohms-law-calculator": ohmsLawCalculatorFAQs,
   "pendulum-calculator": pendulumcalculatorFAQs,
   "period-calculator": periodcalculatorFAQs,
   "photon-energy-calculator": photonenergycalculatorFAQs,
-  "polar-moment-of-inertia-calculator": polarmomentofinertiacalculatorFAQs,
+  "polar-moment-of-inertia-calculator": polarMomentOfInertiaCalculatorFAQs,
   "potential-energy-calculator": potentialenergycalculatorFAQs,
   "power-calculator": powercalculatorFAQs,
   "power-to-weight-ratio-calculator": powertoweightratiocalculatorFAQs,
   "pressure-calculator": pressurecalculatorFAQs,
-  "projectile-motion-calculator": projectilemotioncalculatorFAQs,
-  "projectile-range-calculator": projectilerangecalculatorFAQs,
-  "quarter-mile-calculator": quartermilecalculatorFAQs,
+  "projectile-motion-calculator": projectileMotionCalculatorFAQs,
+  "projectile-range-calculator": projectileRangeCalculatorFAQs,
+  "quarter-mile-calculator": quarterMileCalculatorFAQs,
   "reaction-time-calculator": reactiontimecalculatorFAQs,
   "recoil-energy-calculator": recoilenergycalculatorFAQs,
   "reduced-mass-calculator": reducedmasscalculatorFAQs,
   "refraction-calculator": refractioncalculatorFAQs,
   "relativistic-kinetic-energy-calculator": relativistickineticenergycalculatorFAQs,
   "resistance-calculator": resistancecalculatorFAQs,
-  "resultant-velocity-calculator": resultantvelocitycalculatorFAQs,
-  "rolling-resistance-calculator": rollingresistancecalculatorFAQs,
+  "resultant-velocity-calculator": resultantVelocityCalculatorFAQs,
+  "rolling-resistance-calculator": rollingResistanceCalculatorFAQs,
   "surface-tension-calculator": surfacetensioncalculatorFAQs,
   "tangential-velocity-calculator": tangentialvelocitycalculatorFAQs,
   "tension-calculator": tensioncalculatorFAQs,
@@ -235,7 +235,7 @@ const faqRegistry: Record<string, Array<{ question: string; answer: string }>> =
   "thin-lens-calculator": thinlenscalculatorFAQs,
   "time-dilation-calculator": timedilationcalculatorFAQs,
   "time-of-flight-calculator": timeofflightcalculatorFAQs,
-  "tnt-equivalent-calculator": tntEquivalentCalculatorFAQs,
+  "tnt-equivalent-calculator": tntequivalentcalculatorFAQs,
   "trajectory-calculator": trajectorycalculatorFAQs,
   "velocity-calculator": velocitycalculatorFAQs,
   "viscosity-calculator": viscositycalculatorFAQs,
