@@ -177,7 +177,13 @@ Radius of Gyration: ${inertiaData.radiusOfGyration} mm`;
   };
 
   // Custom tooltip for comparison chart
-  const ComparisonTooltip = ({ active, payload, label }: { active?: boolean; payload?: any[]; label?: string }) => {
+  const ComparisonTooltip = ({ 
+    active, 
+    payload 
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number; name: string}>;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -192,7 +198,15 @@ Radius of Gyration: ${inertiaData.radiusOfGyration} mm`;
   };
 
   // Custom tooltip for radius chart
-  const RadiusTooltip = ({ active, payload, label }: { active?: boolean; payload?: any[]; label?: string }) => {
+  const RadiusTooltip = ({ 
+    active, 
+    payload, 
+    label 
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number}>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -212,7 +226,15 @@ Radius of Gyration: ${inertiaData.radiusOfGyration} mm`;
   };
 
   // Custom tooltip for area chart
-  const AreaTooltip = ({ active, payload, label }: { active?: boolean; payload?: any[]; label?: string }) => {
+  const AreaTooltip = ({ 
+    active, 
+    payload, 
+    label 
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number}>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -231,7 +253,7 @@ Radius of Gyration: ${inertiaData.radiusOfGyration} mm`;
     return null;
   };
 
-  const COLORS = ['#0088FE', '#FF8042'];
+
 
   return (
     <div className="space-y-3">

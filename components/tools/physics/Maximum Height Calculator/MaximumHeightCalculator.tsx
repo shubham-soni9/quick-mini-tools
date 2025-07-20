@@ -1,11 +1,9 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
-  BarChart,
-  Bar,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -186,7 +184,15 @@ Final Velocity: ${projectileData.finalVelocity} m/s`;
   };
 
   // Custom tooltip for trajectory chart
-  const TrajectoryTooltip = ({ active, payload, label }: any) => {
+  const TrajectoryTooltip = ({ 
+    active, 
+    payload, 
+    label 
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number}>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -200,7 +206,15 @@ Final Velocity: ${projectileData.finalVelocity} m/s`;
   };
 
   // Custom tooltip for velocity chart
-  const VelocityTooltip = ({ active, payload, label }: any) => {
+  const VelocityTooltip = ({ 
+    active, 
+    payload, 
+    label 
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number}>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -213,7 +227,15 @@ Final Velocity: ${projectileData.finalVelocity} m/s`;
   };
 
   // Custom tooltip for height chart
-  const HeightTooltip = ({ active, payload, label }: any) => {
+  const HeightTooltip = ({ 
+    active, 
+    payload, 
+    label 
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number}>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">

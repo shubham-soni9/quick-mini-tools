@@ -222,7 +222,13 @@ Efficiency: ${muzzleData.efficiency}%`;
   }, [muzzleData.bulletMass, muzzleData.powderCharge, muzzleData.barrelLength]);
 
   // Custom tooltip for comparison chart
-  const ComparisonTooltip = ({ active, payload, label }: any) => {
+  const ComparisonTooltip = ({ 
+    active, 
+    payload 
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number; name: string}>;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -236,7 +242,15 @@ Efficiency: ${muzzleData.efficiency}%`;
   };
 
   // Custom tooltip for efficiency chart
-  const EfficiencyTooltip = ({ active, payload, label }: any) => {
+  const EfficiencyTooltip = ({ 
+    active, 
+    payload, 
+    label 
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number}>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -249,7 +263,15 @@ Efficiency: ${muzzleData.efficiency}%`;
   };
 
   // Custom tooltip for pressure chart
-  const PressureTooltip = ({ active, payload, label }: any) => {
+  const PressureTooltip = ({ 
+    active, 
+    payload, 
+    label 
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number}>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">

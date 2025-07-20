@@ -11,10 +11,7 @@ import {
   CartesianGrid,
   Tooltip,
   Legend,
-  ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell
+  ResponsiveContainer
 } from 'recharts';
 
 interface MomentumData {
@@ -156,7 +153,15 @@ Time: ${momentumData.time} s`;
   }, [momentumData.velocity]);
 
   // Custom tooltip for momentum chart
-  const MomentumTooltip = ({ active, payload, label }: any) => {
+  const MomentumTooltip = ({ 
+    active, 
+    payload, 
+    label 
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number}>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -169,7 +174,15 @@ Time: ${momentumData.time} s`;
   };
 
   // Custom tooltip for energy chart
-  const EnergyTooltip = ({ active, payload, label }: any) => {
+  const EnergyTooltip = ({ 
+    active, 
+    payload, 
+    label 
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number}>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -182,7 +195,15 @@ Time: ${momentumData.time} s`;
   };
 
   // Custom tooltip for comparison chart
-  const ComparisonTooltip = ({ active, payload, label }: any) => {
+  const ComparisonTooltip = ({ 
+    active, 
+    payload, 
+    label 
+  }: {
+    active?: boolean;
+    payload?: Array<{value: number}>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -201,7 +222,7 @@ Time: ${momentumData.time} s`;
     return null;
   };
 
-  const COLORS = ['#0088FE', '#FF8042'];
+
 
   return (
     <div className="space-y-3">

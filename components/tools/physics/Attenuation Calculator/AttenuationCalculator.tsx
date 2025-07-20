@@ -375,8 +375,7 @@ export default function AttenuationCalculator() {
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
-                  `Attenuation: ${attenuationDetails.attenuation.toFixed(3)}\nAttenuation (dB): ${attenuationDetails.attenuationDB.toFixed(2)} dB\nGain: ${attenuationDetails.gain.toFixed(3)}\nGain (dB): ${attenuationDetails.gainDB.toFixed(2)} dB`,
-                  'summary'
+                  `Attenuation: ${attenuationDetails.attenuation.toFixed(3)}\nAttenuation (dB): ${attenuationDetails.attenuationDB.toFixed(2)} dB\nGain: ${attenuationDetails.gain.toFixed(3)}\nGain (dB): ${attenuationDetails.gainDB.toFixed(2)} dB`
                 )}
                 disabled={attenuationDetails.attenuation === 0}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -668,8 +667,7 @@ export default function AttenuationCalculator() {
                       onClick={() => copyToClipboard(
                         frequencyResponse.map(item => 
                           `Frequency: ${item.frequency} Hz, Attenuation: ${item.attenuation.toFixed(3)}, Gain: ${item.gain.toFixed(3)}`
-                        ).join('\n'),
-                        'response'
+                        ).join('\n')
                       )}
                       disabled={frequencyResponse.length === 0}
                       className="btn btn-outline btn-sm"

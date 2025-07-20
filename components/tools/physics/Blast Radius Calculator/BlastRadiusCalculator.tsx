@@ -58,6 +58,17 @@ export default function BlastRadiusCalculator() {
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);
 
+  // Copy to clipboard function
+  const copyToClipboard = async (text: string, type: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      // You could add a toast notification here if needed
+      console.log(`${type} copied to clipboard`);
+    } catch (err) {
+      console.error('Failed to copy to clipboard:', err);
+    }
+  };
+
   // TNT equivalent factors for different explosives
   const explosiveFactors = {
     'TNT': 1.0,

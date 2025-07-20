@@ -34,7 +34,7 @@ interface TooltipProps {
   payload: Array<{
     value: number;
     dataKey: string;
-    payload: any;
+    payload: unknown;
   }>;
   label: string;
 }
@@ -48,7 +48,16 @@ export default function PhotonEnergyCalculator() {
   });
   const [result, setResult] = useState<CalculationResult | null>(null);
   const [error, setError] = useState("");
-  const [history, setHistory] = useState<any[]>([]);
+  const [history, setHistory] = useState<Array<{
+    mode: string;
+    wavelength: number;
+    frequency: number;
+    waveNumber: number;
+    energy: number;
+    energyEV: number;
+    colorName: string;
+    timestamp: Date;
+  }>>([]);
   const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
   const [activeChart, setActiveChart] = useState<'energy_vs_wavelength' | 'energy_vs_frequency' | 'spectrum_breakdown'>('energy_vs_wavelength');
   const [isCalculated, setIsCalculated] = useState(false);
@@ -215,7 +224,7 @@ export default function PhotonEnergyCalculator() {
     { region: 'Infrared', minWavelength: 700, maxWavelength: 1000000, energy: calculateEnergy(500000, 0, 0) / eV }
   ];
 
-  const COLORS = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7'];
+
 
   // Custom tooltips
   function WavelengthTooltip({ active = false, payload = [], label = "" }: Partial<TooltipProps>) {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import { CustomTooltipProps } from '../../../lib/types';
+import { CustomTooltipProps } from '@/lib/types';
 import {
   LineChart,
   Line,
@@ -226,10 +226,8 @@ export default function BallisticCoefficientCalculator() {
       setIsCalculated(false);
   };
 
-  const copyToClipboard = (content: string, type: 'summary' | 'table') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   const downloadCSV = () => {
@@ -490,8 +488,7 @@ export default function BallisticCoefficientCalculator() {
             <div className="flex justify-end gap-2 pt-4">
               <button 
                 onClick={() => copyToClipboard(
-                  `Muzzle Velocity: ${inputs.muzzleVelocity} ${units.velocity}\nProjectile Weight: ${inputs.projectileWeight} ${units.weight}\nBallistic Coefficient: ${inputs.ballisticCoefficient}\nZero Range: ${inputs.zeroRange} ${units.distance}`,
-                  'summary'
+                  `Muzzle Velocity: ${inputs.muzzleVelocity} ${units.velocity}\nProjectile Weight: ${inputs.projectileWeight} ${units.weight}\nBallistic Coefficient: ${inputs.ballisticCoefficient}\nZero Range: ${inputs.zeroRange} ${units.distance}`  
                 )}
                 disabled={!isCalculated}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -607,7 +604,7 @@ export default function BallisticCoefficientCalculator() {
                 
                 <div className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
-                    {activeChart === 'trajectory' && (
+                    {activeChart === 'trajectory' ? (
                       <LineChart data={ballisticsTable} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="range" unit={` ${units.distance}`} />
@@ -616,8 +613,7 @@ export default function BallisticCoefficientCalculator() {
                         <Legend />
                         <Line type="monotone" dataKey="drop" name={`Drop (${units.sight})`} stroke="#8884d8" strokeWidth={2} dot={false} />
                       </LineChart>
-                    )}
-                    {activeChart === 'velocity' && (
+                    ) : activeChart === 'velocity' ? (
                       <LineChart data={ballisticsTable} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="range" unit={` ${units.distance}`} />
@@ -626,8 +622,7 @@ export default function BallisticCoefficientCalculator() {
                         <Legend />
                         <Line type="monotone" dataKey="velocity" name={`Velocity (${units.velocity})`} stroke="#82ca9d" strokeWidth={2} dot={false} />
                       </LineChart>
-                    )}
-                    {activeChart === 'energy' && (
+                    ) : (
                       <LineChart data={ballisticsTable} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="range" unit={` ${units.distance}`} />
@@ -664,8 +659,7 @@ export default function BallisticCoefficientCalculator() {
                       onClick={() => copyToClipboard(
                         ballisticsTable.map(row => 
                           `Range ${row.range}${units.distance}: Velocity ${row.velocity}${units.velocity}, Energy ${row.energy}ft-lbs, Drop ${row.drop}${units.sight}, Time ${row.time}s`
-                        ).join('\n'),
-                        'table'
+                        ).join('\n')
                       )}
                       disabled={ballisticsTable.length === 0}
                       className="btn btn-outline btn-sm"

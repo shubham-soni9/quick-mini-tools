@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -11,12 +11,7 @@ import {
   CartesianGrid,
   Tooltip,
   Legend,
-  ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell,
-  AreaChart,
-  Area
+  ResponsiveContainer
 } from 'recharts';
 
 interface PendulumDetails {
@@ -59,7 +54,7 @@ export default function PendulumCalculator() {
   });
 
   const [history, setHistory] = useState<CalculationHistory[]>([]);
-  const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
+  const [copied, setCopied] = useState<'summary' | 'history' | null>(null);
   const [activeChart, setActiveChart] = useState<'period' | 'frequency' | 'length' | 'comparison'>('period');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);
@@ -173,7 +168,7 @@ export default function PendulumCalculator() {
     { name: 'Length', value: details.length }
   ];
 
-  const COLORS = ['#0088FE', '#FF8042', '#00C49F'];
+
 
   // Length vs Period data
   const lengthPeriodData = [];
@@ -414,7 +409,7 @@ export default function PendulumCalculator() {
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                 </svg>
-                <span>Copy Summary</span>
+                <span>{copied === 'summary' ? 'Copied!' : 'Copy Summary'}</span>
               </button>
               <button
                 onClick={clearAll}
@@ -601,26 +596,24 @@ export default function PendulumCalculator() {
                 <div className="h-64">
                   {activeChart === 'period' && (
                     <ResponsiveContainer width="100%" height="100%">
-                      <PieChart>
-                        <Pie
-                          data={periodData}
-                          cx="50%"
-                          cy="50%"
-                          labelLine={false}
-                          outerRadius={80}
-                          fill="#8884d8"
-                          dataKey="value"
-                          label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(1)}%`}
-                        >
-                          {periodData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                          ))}
-                        </Pie>
+                      <BarChart
+                        data={periodData}
+                        margin={{
+                          top: 10,
+                          right: 30,
+                          left: 0,
+                          bottom: 0,
+                        }}
+                      >
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="name" />
+                        <YAxis />
                         <Tooltip 
                           formatter={(value) => [`${Number(value).toFixed(3)}`, '']}
                         />
                         <Legend />
-                      </PieChart>
+                        <Bar dataKey="value" fill="#8884d8" />
+                      </BarChart>
                     </ResponsiveContainer>
                   )}
                   
