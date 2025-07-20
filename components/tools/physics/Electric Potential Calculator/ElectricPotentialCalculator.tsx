@@ -247,12 +247,12 @@ export default function ElectricPotentialCalculator({
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
-          <p className="font-semibold">Distance: {label}m</p>
+          <p className="font-semibold">Distance: {Number(label).toFixed(2)}m</p>
           <p className="text-sm">
-            Potential: <span className="font-medium">{(payload[0].value).toExponential(2)} V</span>
+            Potential: <span className="font-medium">{(payload[0].value).toFixed(2)} V</span>
           </p>
           <p className="text-sm">
-            Field: <span className="font-medium">{(payload[1].value).toExponential(2)} N/C</span>
+            Field: <span className="font-medium">{(payload[1].value).toFixed(2)} N/C</span>
           </p>
         </div>
       );
@@ -587,7 +587,10 @@ export default function ElectricPotentialCalculator({
                         }}
                       >
                         <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="distance" />
+                        <XAxis 
+                          dataKey="distance" 
+                          tickFormatter={(value) => Number(value).toFixed(2)}
+                        />
                         <YAxis 
                           tickFormatter={(value) => `${Number(value).toExponential(1)}`}
                         />
@@ -611,7 +614,10 @@ export default function ElectricPotentialCalculator({
                         }}
                       >
                         <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="charge" />
+                        <XAxis 
+                          dataKey="charge" 
+                          tickFormatter={(value) => Number(value).toFixed(2)}
+                        />
                         <YAxis 
                           tickFormatter={(value) => `${Number(value).toExponential(1)}`}
                         />

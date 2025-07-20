@@ -200,8 +200,8 @@ export default function RelativisticKineticEnergyCalculator() {
   };
 
   // Chart data: kinetic energy vs. velocity
-  const kineticVsVelocityData = Array.from({ length: 21 }, (_, i) => {
-    const velocity = (i * 0.05) * c; // 0 to 0.95c
+  const kineticVsVelocityData = Array.from({ length: 20 }, (_, i) => {
+    const velocity = ((i + 1) * 0.05) * c; // 0.05c to 1.0c (avoiding v=0)
     const gamma = calculateGamma(velocity);
     const kineticEnergy = calculateKineticEnergy(1, gamma); // 1 kg mass
     return {
@@ -211,8 +211,8 @@ export default function RelativisticKineticEnergyCalculator() {
   });
 
   // Chart data: gamma vs. velocity
-  const gammaVsVelocityData = Array.from({ length: 21 }, (_, i) => {
-    const velocity = (i * 0.05) * c; // 0 to 0.95c
+  const gammaVsVelocityData = Array.from({ length: 20 }, (_, i) => {
+    const velocity = ((i + 1) * 0.05) * c; // 0.05c to 1.0c (avoiding v=0)
     const gamma = calculateGamma(velocity);
     return {
       velocity: Number((velocity / c).toFixed(2)), // in units of c
@@ -228,6 +228,10 @@ export default function RelativisticKineticEnergyCalculator() {
     { velocity: '0.9c', gamma: calculateGamma(0.9 * c), kineticEnergy: calculateKineticEnergy(1, calculateGamma(0.9 * c)) / 1e16 },
     { velocity: '0.95c', gamma: calculateGamma(0.95 * c), kineticEnergy: calculateKineticEnergy(1, calculateGamma(0.95 * c)) / 1e16 }
   ];
+
+  // Debug: Log first few data points to verify calculations
+  console.log('Kinetic Energy vs Velocity Data (first 5 points):', kineticVsVelocityData.slice(0, 5));
+  console.log('Gamma vs Velocity Data (first 5 points):', gammaVsVelocityData.slice(0, 5));
 
 
 
@@ -525,10 +529,25 @@ export default function RelativisticKineticEnergyCalculator() {
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={kineticVsVelocityData}>
                         <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="velocity" label={{ value: "Velocity (c)", position: "insideBottom", offset: -5 }} />
-                        <YAxis label={{ value: "Kinetic Energy (×10¹⁶ J)", angle: -90, position: "insideLeft" }} />
+                        <XAxis 
+                          dataKey="velocity" 
+                          label={{ value: "Velocity (c)", position: "insideBottom", offset: -5 }}
+                          domain={[0.05, 1]}
+                          tickFormatter={(value) => `${value}c`}
+                        />
+                        <YAxis 
+                          label={{ value: "Kinetic Energy (×10¹⁶ J)", angle: -90, position: "insideLeft" }}
+                          domain={[0, 'dataMax']}
+                        />
                         <Tooltip content={<KineticTooltip />} />
-                        <Line type="monotone" dataKey="kineticEnergy" stroke="#3b82f6" strokeWidth={2} dot={false} />
+                        <Line 
+                          type="monotone" 
+                          dataKey="kineticEnergy" 
+                          stroke="#3b82f6" 
+                          strokeWidth={2} 
+                          dot={{ fill: '#3b82f6', strokeWidth: 1, r: 3 }}
+                          activeDot={{ r: 5, stroke: '#3b82f6', strokeWidth: 2 }}
+                        />
                       </LineChart>
                     </ResponsiveContainer>
                   )}
@@ -537,10 +556,25 @@ export default function RelativisticKineticEnergyCalculator() {
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={gammaVsVelocityData}>
                         <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="velocity" label={{ value: "Velocity (c)", position: "insideBottom", offset: -5 }} />
-                        <YAxis label={{ value: "Lorentz Factor (γ)", angle: -90, position: "insideLeft" }} />
+                        <XAxis 
+                          dataKey="velocity" 
+                          label={{ value: "Velocity (c)", position: "insideBottom", offset: -5 }}
+                          domain={[0.05, 1]}
+                          tickFormatter={(value) => `${value}c`}
+                        />
+                        <YAxis 
+                          label={{ value: "Lorentz Factor (γ)", angle: -90, position: "insideLeft" }}
+                          domain={[1, 'dataMax']}
+                        />
                         <Tooltip content={<GammaTooltip />} />
-                        <Line type="monotone" dataKey="gamma" stroke="#10b981" strokeWidth={2} dot={false} />
+                        <Line 
+                          type="monotone" 
+                          dataKey="gamma" 
+                          stroke="#10b981" 
+                          strokeWidth={2} 
+                          dot={{ fill: '#10b981', strokeWidth: 1, r: 3 }}
+                          activeDot={{ r: 5, stroke: '#10b981', strokeWidth: 2 }}
+                        />
                       </LineChart>
                     </ResponsiveContainer>
                   )}
@@ -550,7 +584,10 @@ export default function RelativisticKineticEnergyCalculator() {
                       <BarChart data={energyBreakdownData}>
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="velocity" />
-                        <YAxis label={{ value: "Kinetic Energy (×10¹⁶ J)", angle: -90, position: "insideLeft" }} />
+                        <YAxis 
+                          label={{ value: "Kinetic Energy (×10¹⁶ J)", angle: -90, position: "insideLeft" }}
+                          domain={[0, 'dataMax']}
+                        />
                         <Tooltip formatter={(value: number) => `${value.toFixed(2)} × 10¹⁶ J`} />
                         <Bar dataKey="kineticEnergy" fill="#8884d8" />
                       </BarChart>

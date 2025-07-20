@@ -125,6 +125,7 @@ import { sledridecalculatorFAQs } from '../tools/physics/Sled Ride Calculator/sl
 import { suvatcalculatorFAQs } from '../tools/physics/SUVAT Calculator/suvatcalculatorFaqs';
 import { stoppingdistancecalculatorFAQs } from '../tools/physics/Stopping Distance Calculator/stoppingdistancecalculatorFaqs';
 import { signaltonoiseratiocalculatorFAQs } from '../tools/physics/Signal To Noise Ratio Calculator/signaltonoiseratiocalculatorFaqs';
+import { magnificationcalculatorFAQs } from '../tools/physics/Magnification Calculator/magnificationcalculatorFaqs';
 
 const faqRegistry: Record<string, Array<{ question: string; answer: string }>> = {
   "base64-encoder-decoder": base64ToolFAQs,
@@ -203,6 +204,7 @@ const faqRegistry: Record<string, Array<{ question: string; answer: string }>> =
   "magnetic-field-calculator": magneticfieldcalculatorFAQs,
 
   "magnitude-of-acceleration-calculator": magnitudeofaccelerationcalculatorFAQs,
+  "magnification-calculator": magnificationcalculatorFAQs,
   "maximum-height-calculator": maximumheightcalculatorFAQs,
   "moment-of-inertia-calculator": momentOfInertiaCalculatorFAQs,
   "momentum-calculator": momentumCalculatorFAQs,

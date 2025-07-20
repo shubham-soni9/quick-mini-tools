@@ -232,12 +232,12 @@ export default function CoulombsLawCalculator({
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
-          <p className="font-semibold">Distance: {label}m</p>
+          <p className="font-semibold">Distance: {Number(label).toFixed(2)}m</p>
           <p className="text-sm">
-            Force: <span className="font-medium">{(payload[0].value * 1e6).toFixed(3)} μN</span>
+            Force: <span className="font-medium">{(payload[0].value * 1e6).toFixed(2)} μN</span>
           </p>
           <p className="text-sm">
-            Field: <span className="font-medium">{(payload[1].value).toFixed(3)} N/C</span>
+            Field: <span className="font-medium">{(payload[1].value).toFixed(2)} N/C</span>
           </p>
         </div>
       );
@@ -254,9 +254,9 @@ export default function CoulombsLawCalculator({
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
-          <p className="font-semibold">Charge: {label}μC</p>
+          <p className="font-semibold">Charge: {Number(label).toFixed(2)}μC</p>
           <p className="text-sm">
-            Force: <span className="font-medium">{(payload[0].value * 1e6).toFixed(3)} μN</span>
+            Force: <span className="font-medium">{(payload[0].value * 1e6).toFixed(2)} μN</span>
           </p>
         </div>
       );
@@ -275,7 +275,7 @@ export default function CoulombsLawCalculator({
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
           <p className="font-semibold">{label}</p>
           <p className="text-sm">
-            Force: <span className="font-medium">{(payload[0].value * 1e6).toFixed(3)} μN</span>
+            Force: <span className="font-medium">{(payload[0].value * 1e6).toFixed(2)} μN</span>
           </p>
         </div>
       );
@@ -396,7 +396,7 @@ export default function CoulombsLawCalculator({
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
-                  `Charge 1: ${formatCharge(coulombsLawDetails.charge1)}\nCharge 2: ${formatCharge(coulombsLawDetails.charge2)}\nDistance: ${coulombsLawDetails.distance}m\nForce: ${(coulombsLawDetails.force * 1e6).toFixed(3)} μN\nDirection: ${getForceDirection()}`,
+                  `Charge 1: ${formatCharge(coulombsLawDetails.charge1)}\nCharge 2: ${formatCharge(coulombsLawDetails.charge2)}\nDistance: ${coulombsLawDetails.distance.toFixed(2)}m\nForce: ${(coulombsLawDetails.force * 1e6).toFixed(2)} μN\nDirection: ${getForceDirection()}`,
                   'summary'
                 )}
                 disabled={coulombsLawDetails.force === 0}
@@ -484,7 +484,7 @@ export default function CoulombsLawCalculator({
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-base-content/70">Electrostatic Force:</span>
-                    <span className="font-bold text-lg text-primary">{(coulombsLawDetails.force * 1e6).toFixed(3)} μN</span>
+                    <span className="font-bold text-lg text-primary">{(coulombsLawDetails.force * 1e6).toFixed(2)} μN</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-base-content/70">Force Direction:</span>
@@ -492,11 +492,11 @@ export default function CoulombsLawCalculator({
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-base-content/70">Electric Field:</span>
-                    <span className="font-semibold">{coulombsLawDetails.electricField.toFixed(3)} N/C</span>
+                    <span className="font-semibold">{coulombsLawDetails.electricField.toFixed(2)} N/C</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-base-content/70">Potential Energy:</span>
-                    <span className="font-semibold">{(coulombsLawDetails.potentialEnergy * 1e6).toFixed(3)} μJ</span>
+                    <span className="font-semibold">{(coulombsLawDetails.potentialEnergy * 1e6).toFixed(2)} μJ</span>
                   </div>
                   <div className="divider"></div>
                   <div className="flex justify-between items-center">
@@ -505,7 +505,7 @@ export default function CoulombsLawCalculator({
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-base-content/70">Distance:</span>
-                    <span className="font-semibold">{coulombsLawDetails.distance}m ({(coulombsLawDetails.distance * 100).toFixed(1)} cm)</span>
+                    <span className="font-semibold">{coulombsLawDetails.distance.toFixed(2)}m ({(coulombsLawDetails.distance * 100).toFixed(1)} cm)</span>
                   </div>
                 </div>
               </div>
@@ -584,7 +584,10 @@ export default function CoulombsLawCalculator({
                         }}
                       >
                         <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="distance" />
+                        <XAxis 
+                          dataKey="distance" 
+                          tickFormatter={(value) => value.toFixed(2)}
+                        />
                         <YAxis 
                           tickFormatter={(value) => `${(value * 1e6).toFixed(0)}μN`}
                         />
@@ -608,7 +611,10 @@ export default function CoulombsLawCalculator({
                         }}
                       >
                         <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="charge" />
+                        <XAxis 
+                          dataKey="charge" 
+                          tickFormatter={(value) => value.toFixed(2)}
+                        />
                         <YAxis 
                           tickFormatter={(value) => `${(value * 1e6).toFixed(0)}μN`}
                         />
@@ -656,7 +662,7 @@ export default function CoulombsLawCalculator({
                     <button
                       onClick={() => copyToClipboard(
                         calculationHistory.map(row => 
-                          `Charge 1: ${formatCharge(row.charge1)}, Charge 2: ${formatCharge(row.charge2)}, Distance: ${row.distance}m, Force: ${(row.force * 1e6).toFixed(3)} μN`
+                          `Charge 1: ${formatCharge(row.charge1)}, Charge 2: ${formatCharge(row.charge2)}, Distance: ${row.distance.toFixed(2)}m, Force: ${(row.force * 1e6).toFixed(2)} μN`
                         ).join('\n'),
                         'history'
                       )}
@@ -699,9 +705,9 @@ export default function CoulombsLawCalculator({
                       <td className="font-mono">{row.timestamp.toLocaleTimeString()}</td>
                       <td className="font-mono">{formatCharge(row.charge1)}</td>
                       <td className="font-mono">{formatCharge(row.charge2)}</td>
-                      <td className="font-mono">{row.distance}m</td>
-                      <td className="font-mono">{(row.force * 1e6).toFixed(3)}</td>
-                      <td className="font-mono">{row.electricField.toFixed(3)}</td>
+                      <td className="font-mono">{row.distance.toFixed(2)}m</td>
+                      <td className="font-mono">{(row.force * 1e6).toFixed(2)}</td>
+                      <td className="font-mono">{row.electricField.toFixed(2)}</td>
                     </tr>
                   ))}
                 </tbody>

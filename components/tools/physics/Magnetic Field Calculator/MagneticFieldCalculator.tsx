@@ -231,12 +231,12 @@ export default function MagneticFieldCalculator() {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
-          <p className="font-semibold">Distance: {label}m</p>
+          <p className="font-semibold">Distance: {Number(label).toFixed(2)}m</p>
           <p className="text-sm">
-            Field: <span className="font-medium">{(payload[0].value).toExponential(2)} T</span>
+            Field: <span className="font-medium">{(payload[0].value).toFixed(2)} T</span>
           </p>
           <p className="text-sm">
-            Force: <span className="font-medium">{(payload[1].value).toExponential(2)} N</span>
+            Force: <span className="font-medium">{(payload[1].value).toFixed(2)} N</span>
           </p>
         </div>
       );
@@ -585,7 +585,10 @@ export default function MagneticFieldCalculator() {
                         }}
                       >
                         <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="distance" />
+                        <XAxis 
+                          dataKey="distance" 
+                          tickFormatter={(value) => Number(value).toFixed(2)}
+                        />
                         <YAxis 
                           tickFormatter={(value) => `${value.toExponential(1)}`}
                         />
@@ -609,7 +612,10 @@ export default function MagneticFieldCalculator() {
                         }}
                       >
                         <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="current" />
+                        <XAxis 
+                          dataKey="current" 
+                          tickFormatter={(value) => Number(value).toFixed(2)}
+                        />
                         <YAxis 
                           tickFormatter={(value) => `${value.toExponential(1)}`}
                         />

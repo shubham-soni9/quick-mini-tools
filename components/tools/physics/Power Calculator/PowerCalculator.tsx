@@ -202,7 +202,7 @@ export default function PowerCalculator() {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
-          <p className="font-semibold">Voltage: {label}V</p>
+          <p className="font-semibold">Voltage: {Number(label).toFixed(2)}V</p>
           <p className="text-sm">
             Power: <span className="font-medium">{(payload[0].value).toFixed(2)} W</span>
           </p>
@@ -583,7 +583,10 @@ export default function PowerCalculator() {
                         }}
                       >
                         <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="voltage" />
+                        <XAxis 
+                          dataKey="voltage" 
+                          tickFormatter={(value) => Number(value).toFixed(2)}
+                        />
                         <YAxis 
                           tickFormatter={(value) => `${value.toFixed(0)}W`}
                         />
@@ -607,7 +610,10 @@ export default function PowerCalculator() {
                         }}
                       >
                         <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="current" />
+                        <XAxis 
+                          dataKey="current" 
+                          tickFormatter={(value) => Number(value).toFixed(2)}
+                        />
                         <YAxis 
                           tickFormatter={(value) => `${value.toFixed(0)}W`}
                         />
