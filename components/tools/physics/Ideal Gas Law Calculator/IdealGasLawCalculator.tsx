@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -14,9 +14,7 @@ import {
   ResponsiveContainer,
   PieChart,
   Pie,
-  Cell,
-  AreaChart,
-  Area
+  Cell
 } from 'recharts';
 
 type IdealGasLawCalculatorProps = {
@@ -56,7 +54,7 @@ const IdealGasLawCalculator = ({
   });
 
   const [history, setHistory] = useState<CalculationHistory[]>([]);
-  const [copied, setCopied] = useState<string | null>(null);
+
   const [activeChart, setActiveChart] = useState('pressure');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);
@@ -115,10 +113,8 @@ const IdealGasLawCalculator = ({
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: string) => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type as any);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   // Clear all
@@ -345,8 +341,7 @@ const IdealGasLawCalculator = ({
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
-                  `Gas: ${details.gasType}\nPressure: ${details.pressure.toFixed(2)} Pa\nVolume: ${details.volume.toFixed(6)} m³\nTemperature: ${details.temperature.toFixed(2)} K\nMoles: ${details.moles.toFixed(6)} mol`,
-                  'summary'
+                  `Gas: ${details.gasType}\nPressure: ${details.pressure.toFixed(2)} Pa\nVolume: ${details.volume.toFixed(6)} m³\nTemperature: ${details.temperature.toFixed(2)} K\nMoles: ${details.moles.toFixed(6)} mol`
                 )}
                 disabled={!isCalculated}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -677,8 +672,7 @@ const IdealGasLawCalculator = ({
                 onClick={() => copyToClipboard(
                   history.map(calc => 
                     `${calc.gasType}: P=${calc.pressure.toFixed(2)}Pa, V=${(calc.volume * 1000).toFixed(3)}L, T=${calc.temperature.toFixed(2)}K, n=${calc.moles.toFixed(6)}mol`
-                  ).join('\n'),
-                  'history'
+                  ).join('\n')
                 )}
                 className="btn btn-outline btn-sm"
               >

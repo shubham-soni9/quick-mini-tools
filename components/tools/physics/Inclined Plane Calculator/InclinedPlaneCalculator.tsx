@@ -68,7 +68,7 @@ export default function InclinedPlaneCalculator({
   const [chartData, setChartData] = useState<ChartData[]>([]);
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'velocity' | 'acceleration' | 'force' | 'height'>('velocity');
-  const [copied, setCopied] = useState<null | 'summary' | 'chart'>(null);
+
 
   // Calculate inclined plane physics
   const calculateInclinedPlane = () => {
@@ -128,10 +128,8 @@ export default function InclinedPlaneCalculator({
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'chart') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   // Clear all
@@ -156,7 +154,11 @@ export default function InclinedPlaneCalculator({
   };
 
   // Custom tooltips
-  const VelocityTooltip = ({ active, payload, label }: any) => {
+  const VelocityTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -170,7 +172,11 @@ export default function InclinedPlaneCalculator({
     return null;
   };
 
-  const AccelerationTooltip = ({ active, payload, label }: any) => {
+  const AccelerationTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -184,7 +190,11 @@ export default function InclinedPlaneCalculator({
     return null;
   };
 
-  const ForceTooltip = ({ active, payload, label }: any) => {
+  const ForceTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -198,7 +208,11 @@ export default function InclinedPlaneCalculator({
     return null;
   };
 
-  const HeightTooltip = ({ active, payload, label }: any) => {
+  const HeightTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -347,8 +361,7 @@ export default function InclinedPlaneCalculator({
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
-                  `Mass: ${data.mass} kg\nAngle: ${data.angle}°\nCoefficient of Friction: ${data.coefficientOfFriction}\nHeight: ${data.height} m\nLength: ${data.length} m\nNormal Force: ${data.normalForce.toFixed(3)} N\nParallel Force: ${data.parallelForce.toFixed(3)} N\nFrictional Force: ${data.frictionalForce.toFixed(3)} N\nNet Force: ${data.netForce.toFixed(3)} N\nAcceleration: ${data.acceleration.toFixed(3)} m/s²\nTime to Bottom: ${data.timeToBottom.toFixed(3)} s\nFinal Velocity: ${data.finalVelocity.toFixed(3)} m/s`,
-                  'summary'
+                  `Mass: ${data.mass} kg\nAngle: ${data.angle}°\nCoefficient of Friction: ${data.coefficientOfFriction}\nHeight: ${data.height} m\nLength: ${data.length} m\nNormal Force: ${data.normalForce.toFixed(3)} N\nParallel Force: ${data.parallelForce.toFixed(3)} N\nFrictional Force: ${data.frictionalForce.toFixed(3)} N\nNet Force: ${data.netForce.toFixed(3)} N\nAcceleration: ${data.acceleration.toFixed(3)} m/s²\nTime to Bottom: ${data.timeToBottom.toFixed(3)} s\nFinal Velocity: ${data.finalVelocity.toFixed(3)} m/s`
                 )}
                 disabled={!isCalculated}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"

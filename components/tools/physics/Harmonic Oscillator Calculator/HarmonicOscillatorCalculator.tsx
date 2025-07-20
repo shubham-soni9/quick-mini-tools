@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -14,9 +14,7 @@ import {
   ResponsiveContainer,
   PieChart,
   Pie,
-  Cell,
-  AreaChart,
-  Area
+  Cell
 } from 'recharts';
 
 interface HarmonicOscillatorDetails {
@@ -64,7 +62,7 @@ export default function HarmonicOscillatorCalculator() {
   });
 
   const [history, setHistory] = useState<CalculationHistory[]>([]);
-  const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
+
   const [activeChart, setActiveChart] = useState<'energy' | 'motion' | 'properties' | 'comparison'>('energy');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);
@@ -167,10 +165,8 @@ export default function HarmonicOscillatorCalculator() {
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'history') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   // Clear all
@@ -385,8 +381,7 @@ export default function HarmonicOscillatorCalculator() {
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
-                  `Oscillator Type: ${details.oscillatorType}\nMass: ${details.mass} kg\nSpring Constant: ${details.springConstant} N/m\nAmplitude: ${details.amplitude} m\nFrequency: ${details.frequency.toFixed(3)} Hz\nPeriod: ${details.period.toFixed(3)} s\nTotal Energy: ${details.totalEnergy.toFixed(3)} J`,
-                  'summary'
+                  `Oscillator Type: ${details.oscillatorType}\nMass: ${details.mass} kg\nSpring Constant: ${details.springConstant} N/m\nAmplitude: ${details.amplitude} m\nFrequency: ${details.frequency.toFixed(3)} Hz\nPeriod: ${details.period.toFixed(3)} s\nTotal Energy: ${details.totalEnergy.toFixed(3)} J`
                 )}
                 disabled={!isCalculated}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -697,8 +692,7 @@ export default function HarmonicOscillatorCalculator() {
                 onClick={() => copyToClipboard(
                   history.map(calc => 
                     `${calc.oscillatorType}: m=${calc.mass}kg, k=${calc.springConstant}N/m, A=${calc.amplitude}m, f=${calc.frequency.toFixed(3)}Hz, T=${calc.period.toFixed(3)}s, E=${calc.totalEnergy.toFixed(3)}J`
-                  ).join('\n'),
-                  'history'
+                  ).join('\n')
                 )}
                 className="btn btn-outline btn-sm"
               >

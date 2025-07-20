@@ -60,7 +60,7 @@ export default function ElectricFieldCalculator({
   });
 
   const [calculationHistory, setCalculationHistory] = useState<CalculationHistory[]>([]);
-  const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
+
   const [activeChart, setActiveChart] = useState<'breakdown' | 'field' | 'potential' | 'comparison'>('breakdown');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);
@@ -224,7 +224,11 @@ export default function ElectricFieldCalculator({
   ];
 
   // Custom tooltip for field chart
-  const FieldTooltip = ({ active, payload, label }: any) => {
+  const FieldTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number; name?: string }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">

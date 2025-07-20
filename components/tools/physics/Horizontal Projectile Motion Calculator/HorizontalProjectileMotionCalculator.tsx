@@ -48,7 +48,7 @@ export default function HorizontalProjectileMotionCalculator({
   const [results, setResults] = useState<ProjectileResults | null>(null);
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'trajectory' | 'velocity' | 'summary'>('trajectory');
-  const [copied, setCopied] = useState<null | 'summary' | 'data'>(null);
+
 
   // Calculate projectile motion
   const calculateProjectile = () => {
@@ -104,10 +104,8 @@ export default function HorizontalProjectileMotionCalculator({
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'data') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   // Data for velocity chart
@@ -125,12 +123,16 @@ export default function HorizontalProjectileMotionCalculator({
     { name: 'Impact Velocity', value: results.impactVelocity, unit: 'm/s' }
   ] : [];
 
-  const CustomTooltip = ({ active, payload, label }: any) => {
+  const CustomTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ name: string; value: number; color: string }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="p-3 shadow-lg rounded-md bg-base-100 border border-base-300">
           <p className="font-semibold">Time: {Number(label).toFixed(2)} s</p>
-          {payload.map((entry: any, index: number) => (
+          {payload.map((entry, index: number) => (
             <p key={index} style={{ color: entry.color }}>
               {`${entry.name}: ${entry.value.toFixed(2)} ${entry.unit || ''}`}
             </p>
@@ -141,7 +143,13 @@ export default function HorizontalProjectileMotionCalculator({
     return null;
   };
 
-  const TrajectoryTooltip = ({ active, payload, label }: any) => {
+  const TrajectoryTooltip = ({ active, payload }: {
+    active?: boolean;
+    payload?: Array<{ 
+      color: string; 
+      payload: { x: number; y: number; time: number } 
+    }>;
+  }) => {
     if (active && payload && payload.length) {
       const point = payload[0];
       return (
@@ -276,8 +284,7 @@ export default function HorizontalProjectileMotionCalculator({
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
-                  `Initial Height: ${inputs.initialHeight.toFixed(2)}m\nInitial Velocity: ${inputs.initialVelocity.toFixed(2)}m/s\nGravity: ${inputs.gravity.toFixed(2)}m/s²\nTime of Flight: ${results?.timeOfFlight.toFixed(2)}s\nRange: ${results?.range.toFixed(2)}m\nImpact Velocity: ${results?.impactVelocity.toFixed(2)}m/s\nMax Height: ${results?.maxHeight.toFixed(2)}m`,
-                  'summary'
+                  `Initial Height: ${inputs.initialHeight.toFixed(2)}m\nInitial Velocity: ${inputs.initialVelocity.toFixed(2)}m/s\nGravity: ${inputs.gravity.toFixed(2)}m/s²\nTime of Flight: ${results?.timeOfFlight.toFixed(2)}s\nRange: ${results?.range.toFixed(2)}m\nImpact Velocity: ${results?.impactVelocity.toFixed(2)}m/s\nMax Height: ${results?.maxHeight.toFixed(2)}m`
                 )}
                 disabled={!isCalculated}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"

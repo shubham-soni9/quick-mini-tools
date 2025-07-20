@@ -156,7 +156,7 @@ export default function DopplerEffectCalculator({
               <label className="label"><span className="label-text font-medium">Source Velocity (m/s)</span></label>
               <div className="flex gap-2">
                 <input type="number" value={sourceVelocity} onChange={(e) => setSourceVelocity(Number(e.target.value))} className="input input-bordered flex-1" />
-                <select value={sourceDirection} onChange={(e) => setSourceDirection(e.target.value as any)} className="select select-bordered">
+                <select value={sourceDirection} onChange={(e) => setSourceDirection(e.target.value as 'towards' | 'away')} className="select select-bordered">
                   <option value="towards">Towards Observer</option>
                   <option value="away">Away from Observer</option>
                 </select>
@@ -168,7 +168,7 @@ export default function DopplerEffectCalculator({
               <label className="label"><span className="label-text font-medium">Observer Velocity (m/s)</span></label>
               <div className="flex gap-2">
                 <input type="number" value={observerVelocity} onChange={(e) => setObserverVelocity(Number(e.target.value))} className="input input-bordered flex-1" />
-                <select value={observerDirection} onChange={(e) => setObserverDirection(e.target.value as any)} className="select select-bordered">
+                <select value={observerDirection} onChange={(e) => setObserverDirection(e.target.value as 'towards' | 'away')} className="select select-bordered">
                   <option value="towards">Towards Source</option>
                   <option value="away">Away from Source</option>
                 </select>

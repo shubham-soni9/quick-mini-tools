@@ -26,8 +26,7 @@ type FrictionCalculatorProps = {
 };
 
 export default function FrictionCalculator({ 
-  initialCoefficient = 0.3, 
-  initialNormalForce = 10 
+  initialCoefficient = 0.3
 }: FrictionCalculatorProps): React.JSX.Element {
   const [inputs, setInputs] = useState<FrictionInputs>({
     mass: 10,
@@ -40,7 +39,7 @@ export default function FrictionCalculator({
   const [results, setResults] = useState<FrictionResults | null>(null);
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'forces' | 'comparison'>('forces');
-  const [copied, setCopied] = useState<null | 'summary' | 'data'>(null);
+
 
   // Calculate friction forces
   const calculateFriction = () => {
@@ -93,10 +92,8 @@ export default function FrictionCalculator({
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'data') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   // Data for charts
@@ -111,12 +108,16 @@ export default function FrictionCalculator({
     { name: 'Kinetic Friction', value: parseFloat((results.maxStaticFriction * 0.8).toFixed(2)), color: '#8B5CF6' }
   ] : [];
 
-  const CustomTooltip = ({ active, payload, label }: any) => {
+  const CustomTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ name: string; value: number; color: string }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="p-3 shadow-lg rounded-md bg-base-100 border border-base-300">
           <p className="font-semibold">{label}</p>
-          {payload.map((entry: any, index: number) => (
+          {payload.map((entry, index: number) => (
             <p key={index} style={{ color: entry.color }}>
               {`${entry.name}: ${entry.value.toFixed(2)} N`}
             </p>

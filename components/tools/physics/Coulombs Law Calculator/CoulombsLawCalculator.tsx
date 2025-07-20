@@ -63,7 +63,7 @@ export default function CoulombsLawCalculator({
   });
 
   const [calculationHistory, setCalculationHistory] = useState<CalculationHistory[]>([]);
-  const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
+
   const [activeChart, setActiveChart] = useState<'breakdown' | 'force' | 'field' | 'comparison'>('breakdown');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);
@@ -223,7 +223,11 @@ export default function CoulombsLawCalculator({
   ];
 
   // Custom tooltip for force chart
-  const ForceTooltip = ({ active, payload, label }: any) => {
+  const ForceTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number; name?: string }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -241,7 +245,11 @@ export default function CoulombsLawCalculator({
   };
 
   // Custom tooltip for charge chart
-  const ChargeTooltip = ({ active, payload, label }: any) => {
+  const ChargeTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number; name?: string }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -256,7 +264,11 @@ export default function CoulombsLawCalculator({
   };
 
   // Custom tooltip for media comparison
-  const MediaTooltip = ({ active, payload, label }: any) => {
+  const MediaTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number; name?: string }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">

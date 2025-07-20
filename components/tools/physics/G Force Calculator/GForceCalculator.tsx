@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -56,7 +56,7 @@ export default function GForceCalculator() {
   });
 
   const [timeAnalysis, setTimeAnalysis] = useState<TimeAnalysis[]>([]);
-  const [copied, setCopied] = useState<null | 'summary' | 'analysis'>(null);
+
   const [calculationType, setCalculationType] = useState<'centripetal' | 'linear' | 'angular'>('centripetal');
   const [activeChart, setActiveChart] = useState<'gforce' | 'velocity' | 'acceleration' | 'comparison'>('gforce');
   const [isCalculated, setIsCalculated] = useState(false);
@@ -184,10 +184,8 @@ export default function GForceCalculator() {
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'analysis') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   // Clear all
@@ -210,13 +208,7 @@ export default function GForceCalculator() {
     setIsCalculated(false);
   };
 
-  // Prepare data for charts
-  const gForceData = timeAnalysis.map(item => ({
-    time: item.time,
-    gForce: item.gForce
-  }));
 
-  const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
 
   // Prepare comparison data
   const comparisonData = timeAnalysis.map(item => ({

@@ -49,7 +49,7 @@ export default function MomentumCalculator() {
 
   const [isCalculated, setIsCalculated] = useState(false);
   const [results, setResults] = useState<CalculationResult | null>(null);
-  const [copied, setCopied] = useState<null | 'summary' | 'table'>(null);
+
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;

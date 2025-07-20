@@ -2,8 +2,6 @@
 
 import { useState } from 'react';
 import {
-  LineChart,
-  Line,
   BarChart,
   Bar,
   XAxis,
@@ -47,7 +45,7 @@ export default function GroundSpeedCalculator() {
   const [results, setResults] = useState<FlightResults | null>(null);
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'wind' | 'speed' | 'radar'>('wind');
-  const [copied, setCopied] = useState<null | 'summary' | 'data'>(null);
+
 
   // Calculate ground speed and related parameters
   const calculateGroundSpeed = () => {
@@ -101,10 +99,8 @@ export default function GroundSpeedCalculator() {
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'data') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   // Data for wind analysis chart
@@ -138,12 +134,16 @@ export default function GroundSpeedCalculator() {
     }
   ] : [];
 
-  const CustomTooltip = ({ active, payload, label }: any) => {
+  const CustomTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ name: string; value: number; color: string }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="p-3 shadow-lg rounded-md bg-base-100 border border-base-300">
           <p className="font-semibold">{label}</p>
-          {payload.map((entry: any, index: number) => (
+          {payload.map((entry, index: number) => (
             <p key={index} style={{ color: entry.color }}>
               {`${entry.name}: ${entry.value.toFixed(2)} knots`}
             </p>
@@ -292,8 +292,7 @@ export default function GroundSpeedCalculator() {
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
-                  `True Airspeed: ${inputs.trueAirspeed.toFixed(2)}kts\nWind Speed: ${inputs.windSpeed.toFixed(2)}kts\nWind Direction: ${inputs.windDirection.toFixed(2)}°\nHeading: ${inputs.heading.toFixed(2)}°\nGround Speed: ${results?.groundSpeed.toFixed(2)}kts\nWind Correction: ${results?.windCorrectionAngle.toFixed(2)}°\nCourse: ${results?.course.toFixed(2)}°\nDrift Angle: ${results?.driftAngle.toFixed(2)}°`,
-                  'summary'
+                  `True Airspeed: ${inputs.trueAirspeed.toFixed(2)}kts\nWind Speed: ${inputs.windSpeed.toFixed(2)}kts\nWind Direction: ${inputs.windDirection.toFixed(2)}°\nHeading: ${inputs.heading.toFixed(2)}°\nGround Speed: ${results?.groundSpeed.toFixed(2)}kts\nWind Correction: ${results?.windCorrectionAngle.toFixed(2)}°\nCourse: ${results?.course.toFixed(2)}°\nDrift Angle: ${results?.driftAngle.toFixed(2)}°`
                 )}
                 disabled={!isCalculated}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -471,8 +470,7 @@ export default function GroundSpeedCalculator() {
                           onClick={() => copyToClipboard(
                             windData.map(row => 
                               `${row.component}: ${row.value.toFixed(2)}kts`
-                            ).join('\n'),
-                            'data'
+                            ).join('\n')
                           )}
                           disabled={windData.length === 0}
                           className="btn btn-outline btn-sm"

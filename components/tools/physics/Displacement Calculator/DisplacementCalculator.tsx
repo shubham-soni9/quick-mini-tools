@@ -52,7 +52,7 @@ export default function DisplacementCalculator({
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'displacement' | 'velocity'>('displacement');
   const [displayedRows, setDisplayedRows] = useState(10);
-  const [copied, setCopied] = useState<null | 'summary' | 'table'>(null);
+
 
   // --- Core Calculation Logic ---
   const calculateMotion = () => {
@@ -132,7 +132,11 @@ export default function DisplacementCalculator({
   };
   
   // --- Custom Chart Tooltips for better UX ---
-  const CustomTooltip = ({ active, payload, label }: any) => {
+  const CustomTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number; name?: string }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload;
       return (

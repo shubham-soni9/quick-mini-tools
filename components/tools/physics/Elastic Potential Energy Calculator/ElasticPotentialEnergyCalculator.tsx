@@ -2,8 +2,6 @@
 
 import { useState, useMemo } from 'react';
 import {
-  LineChart,
-  Line,
   AreaChart,
   Area,
   XAxis,
@@ -220,7 +218,7 @@ export default function ElasticPotentialEnergyCalculator() {
                                 unit={getChartDetails().unit}
                                 label={{ value: getChartDetails().label, angle: -90, position: 'insideLeft' }}
                             />
-                            <Tooltip formatter={(value, name) => [`${value} ${getChartDetails().unit}`, 'Displacement']} />
+                            <Tooltip formatter={(value) => [`${value} ${getChartDetails().unit}`, 'Displacement']} />
                             <Legend verticalAlign="top"/>
                             <Area 
                                 type="monotone" 

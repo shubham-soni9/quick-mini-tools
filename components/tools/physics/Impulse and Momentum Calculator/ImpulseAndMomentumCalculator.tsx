@@ -1,11 +1,9 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
-  BarChart,
-  Bar,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -45,7 +43,7 @@ type ImpulseAndMomentumCalculatorProps = {
 export default function ImpulseAndMomentumCalculator({ 
   initialMass = 1,
   initialVelocity = 10,
-  initialForce = 50,
+
   initialTime = 2
 }: ImpulseAndMomentumCalculatorProps) {
   const [data, setData] = useState<ImpulseMomentumData>({
@@ -63,7 +61,7 @@ export default function ImpulseAndMomentumCalculator({
   const [chartData, setChartData] = useState<ChartData[]>([]);
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'velocity' | 'momentum' | 'force'>('velocity');
-  const [copied, setCopied] = useState<null | 'summary' | 'chart'>(null);
+
 
   // Calculate impulse and momentum
   const calculateImpulseMomentum = () => {
@@ -105,10 +103,8 @@ export default function ImpulseAndMomentumCalculator({
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'chart') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   // Clear all
@@ -129,7 +125,11 @@ export default function ImpulseAndMomentumCalculator({
   };
 
   // Custom tooltips
-  const VelocityTooltip = ({ active, payload, label }: any) => {
+  const VelocityTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -143,7 +143,11 @@ export default function ImpulseAndMomentumCalculator({
     return null;
   };
 
-  const MomentumTooltip = ({ active, payload, label }: any) => {
+  const MomentumTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -157,7 +161,11 @@ export default function ImpulseAndMomentumCalculator({
     return null;
   };
 
-  const ForceTooltip = ({ active, payload, label }: any) => {
+  const ForceTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -263,8 +271,7 @@ export default function ImpulseAndMomentumCalculator({
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
-                  `Mass: ${data.mass} kg\nInitial Velocity: ${data.initialVelocity} m/s\nFinal Velocity: ${data.finalVelocity} m/s\nTime Interval: ${data.timeInterval} s\nImpulse: ${data.impulse.toFixed(3)} N⋅s\nMomentum Change: ${data.momentumChange.toFixed(3)} kg⋅m/s\nForce: ${data.force.toFixed(3)} N`,
-                  'summary'
+                  `Mass: ${data.mass} kg\nInitial Velocity: ${data.initialVelocity} m/s\nFinal Velocity: ${data.finalVelocity} m/s\nTime Interval: ${data.timeInterval} s\nImpulse: ${data.impulse.toFixed(3)} N⋅s\nMomentum Change: ${data.momentumChange.toFixed(3)} kg⋅m/s\nForce: ${data.force.toFixed(3)} N`
                 )}
                 disabled={!isCalculated}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"

@@ -246,7 +246,7 @@ export default function FrequencyCalculator() {
                             <CartesianGrid strokeDasharray="3 3" />
                             <XAxis dataKey="time" unit="s" label={{ value: 'Time (s)', position: 'insideBottom', offset: -10 }}/>
                             <YAxis label={{ value: 'Amplitude', angle: -90, position: 'insideLeft' }} domain={[-1.1, 1.1]}/>
-                            <Tooltip formatter={(value, name) => [typeof value === 'number' ? value.toFixed(3) : value, 'Amplitude']} />
+                            <Tooltip formatter={(value) => [typeof value === 'number' ? value.toFixed(3) : value, 'Amplitude']} />
                             <Legend verticalAlign="top"/>
                             <Line type="monotone" dataKey="amplitude" name="Waveform" stroke="#8884d8" strokeWidth={2} dot={false} />
                         </LineChart>

@@ -45,7 +45,7 @@ const ElectricFieldCalculatorAbout = () => {
               <div>
                 <h5 className="font-medium mb-2">Step 3: The Constant (k)</h5>
                 <p className="text-sm text-base-content/70">
-                  The calculation uses Coulomb's constant, `k ≈ 8.99 x 10⁹ N·m²/C²`. Our calculator handles this for you automatically.
+                  The calculation uses Coulomb's constant, k ≈ 8.99 x 10⁹ N·m²/C². Our calculator handles this for you automatically.
                 </p>
               </div>
               <div>
@@ -58,25 +58,25 @@ const ElectricFieldCalculatorAbout = () => {
 
             <h4 className="text-xl font-semibold mb-3">The Physics Engine: From Coulomb's Law to the Electric Field</h4>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              The concept of the electric field arises directly from Coulomb's Law, which describes the force between two point charges: `F = k * |q₁q₂| / r²`.
+              The concept of the electric field arises directly from Coulomb's Law, which describes the force between two point charges: F = k * |q₁q₂| / r².
             </p>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              If we consider `q₁` to be our source charge `Q` and `q₂` to be our small test charge `q`, the force on the test charge is `F = k * |Qq| / r²`.
-              As per our definition, the electric field `E` is `F/q`. So, we divide the force by our test charge `q`:
+              If we consider q₁ to be our source charge Q and q₂ to be our small test charge q, the force on the test charge is F = k * |Qq| / r².
+              As per our definition, the electric field E is F/q. So, we divide the force by our test charge q:
             </p>
              <p className="text-base-content/70 font-mono bg-base-200 p-3 rounded text-center text-lg">
-              E = (k * |Qq| / r²) / q  =>  E = k * |Q| / r²
+              E = (k * |Qq| / r²) / q  =&gt;  E = k * |Q| / r²
             </p>
              <p className="text-base-content/80 leading-relaxed mt-4">This is the powerful formula our calculator uses. Let's examine its components:</p>
             <ul className="text-base-content/70 list-disc list-inside space-y-2 mb-4">
                 <li><strong>E (Electric Field Strength):</strong> The magnitude of the field in N/C.</li>
                 <li><strong>k (Coulomb's Constant):</strong> A fundamental constant of nature that scales the force.</li>
                 <li><strong>Q (Source Charge):</strong> The strength of the field is directly proportional to the magnitude of the charge creating it. Double the charge, double the field strength.</li>
-                <li><strong>r (Distance):</strong> This is the most profound part. The field strength is proportional to `1/r²`. This is an **inverse square law**.</li>
+                <li><strong>r (Distance):</strong> This is the most profound part. The field strength is proportional to 1/r². This is an **inverse square law**.</li>
             </ul>
              <h5 className="font-medium mb-2">The Inverse Square Law</h5>
              <p className="text-base-content/80 leading-relaxed mb-4">
-                This `1/r²` relationship is fundamental to many fields in physics, including gravity. It means that the field's strength drops off extremely rapidly with distance.
+                This 1/r² relationship is fundamental to many fields in physics, including gravity. It means that the field's strength drops off extremely rapidly with distance.
             </p>
              <ul className="text-sm text-base-content/70 list-disc list-inside mt-2 space-y-2">
                 <li>If you **double** your distance from the charge, the field strength decreases to **one-fourth** (1/2²) of its original value.</li>
@@ -135,7 +135,7 @@ const ElectricFieldCalculatorAbout = () => {
               <div>
                 <h5 className="font-medium mb-2">Q: What's the difference between an electric field and electric force?</h5>
                 <p className="text-sm text-base-content/70">
-                  This is a crucial distinction. The **electric field** is a property of space created by a source charge `Q`. It exists at a point whether or not there is another charge there. The **electric force** is the push or pull that a test charge `q` *experiences* when it is placed within that field. The relationship is `Force = Field × charge` (`F = Eq`).
+                  This is a crucial distinction. The **electric field** is a property of space created by a source charge Q. It exists at a point whether or not there is another charge there. The **electric force** is the push or pull that a test charge q *experiences* when it is placed within that field. The relationship is Force = Field × charge (F = Eq).
                 </p>
               </div>
               <div>

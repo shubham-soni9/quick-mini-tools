@@ -53,7 +53,7 @@ export default function BlastRadiusCalculator() {
   });
 
   const [distanceAnalysis, setDistanceAnalysis] = useState<DistanceAnalysis[]>([]);
-  const [copied, setCopied] = useState<null | 'summary' | 'analysis'>(null);
+
   const [activeChart, setActiveChart] = useState<'overpressure' | 'impulse' | 'safety' | 'comparison'>('overpressure');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);
@@ -75,24 +75,24 @@ export default function BlastRadiusCalculator() {
   };
 
   // Calculate blast radius using Hopkinson scaling law
-  const calculateBlastRadiusValue = (tntEquivalent: number, distance: number): number => {
+  const calculateBlastRadiusValue = (tntEquivalent: number): number => {
     // Hopkinson scaling: R = k * (W^(1/3)) where W is TNT equivalent mass
     const k = 0.1; // Empirical constant
     return k * Math.pow(tntEquivalent, 1/3);
   };
 
   // Calculate overpressure using modified Friedlander equation
-  const calculateOverpressure = (tntEquivalent: number, distance: number, atmosphericPressure: number): number => {
+  const calculateOverpressure = (tntEquivalent: number, distance: number): number => {
     // Scaled distance: Z = R / W^(1/3)
     const scaledDistance = distance / Math.pow(tntEquivalent, 1/3);
     
     // Simplified overpressure calculation
     if (scaledDistance < 0.5) {
-      return atmosphericPressure * 10; // Very close to explosion
+      return 101.325 * 10; // Very close to explosion
     } else if (scaledDistance < 2) {
-      return atmosphericPressure * (1 + 2 / scaledDistance);
+      return 101.325 * (1 + 2 / scaledDistance);
     } else {
-      return atmosphericPressure * (1 + 0.5 / scaledDistance);
+      return 101.325 * (1 + 0.5 / scaledDistance);
     }
   };
 
@@ -104,7 +104,7 @@ export default function BlastRadiusCalculator() {
   };
 
   // Calculate safety distance based on overpressure thresholds
-  const calculateSafetyDistance = (tntEquivalent: number, atmosphericPressure: number): number => {
+  const calculateSafetyDistance = (tntEquivalent: number): number => {
     // Safety threshold: 3.5 kPa (0.5 psi) for minor damage
     const safetyOverpressure = 3.5;
     const scaledDistance = Math.sqrt(tntEquivalent) / safetyOverpressure;
@@ -112,12 +112,12 @@ export default function BlastRadiusCalculator() {
   };
 
   // Calculate distance analysis for charting
-  const calculateDistanceAnalysis = (tntEquivalent: number, atmosphericPressure: number): DistanceAnalysis[] => {
+  const calculateDistanceAnalysis = (tntEquivalent: number): DistanceAnalysis[] => {
     const analysis: DistanceAnalysis[] = [];
     const maxDistance = Math.max(blastDetails.distance * 2, 50);
     
     for (let dist = 1; dist <= maxDistance; dist += maxDistance / 20) {
-      const overpressure = calculateOverpressure(tntEquivalent, dist, atmosphericPressure);
+      const overpressure = calculateOverpressure(tntEquivalent, dist);
       const impulse = calculateImpulse(overpressure, dist, tntEquivalent);
       const safetyFactor = overpressure < 3.5 ? 1 : overpressure / 3.5;
       
@@ -140,12 +140,12 @@ export default function BlastRadiusCalculator() {
       blastDetails.customTNTEquivalent
     );
     
-    const blastRadius = calculateBlastRadiusValue(tntEquivalent, blastDetails.distance);
-    const overpressure = calculateOverpressure(tntEquivalent, blastDetails.distance, blastDetails.atmosphericPressure);
+    const blastRadius = calculateBlastRadiusValue(tntEquivalent);
+    const overpressure = calculateOverpressure(tntEquivalent, blastDetails.distance);
     const impulse = calculateImpulse(overpressure, blastDetails.distance, tntEquivalent);
-    const safetyDistance = calculateSafetyDistance(tntEquivalent, blastDetails.atmosphericPressure);
+    const safetyDistance = calculateSafetyDistance(tntEquivalent);
     
-    const analysis = calculateDistanceAnalysis(tntEquivalent, blastDetails.atmosphericPressure);
+    const analysis = calculateDistanceAnalysis(tntEquivalent);
 
     setBlastDetails(prev => ({
       ...prev,
@@ -159,12 +159,7 @@ export default function BlastRadiusCalculator() {
     setIsCalculated(true);
   };
 
-  // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'analysis') => {
-    navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
-  };
+
 
   // Clear all
   const clearAll = () => {
@@ -197,7 +192,7 @@ export default function BlastRadiusCalculator() {
   // Custom tooltip for distance analysis
   const DistanceTooltip = ({ active, payload, label }: {
     active?: boolean;
-    payload?: Array<{ dataKey: string; value: number }>;
+    payload?: Array<{ dataKey: string; value: number; name?: string }>;
     label?: string;
   }) => {
     if (active && payload && payload.length) {
@@ -241,7 +236,7 @@ export default function BlastRadiusCalculator() {
               </label>
               <select
                 value={blastDetails.explosiveType}
-                onChange={(e) => setBlastDetails({ ...blastDetails, explosiveType: e.target.value as any })}
+                onChange={(e) => setBlastDetails({ ...blastDetails, explosiveType: e.target.value as BlastRadiusDetails['explosiveType'] })}
                 className="select select-bordered w-full"
               >
                 <option value="TNT">TNT (Trinitrotoluene)</option>

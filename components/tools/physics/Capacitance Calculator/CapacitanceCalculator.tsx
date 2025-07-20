@@ -63,7 +63,7 @@ const CapacitanceCalculator = ({
   });
 
   const [calculationHistory, setCalculationHistory] = useState<CalculationHistory[]>([]);
-  const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
+
   const [activeChart, setActiveChart] = useState<'breakdown' | 'energy' | 'charge' | 'comparison'>('breakdown');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);

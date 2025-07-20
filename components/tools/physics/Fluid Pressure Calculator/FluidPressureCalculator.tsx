@@ -13,9 +13,7 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  ResponsiveContainer,
-  AreaChart,
-  Area
+  ResponsiveContainer
 } from 'recharts';
 
 interface FluidPressureInputs {
@@ -59,7 +57,16 @@ export default function FluidPressureCalculator({
   });
   const [result, setResult] = useState<CalculationResult | null>(null);
   const [error, setError] = useState("");
-  const [history, setHistory] = useState<any[]>([]);
+  const [history, setHistory] = useState<Array<{
+    mode: string;
+    depth: number;
+    fluidDensity: number;
+    atmosphericPressure: number;
+    hydrostaticPressure: number;
+    totalPressure: number;
+    pressureInKPa: number;
+    timestamp: Date;
+  }>>([]);
   const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
   const [activeChart, setActiveChart] = useState<'pressure_depth' | 'fluid_comparison' | 'pressure_breakdown'>('pressure_depth');
   const [isCalculated, setIsCalculated] = useState(false);
@@ -222,7 +229,7 @@ export default function FluidPressureCalculator({
   });
 
   // Chart data: fluid comparison
-  const fluidComparisonData = Object.entries(fluids).map(([key, fluid]) => {
+  const fluidComparisonData = Object.entries(fluids).map(([, fluid]) => {
     const hydrostaticPressure = calculateHydrostaticPressure(fluid.density, inputs.depth);
     const totalPressure = calculateTotalPressure(inputs.atmosphericPressure, hydrostaticPressure);
     return {
@@ -249,7 +256,11 @@ export default function FluidPressureCalculator({
   const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
 
   // Custom tooltips
-  const PressureDepthTooltip = ({ active, payload, label }: any) => {
+  const PressureDepthTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number; name?: string }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -263,7 +274,11 @@ export default function FluidPressureCalculator({
     return null;
   };
 
-  const FluidTooltip = ({ active, payload, label }: any) => {
+  const FluidTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number; name?: string }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -395,8 +410,8 @@ export default function FluidPressureCalculator({
                     value={inputs.selectedFluid}
                     onChange={e => setInputs({ ...inputs, selectedFluid: e.target.value })}
                   >
-                    {Object.entries(fluids).map(([key, fluid]) => (
-                      <option key={key} value={key}>
+                    {Object.entries(fluids).map(([fluidKey, fluid]) => (
+                      <option key={fluidKey} value={fluidKey}>
                         {fluid.name} ({fluid.density} kg/m³)
                       </option>
                     ))}

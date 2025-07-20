@@ -57,7 +57,7 @@ const AngleOfBankingCalculatorAbout = () => {
               The secret lies in resolving the tilted Normal Force into two components: a vertical component and a horizontal component.
             </p>
             <ul className="list-disc list-inside mb-4 space-y-2">
-                <li><strong>Vertical Component (Ncosθ):</strong> This part of the Normal Force pushes straight up. At the ideal speed, it perfectly balances the downward force of gravity, so the car doesn't fly up or sink into the road. `Ncosθ = mg`.</li>
+                <li><strong>Vertical Component (Ncosθ):</strong> This part of the Normal Force pushes straight up. At the ideal speed, it perfectly balances the downward force of gravity, so the car doesn't fly up or sink into the road. Ncosθ = mg.</li>
                 <li><strong>Horizontal Component (Nsinθ):</strong> This is the magic. This part of the Normal Force points directly towards the center of the turn. It provides the necessary **centripetal force** to make the car turn, without any need for friction!</li>
             </ul>
 
@@ -86,7 +86,7 @@ const AngleOfBankingCalculatorAbout = () => {
                 <li><strong>r</strong> is the radius of the curve.</li>
             </ul>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              Our calculator takes your desired speed and turn radius, and uses this formula (specifically, the arctan function) to solve for the ideal angle `θ`.
+              Our calculator takes your desired speed and turn radius, and uses this formula (specifically, the arctan function) to solve for the ideal angle θ.
             </p>
             
             <h2 className="text-2xl font-semibold mb-3 border-b pb-2">How to Use the Angle of Banking Calculator</h2>
@@ -118,9 +118,9 @@ const AngleOfBankingCalculatorAbout = () => {
                 <ul className="space-y-1 text-sm text-base-content/80 mb-3">
                     <li>• <strong>Step 1: Convert Speed.</strong> First, convert the speed to m/s. 80 km/h ≈ 22.22 m/s.</li>
                     <li>• <strong>Inputs:</strong> v = 22.22 m/s, r = 150 m, g = 9.81 m/s².</li>
-                    <li>• <strong>Formula:</strong> `tan(θ) = v² / (g * r)`</li>
-                    <li>• <strong>Calculation:</strong> `tan(θ) = (22.22)² / (9.81 * 150)` => `tan(θ) = 493.7 / 1471.5 ≈ 0.3355`.</li>
-                    <li>• <strong>Find the Angle:</strong> `θ = arctan(0.3355) ≈ 18.54` degrees.</li>
+                    <li>• <strong>Formula:</strong> tan(θ) = v² / (g * r)</li>
+                    <li>• <strong>Calculation:</strong> tan(θ) = (22.22)² / (9.81 * 150) =&gt; tan(θ) = 493.7 / 1471.5 ≈ 0.3355</li>
+                    <li>• <strong>Find the Angle:</strong> θ = arctan(0.3355) ≈ 18.54 degrees</li>
                     <li>• <strong>Result:</strong> The engineer should design the off-ramp with a banking angle of approximately 18.5 degrees.</li>
                 </ul>
             </div>
@@ -159,7 +159,7 @@ const AngleOfBankingCalculatorAbout = () => {
                 <div>
                   <h4 className="font-medium mb-2">Q: Why are bobsled or velodrome tracks so steeply banked?</h4>
                   <p className="text-sm text-base-content/70">
-                    Looking at the formula `tan(θ) = v² / (g * r)`, we can see what increases the angle `θ`. Bobsleds and track cyclists travel at very high speeds (large `v`) around very tight turns (small `r`). A large numerator and a small denominator result in a very large value for `tan(θ)`, which corresponds to a very steep angle, sometimes exceeding 60 degrees!
+                    Looking at the formula tan(θ) = v² / (g * r), we can see what increases the angle θ. Bobsleds and track cyclists travel at very high speeds (large v) around very tight turns (small r). A large numerator and a small denominator result in a very large value for tan(θ), which corresponds to a very steep angle, sometimes exceeding 60 degrees!
                   </p>
                 </div>
                  <div>

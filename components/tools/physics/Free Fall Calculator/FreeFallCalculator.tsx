@@ -45,7 +45,7 @@ export default function FreeFallCalculator() {
   const [timeSeriesData, setTimeSeriesData] = useState<TimeDataPoint[]>([]);
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'height' | 'velocity'>('height');
-  const [copied, setCopied] = useState<null | 'summary' | 'data'>(null);
+
 
   // --- Core Physics Calculation ---
   const calculateFreeFall = () => {
@@ -138,14 +138,18 @@ export default function FreeFallCalculator() {
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'data') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   // --- Custom Tooltips for Charts ---
-  const CustomTooltip = ({ active, payload, label, unit, name }: any) => {
+  const CustomTooltip = ({ active, payload, label, unit, name }: {
+    active?: boolean;
+    payload?: Array<{ value: number; color?: string }>;
+    label?: string;
+    unit?: string;
+    name?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="p-3 shadow-lg rounded-md bg-base-100 border border-base-300">

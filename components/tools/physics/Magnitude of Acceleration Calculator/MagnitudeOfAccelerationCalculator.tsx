@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -53,7 +53,7 @@ export default function MagnitudeOfAccelerationCalculator() {
   const [chartData, setChartData] = useState<ChartData[]>([]);
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'velocity' | 'acceleration' | 'force'>('velocity');
-  const [copied, setCopied] = useState<null | 'summary' | 'chart'>(null);
+
 
   // Calculate acceleration magnitude
   const calculateAcceleration = () => {
@@ -116,10 +116,8 @@ export default function MagnitudeOfAccelerationCalculator() {
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'chart') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   // Clear all
@@ -141,7 +139,11 @@ export default function MagnitudeOfAccelerationCalculator() {
   };
 
   // Custom tooltips
-  const VelocityTooltip = ({ active, payload, label }: any) => {
+  const VelocityTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -155,7 +157,11 @@ export default function MagnitudeOfAccelerationCalculator() {
     return null;
   };
 
-  const AccelerationTooltip = ({ active, payload, label }: any) => {
+  const AccelerationTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -169,7 +175,11 @@ export default function MagnitudeOfAccelerationCalculator() {
     return null;
   };
 
-  const ForceTooltip = ({ active, payload, label }: any) => {
+  const ForceTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -371,8 +381,7 @@ export default function MagnitudeOfAccelerationCalculator() {
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
-                  `Method: ${data.method}\nAcceleration Magnitude: ${data.magnitude.toFixed(3)} m/s²\n${data.method === 'force' ? `Mass: ${data.mass} kg\nForce: ${data.force} N` : ''}${data.method === 'velocity' ? `Initial Velocity: ${data.initialVelocity} m/s\nFinal Velocity: ${data.finalVelocity} m/s\nTime: ${data.timeInterval} s` : ''}${data.method === 'components' ? `X: ${data.accelerationX} m/s²\nY: ${data.accelerationY} m/s²\nZ: ${data.accelerationZ} m/s²` : ''}`,
-                  'summary'
+                  `Method: ${data.method}\nAcceleration Magnitude: ${data.magnitude.toFixed(3)} m/s²\n${data.method === 'force' ? `Mass: ${data.mass} kg\nForce: ${data.force} N` : ''}${data.method === 'velocity' ? `Initial Velocity: ${data.initialVelocity} m/s\nFinal Velocity: ${data.finalVelocity} m/s\nTime: ${data.timeInterval} s` : ''}${data.method === 'components' ? `X: ${data.accelerationX} m/s²\nY: ${data.accelerationY} m/s²\nZ: ${data.accelerationZ} m/s²` : ''}`
                 )}
                 disabled={!isCalculated}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"

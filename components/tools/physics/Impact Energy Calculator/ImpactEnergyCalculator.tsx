@@ -2,8 +2,6 @@
 
 import { useState, useMemo } from 'react';
 import {
-  LineChart,
-  Line,
   AreaChart,
   Area,
   XAxis,
@@ -216,7 +214,7 @@ export default function ImpactEnergyCalculator({
                                 tickFormatter={(value) => new Intl.NumberFormat('en-US', { notation: 'compact', compactDisplay: 'short' }).format(value)}
                                 label={{ value: 'Energy (J)', angle: -90, position: 'insideLeft' }}
                             />
-                            <Tooltip formatter={(value: number, name) => [value.toLocaleString(), 'Energy']} />
+                            <Tooltip formatter={(value: number) => [value.toLocaleString(), 'Energy']} />
                             <Legend verticalAlign="top"/>
                             <Area 
                                 type="monotone" 
@@ -235,7 +233,7 @@ export default function ImpactEnergyCalculator({
                            <CartesianGrid strokeDasharray="3 3" />
                            <XAxis type="number" tickFormatter={(value) => new Intl.NumberFormat('en-US', { notation: 'compact', compactDisplay: 'short' }).format(value)}/>
                            <YAxis type="category" dataKey="name" width={100}/>
-                           <Tooltip formatter={(value: number, name, props) => [`${value.toLocaleString()} ${props.payload.unit}`]}/>
+                           <Tooltip formatter={(value: number, props) => [`${value.toLocaleString()} ${props.payload.unit}`]}/>
                            <Legend />
                            <Bar dataKey="value" name="Calculated Value">
                                {comparisonData.map((entry, index) => (

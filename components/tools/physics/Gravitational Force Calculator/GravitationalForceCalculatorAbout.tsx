@@ -111,8 +111,8 @@ const GravitationalForceCalculatorAbout = () => {
                 <p className="italic text-base-content/70 mb-3">Calculate the gravitational force between a 70 kg person and an 80 kg person standing 1 meter apart.</p>
                 <ul className="space-y-1 text-sm text-base-content/80 mb-3">
                     <li>• <strong>Inputs:</strong> m₁ = 70 kg, m₂ = 80 kg, r = 1 m.</li>
-                    <li>• <strong>Formula:</strong> `F = G * (m₁ * m₂) / r²`</li>
-                    <li>• <strong>Calculation:</strong> `F = (6.674e-11) * (70 * 80) / 1²` => `F = (6.674e-11) * 5600 ≈ 3.74 × 10⁻⁷ N`.</li>
+                    <li>• <strong>Formula:</strong> F = G * (m₁ * m₂) / r²</li>
+                    <li>• <strong>Calculation:</strong> F = (6.674e-11) * (70 * 80) / 1² =&gt; F = (6.674e-11) * 5600 ≈ 3.74 × 10⁻⁷ N</li>
                     <li>• <strong>Result:</strong> The force is 0.000000374 Newtons. This is an incredibly tiny, utterly negligible force, which is why we don't feel ourselves being pulled towards other people. It highlights just how weak gravity is on a human scale.</li>
                 </ul>
             </div>
@@ -128,24 +128,24 @@ const GravitationalForceCalculatorAbout = () => {
                             <li>Distance (r): 384,400 km = 3.844 × 10⁸ m</li>
                         </ul>
                     </li>
-                    <li>• <strong>Formula:</strong> `F = G * (m₁ * m₂) / r²`</li>
-                    <li>• <strong>Calculation:</strong> `F = (6.674e-11) * (5.972e24 * 7.342e22) / (3.844e8)²`</li>
-                    <li>• <strong>Result:</strong> `F ≈ 1.98 × 10²⁰ N`.</li>
+                    <li>• <strong>Formula:</strong> F = G * (m₁ * m₂) / r²</li>
+                    <li>• <strong>Calculation:</strong> F = (6.674e-11) * (5.972e24 * 7.342e22) / (3.844e8)²</li>
+                    <li>• <strong>Result:</strong> F ≈ 1.98 × 10²⁰ N</li>
                     <li>• <strong>Interpretation:</strong> This is an unimaginably colossal force—nearly 200 quintillion Newtons! This is the centripetal force that constantly pulls the Moon towards the Earth, preventing it from flying off into space.</li>
                 </ul>
             </div>
 
-            <h2 className="text-2xl font-semibold mb-3 border-b pb-2">From Universal Law to `g = 9.81 m/s²`</h2>
+            <h2 className="text-2xl font-semibold mb-3 border-b pb-2">From Universal Law to g = 9.81 m/s²</h2>
             <p className="text-base-content/80 leading-relaxed mb-4">
-                Where does the familiar `g = 9.81 m/s²` come from? It's derived directly from Newton's Universal Law! We can calculate the force of gravity on a person (let's say you, with mass `m_you`) standing on the Earth's surface. This force is what we call your weight.
+                Where does the familiar g = 9.81 m/s² come from? It's derived directly from Newton's Universal Law! We can calculate the force of gravity on a person (let's say you, with mass m_you) standing on the Earth's surface. This force is what we call your weight.
             </p>
-            <p className="font-mono text-center mb-4">`Weight = G * (m_earth * m_you) / r_earth²`</p>
+            <p className="font-mono text-center mb-4">Weight = G * (m_earth * m_you) / r_earth²</p>
             <p className="text-base-content/80 leading-relaxed mb-4">
-                But we also know from Newton's Second Law that `Force = mass * acceleration`, so `Weight = m_you * g`. If we set these two expressions for weight equal to each other:
+                But we also know from Newton's Second Law that Force = mass * acceleration, so Weight = m_you * g. If we set these two expressions for weight equal to each other:
             </p>
-            <p className="font-mono text-center mb-4">`m_you * g = G * (m_earth * m_you) / r_earth²`</p>
+            <p className="font-mono text-center mb-4">m_you * g = G * (m_earth * m_you) / r_earth²</p>
             <p className="text-base-content/80 leading-relaxed mb-4">
-                Your mass, `m_you`, appears on both sides and cancels out! We are left with a formula for `g` itself:
+                Your mass, m_you, appears on both sides and cancels out! We are left with a formula for g itself:
             </p>
             <div className="bg-base-200 p-4 rounded-lg my-4 text-center font-mono text-lg md:text-xl">
               g = (G * m_earth) / r_earth²

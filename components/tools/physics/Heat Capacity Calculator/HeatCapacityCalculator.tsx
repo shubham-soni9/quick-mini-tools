@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
@@ -14,9 +14,7 @@ import {
   ResponsiveContainer,
   PieChart,
   Pie,
-  Cell,
-  AreaChart,
-  Area
+  Cell
 } from 'recharts';
 
 interface HeatCapacityDetails {
@@ -56,7 +54,7 @@ export default function HeatCapacityCalculator() {
   });
 
   const [history, setHistory] = useState<CalculationHistory[]>([]);
-  const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
+
   const [activeChart, setActiveChart] = useState<'energy' | 'temperature' | 'material' | 'comparison'>('energy');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);
@@ -109,10 +107,8 @@ export default function HeatCapacityCalculator() {
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'history') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   // Clear all
@@ -282,8 +278,7 @@ export default function HeatCapacityCalculator() {
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
-                  `Mass: ${details.mass} kg\nMaterial: ${details.material}\nTemperature Change: ${details.finalTemp - details.initialTemp}°C\nHeat Energy: ${details.heatEnergy.toFixed(2)} J\nHeat Capacity: ${details.heatCapacity.toFixed(2)} J/K`,
-                  'summary'
+                  `Mass: ${details.mass} kg\nMaterial: ${details.material}\nTemperature Change: ${details.finalTemp - details.initialTemp}°C\nHeat Energy: ${details.heatEnergy.toFixed(2)} J\nHeat Capacity: ${details.heatCapacity.toFixed(2)} J/K`
                 )}
                 disabled={!isCalculated}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -587,8 +582,7 @@ export default function HeatCapacityCalculator() {
                 onClick={() => copyToClipboard(
                   history.map(calc => 
                     `${calc.material}: ${calc.mass}kg, ${calc.heatEnergy.toFixed(2)}J (ΔT: ${calc.finalTemp - calc.initialTemp}°C)`
-                  ).join('\n'),
-                  'history'
+                  ).join('\n')
                 )}
                 className="btn btn-outline btn-sm"
               >

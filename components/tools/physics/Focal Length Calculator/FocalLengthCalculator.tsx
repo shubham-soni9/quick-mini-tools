@@ -18,6 +18,7 @@ import {
   AreaChart,
   Area
 } from 'recharts';
+import { PhysicsTooltipProps } from '../../../../lib/types';
 
 interface FocalLengthData {
   objectDistance: number;
@@ -48,7 +49,7 @@ export default function FocalLengthCalculator() {
   });
 
   const [isCalculated, setIsCalculated] = useState(false);
-  const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
+
   const [activeChart, setActiveChart] = useState<'relationship' | 'magnification' | 'power' | 'comparison'>('relationship');
   const [calculationHistory, setCalculationHistory] = useState<CalculationHistory[]>([]);
   const [showAdvanced, setShowAdvanced] = useState(false);
@@ -107,10 +108,8 @@ export default function FocalLengthCalculator() {
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'history') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   // Clear all
@@ -161,7 +160,7 @@ export default function FocalLengthCalculator() {
   const COLORS = ['#0088FE', '#FF8042', '#FFBB28', '#00C49F'];
 
   // Custom tooltips
-  const RelationshipTooltip = ({ active, payload, label }: any) => {
+  const RelationshipTooltip = ({ active, payload, label }: PhysicsTooltipProps) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -175,7 +174,7 @@ export default function FocalLengthCalculator() {
     return null;
   };
 
-  const MagnificationTooltip = ({ active, payload, label }: any) => {
+  const MagnificationTooltip = ({ active, payload, label }: PhysicsTooltipProps) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">

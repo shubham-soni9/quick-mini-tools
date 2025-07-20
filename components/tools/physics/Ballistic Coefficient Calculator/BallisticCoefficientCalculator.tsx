@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { CustomTooltipProps } from '../../../lib/types';
 import {
   LineChart,
@@ -17,7 +17,6 @@ import {
 
 // Constants for physics calculations
 const GRAVITY_IMPERIAL = 32.174; // ft/s^2
-const GRAVITY_METRIC = 9.80665; // m/s^2
 
 // Conversion factors
 const METERS_TO_YARDS = 1.09361;
@@ -26,8 +25,7 @@ const FPS_TO_MPS = 0.3048;
 const MPS_TO_FPS = 1 / FPS_TO_MPS;
 const GRAINS_TO_GRAMS = 0.0647989;
 const GRAMS_TO_GRAINS = 1 / GRAINS_TO_GRAMS;
-const INCHES_TO_METERS = 0.0254;
-const METERS_TO_INCHES = 1 / INCHES_TO_METERS;
+
 
 interface BallisticsInput {
   muzzleVelocity: number;
@@ -86,8 +84,7 @@ export default function BallisticCoefficientCalculator() {
   const [ballisticsTable, setBallisticsTable] = useState<TrajectoryPoint[]>([]);
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'trajectory' | 'velocity' | 'energy'>('trajectory');
-  const [showAdvanced, setShowAdvanced] = useState(false);
-  const [copied, setCopied] = useState<null | 'summary' | 'table'>(null);
+
 
   // --- Core Ballistics Calculation (Simplified G1 Model) ---
   const calculateTrajectory = () => {
@@ -122,7 +119,7 @@ export default function BallisticCoefficientCalculator() {
     const angle_rad = Math.atan((dropAtZero_ft - sightHeight_ft) / (zero_yards * 3));
     
     // --- Step 2: Simulate the trajectory with the calculated angle ---
-    let v = vel_fps;
+    const v = vel_fps;
     let x = 0; // horizontal range in feet
     let y = -sightHeight_ft; // vertical position in feet
     let t = 0;
@@ -190,7 +187,7 @@ export default function BallisticCoefficientCalculator() {
       return (weight_grains * Math.pow(velocity_fps, 2)) / 450400;
   }
 
-  const handleUnitChange = (type: keyof Units, value: any) => {
+  const handleUnitChange = (type: keyof Units, value: string) => {
     const newUnits = { ...units, [type]: value };
     const newInputs = { ...inputs };
 

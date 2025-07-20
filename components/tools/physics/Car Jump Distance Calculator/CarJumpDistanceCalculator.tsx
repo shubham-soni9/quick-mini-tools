@@ -52,7 +52,7 @@ export default function CarJumpCalculator() {
   const [trajectory, setTrajectory] = useState<TrajectoryPoint[]>([]);
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);
-  const [copied, setCopied] = useState<null | 'summary' | 'table'>(null);
+
 
   // --- PHYSICS & CALCULATION LOGIC ---
 
@@ -151,10 +151,9 @@ export default function CarJumpCalculator() {
     URL.revokeObjectURL(url);
   };
 
-  const CustomTooltip = ({ active, payload, label }: {
+  const CustomTooltip = ({ active, payload }: {
     active?: boolean;
     payload?: Array<{ payload: { x: number }; value: number }>;
-    label?: string;
   }) => {
     if (active && payload && payload.length) {
       const heightUnit = params.heightUnit === 'm' ? 'm' : 'ft';

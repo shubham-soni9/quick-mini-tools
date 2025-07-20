@@ -56,7 +56,7 @@ export default function MagneticFieldCalculator() {
   });
 
   const [calculationHistory, setCalculationHistory] = useState<CalculationHistory[]>([]);
-  const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
+
   const [activeChart, setActiveChart] = useState<'breakdown' | 'field' | 'force' | 'comparison'>('breakdown');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);
@@ -139,10 +139,8 @@ export default function MagneticFieldCalculator() {
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'history') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   // Clear all
@@ -225,7 +223,11 @@ export default function MagneticFieldCalculator() {
   ];
 
   // Custom tooltip for field chart
-  const FieldTooltip = ({ active, payload, label }: any) => {
+  const FieldTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -355,8 +357,7 @@ export default function MagneticFieldCalculator() {
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
-                  `Field Strength: ${magneticFieldDetails.fieldStrength.toExponential(2)} T\nForce: ${magneticFieldDetails.force.toExponential(2)} N\nFlux: ${magneticFieldDetails.flux.toExponential(2)} Wb`,
-                  'summary'
+                  `Field Strength: ${magneticFieldDetails.fieldStrength.toExponential(2)} T\nForce: ${magneticFieldDetails.force.toExponential(2)} N\nFlux: ${magneticFieldDetails.flux.toExponential(2)} Wb`
                 )}
                 disabled={magneticFieldDetails.fieldStrength === 0}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -658,8 +659,7 @@ export default function MagneticFieldCalculator() {
                 onClick={() => copyToClipboard(
                   calculationHistory.map(calc => 
                     `Current: ${calc.current}A, Distance: ${calc.distance}m, Field: ${calc.fieldStrength.toExponential(2)}T, Force: ${calc.force.toExponential(2)}N`
-                  ).join('\n'),
-                  'history'
+                  ).join('\n')
                 )}
                 className="btn btn-outline btn-sm"
               >

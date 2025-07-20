@@ -53,7 +53,7 @@ export default function MagnificationCalculator() {
   });
 
   const [isCalculated, setIsCalculated] = useState(false);
-  const [copied, setCopied] = useState<null | 'summary' | 'history'>(null);
+
   const [activeChart, setActiveChart] = useState<'magnification' | 'height' | 'distance' | 'comparison'>('magnification');
   const [calculationHistory, setCalculationHistory] = useState<CalculationHistory[]>([]);
   const [showAdvanced, setShowAdvanced] = useState(false);
@@ -123,10 +123,8 @@ export default function MagnificationCalculator() {
   };
 
   // Copy to clipboard
-  const copyToClipboard = (content: string, type: 'summary' | 'history') => {
+  const copyToClipboard = (content: string) => {
     navigator.clipboard.writeText(content);
-    setCopied(type);
-    setTimeout(() => setCopied(null), 1000);
   };
 
   // Clear all
@@ -177,7 +175,11 @@ export default function MagnificationCalculator() {
   const COLORS = ['#0088FE', '#FF8042', '#FFBB28', '#00C49F'];
 
   // Custom tooltips
-  const MagnificationTooltip = ({ active, payload, label }: any) => {
+  const MagnificationTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -191,7 +193,11 @@ export default function MagnificationCalculator() {
     return null;
   };
 
-  const HeightTooltip = ({ active, payload, label }: any) => {
+  const HeightTooltip = ({ active, payload, label }: {
+    active?: boolean;
+    payload?: Array<{ value: number }>;
+    label?: string;
+  }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-white p-3 shadow-md rounded-md border border-gray-200">
@@ -316,8 +322,7 @@ export default function MagnificationCalculator() {
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => copyToClipboard(
-                  `Object Height: ${magnificationData.objectHeight} cm\nImage Height: ${magnificationData.imageHeight} cm\nObject Distance: ${magnificationData.objectDistance} cm\nImage Distance: ${magnificationData.imageDistance} cm\nMagnification: ${magnificationData.magnification}x\nImage Type: ${magnificationData.isReal ? 'Real' : 'Virtual'}\nOrientation: ${magnificationData.isUpright ? 'Upright' : 'Inverted'}`,
-                  'summary'
+                  `Object Height: ${magnificationData.objectHeight} cm\nImage Height: ${magnificationData.imageHeight} cm\nObject Distance: ${magnificationData.objectDistance} cm\nImage Distance: ${magnificationData.imageDistance} cm\nMagnification: ${magnificationData.magnification}x\nImage Type: ${magnificationData.isReal ? 'Real' : 'Virtual'}\nOrientation: ${magnificationData.isUpright ? 'Upright' : 'Inverted'}`
                 )}
                 disabled={!isCalculated}
                 className="btn btn-primary btn-sm gap-1 sm:gap-2 shadow-sm hover:shadow-md transition-all duration-200"
@@ -555,8 +560,7 @@ export default function MagnificationCalculator() {
                 onClick={() => copyToClipboard(
                   calculationHistory.map(h => 
                     `Object: ${h.objectHeight}cm, Image: ${h.imageHeight}cm, Object Dist: ${h.objectDistance}cm, Image Dist: ${h.imageDistance}cm, Magnification: ${h.magnification}x`
-                  ).join('\n'),
-                  'history'
+                  ).join('\n')
                 )}
                 className="btn btn-outline btn-sm"
               >
