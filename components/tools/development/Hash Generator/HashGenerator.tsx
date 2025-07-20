@@ -41,6 +41,7 @@ export default function HashGenerator() {
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'performance' | 'length' | 'distribution'>('performance');
+  const [isChartLoading, setIsChartLoading] = useState(false);
   const [hashStats, setHashStats] = useState<HashStats>({
     totalHashes: 0,
     averageLength: 0,
@@ -192,6 +193,7 @@ export default function HashGenerator() {
       slowestAlgorithm: '',
       mostCommonLength: 0
     });
+    setIsChartLoading(false);
   };
 
   // Clear results when input or algorithms change
@@ -274,6 +276,19 @@ export default function HashGenerator() {
       );
     }
     return null;
+  };
+
+  // Handle chart switching with background processing
+  const handleChartSwitch = async (chartType: 'performance' | 'length' | 'distribution') => {
+    if (activeChart === chartType) return;
+    
+    setIsChartLoading(true);
+    setActiveChart(chartType);
+    
+    // Simulate processing time for chart data preparation
+    setTimeout(() => {
+      setIsChartLoading(false);
+    }, 300);
   };
 
   return (
@@ -457,20 +472,23 @@ export default function HashGenerator() {
                   <h3 className="card-title text-base">Hash Analysis</h3>
                   <div className="flex gap-1">
                     <button
-                      onClick={() => setActiveChart('performance')}
+                      onClick={() => handleChartSwitch('performance')}
                       className={`btn btn-xs ${activeChart === 'performance' ? 'btn-primary' : 'btn-ghost'}`}
+                      disabled={isChartLoading}
                     >
                       Performance
                     </button>
                     <button
-                      onClick={() => setActiveChart('length')}
+                      onClick={() => handleChartSwitch('length')}
                       className={`btn btn-xs ${activeChart === 'length' ? 'btn-primary' : 'btn-ghost'}`}
+                      disabled={isChartLoading}
                     >
                       Length
                     </button>
                     <button
-                      onClick={() => setActiveChart('distribution')}
+                      onClick={() => handleChartSwitch('distribution')}
                       className={`btn btn-xs ${activeChart === 'distribution' ? 'btn-primary' : 'btn-ghost'}`}
+                      disabled={isChartLoading}
                     >
                       Distribution
                     </button>
@@ -478,75 +496,83 @@ export default function HashGenerator() {
                 </div>
                 
                 <div className="h-64">
-                  {activeChart === 'performance' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart
-                        data={performanceData}
-                        margin={{
-                          top: 10,
-                          right: 30,
-                          left: 0,
-                          bottom: 0,
-                        }}
-                      >
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="algorithm" />
-                        <YAxis 
-                          tickFormatter={(value) => `${value}μs`}
-                        />
-                        <Tooltip content={<PerformanceTooltip />} />
-                        <Legend />
-                        <Bar dataKey="time" fill="#0088FE" name="Time (μs)" />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  )}
-                  
-                  {activeChart === 'length' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart
-                        data={lengthData}
-                        margin={{
-                          top: 10,
-                          right: 30,
-                          left: 0,
-                          bottom: 0,
-                        }}
-                      >
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="algorithm" />
-                        <YAxis />
-                        <Tooltip 
-                          formatter={(value) => [`${value} characters`, 'Length']}
-                        />
-                        <Legend />
-                        <Bar dataKey="length" fill="#FF8042" name="Length (chars)" />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  )}
-                  
-                  {activeChart === 'distribution' && (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <PieChart>
-                        <Pie
-                          data={distributionData}
-                          cx="50%"
-                          cy="50%"
-                          labelLine={false}
-                          outerRadius={80}
-                          fill="#8884d8"
-                          dataKey="value"
-                          label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(1)}%`}
-                        >
-                          {distributionData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                          ))}
-                        </Pie>
-                        <Tooltip 
-                          formatter={(value) => [`${value} algorithms`, '']}
-                        />
-                        <Legend />
-                      </PieChart>
-                    </ResponsiveContainer>
+                  {isChartLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <span className="loading loading-spinner loading-lg text-primary"></span>
+                    </div>
+                  ) : (
+                    <>
+                      {activeChart === 'performance' && (
+                        <ResponsiveContainer width="100%" height="100%">
+                          <BarChart
+                            data={performanceData}
+                            margin={{
+                              top: 10,
+                              right: 30,
+                              left: 0,
+                              bottom: 0,
+                            }}
+                          >
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="algorithm" />
+                            <YAxis 
+                              tickFormatter={(value) => `${value}μs`}
+                            />
+                            <Tooltip content={<PerformanceTooltip />} />
+                            <Legend />
+                            <Bar dataKey="time" fill="#0088FE" name="Time (μs)" />
+                          </BarChart>
+                        </ResponsiveContainer>
+                      )}
+                      
+                      {activeChart === 'length' && (
+                        <ResponsiveContainer width="100%" height="100%">
+                          <BarChart
+                            data={lengthData}
+                            margin={{
+                              top: 10,
+                              right: 30,
+                              left: 0,
+                              bottom: 0,
+                            }}
+                          >
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="algorithm" />
+                            <YAxis />
+                            <Tooltip 
+                              formatter={(value) => [`${value} characters`, 'Length']}
+                            />
+                            <Legend />
+                            <Bar dataKey="length" fill="#FF8042" name="Length (chars)" />
+                          </BarChart>
+                        </ResponsiveContainer>
+                      )}
+                      
+                      {activeChart === 'distribution' && (
+                        <ResponsiveContainer width="100%" height="100%">
+                          <PieChart>
+                            <Pie
+                              data={distributionData}
+                              cx="50%"
+                              cy="50%"
+                              labelLine={false}
+                              outerRadius={80}
+                              fill="#8884d8"
+                              dataKey="value"
+                              label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(1)}%`}
+                            >
+                              {distributionData.map((entry, index) => (
+                                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                              ))}
+                            </Pie>
+                            <Tooltip 
+                              formatter={(value) => [`${value} algorithms`, '']}
+                            />
+                            <Legend />
+                          </PieChart>
+                        </ResponsiveContainer>
+                      )}
+                    </>
                   )}
                 </div>
               </div>
