@@ -152,7 +152,7 @@ export default function PhenologyCalculator() {
                       <YAxis label={{ value: "Event Day (Day of Year)", angle: -90, position: "insideLeft" }} />
                       <Tooltip />
                       <Legend />
-                      <Line type="monotone" dataKey="eventDay" stroke="hsl(var(--p))" activeDot={{ r: 8 }} />
+                      <Line type="monotone" dataKey="eventDay" stroke="#10b981" activeDot={{ r: 8 }} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>

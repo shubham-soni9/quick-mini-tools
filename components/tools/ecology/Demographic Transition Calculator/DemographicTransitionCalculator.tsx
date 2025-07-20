@@ -150,7 +150,7 @@ export default function DemographicTransitionCalculator() {
                       <YAxis label={{ value: "Population", angle: -90, position: "insideLeft" }} />
                       <Tooltip />
                       <Legend />
-                      <Line type="monotone" dataKey="population" stroke="hsl(var(--p))" activeDot={{ r: 8 }} />
+                      <Line type="monotone" dataKey="population" stroke="#10b981" activeDot={{ r: 8 }} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>

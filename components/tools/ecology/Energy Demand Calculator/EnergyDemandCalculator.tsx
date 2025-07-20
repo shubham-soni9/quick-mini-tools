@@ -143,7 +143,7 @@ export default function EnergyDemandCalculator() {
                       <YAxis label={{ value: "Total Energy Demand (MWh/year)", angle: -90, position: "insideLeft" }} />
                       <Tooltip />
                       <Legend />
-                      <Line type="monotone" dataKey="demand" stroke="hsl(var(--p))" activeDot={{ r: 8 }} />
+                      <Line type="monotone" dataKey="demand" stroke="#10b981" activeDot={{ r: 8 }} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>

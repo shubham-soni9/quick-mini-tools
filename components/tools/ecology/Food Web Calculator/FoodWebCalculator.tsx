@@ -147,7 +147,7 @@ export default function FoodWebCalculator() {
                       <YAxis type="category" dataKey="name" width={100} />
                       <Tooltip />
                       <Legend />
-                      <Bar dataKey="biomass" fill="hsl(var(--p))" />
+                      <Bar dataKey="biomass" fill="#10b981" />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

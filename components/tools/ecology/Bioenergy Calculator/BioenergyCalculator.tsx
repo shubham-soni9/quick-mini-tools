@@ -143,7 +143,7 @@ export default function BioenergyCalculator() {
                       <YAxis label={{ value: "Energy Output (MJ)", angle: -90, position: "insideLeft" }} />
                       <Tooltip />
                       <Legend />
-                      <Line type="monotone" dataKey="energyOutput" stroke="hsl(var(--p))" activeDot={{ r: 8 }} />
+                      <Line type="monotone" dataKey="energyOutput" stroke="#10b981" activeDot={{ r: 8 }} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>

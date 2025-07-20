@@ -133,7 +133,7 @@ export default function EcosystemMetabolismCalculator() {
                       <YAxis label={{ value: "Net Ecosystem Production (g C/m²/year)", angle: -90, position: "insideLeft" }} />
                       <Tooltip />
                       <Legend />
-                      <Line type="monotone" dataKey="nep" stroke="hsl(var(--p))" activeDot={{ r: 8 }} />
+                      <Line type="monotone" dataKey="nep" stroke="#10b981" activeDot={{ r: 8 }} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>

@@ -149,7 +149,7 @@ export default function EnergyFlowCalculator() {
                       <YAxis type="category" dataKey="name" width={100} />
                       <Tooltip />
                       <Legend />
-                      <Bar dataKey="energy" fill="hsl(var(--p))" />
+                      <Bar dataKey="energy" fill="#10b981" />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

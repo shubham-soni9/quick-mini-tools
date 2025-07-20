@@ -156,7 +156,7 @@ export default function NoisePollutionCalculator() {
                       <YAxis label={{ value: "Perceived Noise Level (dB)", angle: -90, position: "insideLeft" }} />
                       <Tooltip />
                       <Legend />
-                      <Line type="monotone" dataKey="noiseLevel" stroke="hsl(var(--p))" activeDot={{ r: 8 }} />
+                      <Line type="monotone" dataKey="noiseLevel" stroke="#10b981" activeDot={{ r: 8 }} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>

@@ -197,7 +197,7 @@ export default function WetlandFunctionCalculator() {
                            </YAxis>
                            <Tooltip />
                            <Legend />
-                           <Bar dataKey="value" name="Function Score" fill="hsl(var(--p))" />
+                           <Bar dataKey="value" name="Function Score" fill="#10b981" />
                         </BarChart>
                      </ResponsiveContainer>
                   )}

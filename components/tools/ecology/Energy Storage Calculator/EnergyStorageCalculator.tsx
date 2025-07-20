@@ -158,7 +158,7 @@ export default function EnergyStorageCalculator() {
                       <YAxis label={{ value: "Total Stored Energy (kWh)", angle: -90, position: "insideLeft" }} />
                       <Tooltip />
                       <Legend />
-                      <Line type="monotone" dataKey="storedEnergy" stroke="hsl(var(--p))" activeDot={{ r: 8 }} />
+                      <Line type="monotone" dataKey="storedEnergy" stroke="#10b981" activeDot={{ r: 8 }} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>

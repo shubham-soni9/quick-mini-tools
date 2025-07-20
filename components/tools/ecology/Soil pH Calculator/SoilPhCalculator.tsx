@@ -255,7 +255,7 @@ export default function SoilPhCalculator() {
                            </YAxis>
                            <Tooltip />
                            <Legend />
-                           <Bar dataKey="value" name="Lime Requirement" fill="hsl(var(--p))" />
+                           <Bar dataKey="value" name="Lime Requirement" fill="#10b981" />
                         </BarChart>
                      </ResponsiveContainer>
                   )}

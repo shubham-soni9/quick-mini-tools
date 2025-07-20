@@ -167,7 +167,7 @@ export default function HabitatFragmentationCalculator() {
                       <YAxis label={{ value: "Average Patch Size (hectares)", angle: -90, position: "insideLeft" }} />
                       <Tooltip />
                       <Legend />
-                      <Line type="monotone" dataKey="averagePatchSize" stroke="hsl(var(--p))" activeDot={{ r: 8 }} />
+                      <Line type="monotone" dataKey="averagePatchSize" stroke="#10b981" activeDot={{ r: 8 }} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>

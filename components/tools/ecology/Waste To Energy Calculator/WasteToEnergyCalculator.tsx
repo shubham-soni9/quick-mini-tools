@@ -212,7 +212,7 @@ export default function WasteToEnergyCalculator() {
                            </YAxis>
                            <Tooltip />
                            <Legend />
-                           <Bar dataKey="value" name="Total Energy Output" fill="hsl(var(--p))" />
+                           <Bar dataKey="value" name="Total Energy Output" fill="#10b981" />
                         </BarChart>
                      </ResponsiveContainer>
                   )}

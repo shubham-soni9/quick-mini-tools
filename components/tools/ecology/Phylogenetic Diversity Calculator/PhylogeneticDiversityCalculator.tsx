@@ -216,7 +216,7 @@ export default function PhylogeneticDiversityCalculator() {
                            <YAxis type="category" dataKey="name" width={100} />
                            <Tooltip formatter={(value) => `${value.toFixed(4)}`} />
                            <Legend />
-                           <Bar dataKey="contribution" name="Evolutionary Contribution" barSize={40} fill="hsl(var(--p))" /> {/* Primary */}
+                           <Bar dataKey="contribution" name="Evolutionary Contribution" barSize={40} fill="#10b981" /> {/* Primary */}
                         </BarChart>
                      </ResponsiveContainer>
                   )}

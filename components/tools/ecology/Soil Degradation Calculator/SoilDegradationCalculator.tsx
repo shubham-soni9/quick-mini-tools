@@ -232,7 +232,7 @@ export default function SoilDegradationCalculator() {
                        </YAxis>
                        <Tooltip />
                        <Legend />
-                       <Bar dataKey="value" name="Soil Degradation Index" fill="hsl(var(--p))" />
+                       <Bar dataKey="value" name="Soil Degradation Index" fill="#10b981" />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

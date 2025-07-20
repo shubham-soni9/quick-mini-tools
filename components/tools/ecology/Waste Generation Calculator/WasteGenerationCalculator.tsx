@@ -326,7 +326,7 @@ export default function WasteGenerationCalculator() {
                         <XAxis type="number" domain={[0, (dataMax: number) => dataMax * 1.2]}/>
                         <YAxis type="category" dataKey="name" width={100} />
                         <Tooltip formatter={(value: number) => `${value.toFixed(2)} kg`} />
-                        <Bar dataKey="value" name="Total Waste Generated" barSize={40} fill="hsl(var(--p))" />
+                        <Bar dataKey="value" name="Total Waste Generated" barSize={40} fill="#10b981" />
                       </BarChart>
                     </ResponsiveContainer>
                   )}

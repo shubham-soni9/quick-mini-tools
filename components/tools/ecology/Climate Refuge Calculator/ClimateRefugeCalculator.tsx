@@ -140,7 +140,7 @@ export default function ClimateRefugeCalculator() {
                       <YAxis label={{ value: "Suitability Score", angle: -90, position: "insideLeft" }} />
                       <Tooltip />
                       <Legend />
-                      <Line type="monotone" dataKey="suitabilityScore" stroke="hsl(var(--p))" activeDot={{ r: 8 }} />
+                      <Line type="monotone" dataKey="suitabilityScore" stroke="#10b981" activeDot={{ r: 8 }} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>

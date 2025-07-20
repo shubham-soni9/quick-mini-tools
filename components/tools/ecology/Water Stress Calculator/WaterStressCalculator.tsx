@@ -227,7 +227,7 @@ export default function WaterStressCalculator() {
                            </YAxis>
                            <Tooltip />
                            <Legend />
-                           <Bar dataKey="value" name="Water Stress Index" fill="hsl(var(--p))" />
+                           <Bar dataKey="value" name="Water Stress Index" fill="#10b981" />
                         </BarChart>
                      </ResponsiveContainer>
                   )}

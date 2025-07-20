@@ -223,7 +223,7 @@ export default function PopulationGrowthCalculator() {
                       <Line 
                         type="monotone" 
                         dataKey="population" 
-                        stroke="hsl(var(--p))" 
+                        stroke="#10b981" 
                         activeDot={{ r: 8 }}
                         strokeWidth={2}
                         name="Population"

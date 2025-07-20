@@ -140,7 +140,7 @@ export default function LightPollutionCalculator() {
                       <YAxis label={{ value: "Light Pollution Index", angle: -90, position: "insideLeft" }} />
                       <Tooltip />
                       <Legend />
-                      <Line type="monotone" dataKey="pollutionIndex" stroke="hsl(var(--p))" activeDot={{ r: 8 }} />
+                      <Line type="monotone" dataKey="pollutionIndex" stroke="#10b981" activeDot={{ r: 8 }} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>

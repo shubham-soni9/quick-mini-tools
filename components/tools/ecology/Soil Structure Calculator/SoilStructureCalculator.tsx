@@ -209,7 +209,7 @@ export default function SoilStructureCalculator() {
                        </YAxis>
                        <Tooltip />
                        <Legend />
-                       <Bar dataKey="value" name="Aggregate Stability Index" fill="hsl(var(--p))" />
+                       <Bar dataKey="value" name="Aggregate Stability Index" fill="#10b981" />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

@@ -155,7 +155,7 @@ export default function BioaccumulationCalculator() {
                       <YAxis label={{ value: "Organism Concentration (µg/kg)", angle: -90, position: "insideLeft" }} />
                       <Tooltip />
                       <Legend />
-                      <Line type="monotone" dataKey="organismConcentration" stroke="hsl(var(--p))" activeDot={{ r: 8 }} />
+                      <Line type="monotone" dataKey="organismConcentration" stroke="#10b981" activeDot={{ r: 8 }} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>

@@ -181,7 +181,7 @@ export default function LifeTableCalculator() {
                       <YAxis label={{ value: "Proportion Surviving (lx)", angle: -90, position: "insideLeft" }} />
                       <Tooltip />
                       <Legend />
-                      <Line type="monotone" dataKey="survivalProportion" stroke="hsl(var(--p))" activeDot={{ r: 8 }} />
+                      <Line type="monotone" dataKey="survivalProportion" stroke="#10b981" activeDot={{ r: 8 }} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>

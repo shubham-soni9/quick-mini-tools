@@ -212,7 +212,7 @@ export default function SoilErosionCalculator() {
                        </YAxis>
                        <Tooltip />
                        <Legend />
-                       <Bar dataKey="value" name="Predicted Soil Loss" fill="hsl(var(--p))" />
+                       <Bar dataKey="value" name="Predicted Soil Loss" fill="#10b981" />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

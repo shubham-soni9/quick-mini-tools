@@ -147,7 +147,7 @@ export default function DissolvedOxygenCalculator() {
                       <YAxis label={{ value: "Theoretical Saturated DO (mg/L)", angle: -90, position: "insideLeft" }} />
                       <Tooltip />
                       <Legend />
-                      <Line type="monotone" dataKey="theoreticalDO" stroke="hsl(var(--p))" activeDot={{ r: 8 }} />
+                      <Line type="monotone" dataKey="theoreticalDO" stroke="#10b981" activeDot={{ r: 8 }} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>

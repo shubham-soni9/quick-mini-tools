@@ -159,7 +159,7 @@ export default function ConservationGeneticsCalculator() {
                       <YAxis label={{ value: "Inbreeding Coefficient (F)", angle: -90, position: "insideLeft" }} />
                       <Tooltip />
                       <Legend />
-                      <Line type="monotone" dataKey="inbreeding" stroke="hsl(var(--p))" activeDot={{ r: 8 }} />
+                      <Line type="monotone" dataKey="inbreeding" stroke="#10b981" activeDot={{ r: 8 }} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>

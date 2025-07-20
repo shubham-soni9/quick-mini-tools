@@ -233,7 +233,7 @@ export default function RiparianBufferCalculator() {
                            </YAxis>
                            <Tooltip />
                            <Legend />
-                           <Bar dataKey="value" name="Recommended Buffer Width" fill="hsl(var(--p))" />
+                           <Bar dataKey="value" name="Recommended Buffer Width" fill="#10b981" />
                         </BarChart>
                      </ResponsiveContainer>
                   )}
