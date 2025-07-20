@@ -124,6 +124,8 @@ import WorkCalculator from '../tools/physics/Work Calculator/WorkCalculator';
 import WorkAndPowerCalculator from '../tools/physics/Work and Power Calculator/WorkAndPowerCalculator';
 import SledRideCalculator from '../tools/physics/Sled Ride Calculator/SledRideCalculator';
 import SuvatCalculator from '../tools/physics/SUVAT Calculator/SuvatCalculator';
+import StoppingDistanceCalculator from '../tools/physics/Stopping Distance Calculator/StoppingDistanceCalculator';
+import SignalToNoiseRatioCalculator from '../tools/physics/Signal To Noise Ratio Calculator/SignalToNoiseRatioCalculator';
 
 const toolListRegistry: Record<string, React.ComponentType> = {
   "base64-encoder-decoder": Base64Tool,
@@ -233,6 +235,8 @@ const toolListRegistry: Record<string, React.ComponentType> = {
   "surface-tension-calculator": SurfaceTensionCalculator,
   "sled-ride-calculator": SledRideCalculator,
   "suvat-calculator": SuvatCalculator,
+  "stopping-distance-calculator": StoppingDistanceCalculator,
+  "signal-to-noise-ratio-calculator": SignalToNoiseRatioCalculator,
   "tangential-velocity-calculator": TangentialVelocityCalculator,
   "tension-calculator": TensionCalculator,
   "terminal-velocity-calculator": TerminalVelocityCalculator,

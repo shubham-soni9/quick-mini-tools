@@ -123,6 +123,8 @@ import { workcalculatorFAQs } from '@/components/tools/physics/Work Calculator/w
 import { workandpowercalculatorFAQs } from '@/components/tools/physics/Work and Power Calculator/workandpowercalculatorFaqs';
 import { sledridecalculatorFAQs } from '../tools/physics/Sled Ride Calculator/sledridecalculatorFaqs';
 import { suvatcalculatorFAQs } from '../tools/physics/SUVAT Calculator/suvatcalculatorFaqs';
+import { stoppingdistancecalculatorFAQs } from '../tools/physics/Stopping Distance Calculator/stoppingdistancecalculatorFaqs';
+import { signaltonoiseratiocalculatorFAQs } from '../tools/physics/Signal To Noise Ratio Calculator/signaltonoiseratiocalculatorFaqs';
 
 const faqRegistry: Record<string, Array<{ question: string; answer: string }>> = {
   "base64-encoder-decoder": base64ToolFAQs,
@@ -232,6 +234,8 @@ const faqRegistry: Record<string, Array<{ question: string; answer: string }>> =
   "surface-tension-calculator": surfacetensioncalculatorFAQs,
   "sled-ride-calculator": sledridecalculatorFAQs,
   "suvat-calculator": suvatcalculatorFAQs,
+  "stopping-distance-calculator": stoppingdistancecalculatorFAQs,
+  "signal-to-noise-ratio-calculator": signaltonoiseratiocalculatorFAQs,
   "tangential-velocity-calculator": tangentialvelocitycalculatorFAQs,
   "tension-calculator": tensioncalculatorFAQs,
   "terminal-velocity-calculator": terminalvelocitycalculatorFAQs,

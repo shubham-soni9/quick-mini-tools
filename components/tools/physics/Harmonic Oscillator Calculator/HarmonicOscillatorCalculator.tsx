@@ -53,7 +53,7 @@ export default function HarmonicOscillatorCalculator() {
     frequency: 0,
     period: 0,
     angularFrequency: 0,
-    totalEnergy: 0,
+    totalEnergy: 1,
     kineticEnergy: 0,
     potentialEnergy: 0,
     calculationType: 'frequency',
@@ -83,6 +83,19 @@ export default function HarmonicOscillatorCalculator() {
 
   // Calculate harmonic oscillator properties
   const calculateHarmonicOscillator = () => {
+    // Validate inputs
+    if (details.mass <= 0 || details.springConstant <= 0) {
+      return; // Don't calculate with invalid inputs
+    }
+    
+    // Validate additional inputs based on calculation type
+    if (details.calculationType !== 'amplitude' && details.amplitude <= 0) {
+      return;
+    }
+    if (details.calculationType !== 'energy' && details.totalEnergy <= 0) {
+      return;
+    }
+    
     let result = 0;
     
     switch (details.calculationType) {
@@ -172,9 +185,9 @@ export default function HarmonicOscillatorCalculator() {
   // Clear all
   const clearAll = () => {
     setDetails({
-      mass: 0,
-      springConstant: 0,
-      amplitude: 0,
+      mass: 1.0,
+      springConstant: 10.0,
+      amplitude: 0.1,
       frequency: 0,
       period: 0,
       angularFrequency: 0,
@@ -199,26 +212,30 @@ export default function HarmonicOscillatorCalculator() {
 
   // Motion data over time
   const motionData = [];
-  const timeRange = details.period * 2;
-  for (let t = 0; t <= timeRange; t += timeRange / 50) {
-    const displacement = details.amplitude * Math.cos(details.angularFrequency * t);
-    const velocity = -details.amplitude * details.angularFrequency * Math.sin(details.angularFrequency * t);
-    const acceleration = -details.amplitude * Math.pow(details.angularFrequency, 2) * Math.cos(details.angularFrequency * t);
-    
-    motionData.push({
-      time: t,
-      displacement,
-      velocity,
-      acceleration
-    });
+  const timeRange = details.period > 0 ? details.period * 2 : 2; // Fallback to 2 seconds if period is 0
+  const stepSize = timeRange > 0 ? timeRange / 50 : 0.04; // Fallback step size
+  
+  if (details.period > 0 && details.angularFrequency > 0 && details.amplitude > 0) {
+    for (let t = 0; t <= timeRange; t += stepSize) {
+      const displacement = details.amplitude * Math.cos(details.angularFrequency * t);
+      const velocity = -details.amplitude * details.angularFrequency * Math.sin(details.angularFrequency * t);
+      const acceleration = -details.amplitude * Math.pow(details.angularFrequency, 2) * Math.cos(details.angularFrequency * t);
+      
+      motionData.push({
+        time: t,
+        displacement,
+        velocity,
+        acceleration
+      });
+    }
   }
 
   // Spring constant comparison data
   const springComparisonData = Object.entries(springConstants).map(([material, k]) => ({
     material,
     springConstant: k,
-    frequency: Math.sqrt(k / details.mass) / (2 * Math.PI),
-    period: 2 * Math.PI * Math.sqrt(details.mass / k)
+    frequency: details.mass > 0 ? Math.sqrt(k / details.mass) / (2 * Math.PI) : 0,
+    period: details.mass > 0 ? 2 * Math.PI * Math.sqrt(details.mass / k) : 0
   }));
 
   // Oscillator properties data
@@ -611,8 +628,13 @@ export default function HarmonicOscillatorCalculator() {
                         }}
                       >
                         <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="time" />
-                        <YAxis />
+                        <XAxis 
+                          dataKey="time" 
+                          tickFormatter={(value) => Number(value).toFixed(3)}
+                        />
+                        <YAxis 
+                          tickFormatter={(value) => Number(value).toFixed(3)}
+                        />
                         <Tooltip 
                           formatter={(value, name) => [
                             `${Number(value).toFixed(3)} ${name === 'displacement' ? 'm' : name === 'velocity' ? 'm/s' : 'm/s²'}`,
@@ -641,7 +663,9 @@ export default function HarmonicOscillatorCalculator() {
                       >
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="property" />
-                        <YAxis />
+                        <YAxis 
+                          tickFormatter={(value) => Number(value).toFixed(3)}
+                        />
                         <Tooltip 
                           formatter={(value, name) => [`${Number(value).toFixed(3)} ${name}`, '']}
                         />
@@ -665,7 +689,7 @@ export default function HarmonicOscillatorCalculator() {
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="material" />
                         <YAxis 
-                          tickFormatter={(value) => `${value.toFixed(2)} Hz`}
+                          tickFormatter={(value) => `${value.toFixed(3)} Hz`}
                         />
                         <Tooltip 
                           formatter={(value) => [`${Number(value).toFixed(3)} Hz`, 'Frequency']}

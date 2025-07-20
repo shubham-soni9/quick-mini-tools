@@ -22,14 +22,14 @@ type AccelerationCalculatorProps = {
 // --- Main Component ---
 export default function AccelerationCalculator({ 
   initialVelocity = 0, 
-  initialTime = 0 
+  initialTime = 10 
 }: AccelerationCalculatorProps) {
   // --- State Management ---
   // Inputs
   const [mode, setMode] = useState<CalculationMode>('velocity');
   const [initialVelocityState, setInitialVelocity] = useState<number>(initialVelocity);
   const [finalVelocity, setFinalVelocity] = useState<number>(20);
-  const [time, setTime] = useState<number>(initialTime);
+  const [time, setTime] = useState<number>(initialTime || 10);
   const [distance, setDistance] = useState<number>(100);
   const [force, setForce] = useState<number>(50);
   const [mass, setMass] = useState<number>(5);
@@ -44,6 +44,7 @@ export default function AccelerationCalculator({
   // UI State
   const [isCalculated, setIsCalculated] = useState(false);
   const [showAbout, setShowAbout] = useState(true);
+  const [errorMessage, setErrorMessage] = useState<string>('');
 
   // --- Calculation Logic ---
   const calculateAcceleration = () => {
@@ -51,35 +52,62 @@ export default function AccelerationCalculator({
     let v_i = 0;
     let t = 10;
 
-    switch (mode) {
-      case 'velocity':
-        if (time <= 0) { setIsCalculated(false); return; }
-        calculatedAcceleration = (finalVelocity - initialVelocityState) / time;
-        v_i = initialVelocityState;
-        t = time;
-        break;
-      case 'distance':
-        if (distance < 0 || time <= 0) { setIsCalculated(false); return; }
-        // Formula a = 2d / t^2 assumes starting from rest (vi = 0)
-        calculatedAcceleration = (2 * distance) / Math.pow(time, 2);
-        v_i = 0;
-        t = time;
-        break;
-      case 'force':
-        if (mass <= 0 || force < 0) { setIsCalculated(false); return; }
-        // Newton's Second Law: F = ma
-        calculatedAcceleration = force / mass;
-        v_i = 0; // Assume starting from rest for visualization
-        t = 10; // Use a default time for visualization
-        break;
-    }
+    // Clear any previous error messages
+    setErrorMessage('');
 
-    setResults({
-      acceleration: calculatedAcceleration,
-      initialVelocityForChart: v_i,
-      timeForChart: t,
-    });
-    setIsCalculated(true);
+    try {
+      switch (mode) {
+        case 'velocity':
+          if (time <= 0) { 
+            setErrorMessage('Time must be greater than 0');
+            setIsCalculated(false); 
+            return; 
+          }
+          calculatedAcceleration = (finalVelocity - initialVelocityState) / time;
+          v_i = initialVelocityState;
+          t = time;
+          break;
+        case 'distance':
+          if (distance < 0 || time <= 0) { 
+            if (distance < 0) setErrorMessage('Distance cannot be negative');
+            else setErrorMessage('Time must be greater than 0');
+            setIsCalculated(false); 
+            return; 
+          }
+          // Formula a = 2d / t^2 assumes starting from rest (vi = 0)
+          calculatedAcceleration = (2 * distance) / Math.pow(time, 2);
+          v_i = 0;
+          t = time;
+          break;
+        case 'force':
+          if (mass <= 0 || force < 0) { 
+            if (mass <= 0) setErrorMessage('Mass must be greater than 0');
+            else setErrorMessage('Force cannot be negative');
+            setIsCalculated(false); 
+            return; 
+          }
+          // Newton's Second Law: F = ma
+          calculatedAcceleration = force / mass;
+          v_i = 0; // Assume starting from rest for visualization
+          t = 10; // Use a default time for visualization
+          break;
+        default:
+          setErrorMessage('Invalid calculation mode');
+          setIsCalculated(false);
+          return;
+      }
+
+      setResults({
+        acceleration: calculatedAcceleration,
+        initialVelocityForChart: v_i,
+        timeForChart: t,
+      });
+      setIsCalculated(true);
+    } catch (error) {
+      console.error('Error in calculation:', error);
+      setErrorMessage('An error occurred during calculation');
+      setIsCalculated(false);
+    }
   };
 
   // --- Data for Chart (Memoized) ---
@@ -112,6 +140,7 @@ export default function AccelerationCalculator({
     setMass(5);
     setResults({ acceleration: 0, initialVelocityForChart: 0, timeForChart: 10 });
     setIsCalculated(false);
+    setErrorMessage('');
   };
 
   const renderInputs = () => {
@@ -277,7 +306,13 @@ export default function AccelerationCalculator({
               <button onClick={calculateAcceleration} className="btn btn-primary w-full btn-lg">
                  Calculate Acceleration
               </button>
-              {!isCalculated && <p className="text-sm text-base-content/60 text-center mt-2">Enter parameters and click Calculate</p>}
+              {!isCalculated && !errorMessage && <p className="text-sm text-base-content/60 text-center mt-2">Enter parameters and click Calculate</p>}
+              {errorMessage && (
+                <div className="alert alert-error mt-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                  <span>{errorMessage}</span>
+                </div>
+              )}
             </div>
           </div>
 
