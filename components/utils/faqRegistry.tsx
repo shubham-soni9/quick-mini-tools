@@ -121,6 +121,8 @@ import { wavelengthcalculatorFAQs } from '@/components/tools/physics/Wavelength 
 import { weightonotherplanetscalculatorFAQs } from '@/components/tools/physics/Weight on Other Planets Calculator/weightonotherplanetscalculatorFaqs';
 import { workcalculatorFAQs } from '@/components/tools/physics/Work Calculator/workcalculatorFaqs';
 import { workandpowercalculatorFAQs } from '@/components/tools/physics/Work and Power Calculator/workandpowercalculatorFaqs';
+import { sledridecalculatorFAQs } from '../tools/physics/Sled Ride Calculator/sledridecalculatorFaqs';
+import { suvatcalculatorFAQs } from '../tools/physics/SUVAT Calculator/suvatcalculatorFaqs';
 
 const faqRegistry: Record<string, Array<{ question: string; answer: string }>> = {
   "base64-encoder-decoder": base64ToolFAQs,
@@ -228,6 +230,8 @@ const faqRegistry: Record<string, Array<{ question: string; answer: string }>> =
   "resultant-velocity-calculator": resultantVelocityCalculatorFAQs,
   "rolling-resistance-calculator": rollingResistanceCalculatorFAQs,
   "surface-tension-calculator": surfacetensioncalculatorFAQs,
+  "sled-ride-calculator": sledridecalculatorFAQs,
+  "suvat-calculator": suvatcalculatorFAQs,
   "tangential-velocity-calculator": tangentialvelocitycalculatorFAQs,
   "tension-calculator": tensioncalculatorFAQs,
   "terminal-velocity-calculator": terminalvelocitycalculatorFAQs,
