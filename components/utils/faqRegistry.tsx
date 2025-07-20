@@ -121,11 +121,110 @@ import { wavelengthcalculatorFAQs } from '@/components/tools/physics/Wavelength 
 import { weightonotherplanetscalculatorFAQs } from '@/components/tools/physics/Weight on Other Planets Calculator/weightonotherplanetscalculatorFaqs';
 import { workcalculatorFAQs } from '@/components/tools/physics/Work Calculator/workcalculatorFaqs';
 import { workandpowercalculatorFAQs } from '@/components/tools/physics/Work and Power Calculator/workandpowercalculatorFaqs';
-import { sledridecalculatorFAQs } from '../tools/physics/Sled Ride Calculator/sledridecalculatorFaqs';
-import { suvatcalculatorFAQs } from '../tools/physics/SUVAT Calculator/suvatcalculatorFaqs';
-import { stoppingdistancecalculatorFAQs } from '../tools/physics/Stopping Distance Calculator/stoppingdistancecalculatorFaqs';
-import { signaltonoiseratiocalculatorFAQs } from '../tools/physics/Signal To Noise Ratio Calculator/signaltonoiseratiocalculatorFaqs';
-import { magnificationcalculatorFAQs } from '../tools/physics/Magnification Calculator/magnificationcalculatorFaqs';
+import { sledridecalculatorFAQs } from '@/components/tools/physics/Sled Ride Calculator/sledridecalculatorFaqs';
+import { suvatcalculatorFAQs } from '@/components/tools/physics/SUVAT Calculator/suvatcalculatorFaqs';
+import { stoppingdistancecalculatorFAQs } from '@/components/tools/physics/Stopping Distance Calculator/stoppingdistancecalculatorFaqs';
+import { signaltonoiseratiocalculatorFAQs } from '@/components/tools/physics/Signal To Noise Ratio Calculator/signaltonoiseratiocalculatorFaqs';
+import { magnificationcalculatorFAQs } from '@/components/tools/physics/Magnification Calculator/magnificationcalculatorFaqs';
+
+// Ecology Tools FAQ Data
+import { populationgrowthcalculatorFAQs } from '@/components/tools/ecology/Population Growth Calculator/populationgrowthcalculatorFaqs';
+import { logisticgrowthcalculatorFAQs } from '@/components/tools/ecology/Logistic Growth Calculator/logisticgrowthcalculatorFaqs';
+import { exponentialgrowthcalculatorFAQs } from '@/components/tools/ecology/Exponential Growth Calculator/exponentialgrowthcalculatorFaqs';
+import { populationdensitycalculatorFAQs } from '@/components/tools/ecology/Population Density Calculator/populationdensitycalculatorFaqs';
+import { demographictransitioncalculatorFAQs } from '@/components/tools/ecology/Demographic Transition Calculator/demographictransitioncalculatorFaqs';
+import { lifetablecalculatorFAQs } from '@/components/tools/ecology/Life Table Calculator/lifetablecalculatorFaqs';
+import { reproductiveratecalculatorFAQs } from '@/components/tools/ecology/Reproductive Rate Calculator/reproductiveratecalculatorFaqs';
+import { migrationimpactcalculatorFAQs } from '@/components/tools/ecology/Migration Impact Calculator/migrationimpactcalculatorFaqs';
+import { foodwebcalculatorFAQs } from '@/components/tools/ecology/Food Web Calculator/foodwebcalculatorFaqs';
+import { energyflowcalculatorFAQs } from '@/components/tools/ecology/Energy Flow Calculator/energyflowcalculatorFaqs';
+import { biomasscalculatorFAQs } from '@/components/tools/ecology/Biomass Calculator/biomasscalculatorFaqs';
+import { productivitycalculatorFAQs } from '@/components/tools/ecology/Productivity Calculator/productivitycalculatorFaqs';
+import { nutrientcyclingcalculatorFAQs } from '@/components/tools/ecology/Nutrient Cycling Calculator/nutrientcyclingcalculatorFaqs';
+import { ecosystemresiliencecalculatorFAQs } from '@/components/tools/ecology/Ecosystem Resilience Calculator/ecosystemresiliencecalculatorFaqs';
+import { successioncalculatorFAQs } from '@/components/tools/ecology/Succession Calculator/successioncalculatorFaqs';
+import { ecosystemservicescalculatorFAQs } from '@/components/tools/ecology/Ecosystem Services Calculator/ecosystemservicescalculatorFaqs';
+import { habitatfragmentationcalculatorFAQs } from '@/components/tools/ecology/Habitat Fragmentation Calculator/habitatfragmentationcalculatorFaqs';
+import { ecosystemmetabolismcalculatorFAQs } from '@/components/tools/ecology/Ecosystem Metabolism Calculator/ecosystemmetabolismcalculatorFaqs';
+import { carbonfootprintcalculatorFAQs } from '@/components/tools/ecology/Carbon Footprint Calculator/carbonfootprintcalculatorFaqs';
+import { ecologicalfootprintcalculatorFAQs } from '@/components/tools/ecology/Ecological Footprint Calculator/ecologicalfootprintcalculatorFaqs';
+import { pollutiondispersioncalculatorFAQs } from '@/components/tools/ecology/Pollution Dispersion Calculator/pollutiondispersioncalculatorFaqs';
+import { bioaccumulationcalculatorFAQs } from '@/components/tools/ecology/Bioaccumulation Calculator/bioaccumulationcalculatorFaqs';
+import { toxicityassessmentcalculatorFAQs } from '@/components/tools/ecology/Toxicity Assessment Calculator/toxicityassessmentcalculatorFaqs';
+import { environmentalimpactassessmentFAQs } from '@/components/tools/ecology/Environmental Impact Assessment/environmentalimpactassessmentFaqs';
+import { noisepollutioncalculatorFAQs } from '@/components/tools/ecology/Noise Pollution Calculator/noisepollutioncalculatorFaqs';
+import { lightpollutioncalculatorFAQs } from '@/components/tools/ecology/Light Pollution Calculator/lightpollutioncalculatorFaqs';
+import { thermalpollutioncalculatorFAQs } from '@/components/tools/ecology/Thermal Pollution Calculator/thermalpollutioncalculatorFaqs';
+import { environmentalriskcalculatorFAQs } from '@/components/tools/ecology/Environmental Risk Calculator/environmentalriskcalculatorFaqs';
+import { minimumviablepopulationcalculatorFAQs } from '@/components/tools/ecology/Minimum Viable Population Calculator/minimumviablepopulationcalculatorFaqs';
+import { protectedareacalculatorFAQs } from '@/components/tools/ecology/Protected Area Calculator/protectedareacalculatorFaqs';
+import { corridordesigncalculatorFAQs } from '@/components/tools/ecology/Corridor Design Calculator/corridordesigncalculatorFaqs';
+import { extinctionriskcalculatorFAQs } from '@/components/tools/ecology/Extinction Risk Calculator/extinctionriskcalculatorFaqs';
+import { habitatsuitabilitycalculatorFAQs } from '@/components/tools/ecology/Habitat Suitability Calculator/habitatsuitabilitycalculatorFaqs';
+import { conservationprioritycalculatorFAQs } from '@/components/tools/ecology/Conservation Priority Calculator/conservationprioritycalculatorFaqs';
+import { restorationsuccesscalculatorFAQs } from '@/components/tools/ecology/Restoration Success Calculator/restorationsuccesscalculatorFaqs';
+import { invasivespeciesimpactcalculatorFAQs } from '@/components/tools/ecology/Invasive Species Impact Calculator/invasivespeciesimpactcalculatorFaqs';
+import { conservationgeneticscalculatorFAQs } from '@/components/tools/ecology/Conservation Genetics Calculator/conservationgeneticscalculatorFaqs';
+import { ecosystemrestorationcalculatorFAQs } from '@/components/tools/ecology/Ecosystem Restoration Calculator/ecosystemrestorationcalculatorFaqs';
+import { speciesrichnesscalculatorFAQs } from '@/components/tools/ecology/Species Richness Calculator/speciesrichnesscalculatorFaqs';
+import { shannondiversitycalculatorFAQs } from '@/components/tools/ecology/Shannon Diversity Calculator/shannondiversitycalculatorFaqs';
+import { simpsondiversitycalculatorFAQs } from '@/components/tools/ecology/Simpson Diversity Calculator/simpsondiversitycalculatorFaqs';
+import { betadiversitycalculatorFAQs } from '@/components/tools/ecology/Beta Diversity Calculator/betadiversitycalculatorFaqs';
+import { speciesabundancecalculatorFAQs } from '@/components/tools/ecology/Species Abundance Calculator/speciesabundancecalculatorFaqs';
+import { biodiversityhotspotcalculatorFAQs } from '@/components/tools/ecology/Biodiversity Hotspot Calculator/biodiversityhotspotcalculatorFaqs';
+import { endemismcalculatorFAQs } from '@/components/tools/ecology/Endemism Calculator/endemismcalculatorFaqs';
+import { phylogeneticdiversitycalculatorFAQs } from '@/components/tools/ecology/Phylogenetic Diversity Calculator/phylogeneticdiversitycalculatorFaqs';
+import { functionaldiversitycalculatorFAQs } from '@/components/tools/ecology/Functional Diversity Calculator/functionaldiversitycalculatorFaqs';
+import { biodiversitylosscalculatorFAQs } from '@/components/tools/ecology/Biodiversity Loss Calculator/biodiversitylosscalculatorFaqs';
+import { climatechangeimpactcalculatorFAQs } from '../tools/ecology/Climate Change Impact Calculator/climatechangeimpactcalculatorFaqs';
+import { carbonsequestrationcalculatorFAQs } from '@/components/tools/ecology/Carbon Sequestration Calculator/carbonsequestrationcalculatorFaqs';
+import { climaterefugecalculatorFAQs } from '@/components/tools/ecology/Climate Refuge Calculator/climaterefugecalculatorFaqs';
+import { phenologycalculatorFAQs } from '@/components/tools/ecology/Phenology Calculator/phenologycalculatorFaqs';
+import { rangeshiftcalculatorFAQs } from '@/components/tools/ecology/Range Shift Calculator/rangeshiftcalculatorFaqs';
+import { climatevelocitycalculatorFAQs } from '@/components/tools/ecology/Climate Velocity Calculator/climatevelocitycalculatorFaqs';
+import { adaptationcapacitycalculatorFAQs } from '@/components/tools/ecology/Adaptation Capacity Calculator/adaptationcapacitycalculatorFaqs';
+import { climatestresscalculatorFAQs } from '@/components/tools/ecology/Climate Stress Calculator/climatestresscalculatorFaqs';
+import { mitigationpotentialcalculatorFAQs } from '@/components/tools/ecology/Mitigation Potential Calculator/mitigationpotentialcalculatorFaqs';
+import { climateresiliencecalculatorFAQs } from '@/components/tools/ecology/Climate Resilience Calculator/climateresiliencecalculatorFaqs';
+import { waterqualityindexcalculatorFAQs } from '@/components/tools/ecology/Water Quality Index Calculator/waterqualityindexcalculatorFaqs';
+import { dissolvedoxygencalculatorFAQs } from '@/components/tools/ecology/Dissolved Oxygen Calculator/dissolvedoxygencalculatorFaqs';
+import { eutrophicationcalculatorFAQs } from '@/components/tools/ecology/Eutrophication Calculator/eutrophicationcalculatorFaqs';
+import { streamhealthcalculatorFAQs } from '@/components/tools/ecology/Stream Health Calculator/streamhealthcalculatorFaqs';
+import { wetlandfunctioncalculatorFAQs } from '@/components/tools/ecology/Wetland Function Calculator/wetlandfunctioncalculatorFaqs';
+import { aquatictoxicitycalculatorFAQs } from '@/components/tools/ecology/Aquatic Toxicity Calculator/aquatictoxicitycalculatorFaqs';
+import { waterflowcalculatorFAQs } from '../tools/ecology/Water Flow Calculator/waterflowcalculatorFaqs';
+import { sedimenttransportcalculatorFAQs } from '@/components/tools/ecology/Sediment Transport Calculator/sedimenttransportcalculatorFaqs';
+import { riparianbuffercalculatorFAQs } from '@/components/tools/ecology/Riparian Buffer Calculator/riparianbuffercalculatorFaqs';
+import { waterstresscalculatorFAQs } from '@/components/tools/ecology/Water Stress Calculator/waterstresscalculatorFaqs';
+import { soilhealthindexcalculatorFAQs } from '@/components/tools/ecology/Soil Health Index Calculator/soilhealthindexcalculatorFaqs';
+import { soilorganicmattercalculatorFAQs } from '@/components/tools/ecology/Soil Organic Matter Calculator/soilorganicmattercalculatorFaqs';
+import { soilerosioncalculatorFAQs } from '@/components/tools/ecology/Soil Erosion Calculator/soilerosioncalculatorFaqs';
+import { soilcompactioncalculatorFAQs } from '@/components/tools/ecology/Soil Compaction Calculator/soilcompactioncalculatorFaqs';
+import { soilmoisturecalculatorFAQs } from '@/components/tools/ecology/Soil Moisture Calculator/soilmoisturecalculatorFaqs';
+import { soilphcalculatorFAQs } from '@/components/tools/ecology/Soil pH Calculator/soilphcalculatorFaqs';
+import { soilmicrobialactivitycalculatorFAQs } from '@/components/tools/ecology/Soil Microbial Activity Calculator/soilmicrobialactivitycalculatorFaqs';
+import { soilstructurecalculatorFAQs } from '@/components/tools/ecology/Soil Structure Calculator/soilstructurecalculatorFaqs';
+import { soildegradationcalculatorFAQs } from '@/components/tools/ecology/Soil Degradation Calculator/soildegradationcalculatorFaqs';
+import { wastegenerationcalculatorFAQs } from '@/components/tools/ecology/Waste Generation Calculator/wastegenerationcalculatorFaqs';
+import { wastereductioncalculatorFAQs } from '@/components/tools/ecology/Waste Reduction Calculator/wastereductioncalculatorFaqs';
+import { recyclingefficiencycalculatorFAQs } from '@/components/tools/ecology/Recycling Efficiency Calculator/recyclingefficiencycalculatorFaqs';
+import { compostingcalculatorFAQs } from '@/components/tools/ecology/Composting Calculator/compostingcalculatorFaqs';
+import { landfillimpactcalculatorFAQs } from '@/components/tools/ecology/Landfill Impact Calculator/landfillimpactcalculatorFaqs';
+import { wastetoenergycalculatorFAQs } from '@/components/tools/ecology/Waste To Energy Calculator/wastetoenergycalculatorFaqs';
+import { circulareconomycalculatorFAQs } from '@/components/tools/ecology/Circular Economy Calculator/circulareconomycalculatorFaqs';
+import { wastefootprintcalculatorFAQs } from '@/components/tools/ecology/Waste Footprint Calculator/wastefootprintcalculatorFaqs';
+import { wastehierarchycalculatorFAQs } from '@/components/tools/ecology/Waste Hierarchy Calculator/wastehierarchycalculatorFaqs';
+import { wastepreventioncalculatorFAQs } from '@/components/tools/ecology/Waste Prevention Calculator/wastepreventioncalculatorFaqs';
+import { energyefficiencycalculatorFAQs } from '@/components/tools/ecology/Energy Efficiency Calculator/energyefficiencycalculatorFaqs';
+import { renewableenergypotentialcalculatorFAQs } from '@/components/tools/ecology/Renewable Energy Potential Calculator/renewableenergypotentialcalculatorFaqs';
+import { energyfootprintcalculatorFAQs } from '@/components/tools/ecology/Energy Footprint Calculator/energyfootprintcalculatorFaqs';
+import { bioenergycalculatorFAQs } from '@/components/tools/ecology/Bioenergy Calculator/bioenergycalculatorFaqs';
+import { energystoragecalculatorFAQs } from '@/components/tools/ecology/Energy Storage Calculator/energystoragecalculatorFaqs';
+import { energytransportcalculatorFAQs } from '@/components/tools/ecology/Energy Transport Calculator/energytransportcalculatorFaqs';
+import { energydemandcalculatorFAQs } from '@/components/tools/ecology/Energy Demand Calculator/energydemandcalculatorFaqs';
+import { energybalancecalculatorFAQs } from '@/components/tools/ecology/Energy Balance Calculator/energybalancecalculatorFaqs';
+import { energyreturncalculatorFAQs } from '@/components/tools/ecology/Energy Return Calculator/energyreturncalculatorFaqs';
+import { energytransitioncalculatorFAQs } from '@/components/tools/ecology/Energy Transition Calculator/energytransitioncalculatorFaqs';
 
 const faqRegistry: Record<string, Array<{ question: string; answer: string }>> = {
   "base64-encoder-decoder": base64ToolFAQs,
@@ -256,6 +355,105 @@ const faqRegistry: Record<string, Array<{ question: string; answer: string }>> =
   "weight-on-other-planets-calculator": weightonotherplanetscalculatorFAQs,
   "work-calculator": workcalculatorFAQs,
   "work-and-power-calculator": workandpowercalculatorFAQs,
+
+  // Ecology Tools
+  "population-growth-calculator": populationgrowthcalculatorFAQs,
+  "logistic-growth-calculator": logisticgrowthcalculatorFAQs,
+  "exponential-growth-calculator": exponentialgrowthcalculatorFAQs,
+  "population-density-calculator": populationdensitycalculatorFAQs,
+  "demographic-transition-calculator": demographictransitioncalculatorFAQs,
+  "life-table-calculator": lifetablecalculatorFAQs,
+  "reproductive-rate-calculator": reproductiveratecalculatorFAQs,
+  "migration-impact-calculator": migrationimpactcalculatorFAQs,
+  "food-web-calculator": foodwebcalculatorFAQs,
+  "energy-flow-calculator": energyflowcalculatorFAQs,
+  "biomass-calculator": biomasscalculatorFAQs,
+  "productivity-calculator": productivitycalculatorFAQs,
+  "nutrient-cycling-calculator": nutrientcyclingcalculatorFAQs,
+  "ecosystem-resilience-calculator": ecosystemresiliencecalculatorFAQs,
+  "succession-calculator": successioncalculatorFAQs,
+  "ecosystem-services-calculator": ecosystemservicescalculatorFAQs,
+  "habitat-fragmentation-calculator": habitatfragmentationcalculatorFAQs,
+  "ecosystem-metabolism-calculator": ecosystemmetabolismcalculatorFAQs,
+  "carbon-footprint-calculator": carbonfootprintcalculatorFAQs,
+  "ecological-footprint-calculator": ecologicalfootprintcalculatorFAQs,
+  "pollution-dispersion-calculator": pollutiondispersioncalculatorFAQs,
+  "bioaccumulation-calculator": bioaccumulationcalculatorFAQs,
+  "toxicity-assessment-calculator": toxicityassessmentcalculatorFAQs,
+  "environmental-impact-assessment": environmentalimpactassessmentFAQs,
+  "noise-pollution-calculator": noisepollutioncalculatorFAQs,
+  "light-pollution-calculator": lightpollutioncalculatorFAQs,
+  "thermal-pollution-calculator": thermalpollutioncalculatorFAQs,
+  "environmental-risk-calculator": environmentalriskcalculatorFAQs,
+  "minimum-viable-population-calculator": minimumviablepopulationcalculatorFAQs,
+  "protected-area-calculator": protectedareacalculatorFAQs,
+  "corridor-design-calculator": corridordesigncalculatorFAQs,
+  "extinction-risk-calculator": extinctionriskcalculatorFAQs,
+  "habitat-suitability-calculator": habitatsuitabilitycalculatorFAQs,
+  "conservation-priority-calculator": conservationprioritycalculatorFAQs,
+  "restoration-success-calculator": restorationsuccesscalculatorFAQs,
+  "invasive-species-impact-calculator": invasivespeciesimpactcalculatorFAQs,
+  "conservation-genetics-calculator": conservationgeneticscalculatorFAQs,
+  "ecosystem-restoration-calculator": ecosystemrestorationcalculatorFAQs,
+  "species-richness-calculator": speciesrichnesscalculatorFAQs,
+  "shannon-diversity-calculator": shannondiversitycalculatorFAQs,
+  "simpson-diversity-calculator": simpsondiversitycalculatorFAQs,
+  "beta-diversity-calculator": betadiversitycalculatorFAQs,
+  "species-abundance-calculator": speciesabundancecalculatorFAQs,
+  "biodiversity-hotspot-calculator": biodiversityhotspotcalculatorFAQs,
+  "endemism-calculator": endemismcalculatorFAQs,
+  "phylogenetic-diversity-calculator": phylogeneticdiversitycalculatorFAQs,
+  "functional-diversity-calculator": functionaldiversitycalculatorFAQs,
+  "biodiversity-loss-calculator": biodiversitylosscalculatorFAQs,
+  "climate-change-impact-calculator": climatechangeimpactcalculatorFAQs,
+  "carbon-sequestration-calculator": carbonsequestrationcalculatorFAQs,
+  "climate-refuge-calculator": climaterefugecalculatorFAQs,
+  "phenology-calculator": phenologycalculatorFAQs,
+  "range-shift-calculator": rangeshiftcalculatorFAQs,
+  "climate-velocity-calculator": climatevelocitycalculatorFAQs,
+  "adaptation-capacity-calculator": adaptationcapacitycalculatorFAQs,
+  "climate-stress-calculator": climatestresscalculatorFAQs,
+  "mitigation-potential-calculator": mitigationpotentialcalculatorFAQs,
+  "climate-resilience-calculator": climateresiliencecalculatorFAQs,
+  "water-quality-index-calculator": waterqualityindexcalculatorFAQs,
+  "dissolved-oxygen-calculator": dissolvedoxygencalculatorFAQs,
+  "eutrophication-calculator": eutrophicationcalculatorFAQs,
+  "stream-health-calculator": streamhealthcalculatorFAQs,
+  "wetland-function-calculator": wetlandfunctioncalculatorFAQs,
+  "aquatic-toxicity-calculator": aquatictoxicitycalculatorFAQs,
+  "water-flow-calculator": waterflowcalculatorFAQs,
+  "sediment-transport-calculator": sedimenttransportcalculatorFAQs,
+  "riparian-buffer-calculator": riparianbuffercalculatorFAQs,
+  "water-stress-calculator": waterstresscalculatorFAQs,
+  "soil-health-index-calculator": soilhealthindexcalculatorFAQs,
+  "soil-organic-matter-calculator": soilorganicmattercalculatorFAQs,
+  "soil-erosion-calculator": soilerosioncalculatorFAQs,
+  "soil-compaction-calculator": soilcompactioncalculatorFAQs,
+  "soil-moisture-calculator": soilmoisturecalculatorFAQs,
+  "soil-ph-calculator": soilphcalculatorFAQs,
+  "soil-microbial-activity-calculator": soilmicrobialactivitycalculatorFAQs,
+  "soil-structure-calculator": soilstructurecalculatorFAQs,
+  "soil-degradation-calculator": soildegradationcalculatorFAQs,
+  "waste-generation-calculator": wastegenerationcalculatorFAQs,
+  "waste-reduction-calculator": wastereductioncalculatorFAQs,
+  "recycling-efficiency-calculator": recyclingefficiencycalculatorFAQs,
+  "composting-calculator": compostingcalculatorFAQs,
+  "landfill-impact-calculator": landfillimpactcalculatorFAQs,
+  "waste-to-energy-calculator": wastetoenergycalculatorFAQs,
+  "circular-economy-calculator": circulareconomycalculatorFAQs,
+  "waste-footprint-calculator": wastefootprintcalculatorFAQs,
+  "waste-hierarchy-calculator": wastehierarchycalculatorFAQs,
+  "waste-prevention-calculator": wastepreventioncalculatorFAQs,
+  "energy-efficiency-calculator": energyefficiencycalculatorFAQs,
+  "renewable-energy-potential-calculator": renewableenergypotentialcalculatorFAQs,
+  "energy-footprint-calculator": energyfootprintcalculatorFAQs,
+  "bioenergy-calculator": bioenergycalculatorFAQs,
+  "energy-storage-calculator": energystoragecalculatorFAQs,
+  "energy-transport-calculator": energytransportcalculatorFAQs,
+  "energy-demand-calculator": energydemandcalculatorFAQs,
+  "energy-balance-calculator": energybalancecalculatorFAQs,
+  "energy-return-calculator": energyreturncalculatorFAQs,
+  "energy-transition-calculator": energytransitioncalculatorFAQs,
 };
 
 export const getToolFaqData = (toolId: string): Array<{ question: string; answer: string }> | null => {
