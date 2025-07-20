@@ -1,27 +1,27 @@
 export const workandpowercalculatorFAQs = [
   {
     question: "What is a Work and Power Calculator?",
-    answer: "A Work and Power Calculator is a tool that computes either the amount of work done, the power output, or the time taken, by using two of the three variables. It helps to quickly solve work and power problems in physics by applying standard formulas."[1][5]
+    answer: "A Work and Power Calculator is a tool that computes either the amount of work done, the power output, or the time taken, by using two of the three variables. It helps to quickly solve work and power problems in physics by applying standard formulas."
   },
   {
     question: "How do you calculate work in physics?",
-    answer: "Work is calculated by multiplying the force applied to an object by the distance the object moves in the direction of the force: Work = Force × Distance. If the force is applied at an angle, it's Work = Force × Distance × cos(θ)."[1][2][4]
+    answer: "Work is calculated by multiplying the force applied to an object by the distance the object moves in the direction of the force: Work = Force × Distance. If the force is applied at an angle, it's Work = Force × Distance × cos(θ)."
   },
   {
     question: "What is the formula for power?",
-    answer: "Power is defined as the rate of doing work or transferring energy. The formula is Power = Work / Time."[1][4][5]
+    answer: "Power is defined as the rate of doing work or transferring energy. The formula is Power = Work / Time."
   },
   {
     question: "What are the SI units for work and power?",
-    answer: "The SI unit of work is the joule (J), and for power it is the watt (W), where 1 watt equals 1 joule per second."[1]
+    answer: "The SI unit of work is the joule (J), and for power it is the watt (W), where 1 watt equals 1 joule per second."
   },
   {
     question: "What is the relationship between work, energy, and power?",
-    answer: "Work and energy are closely related; energy is the capacity to do work. Power measures how quickly work is done or energy is transferred."[6]
+    answer: "Work and energy are closely related; energy is the capacity to do work. Power measures how quickly work is done or energy is transferred."
   },
   {
     question: "How do I use the work and power calculator?",
-    answer: "Enter the values for any two variables—work, power, or time—and the calculator will compute the third instantly."[5]
+    answer: "Enter the values for any two variables—work, power, or time—and the calculator will compute the third instantly."
   },
   {
     question: "Can the calculator handle negative work?",
@@ -29,19 +29,19 @@ export const workandpowercalculatorFAQs = [
   },
   {
     question: "What is mechanical work?",
-    answer: "Mechanical work refers to energy transfer that occurs when a force moves an object over a distance in the force's direction."[1][6]
+    answer: "Mechanical work refers to energy transfer that occurs when a force moves an object over a distance in the force's direction."
   },
   {
     question: "How is time calculated if power and work are known?",
-    answer: "Time can be found using the formula Time = Work / Power."[1][8]
+    answer: "Time can be found using the formula Time = Work / Power."
   },
   {
     question: "What input units can I use with the calculator?",
-    answer: "You can input values in joules, kilojoules, watts, kilowatts, seconds, minutes, or hours. Consistent units will yield the correct result."[1]
+    answer: "You can input values in joules, kilojoules, watts, kilowatts, seconds, minutes, or hours. Consistent units will yield the correct result."
   },
   {
     question: "What if the force is applied at an angle?",
-    answer: "For angled forces, use Work = Force × Distance × cos(angle), where 'angle' is between the force and displacement."[2][4]
+    answer: "For angled forces, use Work = Force × Distance × cos(angle), where 'angle' is between the force and displacement."
   },
   {
     question: "How can I calculate work if force varies?",
@@ -57,7 +57,7 @@ export const workandpowercalculatorFAQs = [
   },
   {
     question: "What is the work-energy theorem?",
-    answer: "The work-energy theorem states that the net work done on an object equals its change in kinetic energy."[9][11]
+    answer: "The work-energy theorem states that the net work done on an object equals its change in kinetic energy."
   },
   {
     question: "Can power be calculated if work and time are in different unit systems?",
@@ -113,7 +113,7 @@ export const workandpowercalculatorFAQs = [
   },
   {
     question: "How do I interpret units like horsepower or calories?",
-    answer: "Horsepower is a unit of power; 1 horsepower equals 735.5 watts. Calories are a unit of energy; 1 calorie equals 4.184 joules."[1]
+    answer: "Horsepower is a unit of power; 1 horsepower equals 735.5 watts. Calories are a unit of energy; 1 calorie equals 4.184 joules."
   },
   {
     question: "Can the calculator convert between units?",
@@ -129,11 +129,11 @@ export const workandpowercalculatorFAQs = [
   },
   {
     question: "How do I calculate how long it takes to do a certain amount of work at a given power?",
-    answer: "Time = Work / Power, provided you have both these values."[1][8]
+    answer: "Time = Work / Power, provided you have both these values."
   },
   {
     question: "How is work related to kinetic energy?",
-    answer: "The net work done on an object changes its kinetic energy according to the work-energy theorem."[9][11]
+    answer: "The net work done on an object changes its kinetic energy according to the work-energy theorem."
   },
   {
     question: "What is the formula if the force is not constant?",
@@ -205,6 +205,6 @@ export const workandpowercalculatorFAQs = [
   },
   {
     question: "Where can I learn more about work and power in physics?",
-    answer: "Textbooks, educational websites, and interactive simulations provide in-depth knowledge and examples for practice."[1][12][6]
+    answer: "Textbooks, educational websites, and interactive simulations provide in-depth knowledge and examples for practice."
   }
 ];

@@ -5,7 +5,7 @@ export const thinlenscalculatorFAQs = [
   },
   {
     question: "What is the thin lens equation?",
-    answer: "The thin lens equation is 1/f = 1/do + 1/di, where f is focal length, do is object distance, and di is image distance."[1][4][5]
+    answer: "The thin lens equation is 1/f = 1/do + 1/di, where f is focal length, do is object distance, and di is image distance."
   },
   {
     question: "What information do I need to use the calculator?",
@@ -13,11 +13,11 @@ export const thinlenscalculatorFAQs = [
   },
   {
     question: "What units should I use in the calculator?",
-    answer: "Use consistent length units such as centimeters (cm) or meters (m) for all inputs."[2]
+    answer: "Use consistent length units such as centimeters (cm) or meters (m) for all inputs."
   },
   {
     question: "What is the focal length of a lens?",
-    answer: "Focal length is the distance from the lens at which parallel rays of light converge (for convex) or appear to diverge (for concave)."[1][5]
+    answer: "Focal length is the distance from the lens at which parallel rays of light converge (for convex) or appear to diverge (for concave)."
   },
   {
     question: "What is object distance?",
@@ -29,47 +29,47 @@ export const thinlenscalculatorFAQs = [
   },
   {
     question: "What is a real image?",
-    answer: "A real image forms on the opposite side of the lens from the object; it can be projected onto a screen."[2][4]
+    answer: "A real image forms on the opposite side of the lens from the object; it can be projected onto a screen."
   },
   {
     question: "What is a virtual image?",
-    answer: "A virtual image forms on the same side of the lens as the object; it cannot be projected onto a screen."[2][4]
+    answer: "A virtual image forms on the same side of the lens as the object; it cannot be projected onto a screen."
   },
   {
     question: "What is magnification in lens systems?",
-    answer: "Magnification is the ratio of image height to object height and can also be calculated as –di/do."[4][5]
+    answer: "Magnification is the ratio of image height to object height and can also be calculated as –di/do."
   },
   {
     question: "How do you calculate image height?",
-    answer: "Image height = Magnification × Object height."[4]
+    answer: "Image height = Magnification × Object height."
   },
   {
     question: "What is a convex (converging) lens?",
-    answer: "A lens thicker in the center, which converges light to a focal point; it has positive focal length."[2][5]
+    answer: "A lens thicker in the center, which converges light to a focal point; it has positive focal length."
   },
   {
     question: "What is a concave (diverging) lens?",
-    answer: "A lens thinner in the center, which diverges light; it has negative focal length."[2][5]
+    answer: "A lens thinner in the center, which diverges light; it has negative focal length."
   },
   {
     question: "How do you distinguish between real and virtual images using the sign of image distance?",
-    answer: "If di is positive, the image is real; if negative, it is virtual."[2][4]
+    answer: "If di is positive, the image is real; if negative, it is virtual."
   },
   {
     question: "What are sign conventions in the thin lens equation?",
-    answer: "do is positive for real objects; di is positive for real images; f is positive for converging lenses and negative for diverging lenses."[4][5]
+    answer: "do is positive for real objects; di is positive for real images; f is positive for converging lenses and negative for diverging lenses."
   },
   {
     question: "What is the lens maker’s equation?",
-    answer: "It relates focal length to the radii of curvature and refractive index: 1/f = (n-1)×(1/R1 – 1/R2)."[4]
+    answer: "It relates focal length to the radii of curvature and refractive index: 1/f = (n-1)×(1/R1 – 1/R2)."
   },
   {
     question: "What is the difference between a thick and a thin lens?",
-    answer: "A thin lens has negligible thickness compared to its radius; lens formulas assume this for accuracy."[5]
+    answer: "A thin lens has negligible thickness compared to its radius; lens formulas assume this for accuracy."
   },
   {
     question: "What happens if the object is at the focal point?",
-    answer: "For a converging lens, no image forms (image at infinity).[6]"
+    answer: "For a converging lens, no image forms (image at infinity)."
   },
   {
     question: "What happens when the object is at twice the focal length?",
