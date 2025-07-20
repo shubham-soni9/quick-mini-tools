@@ -41,7 +41,7 @@ import { carcrashcalculatorFAQs } from '@/components/tools/physics/Car Crash Cal
 import { carJumpDistanceCalculatorFAQs } from '@/components/tools/physics/Car Jump Distance Calculator/carjumpdistancecalculatorFaqs';
 import { centripetalForceCalculatorFAQs } from '@/components/tools/physics/Centripetal Force Calculator/centripetalforcecalculatorFaqs';
 import { conservationOfMomentumCalculatorFAQs } from '@/components/tools/physics/Conservation of Momentum Calculator/conservationofmomentumcalculatorFaqs';
-import { coulombsLawCalculatorFAQs } from '@/components/tools/physics/Coulombs Law Calculator/coulombslawcalculatorFaqs';
+import { coulombsLawCalculatorFAQs } from '@/components/tools/physics/Coulombs Law Calculator/coulombsLawCalculatorFaqs';
 import { debrogliewavelengthcalculatorFAQs } from '@/components/tools/physics/De Broglie Wavelength Calculator/debrogliewavelengthcalculatorFaqs';
 import { densitycalculatorFAQs } from '@/components/tools/physics/Density Calculator/densitycalculatorFaqs';
 import { displacementCalculatorFAQs } from '@/components/tools/physics/Displacement Calculator/displacementcalculatorFaqs';
@@ -53,7 +53,7 @@ import { electricfieldcalculatorFAQs } from '@/components/tools/physics/Electric
 import { electricPotentialCalculatorFAQs } from '@/components/tools/physics/Electric Potential Calculator/electricpotentialcalculatorFaqs';
 import { fluidpressurecalculatorFAQs } from '@/components/tools/physics/Fluid Pressure Calculator/fluidpressurecalculatorFaqs';
 import { focalLengthCalculatorFAQs } from '@/components/tools/physics/Focal Length Calculator/focallengthcalculatorFaqs';
-import { forceCalculatorFAQs } from '@/components/tools/physics/Force Calculator/forcecalculatorFaqs';
+import { forcecalculatorFAQs } from '@/components/tools/physics/Force Calculator/forceCalculatorFaqs';
 import { freeFallCalculatorFAQs } from '@/components/tools/physics/Free Fall Calculator/freefallcalculatorFaqs';
 import { freeFallWithAirResistanceFAQs } from '@/components/tools/physics/Free Fall with Air Resistance Calculator/freefallwithairresistancecalculatorFaqs';
 import { frequencyCalculatorFAQs } from '@/components/tools/physics/Frequency Calculator/frequencycalculatorFaqs';
@@ -72,17 +72,17 @@ import { inclinedPlaneCalculatorFAQs } from '@/components/tools/physics/Inclined
 import { kineticEnergyCalculatorFAQs } from '@/components/tools/physics/Kinetic Energy Calculator/kineticenergycalculatorFaqs';
 import { latentheatcalculatorFAQs } from '@/components/tools/physics/Latent Heat Calculator/latentheatcalculatorFaqs';
 import { magneticfieldcalculatorFAQs } from '@/components/tools/physics/Magnetic Field Calculator/magneticfieldcalculatorFaqs';
-import { magnificationCalculatorFAQs } from '@/components/tools/physics/Magnification Calculator/magnificationcalculatorFaqs';
+
 import { magnitudeofaccelerationcalculatorFAQs } from '@/components/tools/physics/Magnitude of Acceleration Calculator/magnitudeofaccelerationcalculatorFaqs';
 import { maximumheightcalculatorFAQs } from '@/components/tools/physics/Maximum Height Calculator/maximumheightcalculatorFaqs';
 import { momentOfInertiaCalculatorFAQs } from '@/components/tools/physics/Moment of Inertia Calculator/momentofinertiacalculatorFaqs';
 import { momentumCalculatorFAQs } from '@/components/tools/physics/Momentum Calculator/momentumcalculatorFaqs';
 import { muzzleVelocityCalculatorFAQs } from '@/components/tools/physics/Muzzle Velocity Calculator/muzzlevelocitycalculatorFaqs';
 import { netforcecalculatorFAQs } from '@/components/tools/physics/Net Force Calculator/netforcecalculatorFaqs';
-import { newtonsSecondLawCalculatorFAQs } from '@/components/tools/physics/Newtons Second Law Calculator/newtonssecondlawcalculatorFaqs';
-import { newtonsThirdLawCalculatorFAQs } from '@/components/tools/physics/Newtons Third Law Calculator/newtonsthirdlawcalculatorFaqs';
+import { newtonsSecondLawCalculatorFAQs } from '@/components/tools/physics/Newtons Second Law Calculator/newtonsSecondLawCalculatorFaqs';
+import { newtonsThirdLawCalculatorFAQs } from '@/components/tools/physics/Newtons Third Law Calculator/newtonsThirdLawCalculatorFaqs';
 import { normalforcecalculatorFAQs } from '@/components/tools/physics/Normal Force Calculator/normalforcecalculatorFaqs';
-import { ohmsLawCalculatorFAQs } from '@/components/tools/physics/Ohms Law Calculator/ohmslawcalculatorFaqs';
+import { ohmsLawCalculatorFAQs } from '@/components/tools/physics/Ohms Law Calculator/ohmsLawCalculatorFaqs';
 import { pendulumcalculatorFAQs } from '@/components/tools/physics/Pendulum Calculator/pendulumcalculatorFaqs';
 import { periodcalculatorFAQs } from '@/components/tools/physics/Period Calculator/periodcalculatorFaqs';
 import { photonenergycalculatorFAQs } from '@/components/tools/physics/Photon Energy Calculator/photonenergycalculatorFaqs';
@@ -178,7 +178,7 @@ const faqRegistry: Record<string, Array<{ question: string; answer: string }>> =
   "electric-potential-calculator": electricPotentialCalculatorFAQs,
   "fluid-pressure-calculator": fluidpressurecalculatorFAQs,
   "focal-length-calculator": focalLengthCalculatorFAQs,
-  "force-calculator": forceCalculatorFAQs,
+  "force-calculator": forcecalculatorFAQs,
   "free-fall-calculator": freeFallCalculatorFAQs,
   "free-fall-with-air-resistance-calculator": freeFallWithAirResistanceFAQs,
   "frequency-calculator": frequencyCalculatorFAQs,
@@ -197,7 +197,7 @@ const faqRegistry: Record<string, Array<{ question: string; answer: string }>> =
   "kinetic-energy-calculator": kineticEnergyCalculatorFAQs,
   "latent-heat-calculator": latentheatcalculatorFAQs,
   "magnetic-field-calculator": magneticfieldcalculatorFAQs,
-  "magnification-calculator": magnificationCalculatorFAQs,
+
   "magnitude-of-acceleration-calculator": magnitudeofaccelerationcalculatorFAQs,
   "maximum-height-calculator": maximumheightcalculatorFAQs,
   "moment-of-inertia-calculator": momentOfInertiaCalculatorFAQs,
