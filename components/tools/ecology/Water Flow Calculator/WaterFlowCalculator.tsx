@@ -37,7 +37,6 @@ export default function WaterFlowCalculator() {
   const [showAbout, setShowAbout] = useState(true);
   const [flowRateData, setFlowRateData] = useState<Array<{name: string, value: number}>>([]);
   const [geometryData, setGeometryData] = useState<Array<{name: string, value: number}>>([]);
-  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic (Manning's Equation for Rectangular Channel) ---
   const calculateWaterFlow = async () => {
@@ -47,7 +46,6 @@ export default function WaterFlowCalculator() {
       setIsCalculated(false);
       setFlowRateData([]);
       setGeometryData([]);
-      setIsChartLoading(false);
       return;
     }
     setError('');
@@ -65,28 +63,25 @@ export default function WaterFlowCalculator() {
     // Q = (1/n) * A * R^(2/3) * S^(1/2)
     const Q = (1 / manningN) * A * Math.pow(R, 2/3) * Math.pow(channelSlope, 0.5);
 
-    setResults({
+    const finalResults = {
       flowRate: parseFloat(Q.toFixed(2)),
       crossSectionalArea: parseFloat(A.toFixed(2)),
       wettedPerimeter: parseFloat(P.toFixed(2)),
       hydraulicRadius: parseFloat(R.toFixed(2)),
-    });
+    };
+    
+    setResults(finalResults);
     setIsCalculated(true);
-    setIsChartLoading(true);
-    setFlowRateData([]);
-    setGeometryData([]);
 
-    setTimeout(() => {
-      setFlowRateData([
-        { name: 'Flow Rate', value: parseFloat(Q.toFixed(2)) }
-      ]);
-      setGeometryData([
-        { name: 'Area', value: parseFloat(A.toFixed(2)) },
-        { name: 'Perimeter', value: parseFloat(P.toFixed(2)) },
-        { name: 'Hydraulic Radius', value: parseFloat(R.toFixed(2)) }
-      ]);
-      setIsChartLoading(false);
-    }, 0);
+    // Set chart data immediately
+    setFlowRateData([
+      { name: 'Flow Rate', value: parseFloat(Q.toFixed(2)) }
+    ]);
+    setGeometryData([
+      { name: 'Area', value: parseFloat(A.toFixed(2)) },
+      { name: 'Perimeter', value: parseFloat(P.toFixed(2)) },
+      { name: 'Hydraulic Radius', value: parseFloat(R.toFixed(2)) }
+    ]);
   };
 
   // --- UI Helper Functions ---
@@ -100,7 +95,6 @@ export default function WaterFlowCalculator() {
     setError('');
     setFlowRateData([]);
     setGeometryData([]);
-    setIsChartLoading(false);
   };
 
   return (
@@ -232,11 +226,7 @@ export default function WaterFlowCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {isChartLoading ? (
-                    <div className="flex items-center justify-center h-full">
-                      <span className="loading loading-spinner loading-lg text-primary"></span>
-                    </div>
-                  ) : activeChart === 'flow' && flowRateData.length > 0 ? (
+                  {activeChart === 'flow' && flowRateData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={flowRateData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -260,9 +250,9 @@ export default function WaterFlowCalculator() {
                         <Tooltip />
                         <Legend />
                         <Bar dataKey="value" name="Channel Geometry" >
-                            <Cell fill="hsl(var(--su))" />
-                            <Cell fill="hsl(var(--wa))" />
-                            <Cell fill="hsl(var(--in))" />
+                            <Cell fill="#10b981" />
+                            <Cell fill="#f59e0b" />
+                            <Cell fill="#3b82f6" />
                         </Bar>
                       </BarChart>
                     </ResponsiveContainer>

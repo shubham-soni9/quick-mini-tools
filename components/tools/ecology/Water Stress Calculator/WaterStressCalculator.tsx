@@ -35,7 +35,6 @@ export default function WaterStressCalculator() {
   const [showAbout, setShowAbout] = useState(true);
   const [stressIndexData, setStressIndexData] = useState<Array<{name: string, value: number}>>([]);
   const [availabilityData, setAvailabilityData] = useState<Array<{name: string, value: number}>>([]);
-  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic ---
   const calculateWaterStress = async () => {
@@ -45,7 +44,6 @@ export default function WaterStressCalculator() {
       setIsCalculated(false);
       setStressIndexData([]);
       setAvailabilityData([]);
-      setIsChartLoading(false);
       return;
     }
     if (totalWaterWithdrawal > availableRenewableWater) {
@@ -53,7 +51,6 @@ export default function WaterStressCalculator() {
         setIsCalculated(false);
         setStressIndexData([]);
         setAvailabilityData([]);
-        setIsChartLoading(false);
         return;
     }
     setError('');
@@ -73,25 +70,22 @@ export default function WaterStressCalculator() {
       stressLevel = 'Moderate';
     }
 
-    setResults({
+    const finalResults = {
       waterStressIndex: parseFloat(waterStressIndex.toFixed(2)),
       perCapitaAvailability: parseFloat(perCapitaAvailability.toFixed(2)),
       stressLevel: stressLevel,
-    });
+    };
+    
+    setResults(finalResults);
     setIsCalculated(true);
-    setIsChartLoading(true);
-    setStressIndexData([]);
-    setAvailabilityData([]);
 
-    setTimeout(() => {
-      setStressIndexData([
-        { name: 'Water Stress Index', value: parseFloat(waterStressIndex.toFixed(2)) }
-      ]);
-      setAvailabilityData([
-        { name: 'Per Capita Availability', value: parseFloat(perCapitaAvailability.toFixed(2)) }
-      ]);
-      setIsChartLoading(false);
-    }, 0);
+    // Set chart data immediately
+    setStressIndexData([
+      { name: 'Water Stress Index', value: parseFloat(waterStressIndex.toFixed(2)) }
+    ]);
+    setAvailabilityData([
+      { name: 'Per Capita Availability', value: parseFloat(perCapitaAvailability.toFixed(2)) }
+    ]);
   };
 
   // --- UI Helper Functions ---
@@ -104,7 +98,6 @@ export default function WaterStressCalculator() {
     setError('');
     setStressIndexData([]);
     setAvailabilityData([]);
-    setIsChartLoading(false);
   };
 
   const getStressLevelColor = (level: string) => {
@@ -227,11 +220,7 @@ export default function WaterStressCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {isChartLoading ? (
-                    <div className="flex items-center justify-center h-full">
-                      <span className="loading loading-spinner loading-lg text-primary"></span>
-                    </div>
-                  ) : activeChart === 'stress' && stressIndexData.length > 0 ? (
+                  {activeChart === 'stress' && stressIndexData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={stressIndexData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -251,7 +240,7 @@ export default function WaterStressCalculator() {
                         <XAxis type="number" domain={[0, (dataMax: number) => dataMax * 1.2]}/>
                         <YAxis type="category" dataKey="name" width={100} />
                         <Tooltip />
-                        <Bar dataKey="value" name="Per Capita Availability" barSize={40} fill="hsl(var(--su))" />
+                        <Bar dataKey="value" name="Per Capita Availability" barSize={40} fill="#10b981" />
                       </BarChart>
                     </ResponsiveContainer>
                   ) : (

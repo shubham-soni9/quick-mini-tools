@@ -33,8 +33,7 @@ export default function StreamHealthCalculator() {
   const [isCalculated, setIsCalculated] = useState(false);
   const [activeChart, setActiveChart] = useState<'scores'>('scores');
   const [showAbout, setShowAbout] = useState(true);
-  const [chartData, setChartData] = useState<Array<{name: string, score: number, normalizedScore: number}>>([]);
-  const [isChartLoading, setIsChartLoading] = useState(false);
+  const [chartData, setChartData] = useState<Array<{name: string, score: number, normalizedScore: number, status: string}>>([]);
 
   // --- Calculation Logic ---
   const calculateStreamHealth = async () => {
@@ -42,7 +41,6 @@ export default function StreamHealthCalculator() {
     setIsCalculated(false);
     setResults(null);
     setChartData([]);
-    setIsChartLoading(false);
 
     // Input validation (simplified ranges for demonstration)
     if (macroinvertebrateScore < 0 || macroinvertebrateScore > 30 ||
@@ -91,22 +89,22 @@ export default function StreamHealthCalculator() {
     else if (overallHealthScore >= 40) healthStatus = 'Fair';
     else healthStatus = 'Poor';
 
-    setResults({
+    const finalResults = {
       overallHealthScore: parseFloat(overallHealthScore.toFixed(2)),
       healthStatus,
       contributingFactors,
-    });
+    };
+    
+    setResults(finalResults);
     setIsCalculated(true);
-    setIsChartLoading(true);
 
-    setTimeout(() => {
-      setChartData(results.contributingFactors.map(f => ({
-        name: f.name,
-        score: f.score,
-        normalizedScore: (f.name === 'Macroinvertebrates' ? f.score / 30 * 100 : f.name === 'Habitat Quality' ? f.score / 20 * 100 : f.score)
-      })));
-      setIsChartLoading(false);
-    }, 0);
+    // Set chart data immediately with the calculated results
+    setChartData(contributingFactors.map(f => ({
+      name: f.name,
+      score: f.score,
+      normalizedScore: (f.name === 'Macroinvertebrates' ? f.score / 30 * 100 : f.name === 'Habitat Quality' ? f.score / 20 * 100 : f.score),
+      status: f.status
+    })));
   };
 
   // --- UI Helper Functions ---
@@ -118,7 +116,6 @@ export default function StreamHealthCalculator() {
     setIsCalculated(false);
     setError('');
     setChartData([]);
-    setIsChartLoading(false);
   };
   
   const getStatusColor = (status: string) => {
@@ -266,11 +263,7 @@ export default function StreamHealthCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {isChartLoading ? (
-                    <div className="flex items-center justify-center h-full">
-                      <span className="loading loading-spinner loading-lg text-primary"></span>
-                    </div>
-                  ) : chartData.length > 0 ? (
+                  {chartData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={chartData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -282,7 +275,7 @@ export default function StreamHealthCalculator() {
                            <Legend />
                            <Bar dataKey="normalizedScore" name="Normalized Score">
                                {chartData.map((entry, index) => (
-                                   <Cell key={`cell-${index}`} fill={getChartColor(results.contributingFactors[index].status)} />
+                                   <Cell key={`cell-${index}`} fill={getChartColor(entry.status)} />
                                ))}
                            </Bar>
                         </BarChart>

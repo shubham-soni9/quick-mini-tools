@@ -36,7 +36,6 @@ export default function RiparianBufferCalculator() {
   const [showAbout, setShowAbout] = useState(true);
   const [widthData, setWidthData] = useState<Array<{name: string, value: number}>>([]);
   const [functionsData, setFunctionsData] = useState<Array<{name: string, value: number}>>([]);
-  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic (Simplified for Demonstration) ---
   const calculateBuffer = async () => {
@@ -46,7 +45,6 @@ export default function RiparianBufferCalculator() {
       setIsCalculated(false);
       setWidthData([]);
       setFunctionsData([]);
-      setIsChartLoading(false);
       return;
     }
     setError('');
@@ -70,26 +68,23 @@ export default function RiparianBufferCalculator() {
     // Wider buffer and denser vegetation improve stability
     const bankStabilityScore = Math.min(100, (recommendedBufferWidth / 20) * 40 + (vegetationDensity * 60));
 
-    setResults({
+    const finalResults = {
       recommendedBufferWidth: parseFloat(recommendedBufferWidth.toFixed(2)),
       filtrationEfficiency: parseFloat(filtrationEfficiency.toFixed(2)),
       bankStabilityScore: parseFloat(bankStabilityScore.toFixed(2)),
-    });
+    };
+    
+    setResults(finalResults);
     setIsCalculated(true);
-    setIsChartLoading(true);
-    setWidthData([]);
-    setFunctionsData([]);
 
-    setTimeout(() => {
-      setWidthData([
-        { name: 'Recommended Buffer Width', value: parseFloat(recommendedBufferWidth.toFixed(2)) }
-      ]);
-      setFunctionsData([
-        { name: 'Filtration Efficiency', value: parseFloat(filtrationEfficiency.toFixed(2)) },
-        { name: 'Bank Stability Score', value: parseFloat(bankStabilityScore.toFixed(2)) }
-      ]);
-      setIsChartLoading(false);
-    }, 0);
+    // Set chart data immediately
+    setWidthData([
+      { name: 'Recommended Buffer Width', value: parseFloat(recommendedBufferWidth.toFixed(2)) }
+    ]);
+    setFunctionsData([
+      { name: 'Filtration Efficiency', value: parseFloat(filtrationEfficiency.toFixed(2)) },
+      { name: 'Bank Stability Score', value: parseFloat(bankStabilityScore.toFixed(2)) }
+    ]);
   };
 
   // --- UI Helper Functions ---
@@ -103,7 +98,6 @@ export default function RiparianBufferCalculator() {
     setError('');
     setWidthData([]);
     setFunctionsData([]);
-    setIsChartLoading(false);
   };
 
   return (
@@ -230,11 +224,7 @@ export default function RiparianBufferCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {isChartLoading ? (
-                    <div className="flex items-center justify-center h-full">
-                      <span className="loading loading-spinner loading-lg text-primary"></span>
-                    </div>
-                  ) : activeChart === 'width' && widthData.length > 0 ? (
+                  {activeChart === 'width' && widthData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={widthData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -258,8 +248,8 @@ export default function RiparianBufferCalculator() {
                         <Tooltip />
                         <Legend />
                         <Bar dataKey="value" name="Buffer Functions" >
-                            <Cell fill="hsl(var(--su))" />
-                            <Cell fill="hsl(var(--in))" />
+                            <Cell fill="#10b981" />
+                            <Cell fill="#3b82f6" />
                         </Bar>
                       </BarChart>
                     </ResponsiveContainer>

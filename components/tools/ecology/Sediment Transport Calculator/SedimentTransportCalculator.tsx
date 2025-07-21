@@ -42,7 +42,6 @@ export default function SedimentTransportCalculator() {
   const [showAbout, setShowAbout] = useState(true);
   const [shearStressData, setShearStressData] = useState<Array<{name: string, value: number}>>([]);
   const [transportRateData, setTransportRateData] = useState<Array<{name: string, value: number}>>([]);
-  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic (Simplified for Demonstration) ---
   const calculateSedimentTransport = async () => {
@@ -52,7 +51,6 @@ export default function SedimentTransportCalculator() {
       setIsCalculated(false);
       setShearStressData([]);
       setTransportRateData([]);
-      setIsChartLoading(false);
       return;
     }
     setError('');
@@ -80,27 +78,24 @@ export default function SedimentTransportCalculator() {
       transportRate = excessShearStress * flowVelocity * 100; // Arbitrary scaling for demonstration
     }
 
-    setResults({
+    const finalResults = {
       actualShearStress: parseFloat(actualShearStress.toFixed(4)),
       criticalShearStress: parseFloat(criticalShearStress.toFixed(4)),
       transportRate: parseFloat(transportRate.toFixed(2)),
       transportOccurs: transportOccurs,
-    });
+    };
+    
+    setResults(finalResults);
     setIsCalculated(true);
-    setIsChartLoading(true);
-    setShearStressData([]);
-    setTransportRateData([]);
 
-    setTimeout(() => {
-      setShearStressData([
-        { name: 'Actual Shear Stress', value: parseFloat(actualShearStress.toFixed(4)) },
-        { name: 'Critical Shear Stress', value: parseFloat(criticalShearStress.toFixed(4)) }
-      ]);
-      setTransportRateData([
-        { name: 'Sediment Transport Rate', value: parseFloat(transportRate.toFixed(2)) }
-      ]);
-      setIsChartLoading(false);
-    }, 0);
+    // Set chart data immediately
+    setShearStressData([
+      { name: 'Actual Shear Stress', value: parseFloat(actualShearStress.toFixed(4)) },
+      { name: 'Critical Shear Stress', value: parseFloat(criticalShearStress.toFixed(4)) }
+    ]);
+    setTransportRateData([
+      { name: 'Sediment Transport Rate', value: parseFloat(transportRate.toFixed(2)) }
+    ]);
   };
 
   // --- UI Helper Functions ---
@@ -114,7 +109,6 @@ export default function SedimentTransportCalculator() {
     setError('');
     setShearStressData([]);
     setTransportRateData([]);
-    setIsChartLoading(false);
   };
 
   return (
@@ -254,11 +248,7 @@ export default function SedimentTransportCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {isChartLoading ? (
-                    <div className="flex items-center justify-center h-full">
-                      <span className="loading loading-spinner loading-lg text-primary"></span>
-                    </div>
-                  ) : activeChart === 'shear' && shearStressData.length > 0 ? (
+                  {activeChart === 'shear' && shearStressData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={shearStressData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -269,8 +259,8 @@ export default function SedimentTransportCalculator() {
                            <Tooltip />
                            <Legend />
                            <Bar dataKey="value" name="Shear Stress" >
-                               <Cell fill="hsl(var(--p))" />
-                               <Cell fill="hsl(var(--ac))" />
+                               <Cell fill="#3b82f6" />
+                               <Cell fill="#f59e0b" />
                            </Bar>
                         </BarChart>
                      </ResponsiveContainer>
@@ -281,7 +271,7 @@ export default function SedimentTransportCalculator() {
                         <XAxis type="number" domain={[0, (dataMax: number) => dataMax * 1.2]}/>
                         <YAxis type="category" dataKey="name" width={100} />
                         <Tooltip />
-                        <Bar dataKey="value" name="Sediment Transport Rate" barSize={40} fill="hsl(var(--in))" />
+                        <Bar dataKey="value" name="Sediment Transport Rate" barSize={40} fill="#10b981" />
                       </BarChart>
                     </ResponsiveContainer>
                   ) : (

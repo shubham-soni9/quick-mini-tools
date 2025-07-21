@@ -268,8 +268,8 @@ export default function RangeShiftCalculator() {
                       <Tooltip cursor={{ strokeDasharray: '3 3' }} formatter={(value: number, name: string) => [`${value.toFixed(2)}°`, name]} />
                       <Legend />
                       <Scatter name="Range Centroids" data={shiftData} fill="#8884d8">
-                        <Cell fill="hsl(var(--wa))" /> {/* Initial */}
-                        <Cell fill="hsl(var(--su))" /> {/* Final */}
+                        <Cell fill="#3B82F6" /> {/* Initial - Blue */}
+                        <Cell fill="#10B981" /> {/* Final - Green */}
                       </Scatter>
                       {/* Optional: Add a line connecting the two points */}
                       {isCalculated && results && (
@@ -277,7 +277,7 @@ export default function RangeShiftCalculator() {
                           type="monotone"
                           dataKey="y"
                           data={shiftData}
-                          stroke="#ff7300"
+                          stroke="#8B5CF6"
                           strokeDasharray="5 5"
                           dot={false}
                           activeDot={false}
