@@ -41,9 +41,9 @@ export default function EnvironmentalRiskCalculator() {
     // Calculate chart data asynchronously to prevent UI blocking
     setTimeout(() => {
       const data = [
-        { name: 'Likelihood', value: likelihood, fill: 'hsl(var(--p))' },
-        { name: 'Severity', value: severity, fill: 'hsl(var(--a))' },
-        { name: 'Vulnerability', value: vulnerability, fill: 'hsl(var(--su))' },
+        { name: 'Likelihood', value: likelihood, fill: '#3B82F6' }, // Blue
+        { name: 'Severity', value: severity, fill: '#EF4444' }, // Red
+        { name: 'Vulnerability', value: vulnerability, fill: '#10B981' }, // Green
       ];
       setChartData(data);
       setIsChartLoading(false);

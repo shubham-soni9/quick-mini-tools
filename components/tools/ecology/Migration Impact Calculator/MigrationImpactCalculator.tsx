@@ -49,9 +49,9 @@ export default function MigrationImpactCalculator() {
     // Calculate chart data asynchronously to prevent UI blocking
     setTimeout(() => {
       const data = [
-        { name: 'Immigrants', value: immigrants, fill: 'hsl(var(--p))' },
-        { name: 'Emigrants', value: emigrants, fill: 'hsl(var(--wa))' },
-        { name: 'Net Migration', value: calculatedNetMigration, fill: 'hsl(var(--su))' },
+        { name: 'Immigrants', value: immigrants, fill: '#10b981' }, // Green for incoming
+        { name: 'Emigrants', value: emigrants, fill: '#ef4444' }, // Red for outgoing
+        { name: 'Net Migration', value: calculatedNetMigration, fill: '#3b82f6' }, // Blue for net
       ];
       setChartData(data);
       setIsChartLoading(false);

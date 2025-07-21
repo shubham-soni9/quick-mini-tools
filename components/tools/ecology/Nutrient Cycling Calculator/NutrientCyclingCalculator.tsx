@@ -43,9 +43,9 @@ export default function NutrientCyclingCalculator() {
     // Calculate chart data asynchronously to prevent UI blocking
     setTimeout(() => {
       const data = [
-        { name: 'Nutrient Input', value: nutrientInput, fill: 'hsl(var(--p))' },
-        { name: 'Nutrient Output', value: nutrientOutput, fill: 'hsl(var(--wa))' },
-        { name: 'Internal Cycling', value: internalCyclingRate, fill: 'hsl(var(--su))' },
+        { name: 'Nutrient Input', value: nutrientInput, fill: '#3B82F6' }, // Blue
+        { name: 'Nutrient Output', value: nutrientOutput, fill: '#EF4444' }, // Red
+        { name: 'Internal Cycling', value: internalCyclingRate, fill: '#10B981' }, // Green
       ];
       setChartData(data);
       setIsChartLoading(false);

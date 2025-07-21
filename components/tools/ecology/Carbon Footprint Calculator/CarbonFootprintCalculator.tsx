@@ -82,10 +82,10 @@ export default function CarbonFootprintCalculator() {
     // Calculate chart data asynchronously to prevent UI blocking
     setTimeout(() => {
       const data = [
-        { name: 'Electricity', value: parseFloat((electricityFootprint / 1000).toFixed(2)), fill: 'hsl(var(--p))' },
-        { name: 'Natural Gas', value: parseFloat((naturalGasFootprint / 1000).toFixed(2)), fill: 'hsl(var(--a))' },
-        { name: 'Transportation', value: parseFloat((transportationFootprint / 1000).toFixed(2)), fill: 'hsl(var(--su))' },
-        { name: 'Waste', value: parseFloat((wasteFootprint / 1000).toFixed(2)), fill: 'hsl(var(--wa))' },
+        { name: 'Electricity', value: parseFloat((electricityFootprint / 1000).toFixed(2)), fill: '#3B82F6' }, // Blue
+        { name: 'Natural Gas', value: parseFloat((naturalGasFootprint / 1000).toFixed(2)), fill: '#EF4444' }, // Red
+        { name: 'Transportation', value: parseFloat((transportationFootprint / 1000).toFixed(2)), fill: '#10B981' }, // Green
+        { name: 'Waste', value: parseFloat((wasteFootprint / 1000).toFixed(2)), fill: '#F59E0B' }, // Amber
       ];
       setChartData(data);
       setIsChartLoading(false);
