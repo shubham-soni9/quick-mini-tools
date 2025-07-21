@@ -7,7 +7,7 @@ export const ecologyTools = [
     icon: '📈',
     category: 'ecology',
     subcategory: 'population-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -17,7 +17,7 @@ export const ecologyTools = [
     icon: '🔄',
     category: 'ecology',
     subcategory: 'population-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -27,7 +27,7 @@ export const ecologyTools = [
     icon: '📊',
     category: 'ecology',
     subcategory: 'population-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -37,7 +37,7 @@ export const ecologyTools = [
     icon: '🗺️',
     category: 'ecology',
     subcategory: 'population-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -47,7 +47,7 @@ export const ecologyTools = [
     icon: '👥',
     category: 'ecology',
     subcategory: 'population-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -57,7 +57,7 @@ export const ecologyTools = [
     icon: '📋',
     category: 'ecology',
     subcategory: 'population-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -67,7 +67,7 @@ export const ecologyTools = [
     icon: '👶',
     category: 'ecology',
     subcategory: 'population-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -77,7 +77,7 @@ export const ecologyTools = [
     icon: '🦅',
     category: 'ecology',
     subcategory: 'population-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
 
@@ -89,7 +89,7 @@ export const ecologyTools = [
     icon: '🕸️',
     category: 'ecology',
     subcategory: 'ecosystem-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -99,7 +99,7 @@ export const ecologyTools = [
     icon: '⚡',
     category: 'ecology',
     subcategory: 'ecosystem-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -109,7 +109,7 @@ export const ecologyTools = [
     icon: '🌱',
     category: 'ecology',
     subcategory: 'ecosystem-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -119,7 +119,7 @@ export const ecologyTools = [
     icon: '📈',
     category: 'ecology',
     subcategory: 'ecosystem-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -129,7 +129,7 @@ export const ecologyTools = [
     icon: '🔄',
     category: 'ecology',
     subcategory: 'ecosystem-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -139,7 +139,7 @@ export const ecologyTools = [
     icon: '🛡️',
     category: 'ecology',
     subcategory: 'ecosystem-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -149,7 +149,7 @@ export const ecologyTools = [
     icon: '🌳',
     category: 'ecology',
     subcategory: 'ecosystem-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -159,7 +159,7 @@ export const ecologyTools = [
     icon: '💰',
     category: 'ecology',
     subcategory: 'ecosystem-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -169,7 +169,7 @@ export const ecologyTools = [
     icon: '🧩',
     category: 'ecology',
     subcategory: 'ecosystem-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -179,7 +179,7 @@ export const ecologyTools = [
     icon: '🫁',
     category: 'ecology',
     subcategory: 'ecosystem-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
 
@@ -191,7 +191,7 @@ export const ecologyTools = [
     icon: '🌍',
     category: 'ecology',
     subcategory: 'environmental-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -201,7 +201,7 @@ export const ecologyTools = [
     icon: '👣',
     category: 'ecology',
     subcategory: 'environmental-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -211,7 +211,7 @@ export const ecologyTools = [
     icon: '☁️',
     category: 'ecology',
     subcategory: 'environmental-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -221,7 +221,7 @@ export const ecologyTools = [
     icon: '🐟',
     category: 'ecology',
     subcategory: 'environmental-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -231,7 +231,7 @@ export const ecologyTools = [
     icon: '☠️',
     category: 'ecology',
     subcategory: 'environmental-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -241,7 +241,7 @@ export const ecologyTools = [
     icon: '📊',
     category: 'ecology',
     subcategory: 'environmental-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -251,7 +251,7 @@ export const ecologyTools = [
     icon: '🔊',
     category: 'ecology',
     subcategory: 'environmental-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -261,7 +261,7 @@ export const ecologyTools = [
     icon: '💡',
     category: 'ecology',
     subcategory: 'environmental-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -271,7 +271,7 @@ export const ecologyTools = [
     icon: '🌡️',
     category: 'ecology',
     subcategory: 'environmental-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -281,7 +281,7 @@ export const ecologyTools = [
     icon: '⚠️',
     category: 'ecology',
     subcategory: 'environmental-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
 
@@ -293,7 +293,7 @@ export const ecologyTools = [
     icon: '🦁',
     category: 'ecology',
     subcategory: 'conservation-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -304,7 +304,7 @@ export const ecologyTools = [
     category: 'ecology',
     subcategory: 'conservation-ecology',
 
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -314,7 +314,7 @@ export const ecologyTools = [
     icon: '🛤️',
     category: 'ecology',
     subcategory: 'conservation-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -324,7 +324,7 @@ export const ecologyTools = [
     icon: '⚠️',
     category: 'ecology',
     subcategory: 'conservation-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -334,7 +334,7 @@ export const ecologyTools = [
     icon: '🏠',
     category: 'ecology',
     subcategory: 'conservation-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -344,7 +344,7 @@ export const ecologyTools = [
     icon: '🎯',
     category: 'ecology',
     subcategory: 'conservation-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -354,7 +354,7 @@ export const ecologyTools = [
     icon: '🌱',
     category: 'ecology',
     subcategory: 'conservation-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -364,7 +364,7 @@ export const ecologyTools = [
     icon: '🚫',
     category: 'ecology',
     subcategory: 'conservation-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -374,7 +374,7 @@ export const ecologyTools = [
     icon: '🧬',
     category: 'ecology',
     subcategory: 'conservation-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -384,7 +384,7 @@ export const ecologyTools = [
     icon: '🔄',
     category: 'ecology',
     subcategory: 'conservation-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
 
@@ -396,7 +396,7 @@ export const ecologyTools = [
     icon: '🦋',
     category: 'ecology',
     subcategory: 'biodiversity-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -406,7 +406,7 @@ export const ecologyTools = [
     icon: '📊',
     category: 'ecology',
     subcategory: 'biodiversity-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -416,7 +416,7 @@ export const ecologyTools = [
     icon: '📈',
     category: 'ecology',
     subcategory: 'biodiversity-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -426,7 +426,7 @@ export const ecologyTools = [
     icon: '🔄',
     category: 'ecology',
     subcategory: 'biodiversity-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -436,7 +436,7 @@ export const ecologyTools = [
     icon: '📋',
     category: 'ecology',
     subcategory: 'biodiversity-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -446,7 +446,7 @@ export const ecologyTools = [
     icon: '🔥',
     category: 'ecology',
     subcategory: 'biodiversity-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -456,7 +456,7 @@ export const ecologyTools = [
     icon: '📍',
     category: 'ecology',
     subcategory: 'biodiversity-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -466,7 +466,7 @@ export const ecologyTools = [
     icon: '🌳',
     category: 'ecology',
     subcategory: 'biodiversity-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -476,7 +476,7 @@ export const ecologyTools = [
     icon: '⚙️',
     category: 'ecology',
     subcategory: 'biodiversity-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -486,7 +486,7 @@ export const ecologyTools = [
     icon: '📉',
     category: 'ecology',
     subcategory: 'biodiversity-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
 
@@ -498,7 +498,7 @@ export const ecologyTools = [
     icon: '🌡️',
     category: 'ecology',
     subcategory: 'climate-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -508,7 +508,7 @@ export const ecologyTools = [
     icon: '🌲',
     category: 'ecology',
     subcategory: 'climate-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -518,7 +518,7 @@ export const ecologyTools = [
     icon: '🏔️',
     category: 'ecology',
     subcategory: 'climate-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -528,7 +528,7 @@ export const ecologyTools = [
     icon: '🌸',
     category: 'ecology',
     subcategory: 'climate-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -538,7 +538,7 @@ export const ecologyTools = [
     icon: '🗺️',
     category: 'ecology',
     subcategory: 'climate-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -548,7 +548,7 @@ export const ecologyTools = [
     icon: '🏃',
     category: 'ecology',
     subcategory: 'climate-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -558,7 +558,7 @@ export const ecologyTools = [
     icon: '🔄',
     category: 'ecology',
     subcategory: 'climate-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -568,7 +568,7 @@ export const ecologyTools = [
     icon: '😰',
     category: 'ecology',
     subcategory: 'climate-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -578,7 +578,7 @@ export const ecologyTools = [
     icon: '🌱',
     category: 'ecology',
     subcategory: 'climate-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -588,7 +588,7 @@ export const ecologyTools = [
     icon: '🛡️',
     category: 'ecology',
     subcategory: 'climate-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
 
@@ -600,7 +600,7 @@ export const ecologyTools = [
     icon: '💧',
     category: 'ecology',
     subcategory: 'water-ecology',
-    updatedAt: new Date("2025-04-07"),  
+    updatedAt: new Date("2025-07-21"),  
     ready: true
   },
   {
@@ -610,7 +610,7 @@ export const ecologyTools = [
     icon: '🫧',
     category: 'ecology',
     subcategory: 'water-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -620,7 +620,7 @@ export const ecologyTools = [
     icon: '🌿',
     category: 'ecology',
     subcategory: 'water-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -630,7 +630,7 @@ export const ecologyTools = [
     icon: '🏞️',
     category: 'ecology',
     subcategory: 'water-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -640,7 +640,7 @@ export const ecologyTools = [
     icon: '🦆',
     category: 'ecology',
     subcategory: 'water-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -650,7 +650,7 @@ export const ecologyTools = [
     icon: '🐟',
     category: 'ecology',
     subcategory: 'water-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -660,7 +660,7 @@ export const ecologyTools = [
     icon: '🌊',
     category: 'ecology',
     subcategory: 'water-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -670,7 +670,7 @@ export const ecologyTools = [
     icon: '🏔️',
     category: 'ecology',
     subcategory: 'water-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -680,7 +680,7 @@ export const ecologyTools = [
     icon: '🌳',
     category: 'ecology',
     subcategory: 'water-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -690,7 +690,7 @@ export const ecologyTools = [
     icon: '😰',
     category: 'ecology',
     subcategory: 'water-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
 
@@ -702,7 +702,7 @@ export const ecologyTools = [
     icon: '🌱',
     category: 'ecology',
     subcategory: 'soil-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -712,7 +712,7 @@ export const ecologyTools = [
     icon: '🍂',
     category: 'ecology',
     subcategory: 'soil-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -722,7 +722,7 @@ export const ecologyTools = [
     icon: '🔄',
     category: 'ecology',
     subcategory: 'soil-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -732,7 +732,7 @@ export const ecologyTools = [
     icon: '🏔️',
     category: 'ecology',
     subcategory: 'soil-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -742,7 +742,7 @@ export const ecologyTools = [
     icon: '🔨',
     category: 'ecology',
     subcategory: 'soil-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -752,7 +752,7 @@ export const ecologyTools = [
     icon: '💧',
     category: 'ecology',
     subcategory: 'soil-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -762,7 +762,7 @@ export const ecologyTools = [
     icon: '🧪',
     category: 'ecology',
     subcategory: 'soil-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -772,7 +772,7 @@ export const ecologyTools = [
     icon: '🦠',
     category: 'ecology',
     subcategory: 'soil-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -782,7 +782,7 @@ export const ecologyTools = [
     icon: '🧱',
     category: 'ecology',
     subcategory: 'soil-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -792,7 +792,7 @@ export const ecologyTools = [
     icon: '📉',
     category: 'ecology',
     subcategory: 'soil-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
 
@@ -804,7 +804,7 @@ export const ecologyTools = [
     icon: '🗑️',
     category: 'ecology',
     subcategory: 'waste-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -814,7 +814,7 @@ export const ecologyTools = [
     icon: '♻️',
     category: 'ecology',
     subcategory: 'waste-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -824,7 +824,7 @@ export const ecologyTools = [
     icon: '🔄',
     category: 'ecology',
     subcategory: 'waste-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -834,7 +834,7 @@ export const ecologyTools = [
     icon: '🌱',
     category: 'ecology',
     subcategory: 'waste-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -844,7 +844,7 @@ export const ecologyTools = [
     icon: '🏭',
     category: 'ecology',
     subcategory: 'waste-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -854,7 +854,7 @@ export const ecologyTools = [
     icon: '⚡',
     category: 'ecology',
     subcategory: 'waste-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -864,7 +864,7 @@ export const ecologyTools = [
     icon: '🔄',
     category: 'ecology',
     subcategory: 'waste-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -874,7 +874,7 @@ export const ecologyTools = [
     icon: '👣',
     category: 'ecology',
     subcategory: 'waste-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -884,7 +884,7 @@ export const ecologyTools = [
     icon: '📊',
     category: 'ecology',
     subcategory: 'waste-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -894,7 +894,7 @@ export const ecologyTools = [
     icon: '🚫',
     category: 'ecology',
     subcategory: 'waste-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
 
@@ -906,7 +906,7 @@ export const ecologyTools = [
     icon: '⚡',
     category: 'ecology',
     subcategory: 'energy-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -916,7 +916,7 @@ export const ecologyTools = [
     icon: '🌞',
     category: 'ecology',
     subcategory: 'energy-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -926,7 +926,7 @@ export const ecologyTools = [
     icon: '👣',
     category: 'ecology',
     subcategory: 'energy-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -936,7 +936,7 @@ export const ecologyTools = [
     icon: '🌿',
     category: 'ecology',
     subcategory: 'energy-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -946,7 +946,7 @@ export const ecologyTools = [
     icon: '🔋',
     category: 'ecology',
     subcategory: 'energy-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -956,7 +956,7 @@ export const ecologyTools = [
     icon: '🚚',
     category: 'ecology',
     subcategory: 'energy-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -966,7 +966,7 @@ export const ecologyTools = [
     icon: '📊',
     category: 'ecology',
     subcategory: 'energy-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -976,7 +976,7 @@ export const ecologyTools = [
     icon: '⚖️',
     category: 'ecology',
     subcategory: 'energy-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -986,7 +986,7 @@ export const ecologyTools = [
     icon: '📈',
     category: 'ecology',
     subcategory: 'energy-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   },
   {
@@ -996,7 +996,7 @@ export const ecologyTools = [
     icon: '🔄',
     category: 'ecology',
     subcategory: 'energy-ecology',
-    updatedAt: new Date("2025-04-07"),
+    updatedAt: new Date("2025-07-21"),
     ready: true
   }
 ]; 
