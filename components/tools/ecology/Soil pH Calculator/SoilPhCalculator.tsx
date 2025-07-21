@@ -35,7 +35,6 @@ export default function SoilPhCalculator() {
   const [showAbout, setShowAbout] = useState(true);
   const [limeData, setLimeData] = useState<Array<{name: string, value: number}>>([]);
   const [pHChangeData, setPHChangeData] = useState<Array<{name: string, value: number}>>([]);
-  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Constants for Calculation (Simplified Model) ---
   const BASE_LIME_REQUIREMENT_PER_UNIT_PH_CHANGE_LOAM = 2.5; // tonnes/ha for 1 unit pH change in loamy soil
@@ -62,7 +61,6 @@ export default function SoilPhCalculator() {
       setIsCalculated(false);
       setLimeData([]);
       setPHChangeData([]);
-      setIsChartLoading(false);
       return;
     }
     if (targetpH <= currentpH) {
@@ -70,7 +68,6 @@ export default function SoilPhCalculator() {
       setIsCalculated(false);
       setLimeData([]);
       setPHChangeData([]);
-      setIsChartLoading(false);
       return;
     }
     setError('');
@@ -82,24 +79,21 @@ export default function SoilPhCalculator() {
     // Calculate lime requirement
     const limeRequirement = pH_difference * BASE_LIME_REQUIREMENT_PER_UNIT_PH_CHANGE_LOAM * soilFactor / materialEfficiency;
 
-    setResults({
+    const finalResults = {
       limeRequirement: parseFloat(limeRequirement.toFixed(2)),
       pHChangeNeeded: parseFloat(pH_difference.toFixed(2)),
-    });
+    };
+    
+    setResults(finalResults);
     setIsCalculated(true);
-    setIsChartLoading(true);
-    setLimeData([]);
-    setPHChangeData([]);
 
-    setTimeout(() => {
-      setLimeData([
-        { name: 'Lime Requirement', value: parseFloat(limeRequirement.toFixed(2)) }
-      ]);
-      setPHChangeData([
-        { name: 'pH Change Needed', value: parseFloat(pH_difference.toFixed(2)) }
-      ]);
-      setIsChartLoading(false);
-    }, 0);
+    // Set chart data immediately
+    setLimeData([
+      { name: 'Lime Requirement', value: parseFloat(limeRequirement.toFixed(2)) }
+    ]);
+    setPHChangeData([
+      { name: 'pH Change Needed', value: parseFloat(pH_difference.toFixed(2)) }
+    ]);
   };
 
   // --- UI Helper Functions ---
@@ -113,7 +107,6 @@ export default function SoilPhCalculator() {
     setError('');
     setLimeData([]);
     setPHChangeData([]);
-    setIsChartLoading(false);
   };
 
   const getpHLevelColor = (pH: number) => {
@@ -255,11 +248,7 @@ export default function SoilPhCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {isChartLoading ? (
-                    <div className="flex items-center justify-center h-full">
-                      <span className="loading loading-spinner loading-lg text-primary"></span>
-                    </div>
-                  ) : activeChart === 'lime' && limeData.length > 0 ? (
+                  {activeChart === 'lime' && limeData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={limeData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -279,7 +268,7 @@ export default function SoilPhCalculator() {
                         <XAxis type="number" domain={[0, (dataMax: number) => dataMax * 1.2]}/>
                         <YAxis type="category" dataKey="name" width={100} />
                         <Tooltip />
-                        <Bar dataKey="value" name="pH Change Needed" barSize={40} fill="hsl(var(--su))" />
+                        <Bar dataKey="value" name="pH Change Needed" barSize={40} fill="#f59e0b" />
                       </BarChart>
                     </ResponsiveContainer>
                   ) : (

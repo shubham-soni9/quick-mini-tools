@@ -35,7 +35,6 @@ export default function SoilOrganicMatterCalculator() {
   const [showAbout, setShowAbout] = useState(true);
   const [percentageData, setPercentageData] = useState<Array<{name: string, value: number}>>([]);
   const [storageData, setStorageData] = useState<Array<{name: string, value: number}>>([]);
-  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic ---
   const calculateSOM = async () => {
@@ -45,7 +44,6 @@ export default function SoilOrganicMatterCalculator() {
       setIsCalculated(false);
       setPercentageData([]);
       setStorageData([]);
-      setIsChartLoading(false);
       return;
     }
     if (organicCarbonPercentage > 100) {
@@ -53,7 +51,6 @@ export default function SoilOrganicMatterCalculator() {
         setIsCalculated(false);
         setPercentageData([]);
         setStorageData([]);
-        setIsChartLoading(false);
         return;
     }
     setError('');
@@ -75,27 +72,24 @@ export default function SoilOrganicMatterCalculator() {
     // Calculate Soil Organic Matter Storage (tonnes/ha)
     const somStorage = soilMassPerHectare * (somPercentage / 100);
 
-    setResults({
+    const finalResults = {
       soilOrganicMatterPercentage: parseFloat(somPercentage.toFixed(2)),
       organicCarbonStorage: parseFloat(ocStorage.toFixed(2)),
       soilOrganicMatterStorage: parseFloat(somStorage.toFixed(2)),
-    });
+    };
+    
+    setResults(finalResults);
     setIsCalculated(true);
-    setIsChartLoading(true);
-    setPercentageData([]);
-    setStorageData([]);
 
-    setTimeout(() => {
-      setPercentageData([
-        { name: 'Organic Carbon', value: organicCarbonPercentage },
-        { name: 'Soil Organic Matter', value: parseFloat(somPercentage.toFixed(2)) }
-      ]);
-      setStorageData([
-        { name: 'Organic Carbon Storage', value: parseFloat(ocStorage.toFixed(2)) },
-        { name: 'Soil Organic Matter Storage', value: parseFloat(somStorage.toFixed(2)) }
-      ]);
-      setIsChartLoading(false);
-    }, 0);
+    // Set chart data immediately
+    setPercentageData([
+      { name: 'Organic Carbon', value: organicCarbonPercentage },
+      { name: 'Soil Organic Matter', value: parseFloat(somPercentage.toFixed(2)) }
+    ]);
+    setStorageData([
+      { name: 'Organic Carbon Storage', value: parseFloat(ocStorage.toFixed(2)) },
+      { name: 'Soil Organic Matter Storage', value: parseFloat(somStorage.toFixed(2)) }
+    ]);
   };
 
   // --- UI Helper Functions ---
@@ -108,7 +102,6 @@ export default function SoilOrganicMatterCalculator() {
     setError('');
     setPercentageData([]);
     setStorageData([]);
-    setIsChartLoading(false);
   };
 
   return (
@@ -223,11 +216,7 @@ export default function SoilOrganicMatterCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {isChartLoading ? (
-                    <div className="flex items-center justify-center h-full">
-                      <span className="loading loading-spinner loading-lg text-primary"></span>
-                    </div>
-                  ) : activeChart === 'percentage' && percentageData.length > 0 ? (
+                  {activeChart === 'percentage' && percentageData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={percentageData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -238,8 +227,8 @@ export default function SoilOrganicMatterCalculator() {
                            <Tooltip />
                            <Legend />
                            <Bar dataKey="value" name="Percentage" >
-                               <Cell fill="hsl(var(--p))" />
-                               <Cell fill="hsl(var(--ac))" />
+                               <Cell fill="#3b82f6" />
+                               <Cell fill="#f59e0b" />
                            </Bar>
                         </BarChart>
                      </ResponsiveContainer>
@@ -251,8 +240,8 @@ export default function SoilOrganicMatterCalculator() {
                         <YAxis type="category" dataKey="name" width={100} />
                         <Tooltip />
                         <Bar dataKey="value" name="Storage" >
-                            <Cell fill="hsl(var(--su))" />
-                            <Cell fill="hsl(var(--in))" />
+                            <Cell fill="#10b981" />
+                            <Cell fill="#3b82f6" />
                         </Bar>
                       </BarChart>
                     </ResponsiveContainer>

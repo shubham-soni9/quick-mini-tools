@@ -38,7 +38,6 @@ export default function SoilMoistureCalculator() {
   const [showAbout, setShowAbout] = useState(true);
   const [moistureData, setMoistureData] = useState<Array<{name: string, value: number}>>([]);
   const [pawData, setPawData] = useState<Array<{name: string, value: number}>>([]);
-  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic ---
   const calculateSoilMoisture = async () => {
@@ -48,7 +47,6 @@ export default function SoilMoistureCalculator() {
       setIsCalculated(false);
       setMoistureData([]);
       setPawData([]);
-      setIsChartLoading(false);
       return;
     }
     if (drySoilWeight >= wetSoilWeight) {
@@ -56,7 +54,6 @@ export default function SoilMoistureCalculator() {
       setIsCalculated(false);
       setMoistureData([]);
       setPawData([]);
-      setIsChartLoading(false);
       return;
     }
     if (wiltingPoint >= fieldCapacity) {
@@ -64,7 +61,6 @@ export default function SoilMoistureCalculator() {
         setIsCalculated(false);
         setMoistureData([]);
         setPawData([]);
-        setIsChartLoading(false);
         return;
     }
     setError('');
@@ -80,26 +76,23 @@ export default function SoilMoistureCalculator() {
     // PAW = (Field Capacity (gravimetric) - Wilting Point (gravimetric)) * Bulk Density * Soil Depth / 100 (to convert % to decimal)
     const plantAvailableWater = ((fieldCapacity - wiltingPoint) / 100) * bulkDensity * soilDepth * 10; // Convert cm to mm
 
-    setResults({
+    const finalResults = {
       gravimetricMoisture: parseFloat(gravimetricMoisture.toFixed(2)),
       volumetricMoisture: parseFloat(volumetricMoisture.toFixed(2)),
       plantAvailableWater: parseFloat(plantAvailableWater.toFixed(2)),
-    });
+    };
+    
+    setResults(finalResults);
     setIsCalculated(true);
-    setIsChartLoading(true);
-    setMoistureData([]);
-    setPawData([]);
 
-    setTimeout(() => {
-      setMoistureData([
-        { name: 'Gravimetric Moisture', value: parseFloat(gravimetricMoisture.toFixed(2)) },
-        { name: 'Volumetric Moisture', value: parseFloat(volumetricMoisture.toFixed(2)) }
-      ]);
-      setPawData([
-        { name: 'Plant Available Water', value: parseFloat(plantAvailableWater.toFixed(2)) }
-      ]);
-      setIsChartLoading(false);
-    }, 0);
+    // Set chart data immediately
+    setMoistureData([
+      { name: 'Gravimetric Moisture', value: parseFloat(gravimetricMoisture.toFixed(2)) },
+      { name: 'Volumetric Moisture', value: parseFloat(volumetricMoisture.toFixed(2)) }
+    ]);
+    setPawData([
+      { name: 'Plant Available Water', value: parseFloat(plantAvailableWater.toFixed(2)) }
+    ]);
   };
 
   // --- UI Helper Functions ---
@@ -115,7 +108,6 @@ export default function SoilMoistureCalculator() {
     setError('');
     setMoistureData([]);
     setPawData([]);
-    setIsChartLoading(false);
   };
 
   return (
@@ -258,11 +250,7 @@ export default function SoilMoistureCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {isChartLoading ? (
-                    <div className="flex items-center justify-center h-full">
-                      <span className="loading loading-spinner loading-lg text-primary"></span>
-                    </div>
-                  ) : activeChart === 'moisture' && moistureData.length > 0 ? (
+                  {activeChart === 'moisture' && moistureData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={moistureData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -273,8 +261,8 @@ export default function SoilMoistureCalculator() {
                            <Tooltip />
                            <Legend />
                            <Bar dataKey="value" name="Moisture Content" >
-                               <Cell fill="hsl(var(--p))" />
-                               <Cell fill="hsl(var(--ac))" />
+                               <Cell fill="#3b82f6" />
+                               <Cell fill="#f59e0b" />
                            </Bar>
                         </BarChart>
                      </ResponsiveContainer>
@@ -285,7 +273,7 @@ export default function SoilMoistureCalculator() {
                         <XAxis type="number" domain={[0, (dataMax: number) => dataMax * 1.2]}/>
                         <YAxis type="category" dataKey="name" width={100} />
                         <Tooltip />
-                        <Bar dataKey="value" name="Plant Available Water" barSize={40} fill="hsl(var(--su))" />
+                        <Bar dataKey="value" name="Plant Available Water" barSize={40} fill="#10b981" />
                       </BarChart>
                     </ResponsiveContainer>
                   ) : (

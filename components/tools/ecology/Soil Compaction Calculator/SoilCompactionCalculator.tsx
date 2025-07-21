@@ -35,7 +35,6 @@ export default function SoilCompactionCalculator() {
   const [showAbout, setShowAbout] = useState(true);
   const [porosityData, setPorosityData] = useState<Array<{name: string, value: number}>>([]);
   const [compactionData, setCompactionData] = useState<Array<{name: string, value: number}>>([]);
-  const [isChartLoading, setIsChartLoading] = useState(false);
 
   // --- Calculation Logic ---
   const calculateCompaction = async () => {
@@ -45,7 +44,6 @@ export default function SoilCompactionCalculator() {
       setIsCalculated(false);
       setPorosityData([]);
       setCompactionData([]);
-      setIsChartLoading(false);
       return;
     }
     if (currentBulkDensity >= particleDensity) {
@@ -53,7 +51,6 @@ export default function SoilCompactionCalculator() {
         setIsCalculated(false);
         setPorosityData([]);
         setCompactionData([]);
-        setIsChartLoading(false);
         return;
     }
     if (optimalBulkDensity >= particleDensity) {
@@ -61,7 +58,6 @@ export default function SoilCompactionCalculator() {
         setIsCalculated(false);
         setPorosityData([]);
         setCompactionData([]);
-        setIsChartLoading(false);
         return;
     }
     setError('');
@@ -81,25 +77,22 @@ export default function SoilCompactionCalculator() {
       compactionLevel = 'Slight';
     }
 
-    setResults({
+    const finalResults = {
       totalPorosity: parseFloat(totalPorosity.toFixed(2)),
       compactionIndex: parseFloat(compactionIndex.toFixed(2)),
       compactionLevel: compactionLevel,
-    });
+    };
+    
+    setResults(finalResults);
     setIsCalculated(true);
-    setIsChartLoading(true);
-    setPorosityData([]);
-    setCompactionData([]);
 
-    setTimeout(() => {
-      setPorosityData([
-        { name: 'Total Porosity', value: parseFloat(totalPorosity.toFixed(2)) }
-      ]);
-      setCompactionData([
-        { name: 'Compaction Index', value: parseFloat(compactionIndex.toFixed(2)) }
-      ]);
-      setIsChartLoading(false);
-    }, 0);
+    // Set chart data immediately
+    setPorosityData([
+      { name: 'Total Porosity', value: parseFloat(totalPorosity.toFixed(2)) }
+    ]);
+    setCompactionData([
+      { name: 'Compaction Index', value: parseFloat(compactionIndex.toFixed(2)) }
+    ]);
   };
 
   // --- UI Helper Functions ---
@@ -112,7 +105,6 @@ export default function SoilCompactionCalculator() {
     setError('');
     setPorosityData([]);
     setCompactionData([]);
-    setIsChartLoading(false);
   };
 
   const getCompactionLevelColor = (level: string) => {
@@ -235,11 +227,7 @@ export default function SoilCompactionCalculator() {
                   </div>
                 
                 <div className="h-72 mt-4">
-                  {isChartLoading ? (
-                    <div className="flex items-center justify-center h-full">
-                      <span className="loading loading-spinner loading-lg text-primary"></span>
-                    </div>
-                  ) : activeChart === 'porosity' && porosityData.length > 0 ? (
+                  {activeChart === 'porosity' && porosityData.length > 0 ? (
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={porosityData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
@@ -249,7 +237,7 @@ export default function SoilCompactionCalculator() {
                            </YAxis>
                            <Tooltip />
                            <Legend />
-                           <Bar dataKey="value" name="Total Porosity" fill="hsl(var(--p))" />
+                           <Bar dataKey="value" name="Total Porosity" fill="#3b82f6" />
                         </BarChart>
                      </ResponsiveContainer>
                   ) : activeChart === 'compaction' && compactionData.length > 0 ? (
@@ -259,7 +247,7 @@ export default function SoilCompactionCalculator() {
                         <XAxis type="number" domain={[0, (dataMax: number) => Math.max(dataMax * 1.2, 120)]}/>
                         <YAxis type="category" dataKey="name" width={100} />
                         <Tooltip />
-                        <Bar dataKey="value" name="Compaction Index" barSize={40} fill="hsl(var(--ac))" />
+                        <Bar dataKey="value" name="Compaction Index" barSize={40} fill="#f59e0b" />
                       </BarChart>
                     </ResponsiveContainer>
                   ) : (
