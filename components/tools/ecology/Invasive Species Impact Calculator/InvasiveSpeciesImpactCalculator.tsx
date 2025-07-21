@@ -41,9 +41,9 @@ export default function InvasiveSpeciesImpactCalculator() {
     // Calculate chart data asynchronously to prevent UI blocking
     setTimeout(() => {
       const data = [
-        { name: 'Invasive Population Size', value: invasivePopulationSize, fill: 'hsl(var(--p))' },
-        { name: 'Competitive Ability', value: competitiveAbility, fill: 'hsl(var(--a))' },
-        { name: 'Ecosystem Vulnerability', value: ecosystemVulnerability, fill: 'hsl(var(--su))' },
+        { name: 'Invasive Population Size', value: invasivePopulationSize, fill: '#EF4444' }, // Red
+        { name: 'Competitive Ability', value: competitiveAbility, fill: '#F59E0B' }, // Amber
+        { name: 'Ecosystem Vulnerability', value: ecosystemVulnerability, fill: '#10B981' }, // Green
       ];
       setChartData(data);
       setIsChartLoading(false);

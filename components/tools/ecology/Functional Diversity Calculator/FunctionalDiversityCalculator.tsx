@@ -42,9 +42,9 @@ export default function FunctionalDiversityCalculator() {
 
     setTimeout(() => {
       setChartData([
-        { name: 'Number of Species', value: numberOfSpecies, fill: 'hsl(var(--p))' },
-        { name: 'Number of Traits', value: numberOfFunctionalTraits, fill: 'hsl(var(--a))' },
-        { name: 'Trait Dissimilarity', value: averageTraitDissimilarity * 10, fill: 'hsl(var(--su))' }, // Scale for visualization
+        { name: 'Number of Species', value: numberOfSpecies, fill: '#3B82F6' }, // Blue
+        { name: 'Number of Traits', value: numberOfFunctionalTraits, fill: '#10B981' }, // Green
+        { name: 'Trait Dissimilarity', value: averageTraitDissimilarity * 10, fill: '#8B5CF6' }, // Purple
       ]);
       setIsChartLoading(false);
     }, 0);

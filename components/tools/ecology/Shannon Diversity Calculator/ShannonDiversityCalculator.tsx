@@ -17,7 +17,12 @@ import {
 export default function ShannonDiversityCalculator() {
   // --- State Management ---
   // Inputs
-  const [speciesData, setSpeciesData] = useState<string>('');
+  const [speciesData, setSpeciesData] = useState<string>(`Oak 15
+Maple 12
+Pine 8
+Birch 6
+Spruce 4
+Willow 3`);
   
   // Outputs
   const [results, setResults] = useState({
@@ -277,8 +282,8 @@ export default function ShannonDiversityCalculator() {
                         <Tooltip formatter={(value: number) => value.toFixed(4)} />
                         <Legend />
                         <Bar dataKey="value" name="Value">
-                          <Cell fill="hsl(var(--p))" /> {/* Primary */}
-                          <Cell fill="hsl(var(--su))" /> {/* Success */}
+                          <Cell fill="#3B82F6" /> {/* Blue */}
+                          <Cell fill="#10B981" /> {/* Green */}
                         </Bar>
                       </BarChart>
                     </ResponsiveContainer>
@@ -289,7 +294,7 @@ export default function ShannonDiversityCalculator() {
                         <XAxis type="number" allowDecimals={false}/>
                         <YAxis type="category" dataKey="name" width={100} />
                         <Tooltip formatter={(value) => `${Number(value).toFixed(0)} individuals`} />
-                        <Bar dataKey="count" name="Individuals" barSize={40} fill="hsl(var(--a))" /> {/* Accent */}
+                        <Bar dataKey="count" name="Individuals" barSize={40} fill="#8B5CF6" /> {/* Purple */}
                       </BarChart>
                     </ResponsiveContainer>
                   ) : (

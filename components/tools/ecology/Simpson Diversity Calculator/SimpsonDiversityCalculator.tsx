@@ -17,7 +17,12 @@ import {
 export default function SimpsonDiversityCalculator() {
   // --- State Management ---
   // Inputs
-  const [speciesData, setSpeciesData] = useState<string>('');
+  const [speciesData, setSpeciesData] = useState<string>(`Oak 20
+Maple 15
+Pine 10
+Birch 8
+Spruce 5
+Willow 3`);
 
   // Outputs
   const [results, setResults] = useState({
@@ -276,9 +281,9 @@ export default function SimpsonDiversityCalculator() {
                            <Tooltip formatter={(value: number) => value.toFixed(4)} />
                            <Legend />
                            <Bar dataKey="value" name="Value">
-                               <Cell fill="hsl(var(--p))" /> {/* Primary */}
-                               <Cell fill="hsl(var(--su))" /> {/* Success */}
-                               <Cell fill="hsl(var(--a))" /> {/* Accent */}
+                               <Cell fill="#3B82F6" /> {/* Blue */}
+                               <Cell fill="#10B981" /> {/* Green */}
+                               <Cell fill="#8B5CF6" /> {/* Purple */}
                            </Bar>
                         </BarChart>
                      </ResponsiveContainer>
@@ -289,7 +294,7 @@ export default function SimpsonDiversityCalculator() {
                         <XAxis type="number" allowDecimals={false}/>
                         <YAxis type="category" dataKey="name" width={100} />
                         <Tooltip formatter={(value: number) => `${value.toFixed(0)} individuals`} />
-                        <Bar dataKey="count" name="Individuals" barSize={40} fill="hsl(var(--in))" /> {/* Info */}
+                        <Bar dataKey="count" name="Individuals" barSize={40} fill="#F59E0B" /> {/* Orange */}
                       </BarChart>
                     </ResponsiveContainer>
                   ) : (

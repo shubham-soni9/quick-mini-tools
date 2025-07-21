@@ -17,7 +17,13 @@ import {
 export default function PhylogeneticDiversityCalculator() {
   // --- State Management ---
   // Inputs
-  const [speciesData, setSpeciesData] = useState<string>('');
+  const [speciesData, setSpeciesData] = useState<string>(`Mammoth 3.2
+Elephant 2.8
+Giraffe 2.1
+Lion 1.8
+Tiger 1.6
+Leopard 1.4
+Cheetah 1.2`);
 
   // Outputs
   const [results, setResults] = useState<{
@@ -225,7 +231,7 @@ export default function PhylogeneticDiversityCalculator() {
                            <YAxis type="category" dataKey="name" width={100} />
                            <Tooltip formatter={(value) => `${value.toFixed(4)}`} />
                            <Legend />
-                           <Bar dataKey="contribution" name="Evolutionary Contribution" barSize={40} fill="#10b981" /> {/* Primary */}
+                           <Bar dataKey="contribution" name="Evolutionary Contribution" barSize={40} fill="#8B5CF6" /> {/* Purple */}
                         </BarChart>
                      </ResponsiveContainer>
                   ) : (

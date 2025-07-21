@@ -255,9 +255,9 @@ export default function RestorationSuccessCalculator() {
                            <Tooltip formatter={(value: number) => value.toFixed(2)} />
                            <Legend />
                            <Bar dataKey="value" name="Index Score">
-                               <Cell fill="hsl(var(--wa))" /> {/* Warning */}
-                               <Cell fill="hsl(var(--su))" /> {/* Success */}
-                               <Cell fill="hsl(var(--p))" /> {/* Primary */}
+                               <Cell fill="#F59E0B" /> {/* Warning - Baseline */}
+                               <Cell fill="#10B981" /> {/* Success - Post-Restoration */}
+                               <Cell fill="#3B82F6" /> {/* Primary - Target */}
                            </Bar>
                         </BarChart>
                      </ResponsiveContainer>
@@ -268,7 +268,7 @@ export default function RestorationSuccessCalculator() {
                         <XAxis type="number" domain={[0, 100]}/>
                         <YAxis type="category" dataKey="name" width={100} />
                         <Tooltip formatter={(value) => `${value.toFixed(2)}%`} />
-                        <Bar dataKey="value" name="Progress" barSize={40} fill="hsl(var(--a))" /> {/* Accent */}
+                        <Bar dataKey="value" name="Progress" barSize={40} fill="#EF4444" /> {/* Accent */}
                       </BarChart>
                     </ResponsiveContainer>
                   ) : (

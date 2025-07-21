@@ -17,7 +17,21 @@ import {
 export default function SpeciesRichnessCalculator() {
   // --- State Management ---
   // Inputs
-  const [speciesList, setSpeciesList] = useState<string>('');
+  const [speciesList, setSpeciesList] = useState<string>(`Oak
+Maple
+Pine
+Oak
+Birch
+Maple
+Spruce
+Oak
+Pine
+Willow
+Maple
+Birch
+Oak
+Spruce
+Pine`);
 
   // Outputs
   const [results, setResults] = useState({
@@ -200,8 +214,8 @@ export default function SpeciesRichnessCalculator() {
                            <Tooltip formatter={(value: number) => value.toFixed(0)} />
                            <Legend />
                            <Bar dataKey="value" name="Count">
-                               <Cell fill="hsl(var(--p))" /> {/* Primary */}
-                               <Cell fill="hsl(var(--su))" /> {/* Success */}
+                               <Cell fill="#3B82F6" /> {/* Blue */}
+                               <Cell fill="#10B981" /> {/* Green */}
                            </Bar>
                         </BarChart>
                      </ResponsiveContainer>
@@ -212,7 +226,7 @@ export default function SpeciesRichnessCalculator() {
                         <XAxis type="number" allowDecimals={false}/>
                         <YAxis type="category" dataKey="name" width={100} />
                         <Tooltip formatter={(value) => `${value.toFixed(0)} observations`} />
-                        <Bar dataKey="count" name="Observations" barSize={40} fill="hsl(var(--a))" /> {/* Accent */}
+                        <Bar dataKey="count" name="Observations" barSize={40} fill="#8B5CF6" /> {/* Purple */}
                       </BarChart>
                     </ResponsiveContainer>
                   ) : (

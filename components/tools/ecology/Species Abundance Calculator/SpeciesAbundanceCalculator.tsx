@@ -17,7 +17,13 @@ import {
 export default function SpeciesAbundanceCalculator() {
   // --- State Management ---
   // Inputs
-  const [speciesData, setSpeciesData] = useState<string>('');
+  const [speciesData, setSpeciesData] = useState<string>(`Oak 25
+Maple 18
+Pine 12
+Birch 9
+Spruce 6
+Willow 4
+Cedar 3`);
 
   // Outputs
   const [results, setResults] = useState<{
@@ -258,7 +264,7 @@ export default function SpeciesAbundanceCalculator() {
                            <YAxis type="category" dataKey="name" width={100} />
                            <Tooltip formatter={(value) => `${Number(value).toFixed(0)} individuals`} />
                            <Legend />
-                           <Bar dataKey="count" name="Individuals" barSize={40} fill="#10b981" /> {/* Primary */}
+                           <Bar dataKey="count" name="Individuals" barSize={40} fill="#3B82F6" /> {/* Blue */}
                         </BarChart>
                      </ResponsiveContainer>
                   ) : activeChart === 'relative' && relativeAbundanceChartData.length > 0 ? (
@@ -269,7 +275,7 @@ export default function SpeciesAbundanceCalculator() {
                         <YAxis type="category" dataKey="name" width={100} />
                         <Tooltip formatter={(value) => `${Number(value).toFixed(2)}%`} />
                         <Legend />
-                        <Bar dataKey="relativeAbundance" name="Relative Abundance" barSize={40} fill="hsl(var(--a))" /> {/* Accent */}
+                        <Bar dataKey="relativeAbundance" name="Relative Abundance" barSize={40} fill="#10B981" /> {/* Green */}
                       </BarChart>
                     </ResponsiveContainer>
                   ) : (
