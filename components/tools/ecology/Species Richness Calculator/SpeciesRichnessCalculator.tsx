@@ -225,7 +225,7 @@ Pine`);
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis type="number" allowDecimals={false}/>
                         <YAxis type="category" dataKey="name" width={100} />
-                        <Tooltip formatter={(value) => `${value.toFixed(0)} observations`} />
+                        <Tooltip formatter={(value: number) => `${value.toFixed(0)} observations`} />
                         <Bar dataKey="count" name="Observations" barSize={40} fill="#8B5CF6" /> {/* Purple */}
                       </BarChart>
                     </ResponsiveContainer>

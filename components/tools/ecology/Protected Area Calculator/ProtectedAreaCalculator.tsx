@@ -1,20 +1,15 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
-  BarChart,
-  Bar,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
   Legend,
-  ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell
+  ResponsiveContainer
 } from 'recharts';
 
 export default function ProtectedAreaCalculator() {
@@ -42,13 +37,7 @@ export default function ProtectedAreaCalculator() {
     { value: 'm²', label: 'Square Meters (m²)' }
   ];
 
-  const protectionCategories = [
-    { value: 'strict', label: 'Strict Nature Reserve' },
-    { value: 'wilderness', label: 'Wilderness Area' },
-    { value: 'national_park', label: 'National Park' },
-    { value: 'habitat', label: 'Habitat/Species Management' },
-    { value: 'landscape', label: 'Protected Landscape/Seascape' }
-  ];
+
 
   const calculateProtectedArea = async () => {
     if (totalSpecies <= 0 || targetProtectionPercentage < 0 || targetProtectionPercentage > 100 || totalRegionArea <= 0 || biodiversityLevel < 1 || biodiversityLevel > 10 || threatLevel < 1 || threatLevel > 10) {

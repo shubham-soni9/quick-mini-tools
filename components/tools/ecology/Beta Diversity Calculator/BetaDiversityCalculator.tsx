@@ -10,8 +10,7 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-  Cell,
-  Label
+  Cell
 } from 'recharts';
 
 export default function BetaDiversityCalculator() {
@@ -213,7 +212,7 @@ export default function BetaDiversityCalculator() {
                             borderRadius: '8px',
                             boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
                           }}
-                          formatter={(value: number, name: string, props: any) => [
+                          formatter={(value: number, name: string) => [
                             `${value.toFixed(3)}`,
                             `${name}`
                           ]}

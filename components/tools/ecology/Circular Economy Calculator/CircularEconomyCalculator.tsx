@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { LineChart, Line, BarChart, Bar, PieChart, Pie, Cell, ResponsiveContainer, CartesianGrid, XAxis, YAxis, Tooltip, Legend, Label } from 'recharts';
+import { BarChart, Bar, Cell, ResponsiveContainer, CartesianGrid, XAxis, YAxis, Tooltip } from 'recharts';
 
 interface CircularEconomyResults {
   circularityScore: number;
@@ -21,11 +21,11 @@ const CircularEconomyCalculator: React.FC = () => {
   const [isCalculated, setIsCalculated] = useState<boolean>(false);
   const [results, setResults] = useState<CircularEconomyResults | null>(null);
   const [error, setError] = useState<string>('');
-  const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
+
   const [isChartLoading, setIsChartLoading] = useState<boolean>(false);
-  const [materialFlowData, setMaterialFlowData] = useState<any[]>([]);
-  const [circularityData, setCircularityData] = useState<any[]>([]);
-  const [efficiencyData, setEfficiencyData] = useState<any[]>([]);
+  const [materialFlowData, setMaterialFlowData] = useState<Array<{name: string, value: number, color: string}>>([]);
+  const [circularityData, setCircularityData] = useState<Array<{metric: string, value: number, unit: string}>>([]);
+  const [efficiencyData, setEfficiencyData] = useState<Array<{name: string, value: number, color: string}>>([]);
 
   const calculateCircularity = async () => {
     if (virginMaterialInput < 0 || recycledContentInput < 0 || wasteGenerated < 0 || productsReusedRepaired < 0) {
@@ -99,9 +99,9 @@ const CircularEconomyCalculator: React.FC = () => {
 
       // Efficiency comparison
       const efficiencyComparison = [
-        { parameter: 'Linear Economy', value: 0, type: 'Linear' },
-        { parameter: 'Current System', value: circularityScore * 100, type: 'Current' },
-        { parameter: 'Target Circular', value: 80, type: 'Target' }
+        { name: 'Linear Economy', value: 0, color: '#ef4444' },
+        { name: 'Current System', value: circularityScore * 100, color: '#3b82f6' },
+        { name: 'Target Circular', value: 80, color: '#10b981' }
       ];
       setEfficiencyData(efficiencyComparison);
 

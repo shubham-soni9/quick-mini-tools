@@ -21,7 +21,7 @@ const EcosystemMetabolismCalculatorAbout = () => {
             <ul className="list-disc list-inside space-y-2 mb-4">
               <li><strong>Gross Primary Production (GPP):</strong> This is the total amount of organic matter (biomass) produced by all photosynthetic organisms (plants, algae, cyanobacteria) within an ecosystem over a given period. It represents the total carbon fixed from the atmosphere through photosynthesis. GPP is the raw energy input into the ecosystem.</li>
               <li><strong>Ecosystem Respiration (R):</strong> This is the total amount of organic matter consumed (or CO2 released) by all organisms within an ecosystem (plants, animals, microbes) through cellular respiration. It represents the energy used for maintenance, growth, and other metabolic processes by the entire ecosystem.</li>
-              <li><strong>Net Ecosystem Production (NEP):</strong> This is the balance between GPP and R. It represents the net accumulation or loss of carbon from an ecosystem. If GPP > R, the ecosystem is a net carbon sink (sequestering carbon). If R > GPP, the ecosystem is a net carbon source (releasing carbon to the atmosphere).
+              <li><strong>Net Ecosystem Production (NEP):</strong> This is the balance between GPP and R. It represents the net accumulation or loss of carbon from an ecosystem. If GPP &gt; R, the ecosystem is a net carbon sink (sequestering carbon). If R &gt; GPP, the ecosystem is a net carbon source (releasing carbon to the atmosphere).
               </li>
             </ul>
             <p className="text-base-content/80 leading-relaxed mb-4">

@@ -1,20 +1,15 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
-  BarChart,
-  Bar,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
   Legend,
-  ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell
+  ResponsiveContainer
 } from 'recharts';
 
 export default function ToxicityAssessmentCalculator() {
@@ -31,13 +26,7 @@ export default function ToxicityAssessmentCalculator() {
   const [chartData, setChartData] = useState<Array<{dose: number, hq: number, risk: string}>>([]);
   const [isChartLoading, setIsChartLoading] = useState(false);
 
-  const toxicityCategories = [
-    { value: 'acute', label: 'Acute Toxicity' },
-    { value: 'chronic', label: 'Chronic Toxicity' },
-    { value: 'carcinogenic', label: 'Carcinogenic' },
-    { value: 'developmental', label: 'Developmental' },
-    { value: 'reproductive', label: 'Reproductive' }
-  ];
+
 
   const calculateToxicity = async () => {
     if (exposureDose < 0 || referenceDose <= 0 || exposureDuration <= 0 || bodyWeight <= 0) {

@@ -1,20 +1,15 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
-  BarChart,
-  Bar,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
   Legend,
-  ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell
+  ResponsiveContainer
 } from 'recharts';
 
 export default function ThermalPollutionCalculator() {
@@ -32,12 +27,7 @@ export default function ThermalPollutionCalculator() {
   const [chartData, setChartData] = useState<Array<{time: number, temperature: number, heat: number, impact: string}>>([]);
   const [isChartLoading, setIsChartLoading] = useState(false);
 
-  const waterTypes = [
-    { value: 'freshwater', label: 'Freshwater', maxTemp: 25 },
-    { value: 'marine', label: 'Marine Water', maxTemp: 30 },
-    { value: 'coldwater', label: 'Cold Water', maxTemp: 15 },
-    { value: 'tropical', label: 'Tropical Water', maxTemp: 35 }
-  ];
+
 
   const calculateThermalPollution = async () => {
     if (initialTemp < 0 || heatAdded <= 0 || waterVolume <= 0 || flowRate <= 0 || timePeriods <= 0) {

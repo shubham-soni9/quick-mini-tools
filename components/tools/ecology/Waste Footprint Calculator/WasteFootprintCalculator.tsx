@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell, Label, PieChart, Pie } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 
 interface WasteFootprintResults {
   totalWasteFootprint: number;
@@ -24,11 +24,10 @@ const WasteFootprintCalculator: React.FC = () => {
   const [isCalculated, setIsCalculated] = useState<boolean>(false);
   const [results, setResults] = useState<WasteFootprintResults | null>(null);
   const [error, setError] = useState<string>('');
-  const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
   const [isChartLoading, setIsChartLoading] = useState<boolean>(false);
-  const [wasteBreakdownData, setWasteBreakdownData] = useState<any[]>([]);
-  const [footprintImpactData, setFootprintImpactData] = useState<any[]>([]);
-  const [categoryComparisonData, setCategoryComparisonData] = useState<any[]>([]);
+  const [wasteBreakdownData, setWasteBreakdownData] = useState<Array<{name: string, value: number, color: string}>>([]);
+  const [footprintImpactData, setFootprintImpactData] = useState<Array<{name: string, value: number, color: string}>>([]);
+  const [categoryComparisonData, setCategoryComparisonData] = useState<Array<{category: string, value: number, color: string}>>([]);
 
   // Constants for calculation
   const CO2E_PER_KG_LANDFILL_WASTE = 2;

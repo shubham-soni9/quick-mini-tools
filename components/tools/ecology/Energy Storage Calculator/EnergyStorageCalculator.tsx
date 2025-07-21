@@ -12,8 +12,7 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-  Cell,
-  Label
+  Cell
 } from 'recharts';
 
 interface EnergyStorageResults {
@@ -25,24 +24,24 @@ interface EnergyStorageResults {
   storageCapacity: number;
 }
 
-export default function EnergyStorageCalculator() {
-  const [capacity, setCapacity] = useState<number>(100); // kWh
-  const [chargeEfficiency, setChargeEfficiency] = useState<number>(0.9); // 0-1
-  const [dischargeEfficiency, setDischargeEfficiency] = useState<number>(0.9); // 0-1
+const EnergyStorageCalculator: React.FC = () => {
+  const [energyInput, setEnergyInput] = useState<number>(1000);
+  const [energyOutput, setEnergyOutput] = useState<number>(800);
+  const [storageCapacity, setStorageCapacity] = useState<number>(5000);
   const [isCalculated, setIsCalculated] = useState<boolean>(false);
   const [results, setResults] = useState<EnergyStorageResults | null>(null);
   const [error, setError] = useState<string>('');
-  const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
   const [isChartLoading, setIsChartLoading] = useState<boolean>(false);
-  const [storageData, setStorageData] = useState<any[]>([]);
-  const [efficiencyData, setEfficiencyData] = useState<any[]>([]);
-  const [comparisonData, setComparisonData] = useState<any[]>([]);
+  const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
+  const [efficiencyData, setEfficiencyData] = useState<Array<{metric: string, value: number, unit: string, color: string}>>([]);
+  const [comparisonData, setComparisonData] = useState<Array<{technology: string, efficiency: number, cost: number, color: string}>>([]);
+  const [capacityData, setCapacityData] = useState<Array<{capacity: number, storedEnergy: number}>>([]);
 
   const calculateEnergyStorage = async () => {
-    if (capacity <= 0 || chargeEfficiency <= 0 || chargeEfficiency > 1 || dischargeEfficiency <= 0 || dischargeEfficiency > 1) {
-      setError('Capacity must be positive. Efficiencies must be between 0 and 1.');
+    if (energyInput <= 0 || energyOutput <= 0 || storageCapacity <= 0) {
+      setError('Input values must be positive.');
       setIsCalculated(false);
-      setStorageData([]);
+      setCapacityData([]);
       setEfficiencyData([]);
       setComparisonData([]);
       setIsChartLoading(false);
@@ -51,12 +50,12 @@ export default function EnergyStorageCalculator() {
     setError('');
 
     // Calculate energy storage metrics
-    const totalStoredEnergy = capacity * chargeEfficiency;
-    const roundTripEfficiency = chargeEfficiency * dischargeEfficiency;
-    const energyLoss = capacity - totalStoredEnergy;
+    const totalStoredEnergy = energyInput;
+    const roundTripEfficiency = energyInput / energyOutput;
+    const energyLoss = energyInput - energyOutput;
     const costEfficiency = roundTripEfficiency * 100; // Cost efficiency percentage
     const environmentalImpact = energyLoss * 0.5; // CO2 equivalent
-    const storageCapacity = capacity;
+    const calculatedStorageCapacity = storageCapacity;
 
     const calculatedResults: EnergyStorageResults = {
       totalStoredEnergy: parseFloat(totalStoredEnergy.toFixed(2)),
@@ -64,13 +63,13 @@ export default function EnergyStorageCalculator() {
       energyLoss: parseFloat(energyLoss.toFixed(2)),
       costEfficiency: parseFloat(costEfficiency.toFixed(2)),
       environmentalImpact: parseFloat(environmentalImpact.toFixed(2)),
-      storageCapacity: parseFloat(storageCapacity.toFixed(2))
+      storageCapacity: parseFloat(calculatedStorageCapacity.toFixed(2))
     };
 
     setResults(calculatedResults);
     setIsCalculated(true);
     setIsChartLoading(true);
-    setStorageData([]);
+    setCapacityData([]);
     setEfficiencyData([]);
     setComparisonData([]);
 
@@ -79,27 +78,27 @@ export default function EnergyStorageCalculator() {
       // Storage capacity vs stored energy
       const storageSimulation = [];
       for (let i = 10; i <= 500; i += 50) {
-        const simulatedStoredEnergy = i * chargeEfficiency;
+        const simulatedStoredEnergy = i * energyInput;
         storageSimulation.push({ 
           capacity: i, 
           storedEnergy: parseFloat(simulatedStoredEnergy.toFixed(2)) 
         });
       }
-      setStorageData(storageSimulation);
+      setCapacityData(storageSimulation);
 
       // Efficiency comparison
       const efficiency = [
-        { metric: 'Charge Efficiency', value: chargeEfficiency * 100, color: '#3b82f6' },
-        { metric: 'Discharge Efficiency', value: dischargeEfficiency * 100, color: '#10b981' },
-        { metric: 'Round-Trip Efficiency', value: roundTripEfficiency * 100, color: '#f59e0b' }
+        { metric: 'Charge Efficiency', value: energyInput / energyOutput * 100, unit: '%', color: '#3b82f6' },
+        { metric: 'Discharge Efficiency', value: energyOutput / energyInput * 100, unit: '%', color: '#10b981' },
+        { metric: 'Round-Trip Efficiency', value: (energyInput / energyOutput) * (energyOutput / energyInput) * 100, unit: '%', color: '#f59e0b' }
       ];
       setEfficiencyData(efficiency);
 
       // Storage system comparison
       const comparison = [
-        { system: 'Current System', efficiency: roundTripEfficiency * 100, color: '#ef4444' },
-        { system: 'High Efficiency', efficiency: Math.min(95, roundTripEfficiency * 120), color: '#10b981' },
-        { system: 'Standard System', efficiency: 70, color: '#6b7280' }
+        { technology: 'Current System', efficiency: (energyInput / energyOutput) * 100, cost: 100, color: '#ef4444' },
+        { technology: 'High Efficiency', efficiency: Math.min(95, (energyInput / energyOutput) * 120), cost: 150, color: '#10b981' },
+        { technology: 'Standard System', efficiency: 70, cost: 80, color: '#6b7280' }
       ];
       setComparisonData(comparison);
 
@@ -108,13 +107,13 @@ export default function EnergyStorageCalculator() {
   };
 
   const resetCalculator = () => {
-    setCapacity(100);
-    setChargeEfficiency(0.9);
-    setDischargeEfficiency(0.9);
+    setEnergyInput(1000);
+    setEnergyOutput(800);
+    setStorageCapacity(5000);
     setIsCalculated(false);
     setResults(null);
     setError('');
-    setStorageData([]);
+    setCapacityData([]);
     setEfficiencyData([]);
     setComparisonData([]);
     setIsChartLoading(false);
@@ -129,23 +128,17 @@ export default function EnergyStorageCalculator() {
             
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Rated Storage Capacity (kWh)</span></label>
-              <input type="number" value={capacity} onChange={(e) => setCapacity(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 100" />
+              <input type="number" value={storageCapacity} onChange={(e) => setStorageCapacity(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 5000" />
             </div>
             
             <div className="form-control">
-              <label className="label"><span className="label-text font-medium">Charge Efficiency (0-1)</span></label>
-              <input type="number" value={chargeEfficiency} onChange={(e) => setChargeEfficiency(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 0.9" step="0.01" min="0" max="1" />
-              <label className="label">
-                <span className="label-text-alt">e.g., 0.9 for 90% efficiency.</span>
-              </label>
+              <label className="label"><span className="label-text font-medium">Energy Input (kWh)</span></label>
+              <input type="number" value={energyInput} onChange={(e) => setEnergyInput(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 1000" />
             </div>
 
             <div className="form-control">
-              <label className="label"><span className="label-text font-medium">Discharge Efficiency (0-1)</span></label>
-              <input type="number" value={dischargeEfficiency} onChange={(e) => setDischargeEfficiency(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 0.9" step="0.01" min="0" max="1" />
-              <label className="label">
-                <span className="label-text-alt">e.g., 0.9 for 90% efficiency.</span>
-              </label>
+              <label className="label"><span className="label-text font-medium">Energy Output (kWh)</span></label>
+              <input type="number" value={energyOutput} onChange={(e) => setEnergyOutput(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 800" />
             </div>
             
             <div className="flex gap-2">
@@ -234,7 +227,7 @@ export default function EnergyStorageCalculator() {
                 <div>
                   <h4 className="text-lg font-semibold mb-4">Storage Capacity vs Stored Energy</h4>
                   <ResponsiveContainer width="100%" height={300}>
-                    <LineChart data={storageData}>
+                    <LineChart data={capacityData}>
                       <CartesianGrid strokeDasharray="3 3" />
                       <XAxis dataKey="capacity" label={{ value: 'Storage Capacity (kWh)', position: 'insideBottom', offset: -10 }} />
                       <YAxis label={{ value: 'Stored Energy (kWh)', angle: -90, position: 'insideLeft' }} />
@@ -270,7 +263,7 @@ export default function EnergyStorageCalculator() {
                   <ResponsiveContainer width="100%" height={300}>
                     <BarChart data={comparisonData}>
                       <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="system" />
+                      <XAxis dataKey="technology" />
                       <YAxis label={{ value: 'Efficiency (%)', angle: -90, position: 'insideLeft' }} />
                       <Tooltip formatter={(value) => [`${value}%`, 'Efficiency']} />
                       <Legend />
@@ -289,7 +282,7 @@ export default function EnergyStorageCalculator() {
               <div className="flex items-center justify-center h-64 text-base-content/50">
                 <div className="text-center">
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 mx-auto mb-4 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1" d="M13 10V3L4 14h7v7l9-11h-7z" />
                   </svg>
                   <p>Enter storage capacity and efficiency values, then click Calculate to see storage analysis</p>
                 </div>
@@ -301,3 +294,5 @@ export default function EnergyStorageCalculator() {
     </div>
   );
 }
+
+export default EnergyStorageCalculator;

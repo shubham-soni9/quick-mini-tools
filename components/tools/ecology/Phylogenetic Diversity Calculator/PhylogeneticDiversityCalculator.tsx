@@ -9,9 +9,7 @@ import {
   CartesianGrid,
   Tooltip,
   Legend,
-  ResponsiveContainer,
-  Cell,
-  Label
+  ResponsiveContainer
 } from 'recharts';
 
 export default function PhylogeneticDiversityCalculator() {
@@ -227,9 +225,20 @@ Cheetah 1.2`);
                      <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={contributionsChartData} layout="vertical" margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
                            <CartesianGrid strokeDasharray="3 3" />
-                           <XAxis type="number" allowDecimals={false}/>
+                           <XAxis type="number" allowDecimals={false} />
                            <YAxis type="category" dataKey="name" width={100} />
-                           <Tooltip formatter={(value) => `${value.toFixed(4)}`} />
+                           <Tooltip
+                             formatter={(value: number | string) => {
+                               if (typeof value === 'number') {
+                                 return value.toFixed(4);
+                               }
+                               if (typeof value === 'string') {
+                                 const num = Number(value);
+                                 return isNaN(num) ? value : num.toFixed(4);
+                               }
+                               return String(value);
+                             }}
+                           />
                            <Legend />
                            <Bar dataKey="contribution" name="Evolutionary Contribution" barSize={40} fill="#8B5CF6" /> {/* Purple */}
                         </BarChart>

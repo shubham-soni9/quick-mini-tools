@@ -12,8 +12,7 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-  Cell,
-  Label
+  Cell
 } from 'recharts';
 
 interface EnergyReturnResults {
@@ -26,19 +25,36 @@ interface EnergyReturnResults {
   carbonIntensity: number;
 }
 
-export default function EnergyReturnCalculator() {
-  const [energyProduced, setEnergyProduced] = useState<number>(1000); // kWh
-  const [energyInvested, setEnergyInvested] = useState<number>(100); // kWh
-  const [lifespan, setLifespan] = useState<number>(25); // years
-  const [annualOutput, setAnnualOutput] = useState<number>(40); // kWh/year
+interface EroiDataPoint {
+  energyInvested: number;
+  eroi: number;
+}
+
+interface EnergyBreakdownItem {
+  component: string;
+  value: number;
+  color: string;
+}
+
+interface ComparisonItem {
+  source: string;
+  eroi: number;
+  color: string;
+}
+
+const EnergyReturnCalculator: React.FC = () => {
+  const [energyProduced, setEnergyProduced] = useState<number>(1000);
+  const [energyInvested, setEnergyInvested] = useState<number>(100);
+  const [lifespan, setLifespan] = useState<number>(25);
+  const [annualOutput, setAnnualOutput] = useState<number>(40);
   const [isCalculated, setIsCalculated] = useState<boolean>(false);
   const [results, setResults] = useState<EnergyReturnResults | null>(null);
   const [error, setError] = useState<string>('');
-  const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
   const [isChartLoading, setIsChartLoading] = useState<boolean>(false);
-  const [eroiData, setEroiData] = useState<any[]>([]);
-  const [energyBreakdown, setEnergyBreakdown] = useState<any[]>([]);
-  const [comparisonData, setComparisonData] = useState<any[]>([]);
+  const [eroiData, setEroiData] = useState<EroiDataPoint[]>([]);
+  const [energyBreakdown, setEnergyBreakdown] = useState<EnergyBreakdownItem[]>([]);
+  const [comparisonData, setComparisonData] = useState<ComparisonItem[]>([]);
+  const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
 
   const calculateEnergyReturn = async () => {
     if (energyProduced <= 0 || energyInvested <= 0 || lifespan <= 0 || annualOutput <= 0) {
@@ -79,7 +95,7 @@ export default function EnergyReturnCalculator() {
     // Generate chart data asynchronously
     setTimeout(() => {
       // EROI vs Energy Invested
-      const eroiSimulation = [];
+      const eroiSimulation: EroiDataPoint[] = [];
       for (let i = 10; i <= 500; i += 50) {
         const simulatedEroi = energyProduced / i;
         eroiSimulation.push({ 
@@ -90,14 +106,14 @@ export default function EnergyReturnCalculator() {
       setEroiData(eroiSimulation);
 
       // Energy breakdown
-      const breakdown = [
+      const breakdown: EnergyBreakdownItem[] = [
         { component: 'Energy Produced', value: energyProduced, color: '#10b981' },
         { component: 'Energy Invested', value: energyInvested, color: '#ef4444' }
       ];
       setEnergyBreakdown(breakdown);
 
       // Energy source comparison
-      const comparison = [
+      const comparison: ComparisonItem[] = [
         { source: 'Current System', eroi: eroi, color: '#3b82f6' },
         { source: 'Solar PV', eroi: 8.5, color: '#f59e0b' },
         { source: 'Wind Power', eroi: 18.0, color: '#10b981' },
@@ -310,3 +326,5 @@ export default function EnergyReturnCalculator() {
     </div>
   );
 }
+
+export default EnergyReturnCalculator;

@@ -2,8 +2,6 @@
 
 import { useState } from 'react';
 import {
-  LineChart,
-  Line,
   BarChart,
   Bar,
   XAxis,
@@ -30,6 +28,20 @@ interface RenewableEnergyResults {
   paybackPeriod: number;
 }
 
+interface ChartDataItem {
+  source?: string;
+  efficiency?: string;
+  month?: string;
+  value: number;
+  color: string;
+}
+
+interface MonthlyDataItem {
+  month: string;
+  generation: number;
+  color: string;
+}
+
 export default function RenewableEnergyPotentialCalculator() {
   const [energyType, setEnergyType] = useState<string>('solar');
   const [areaSize, setAreaSize] = useState<number>(1000); // m²
@@ -43,9 +55,9 @@ export default function RenewableEnergyPotentialCalculator() {
   const [error, setError] = useState<string>('');
   const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
   const [isChartLoading, setIsChartLoading] = useState<boolean>(false);
-  const [potentialData, setPotentialData] = useState<any[]>([]);
-  const [comparisonData, setComparisonData] = useState<any[]>([]);
-  const [monthlyData, setMonthlyData] = useState<any[]>([]);
+  const [potentialData, setPotentialData] = useState<ChartDataItem[]>([]);
+  const [comparisonData, setComparisonData] = useState<ChartDataItem[]>([]);
+  const [monthlyData, setMonthlyData] = useState<MonthlyDataItem[]>([]);
 
   const calculatePotential = async () => {
     if (areaSize <= 0 || efficiency <= 0 || efficiency > 100) {
@@ -143,7 +155,8 @@ export default function RenewableEnergyPotentialCalculator() {
       for (let i = 0; i < 12; i++) {
         monthly.push({
           month: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][i],
-          generation: parseFloat((totalPotential / 12 * monthlyFactors[i]).toFixed(2))
+          generation: parseFloat((totalPotential / 12 * monthlyFactors[i]).toFixed(2)),
+          color: '#10b981'
         });
       }
       setMonthlyData(monthly);

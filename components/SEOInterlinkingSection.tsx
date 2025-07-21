@@ -1,15 +1,15 @@
 "use client";
 
 import Link from 'next/link';
-import { getToolsByCategory, categories } from '@/components/constants';
+import { getToolsByCategory, categories, Tool, Category } from '@/components/constants';
 
 interface ToolCardProps {
-  tool: any;
+  tool: Tool;
   categorySlug: string;
 }
 
 interface CategoryCardProps {
-  category: any;
+  category: Category;
 }
 
 interface SEOInterlinkingSectionProps {

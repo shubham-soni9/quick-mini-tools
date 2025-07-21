@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { LineChart, Line, BarChart, Bar, PieChart, Pie, Cell, ResponsiveContainer, CartesianGrid, XAxis, YAxis, Tooltip, Legend, Label } from 'recharts';
+import { BarChart, Bar, Cell, ResponsiveContainer, CartesianGrid, XAxis, YAxis, Tooltip, LineChart, Line, PieChart, Pie, Legend } from 'recharts';
 
 interface CompostingResults {
   totalWaste: number;
@@ -25,11 +25,11 @@ const CompostingCalculator: React.FC = () => {
   const [isCalculated, setIsCalculated] = useState<boolean>(false);
   const [results, setResults] = useState<CompostingResults | null>(null);
   const [error, setError] = useState<string>('');
-  const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
+
   const [isChartLoading, setIsChartLoading] = useState<boolean>(false);
-  const [compostQualityData, setCompostQualityData] = useState<any[]>([]);
-  const [processData, setProcessData] = useState<any[]>([]);
-  const [nutrientData, setNutrientData] = useState<any[]>([]);
+  const [compostQualityData, setCompostQualityData] = useState<Array<{parameter: string, value: number, unit: string}>>([]);
+  const [processData, setProcessData] = useState<Array<{week: number, temperature: number, moisture: number, ph: number}>>([]);
+  const [nutrientData, setNutrientData] = useState<Array<{nutrient: string, value: number, color: string}>>([]);
 
   const calculateComposting = async () => {
     if (organicWaste <= 0 || moistureContent < 0 || moistureContent > 100 || carbonNitrogenRatio <= 0 || temperature <= 0 || compostingTime <= 0) {

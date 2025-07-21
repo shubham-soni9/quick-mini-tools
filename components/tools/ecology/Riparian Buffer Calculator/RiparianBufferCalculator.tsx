@@ -49,8 +49,8 @@ export default function RiparianBufferCalculator() {
     }
     setError('');
 
-    let baseWidth = 10; // meters, a common minimum recommendation
-    let slopeFactor = 1 + (slope / 20); // Steeper slopes require wider buffers
+    const baseWidth = 10; // meters, a common minimum recommendation
+    const slopeFactor = 1 + (slope / 20); // Steeper slopes require wider buffers
     let soilFactor = 1; // Default for loamy
     if (soilType === 'sandy') soilFactor = 1.2; // Sandy soils are more permeable, may need wider buffers for filtration
     if (soilType === 'clayey') soilFactor = 0.8; // Clayey soils are less permeable, may need narrower buffers for filtration

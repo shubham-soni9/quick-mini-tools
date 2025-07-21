@@ -1,56 +1,74 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   LineChart,
   Line,
-  BarChart,
-  Bar,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
   Legend,
-  ResponsiveContainer,
-  Cell,
-  Label
+  ResponsiveContainer
 } from 'recharts';
 
-export default function LifeTableCalculator() {
+interface LifeTableRow {
+  age: number;
+  nx: number;
+  lx: number;
+  dx: number;
+  qx: number;
+  Lx: number;
+  Tx: number;
+  ex: number;
+}
+
+const LifeTableCalculator: React.FC = () => {
   const [initialPopulation, setInitialPopulation] = useState<number>(1000);
-  const [survivalData, setSurvivalData] = useState<string>("1000,900,800,600,300,100,10"); // comma-separated counts at each age interval
-  const [lifeTableResults, setLifeTableResults] = useState<any[]>([]);
-  const [isCalculated, setIsCalculated] = useState(false);
-  const [error, setError] = useState('');
-  const [showAbout, setShowAbout] = useState(true);
+  const [survivalData, setSurvivalData] = useState<string>("1000,900,800,600,300,100,10");
+  const [isCalculated, setIsCalculated] = useState<boolean>(false);
+  const [lifeTableResults, setLifeTableResults] = useState<LifeTableRow[]>([]);
+  const [error, setError] = useState<string>('');
+  const [showAbout, setShowAbout] = useState<boolean>(true);
+  const [chartData, setChartData] = useState<Array<{age: number, survivalProportion: number}>>([]);
+  const [isChartLoading, setIsChartLoading] = useState<boolean>(false);
 
   const calculateLifeTable = async () => {
-    const counts = survivalData.split(',').map(Number).filter(n => !isNaN(n) && n >= 0);
-
-    if (counts.length === 0 || counts[0] !== initialPopulation) {
-      setError('Please enter valid survival counts starting with the initial population.');
+    if (initialPopulation <= 0) {
+      setError('Initial population must be positive.');
       setIsCalculated(false);
       setChartData([]);
       return;
     }
+
+    const survivalCounts = survivalData.split(',').map(s => s.trim()).filter(s => s !== '').map(Number);
+    if (survivalCounts.length === 0 || survivalCounts.some(n => isNaN(n) || n < 0)) {
+      setError('Please enter valid comma-separated survival counts.');
+      setIsCalculated(false);
+      setChartData([]);
+      return;
+    }
+
     setError('');
 
-    const results = [];
-    for (let i = 0; i < counts.length; i++) {
-      const nx = counts[i]; // Number alive at start of age interval
-      const dx = i < counts.length - 1 ? nx - counts[i + 1] : nx; // Number dying during age interval
-      const lx = nx / initialPopulation; // Proportion surviving at start of age interval
-      const qx = dx / nx; // Age-specific mortality rate
-      const Lx = i < counts.length - 1 ? (nx + counts[i + 1]) / 2 : nx / 2; // Average number alive during age interval
-      const Tx: number = results.slice(i).reduce((sum: number, row: any) => sum + row.Lx, 0) + Lx; // Sum of Lx from current age to end
-      const ex = Tx / nx; // Life expectancy at start of age interval
+    const results: LifeTableRow[] = [];
+    let Tx = 0;
 
-      results.push({
+    for (let i = survivalCounts.length - 1; i >= 0; i--) {
+      const nx = survivalCounts[i];
+      const lx = nx / initialPopulation;
+      const dx = i === 0 ? nx : survivalCounts[i - 1] - nx;
+      const qx = nx === 0 ? 0 : dx / nx;
+      const Lx = i === survivalCounts.length - 1 ? nx : (nx + survivalCounts[i + 1]) / 2;
+      Tx += Lx;
+      const ex = nx === 0 ? 0 : Tx / nx;
+
+      results.unshift({
         age: i,
-        nx: nx,
-        dx: parseFloat(dx.toFixed(2)),
-        lx: parseFloat(lx.toFixed(2)),
-        qx: parseFloat(qx.toFixed(2)),
+        nx: parseFloat(nx.toFixed(0)),
+        lx: parseFloat(lx.toFixed(4)),
+        dx: parseFloat(dx.toFixed(0)),
+        qx: parseFloat(qx.toFixed(4)),
         Lx: parseFloat(Lx.toFixed(2)),
         Tx: parseFloat(Tx.toFixed(2)),
         ex: parseFloat(ex.toFixed(2)),
@@ -80,9 +98,6 @@ export default function LifeTableCalculator() {
     setChartData([]);
     setIsChartLoading(false);
   };
-
-  const [chartData, setChartData] = useState<Array<{age: number, survivalProportion: number}>>([]);
-  const [isChartLoading, setIsChartLoading] = useState(false);
 
   return (
     <div className="space-y-4">
@@ -150,8 +165,8 @@ export default function LifeTableCalculator() {
                       <tr>
                         <th>Age (x)</th>
                         <th>nx</th>
-                        <th>dx</th>
                         <th>lx</th>
+                        <th>dx</th>
                         <th>qx</th>
                         <th>Lx</th>
                         <th>Tx</th>
@@ -163,12 +178,12 @@ export default function LifeTableCalculator() {
                         <tr key={index}>
                           <td>{row.age}</td>
                           <td>{row.nx}</td>
+                          <td>{row.lx.toFixed(4)}</td>
                           <td>{row.dx}</td>
-                          <td>{row.lx}</td>
-                          <td>{row.qx}</td>
-                          <td>{row.Lx}</td>
-                          <td>{row.Tx}</td>
-                          <td>{row.ex}</td>
+                          <td>{row.qx.toFixed(4)}</td>
+                          <td>{row.Lx.toFixed(2)}</td>
+                          <td>{row.Tx.toFixed(2)}</td>
+                          <td>{row.ex.toFixed(2)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -182,29 +197,26 @@ export default function LifeTableCalculator() {
             <div className="card bg-base-100 shadow-xs">
               <div className="card-body">
                 <h3 className="card-title text-base">Survival Curve</h3>
-                <div className="h-72 mt-4">
-                  {isChartLoading ? (
-                    <div className="flex items-center justify-center h-full">
-                      <span className="loading loading-spinner loading-lg text-primary"></span>
-                      <span className="ml-2 text-base-content/70">Generating chart...</span>
-                    </div>
-                  ) : chartData.length > 0 ? (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="age" label={{ value: "Age (x)", position: "insideBottom", offset: 0 }} />
-                        <YAxis label={{ value: "Proportion Surviving (lx)", angle: -90, position: "insideLeft" }} />
-                        <Tooltip />
-                        <Legend />
-                        <Line type="monotone" dataKey="survivalProportion" stroke="#10b981" activeDot={{ r: 8 }} />
-                      </LineChart>
-                    </ResponsiveContainer>
-                  ) : (
-                    <div className="flex items-center justify-center h-full text-base-content/60">
-                      Click "Calculate Life Table" to generate chart
-                    </div>
-                  )}
-                </div>
+                {isChartLoading ? (
+                  <div className="flex justify-center items-center h-64">
+                    <span className="loading loading-spinner loading-lg text-primary"></span>
+                  </div>
+                ) : chartData.length > 0 ? (
+                  <ResponsiveContainer width="100%" height={300}>
+                    <LineChart data={chartData}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="age" label={{ value: 'Age', position: 'insideBottom', offset: -10 }} />
+                      <YAxis label={{ value: 'Survival Proportion (lx)', angle: -90, position: 'insideLeft' }} />
+                      <Tooltip formatter={(value) => [value, 'Survival Proportion']} />
+                      <Legend />
+                      <Line type="monotone" dataKey="survivalProportion" stroke="#3b82f6" strokeWidth={2} name="Survival Proportion" />
+                    </LineChart>
+                  </ResponsiveContainer>
+                ) : (
+                  <div className="flex justify-center items-center h-64 text-base-content/60">
+                    No chart data available
+                  </div>
+                )}
               </div>
             </div>
           )}
@@ -212,4 +224,6 @@ export default function LifeTableCalculator() {
       </div>
     </div>
   );
-}
+};
+
+export default LifeTableCalculator;

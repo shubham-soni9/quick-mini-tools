@@ -45,7 +45,7 @@ const ToxicityAssessmentCalculatorAbout = () => {
             </p>
             <ul className="list-disc list-inside text-base-content/80 leading-relaxed mb-4">
               <li><strong>HQ ≤ 1:</strong> Indicates that daily exposure at or below the RfD is unlikely to cause adverse health effects. This does not mean zero risk, but rather that the risk is considered acceptable or negligible.</li>
-              <li><strong>HQ > 1:</strong> Suggests that daily exposure exceeds the RfD, and there is a potential for adverse health effects. An HQ greater than 1 does not necessarily mean that adverse effects will occur, but it warrants further, more detailed investigation and potentially risk management actions.</li>
+              <li><strong>HQ &gt; 1:</strong> Suggests that daily exposure exceeds the RfD, and there is a potential for adverse health effects. An HQ greater than 1 does not necessarily mean that adverse effects will occur, but it warrants further, more detailed investigation and potentially risk management actions.</li>
             </ul>
             <h5 className="text-lg font-semibold mb-2">Why is Toxicity Assessment Important?</h5>
             <p className="text-base-content/80 leading-relaxed mb-4">

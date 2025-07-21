@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell, Label } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, LineChart, Line, Legend } from 'recharts';
 
 interface EnergyDemandResults {
   totalEnergyDemand: number;
@@ -24,11 +24,10 @@ const EnergyDemandCalculator: React.FC = () => {
   const [isCalculated, setIsCalculated] = useState<boolean>(false);
   const [results, setResults] = useState<EnergyDemandResults | null>(null);
   const [error, setError] = useState<string>('');
-  const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
   const [isChartLoading, setIsChartLoading] = useState<boolean>(false);
-  const [demandData, setDemandData] = useState<any[]>([]);
-  const [sectorData, setSectorData] = useState<any[]>([]);
-  const [growthData, setGrowthData] = useState<any[]>([]);
+  const [demandData, setDemandData] = useState<Array<{population: number, demand: number}>>([]);
+  const [sectorData, setSectorData] = useState<Array<{sector: string, demand: number, color: string}>>([]);
+  const [growthData, setGrowthData] = useState<Array<{year: number, demand: number, growth: number}>>([]);
 
   const calculateEnergyDemand = async () => {
     if (population <= 0 || perCapitaConsumption < 0 || economicActivityFactor < 0) {
@@ -104,7 +103,7 @@ const EnergyDemandCalculator: React.FC = () => {
         growthProjection.push({
           year,
           demand: parseFloat(projectedDemand.toFixed(0)),
-          growth: parseFloat((Math.pow(1.02, year) - 1) * 100)
+          growth: (Math.pow(1.02, year) - 1) * 100
         });
       }
       setGrowthData(growthProjection);

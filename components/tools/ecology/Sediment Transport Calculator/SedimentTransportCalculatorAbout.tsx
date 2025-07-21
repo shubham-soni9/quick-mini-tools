@@ -60,7 +60,7 @@ const SedimentTransportCalculatorAbout = () => {
               </div>
             </div>
             <p className="text-base-content/80 leading-relaxed mb-4">
-              The comparison between actual and critical shear stress is the primary determinant of whether sediment transport occurs. If τ₀ > τ_c, sediment will be transported. The greater the difference, the higher the potential transport rate.
+              The comparison between actual and critical shear stress is the primary determinant of whether sediment transport occurs. If τ₀ &gt; τ_c, sediment will be transported. The greater the difference, the higher the potential transport rate.
             </p>
 
             <h4 className="text-xl font-semibold mb-3">How Our Sediment Transport Calculator Works</h4>

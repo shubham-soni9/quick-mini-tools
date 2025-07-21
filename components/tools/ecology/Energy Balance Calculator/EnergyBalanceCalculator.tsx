@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell, Label } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, LineChart, Line, Legend } from 'recharts';
 
 interface EnergyBalanceResults {
   netEnergyGain: number;
@@ -18,11 +18,11 @@ const EnergyBalanceCalculator: React.FC = () => {
   const [isCalculated, setIsCalculated] = useState<boolean>(false);
   const [results, setResults] = useState<EnergyBalanceResults | null>(null);
   const [error, setError] = useState<string>('');
-  const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
+
   const [isChartLoading, setIsChartLoading] = useState<boolean>(false);
-  const [balanceData, setBalanceData] = useState<any[]>([]);
-  const [efficiencyData, setEfficiencyData] = useState<any[]>([]);
-  const [comparisonData, setComparisonData] = useState<any[]>([]);
+  const [balanceData, setBalanceData] = useState<Array<{component: string, value: number, color: string}>>([]);
+  const [efficiencyData, setEfficiencyData] = useState<Array<{metric: string, value: number, unit: string}>>([]);
+  const [comparisonData, setComparisonData] = useState<Array<{output: number, neg: number, eroi: number}>>([]);
 
   const calculateEnergyBalance = async () => {
     if (energyInput <= 0 || energyOutput < 0) {

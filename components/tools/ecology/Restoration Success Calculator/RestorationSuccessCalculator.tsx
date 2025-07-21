@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -267,7 +267,7 @@ export default function RestorationSuccessCalculator() {
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis type="number" domain={[0, 100]}/>
                         <YAxis type="category" dataKey="name" width={100} />
-                        <Tooltip formatter={(value) => `${value.toFixed(2)}%`} />
+                        <Tooltip formatter={(value: number) => `${value.toFixed(2)}%`} />
                         <Bar dataKey="value" name="Progress" barSize={40} fill="#EF4444" /> {/* Accent */}
                       </BarChart>
                     </ResponsiveContainer>

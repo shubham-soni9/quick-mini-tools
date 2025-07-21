@@ -10,8 +10,7 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-  Cell,
-  Label
+  Cell
 } from 'recharts';
 
 export default function FunctionalDiversityCalculator() {

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell, Label, LineChart, Line } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 
 interface WasteToEnergyResults {
   totalEnergyOutput: number;
@@ -20,11 +20,10 @@ const WasteToEnergyCalculator: React.FC = () => {
   const [isCalculated, setIsCalculated] = useState<boolean>(false);
   const [results, setResults] = useState<WasteToEnergyResults | null>(null);
   const [error, setError] = useState<string>('');
-  const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
   const [isChartLoading, setIsChartLoading] = useState<boolean>(false);
-  const [energyOutputData, setEnergyOutputData] = useState<any[]>([]);
-  const [breakdownData, setBreakdownData] = useState<any[]>([]);
-  const [efficiencyData, setEfficiencyData] = useState<any[]>([]);
+  const [energyOutputData, setEnergyOutputData] = useState<Array<{name: string, value: number, color: string}>>([]);
+  const [breakdownData, setBreakdownData] = useState<Array<{name: string, value: number, color: string}>>([]);
+  const [efficiencyData, setEfficiencyData] = useState<Array<{parameter: string, value: number, type: string}>>([]);
 
   const calculateWasteToEnergy = async () => {
     if (wasteInput <= 0 || energyContent <= 0 || plantEfficiency <= 0 || plantEfficiency > 100) {

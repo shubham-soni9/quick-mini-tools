@@ -11,9 +11,6 @@ import {
   Legend,
   ResponsiveContainer,
   Cell,
-  Label,
-  PieChart,
-  Pie,
   LineChart,
   Line
 } from 'recharts';
@@ -28,21 +25,21 @@ interface EnergyFootprintResults {
   sustainabilityScore: number;
 }
 
-export default function EnergyFootprintCalculator() {
-  const [electricityConsumption, setElectricityConsumption] = useState<number>(1000); // kWh/year
-  const [transportationFuel, setTransportationFuel] = useState<number>(500); // liters/year
-  const [foodEnergyConsumption, setFoodEnergyConsumption] = useState<number>(2500); // kcal/day
+const EnergyFootprintCalculator: React.FC = () => {
+  const [electricityConsumption, setElectricityConsumption] = useState<number>(3000);
+  const [transportationFuel, setTransportationFuel] = useState<number>(500);
+  const [foodEnergy, setFoodEnergy] = useState<number>(2000);
   const [isCalculated, setIsCalculated] = useState<boolean>(false);
   const [results, setResults] = useState<EnergyFootprintResults | null>(null);
   const [error, setError] = useState<string>('');
-  const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
   const [isChartLoading, setIsChartLoading] = useState<boolean>(false);
-  const [footprintData, setFootprintData] = useState<any[]>([]);
-  const [comparisonData, setComparisonData] = useState<any[]>([]);
-  const [trendData, setTrendData] = useState<any[]>([]);
+  const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
+  const [footprintData, setFootprintData] = useState<Array<{category: string, value: number, color: string}>>([]);
+  const [comparisonData, setComparisonData] = useState<Array<{category: string, value: number, color: string}>>([]);
+  const [trendData, setTrendData] = useState<Array<{year: number, footprint: number, target: number}>>([]);
 
   const calculateEnergyFootprint = async () => {
-    if (electricityConsumption < 0 || transportationFuel < 0 || foodEnergyConsumption < 0) {
+    if (electricityConsumption < 0 || transportationFuel < 0 || foodEnergy < 0) {
       setError('All input values must be non-negative.');
       setIsCalculated(false);
       setFootprintData([]);
@@ -60,7 +57,7 @@ export default function EnergyFootprintCalculator() {
 
     const electricityMJ = electricityConsumption * 3.6;
     const transportationMJ = transportationFuel * 32;
-    const foodMJ = foodEnergyConsumption * 365 * 0.004184; // kcal/day to MJ/year
+    const foodMJ = foodEnergy * 365 * 0.004184; // kcal/day to MJ/year
 
     const calculatedTotalFootprint = electricityMJ + transportationMJ + foodMJ;
     const carbonEquivalent = calculatedTotalFootprint * 0.5; // CO2 equivalent
@@ -122,7 +119,7 @@ export default function EnergyFootprintCalculator() {
   const resetCalculator = () => {
     setElectricityConsumption(1000);
     setTransportationFuel(500);
-    setFoodEnergyConsumption(2500);
+    setFoodEnergy(2500);
     setIsCalculated(false);
     setResults(null);
     setError('');
@@ -151,7 +148,7 @@ export default function EnergyFootprintCalculator() {
 
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Daily Food Energy Consumption (kcal)</span></label>
-              <input type="number" value={foodEnergyConsumption} onChange={(e) => setFoodEnergyConsumption(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 2500" />
+              <input type="number" value={foodEnergy} onChange={(e) => setFoodEnergy(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 2500" />
             </div>
             
             <div className="flex gap-2">
@@ -308,3 +305,5 @@ export default function EnergyFootprintCalculator() {
     </div>
   );
 }
+
+export default EnergyFootprintCalculator;

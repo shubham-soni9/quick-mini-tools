@@ -52,7 +52,7 @@ const EnergyFootprintCalculatorAbout = () => {
               </div>
               <div>
                 <h5 className="font-medium mb-2">Economic Savings</h5>
-                <p className className="text-sm text-base-content/70 mb-3">
+                <p className="text-sm text-base-content/70 mb-3">
                   Reducing energy consumption directly lowers utility bills for households and operating costs for businesses, freeing up financial resources for other investments or savings.
                 </p>
               </div>

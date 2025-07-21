@@ -12,8 +12,7 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-  Cell,
-  Label
+  Cell
 } from 'recharts';
 
 interface EnergyEfficiencyResults {
@@ -25,42 +24,42 @@ interface EnergyEfficiencyResults {
   carbonReduction: number;
 }
 
-export default function EnergyEfficiencyCalculator() {
-  const [energyInput, setEnergyInput] = useState<number>(100); // units of energy
-  const [usefulEnergyOutput, setUsefulEnergyOutput] = useState<number>(70); // units of energy
+const EnergyEfficiencyCalculator: React.FC = () => {
+  const [energyInput, setEnergyInput] = useState<number>(1000);
+  const [energyOutput, setEnergyOutput] = useState<number>(800);
   const [isCalculated, setIsCalculated] = useState<boolean>(false);
   const [results, setResults] = useState<EnergyEfficiencyResults | null>(null);
   const [error, setError] = useState<string>('');
-  const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
   const [isChartLoading, setIsChartLoading] = useState<boolean>(false);
-  const [efficiencyData, setEfficiencyData] = useState<any[]>([]);
-  const [comparisonData, setComparisonData] = useState<any[]>([]);
-  const [breakdownData, setBreakdownData] = useState<any[]>([]);
+  const [efficiencyData, setEfficiencyData] = useState<Array<{output: number, efficiency: number}>>([]);
+  const [comparisonData, setComparisonData] = useState<Array<{scenario: string, efficiency: number, color: string}>>([]);
+  const [savingsData, setSavingsData] = useState<Array<{component: string, value: number, color: string}>>([]);
+  const [showAdvanced, setShowAdvanced] = useState(false);
 
   const calculateEfficiency = async () => {
-    if (energyInput <= 0 || usefulEnergyOutput < 0) {
-      setError('Energy input must be positive. Useful energy output must be non-negative.');
+    if (energyInput <= 0 || energyOutput < 0) {
+      setError('Energy input must be positive. Energy output must be non-negative.');
       setIsCalculated(false);
       setEfficiencyData([]);
       setComparisonData([]);
-      setBreakdownData([]);
+      setSavingsData([]);
       setIsChartLoading(false);
       return;
     }
-    if (usefulEnergyOutput > energyInput) {
-      setError('Useful energy output cannot exceed energy input.');
+    if (energyOutput > energyInput) {
+      setError('Energy output cannot exceed energy input.');
       setIsCalculated(false);
       setEfficiencyData([]);
       setComparisonData([]);
-      setBreakdownData([]);
+      setSavingsData([]);
       setIsChartLoading(false);
       return;
     }
     setError('');
 
     // Calculate energy efficiency metrics
-    const energyEfficiency = (usefulEnergyOutput / energyInput) * 100;
-    const energySaved = energyInput - usefulEnergyOutput;
+    const energyEfficiency = (energyOutput / energyInput) * 100;
+    const energySaved = energyInput - energyOutput;
     const efficiencyPercentage = energyEfficiency;
     const wastePercentage = 100 - efficiencyPercentage;
     const costSavings = energySaved * 0.1; // $0.1 per unit saved
@@ -80,7 +79,7 @@ export default function EnergyEfficiencyCalculator() {
     setIsChartLoading(true);
     setEfficiencyData([]);
     setComparisonData([]);
-    setBreakdownData([]);
+    setSavingsData([]);
 
     // Generate chart data asynchronously
     setTimeout(() => {
@@ -97,10 +96,10 @@ export default function EnergyEfficiencyCalculator() {
 
       // Energy breakdown comparison
       const breakdown = [
-        { component: 'Useful Energy', value: usefulEnergyOutput, color: '#10b981' },
+        { component: 'Useful Energy', value: energyOutput, color: '#10b981' },
         { component: 'Wasted Energy', value: energySaved, color: '#ef4444' }
       ];
-      setBreakdownData(breakdown);
+      setSavingsData(breakdown);
 
       // Efficiency comparison with different scenarios
       const comparison = [
@@ -115,14 +114,14 @@ export default function EnergyEfficiencyCalculator() {
   };
 
   const resetCalculator = () => {
-    setEnergyInput(100);
-    setUsefulEnergyOutput(70);
+    setEnergyInput(1000);
+    setEnergyOutput(800);
     setIsCalculated(false);
     setResults(null);
     setError('');
     setEfficiencyData([]);
     setComparisonData([]);
-    setBreakdownData([]);
+    setSavingsData([]);
     setIsChartLoading(false);
   };
 
@@ -135,12 +134,12 @@ export default function EnergyEfficiencyCalculator() {
             
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Total Energy Input (e.g., Joules, kWh)</span></label>
-              <input type="number" value={energyInput} onChange={(e) => setEnergyInput(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 100" />
+              <input type="number" value={energyInput} onChange={(e) => setEnergyInput(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 1000" />
             </div>
             
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Useful Energy Output (e.g., Joules, kWh)</span></label>
-              <input type="number" value={usefulEnergyOutput} onChange={(e) => setUsefulEnergyOutput(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 70" />
+              <input type="number" value={energyOutput} onChange={(e) => setEnergyOutput(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 800" />
             </div>
             
             <div className="flex gap-2">
@@ -244,14 +243,14 @@ export default function EnergyEfficiencyCalculator() {
                 <div>
                   <h4 className="text-lg font-semibold mb-4">Energy Breakdown</h4>
                   <ResponsiveContainer width="100%" height={300}>
-                    <BarChart data={breakdownData}>
+                    <BarChart data={savingsData}>
                       <CartesianGrid strokeDasharray="3 3" />
                       <XAxis dataKey="component" />
                       <YAxis label={{ value: 'Energy (units)', angle: -90, position: 'insideLeft' }} />
                       <Tooltip />
                       <Legend />
                       <Bar dataKey="value" fill="#8884d8">
-                        {breakdownData.map((entry, index) => (
+                        {savingsData.map((entry, index) => (
                           <Cell key={`cell-${index}`} fill={entry.color} />
                         ))}
                       </Bar>
@@ -296,3 +295,5 @@ export default function EnergyEfficiencyCalculator() {
     </div>
   );
 }
+
+export default EnergyEfficiencyCalculator;

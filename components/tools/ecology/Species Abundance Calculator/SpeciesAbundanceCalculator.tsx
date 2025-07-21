@@ -10,8 +10,7 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-  Cell,
-  Label
+
 } from 'recharts';
 
 export default function SpeciesAbundanceCalculator() {

@@ -8,7 +8,7 @@ import {
   PolarRadiusAxis,
   Radar,
   Tooltip,
-  Legend,
+
   ResponsiveContainer
 } from 'recharts';
 

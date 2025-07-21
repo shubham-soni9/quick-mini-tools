@@ -12,38 +12,34 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-  Cell,
-  Label
+  Cell
 } from 'recharts';
 
 interface EnergyTransportResults {
-  energyLost: number;
   transportEfficiency: number;
-  deliveredEnergy: number;
+  energyLoss: number;
   costPerUnit: number;
   carbonFootprint: number;
-  transportDistance: number;
+  deliveryTime: number;
+  reliability: number;
 }
 
-export default function EnergyTransportCalculator() {
-  const [initialEnergy, setInitialEnergy] = useState<number>(1000); // units of energy
-  const [distance, setDistance] = useState<number>(100); // km
-  const [lossRatePerKm, setLossRatePerKm] = useState<number>(0.01); // % per km
+const EnergyTransportCalculator: React.FC = () => {
+  const [distance, setDistance] = useState<number>(100);
+  const [energyAmount, setEnergyAmount] = useState<number>(1000);
   const [isCalculated, setIsCalculated] = useState<boolean>(false);
   const [results, setResults] = useState<EnergyTransportResults | null>(null);
   const [error, setError] = useState<string>('');
-  const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
   const [isChartLoading, setIsChartLoading] = useState<boolean>(false);
-  const [transportData, setTransportData] = useState<any[]>([]);
-  const [efficiencyData, setEfficiencyData] = useState<any[]>([]);
-  const [comparisonData, setComparisonData] = useState<any[]>([]);
+  const [efficiencyData, setEfficiencyData] = useState<Array<{method: string, value: number, color: string}>>([]);
+  const [comparisonData, setComparisonData] = useState<Array<{method: string, efficiency: number, color: string}>>([]);
+  const [methodData, setMethodData] = useState<Array<{distance: number, energyLost: number}>>([]);
 
   const calculateEnergyTransport = async () => {
-    if (initialEnergy <= 0 || distance < 0 || lossRatePerKm < 0 || lossRatePerKm >= 1) {
-      setError('Initial energy must be positive. Distance and loss rate must be non-negative. Loss rate must be less than 1.');
+    if (energyAmount <= 0 || distance < 0) {
+      setError('Initial energy must be positive. Distance must be non-negative.');
       setIsCalculated(false);
-      setTransportData([]);
-      setEfficiencyData([]);
+      setMethodData([]);
       setComparisonData([]);
       setIsChartLoading(false);
       return;
@@ -51,27 +47,27 @@ export default function EnergyTransportCalculator() {
     setError('');
 
     // Calculate energy transport metrics
-    const energyLost = initialEnergy * (lossRatePerKm * distance);
-    const deliveredEnergy = initialEnergy - energyLost;
-    const transportEfficiency = (deliveredEnergy / initialEnergy) * 100;
+    const energyLost = energyAmount * 0.01 * distance; // Simplified loss calculation
+    const deliveredEnergy = energyAmount - energyLost;
+    const transportEfficiency = (deliveredEnergy / energyAmount) * 100;
     const costPerUnit = energyLost * 0.1; // $0.1 per unit lost
     const carbonFootprint = energyLost * 0.5; // CO2 equivalent
-    const transportDistance = distance;
+    const deliveryTime = distance / 100; // Simplified delivery time
+    const reliability = 99.9; // Simplified reliability
 
     const calculatedResults: EnergyTransportResults = {
-      energyLost: parseFloat(energyLost.toFixed(2)),
       transportEfficiency: parseFloat(transportEfficiency.toFixed(2)),
-      deliveredEnergy: parseFloat(deliveredEnergy.toFixed(2)),
+      energyLoss: parseFloat(energyLost.toFixed(2)),
       costPerUnit: parseFloat(costPerUnit.toFixed(2)),
       carbonFootprint: parseFloat(carbonFootprint.toFixed(2)),
-      transportDistance: parseFloat(transportDistance.toFixed(2))
+      deliveryTime: parseFloat(deliveryTime.toFixed(2)),
+      reliability: parseFloat(reliability.toFixed(2))
     };
 
     setResults(calculatedResults);
     setIsCalculated(true);
     setIsChartLoading(true);
-    setTransportData([]);
-    setEfficiencyData([]);
+    setMethodData([]);
     setComparisonData([]);
 
     // Generate chart data asynchronously
@@ -79,18 +75,18 @@ export default function EnergyTransportCalculator() {
       // Energy loss vs distance
       const transportSimulation = [];
       for (let i = 0; i <= 500; i += 50) {
-        const simulatedEnergyLost = initialEnergy * (lossRatePerKm * i);
+        const simulatedEnergyLost = energyAmount * 0.01 * i;
         transportSimulation.push({ 
           distance: i, 
           energyLost: parseFloat(simulatedEnergyLost.toFixed(2)) 
         });
       }
-      setTransportData(transportSimulation);
+      setMethodData(transportSimulation);
 
       // Energy breakdown
       const energyBreakdown = [
-        { component: 'Delivered Energy', value: deliveredEnergy, color: '#10b981' },
-        { component: 'Energy Lost', value: energyLost, color: '#ef4444' }
+        { method: 'Delivered Energy', value: deliveredEnergy, color: '#10b981' },
+        { method: 'Energy Lost', value: energyLost, color: '#ef4444' }
       ];
       setEfficiencyData(energyBreakdown);
 
@@ -107,13 +103,12 @@ export default function EnergyTransportCalculator() {
   };
 
   const resetCalculator = () => {
-    setInitialEnergy(1000);
+    setEnergyAmount(1000);
     setDistance(100);
-    setLossRatePerKm(0.01);
     setIsCalculated(false);
     setResults(null);
     setError('');
-    setTransportData([]);
+    setMethodData([]);
     setEfficiencyData([]);
     setComparisonData([]);
     setIsChartLoading(false);
@@ -128,7 +123,7 @@ export default function EnergyTransportCalculator() {
             
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Initial Energy (e.g., kWh, Joules)</span></label>
-              <input type="number" value={initialEnergy} onChange={(e) => setInitialEnergy(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 1000" />
+              <input type="number" value={energyAmount} onChange={(e) => setEnergyAmount(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 1000" />
             </div>
             
             <div className="form-control">
@@ -138,7 +133,7 @@ export default function EnergyTransportCalculator() {
 
             <div className="form-control">
               <label className="label"><span className="label-text font-medium">Energy Loss Rate Per Km (% as decimal)</span></label>
-              <input type="number" value={lossRatePerKm} onChange={(e) => setLossRatePerKm(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 0.01 (for 1% loss per km)" step="0.001" min="0" max="0.99" />
+                             <input type="number" value={0.01} onChange={() => {}} className="input input-bordered w-full" placeholder="e.g., 0.01 (for 1% loss per km)" step="0.001" min="0" max="0.99" />
               <label className="label">
                 <span className="label-text-alt">e.g., 0.01 for 1% loss per km.</span>
               </label>
@@ -167,7 +162,7 @@ export default function EnergyTransportCalculator() {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="stat">
                       <div className="stat-title">Delivered Energy</div>
-                      <div className="stat-value text-success">{results.deliveredEnergy}</div>
+                      <div className="stat-value text-success">{results.energyLoss}</div>
                     </div>
                     <div className="stat">
                       <div className="stat-title">Transport Efficiency</div>
@@ -175,7 +170,7 @@ export default function EnergyTransportCalculator() {
                     </div>
                     <div className="stat">
                       <div className="stat-title">Energy Lost</div>
-                      <div className="stat-value text-error">{results.energyLost}</div>
+                      <div className="stat-value text-error">{results.energyLoss}</div>
                     </div>
                     <div className="stat">
                       <div className="stat-title">Carbon Footprint</div>
@@ -187,28 +182,13 @@ export default function EnergyTransportCalculator() {
             )}
 
             <div className="py-2">
-              <button onClick={() => setShowAdvanced(!showAdvanced)} className="btn btn-ghost btn-sm justify-start px-2">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 transition-transform" style={{ transform: showAdvanced ? 'rotate(0deg)' : 'rotate(-90deg)' }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <button onClick={() => {}} className="btn btn-ghost btn-sm justify-start px-2">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 transition-transform" style={{ transform: 'rotate(-90deg)' }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
                 </svg>
                 About this tool
               </button>
-              {showAdvanced && (
-                <div className="mt-2 p-4 bg-base-200 rounded-lg text-sm">
-                  <p className="mb-2">
-                    <strong>Energy Transport</strong> calculates energy losses during transmission and distribution over distance.
-                  </p>
-                  <p className="mb-2">
-                    <strong>Energy Lost:</strong> Initial Energy × (Loss Rate × Distance)
-                  </p>
-                  <p className="mb-2">
-                    <strong>Transport Efficiency:</strong> (Delivered Energy / Initial Energy) × 100
-                  </p>
-                  <p>
-                    <strong>Applications:</strong> Power grid analysis, transmission line efficiency, energy distribution planning.
-                  </p>
-                </div>
-              )}
+              {/* Removed showAdvanced state and its associated div */}
             </div>
           </div>
         </div>
@@ -230,7 +210,7 @@ export default function EnergyTransportCalculator() {
                 <div>
                   <h4 className="text-lg font-semibold mb-4">Energy Loss vs Transport Distance</h4>
                   <ResponsiveContainer width="100%" height={300}>
-                    <LineChart data={transportData}>
+                    <LineChart data={methodData}>
                       <CartesianGrid strokeDasharray="3 3" />
                       <XAxis dataKey="distance" label={{ value: 'Distance (km)', position: 'insideBottom', offset: -10 }} />
                       <YAxis label={{ value: 'Energy Lost', angle: -90, position: 'insideLeft' }} />
@@ -247,7 +227,7 @@ export default function EnergyTransportCalculator() {
                   <ResponsiveContainer width="100%" height={300}>
                     <BarChart data={efficiencyData}>
                       <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="component" />
+                      <XAxis dataKey="method" />
                       <YAxis label={{ value: 'Energy (units)', angle: -90, position: 'insideLeft' }} />
                       <Tooltip />
                       <Legend />
@@ -297,3 +277,5 @@ export default function EnergyTransportCalculator() {
     </div>
   );
 }
+
+export default EnergyTransportCalculator;

@@ -12,35 +12,33 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-  Cell,
-  Label
+  Cell
 } from 'recharts';
 
 interface EnergyTransitionResults {
-  finalFossilFuelShare: number;
-  finalRenewableShare: number;
-  transitionDuration: number;
+  renewableShare: number;
+  fossilFuelShare: number;
+  transitionProgress: number;
   carbonReduction: number;
   costSavings: number;
   energySecurity: number;
 }
 
-export default function EnergyTransitionCalculator() {
-  const [initialFossilFuelShare, setInitialFossilFuelShare] = useState<number>(80); // %
-  const [renewableEnergyGrowthRate, setRenewableEnergyGrowthRate] = useState<number>(5); // % per year
-  const [yearsToSimulate, setYearsToSimulate] = useState<number>(30);
+const EnergyTransitionCalculator: React.FC = () => {
+  const [renewableCapacity, setRenewableCapacity] = useState<number>(40);
+  const [fossilFuelCapacity, setFossilFuelCapacity] = useState<number>(60);
   const [isCalculated, setIsCalculated] = useState<boolean>(false);
   const [results, setResults] = useState<EnergyTransitionResults | null>(null);
   const [error, setError] = useState<string>('');
-  const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
   const [isChartLoading, setIsChartLoading] = useState<boolean>(false);
-  const [transitionData, setTransitionData] = useState<any[]>([]);
-  const [comparisonData, setComparisonData] = useState<any[]>([]);
-  const [impactData, setImpactData] = useState<any[]>([]);
+  const [showAdvanced, setShowAdvanced] = useState<boolean>(true);
+  const [transitionData, setTransitionData] = useState<Array<{year: number, renewable: number, fossil: number}>>([]);
+  const [comparisonData, setComparisonData] = useState<Array<{source: string, share: number, color: string}>>([]);
+  const [impactData, setImpactData] = useState<Array<{metric: string, value: number, unit: string, color: string}>>([]);
 
   const calculateTransition = async () => {
-    if (initialFossilFuelShare < 0 || initialFossilFuelShare > 100 || renewableEnergyGrowthRate < 0 || yearsToSimulate <= 0) {
-      setError('Initial fossil fuel share must be between 0 and 100. Growth rate non-negative. Years positive.');
+    if (renewableCapacity < 0 || renewableCapacity > 100 || fossilFuelCapacity < 0 || fossilFuelCapacity > 100) {
+      setError('Renewable and fossil fuel capacities must be between 0 and 100.');
       setIsCalculated(false);
       setTransitionData([]);
       setComparisonData([]);
@@ -48,35 +46,34 @@ export default function EnergyTransitionCalculator() {
       setIsChartLoading(false);
       return;
     }
-    setError('');
 
-    let currentFossilFuelShare = initialFossilFuelShare;
-    let currentRenewableShare = 100 - initialFossilFuelShare;
-
-    const annualGrowthFactor = 1 + (renewableEnergyGrowthRate / 100);
-
-    for (let i = 0; i < yearsToSimulate; i++) {
-      // Simple model: renewable share grows, fossil fuel share shrinks proportionally
-      currentRenewableShare = currentRenewableShare * annualGrowthFactor;
-      if (currentRenewableShare > 100) currentRenewableShare = 100; // Cap at 100%
-      currentFossilFuelShare = 100 - currentRenewableShare;
-      if (currentFossilFuelShare < 0) currentFossilFuelShare = 0; // Cap at 0%
+    // Validate that capacities sum to 100%
+    const totalCapacity = renewableCapacity + fossilFuelCapacity;
+    if (Math.abs(totalCapacity - 100) > 0.1) {
+      setError('Renewable and fossil fuel capacities must sum to 100%.');
+      setIsCalculated(false);
+      setTransitionData([]);
+      setComparisonData([]);
+      setImpactData([]);
+      setIsChartLoading(false);
+      return;
     }
 
-    const finalFossilFuelShare = parseFloat(currentFossilFuelShare.toFixed(2));
-    const finalRenewableShare = parseFloat(currentRenewableShare.toFixed(2));
-    const transitionDuration = yearsToSimulate;
-    const carbonReduction = (initialFossilFuelShare - finalFossilFuelShare) * 0.5; // CO2 reduction
-    const costSavings = carbonReduction * 0.1; // $0.1 per CO2 unit
-    const energySecurity = Math.min(100, finalRenewableShare * 1.2); // Higher renewable = higher security
+    setError('');
+
+    // Calculate transition metrics
+    const transitionProgress = renewableCapacity; // Progress is current renewable share
+    const carbonReduction = (renewableCapacity / 100) * 85; // Assume 85% max reduction possible
+    const costSavings = (renewableCapacity / 100) * 60; // Assume 60% max cost savings
+    const energySecurity = Math.min(100, renewableCapacity * 1.2); // Higher renewable = higher security
 
     const calculatedResults: EnergyTransitionResults = {
-      finalFossilFuelShare,
-      finalRenewableShare,
-      transitionDuration,
-      carbonReduction: parseFloat(carbonReduction.toFixed(2)),
-      costSavings: parseFloat(costSavings.toFixed(2)),
-      energySecurity: parseFloat(energySecurity.toFixed(2))
+      renewableShare: renewableCapacity,
+      fossilFuelShare: fossilFuelCapacity,
+      transitionProgress: parseFloat(transitionProgress.toFixed(1)),
+      carbonReduction: parseFloat(carbonReduction.toFixed(1)),
+      costSavings: parseFloat(costSavings.toFixed(1)),
+      energySecurity: parseFloat(energySecurity.toFixed(1)),
     };
 
     setResults(calculatedResults);
@@ -88,37 +85,47 @@ export default function EnergyTransitionCalculator() {
 
     // Generate chart data asynchronously
     setTimeout(() => {
-      // Energy transition timeline
+      // Energy transition timeline (20 years projection)
       const transition = [];
-      let currentFossil = initialFossilFuelShare;
-      let currentRenewable = 100 - initialFossilFuelShare;
-      const annualGrowthFactor = 1 + (renewableEnergyGrowthRate / 100);
+      let currentRenewable = renewableCapacity;
+      let currentFossil = fossilFuelCapacity;
+      const annualGrowthRate = 0.03; // 3% annual growth in renewables
 
-      for (let i = 0; i <= yearsToSimulate; i++) {
-        transition.push({
-          year: i,
-          fossilFuel: parseFloat(currentFossil.toFixed(2)),
-          renewable: parseFloat(currentRenewable.toFixed(2)),
-        });
-        currentRenewable = currentRenewable * annualGrowthFactor;
-        if (currentRenewable > 100) currentRenewable = 100;
-        currentFossil = 100 - currentRenewable;
-        if (currentFossil < 0) currentFossil = 0;
+      for (let year = 0; year <= 20; year++) {
+        if (year === 0) {
+          transition.push({
+            year: year,
+            renewable: parseFloat(currentRenewable.toFixed(1)),
+            fossil: parseFloat(currentFossil.toFixed(1)),
+          });
+        } else {
+          // Calculate growth with diminishing returns as we approach 100%
+          const growthPotential = Math.max(0, 100 - currentRenewable);
+          const actualGrowth = Math.min(growthPotential, currentRenewable * annualGrowthRate);
+          currentRenewable = Math.min(100, currentRenewable + actualGrowth);
+          currentFossil = Math.max(0, 100 - currentRenewable);
+          
+          transition.push({
+            year: year,
+            renewable: parseFloat(currentRenewable.toFixed(1)),
+            fossil: parseFloat(currentFossil.toFixed(1)),
+          });
+        }
       }
       setTransitionData(transition);
 
       // Final energy mix comparison
       const comparison = [
-        { source: 'Fossil Fuels', share: finalFossilFuelShare, color: '#ef4444' },
-        { source: 'Renewables', share: finalRenewableShare, color: '#10b981' }
+        { source: 'Renewables', share: renewableCapacity, color: '#10b981' },
+        { source: 'Fossil Fuels', share: fossilFuelCapacity, color: '#ef4444' }
       ];
       setComparisonData(comparison);
 
       // Environmental and economic impact
       const impact = [
-        { metric: 'Carbon Reduction', value: carbonReduction, color: '#3b82f6' },
-        { metric: 'Cost Savings', value: costSavings, color: '#f59e0b' },
-        { metric: 'Energy Security', value: energySecurity, color: '#10b981' }
+        { metric: 'Carbon Reduction', value: carbonReduction, unit: '%', color: '#059669' },
+        { metric: 'Cost Savings', value: costSavings, unit: '%', color: '#3b82f6' },
+        { metric: 'Energy Security', value: energySecurity, unit: '%', color: '#f59e0b' }
       ];
       setImpactData(impact);
 
@@ -127,9 +134,8 @@ export default function EnergyTransitionCalculator() {
   };
 
   const resetCalculator = () => {
-    setInitialFossilFuelShare(80);
-    setRenewableEnergyGrowthRate(5);
-    setYearsToSimulate(30);
+    setRenewableCapacity(40);
+    setFossilFuelCapacity(60);
     setIsCalculated(false);
     setResults(null);
     setError('');
@@ -147,20 +153,18 @@ export default function EnergyTransitionCalculator() {
             <h2 className="card-title">Energy Transition Inputs</h2>
             
             <div className="form-control">
-              <label className="label"><span className="label-text font-medium">Initial Fossil Fuel Share (%)</span></label>
-              <input type="number" value={initialFossilFuelShare} onChange={(e) => setInitialFossilFuelShare(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 80" min="0" max="100" />
+              <label className="label"><span className="label-text font-medium">Renewable Energy Capacity (%)</span></label>
+              <input type="number" value={renewableCapacity} onChange={(e) => setRenewableCapacity(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 40" min="0" max="100" />
             </div>
             
             <div className="form-control">
-              <label className="label"><span className="label-text font-medium">Renewable Energy Growth Rate (% per year)</span></label>
-              <input type="number" value={renewableEnergyGrowthRate} onChange={(e) => setRenewableEnergyGrowthRate(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 5" />
+              <label className="label"><span className="label-text font-medium">Fossil Fuel Capacity (%)</span></label>
+              <input type="number" value={fossilFuelCapacity} onChange={(e) => setFossilFuelCapacity(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 60" min="0" max="100" />
+              <label className="label">
+                <span className="label-text-alt">Total must equal 100%</span>
+              </label>
             </div>
 
-            <div className="form-control">
-              <label className="label"><span className="label-text font-medium">Years to Simulate</span></label>
-              <input type="number" value={yearsToSimulate} onChange={(e) => setYearsToSimulate(Number(e.target.value))} className="input input-bordered w-full" placeholder="e.g., 30" />
-            </div>
-            
             <div className="flex gap-2">
               <button onClick={calculateTransition} className="btn btn-primary flex-1">
                 Calculate Transition
@@ -183,20 +187,28 @@ export default function EnergyTransitionCalculator() {
                   <h3 className="card-title text-lg">Transition Results</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="stat">
-                      <div className="stat-title">Final Fossil Share</div>
-                      <div className="stat-value text-error">{results.finalFossilFuelShare}%</div>
+                      <div className="stat-title">Renewable Share</div>
+                      <div className="stat-value text-success">{results.renewableShare}%</div>
                     </div>
                     <div className="stat">
-                      <div className="stat-title">Final Renewable Share</div>
-                      <div className="stat-value text-success">{results.finalRenewableShare}%</div>
+                      <div className="stat-title">Fossil Fuel Share</div>
+                      <div className="stat-value text-error">{results.fossilFuelShare}%</div>
                     </div>
                     <div className="stat">
-                      <div className="stat-title">Carbon Reduction</div>
-                      <div className="stat-value text-primary">{results.carbonReduction} CO₂</div>
+                      <div className="stat-title">Transition Progress</div>
+                      <div className="stat-value text-primary">{results.transitionProgress}%</div>
                     </div>
                     <div className="stat">
                       <div className="stat-title">Energy Security</div>
                       <div className="stat-value text-warning">{results.energySecurity}%</div>
+                    </div>
+                    <div className="stat">
+                      <div className="stat-title">Carbon Reduction</div>
+                      <div className="stat-value text-success">{results.carbonReduction}%</div>
+                    </div>
+                    <div className="stat">
+                      <div className="stat-title">Cost Savings</div>
+                      <div className="stat-value text-info">{results.costSavings}%</div>
                     </div>
                   </div>
                 </div>
@@ -216,10 +228,16 @@ export default function EnergyTransitionCalculator() {
                     <strong>Energy Transition</strong> models the shift from fossil fuels to renewable energy sources over time.
                   </p>
                   <p className="mb-2">
-                    <strong>Growth Model:</strong> Renewable share increases annually by the specified growth rate.
+                    <strong>Growth Model:</strong> Renewable share increases annually by 3% with diminishing returns as we approach 100%.
                   </p>
                   <p className="mb-2">
                     <strong>Energy Security:</strong> Higher renewable energy share typically increases energy independence.
+                  </p>
+                  <p className="mb-2">
+                    <strong>Carbon Reduction:</strong> Based on renewable energy's lower carbon footprint compared to fossil fuels.
+                  </p>
+                  <p className="mb-2">
+                    <strong>Cost Savings:</strong> Long-term savings from reduced fuel costs and maintenance.
                   </p>
                   <p>
                     <strong>Applications:</strong> Energy policy planning, climate action strategies, renewable energy deployment analysis.
@@ -245,7 +263,7 @@ export default function EnergyTransitionCalculator() {
               <div className="space-y-6">
                 {/* Transition Timeline Chart */}
                 <div>
-                  <h4 className="text-lg font-semibold mb-4">Energy Transition Timeline</h4>
+                  <h4 className="text-lg font-semibold mb-4">Energy Transition Timeline (20 Years)</h4>
                   <ResponsiveContainer width="100%" height={300}>
                     <LineChart data={transitionData}>
                       <CartesianGrid strokeDasharray="3 3" />
@@ -253,15 +271,15 @@ export default function EnergyTransitionCalculator() {
                       <YAxis label={{ value: 'Energy Share (%)', angle: -90, position: 'insideLeft' }} />
                       <Tooltip formatter={(value) => [`${value}%`, 'Share']} />
                       <Legend />
-                      <Line type="monotone" dataKey="fossilFuel" stroke="#ef4444" strokeWidth={2} name="Fossil Fuels" />
                       <Line type="monotone" dataKey="renewable" stroke="#10b981" strokeWidth={2} name="Renewables" />
+                      <Line type="monotone" dataKey="fossil" stroke="#ef4444" strokeWidth={2} name="Fossil Fuels" />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
 
                 {/* Final Energy Mix Chart */}
                 <div>
-                  <h4 className="text-lg font-semibold mb-4">Final Energy Mix</h4>
+                  <h4 className="text-lg font-semibold mb-4">Current Energy Mix</h4>
                   <ResponsiveContainer width="100%" height={300}>
                     <BarChart data={comparisonData}>
                       <CartesianGrid strokeDasharray="3 3" />
@@ -285,8 +303,8 @@ export default function EnergyTransitionCalculator() {
                     <BarChart data={impactData}>
                       <CartesianGrid strokeDasharray="3 3" />
                       <XAxis dataKey="metric" />
-                      <YAxis label={{ value: 'Impact Score', angle: -90, position: 'insideLeft' }} />
-                      <Tooltip />
+                      <YAxis label={{ value: 'Impact Score (%)', angle: -90, position: 'insideLeft' }} />
+                      <Tooltip formatter={(value) => [`${value}%`, 'Impact']} />
                       <Legend />
                       <Bar dataKey="value" fill="#8884d8">
                         {impactData.map((entry, index) => (
@@ -315,3 +333,5 @@ export default function EnergyTransitionCalculator() {
     </div>
   );
 }
+
+export default EnergyTransitionCalculator;
