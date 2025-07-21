@@ -127,6 +127,105 @@ import SuvatCalculator from '../tools/physics/SUVAT Calculator/SuvatCalculator';
 import StoppingDistanceCalculator from '../tools/physics/Stopping Distance Calculator/StoppingDistanceCalculator';
 import SignalToNoiseRatioCalculator from '../tools/physics/Signal To Noise Ratio Calculator/SignalToNoiseRatioCalculator';
 
+// Ecology Tools
+import PopulationGrowthCalculator from '../tools/ecology/Population Growth Calculator/PopulationGrowthCalculator';
+import LogisticGrowthCalculator from '../tools/ecology/Logistic Growth Calculator/LogisticGrowthCalculator';
+import ExponentialGrowthCalculator from '../tools/ecology/Exponential Growth Calculator/ExponentialGrowthCalculator';
+import PopulationDensityCalculator from '../tools/ecology/Population Density Calculator/PopulationDensityCalculator';
+import DemographicTransitionCalculator from '../tools/ecology/Demographic Transition Calculator/DemographicTransitionCalculator';
+import LifeTableCalculator from '../tools/ecology/Life Table Calculator/LifeTableCalculator';
+import ReproductiveRateCalculator from '../tools/ecology/Reproductive Rate Calculator/ReproductiveRateCalculator';
+import MigrationImpactCalculator from '../tools/ecology/Migration Impact Calculator/MigrationImpactCalculator';
+import FoodWebCalculator from '../tools/ecology/Food Web Calculator/FoodWebCalculator';
+import EnergyFlowCalculator from '../tools/ecology/Energy Flow Calculator/EnergyFlowCalculator';
+import BiomassCalculator from '../tools/ecology/Biomass Calculator/BiomassCalculator';
+import ProductivityCalculator from '../tools/ecology/Productivity Calculator/ProductivityCalculator';
+import NutrientCyclingCalculator from '../tools/ecology/Nutrient Cycling Calculator/NutrientCyclingCalculator';
+import EcosystemResilienceCalculator from '../tools/ecology/Ecosystem Resilience Calculator/EcosystemResilienceCalculator';
+import SuccessionCalculator from '../tools/ecology/Succession Calculator/SuccessionCalculator';
+import EcosystemServicesCalculator from '../tools/ecology/Ecosystem Services Calculator/EcosystemServicesCalculator';
+import HabitatFragmentationCalculator from '../tools/ecology/Habitat Fragmentation Calculator/HabitatFragmentationCalculator';
+import EcosystemMetabolismCalculator from '../tools/ecology/Ecosystem Metabolism Calculator/EcosystemMetabolismCalculator';
+import CarbonFootprintCalculator from '../tools/ecology/Carbon Footprint Calculator/CarbonFootprintCalculator';
+import EcologicalFootprintCalculator from '../tools/ecology/Ecological Footprint Calculator/EcologicalFootprintCalculator';
+import PollutionDispersionCalculator from '../tools/ecology/Pollution Dispersion Calculator/PollutionDispersionCalculator';
+import BioaccumulationCalculator from '../tools/ecology/Bioaccumulation Calculator/BioaccumulationCalculator';
+import ToxicityAssessmentCalculator from '../tools/ecology/Toxicity Assessment Calculator/ToxicityAssessmentCalculator';
+import EnvironmentalImpactAssessment from '../tools/ecology/Environmental Impact Assessment/EnvironmentalImpactAssessment';
+import NoisePollutionCalculator from '../tools/ecology/Noise Pollution Calculator/NoisePollutionCalculator';
+import LightPollutionCalculator from '../tools/ecology/Light Pollution Calculator/LightPollutionCalculator';
+import ThermalPollutionCalculator from '../tools/ecology/Thermal Pollution Calculator/ThermalPollutionCalculator';
+import EnvironmentalRiskCalculator from '../tools/ecology/Environmental Risk Calculator/EnvironmentalRiskCalculator';
+import MinimumViablePopulationCalculator from '../tools/ecology/Minimum Viable Population Calculator/MinimumViablePopulationCalculator';
+import ProtectedAreaCalculator from '../tools/ecology/Protected Area Calculator/ProtectedAreaCalculator';
+import CorridorDesignCalculator from '../tools/ecology/Corridor Design Calculator/CorridorDesignCalculator';
+import ExtinctionRiskCalculator from '../tools/ecology/Extinction Risk Calculator/ExtinctionRiskCalculator';
+import HabitatSuitabilityCalculator from '../tools/ecology/Habitat Suitability Calculator/HabitatSuitabilityCalculator';
+import ConservationPriorityCalculator from '../tools/ecology/Conservation Priority Calculator/ConservationPriorityCalculator';
+import RestorationSuccessCalculator from '../tools/ecology/Restoration Success Calculator/RestorationSuccessCalculator';
+import InvasiveSpeciesImpactCalculator from '../tools/ecology/Invasive Species Impact Calculator/InvasiveSpeciesImpactCalculator';
+import ConservationGeneticsCalculator from '../tools/ecology/Conservation Genetics Calculator/ConservationGeneticsCalculator';
+import EcosystemRestorationCalculator from '../tools/ecology/Ecosystem Restoration Calculator/EcosystemRestorationCalculator';
+import SpeciesRichnessCalculator from '../tools/ecology/Species Richness Calculator/SpeciesRichnessCalculator';
+import ShannonDiversityCalculator from '../tools/ecology/Shannon Diversity Calculator/ShannonDiversityCalculator';
+import SimpsonDiversityCalculator from '../tools/ecology/Simpson Diversity Calculator/SimpsonDiversityCalculator';
+import BetaDiversityCalculator from '../tools/ecology/Beta Diversity Calculator/BetaDiversityCalculator';
+import SpeciesAbundanceCalculator from '../tools/ecology/Species Abundance Calculator/SpeciesAbundanceCalculator';
+import BiodiversityHotspotCalculator from '../tools/ecology/Biodiversity Hotspot Calculator/BiodiversityHotspotCalculator';
+import EndemismCalculator from '../tools/ecology/Endemism Calculator/EndemismCalculator';
+import PhylogeneticDiversityCalculator from '../tools/ecology/Phylogenetic Diversity Calculator/PhylogeneticDiversityCalculator';
+import FunctionalDiversityCalculator from '../tools/ecology/Functional Diversity Calculator/FunctionalDiversityCalculator';
+import BiodiversityLossCalculator from '../tools/ecology/Biodiversity Loss Calculator/BiodiversityLossCalculator';
+import ClimateChangeImpactCalculator from '../tools/ecology/Climate Change Impact Calculator/ClimateChangeImpactCalculator';
+import CarbonSequestrationCalculator from '../tools/ecology/Carbon Sequestration Calculator/CarbonSequestrationCalculator';
+import ClimateRefugeCalculator from '../tools/ecology/Climate Refuge Calculator/ClimateRefugeCalculator';
+import PhenologyCalculator from '../tools/ecology/Phenology Calculator/PhenologyCalculator';
+import RangeShiftCalculator from '../tools/ecology/Range Shift Calculator/RangeShiftCalculator';
+import ClimateVelocityCalculator from '../tools/ecology/Climate Velocity Calculator/ClimateVelocityCalculator';
+import AdaptationCapacityCalculator from '../tools/ecology/Adaptation Capacity Calculator/AdaptationCapacityCalculator';
+import ClimateStressCalculator from '../tools/ecology/Climate Stress Calculator/ClimateStressCalculator';
+import MitigationPotentialCalculator from '../tools/ecology/Mitigation Potential Calculator/MitigationPotentialCalculator';
+import ClimateResilienceCalculator from '../tools/ecology/Climate Resilience Calculator/ClimateResilienceCalculator';
+import WaterQualityIndexCalculator from '../tools/ecology/Water Quality Index Calculator/WaterQualityIndexCalculator';
+import DissolvedOxygenCalculator from '../tools/ecology/Dissolved Oxygen Calculator/DissolvedOxygenCalculator';
+import EutrophicationCalculator from '../tools/ecology/Eutrophication Calculator/EutrophicationCalculator';
+import StreamHealthCalculator from '../tools/ecology/Stream Health Calculator/StreamHealthCalculator';
+import WetlandFunctionCalculator from '../tools/ecology/Wetland Function Calculator/WetlandFunctionCalculator';
+import AquaticToxicityCalculator from '../tools/ecology/Aquatic Toxicity Calculator/AquaticToxicityCalculator';
+import WaterFlowCalculator from '../tools/ecology/Water Flow Calculator/WaterFlowCalculator';
+import SedimentTransportCalculator from '../tools/ecology/Sediment Transport Calculator/SedimentTransportCalculator';
+import RiparianBufferCalculator from '../tools/ecology/Riparian Buffer Calculator/RiparianBufferCalculator';
+import WaterStressCalculator from '../tools/ecology/Water Stress Calculator/WaterStressCalculator';
+import SoilHealthIndexCalculator from '../tools/ecology/Soil Health Index Calculator/SoilHealthIndexCalculator';
+import SoilOrganicMatterCalculator from '../tools/ecology/Soil Organic Matter Calculator/SoilOrganicMatterCalculator';
+import SoilErosionCalculator from '../tools/ecology/Soil Erosion Calculator/SoilErosionCalculator';
+import SoilCompactionCalculator from '../tools/ecology/Soil Compaction Calculator/SoilCompactionCalculator';
+import SoilMoistureCalculator from '../tools/ecology/Soil Moisture Calculator/SoilMoistureCalculator';
+import SoilPhCalculator from '../tools/ecology/Soil pH Calculator/SoilPhCalculator';
+import SoilMicrobialActivityCalculator from '../tools/ecology/Soil Microbial Activity Calculator/SoilMicrobialActivityCalculator';
+import SoilStructureCalculator from '../tools/ecology/Soil Structure Calculator/SoilStructureCalculator';
+import SoilDegradationCalculator from '../tools/ecology/Soil Degradation Calculator/SoilDegradationCalculator';
+import WasteGenerationCalculator from '../tools/ecology/Waste Generation Calculator/WasteGenerationCalculator';
+import WasteReductionCalculator from '../tools/ecology/Waste Reduction Calculator/WasteReductionCalculator';
+import RecyclingEfficiencyCalculator from '../tools/ecology/Recycling Efficiency Calculator/RecyclingEfficiencyCalculator';
+import CompostingCalculator from '../tools/ecology/Composting Calculator/CompostingCalculator';
+import LandfillImpactCalculator from '../tools/ecology/Landfill Impact Calculator/LandfillImpactCalculator';
+import WasteToEnergyCalculator from '../tools/ecology/Waste To Energy Calculator/WasteToEnergyCalculator';
+import CircularEconomyCalculator from '../tools/ecology/Circular Economy Calculator/CircularEconomyCalculator';
+import WasteFootprintCalculator from '../tools/ecology/Waste Footprint Calculator/WasteFootprintCalculator';
+import WasteHierarchyCalculator from '../tools/ecology/Waste Hierarchy Calculator/WasteHierarchyCalculator';
+import WastePreventionCalculator from '../tools/ecology/Waste Prevention Calculator/WastePreventionCalculator';
+import EnergyEfficiencyCalculator from '../tools/ecology/Energy Efficiency Calculator/EnergyEfficiencyCalculator';
+import RenewableEnergyPotentialCalculator from '../tools/ecology/Renewable Energy Potential Calculator/RenewableEnergyPotentialCalculator';
+import EnergyFootprintCalculator from '../tools/ecology/Energy Footprint Calculator/EnergyFootprintCalculator';
+import BioenergyCalculator from '../tools/ecology/Bioenergy Calculator/BioenergyCalculator';
+import EnergyStorageCalculator from '../tools/ecology/Energy Storage Calculator/EnergyStorageCalculator';
+import EnergyTransportCalculator from '../tools/ecology/Energy Transport Calculator/EnergyTransportCalculator';
+import EnergyDemandCalculator from '../tools/ecology/Energy Demand Calculator/EnergyDemandCalculator';
+import EnergyBalanceCalculator from '../tools/ecology/Energy Balance Calculator/EnergyBalanceCalculator';
+import EnergyReturnCalculator from '../tools/ecology/Energy Return Calculator/EnergyReturnCalculator';
+import EnergyTransitionCalculator from '../tools/ecology/Energy Transition Calculator/EnergyTransitionCalculator';
+
 const toolListRegistry: Record<string, React.ComponentType> = {
   "base64-encoder-decoder": Base64Tool,
   "uuid-generator": UuidGeneratorTool,
@@ -255,6 +354,105 @@ const toolListRegistry: Record<string, React.ComponentType> = {
   "weight-on-other-planets-calculator": WeightOnOtherPlanetsCalculator,
   "work-calculator": WorkCalculator,
   "work-and-power-calculator": WorkAndPowerCalculator,
+  
+  // Ecology Tools
+  "population-growth-calculator": PopulationGrowthCalculator,
+  "logistic-growth-calculator": LogisticGrowthCalculator,
+  "exponential-growth-calculator": ExponentialGrowthCalculator,
+  "population-density-calculator": PopulationDensityCalculator,
+  "demographic-transition-calculator": DemographicTransitionCalculator,
+  "life-table-calculator": LifeTableCalculator,
+  "reproductive-rate-calculator": ReproductiveRateCalculator,
+  "migration-impact-calculator": MigrationImpactCalculator,
+  "food-web-calculator": FoodWebCalculator,
+  "energy-flow-calculator": EnergyFlowCalculator,
+  "biomass-calculator": BiomassCalculator,
+  "productivity-calculator": ProductivityCalculator,
+  "nutrient-cycling-calculator": NutrientCyclingCalculator,
+  "ecosystem-resilience-calculator": EcosystemResilienceCalculator,
+  "succession-calculator": SuccessionCalculator,
+  "ecosystem-services-calculator": EcosystemServicesCalculator,
+  "habitat-fragmentation-calculator": HabitatFragmentationCalculator,
+  "ecosystem-metabolism-calculator": EcosystemMetabolismCalculator,
+  "carbon-footprint-calculator": CarbonFootprintCalculator,
+  "ecological-footprint-calculator": EcologicalFootprintCalculator,
+  "pollution-dispersion-calculator": PollutionDispersionCalculator,
+  "bioaccumulation-calculator": BioaccumulationCalculator,
+  "toxicity-assessment-calculator": ToxicityAssessmentCalculator,
+  "environmental-impact-assessment": EnvironmentalImpactAssessment,
+  "noise-pollution-calculator": NoisePollutionCalculator,
+  "light-pollution-calculator": LightPollutionCalculator,
+  "thermal-pollution-calculator": ThermalPollutionCalculator,
+  "environmental-risk-calculator": EnvironmentalRiskCalculator,
+  "minimum-viable-population-calculator": MinimumViablePopulationCalculator,
+  "protected-area-calculator": ProtectedAreaCalculator,
+  "corridor-design-calculator": CorridorDesignCalculator,
+  "extinction-risk-calculator": ExtinctionRiskCalculator,
+  "habitat-suitability-calculator": HabitatSuitabilityCalculator,
+  "conservation-priority-calculator": ConservationPriorityCalculator,
+  "restoration-success-calculator": RestorationSuccessCalculator,
+  "invasive-species-impact-calculator": InvasiveSpeciesImpactCalculator,
+  "conservation-genetics-calculator": ConservationGeneticsCalculator,
+  "ecosystem-restoration-calculator": EcosystemRestorationCalculator,
+  "species-richness-calculator": SpeciesRichnessCalculator,
+  "shannon-diversity-calculator": ShannonDiversityCalculator,
+  "simpson-diversity-calculator": SimpsonDiversityCalculator,
+  "beta-diversity-calculator": BetaDiversityCalculator,
+  "species-abundance-calculator": SpeciesAbundanceCalculator,
+  "biodiversity-hotspot-calculator": BiodiversityHotspotCalculator,
+  "endemism-calculator": EndemismCalculator,
+  "phylogenetic-diversity-calculator": PhylogeneticDiversityCalculator,
+  "functional-diversity-calculator": FunctionalDiversityCalculator,
+  "biodiversity-loss-calculator": BiodiversityLossCalculator,
+  "climate-change-impact-calculator": ClimateChangeImpactCalculator,
+  "carbon-sequestration-calculator": CarbonSequestrationCalculator,
+  "climate-refuge-calculator": ClimateRefugeCalculator,
+  "phenology-calculator": PhenologyCalculator,
+  "range-shift-calculator": RangeShiftCalculator,
+  "climate-velocity-calculator": ClimateVelocityCalculator,
+  "adaptation-capacity-calculator": AdaptationCapacityCalculator,
+  "climate-stress-calculator": ClimateStressCalculator,
+  "mitigation-potential-calculator": MitigationPotentialCalculator,
+  "climate-resilience-calculator": ClimateResilienceCalculator,
+  "water-quality-index-calculator": WaterQualityIndexCalculator,
+  "dissolved-oxygen-calculator": DissolvedOxygenCalculator,
+  "eutrophication-calculator": EutrophicationCalculator,
+  "stream-health-calculator": StreamHealthCalculator,
+  "wetland-function-calculator": WetlandFunctionCalculator,
+  "aquatic-toxicity-calculator": AquaticToxicityCalculator,
+  "water-flow-calculator": WaterFlowCalculator,
+  "sediment-transport-calculator": SedimentTransportCalculator,
+  "riparian-buffer-calculator": RiparianBufferCalculator,
+  "water-stress-calculator": WaterStressCalculator,
+  "soil-health-index-calculator": SoilHealthIndexCalculator,
+  "soil-organic-matter-calculator": SoilOrganicMatterCalculator,
+  "soil-erosion-calculator": SoilErosionCalculator,
+  "soil-compaction-calculator": SoilCompactionCalculator,
+  "soil-moisture-calculator": SoilMoistureCalculator,
+  "soil-ph-calculator": SoilPhCalculator,
+  "soil-microbial-activity-calculator": SoilMicrobialActivityCalculator,
+  "soil-structure-calculator": SoilStructureCalculator,
+  "soil-degradation-calculator": SoilDegradationCalculator,
+  "waste-generation-calculator": WasteGenerationCalculator,
+  "waste-reduction-calculator": WasteReductionCalculator,
+  "recycling-efficiency-calculator": RecyclingEfficiencyCalculator,
+  "composting-calculator": CompostingCalculator,
+  "landfill-impact-calculator": LandfillImpactCalculator,
+  "waste-to-energy-calculator": WasteToEnergyCalculator,
+  "circular-economy-calculator": CircularEconomyCalculator,
+  "waste-footprint-calculator": WasteFootprintCalculator,
+  "waste-hierarchy-calculator": WasteHierarchyCalculator,
+  "waste-prevention-calculator": WastePreventionCalculator,
+  "energy-efficiency-calculator": EnergyEfficiencyCalculator,
+  "renewable-energy-potential-calculator": RenewableEnergyPotentialCalculator,
+  "energy-footprint-calculator": EnergyFootprintCalculator,
+  "bioenergy-calculator": BioenergyCalculator,
+  "energy-storage-calculator": EnergyStorageCalculator,
+  "energy-transport-calculator": EnergyTransportCalculator,
+  "energy-demand-calculator": EnergyDemandCalculator,
+  "energy-balance-calculator": EnergyBalanceCalculator,
+  "energy-return-calculator": EnergyReturnCalculator,
+  "energy-transition-calculator": EnergyTransitionCalculator,
 };
 
 export const getToolComponent = (toolId: string): React.ComponentType | null => {

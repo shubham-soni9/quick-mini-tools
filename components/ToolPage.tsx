@@ -8,6 +8,7 @@ import GenericFAQ from '@/components/tools/helper/GenericFAQ';
 import { getToolComponent } from './utils/toolListRegistry';
 import { getToolAboutComponent } from './utils/aboutRegistry';
 import { getToolFaqData } from './utils/faqRegistry';
+import SEOInterlinkingSection from './SEOInterlinkingSection';
 
 interface ToolPageProps {
   categorySlug: string;
@@ -61,7 +62,7 @@ export default function ToolPage({
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 relative">
       {/* Breadcrumb - Sticky and contained */}
       <div className="sticky top-16 z-40 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
-        <div className="mx-auto px-4 max-w-7xl">
+        <div className="mx-auto px-4">
           <div className="breadcrumbs text-xs md:text-sm py-2 overflow-x-auto whitespace-nowrap">
             <ul>
               <li>
@@ -142,6 +143,19 @@ export default function ToolPage({
                 </div>
               </div>
             )}
+
+            {/* SEO Interlinking Section */}
+            <SEOInterlinkingSection
+              currentToolId={toolId}
+              currentCategorySlug={categorySlug}
+              currentCategoryTitle={categoryTitle}
+              showRelatedTools={true}
+              showPopularTools={true}
+              showCategoryNavigation={true}
+              maxRelatedTools={6}
+              maxCategories={4}
+              maxToolsPerCategory={2}
+            />
           </div>
         </div>
 
