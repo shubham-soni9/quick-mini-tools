@@ -62,7 +62,7 @@ export default function ToolPage({
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 relative">
       {/* Breadcrumb - Sticky and contained */}
       <div className="sticky top-16 z-40 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
-        <div className="mx-auto px-4 max-w-7xl">
+        <div className="mx-auto px-4">
           <div className="breadcrumbs text-xs md:text-sm py-2 overflow-x-auto whitespace-nowrap">
             <ul>
               <li>

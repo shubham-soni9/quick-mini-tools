@@ -73,22 +73,27 @@ export default function CategoryPage({
   // If no subcategories have ready tools, show coming soon page
   if (subcategoriesWithReadyTools.length === 0) {
     return (
-      <div className="container mx-auto px-4 py-8">
-        {/* Breadcrumb */}
-        <div className="mb-6">
-          <div className="breadcrumbs text-sm">
-            <ul>
-              <li>
-                <Link href="/" className="text-primary hover:text-primary-focus">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <span className="text-base-content">{title}</span>
-              </li>
-            </ul>
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 relative">
+        {/* Breadcrumb - Sticky and contained */}
+        <div className="sticky top-16 z-40 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
+          <div className="mx-auto px-4">
+            <div className="breadcrumbs text-xs md:text-sm py-2 overflow-x-auto whitespace-nowrap">
+              <ul>
+                <li>
+                  <Link href="/" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200">
+                    Home
+                  </Link>
+                </li>
+                <li>
+                  <span className="text-gray-900 dark:text-white font-medium">{title}</span>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
+
+        {/* Main Content */}
+        <div className="container mx-auto px-4 py-8">
 
         {/* Coming Soon Content */}
         <div className="text-center space-y-8 py-16">
@@ -135,33 +140,39 @@ export default function CategoryPage({
           </div>
         </div>
 
-        {/* Back to Home */}
-        <div className="mt-12 text-center">
-          <Link href="/" className="btn btn-outline btn-lg">
-            ← Back to Home
-          </Link>
-        </div>
+              {/* Back to Home */}
+      <div className="mt-12 text-center">
+        <Link href="/" className="btn btn-outline btn-lg">
+          ← Back to Home
+        </Link>
       </div>
-    );
-  }
+      </div>
+    </div>
+  );
+}
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      {/* Breadcrumb */}
-      <div className="mb-6">
-        <div className="breadcrumbs text-sm">
-          <ul>
-            <li>
-              <Link href="/" className="text-primary hover:text-primary-focus">
-                Home
-              </Link>
-            </li>
-            <li>
-              <span className="text-base-content">{title}</span>
-            </li>
-          </ul>
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 relative">
+      {/* Breadcrumb - Sticky and contained */}
+      <div className="sticky top-16 z-40 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
+        <div className="mx-auto px-4">
+          <div className="breadcrumbs text-xs md:text-sm py-2 overflow-x-auto whitespace-nowrap">
+            <ul>
+              <li>
+                <Link href="/" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <span className="text-gray-900 dark:text-white font-medium">{title}</span>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
+
+      {/* Main Content */}
+      <div className="container mx-auto px-4 py-8">
 
       {/* Category Header */}
       <div className="text-center space-y-6 mb-12">
@@ -308,12 +319,13 @@ export default function CategoryPage({
         )}
       </div>
 
-      {/* Back to Home */}
-      <div className="mt-12 text-center">
-        <Link href="/" className="btn btn-outline btn-lg">
-          ← Back to Home
-        </Link>
+              {/* Back to Home */}
+        <div className="mt-12 text-center">
+          <Link href="/" className="btn btn-outline btn-lg">
+            ← Back to Home
+          </Link>
+        </div>
+        </div>
       </div>
-    </div>
-  );
+    );
 } 
