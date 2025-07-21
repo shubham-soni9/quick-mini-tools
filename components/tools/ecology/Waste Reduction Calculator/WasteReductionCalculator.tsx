@@ -282,8 +282,8 @@ export default function WasteReductionCalculator() {
                            <Tooltip formatter={(value: number) => `${value.toFixed(2)} kg`} />
                            <Legend />
                            <Bar dataKey="value" name="Waste Mass" >
-                               <Cell fill="hsl(var(--p))" />
-                               <Cell fill="hsl(var(--su))" />
+                               <Cell fill="#3b82f6" />
+                               <Cell fill="#10b981" />
                            </Bar>
                         </BarChart>
                      </ResponsiveContainer>
@@ -298,10 +298,10 @@ export default function WasteReductionCalculator() {
                         <Tooltip formatter={(value: number) => `${value.toFixed(2)} kg`} />
                         <Legend />
                         <Bar dataKey="value" name="Diversion Mass" >
-                            <Cell fill="hsl(var(--ac))" />
-                            <Cell fill="hsl(var(--in))" />
-                            <Cell fill="hsl(var(--wa))" />
-                            <Cell fill="hsl(var(--er))" />
+                            <Cell fill="#f59e0b" />
+                            <Cell fill="#3b82f6" />
+                            <Cell fill="#f59e0b" />
+                            <Cell fill="#ef4444" />
                         </Bar>
                       </BarChart>
                     </ResponsiveContainer>

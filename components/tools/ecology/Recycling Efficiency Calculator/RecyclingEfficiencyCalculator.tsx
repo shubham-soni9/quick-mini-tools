@@ -236,8 +236,8 @@ export default function RecyclingEfficiencyCalculator() {
                            <Tooltip />
                            <Legend />
                            <Bar dataKey="value" name="Efficiency" >
-                               <Cell fill="hsl(var(--p))" />
-                               <Cell fill="hsl(var(--su))" />
+                               <Cell fill="#3b82f6" />
+                               <Cell fill="#10b981" />
                            </Bar>
                         </BarChart>
                      </ResponsiveContainer>
@@ -248,7 +248,7 @@ export default function RecyclingEfficiencyCalculator() {
                         <XAxis type="number" domain={[0, 100]}/>
                         <YAxis type="category" dataKey="name" width={100} />
                         <Tooltip />
-                        <Bar dataKey="value" name="Recovery Efficiency" barSize={40} fill="hsl(var(--ac))" />
+                        <Bar dataKey="value" name="Recovery Efficiency" barSize={40} fill="#f59e0b" />
                       </BarChart>
                     </ResponsiveContainer>
                   ) : (

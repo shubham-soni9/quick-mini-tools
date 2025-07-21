@@ -177,19 +177,19 @@ export default function EnergyFootprintCalculator() {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="stat">
                       <div className="stat-title">Total Footprint</div>
-                      <div className="stat-value text-primary">{results.totalEnergyFootprint} MJ</div>
+                      <div className="stat-value text-base-content">{results.totalEnergyFootprint} MJ</div>
                     </div>
                     <div className="stat">
                       <div className="stat-title">Carbon Equivalent</div>
-                      <div className="stat-value text-secondary">{results.carbonEquivalent} CO₂</div>
+                      <div className="stat-value text-base-content">{results.carbonEquivalent} CO₂</div>
                     </div>
                     <div className="stat">
                       <div className="stat-title">Cost Equivalent</div>
-                      <div className="stat-value text-accent">${results.costEquivalent}</div>
+                      <div className="stat-value text-base-content">${results.costEquivalent}</div>
                     </div>
                     <div className="stat">
                       <div className="stat-title">Sustainability Score</div>
-                      <div className="stat-value text-info">{results.sustainabilityScore}%</div>
+                      <div className="stat-value text-base-content">{results.sustainabilityScore}%</div>
                     </div>
                   </div>
                 </div>

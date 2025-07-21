@@ -170,11 +170,11 @@ export default function EnergyEfficiencyCalculator() {
                     </div>
                     <div className="stat">
                       <div className="stat-title">Energy Saved</div>
-                      <div className="stat-value text-secondary">{results.energySaved}</div>
+                      <div className="stat-value text-success">{results.energySaved}</div>
                     </div>
                     <div className="stat">
                       <div className="stat-title">Cost Savings</div>
-                      <div className="stat-value text-accent">${results.costSavings}</div>
+                      <div className="stat-value text-warning">${results.costSavings}</div>
                     </div>
                     <div className="stat">
                       <div className="stat-title">Carbon Reduction</div>

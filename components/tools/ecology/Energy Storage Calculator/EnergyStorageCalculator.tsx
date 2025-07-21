@@ -171,19 +171,19 @@ export default function EnergyStorageCalculator() {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="stat">
                       <div className="stat-title">Stored Energy</div>
-                      <div className="stat-value text-primary">{results.totalStoredEnergy} kWh</div>
+                      <div className="stat-value text-success">{results.totalStoredEnergy} kWh</div>
                     </div>
                     <div className="stat">
                       <div className="stat-title">Round-Trip Efficiency</div>
-                      <div className="stat-value text-secondary">{results.roundTripEfficiency * 100}%</div>
+                      <div className="stat-value text-primary">{results.roundTripEfficiency * 100}%</div>
                     </div>
                     <div className="stat">
                       <div className="stat-title">Energy Loss</div>
-                      <div className="stat-value text-accent">{results.energyLoss} kWh</div>
+                      <div className="stat-value text-error">{results.energyLoss} kWh</div>
                     </div>
                     <div className="stat">
                       <div className="stat-title">Cost Efficiency</div>
-                      <div className="stat-value text-info">{results.costEfficiency}%</div>
+                      <div className="stat-value text-warning">{results.costEfficiency}%</div>
                     </div>
                   </div>
                 </div>

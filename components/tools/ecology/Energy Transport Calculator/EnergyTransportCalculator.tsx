@@ -167,19 +167,19 @@ export default function EnergyTransportCalculator() {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="stat">
                       <div className="stat-title">Delivered Energy</div>
-                      <div className="stat-value text-primary">{results.deliveredEnergy}</div>
+                      <div className="stat-value text-success">{results.deliveredEnergy}</div>
                     </div>
                     <div className="stat">
                       <div className="stat-title">Transport Efficiency</div>
-                      <div className="stat-value text-secondary">{results.transportEfficiency}%</div>
+                      <div className="stat-value text-primary">{results.transportEfficiency}%</div>
                     </div>
                     <div className="stat">
                       <div className="stat-title">Energy Lost</div>
-                      <div className="stat-value text-accent">{results.energyLost}</div>
+                      <div className="stat-value text-error">{results.energyLost}</div>
                     </div>
                     <div className="stat">
                       <div className="stat-title">Carbon Footprint</div>
-                      <div className="stat-value text-info">{results.carbonFootprint} CO₂</div>
+                      <div className="stat-value text-warning">{results.carbonFootprint} CO₂</div>
                     </div>
                   </div>
                 </div>

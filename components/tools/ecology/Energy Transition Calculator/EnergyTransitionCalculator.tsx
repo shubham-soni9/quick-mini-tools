@@ -184,19 +184,19 @@ export default function EnergyTransitionCalculator() {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="stat">
                       <div className="stat-title">Final Fossil Share</div>
-                      <div className="stat-value text-primary">{results.finalFossilFuelShare}%</div>
+                      <div className="stat-value text-error">{results.finalFossilFuelShare}%</div>
                     </div>
                     <div className="stat">
                       <div className="stat-title">Final Renewable Share</div>
-                      <div className="stat-value text-secondary">{results.finalRenewableShare}%</div>
+                      <div className="stat-value text-success">{results.finalRenewableShare}%</div>
                     </div>
                     <div className="stat">
                       <div className="stat-title">Carbon Reduction</div>
-                      <div className="stat-value text-accent">{results.carbonReduction} CO₂</div>
+                      <div className="stat-value text-primary">{results.carbonReduction} CO₂</div>
                     </div>
                     <div className="stat">
                       <div className="stat-title">Energy Security</div>
-                      <div className="stat-value text-info">{results.energySecurity}%</div>
+                      <div className="stat-value text-warning">{results.energySecurity}%</div>
                     </div>
                   </div>
                 </div>
