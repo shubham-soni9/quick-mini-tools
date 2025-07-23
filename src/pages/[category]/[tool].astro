@@ -1,6 +1,11 @@
 ---
 import { getToolById, categories } from '../../components/constants';
-import ToolPage from '../../components/ToolPage';
+import AdSlot from '../../components/AdSlot';
+import { getToolComponent } from '../../components/utils/toolListRegistry';
+import { getToolAboutComponent } from '../../components/utils/aboutRegistry';
+import { getToolFaqData } from '../../components/utils/faqRegistry';
+import SEOInterlinkingSection from '../../components/SEOInterlinkingSection';
+import GenericFAQ from '../../components/tools/helper/GenericFAQ';
 
 export async function getStaticPaths() {
   const { getToolsByCategory } = await import('../../components/tools-categories');
@@ -23,6 +28,13 @@ export async function getStaticPaths() {
 }
 
 const { tool, category } = Astro.props;
+const toolId = tool.id;
+const toolData = getToolById(toolId);
+
+// Get the components from the registry
+const ToolComponent = getToolComponent(toolId);
+const AboutComponent = getToolAboutComponent(toolId);
+const faqData = getToolFaqData(toolId);
 ---
 
 <html lang="en">
@@ -52,11 +64,155 @@ const { tool, category } = Astro.props;
     </script>
   </head>
   <body>
-    <ToolPage 
-      client:load
-      categorySlug={category.slug}
-      toolSlug={tool.id}
-      categoryTitle={category.name}
-    />
+    {!toolData ? (
+      <div class="min-h-screen bg-gray-50">
+        <div class="flex max-w-[1920px] mx-auto">
+          <AdSlot id="left-ad-container" position="left" class="border-r" />
+          <div class="flex-1 min-w-0 max-w-[1600px] mx-auto">
+            <div class="px-4 sm:px-6 py-4 w-full">
+              <div class="card shadow-sm bg-white p-4">
+                <div class="alert alert-error">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span>Tool not found for ID: {toolId}. Please check if the tool exists.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <AdSlot id="right-ad-container" position="right" class="border-l" />
+        </div>
+      </div>
+    ) : !ToolComponent ? (
+      <div class="min-h-screen bg-gray-50">
+        <div class="flex max-w-[1920px] mx-auto">
+          <AdSlot id="left-ad-container" position="left" class="border-r" />
+          <div class="flex-1 min-w-0 max-w-[1600px] mx-auto">
+            <div class="px-4 sm:px-6 py-4 w-full">
+              <div class="card shadow-sm bg-white p-4">
+                <div class="alert alert-error">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span>Tool component not found for ID: {toolId}. Please check if the component exists in the registry.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <AdSlot id="right-ad-container" position="right" class="border-l" />
+        </div>
+      </div>
+    ) : (
+      <div class="min-h-screen bg-gray-50 relative">
+        {/* Breadcrumb - Sticky and contained */}
+        <div class="sticky top-16 z-40 bg-white border-b border-gray-200 shadow-sm">
+          <div class="mx-auto px-4">
+            <div class="breadcrumbs text-xs md:text-sm py-2 overflow-x-auto whitespace-nowrap">
+              <ul>
+                <li>
+                  <a href="/" class="text-blue-600 hover:text-blue-800">
+                    Home
+                  </a>
+                </li>
+                <li>
+                  <a href={`/${category.slug}`} class="text-blue-600 hover:text-blue-800">
+                    {category.name}
+                  </a>
+                </li>
+                <li>
+                  <span class="text-gray-900 font-medium">{toolData.name}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* Main Layout */}
+        <div class="flex max-w-[1920px] mx-auto">
+          {/* Left Ad */}
+          <AdSlot 
+            id="left-ad-container" 
+            position="left" 
+            class="border-r"
+          />
+
+          {/* Center Content */}
+          <div class="flex-1 min-w-0 max-w-[1600px] mx-auto">
+            <div class="px-4 sm:px-6 py-4 w-full">
+              {/* Tool Header */}
+              <div class="card shadow-sm bg-white p-4 mb-3">
+                <div class="flex flex-col sm:flex-row justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <div class="flex-shrink-0 w-10 h-10 rounded-md bg-blue-100 flex items-center justify-center text-lg">
+                      {toolData.icon}
+                    </div>
+                    <div>
+                      <h1 class="text-lg sm:text-xl font-semibold text-gray-900">
+                        {toolData.name}
+                      </h1>
+                      <p class="text-sm text-gray-600 line-clamp-2">
+                        {toolData.description}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Tool Content */}
+              <div class="space-y-3">
+                <div class="card bg-white">
+                  <ToolComponent client:load />
+                </div>
+              </div>
+
+              {/* About Section */}
+              {AboutComponent && (
+                <div class="mt-3">
+                  <div class="card bg-white">
+                    <h2 class="text-lg font-semibold text-gray-900 mt-4 ml-4">About {toolData.name}</h2>
+                    <AboutComponent client:load />
+                  </div>
+                </div>
+              )}
+
+              {/* FAQ Section */}
+              {faqData && faqData.length > 0 && (
+                <div class="mt-3">
+                  <div class="card bg-white">
+                    <h2 class="text-lg font-semibold text-gray-900 mt-4 ml-4">Frequently Asked Questions</h2>
+                    <GenericFAQ 
+                      faqs={faqData} 
+                      accordionName={`${toolData.id}-faq-accordion`}
+                      client:load
+                    />
+                  </div>
+                </div>
+              )}
+
+              {/* SEO Interlinking Section */}
+              <SEOInterlinkingSection
+                currentToolId={toolId}
+                currentCategorySlug={category.slug}
+                currentCategoryTitle={category.name}
+                showRelatedTools={true}
+                showPopularTools={true}
+                showCategoryNavigation={true}
+                maxRelatedTools={6}
+                maxCategories={4}
+                maxToolsPerCategory={2}
+                client:load
+              />
+            </div>
+          </div>
+
+          {/* Right Ad */}
+          <AdSlot 
+            id="right-ad-container" 
+            position="right" 
+            class="border-l"
+          />
+        </div>
+      </div>
+    )}
   </body>
 </html> 
