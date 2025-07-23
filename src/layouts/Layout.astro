@@ -33,7 +33,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!DOCTYPE html>
-<html lang="en" data-theme="corporate">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
@@ -139,12 +139,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     --sidebar-border: oklch(0.928 0.006 120.531);
     --sidebar-ring: oklch(0.707 0.022 120.325);
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --card: #232329;
-      --border: #232329;
-    }
-  }
+  /* Light theme only - removed dark mode preferences */
 
   .container {
     width: 100%;
@@ -302,25 +297,14 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   ::-webkit-scrollbar-track {
     background: transparent;
   }
-  @media (prefers-color-scheme: dark) {
-    ::-webkit-scrollbar-thumb {
-      background: #27272a; /* Tailwind gray-800 */
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #52525b; /* Tailwind gray-600 */
-    }
-  }
+  /* Light theme only - removed dark mode scrollbar styles */
 
   /* For Firefox */
   * {
     scrollbar-width: thin;
     scrollbar-color: #d1d5db transparent;
   }
-  @media (prefers-color-scheme: dark) {
-    * {
-      scrollbar-color: #27272a transparent;
-    }
-  }
+  /* Light theme only - removed dark mode Firefox scrollbar styles */
 
   /* Override DaisyUI button borders */
   .btn-outline {
@@ -332,13 +316,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     border-color: #d1d5db !important;
   }
 
-  .dark .btn-outline {
-    border-color: #374151 !important;
-  }
-
-  .dark .btn-outline:hover {
-    border-color: #4b5563 !important;
-  }
+  /* Light theme only - removed dark mode button styles */
 
   /* Fix input border visibility */
   .input,
@@ -411,61 +389,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     font-size: 1.125rem !important;
   }
 
-  /* Dark mode adjustments */
-  .dark .input,
-  .dark .textarea,
-  .dark .select {
-    border-color: var(--border) !important;
-    background-color: var(--input) !important;
-    color: var(--foreground) !important;
-  }
+  /* Light theme only - removed dark mode input styles */
 
-  .dark .input:focus,
-  .dark .textarea:focus,
-  .dark .select:focus {
-    border-color: var(--primary) !important;
-    box-shadow: 0 0 0 2px var(--ring) !important;
-  }
-
-  .dark .input:hover,
-  .dark .textarea:hover,
-  .dark .select:hover {
-    border-color: var(--primary) !important;
-  }
-
-  .dark {
-    --background: oklch(0.13 0.028 120.692);
-    --foreground: oklch(0.985 0.002 120.839);
-    --card: oklch(0.21 0.034 120.665);
-    --card-foreground: oklch(0.985 0.002 120.839);
-    --popover: oklch(0.21 0.034 120.665);
-    --popover-foreground: oklch(0.985 0.002 120.839);
-    --primary: oklch(0.928 0.006 120.531);
-    --primary-foreground: oklch(0.21 0.034 120.665);
-    --secondary: oklch(0.278 0.033 120.848);
-    --secondary-foreground: oklch(0.985 0.002 120.839);
-    --muted: oklch(0.278 0.033 120.848);
-    --muted-foreground: oklch(0.707 0.022 120.325);
-    --accent: oklch(0.278 0.033 120.848);
-    --accent-foreground: oklch(0.985 0.002 120.839);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 8%);
-    --ring: oklch(0.551 0.027 120.364);
-    --chart-1: oklch(0.488 0.243 120.376);
-    --chart-2: oklch(0.696 0.17 140.48);
-    --chart-3: oklch(0.769 0.188 160.08);
-    --chart-4: oklch(0.627 0.265 100.9);
-    --chart-5: oklch(0.645 0.246 90.439);
-    --sidebar: oklch(0.21 0.034 120.665);
-    --sidebar-foreground: oklch(0.985 0.002 120.839);
-    --sidebar-primary: oklch(0.488 0.243 120.376);
-    --sidebar-primary-foreground: oklch(0.985 0.002 120.839);
-    --sidebar-accent: oklch(0.278 0.033 120.848);
-    --sidebar-accent-foreground: oklch(0.985 0.002 120.839);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.551 0.027 120.364);
-  }
+  /* Light theme only - removed dark mode styles */
 
   /* Base layer styles */
   * {
