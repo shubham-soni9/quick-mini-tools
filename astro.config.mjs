@@ -20,6 +20,11 @@ export default defineConfig({
     }),
   ],
   vite: {
+    resolve: {
+      alias: {
+        '@': '/src',
+      },
+    },
     ssr: {
       external: ['net-ping', 'dns', 'geoip-lite', 'ping', 'public-ip', 'whois-json'],
     },

@@ -1,6 +1,4 @@
-"use client";
-
-import Link from 'next/link';
+import React from 'react';
 import { getToolsByCategory, categories, Tool, Category } from '@/components/constants';
 
 interface ToolCardProps {
@@ -26,7 +24,7 @@ interface SEOInterlinkingSectionProps {
 
 // Component for individual tool card in interlinking sections
 const ToolCard = ({ tool, categorySlug }: ToolCardProps) => (
-  <Link 
+  <a 
     href={`/${categorySlug}/${tool.id}`}
     className="card bg-white dark:bg-gray-800 hover:shadow-lg transition-all duration-200 border border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-600 group"
   >
@@ -50,12 +48,12 @@ const ToolCard = ({ tool, categorySlug }: ToolCardProps) => (
         </div>
       </div>
     </div>
-  </Link>
+  </a>
 );
 
 // Component for category card in interlinking sections
 const CategoryCard = ({ category }: CategoryCardProps) => (
-  <Link 
+  <a 
     href={`/${category.slug}`}
     className="card bg-white dark:bg-gray-800 hover:shadow-lg transition-all duration-200 border border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-600 group"
   >
@@ -79,7 +77,7 @@ const CategoryCard = ({ category }: CategoryCardProps) => (
         </div>
       </div>
     </div>
-  </Link>
+  </a>
 );
 
 export default function SEOInterlinkingSection({
@@ -132,12 +130,12 @@ export default function SEOInterlinkingSection({
               ))}
             </div>
             <div className="mt-4 text-center">
-              <Link 
+              <a 
                 href={`/${currentCategorySlug}`}
                 className="btn btn-outline btn-sm btn-primary"
               >
                 View All {currentCategoryTitle}
-              </Link>
+              </a>
             </div>
           </div>
         </div>
@@ -164,12 +162,12 @@ export default function SEOInterlinkingSection({
                     <span className="text-sm font-medium text-gray-900 dark:text-white">
                       {category.name}
                     </span>
-                    <Link 
+                    <a 
                       href={`/${category.slug}`}
                       className="text-xs text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200"
                     >
                       View all →
-                    </Link>
+                    </a>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {tools.map((tool) => (
@@ -203,12 +201,12 @@ export default function SEOInterlinkingSection({
               ))}
             </div>
             <div className="mt-4 text-center">
-              <Link 
+              <a 
                 href="/"
                 className="btn btn-outline btn-sm btn-primary"
               >
                 View All Categories
-              </Link>
+              </a>
             </div>
           </div>
         </div>
