@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ReactExample from '../components/ReactExample';
+import SvelteExample from '../components/SvelteExample.svelte';
+---
+
+<Layout title="Astro Demo - React and Svelte Components">
+  <main class="container mx-auto px-4 py-8">
+    <h1 class="text-4xl font-bold text-center mb-8">Astro Demo Page</h1>
+    <p class="text-center text-lg mb-8">
+      This page demonstrates both React and Svelte components running in Astro!
+    </p>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div>
+        <h2 class="text-2xl font-bold mb-4 text-center">React Component</h2>
+        <ReactExample client:load />
+      </div>
+      
+      <div>
+        <h2 class="text-2xl font-bold mb-4 text-center">Svelte Component</h2>
+        <SvelteExample client:load />
+      </div>
+    </div>
+    
+    <div class="mt-12 text-center">
+      <a href="/" class="btn btn-primary">
+        Back to Home
+      </a>
+    </div>
+  </main>
+</Layout> 

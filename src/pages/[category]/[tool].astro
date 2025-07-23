@@ -1,0 +1,73 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getToolById, categories } from '../../components/constants';
+
+export async function getStaticPaths() {
+  const paths = [];
+  
+  for (const category of categories) {
+    const { getToolsByCategory } = await import(`../../components/tools-categories/${category.slug}-tools.js`);
+    const tools = getToolsByCategory();
+    
+    for (const tool of tools) {
+      if (tool.ready) {
+        paths.push({
+          params: { category: category.slug, tool: tool.id },
+          props: { tool, category },
+        });
+      }
+    }
+  }
+  
+  return paths;
+}
+
+const { tool, category } = Astro.props;
+---
+
+<Layout title={`${tool.name} - ${category.name} - Quick Mini Tools`}>
+  <main class="container mx-auto px-4 py-8">
+    <div class="mb-8">
+      <nav class="breadcrumbs text-sm mb-4">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href={`/${category.slug}`}>{category.name}</a></li>
+          <li>{tool.name}</li>
+        </ul>
+      </nav>
+      
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-4xl">{tool.icon}</span>
+        <h1 class="text-4xl font-bold">{tool.name}</h1>
+      </div>
+      
+      <p class="text-lg text-gray-600 dark:text-gray-300 mb-6">{tool.description}</p>
+    </div>
+
+    <div class="card bg-base-100 shadow-xl">
+      <div class="card-body">
+        <h2 class="card-title">Tool Implementation</h2>
+        <p>This tool is ready to be implemented with React or Svelte components.</p>
+        
+        <div class="alert alert-info mt-4">
+          <span>Tool ID: {tool.id}</span>
+        </div>
+        
+        {tool.subcategory && (
+          <div class="alert alert-success mt-4">
+            <span>Subcategory: {tool.subcategory}</span>
+          </div>
+        )}
+      </div>
+    </div>
+
+    <div class="mt-8 flex gap-4">
+      <a href={`/${category.slug}`} class="btn btn-outline">
+        Back to {category.name}
+      </a>
+      <a href="/" class="btn btn-primary">
+        Back to Home
+      </a>
+    </div>
+  </main>
+</Layout> 

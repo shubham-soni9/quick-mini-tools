@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { categories, getToolsByCategory } from '../components/constants';
+
+export async function getStaticPaths() {
+  return categories.map((category) => ({
+    params: { category: category.slug },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props;
+const tools = getToolsByCategory(category.slug);
+---
+
+<Layout title={`${category.name} - Quick Mini Tools`}>
+  <main class="container mx-auto px-4 py-8">
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold mb-4">{category.icon} {category.name}</h1>
+      <p class="text-lg text-gray-600 dark:text-gray-300">{category.description}</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {tools.map((tool) => (
+        <a href={`/${category.slug}/${tool.id}`} class="card bg-base-100 shadow-xl hover:shadow-2xl transition-shadow">
+          <div class="card-body">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="text-2xl">{tool.icon}</span>
+              <h2 class="card-title text-lg">{tool.name}</h2>
+            </div>
+            <p class="text-gray-600 dark:text-gray-300">{tool.description}</p>
+            {tool.subcategory && (
+              <div class="badge badge-outline mt-2">{tool.subcategory}</div>
+            )}
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="mt-8 text-center">
+      <a href="/" class="btn btn-primary">
+        Back to Home
+      </a>
+    </div>
+  </main>
+</Layout> 
