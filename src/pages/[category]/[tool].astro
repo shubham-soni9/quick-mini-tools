@@ -3,11 +3,11 @@ import Layout from '../../layouts/Layout.astro';
 import { getToolById, categories } from '../../components/constants';
 
 export async function getStaticPaths() {
+  const { getToolsByCategory } = await import('../../components/tools-categories');
   const paths = [];
   
   for (const category of categories) {
-    const { getToolsByCategory } = await import(`../../components/tools-categories/${category.slug}-tools.js`);
-    const tools = getToolsByCategory();
+    const tools = getToolsByCategory(category.slug);
     
     for (const tool of tools) {
       if (tool.ready) {

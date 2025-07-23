@@ -4,29 +4,82 @@ import ReactExample from '../components/ReactExample';
 import SvelteExample from '../components/SvelteExample.svelte';
 ---
 
-<Layout title="Astro Demo - React and Svelte Components">
+<Layout title="Astro + React + Svelte Demo - Quick Mini Tools">
   <main class="container mx-auto px-4 py-8">
-    <h1 class="text-4xl font-bold text-center mb-8">Astro Demo Page</h1>
-    <p class="text-center text-lg mb-8">
-      This page demonstrates both React and Svelte components running in Astro!
-    </p>
-    
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold mb-4">🚀 Astro + React + Svelte Demo</h1>
+      <p class="text-lg text-gray-600 dark:text-gray-300">
+        This page demonstrates how React and Svelte components work together in an Astro project
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+      <!-- React Component -->
       <div>
-        <h2 class="text-2xl font-bold mb-4 text-center">React Component</h2>
-        <ReactExample client:load />
+        <h2 class="text-2xl font-bold mb-4 text-blue-600">⚛️ React Component</h2>
+        <ReactExample title="Interactive React Counter" />
       </div>
-      
+
+      <!-- Svelte Component -->
       <div>
-        <h2 class="text-2xl font-bold mb-4 text-center">Svelte Component</h2>
-        <SvelteExample client:load />
+        <h2 class="text-2xl font-bold mb-4 text-orange-600">🎯 Svelte Component</h2>
+        <SvelteExample />
       </div>
     </div>
-    
-    <div class="mt-12 text-center">
-      <a href="/" class="btn btn-primary">
-        Back to Home
-      </a>
+
+    <!-- Astro Content -->
+    <div class="card bg-base-100 shadow-xl">
+      <div class="card-body">
+        <h2 class="card-title text-2xl mb-4">🌟 Astro Content</h2>
+        <p class="mb-4">
+          This content is rendered by Astro on the server. You can mix and match:
+        </p>
+        <ul class="list-disc list-inside space-y-2 mb-6">
+          <li><strong>Astro components</strong> (.astro files) - Server-rendered, no JavaScript</li>
+          <li><strong>React components</strong> (.tsx files) - Interactive, client-side hydration</li>
+          <li><strong>Svelte components</strong> (.svelte files) - Interactive, client-side hydration</li>
+        </ul>
+        
+        <div class="alert alert-info">
+          <span>
+            <strong>Tip:</strong> React and Svelte components are automatically hydrated on the client side, 
+            while Astro content is server-rendered for better performance.
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Integration Guide -->
+    <div class="mt-8 card bg-base-100 shadow-xl">
+      <div class="card-body">
+        <h3 class="card-title text-xl mb-4">📚 How to Use React and Svelte in Astro</h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <h4 class="font-bold text-blue-600 mb-2">React Components</h4>
+            <pre class="bg-gray-100 dark:bg-gray-800 p-3 rounded text-sm overflow-x-auto"><code>---
+import MyReactComponent from '../components/MyReactComponent';
+---
+
+&lt;MyReactComponent prop="value" /&gt;</code></pre>
+          </div>
+          
+          <div>
+            <h4 class="font-bold text-orange-600 mb-2">Svelte Components</h4>
+            <pre class="bg-gray-100 dark:bg-gray-800 p-3 rounded text-sm overflow-x-auto"><code>---
+import MySvelteComponent from '../components/MySvelteComponent.svelte';
+---
+
+&lt;MySvelteComponent prop="value" /&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="mt-8 flex gap-4 justify-center">
+      <a href="/" class="btn btn-primary">🏠 Back to Home</a>
+      <a href="/development" class="btn btn-outline">🛠️ Development Tools</a>
     </div>
   </main>
 </Layout> 
