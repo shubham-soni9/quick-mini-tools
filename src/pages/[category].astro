@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { categories, getToolsByCategory } from '../components/constants';
+import { categories, getSubcategoriesForCategory, getToolsByCategoryAndSubcategory } from '../components/constants';
+import { toTitleCase } from '../lib/utils';
 
 export async function getStaticPaths() {
   return categories.map((category) => ({
@@ -10,37 +11,213 @@ export async function getStaticPaths() {
 }
 
 const { category } = Astro.props;
-const tools = getToolsByCategory(category.slug);
+const categorySlug = category.slug;
+const title = category.name;
+const description = category.description;
+
+const categoryData = categories.find(cat => cat.slug === categorySlug);
+const subcategories = getSubcategoriesForCategory(categorySlug);
+
+// Filter subcategories to only include those with ready tools
+const subcategoriesWithReadyTools = subcategories.filter(subcategory => {
+  const subcategoryTools = getToolsByCategoryAndSubcategory(categorySlug, subcategory);
+  return subcategoryTools.length > 0;
+});
+
+// If no subcategories have ready tools, show coming soon page
+const showComingSoon = subcategoriesWithReadyTools.length === 0;
 ---
 
-<Layout title={`${category.name} - Quick Mini Tools`}>
-  <main class="container mx-auto px-4 py-8">
-    <div class="mb-8">
-      <h1 class="text-4xl font-bold mb-4">{category.icon} {category.name}</h1>
-      <p class="text-lg text-gray-600 dark:text-gray-300">{category.description}</p>
+<Layout title={`${title} - Quick Mini Tools`}>
+  {!categoryData ? (
+    <div class="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
+      <div class="text-center">
+        <h1 class="text-2xl font-bold text-base-content mb-4">Category Not Found</h1>
+        <p class="text-base-content/70">The requested category could not be found.</p>
+      </div>
     </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {tools.map((tool) => (
-        <a href={`/${category.slug}/${tool.id}`} class="card bg-base-100 shadow-xl hover:shadow-2xl transition-shadow">
-          <div class="card-body">
-            <div class="flex items-center gap-3 mb-2">
-              <span class="text-2xl">{tool.icon}</span>
-              <h2 class="card-title text-lg">{tool.name}</h2>
-            </div>
-            <p class="text-gray-600 dark:text-gray-300">{tool.description}</p>
-            {tool.subcategory && (
-              <div class="badge badge-outline mt-2">{tool.subcategory}</div>
-            )}
+  ) : showComingSoon ? (
+    <div class="min-h-screen bg-gray-50 dark:bg-gray-900 relative">
+      <!-- Breadcrumb - Sticky and contained -->
+      <div class="sticky top-16 z-40 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
+        <div class="mx-auto px-4">
+          <div class="breadcrumbs text-xs md:text-sm py-2 overflow-x-auto whitespace-nowrap">
+            <ul>
+              <li>
+                <a href="/" class="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200">
+                  Home
+                </a>
+              </li>
+              <li>
+                <span class="text-gray-900 dark:text-white font-medium">{title}</span>
+              </li>
+            </ul>
           </div>
-        </a>
-      ))}
-    </div>
+        </div>
+      </div>
 
-    <div class="mt-8 text-center">
-      <a href="/" class="btn btn-primary">
-        Back to Home
-      </a>
+      <!-- Main Content -->
+      <div class="container mx-auto px-4 py-8">
+        <!-- Coming Soon Content -->
+        <div class="text-center space-y-8 py-16">
+          <div class="flex items-center justify-center space-x-4 mb-8">
+            <div class="text-6xl">{categoryData.icon}</div>
+            <h1 class="text-4xl font-bold text-base-content">
+              {title}
+            </h1>
+          </div>
+          
+          <div class="max-w-2xl mx-auto space-y-6">
+            <div class="text-8xl mb-6">🚧</div>
+            <h2 class="text-3xl font-bold text-base-content">
+              Coming Soon!
+            </h2>
+            <p class="text-xl text-base-content/70">
+              We're working hard to bring you amazing {title.toLowerCase()} tools. 
+              Our team is currently developing and testing these utilities to ensure 
+              they meet our high standards for accuracy and ease of use.
+            </p>
+            <div class="bg-base-200 rounded-lg p-6 mt-8">
+              <h3 class="text-lg font-semibold text-base-content mb-3">
+                What to expect:
+              </h3>
+              <ul class="text-left space-y-2 text-base-content/80">
+                <li class="flex items-center space-x-2">
+                  <span class="text-primary">✓</span>
+                  <span>Professional-grade calculations and conversions</span>
+                </li>
+                <li class="flex items-center space-x-2">
+                  <span class="text-primary">✓</span>
+                  <span>User-friendly interface with instant results</span>
+                </li>
+                <li class="flex items-center space-x-2">
+                  <span class="text-primary">✓</span>
+                  <span>Comprehensive tool categories and subcategories</span>
+                </li>
+                <li class="flex items-center space-x-2">
+                  <span class="text-primary">✓</span>
+                  <span>Mobile-responsive design for all devices</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Back to Home -->
+        <div class="mt-12 text-center">
+          <a href="/" class="btn btn-outline btn-lg">
+            ← Back to Home
+          </a>
+        </div>
+      </div>
     </div>
-  </main>
+  ) : (
+    <div class="min-h-screen bg-gray-50 dark:bg-gray-900 relative">
+      <!-- Breadcrumb - Sticky and contained -->
+      <div class="sticky top-16 z-40 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
+        <div class="mx-auto px-4">
+          <div class="breadcrumbs text-xs md:text-sm py-2 overflow-x-auto whitespace-nowrap">
+            <ul>
+              <li>
+                <a href="/" class="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-200">
+                  Home
+                </a>
+              </li>
+              <li>
+                <span class="text-gray-900 dark:text-white font-medium">{title}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="container mx-auto px-4 py-8">
+        <!-- Category Header -->
+        <div class="text-center space-y-6 mb-12">
+          <div class="flex items-center justify-center space-x-4 mb-4">
+            <div class="text-2xl md:text-5xl">{categoryData.icon}</div>
+            <h1 class="text-2xl lg:text-4xl font-bold text-base-content">
+              {title}
+            </h1>
+          </div>
+          <p class="text-md md:text-xl text-base-content/70 max-w-3xl mx-auto">
+            {description}
+          </p>
+        </div>
+
+        <!-- Subcategories Section -->
+        <div class="mb-12">
+          <h2 class="text-2xl font-bold text-base-content mb-8 text-center">
+            Subcategories
+          </h2>
+          
+          {subcategoriesWithReadyTools.map((subcategory) => {
+            const subcategoryTools = getToolsByCategoryAndSubcategory(categorySlug, subcategory);
+            const subcategoryData = categoryData.subcategories?.find(s => s.slug === subcategory);
+            
+            return (
+              <div class="mb-8">
+                <!-- Subcategory Header -->
+                <div class="flex items-center space-x-3 mb-4">
+                  {subcategoryData?.icon && <span class="text-2xl">{subcategoryData.icon}</span>}
+                  <h3 class="text-xl font-semibold text-base-content">
+                    {subcategoryData?.name || toTitleCase(subcategory)}
+                  </h3>
+                  <span class="text-sm text-base-content/50 font-medium">
+                    ({subcategoryTools.length} tools)
+                  </span>
+                </div>
+                
+                <!-- Tools List -->
+                <div class="ml-8 space-y-2 md:hidden">
+                  {subcategoryTools.map((tool, index) => (
+                    <div class="flex items-center space-x-3">
+                      <span class="text-base-content/60 font-medium min-w-[2rem]">
+                        {index + 1}.
+                      </span>
+                      <a 
+                        href={`/${categorySlug}/${tool.id}`}
+                        class="flex items-center space-x-3 hover:text-primary transition-colors duration-200"
+                      >
+                        <span class="text-lg">{tool.icon}</span>
+                        <span class="font-medium text-base-content hover:text-primary">
+                          {tool.name}
+                        </span>
+                      </a>
+                    </div>
+                  ))}
+                </div>
+                
+                <!-- Tools Grid for Desktop/Laptop -->
+                <div class="hidden md:grid md:grid-cols-2 2xl:grid-cols-3 lg:gap-4 md:ml-8">
+                  {subcategoryTools.map((tool, index) => (
+                    <a 
+                      href={`/${categorySlug}/${tool.id}`}
+                      class="flex items-center space-x-3 p-3 rounded-lg hover:bg-base-200 transition-all duration-200 hover:scale-105"
+                    >
+                      <span class="text-base-content/60 font-medium min-w-[2rem]">
+                        {index + 1}.
+                      </span>
+                      <span class="text-lg">{tool.icon}</span>
+                      <span class="font-medium text-base-content hover:text-primary">
+                        {tool.name}
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <!-- Back to Home -->
+        <div class="mt-12 text-center">
+          <a href="/" class="btn btn-outline btn-lg">
+            ← Back to Home
+          </a>
+        </div>
+      </div>
+    </div>
+  )}
 </Layout> 
