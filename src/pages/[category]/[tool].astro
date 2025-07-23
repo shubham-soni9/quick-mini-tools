@@ -1,6 +1,6 @@
 ---
-import Layout from '../../layouts/Layout.astro';
 import { getToolById, categories } from '../../components/constants';
+import ToolPage from '../../components/ToolPage';
 
 export async function getStaticPaths() {
   const { getToolsByCategory } = await import('../../components/tools-categories');
@@ -25,49 +25,38 @@ export async function getStaticPaths() {
 const { tool, category } = Astro.props;
 ---
 
-<Layout title={`${tool.name} - ${category.name} - Quick Mini Tools`}>
-  <main class="container mx-auto px-4 py-8">
-    <div class="mb-8">
-      <nav class="breadcrumbs text-sm mb-4">
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href={`/${category.slug}`}>{category.name}</a></li>
-          <li>{tool.name}</li>
-        </ul>
-      </nav>
-      
-      <div class="flex items-center gap-3 mb-4">
-        <span class="text-4xl">{tool.icon}</span>
-        <h1 class="text-4xl font-bold">{tool.name}</h1>
-      </div>
-      
-      <p class="text-lg text-gray-600 dark:text-gray-300 mb-6">{tool.description}</p>
-    </div>
-
-    <div class="card bg-base-100 shadow-xl">
-      <div class="card-body">
-        <h2 class="card-title">Tool Implementation</h2>
-        <p>This tool is ready to be implemented with React or Svelte components.</p>
-        
-        <div class="alert alert-info mt-4">
-          <span>Tool ID: {tool.id}</span>
-        </div>
-        
-        {tool.subcategory && (
-          <div class="alert alert-success mt-4">
-            <span>Subcategory: {tool.subcategory}</span>
-          </div>
-        )}
-      </div>
-    </div>
-
-    <div class="mt-8 flex gap-4">
-      <a href={`/${category.slug}`} class="btn btn-outline">
-        Back to {category.name}
-      </a>
-      <a href="/" class="btn btn-primary">
-        Back to Home
-      </a>
-    </div>
-  </main>
-</Layout> 
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{`${tool.name} - ${category.name} - Quick Mini Tools`}</title>
+    <meta name="description" content={tool.description} />
+    
+    <!-- DaisyUI CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.7.2/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config for DaisyUI -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {},
+        },
+        plugins: [window.daisyui],
+        daisyui: {
+          themes: ["light", "dark"],
+        },
+      }
+    </script>
+  </head>
+  <body>
+    <ToolPage 
+      client:load
+      categorySlug={category.slug}
+      toolSlug={tool.id}
+      categoryTitle={category.name}
+    />
+  </body>
+</html> 
