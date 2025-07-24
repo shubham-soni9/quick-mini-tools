@@ -1,5 +1,5 @@
-import { Metadata } from 'next';
-import { getToolById, categories, Category } from '@/components/constants';
+import type { Metadata } from '@sveltejs/kit';
+import { getToolById, categories, type Category } from './constants.js';
 
 export interface ToolMetadataParams {
   categorySlug: string;

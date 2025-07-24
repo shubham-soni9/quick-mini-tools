@@ -1,4 +1,4 @@
-// Shared currency utilities
+// Shared currency utilities for Svelte
 export const getCurrencySymbol = (currencyCode: string): string => {
   const symbols: { [key: string]: string } = {
     'USD': '$',
