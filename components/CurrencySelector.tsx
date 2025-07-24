@@ -1,5 +1,3 @@
-"use client";
-
 import { useState, useEffect } from 'react';
 import cc from 'currency-codes';
 import { countries } from 'countries-list';
