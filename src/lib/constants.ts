@@ -1,3 +1,6 @@
+// Svelte-compatible constants file
+// This file contains all the constants and types used throughout the Svelte application
+
 export interface Category {
   name: string;
   slug: string;
@@ -30,6 +33,7 @@ export const getToolReadyStatus = (tool: Tool): boolean => {
   return tool.ready ?? false;
 }
 
+// Categories data - exported as a writable store for Svelte reactivity
 export const categories: Category[] = [
   { 
     name: "Development Tools", 
@@ -227,7 +231,7 @@ export const categories: Category[] = [
 // Placeholder for tools - you'll need to convert the tools from the original project
 export const tools: Tool[] = [];
 
-// Utility functions
+// Utility functions for Svelte components
 export const getToolById = (id: string): Tool | undefined => {
   return tools.find(tool => tool.id === id);
 };
@@ -267,4 +271,20 @@ export const getToolCountsByCategory = (): Record<string, number> => {
     counts[category.slug] = getToolCountByCategory(category.slug);
   });
   return counts;
-}; 
+};
+
+// Svelte-specific utility functions
+export const getCategoryBySlug = (slug: string): Category | undefined => {
+  return categories.find(category => category.slug === slug);
+};
+
+export const getSubcategoryBySlug = (categorySlug: string, subcategorySlug: string): Subcategory | undefined => {
+  const category = getCategoryBySlug(categorySlug);
+  return category?.subcategories?.find(sub => sub.slug === subcategorySlug);
+};
+
+// Export all categories as a readonly array for Svelte components
+export const CATEGORIES = Object.freeze(categories);
+
+// Export all tools as a readonly array for Svelte components
+export const TOOLS = Object.freeze(tools); 
