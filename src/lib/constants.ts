@@ -224,27 +224,47 @@ export const categories: Category[] = [
   }
 ];
 
-// Import tools from the modular structure
-export { 
-  tools, 
-  getToolById, 
-  getAllToolIds, 
-  getToolsByCategory,
-  getToolsBySubcategory,
-  getToolsByCategoryAndSubcategory,
-  getSubcategoriesForCategory,
-  getToolCount,
-  getToolCountByCategory,
-  getToolCountsByCategory,
-  developmentTools,
-  healthTools,
-  converterTools,
-  networkTools,
-  financeTools,
-  textTools,
-  chemistryTools,
-  physicsTools,
-  biologyTools,
-  ecologyTools,
-  constructionTools
-} from './tools-categories/index'; 
+// Placeholder for tools - you'll need to convert the tools from the original project
+export const tools: Tool[] = [];
+
+// Utility functions
+export const getToolById = (id: string): Tool | undefined => {
+  return tools.find(tool => tool.id === id);
+};
+
+export const getAllToolIds = (): string[] => {
+  return tools.map(tool => tool.id);
+};
+
+export const getToolsByCategory = (category: string): Tool[] => {
+  return tools.filter(tool => tool.category === category);
+};
+
+export const getToolsBySubcategory = (subcategory: string): Tool[] => {
+  return tools.filter(tool => tool.subcategory === subcategory);
+};
+
+export const getToolsByCategoryAndSubcategory = (category: string, subcategory: string): Tool[] => {
+  return tools.filter(tool => tool.category === category && tool.subcategory === subcategory);
+};
+
+export const getSubcategoriesForCategory = (categorySlug: string): Subcategory[] => {
+  const category = categories.find(cat => cat.slug === categorySlug);
+  return category?.subcategories || [];
+};
+
+export const getToolCount = (): number => {
+  return tools.length;
+};
+
+export const getToolCountByCategory = (categorySlug: string): number => {
+  return getToolsByCategory(categorySlug).length;
+};
+
+export const getToolCountsByCategory = (): Record<string, number> => {
+  const counts: Record<string, number> = {};
+  categories.forEach(category => {
+    counts[category.slug] = getToolCountByCategory(category.slug);
+  });
+  return counts;
+}; 
