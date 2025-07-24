@@ -1,5 +1,3 @@
-"use client";
-
 import Link from 'next/link';
 import { getToolsByCategory, categories, Tool, Category } from '@/components/constants';
 
