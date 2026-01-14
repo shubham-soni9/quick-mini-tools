@@ -7,7 +7,7 @@
   </p>
 
   <p>
-    <a href="https://quickminitools.com" target="_blank">🌐 Visit quickminitools.com</a>
+    <a href="https://quickminitools.vercel.app" target="_blank">🌐 Visit quickminitools.vercel.app</a>
   </p>
 
   <p>
