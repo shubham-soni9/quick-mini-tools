@@ -11,7 +11,7 @@
   </p>
 
   <p>
-    <img alt="Quick Mini Tools Landing" src="./public/samples/landing-page.png" width="800" />
+    <img alt="Quick Mini Tools Landing" src="./public/samples/landing-page.avif" width="800" />
   </p>
 </div>
 
@@ -545,22 +545,22 @@ components/
 
 public/
   samples/
-    landing-page.png
-    category-list.png
-    tool-page.png
+    landing-page.avif
+    category-list.avif
+    tool-page.avif
   home.svg
   ...                   # Icons, sitemap, robots, etc.
 ```
 
 You can use the screenshots under `public/samples` directly in this README or on GitHub:
 
-- `./public/samples/landing-page.png` – landing page overview.
-- `./public/samples/category-list.png` – category listing UI.
-- `./public/samples/tool-page.png` – individual tool page layout.
+- `./public/samples/landing-page.avif` – landing page overview.
+- `./public/samples/category-list.avif` – category listing UI.
+- `./public/samples/tool-page.avif` – individual tool page layout.
 
-![Landing Page](./public/samples/landing-page.png)
-![Category List](./public/samples/category-list.png)
-![Tool Page](./public/samples/tool-page.png)
+![Landing Page](./public/samples/landing-page.avif)
+![Category List](./public/samples/category-list.avif)
+![Tool Page](./public/samples/tool-page.avif)
 
 ---
 
