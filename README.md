@@ -558,12 +558,9 @@ You can use the screenshots under `public/samples` directly in this README or on
 - `./public/samples/category-list.png` – category listing UI.
 - `./public/samples/tool-page.png` – individual tool page layout.
 
-For example:
-
-```markdown
+![Landing Page](./public/samples/landing-page.png)
 ![Category List](./public/samples/category-list.png)
 ![Tool Page](./public/samples/tool-page.png)
-```
 
 ---
 
@@ -603,4 +600,3 @@ If you contribute a new tool, please:
 ## License
 
 This project is licensed under the MIT License. See [LICENSE](./LICENSE) for details.
-
